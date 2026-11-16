@@ -29,7 +29,7 @@ types derived with a fixed width) remain available where speed matters. `/` give
 when the division does not come out, and the remainder is never negative.
 
 ```
-[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,1]
+[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]
 ```
 
 **Errors are states, not exceptions.** A result that went wrong carries its state (`error`,
