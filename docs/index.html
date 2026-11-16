@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>rud1</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
@@ -213,7 +218,7 @@ float of unlimited precision is decided. Native types (<code>f64</code>,
 types derived with a fixed width) remain available where speed matters.
 <code>/</code> gives a fraction when the division does not come out, and
 the remainder is never negative.</p>
-<pre><code>[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,1]</code></pre>
+<pre><code>[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]</code></pre>
 <p><strong>Errors are states, not exceptions.</strong> A result that
 went wrong carries its state (<code>error</code>, <code>undef</code>, …)
 and travels outward until something catches it: an <code>if</code>
@@ -229,11 +234,10 @@ them.</p>
 <p><strong>Templates and comments are first-class.</strong> A template
 is a value of its own type, as an integer is: it is bound to a name,
 kept in a list, joined with <code>~</code>, compared, shown. So is a doc
-comment <code>/*{ … }*/</code>: <code>_doc_()</code> gives the one of
-the block it stands in (a format handler can turn its text into
-data).</p>
+comment <code>/*{ … }*/</code>: <code>.doc</code> gives the one of the
+block it stands in (a format handler can turn its text into data).</p>
 <pre><code>[rud1] my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]  \\ [&quot;id:n flags:C&quot;,t{id:n flags:C V}]
-[rud1] my(help()= { /*{ prints help }*/ _doc_() }); help()  \\ &quot; prints help &quot;</code></pre>
+[rud1] my(help()= { /*{ prints help }*/ .doc }); help()  \\ &quot; prints help &quot;</code></pre>
 <p><strong>No silent ambiguity.</strong> <code>unpack</code> never tries
 again: two variants that can read the same text are refused when the
 template is compiled, before any data is read, unless <code>||</code>

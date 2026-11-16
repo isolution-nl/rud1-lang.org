@@ -62,7 +62,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
 | `i64(5)` | decided | `1:1 error undeclared 'i64'` (also `f64`) | — | in |
 | `#bool()` | decided | `1:2 error wrong number of arguments to 'bool'` (multis and index types, spec §6.4) | — | in |
-| `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ 0` | in |
+| `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ False` | in |
 | `my(x= [1][5]); origin(x)` | decided | `1:16 error undeclared 'origin'` | — | in |
 
 The check that `my(uint x= -1)` does not make, written out:
@@ -109,7 +109,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `2^0.5` | open | `we exited <error("2 ^ 0.500000000000000: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — | in |
 | `-0.0` | decided | `0.00000000000000` (no negative zero: a bug of the prototype's float) | — | in |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — | in |
-| `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ 1` | in |
+| `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ True` | in |
 | `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `we exited <error("\"2\" ^ 3: no '^' for a str and a uint")> at 1:33` (dispatch through the lexical scope) | `"2" ~* 3 \\ "222"` | in |
 
 - \(a\) `[rud1] my(a= [1, 2], b= [10, 20]); [a[i] + b[i] | i <- [0..#a-1]] \\ [11,22]`
@@ -137,14 +137,14 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 |---|---|---|---|---|
 | `str.to_titlecase("o'neil")` | decided | `we exited <error("str.to_titlecase(\"o'neil\"): not built yet (it waits for the word boundaries of UAX #29)")> at 1:1` | `str.to_titlecase_first("o'neil") \\ "O'neil"` | in |
 | `str.is_titlecase("A")` | decided | `we exited <error("str.is_titlecase(\"A\"): not built yet (it waits for the word boundaries of UAX #29)")> at 1:1` | — | in |
-| `str.is_casefolded("a")` | decided | `1` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.to_casefold("a") \\ 1` (without normalization) | in |
-| `"é" == str([101, 769])` | decided | `1` (built in generation 66, YA; `===` stays false) | — | in |
+| `str.is_casefolded("a")` | decided | `True` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.to_casefold("a") \\ True` (without normalization) | in |
+| `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — | in |
 | `str.to_graphemes("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `str.to_characters("x") \\ ["x"]` (the same since YK) | in |
 | `str.printf("%5d", 42)` | decided | `1:1 error no function 'str.printf'` (the format language: open) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` | later |
-| `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `say(42); \\ 42` | later |
+| `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `.say(42); \\ 42` | later |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str.to_text([1, 2]) \\ "[1,2]"` | in |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` | in |
-| `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ 1` | in |
+| `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` | in |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `alias {uc: to_uppercase}; str.uc("a") \\ "A"` | in |
 | `re"a+"` | decided | `1:1 error not in the core yet: prefixed literal 're"…"'` (also `match`, `regex`: undeclared) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]` (a template) | later |
 | `to_characters("ab")` | decided | `1:1 error undeclared 'to_characters'` (dispatch on the type of the first argument; for the type pass) | `str.to_characters("ab") \\ ["a","b"]` | in |
@@ -154,7 +154,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 
 ```text
 [rud1]
-my(BASE= 2, digits(n)= if(n < BASE, [n], __SELF__(n // BASE) ~ [n % BASE]));
+my(BASE= 2, digits(n)= if(n < BASE, [n], .self(n // BASE) ~ [n % BASE]));
 digits(91)  \\> [1,0,1,1,0,1,1]
 ```
 
@@ -167,8 +167,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `write(stdout, "x")` | open | `1:1 error undeclared 'write'` (handles, also `stderr`) | `print("x"); \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | open | `1:26 error undeclared 'read'` (`open` and `f.read()` are built, the visible `read` is `stdin`'s) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `.write(stdout, "x")` | open | `1:1 error undeclared 'write'` (handles, also `stderr`) | `.print("x"); \\ x` | in |
+| `my(f= open("data.txt")); .read(f)` | open | `1:26 error undeclared 'read'` (`open` and `f.read()` are built, the visible `read` is `stdin`'s) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs, timeouts, layers: their names are open) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
@@ -177,11 +177,11 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 ```text
 [rud1]
 mut my(total= 0);
-mut my(line= read_line());
+mut my(line= .read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, "\n")[0]);
-  line= read_line()
+  line= .read_line()
 );
 total  \\> 12
 ```
@@ -228,10 +228,10 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 |---|---|---|---|---|
 | `my(nt= use("numtheory")); nt` | proposed | `1:8 error undeclared 'use'` | the functions in the same file | in |
 | `divisors(12)` | decided | `1:1 error undeclared 'divisors'` (a name of gp) | \(a\) below | out |
-| `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
+| `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `.say("hi") \\ hi` | in |
 | `__NAME__` | proposed | `1:1 error undeclared '__NAME__'` (also `__MAIN__`, `__DIE__`) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__'` | `sum([1, 2]) \\ 3` | in |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
+| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ .say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("exit.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
@@ -264,7 +264,7 @@ header of a template:
 ## Concurrency (spec §9a)
 
 Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
-the core form `_par_(L)`, which forces each element of `L` in a task of its own; an element must
+the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
 be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
 
 ```text
@@ -273,8 +273,8 @@ be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `async(1)` | proposed | `1:1 error undeclared 'async'` (also `await`) | — | in |
-| `parfor(i <- [1..3], say(i))` | proposed | `1:1 error undeclared 'parfor'` | `for(i <- [1..3], say(i)); 0` prints `1`<br>`2`<br>`3`<br>`0` | in |
+| `.async(1)` | proposed | `1:1 error undeclared 'async'` (also `await`) | — | in |
+| `parfor(i <- [1..3], .say(i))` | proposed | `1:1 error undeclared 'parfor'` | `for(i <- [1..3], .say(i)); 0` prints `1`<br>`2`<br>`3`<br>`0` | in |
 
 ## The symbolic layer (spec §9)
 
@@ -309,14 +309,14 @@ be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
 None of the confirmed bugs of the audit of generation 30 is left.
 
 Repaired in generation 37: output lost on a full disk is told (spec §5a).
-`rud1_run -e 'say("hi"); 5' > /dev/full` gave status 0 and nothing on `stderr`; now
+`rud1_run -e '.say("hi"); 5' > /dev/full` gave status 0 and nothing on `stderr`; now
 `rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)` and status 1 (an `exit(n)` with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):\
 `[rud1] mut my(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment`
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule").\
-`[rud1] my(f(x)= say("f ", x)); mut my(a= 1); { defer(f(a)); a= 2; say("body") }; 0`\
+`[rud1] my(f(x)= .say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; .say("body") }; 0`\
 `\\ body`\
 `\\ f 1`\
 `\\ 0`
@@ -359,9 +359,9 @@ each with what it prints now:
   1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
   calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
   the budget up, and what was written before is lost with it.\
-  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + __SELF__(n - 1))); f(20000) \\ out of fuel`
+  `[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel`
 - `rud1_run -f N` sets the depth, `rud1_run -s N` the steps. The same program with `-f 1000000`:\
-  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + __SELF__(n - 1))); f(20000)`\
+  `[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)`\
   `\\ start`\
   `\\ 20000`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps

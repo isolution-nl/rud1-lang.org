@@ -132,12 +132,12 @@ twice in one `my(…)`, and a call of a known function with a wrong count or a w
 name are compile errors: nothing has run.
 
 ```text
-[rud1] say("start"); say(total)  \\> 1:19 error undeclared 'total'
+[rud1] .say("start"); .say(total)  \\> 1:19 error undeclared 'total'
 [rud1] my(a= 1, a= 2); a  \\> 1:1 error duplicate declaration 'a'
 [rud1] my(g(a, b)= a - b); g(1, c: 3)  \\> 1:21 error call of 'g': no parameter 'c'
 ```
 
-`python3.12 -c 'print("start"); print(total)'` prints `start`, then
+`python3.12 -c '.print("start"); .print(total)'` prints `start`, then
 `NameError: name 'total' is not defined`.
 
 A callee is known when it is an immutable name bound to a function. Through a `mut` name or
@@ -158,7 +158,7 @@ exact rational. Nothing overflows in silence or becomes a float by itself.
 [rud1] [7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]  \\> [7/2,1/8,3/2,3]
 ```
 
-`perl -e 'print 2**64 + 1'` gives `1.84467440737096e+19`; `python3.12 -c 'print(1/3 + 1/6)'`
+`perl -e 'print 2**64 + 1'` gives `1.84467440737096e+19`; `python3.12 -c '.print(1/3 + 1/6)'`
 gives `0.5`; `echo '1/3 + 1/6' | gp -q` gives `1/2`. In Julia `1//3 + 1//6` is `1//2`,
 but `typemax(Int) + 1` is `-9223372036854775808`; Haskell's `2^70` and Raku's `2**70`
 are exact.
@@ -186,7 +186,7 @@ end", while a literal negative position is.
 [rud1] my(v= [10, 20, 30], i= 0); [v[-1], guard(v[i - 1], "none")]  \\> [30,"none"]
 ```
 
-`python3.12 -c 'print([10, 20, 30][0 - 1])'` prints `30`. Rust's `3 - 5` of two `u32`s
+`python3.12 -c '.print([10, 20, 30][0 - 1])'` prints `30`. Rust's `3 - 5` of two `u32`s
 panics in a debug build ("attempt to subtract with overflow'') and gives `4294967294` in a
 release build, as C++ does.
 
@@ -205,7 +205,7 @@ prefix `+` are built, and so is a `sint` context from a declared type
 [rud1] [7 // -2, 7 % -2, -7 // 2, -7 % 2]  \\> [-3,1,-4,1]
 ```
 
-For the first two: `python3.12 -c 'print(7 // -2, 7 % -2)'` gives `-4 -1`;
+For the first two: `python3.12 -c '.print(7 // -2, 7 % -2)'` gives `-4 -1`;
 `perl -e 'print int(7 / -2), " ", 7 % -2'` gives `-3 -1`; `echo '[7 \ -2, 7 % -2]' | gp -q`
 gives `[-3, 1]`. Rust and Java give `-3 1` (truncation); Rust's `div_euclid` and
 `rem_euclid` are Euclidean. Raku's `7 div -2` and Lua's `7 // -2` give `-4`.
@@ -229,28 +229,28 @@ of any size; `0_177`, octal up to then, is an error that names `\o{177}`.
 
 Reason: the readings elsewhere
 disagree. `perl -e 'print 0177, " ", "0177" + 0'` gives `127 177`;
-`python3.12 -c 'print(0177)'` is a `SyntaxError` ("leading zeros in decimal integer literals
+`python3.12 -c '.print(0177)'` is a `SyntaxError` ("leading zeros in decimal integer literals
 are not permitted"); `echo '0177' | gp -q` gives `177`; Java gives `127`, Rust `177`, Raku `177` with a
 warning. The braces make every number in a base findable by a search (the author: "Most coders love
 grep-ability."). Status: built.
 
 ## 9. A strict `bool`
 
-`true` and `false` are values of a type of their own, shown as `1` and `0`. A `bool` is no
+`True` and `False` are values of a type of their own, shown as `1` and `0`. A `bool` is no
 number: arithmetic on it is an `error`, `uint(b)` is 0 or 1, and a count of the elements that
-pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==`, `!=` and
-`===` (`true == 1`, A45.4), but not ordered (`true < 2` is an `error`), and it is no index (`v[true]` is an `error`). A condition takes a `bool` and nothing else: gp's
-`if(n%2, …)` is `if(0 != n % 2, …)`, `while(1, …)` is `while(true, …)`; `0`, `""` and `[]`
+pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==` and
+`!=` (`True == 1`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes a `bool` and nothing else: gp's
+`if(n%2, …)` is `if(0 != n % 2, …)`, `while(1, …)` is `while(True, …)`; `0`, `""` and `[]`
 are not false (decision 521).
 
 ```text
-[rud1] [uint(true) + uint(true), #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]
-[rud1] true < 2  \\> we exited <error("true < 2: a bool and a uint are not compared ('===' tells whether two values are the same)")> at 1:1
-[rud1] [10, 20][uint(true)]  \\> 20
+[rud1] [uint(True) + uint(True), #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]
+[rud1] True < 2  \\> we exited <error("True < 2: a bool and a uint are not compared ('===' tells whether two values are the same)")> at 1:1
+[rud1] [10, 20][uint(True)]  \\> 20
 ```
 
-`python3.12 -c 'print(True == 1, [10, 20][True])'` prints `True 20`; Rust and Java refuse
-`true + true` when compiled.
+`python3.12 -c '.print(True == 1, [10, 20][True])'` prints `True 20`; Rust and Java refuse
+`True + True` when compiled.
 
 Reason (the author, generation 29): "Built-ins should be strict where feasible"; a user's
 type may allow more. Status: built.
@@ -262,16 +262,16 @@ is identity: numbers by value whatever their kind, names included. Values of
 different families are an `error` under `==` and plainly not identical under `===`.
 
 ```text
-[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [1,1,1,1]
-[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [1,0]
+[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
+[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
 [rud1] "1" == 1  \\> we exited <error("\"1\" == 1: a str and a uint are not compared ('===' tells whether two values are the same)")> at 1:1
-[rud1] "1" === 1  \\> 0
+[rud1] "1" === 1  \\> False
 ```
 
 Reason: `===` is gp's identity; `==` promotes because otherwise `0.1 - 1/10 == 0` and
 `0.1 == 1/10` would disagree. On the `error` (generation 29): "let's not allow `==` between
 differently typed values, unless they are really of the exact same family". Status: built.
-A float and a rational of one value are the same number, so `0.1 === 1/10` is 1 (the prototype
+A float and a rational of one value are the same number, so `0.1 === 1/10` is `True` (the prototype
 keeps `0.1` exact, section 5).
 
 ## 11. Comparisons chain, in one direction
@@ -280,13 +280,13 @@ keeps `0.1` exact, section 5).
 `==` or `>`, `>=`, `==`, never both directions; `!=`, `!==` and `<=>` do not chain.
 
 ```text
-[rud1] [1 < 2 < 3, 3 > 2 > 1, 1 <= 1 < 2]  \\> [1,1,1]
+[rud1] [1 < 2 < 3, 3 > 2 > 1, 1 <= 1 < 2]  \\> [True,True,True]
 [rud1] 1 < 3 > 2  \\> 1:7 error comparison chain mixes '<' and '>'
 [rud1] 1 < 2 != 3  \\> 1:7 error '!=' doesn't chain
 ```
 
 `echo '3 > 2 > 1' | gp -q` gives `0` (the result of `3 > 2` against 1);
-`python3.12 -c 'print(1 < 3 > 2)'` prints `True`; Perl chains since 5.32, also
+`python3.12 -c '.print(1 < 3 > 2)'` prints `True`; Perl chains since 5.32, also
 in both directions: `perl -e 'print 1 < 3 > 2'` prints `1`. C++ compares a `bool`
 with the third operand, and clang 21 refuses `3 > 2 > 1` by default (`-Wparentheses`);
 rustc refuses a chain ("comparison operators cannot be chained''), javac a `boolean` against a
@@ -308,18 +308,18 @@ my
 ( half(n)= if(0 == n % 2, n // 2, error("odd"))
 , twice_half(n)= 2 * half(n)
 );
-say(guard(twice_half(7), -1));
+.say(guard(twice_half(7), -1));
 my(r= max([]));
-say(is_defined(r));
+.say(is_defined(r));
 twice_half(7);
-say("not reached")
+.say("not reached")
 ```
 
 Output:
 
 ```text
 -1
-0
+False
 we exited <error("odd")> at 2:35
   in (half at 3:22, twice_half at 8:1)
 ```
@@ -327,7 +327,7 @@ we exited <error("odd")> at 2:35
 A program whose last value is not defined ends with such a message and exit status 1.
 
 Reason (history, generation 11): the author, "evaluation should stop at `1/0`", with a
-full disk as the case (`write(f, d); say("saved")` must not say "saved"). "It is exception
+full disk as the case (`.write(f, d); .say("saved")` must not say "saved"). "It is exception
 behaviour done with values: no new mechanism, `guard` is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: `state(x)`,
 `origin(x)`, a handler that is a function receiving the failure. A run-time error of an
@@ -362,7 +362,7 @@ as an index; a stepped range stands alone in its brackets.
 [rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\> [[20,30,40],[50,30,10]]
 ```
 
-`python3.12 -c 'print(list(range(1, 4)))'` prints `[1, 2, 3]`.
+`python3.12 -c '.print(list(range(1, 4)))'` prints `[1, 2, 3]`.
 
 Reason: the step mimics gp's `forstep`; the older spelling with a second element
 (`[7, 5..0]`) went because it "is just ugly, is much harder to explain" (the author,
@@ -440,13 +440,13 @@ accepted with a warning that names the order).
 
 ## 19. `defer`
 
-`defer(s)` runs `s` when the enclosing block ends, however it ends, also by an `error`. A
+`.defer(s)` runs `s` when the enclosing block ends, however it ends, also by an `error`. A
 block is a `{…}` or a loop; a `defer` in a loop body runs at the end of each round. Several
 run newest first.
 
 ```text
 [rud1]
-{ defer(say("closed")); say("work"); 5 }
+{ .defer(.say("closed")); .say("work"); 5 }
 ```
 
 Output:
@@ -461,8 +461,8 @@ A deferred function is called with the block's result, however the block ended; 
 `exit` it gets `undef`.
 
 ```text
-[rud1] my(log(r)= say("result ", r)); { defer(log); 5 }  \\> result 5, then 5
-[rud1] { defer((r) -> say("got ", is_defined(r))); exit(3) }  \\> got 0
+[rud1] my(log(r)= .say("result ", r)); { .defer(log); 5 }  \\> result 5, then 5
+[rud1] { .defer((r) -> .say("got ", is_defined(r))); exit(3) }  \\> got 0
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are
@@ -476,9 +476,9 @@ The names of the language are full words, taken from the standards where they ha
 has `str.` in front; `to_` marks a new value, `is_` a question.
 
 ```text
-[rud1] [str.to_uppercase("abc"), is_defined(max([]))]  \\> ["ABC",0]
+[rud1] [str.to_uppercase("abc"), is_defined(max([]))]  \\> ["ABC",False]
 [rud1] str.uc("abc")  \\> 1:1 error no function 'str.uc'
-[rud1] alias {isdef: is_defined}; isdef(max([]))  \\> 0
+[rud1] alias {isdef: is_defined}; isdef(max([]))  \\> False
 ```
 
 Reason (the author, generation 18): "The long names are the main names, the ones that the
@@ -508,7 +508,7 @@ itself (`uint.read("42")`, `str(42)`; `uint("42")` is the code points `[52,50]`)
 ```
 
 `perl -e 'print length("hé")'` and `echo '#"hé"' | gp -q` give `3`;
-`python3.12 -c 'print(len("hé"))'` gives `2`. Rust's `"hé".len()` is `3`, its
+`python3.12 -c '.print(len("hé"))'` gives `2`. Rust's `"hé".len()` is `3`, its
 `.chars().count()` `2`, `s[0]` is a compile error, and a slice counts bytes: `&s[0..3]` of
 `"héllo"` is `hé`, `&s[1..2]` panics inside the `é`; Python's `"héllo"[1:3]` is `él`; Java's `length()` counts UTF-16
 units, 2 for one code point above FFFF.
@@ -529,7 +529,7 @@ follows Final_Sigma. No language or locale setting changes a result.
 ```
 
 `perl -CS -Mutf8 -e 'print lc("ΟΔΟΣ")'` gives `οδοσ`;
-`python3.12 -c 'print("ΟΔΟΣ".lower())'` gives `οδος`. Rust's `to_lowercase` gives
+`python3.12 -c '.print("ΟΔΟΣ".lower())'` gives `οδος`. Rust's `to_lowercase` gives
 `σας` for `ΣΑΣ`, and Java's too with `Locale.ROOT`; Java's result depends on the locale
 (`"I"` lowercases to `ı` in Turkish).
 
@@ -567,17 +567,17 @@ end of input, and an `error` for a piece that is not well-formed UTF-8.
 
 ```text
 [rud1]
-my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]
+my(a= .read_line(), b= .read_line(), c= .read_line()); [a, b, is_defined(c)]
 ```
 
 Run as `printf 'quit\r\nlast' | rud1 file.rud`. Output:
 
 ```text
-["quit\x{0d}\x{0a}","last",0]
+["quit\x{0d}\x{0a}","last",False]
 ```
 
 With the bytes `quit` CR LF in a file `f.txt`,
-`python3.12 -c 'print(repr(open("f.txt").readline()))'` prints `'quit\n'`.
+`python3.12 -c '.print(repr(open("f.txt").readline()))'` prints `'quit\n'`.
 
 Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
@@ -733,7 +733,7 @@ C++, Java, Perl, Python and gp say nothing. Status: decided (generation 53, U4).
 
 ## 34. `async` is dataflow: `pending`
 
-`async(e)` gives the state `pending`; an operation on a `pending` value gives
+`.async(e)` gives the state `pending`; an operation on a `pending` value gives
 `pending`, and the program waits only at `await`, at a read or a write, and at a condition.
 async/await asks for an `await` at
 each use. Status: decided.
@@ -784,7 +784,7 @@ to the coder. Status: built but `parfor`: `parapply`, `parselect`, `parsum` and 
 ## 40. A module is a value
 
 `use` runs when the program is compiled and gives the module, a list of named fields; a
-module that ends undefined or `false` is refused, Perl's rule without its truthiness. A module
+module that ends undefined or `False` is refused, Perl's rule without its truthiness. A module
 can't reach `__MAIN__`; there is no `our`, no `local`, no `CORE::GLOBAL`.
 `CORE.say` is the language's `say`, as Perl's `CORE::say`. Python's modules are objects
 that any code can change. Status: decided; the startup module is built, `__CORE__` is proposed and its spelling open

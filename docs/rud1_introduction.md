@@ -60,7 +60,7 @@ one, and that value is shown after the program's output, unless the source ends 
 
 ```text
 [rud1]
-say("hello")
+.say("hello")
 ```
 
 Output:
@@ -81,7 +81,7 @@ after gp; built, with plain lines); the sessions here leave the numbers out.
 ? 2 + 3 * 4
 > 14
 
-? say("hello");
+? .say("hello");
 ```
 
 `\\` starts a comment that runs to the end of the line; the main form of a comment is
@@ -133,7 +133,7 @@ and tightened there as far as it goes.
 > [2.50000000000000,3.50000000000000,1000.00000000000,1000,1/500]
 
 ? [0.25 + 0.5 == 0.75, 1/10 + 2/10 == 3/10]
-> [1,1]
+> [True,True]
 ```
 
 ```text
@@ -154,8 +154,8 @@ values are the same, and gives `0` there. Comparisons chain. There is no `&&` an
 takes a `bool`: `if(0, 1, 2)` is a compile error, `if(0 != n, 1, 2)` the form.
 
 ```text
-? [1 == 1.0, 1 === "1", 1 < 2 <= 2, 1 <=> 2, and(true, false), or(false, true), !false]
-> [1,0,1,-1,0,1,1]
+? [1 == 1.0, 1 === "1", 1 < 2 <= 2, 1 <=> 2, and(True, False), or(False, True), !False]
+> [True,False,True,-1,False,True,True]
 ```
 
 A number never becomes text by itself, nor text a number: `str(x)` writes a number,
@@ -211,7 +211,7 @@ expression.
 ## Functions
 
 A function is declared in `my(…)` as `name(parameters)= body`. A lambda is `x -> body` or
-`(a, b) -> body`, a value like any other. A function calls itself as `__SELF__(…)`, and the functions
+`(a, b) -> body`, a value like any other. A function calls itself as `.self(…)`, and the functions
 of one `my(…)` call each other by name.
 
 ```text
@@ -219,7 +219,7 @@ of one `my(…)` call each other by name.
 ? [sq(5), cube(2), add(1, 2)]
 > [25,8,3]
 
-? my(fact(n)= if(n < 2, 1, n * __SELF__(n - 1)));
+? my(fact(n)= if(n < 2, 1, n * .self(n - 1)));
 ? fact(30)
 > 265252859812191058636308480000000
 ```
@@ -309,24 +309,24 @@ list. The counter is immutable in the body (`for(mut i= a, b, …)` makes it cha
 > 111
 ```
 
-`leave()` ends the innermost loop or block, `leave(, v)` ends it with the value `v`,
-`leave(2)` ends two; `next()` goes to the next round.
+`.leave()` ends the innermost loop or block, `.leave(, v)` ends it with the value `v`,
+`.leave(2)` ends two; `.next()` goes to the next round.
 
 ```text
-? mut my(r= []); for(i= 1, 9, if(3 == i, next()); if(6 == i, leave()); r~= [i]); r
+? mut my(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
 > [1,2,4,5]
 ```
 
 `r` gets its value, and so its kind, at its declaration: a compound assignment such as
 `r~= […]` to a `mut` that has no value yet is a compile error.
 
-A loop has a value: that of its last round, or what `leave(, v)` gives it, and `undef` when
+A loop has a value: that of its last round, or what `.leave(, v)` gives it, and `undef` when
 no round ran. A script that ends in a loop, or in an `if` without "else", can so end without
 a value, which is a failure ("Errors are states"). The compiler warns on every run:
 
 ```text
 [rud1]
-for(i= 1, 99, if(i^2 > 200, leave(, i)))
+for(i= 1, 99, if(i^2 > 200, .leave(, i)))
 ```
 
 Output:
@@ -412,10 +412,10 @@ length in characters as Unicode counts them (extended grapheme clusters: a flag 
 
 ```text
 ? my(s= "héllo"); [#s, s ~ " world", "" != s]
-> [5,"héllo world",1]
+> [5,"héllo world",True]
 
 ? ["ab" ~* 3, "abc" < "abd"]
-> ["ababab",1]
+> ["ababab",True]
 ```
 
 A string has no index. The functions on strings carry the type's name in front, the `str.`
@@ -467,16 +467,16 @@ comparison.
 
 ## Printing
 
-`say(…)` writes the texts of its arguments without anything between them, then a newline;
-`print(…)` does the same without the newline. A string is written as it is, any other value
+`.say(…)` writes the texts of its arguments without anything between them, then a newline;
+`.print(…)` does the same without the newline. A string is written as it is, any other value
 as it is shown. Both give their last argument as their value.
 
 ```text
 [rud1]
 my(total= 3, parts= [1, 1/2, "x"]);
-print("total: ");
-say(total, " items, ", parts);
-say("half: ", total / 2, ", as a float: ", total / 2.0);
+.print("total: ");
+.say(total, " items, ", parts);
+.say("half: ", total / 2, ", as a float: ", total / 2.0);
 ```
 
 Output:
@@ -518,7 +518,7 @@ is there, for the states below `error`; an `error` passes through it.
 > [-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), "an error")]
-> [0,"an error"]
+> [False,"an error"]
 ```
 
 A program whose last value is not defined ends with the dying message on standard error,
@@ -531,9 +531,9 @@ my
 ( price(item)= if("tea" == item, 3, error("no such item: " ~ item))
 , total(items)= { mut my(t= 0); for(i <- items, t+= price(i)); t }
 );
-say(total(["tea", "tea"]));
-say(total(["tea", "milk"]));
-say("not reached");
+.say(total(["tea", "tea"]));
+.say(total(["tea", "milk"]));
+.say("not reached");
 ```
 
 Output:
@@ -571,11 +571,11 @@ itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 ```text
 [rud1]
 my(numbers(s)= [sint.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-mut my(line= read_line());
+mut my(line= .read_line());
 while
 ( is_defined(line)
-, say(numbers(line), " sum ", sum(numbers(line)));
-  line= read_line()
+, .say(numbers(line), " sum ", sum(numbers(line)));
+  line= .read_line()
 );
 0;
 ```

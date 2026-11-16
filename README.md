@@ -50,12 +50,12 @@ compiled with the program, and `unpack` reads bytes by it, `pack` writes them.
 
 **Templates and comments are first-class.** A template is a value of its own type, as an
 integer is: it is bound to a name, kept in a list, joined with `~`, compared, shown. So is a
-doc comment `/*{ … }*/`: `_doc_()` gives the one of the block it stands in (a format handler
+doc comment `/*{ … }*/`: `.doc` gives the one of the block it stands in (a format handler
 can turn its text into data).
 
 ```
 [rud1] my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]  \\ ["id:n flags:C",t{id:n flags:C V}]
-[rud1] my(help()= { /*{ prints help }*/ _doc_() }); help()  \\ " prints help "
+[rud1] my(help()= { /*{ prints help }*/ .doc }); help()  \\ " prints help "
 ```
 
 **No silent ambiguity.** `unpack` never tries again: two variants that can read the same

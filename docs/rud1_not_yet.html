@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>rud1: Not yet</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
 <link rel="stylesheet" href="site.css" />
 </head>
@@ -321,7 +326,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>my(r); state(r)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:8 error undeclared 'state'</code></td>
-<td style="text-align: left;"><code>my(r); is_defined(r) \\ 0</code></td>
+<td style="text-align: left;"><code>my(r); is_defined(r) \\ False</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -555,7 +560,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>#[x | x &lt;- [1..oo]]</code></td>
 <td style="text-align: left;">open</td>
 <td style="text-align: left;"><code>out of steps</code>, at <code>-s 100000</code> (the walk takes a step a cell; only a range without an end has the length <code>+oo</code>; a list made from it, a range of floats, a list of steps are walked)</td>
-<td style="text-align: left;"><code>#[1..oo] &gt; 1000 \\ 1</code></td>
+<td style="text-align: left;"><code>#[1..oo] &gt; 1000 \\ True</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -611,14 +616,14 @@ my
 <tr>
 <td style="text-align: left;"><code>str.is_casefolded("a")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1</code> (built in generation 67, YN: D142, on the NFD form)</td>
-<td style="text-align: left;"><code>"a" == str.to_casefold("a") \\ 1</code> (without normalization)</td>
+<td style="text-align: left;"><code>True</code> (built in generation 67, YN: D142, on the NFD form)</td>
+<td style="text-align: left;"><code>"a" == str.to_casefold("a") \\ True</code> (without normalization)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>"é" == str([101, 769])</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1</code> (built in generation 66, YA; <code>===</code> stays false)</td>
+<td style="text-align: left;"><code>True</code> (built in generation 66, YA; <code>===</code> stays False)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -640,7 +645,7 @@ my
 <td style="text-align: left;"><code>printf("%d\n", 42)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'printf'</code> (also <code>sayf</code>)</td>
-<td style="text-align: left;"><code>say(42); \\ 42</code></td>
+<td style="text-align: left;"><code>.say(42); \\ 42</code></td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
@@ -661,7 +666,7 @@ my
 <td style="text-align: left;"><code>my(f= str.is_cased); f("a")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:7 error undeclared 'str'</code> (a startup <code>str.</code> function as a value)</td>
-<td style="text-align: left;"><code>my(f(s)= str.is_cased(s)); f("a") \\ 1</code></td>
+<td style="text-align: left;"><code>my(f(s)= str.is_cased(s)); f("a") \\ True</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -696,7 +701,7 @@ my
 </table>
 <p>(a):</p>
 <pre class="text"><code>[rud1]
-my(BASE= 2, digits(n)= if(n &lt; BASE, [n], __SELF__(n // BASE) ~ [n % BASE]));
+my(BASE= 2, digits(n)= if(n &lt; BASE, [n], .self(n // BASE) ~ [n % BASE]));
 digits(91)  \\&gt; [1,0,1,1,0,1,1]</code></pre>
 <h2 id="input-and-output-spec-5a-5c">Input and output (spec §5a, §5c)</h2>
 <p>Built: <code>read_line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
@@ -715,14 +720,14 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>write(stdout, "x")</code></td>
+<td style="text-align: left;"><code>.write(stdout, "x")</code></td>
 <td style="text-align: left;">open</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'write'</code> (handles, also <code>stderr</code>)</td>
-<td style="text-align: left;"><code>print("x"); \\ x</code></td>
+<td style="text-align: left;"><code>.print("x"); \\ x</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f= open("data.txt")); read(f)</code></td>
+<td style="text-align: left;"><code>my(f= open("data.txt")); .read(f)</code></td>
 <td style="text-align: left;">open</td>
 <td style="text-align: left;"><code>1:26 error undeclared 'read'</code> (<code>open</code> and <code>f.read()</code> are built, the visible <code>read</code> is <code>stdin</code>'s)</td>
 <td style="text-align: left;"><code>f.read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
@@ -747,11 +752,11 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <p>(a) Every line of standard input, here the three lines <code>3</code>, <code>4</code>, <code>5</code>:</p>
 <pre class="text"><code>[rud1]
 mut my(total= 0);
-mut my(line= read_line());
+mut my(line= .read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, &quot;\n&quot;)[0]);
-  line= read_line()
+  line= .read_line()
 );
 total  \\&gt; 12</code></pre>
 <h2 id="templates-spec-5d">Templates (spec §5d)</h2>
@@ -880,7 +885,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.say("hi")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code> (spec §9a, generation 37: <code>CORE.x</code> names the startup binding)</td>
-<td style="text-align: left;"><code>say("hi") \\ hi</code></td>
+<td style="text-align: left;"><code>.say("hi") \\ hi</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -901,7 +906,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.exit_status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code>{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code>{ .defer({ .say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -946,7 +951,7 @@ header of a template:</p>
 <pre class="text"><code>[rud1] unpack(t{(*policy.punctuation.bare: 2) %[.]}, b&quot;.&quot;)  \\&gt; [b&quot;.&quot;]</code></pre>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
-the core form <code>_par_(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
+the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
 be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</code>, the state <code>pending</code>.</p>
 <pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
 <table>
@@ -961,17 +966,17 @@ be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</cod
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>async(1)</code></td>
+<td style="text-align: left;"><code>.async(1)</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'async'</code> (also <code>await</code>)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>parfor(i &lt;- [1..3], say(i))</code></td>
+<td style="text-align: left;"><code>parfor(i &lt;- [1..3], .say(i))</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'parfor'</code></td>
-<td style="text-align: left;"><code>for(i &lt;- [1..3], say(i)); 0</code> prints <code>1</code><br /><code>2</code><br /><code>3</code><br /><code>0</code></td>
+<td style="text-align: left;"><code>for(i &lt;- [1..3], .say(i)); 0</code> prints <code>1</code><br /><code>2</code><br /><code>3</code><br /><code>0</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
@@ -1068,13 +1073,13 @@ be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</cod
 <h2 id="built-but-different-from-the-spec-today">Built, but different from the spec today</h2>
 <p>None of the confirmed bugs of the audit of generation 30 is left.</p>
 <p>Repaired in generation 37: output lost on a full disk is told (spec §5a).
-<code>rud1_run -e 'say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
+<code>rud1_run -e '.say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
 <code>rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)</code> and status 1 (an <code>exit(n)</code> with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):<br />
 <code>[rud1] mut my(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule").<br />
-<code>[rud1] my(f(x)= say("f ", x)); mut my(a= 1); { defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code>[rud1] my(f(x)= .say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; .say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 1</code><br />
 <code>\\ 0</code></p>
@@ -1116,9 +1121,9 @@ where the items count them.<br />
 1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
 calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
 the budget up, and what was written before is lost with it.<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + __SELF__(n - 1))); f(20000) \\ out of fuel</code></li>
+<code>[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel</code></li>
 <li><code>rud1_run -f N</code> sets the depth, <code>rud1_run -s N</code> the steps. The same program with <code>-f 1000000</code>:<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + __SELF__(n - 1))); f(20000)</code><br />
+<code>[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)</code><br />
 <code>\\ start</code><br />
 <code>\\ 20000</code></li>
 <li>Indexing a list is linear in the index. A list made by a range or a comprehension keeps

@@ -20,7 +20,7 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] 1 + 2 * 3  \\> 7
 [rud1] [7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]  \\> [7/2,3,1,-4,1]
 [rud1] [2^10, -3^2, 2^3^2]  \\> [1024,-9,512]
-[rud1] [1 < 2 <= 3, 7 <=> 3, abs(-5)]  \\> [1,1,5]
+[rud1] [1 < 2 <= 3, 7 <=> 3, abs(-5)]  \\> [True,1,5]
 [rud1] [1.5 + 0.25, 3.0 / 4]  \\> [1.75000000000000,0.750000000000000]
 ```
 
@@ -36,7 +36,7 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] 1/3 + 1/6  \\> 1/2
 [rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\> [8/27,1/8,4]
 [rud1] sum([1/k | k <- [1..10]])  \\> 7381/2520
-[rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.750000000000000,1]
+[rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.750000000000000,True]
 ```
 
 **Ranges.** A step follows `;`; a range among other elements is spliced in.
@@ -73,27 +73,27 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] [str(42) ~ "!", sint.read("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
 [rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
-[rud1] say("x = ", 5);  \\> x = 5
+[rud1] .say("x = ", 5);  \\> x = 5
 ```
 
 ## Functions
 
-**Recursion.** A function calls itself as `__SELF__(…)`; the functions of one `my(…)`
+**Recursion.** A function calls itself as `.self(…)`; the functions of one `my(…)`
 see each other, in any order, and call each other by name (`ev` and `od` below).
 
 ```text
-[rud1] my(fact(n)= if(n < 2, 1, n * __SELF__(n - 1))); fact(30)  \\> 265252859812191058636308480000000
+[rud1] my(fact(n)= if(n < 2, 1, n * .self(n - 1))); fact(30)  \\> 265252859812191058636308480000000
 [rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\> 1
 ```
 
-A body of several steps is a block; `leave(2, 0)` leaves the loop and the block with 0.
+A body of several steps is a block; `.leave(2, 0)` leaves the loop and the block with 0.
 
 ```text
 [rud1]
 my
 ( is_prime(n)=
   { mut my(d= 2);
-    while(d * d <= n, if(0 == n % d, leave(2, false)); d+= 1);
+    while(d * d <= n, if(0 == n % d, .leave(2, False)); d+= 1);
     n > 1
   }
 );
@@ -199,7 +199,7 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 ```text
 [rud1]
 my(N= 3);
-for(i= 1, N, say(str.join([str(i * j) | j <- [1..N]], " ")));
+for(i= 1, N, .say(str.join([str(i * j) | j <- [1..N]], " ")));
 0;
 ```
 
@@ -219,19 +219,19 @@ Output:
 [rud1] mut my(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
 ```
 
-**`leave`.** `leave(, v)` ends the loop with the value `v`; `leave(2, v)` ends two levels.
+**`leave`.** `.leave(, v)` ends the loop with the value `v`; `.leave(2, v)` ends two levels.
 
 ```text
-[rud1] my(first(L, p)= for(x <- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
-[rud1] mut my(k= 0); while(true, k+= 1; if(k^2 > 50, leave())); k  \\> 8
-[rud1] my(f(L)= { for(x <- L, if(x > 1, leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
+[rud1] my(first(L, p)= for(x <- L, if(p(x), .leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
+[rud1] mut my(k= 0); while(True, k+= 1; if(k^2 > 50, .leave())); k  \\> 8
+[rud1] my(f(L)= { for(x <- L, if(x > 1, .leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
-**`next`.** `next()` goes to the next round of its loop, `next(2)` to the next round of the loop one level up.
+**`next`.** `.next()` goes to the next round of its loop, `.next(2)` to the next round of the loop one level up.
 
 ```text
-[rud1] mut my(s= 0); for(i= 1, 10, if(0 == i % 2, next()); s+= i); s  \\> 25
-[rud1] mut my(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, next(2)); s+= x + y)); s  \\> 23
+[rud1] mut my(s= 0); for(i= 1, 10, if(0 == i % 2, .next()); s+= i); s  \\> 25
+[rud1] mut my(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, .next(2)); s+= x + y)); s  \\> 23
 ```
 
 ## Strings and Unicode
@@ -253,8 +253,8 @@ two code points.
 ```text
 [rud1] [str.to_uppercase("straße"), str.to_lowercase("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
 [rud1] [str.to_titlecase_first("ijs"), str.to_casefold("ß")]  \\> ["Ijs","ss"]
-[rud1] [str.eq_caseless("Straße", "STRASSE"), "Straße" == "STRASSE"]  \\> [1,0]
-[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [1,0,[18,0,0]]
+[rud1] [str.eq_caseless("Straße", "STRASSE"), "Straße" == "STRASSE"]  \\> [True,False]
+[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [True,False,[18,0,0]]
 ```
 
 **Code points.**
@@ -262,7 +262,7 @@ two code points.
 ```text
 [rud1] str.to_codepoints("hé")  \\> [\x{68},\x{e9}]
 [rud1] str.from_codepoints([c + 1 | c <- str.to_codepoints("HAL")])  \\> "IBM"
-[rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [1,1,"a\x{09}b"]
+[rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\x{09}b"]
 ```
 
 **`bytes`.** Written `b"…"`; `str(b)` decodes it as UTF-8, or is an `error`. A slice of it is a `bytes` value, and a slice can be replaced
@@ -274,7 +274,7 @@ two code points.
 [rud1] [b"abc"[0], uint(b"abc"), b"abc"[0..1], b"abc"[0, 2]]  \\> [\x{61},[97,98,99],b"ab",b"ac"]
 
 [rud1] b"\x{89}PNG" ~ b"\r\n"  \\> b"\x{89}PNG\x{0d}\x{0a}"
-[rud1] [b"ab" == b"ab", b"ab" < b"b", guard(str(b"\x{ff}"), "not UTF-8")]  \\> [1,1,"not UTF-8"]
+[rud1] [b"ab" == b"ab", b"ab" < b"b", guard(str(b"\x{ff}"), "not UTF-8")]  \\> [True,True,"not UTF-8"]
 ```
 
 ## Errors
@@ -296,9 +296,9 @@ two code points.
 ```text
 [rud1]
 my(half(n)= if(0 != n % 2, error("odd: " ~ str(n)), n / 2));
-say(half(8));
-say(half(7));
-say("not reached");
+.say(half(8));
+.say(half(7));
+.say("not reached");
 ```
 
 Output:
@@ -315,8 +315,8 @@ Exit status: 1.
 at the end of input are not defined (the second line: run with an empty standard input).
 
 ```text
-[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [0,1,0]
-[rud1] is_defined(read_line())  \\> 0
+[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,False]
+[rud1] is_defined(.read_line())  \\> False
 ```
 
 **`defer` and `exit`.** What a block defers runs when the block ends, the last deferred
@@ -325,11 +325,11 @@ goes to standard error, and what was deferred still runs.
 
 ```text
 [rud1]
-{ defer(say("d1"));
-  defer(say("d2"));
-  say("working");
+{ .defer(.say("d1"));
+  .defer(.say("d2"));
+  .say("working");
   exit(2, "giving up");
-  say("not reached")
+  .say("not reached")
 }
 ```
 
@@ -351,8 +351,8 @@ defined at the end of input. Run as `rud1_run FILE < input`.
 
 ```text
 [rud1]
-my(name= str.split(read_line(), "\n")[0]);
-say("Hello, ", name, ".");
+my(name= str.split(.read_line(), "\n")[0]);
+.say("Hello, ", name, ".");
 ```
 
 Input:
@@ -373,11 +373,11 @@ Every line, to the end of input:
 [rud1]
 mut my(n= 0, total= 0);
 while
-( is_defined(my(line= read_line()))
+( is_defined(my(line= .read_line()))
 , n+= 1;
   total+= sum([sint.read(w) | w <- str.split(str.split(line, "\n")[0], " "), "" != w])
 );
-say(n, " lines, total ", total);
+.say(n, " lines, total ", total);
 ```
 
 Input:
@@ -790,9 +790,9 @@ my
 );
 for
 ( prog <- [b"R10-R+-L+3L9-L+6-L+2", b"R10-R+-L+2L7-R+4-R+3"]
-, say(str(prog), "  ", run(prog, b"piet mondrian "))
+, .say(str(prog), "  ", run(prog, b"piet mondrian "))
 );
-say(run(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
+.say(run(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
 ```
 
 Output:
@@ -820,13 +820,13 @@ One question, many spellings: `v % 2`, the low bit, the bit a shift by 1 drops, 
 ```text
 [rud1]
 my
-( odd(v)= if(0 == v, false, even(v - 1))
-, even(v)= if(0 == v, true, odd(v - 1))
+( odd(v)= if(0 == v, False, even(v - 1))
+, even(v)= if(0 == v, True, odd(v - 1))
 );
 my(ways=
 [ v -> 1 == v % 2                       /* the remainder */
 , v -> 0 != v % 2
-, v -> [false, true][v % 2]
+, v -> [False, True][v % 2]
 , v -> 1 == binand(v, 1)                /* the low bit */
 , v -> 1 == binand(1, v)
 , v -> bitand(1, v) == 1
@@ -841,17 +841,17 @@ my(ways=
 , v -> odd(v)                           /* by recursion, with even */
 , v -> !even(v)
 ]);
-say(#ways);
-say([f(6) | f <- ways]);
-say([f(7) | f <- ways]);
+.say(#ways);
+.say([f(6) | f <- ways]);
+.say([f(7) | f <- ways]);
 ```
 
-Output (the number of ways, then each way of 6, false, and of 7, true):
+Output (the number of ways, then each way of 6, False, and of 7, True):
 
 ```text
 16
-[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
-[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+[False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False]
+[True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True]
 ```
 
 ## A bit vector: the sieve
@@ -871,7 +871,7 @@ my
     [j | j <- [0 .. N], bittest(V, j)]
   }
 );
-say(sieve(100));
+.say(sieve(100));
 ```
 
 Output:
@@ -898,7 +898,7 @@ my
   , n
   )
 );
-for(i= 1, 100, say(fizzbuzz(i)));
+for(i= 1, 100, .say(fizzbuzz(i)));
 0;
 ```
 
@@ -929,16 +929,16 @@ FizzBuzz
 /* Rosetta Code: Sieve of Eratosthenes */
 my
 ( primes(n)=
-  { mut my(s= [true] ~* (n + 1), p= 2);
+  { mut my(s= [True] ~* (n + 1), p= 2);
     while
     ( p * p <= n
-    , if(s[p], for(m <- [p * p .. n; p], s[m]= false));
+    , if(s[p], for(m <- [p * p .. n; p], s[m]= False));
       p+= 1
     );
     [k | k <- [2..n], s[k]]
   }
 );
-say(primes(100));
+.say(primes(100));
 ```
 
 Output:
@@ -952,8 +952,8 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Greatest common divisor */
-my(gcd(a, b)= if(0 == b, a, __SELF__(b, a % b)));
-say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
+my(gcd(a, b)= if(0 == b, a, .self(b, a % b)));
+.say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
 ```
 
 Output:
@@ -972,13 +972,13 @@ my
   if
   ( 0 == n
   , [0, 1]
-  , my([a, b]= __SELF__(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
+  , my([a, b]= .self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
     if(0 != n % 2, [d, c + d], [c, d])
   )
 , fib(n)= fib2(n)[0]
 );
-say([fib(n) | n <- [0..20]]);
-say(fib(100));
+.say([fib(n) | n <- [0..20]]);
+.say(fib(100));
 ```
 
 Output:
@@ -995,7 +995,7 @@ Output:
 /* Rosetta Code: Hailstone sequence */
 my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
-, hailstone(n)= if(1 == n, [1], [n] ~ __SELF__(step(n)))
+, hailstone(n)= if(1 == n, [1], [n] ~ .self(step(n)))
 , hlen(n)=
   { mut my(m= n, k= 1);
     while(1 != m, m= step(m); k+= 1);
@@ -1008,8 +1008,8 @@ my
   }
 , h= hailstone(27)
 );
-say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
-say(longest(703));
+.say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
+.say(longest(703));
 ```
 
 Output:
@@ -1025,8 +1025,8 @@ Output:
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
 my(reverse(s)= fold((r, c) -> c ~ r, "", str.to_characters(s)));
-say(reverse("asdf"));
-say(reverse("møøse"));
+.say(reverse("asdf"));
+.say(reverse("møøse"));
 ```
 
 Output:
@@ -1044,7 +1044,7 @@ Its standard input is `rosetta/in/A+B.in`.
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-say(sum(numbers(read_line())));
+.say(sum(numbers(.read_line())));
 ```
 
 Input:

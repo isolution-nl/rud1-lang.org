@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>rud1: Good, better, best</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
 <link rel="stylesheet" href="site.css" />
 </head>
@@ -556,10 +561,10 @@ captures the values of the names it uses, not the names.</p>
 <p>A program is checked as a whole before its first step. An undeclared name, a name declared
 twice in one <code>my(…)</code>, and a call of a known function with a wrong count or a wrong argument
 name are compile errors: nothing has run.</p>
-<pre class="text"><code>[rud1] say(&quot;start&quot;); say(total)  \\&gt; 1:19 error undeclared &#39;total&#39;
+<pre class="text"><code>[rud1] .say(&quot;start&quot;); .say(total)  \\&gt; 1:19 error undeclared &#39;total&#39;
 [rud1] my(a= 1, a= 2); a  \\&gt; 1:1 error duplicate declaration &#39;a&#39;
 [rud1] my(g(a, b)= a - b); g(1, c: 3)  \\&gt; 1:21 error call of &#39;g&#39;: no parameter &#39;c&#39;</code></pre>
-<p><code>python3.12 -c 'print("start"); print(total)'</code> prints <code>start</code>, then
+<p><code>python3.12 -c '.print("start"); .print(total)'</code> prints <code>start</code>, then
 <code>NameError: name 'total' is not defined</code>.</p>
 <p>A callee is known when it is an immutable name bound to a function. Through a <code>mut</code> name or
 a parameter the same rule is checked when the call runs, and a break of it is an <code>error</code>.</p>
@@ -572,7 +577,7 @@ exact rational. Nothing overflows in silence or becomes a float by itself.</p>
 <pre class="text"><code>[rud1] 2^64 + 1  \\&gt; 18446744073709551617
 [rud1] 1/3 + 1/6  \\&gt; 1/2
 [rud1] [7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]  \\&gt; [7/2,1/8,3/2,3]</code></pre>
-<p><code>perl -e 'print 2**64 + 1'</code> gives <code>1.84467440737096e+19</code>; <code>python3.12 -c 'print(1/3 + 1/6)'</code>
+<p><code>perl -e 'print 2**64 + 1'</code> gives <code>1.84467440737096e+19</code>; <code>python3.12 -c '.print(1/3 + 1/6)'</code>
 gives <code>0.5</code>; <code>echo '1/3 + 1/6' | gp -q</code> gives <code>1/2</code>. In Julia <code>1//3 + 1//6</code> is <code>1//2</code>,
 but <code>typemax(Int) + 1</code> is <code>-9223372036854775808</code>; Haskell's <code>2^70</code> and Raku's <code>2**70</code>
 are exact.</p>
@@ -592,7 +597,7 @@ end", while a literal negative position is.</p>
 <pre class="text"><code>[rud1] +2 - 3  \\&gt; -1
 [rud1] my(a= 3, b= 5); abs(+a - b)  \\&gt; 2
 [rud1] my(v= [10, 20, 30], i= 0); [v[-1], guard(v[i - 1], &quot;none&quot;)]  \\&gt; [30,&quot;none&quot;]</code></pre>
-<p><code>python3.12 -c 'print([10, 20, 30][0 - 1])'</code> prints <code>30</code>. Rust's <code>3 - 5</code> of two <code>u32</code>s
+<p><code>python3.12 -c '.print([10, 20, 30][0 - 1])'</code> prints <code>30</code>. Rust's <code>3 - 5</code> of two <code>u32</code>s
 panics in a debug build (“attempt to subtract with overflow'') and gives <code>4294967294</code> in a
 release build, as C++ does.</p>
 <p>Reason (history, generation 11): the author reasons from full types, <code>nat 3 - nat 5</code> "will
@@ -604,7 +609,7 @@ prefix <code>+</code> are built, and so is a <code>sint</code> context from a de
 <p><code>//</code> is the whole quotient, <code>%</code> the remainder; the remainder is never negative, and
 <code>a == b*(a // b) + a % b</code> holds. <code>/</code> is the exact division.</p>
 <pre class="text"><code>[rud1] [7 // -2, 7 % -2, -7 // 2, -7 % 2]  \\&gt; [-3,1,-4,1]</code></pre>
-<p>For the first two: <code>python3.12 -c 'print(7 // -2, 7 % -2)'</code> gives <code>-4 -1</code>;
+<p>For the first two: <code>python3.12 -c '.print(7 // -2, 7 % -2)'</code> gives <code>-4 -1</code>;
 <code>perl -e 'print int(7 / -2), " ", 7 % -2'</code> gives <code>-3 -1</code>; <code>echo '[7 \ -2, 7 % -2]' | gp -q</code>
 gives <code>[-3, 1]</code>. Rust and Java give <code>-3 1</code> (truncation); Rust's <code>div_euclid</code> and
 <code>rem_euclid</code> are Euclidean. Raku's <code>7 div -2</code> and Lua's <code>7 // -2</code> give <code>-4</code>.</p>
@@ -621,45 +626,45 @@ of any size; <code>0_177</code>, octal up to then, is an error that names <code>
 [rud1] 0x1F  \\&gt; 1:1 error malformed number &#39;0x1F&#39;: a number in a base is \x{1F}</code></pre>
 <p>Reason: the readings elsewhere
 disagree. <code>perl -e 'print 0177, " ", "0177" + 0'</code> gives <code>127 177</code>;
-<code>python3.12 -c 'print(0177)'</code> is a <code>SyntaxError</code> ("leading zeros in decimal integer literals
+<code>python3.12 -c '.print(0177)'</code> is a <code>SyntaxError</code> ("leading zeros in decimal integer literals
 are not permitted"); <code>echo '0177' | gp -q</code> gives <code>177</code>; Java gives <code>127</code>, Rust <code>177</code>, Raku <code>177</code> with a
 warning. The braces make every number in a base findable by a search (the author: "Most coders love
 grep-ability."). Status: built.</p>
 <h2 id="9-a-strict-bool">9. A strict <code>bool</code></h2>
-<p><code>true</code> and <code>false</code> are values of a type of their own, shown as <code>1</code> and <code>0</code>. A <code>bool</code> is no
+<p><code>True</code> and <code>False</code> are values of a type of their own, shown as <code>1</code> and <code>0</code>. A <code>bool</code> is no
 number: arithmetic on it is an <code>error</code>, <code>uint(b)</code> is 0 or 1, and a count of the elements that
-pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0 or 1 under <code>==</code>, <code>!=</code> and
-<code>===</code> (<code>true == 1</code>, A45.4), but not ordered (<code>true &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[true]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
-<code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(true, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
+pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0 or 1 under <code>==</code> and
+<code>!=</code> (<code>True == 1</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
+<code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(True, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
 are not false (decision 521).</p>
-<pre class="text"><code>[rud1] [uint(true) + uint(true), #[x | x &lt;- [1, 5, 7], x &gt; 3]]  \\&gt; [2,2]
-[rud1] true &lt; 2  \\&gt; we exited &lt;error(&quot;true &lt; 2: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)&quot;)&gt; at 1:1
-[rud1] [10, 20][uint(true)]  \\&gt; 20</code></pre>
-<p><code>python3.12 -c 'print(True == 1, [10, 20][True])'</code> prints <code>True 20</code>; Rust and Java refuse
-<code>true + true</code> when compiled.</p>
+<pre class="text"><code>[rud1] [uint(True) + uint(True), #[x | x &lt;- [1, 5, 7], x &gt; 3]]  \\&gt; [2,2]
+[rud1] True &lt; 2  \\&gt; we exited &lt;error(&quot;True &lt; 2: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)&quot;)&gt; at 1:1
+[rud1] [10, 20][uint(True)]  \\&gt; 20</code></pre>
+<p><code>python3.12 -c '.print(True == 1, [10, 20][True])'</code> prints <code>True 20</code>; Rust and Java refuse
+<code>True + True</code> when compiled.</p>
 <p>Reason (the author, generation 29): "Built-ins should be strict where feasible"; a user's
 type may allow more. Status: built.</p>
 <h2 id="10--compares-values--asks-for-the-same-kind-too">10. <code>==</code> compares values, <code>===</code> asks whether they are the same</h2>
 <p><code>==</code> promotes numbers as arithmetic does and ignores the names of a list's fields. <code>===</code>
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>.</p>
-<pre class="text"><code>[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\&gt; [1,1,1,1]
-[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\&gt; [1,0]
+<pre class="text"><code>[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\&gt; [True,True,True,True]
+[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\&gt; [True,False]
 [rud1] &quot;1&quot; == 1  \\&gt; we exited &lt;error(&quot;\&quot;1\&quot; == 1: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)&quot;)&gt; at 1:1
-[rud1] &quot;1&quot; === 1  \\&gt; 0</code></pre>
+[rud1] &quot;1&quot; === 1  \\&gt; False</code></pre>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and
 <code>0.1 == 1/10</code> would disagree. On the <code>error</code> (generation 29): "let's not allow <code>==</code> between
 differently typed values, unless they are really of the exact same family". Status: built.
-A float and a rational of one value are the same number, so <code>0.1 === 1/10</code> is 1 (the prototype
+A float and a rational of one value are the same number, so <code>0.1 === 1/10</code> is <code>True</code> (the prototype
 keeps <code>0.1</code> exact, section 5).</p>
 <h2 id="11-comparisons-chain-in-one-direction">11. Comparisons chain, in one direction</h2>
 <p><code>a &lt; b &lt;= c</code> means <code>a &lt; b</code> and <code>b &lt;= c</code>, with <code>b</code> evaluated once. A chain mixes <code>&lt;</code>, <code>&lt;=</code>,
 <code>==</code> or <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, never both directions; <code>!=</code>, <code>!==</code> and <code>&lt;=&gt;</code> do not chain.</p>
-<pre class="text"><code>[rud1] [1 &lt; 2 &lt; 3, 3 &gt; 2 &gt; 1, 1 &lt;= 1 &lt; 2]  \\&gt; [1,1,1]
+<pre class="text"><code>[rud1] [1 &lt; 2 &lt; 3, 3 &gt; 2 &gt; 1, 1 &lt;= 1 &lt; 2]  \\&gt; [True,True,True]
 [rud1] 1 &lt; 3 &gt; 2  \\&gt; 1:7 error comparison chain mixes &#39;&lt;&#39; and &#39;&gt;&#39;
 [rud1] 1 &lt; 2 != 3  \\&gt; 1:7 error &#39;!=&#39; doesn&#39;t chain</code></pre>
 <p><code>echo '3 &gt; 2 &gt; 1' | gp -q</code> gives <code>0</code> (the result of <code>3 &gt; 2</code> against 1);
-<code>python3.12 -c 'print(1 &lt; 3 &gt; 2)'</code> prints <code>True</code>; Perl chains since 5.32, also
+<code>python3.12 -c '.print(1 &lt; 3 &gt; 2)'</code> prints <code>True</code>; Perl chains since 5.32, also
 in both directions: <code>perl -e 'print 1 &lt; 3 &gt; 2'</code> prints <code>1</code>. C++ compares a <code>bool</code>
 with the third operand, and clang 21 refuses <code>3 &gt; 2 &gt; 1</code> by default (<code>-Wparentheses</code>);
 rustc refuses a chain (“comparison operators cannot be chained''), javac a <code>boolean</code> against a
@@ -676,19 +681,19 @@ my
 ( half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))
 , twice_half(n)= 2 * half(n)
 );
-say(guard(twice_half(7), -1));
+.say(guard(twice_half(7), -1));
 my(r= max([]));
-say(is_defined(r));
+.say(is_defined(r));
 twice_half(7);
-say(&quot;not reached&quot;)</code></pre>
+.say(&quot;not reached&quot;)</code></pre>
 <p>Output:</p>
 <pre class="text"><code>-1
-0
+False
 we exited &lt;error(&quot;odd&quot;)&gt; at 2:35
   in (half at 3:22, twice_half at 8:1)</code></pre>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
-full disk as the case (<code>write(f, d); say("saved")</code> must not say "saved"). "It is exception
+full disk as the case (<code>.write(f, d); .say("saved")</code> must not say "saved"). "It is exception
 behaviour done with values: no new mechanism, <code>guard</code> is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: <code>state(x)</code>,
 <code>origin(x)</code>, a handler that is a function receiving the failure. A run-time error of an
@@ -711,7 +716,7 @@ as an index; a stepped range stands alone in its brackets.</p>
 <pre class="text"><code>[rud1] [[1..4], [4..1], [1, 3..5, 9]]  \\&gt; [[1,2,3,4],[],[1,3,4,5,9]]
 [rud1] [[1..9;2], [10..1;-3]]  \\&gt; [[1,3,5,7,9],[10,7,4,1]]
 [rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\&gt; [[20,30,40],[50,30,10]]</code></pre>
-<p><code>python3.12 -c 'print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
+<p><code>python3.12 -c '.print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
 <p>Reason: the step mimics gp's <code>forstep</code>; the older spelling with a second element
 (<code>[7, 5..0]</code>) went because it "is just ugly, is much harder to explain" (the author,
 generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</code>). Status: built
@@ -761,19 +766,19 @@ my(f(a, v[...], z= 0)= [a, v, z]);
 there is no options bag. Status: built. Decided, not built: binding by type (<code>sort(cmp, L)</code>
 accepted with a warning that names the order).</p>
 <h2 id="19-defer">19. <code>defer</code></h2>
-<p><code>defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
+<p><code>.defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
 block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
 <pre class="text"><code>[rud1]
-{ defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></pre>
+{ .defer(.say(&quot;closed&quot;)); .say(&quot;work&quot;); 5 }</code></pre>
 <p>Output:</p>
 <pre class="text"><code>work
 closed
 5</code></pre>
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
-<pre class="text"><code>[rud1] my(log(r)= say(&quot;result &quot;, r)); { defer(log); 5 }  \\&gt; result 5, then 5
-[rud1] { defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
+<pre class="text"><code>[rud1] my(log(r)= .say(&quot;result &quot;, r)); { .defer(log); 5 }  \\&gt; result 5, then 5
+[rud1] { .defer((r) -&gt; .say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built. <code>amend(f)</code>, a defer that replaces the block's result, is
 proposed.</p>
@@ -781,9 +786,9 @@ proposed.</p>
 <p>The names of the language are full words, taken from the standards where they have them
 (the Unicode Standard's toUppercase is <code>str.to_uppercase</code>). A function that makes a text
 has <code>str.</code> in front; <code>to_</code> marks a new value, <code>is_</code> a question.</p>
-<pre class="text"><code>[rud1] [str.to_uppercase(&quot;abc&quot;), is_defined(max([]))]  \\&gt; [&quot;ABC&quot;,0]
+<pre class="text"><code>[rud1] [str.to_uppercase(&quot;abc&quot;), is_defined(max([]))]  \\&gt; [&quot;ABC&quot;,False]
 [rud1] str.uc(&quot;abc&quot;)  \\&gt; 1:1 error no function &#39;str.uc&#39;
-[rud1] alias {isdef: is_defined}; isdef(max([]))  \\&gt; 0</code></pre>
+[rud1] alias {isdef: is_defined}; isdef(max([]))  \\&gt; False</code></pre>
 <p>Reason (the author, generation 18): "The long names are the main names, the ones that the
 compiler will put in a normalized transformation of a script"; "<code>str.to_uppercase</code> does
 send the message more, that it doesn't change in-place"; "shortnames leave the <code>core</code>, so
@@ -805,7 +810,7 @@ itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</co
 
 [rud1] &quot;abc&quot; + &quot;def&quot;  \\&gt; we exited &lt;error(&quot;\&quot;abc\&quot; + \&quot;def\&quot;: no &#39;+&#39; for a str and a str&quot;)&gt; at 1:1</code></pre>
 <p><code>perl -e 'print length("hé")'</code> and <code>echo '#"hé"' | gp -q</code> give <code>3</code>;
-<code>python3.12 -c 'print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
+<code>python3.12 -c '.print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
 <code>.chars().count()</code> <code>2</code>, <code>s[0]</code> is a compile error, and a slice counts bytes: <code>&amp;s[0..3]</code> of
 <code>"héllo"</code> is <code>hé</code>, <code>&amp;s[1..2]</code> panics inside the <code>é</code>; Python's <code>"héllo"[1:3]</code> is <code>él</code>; Java's <code>length()</code> counts UTF-16
 units, 2 for one code point above FFFF.</p>
@@ -819,7 +824,7 @@ Standard (data of Unicode 18.0.0): a result can be longer than its input, and lo
 follows Final_Sigma. No language or locale setting changes a result.</p>
 <pre class="text"><code>[rud1] [str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ΟΔΟΣ&quot;)]  \\&gt; [&quot;STRASSE&quot;,&quot;οδος&quot;]</code></pre>
 <p><code>perl -CS -Mutf8 -e 'print lc("ΟΔΟΣ")'</code> gives <code>οδοσ</code>;
-<code>python3.12 -c 'print("ΟΔΟΣ".lower())'</code> gives <code>οδος</code>. Rust's <code>to_lowercase</code> gives
+<code>python3.12 -c '.print("ΟΔΟΣ".lower())'</code> gives <code>οδος</code>. Rust's <code>to_lowercase</code> gives
 <code>σας</code> for <code>ΣΑΣ</code>, and Java's too with <code>Locale.ROOT</code>; Java's result depends on the locale
 (<code>"I"</code> lowercases to <code>ı</code> in Turkish).</p>
 <p>Reason (history, generation 18): a simple uppercase leaves <code>straße</code> as <code>STRAßE</code>, "so a
@@ -845,11 +850,11 @@ byte elsewhere, so it is refused. Status: built.</p>
 substituted. <code>read_line()</code> gives the text up to and including the next LF, <code>undef</code> at the
 end of input, and an <code>error</code> for a piece that is not well-formed UTF-8.</p>
 <pre class="text"><code>[rud1]
-my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]</code></pre>
+my(a= .read_line(), b= .read_line(), c= .read_line()); [a, b, is_defined(c)]</code></pre>
 <p>Run as <code>printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
-<pre class="text"><code>[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,0]</code></pre>
+<pre class="text"><code>[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,False]</code></pre>
 <p>With the bytes <code>quit</code> CR LF in a file <code>f.txt</code>,
-<code>python3.12 -c 'print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
+<code>python3.12 -c '.print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
 <p>Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
 CRLF and NEL alike on input. Status: the principle is decided; <code>read_line()</code> on standard
@@ -952,7 +957,7 @@ binding module removes it by declared rules, for libpari by the type of a result
 predicate over the call (gp's <code>ispseudoprime(x, {flag})</code>: a 0 is exact, a 1 stays <code>apx</code>).
 C++, Java, Perl, Python and gp say nothing. Status: decided (generation 53, U4).</p>
 <h2 id="34-pending">34. <code>async</code> is dataflow: <code>pending</code></h2>
-<p><code>async(e)</code> gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
+<p><code>.async(e)</code> gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
 <code>pending</code>, and the program waits only at <code>await</code>, at a read or a write, and at a condition.
 async/await asks for an <code>await</code> at
 each use. Status: decided.</p>
@@ -991,7 +996,7 @@ to the coder. Status: built but <code>parfor</code>: <code>parapply</code>, <cod
 (<code>parsum([1, 2, 3])</code> is 6); <code>parfor</code>, <code>async</code> and <code>await</code> are not built.</p>
 <h2 id="40-a-module-is-a-value">40. A module is a value</h2>
 <p><code>use</code> runs when the program is compiled and gives the module, a list of named fields; a
-module that ends undefined or <code>false</code> is refused, Perl's rule without its truthiness. A module
+module that ends undefined or <code>False</code> is refused, Perl's rule without its truthiness. A module
 can't reach <code>__MAIN__</code>; there is no <code>our</code>, no <code>local</code>, no <code>CORE::GLOBAL</code>.
 <code>CORE.say</code> is the language's <code>say</code>, as Perl's <code>CORE::say</code>. Python's modules are objects
 that any code can change. Status: decided; the startup module is built, <code>__CORE__</code> is proposed and its spelling open

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.13" />
+  <meta name="generator" content="pandoc 3.14" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>rud1: Introduction</title>
   <style>
@@ -35,27 +35,6 @@
       }
       h1 {
         font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
       }
     }
     p {
@@ -163,6 +142,12 @@
       text-decoration: none;
     }
     span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
     div.columns{display: flex; gap: 1.5em;}
     div.column{flex: auto;}
     @media screen {
@@ -179,7 +164,27 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-  </style>
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
 <link rel="stylesheet" href="site.css" />
 </head>
@@ -321,7 +326,7 @@ where a part goes: <strong>in</strong> the first Trudi, <strong>later</strong> a
 one, and that value is shown after the program's output, unless the source ends in <code>;</code>.
 <code>say</code> writes its arguments and a newline, and its value is its last argument:</p>
 <pre class="text"><code>[rud1]
-say(&quot;hello&quot;)</code></pre>
+.say(&quot;hello&quot;)</code></pre>
 <p>Output:</p>
 <pre class="text"><code>hello
 &quot;hello&quot;</code></pre>
@@ -333,7 +338,7 @@ after gp; built, with plain lines); the sessions here leave the numbers out.</p>
 <pre class="text"><code>? 2 + 3 * 4
 &gt; 14
 
-? say(&quot;hello&quot;);</code></pre>
+? .say(&quot;hello&quot;);</code></pre>
 <p><code>\\</code> starts a comment that runs to the end of the line; the main form of a comment is
 <code>/* … */</code>. White space and line ends carry no meaning.</p>
 <h2 id="numbers">Numbers</h2>
@@ -371,7 +376,7 @@ and tightened there as far as it goes.</p>
 &gt; [2.50000000000000,3.50000000000000,1000.00000000000,1000,1/500]
 
 ? [0.25 + 0.5 == 0.75, 1/10 + 2/10 == 3/10]
-&gt; [1,1]</code></pre>
+&gt; [True,True]</code></pre>
 <pre class="text"><code>[rud1]
 0.1 + 0.2</code></pre>
 <p>Output:</p>
@@ -381,8 +386,8 @@ number and refuses two values it cannot compare (a number and a <code>str</code>
 values are the same, and gives <code>0</code> there. Comparisons chain. There is no <code>&amp;&amp;</code> and no
 <code>||</code>: <code>and</code> and <code>or</code> stop at the first argument that decides, and <code>!</code> is "not". A condition
 takes a <code>bool</code>: <code>if(0, 1, 2)</code> is a compile error, <code>if(0 != n, 1, 2)</code> the form.</p>
-<pre class="text"><code>? [1 == 1.0, 1 === &quot;1&quot;, 1 &lt; 2 &lt;= 2, 1 &lt;=&gt; 2, and(true, false), or(false, true), !false]
-&gt; [1,0,1,-1,0,1,1]</code></pre>
+<pre class="text"><code>? [1 == 1.0, 1 === &quot;1&quot;, 1 &lt; 2 &lt;= 2, 1 &lt;=&gt; 2, and(True, False), or(False, True), !False]
+&gt; [True,False,True,-1,False,True,True]</code></pre>
 <p>A number never becomes text by itself, nor text a number: <code>str(x)</code> writes a number,
 <code>uint.read(s)</code> and <code>sint.read(s)</code> read one, the whole text. A cast such as <code>uint(s)</code> goes
 element by element: over a <code>str</code> by cluster, each the number of its one code point (a
@@ -415,13 +420,13 @@ expression.</p>
 &gt; 7</code></pre>
 <h2 id="functions">Functions</h2>
 <p>A function is declared in <code>my(…)</code> as <code>name(parameters)= body</code>. A lambda is <code>x -&gt; body</code> or
-<code>(a, b) -&gt; body</code>, a value like any other. A function calls itself as <code>__SELF__(…)</code>, and the functions
+<code>(a, b) -&gt; body</code>, a value like any other. A function calls itself as <code>.self(…)</code>, and the functions
 of one <code>my(…)</code> call each other by name.</p>
 <pre class="text"><code>? my(sq(x)= x^2, cube= x -&gt; x^3, add= (a, b) -&gt; a + b);
 ? [sq(5), cube(2), add(1, 2)]
 &gt; [25,8,3]
 
-? my(fact(n)= if(n &lt; 2, 1, n * __SELF__(n - 1)));
+? my(fact(n)= if(n &lt; 2, 1, n * .self(n - 1)));
 ? fact(30)
 &gt; 265252859812191058636308480000000</code></pre>
 <p>A parameter can have a default, which sees the parameters before it. An empty argument
@@ -486,17 +491,17 @@ list. The counter is immutable in the body (<code>for(mut i= a, b, …)</code> m
   );
 ? k
 &gt; 111</code></pre>
-<p><code>leave()</code> ends the innermost loop or block, <code>leave(, v)</code> ends it with the value <code>v</code>,
-<code>leave(2)</code> ends two; <code>next()</code> goes to the next round.</p>
-<pre class="text"><code>? mut my(r= []); for(i= 1, 9, if(3 == i, next()); if(6 == i, leave()); r~= [i]); r
+<p><code>.leave()</code> ends the innermost loop or block, <code>.leave(, v)</code> ends it with the value <code>v</code>,
+<code>.leave(2)</code> ends two; <code>.next()</code> goes to the next round.</p>
+<pre class="text"><code>? mut my(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
 &gt; [1,2,4,5]</code></pre>
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
-<p>A loop has a value: that of its last round, or what <code>leave(, v)</code> gives it, and <code>undef</code> when
+<p>A loop has a value: that of its last round, or what <code>.leave(, v)</code> gives it, and <code>undef</code> when
 no round ran. A script that ends in a loop, or in an <code>if</code> without "else", can so end without
 a value, which is a failure ("Errors are states"). The compiler warns on every run:</p>
 <pre class="text"><code>[rud1]
-for(i= 1, 99, if(i^2 &gt; 200, leave(, i)))</code></pre>
+for(i= 1, 99, if(i^2 &gt; 200, .leave(, i)))</code></pre>
 <p>Output:</p>
 <pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39;, which can be undef (exit status 1): end it with &#39;0;&#39; [W0c95f2]
 15</code></pre>
@@ -551,10 +556,10 @@ length in characters as Unicode counts them (extended grapheme clusters: a flag 
 <code>é</code> with a combining accent is one), <code>s[i]</code> is one of them, and the comparisons follow Unicode's canonical equivalence: an
 <code>é</code> written as one code point or as <code>e</code> and a combining accent is equal under <code>==</code>.</p>
 <pre class="text"><code>? my(s= &quot;héllo&quot;); [#s, s ~ &quot; world&quot;, &quot;&quot; != s]
-&gt; [5,&quot;héllo world&quot;,1]
+&gt; [5,&quot;héllo world&quot;,True]
 
 ? [&quot;ab&quot; ~* 3, &quot;abc&quot; &lt; &quot;abd&quot;]
-&gt; [&quot;ababab&quot;,1]</code></pre>
+&gt; [&quot;ababab&quot;,True]</code></pre>
 <p>A string has no index. The functions on strings carry the type's name in front, the <code>str.</code>
 family:</p>
 <pre class="text"><code>? [str.split(&quot;a,b,c&quot;, &quot;,&quot;), str.join([&quot;a&quot;, &quot;b&quot;], &quot;-&quot;)]
@@ -594,14 +599,14 @@ comparison.</p>
 ? [str(b), #str(b), b ~ b&quot;!&quot;]
 &gt; [&quot;ét&quot;,2,b&quot;\x{c3}\x{a9}t!&quot;]</code></pre>
 <h2 id="printing">Printing</h2>
-<p><code>say(…)</code> writes the texts of its arguments without anything between them, then a newline;
-<code>print(…)</code> does the same without the newline. A string is written as it is, any other value
+<p><code>.say(…)</code> writes the texts of its arguments without anything between them, then a newline;
+<code>.print(…)</code> does the same without the newline. A string is written as it is, any other value
 as it is shown. Both give their last argument as their value.</p>
 <pre class="text"><code>[rud1]
 my(total= 3, parts= [1, 1/2, &quot;x&quot;]);
-print(&quot;total: &quot;);
-say(total, &quot; items, &quot;, parts);
-say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></pre>
+.print(&quot;total: &quot;);
+.say(total, &quot; items, &quot;, parts);
+.say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>total: 3 items, [1,1/2,&quot;x&quot;]
 half: 3/2, as a float: 1.50000000000000</code></pre>
@@ -633,7 +638,7 @@ is there, for the states below <code>error</code>; an <code>error</code> passes 
 &gt; [-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), &quot;an error&quot;)]
-&gt; [0,&quot;an error&quot;]</code></pre>
+&gt; [False,&quot;an error&quot;]</code></pre>
 <p>A program whose last value is not defined ends with the dying message on standard error,
 <code>we exited &lt;state&gt; at file:line:column</code>, with the calls that led there, and with exit status 1.
 Nothing is shown as a result. Otherwise the status is 0.</p>
@@ -642,9 +647,9 @@ my
 ( price(item)= if(&quot;tea&quot; == item, 3, error(&quot;no such item: &quot; ~ item))
 , total(items)= { mut my(t= 0); for(i &lt;- items, t+= price(i)); t }
 );
-say(total([&quot;tea&quot;, &quot;tea&quot;]));
-say(total([&quot;tea&quot;, &quot;milk&quot;]));
-say(&quot;not reached&quot;);</code></pre>
+.say(total([&quot;tea&quot;, &quot;tea&quot;]));
+.say(total([&quot;tea&quot;, &quot;milk&quot;]));
+.say(&quot;not reached&quot;);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>6
 we exited &lt;error(&quot;no such item: milk&quot;)&gt; at 030.rud:2:37
@@ -664,11 +669,11 @@ an overview of which object can carry which state and how each spreads.</p>
 itself. With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <pre class="text"><code>[rud1]
 my(numbers(s)= [sint.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-mut my(line= read_line());
+mut my(line= .read_line());
 while
 ( is_defined(line)
-, say(numbers(line), &quot; sum &quot;, sum(numbers(line)));
-  line= read_line()
+, .say(numbers(line), &quot; sum &quot;, sum(numbers(line)));
+  line= .read_line()
 );
 0;</code></pre>
 <p>Output:</p>
