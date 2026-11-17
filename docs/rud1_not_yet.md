@@ -101,7 +101,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `my(L= [10, 20, 30]); L[1..]` | open | `1:27 error unexpected punct ']'` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` | in |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` | in |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below | in |
-| `Map(["a", 42; "b", -1])` | open | `1:1 error undeclared 'Map'` | `my(m= [a: 42, b: -1]); m.a \\ 42` (a record: fixed names) | in |
+| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `mut my(m= [:]); m["a"]= 42; m["a"] \\ 42` | in |
 | `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` | in |
 | `sint(5/2)` | open | `1:6 error sint(5/2): a urat is not cast to a whole number, known when compiled [E074800]` (`sint(2.5)`: `the float 5/2 is not whole`; a whole float casts, `sint(2.0)` is 2, A21.12) | — | in |
 | `2^0.5` | open | `we exited <error("2 ^ 0.500000000000000: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — | in |

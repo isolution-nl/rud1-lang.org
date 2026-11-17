@@ -502,9 +502,9 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </tr>
 <tr>
 <td style="text-align: left;"><code>Map(["a", 42; "b", -1])</code></td>
-<td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'Map'</code></td>
-<td style="text-align: left;"><code>my(m= [a: 42, b: -1]); m.a \\ 42</code> (a record: fixed names)</td>
+<td style="text-align: left;">decided</td>
+<td style="text-align: left;"><code>1:1 error undeclared 'Map'</code>; no <code>Map</code> (A95.3, decision 670): a dictionary is a list by name</td>
+<td style="text-align: left;"><code>mut my(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
