@@ -98,8 +98,6 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `[1, 2] + [10, 20]` | decided | `we exited <error("[1, 2] + [10, 20]: no '+' for a list and a list")> at 1:1` | \(a\) below | in |
-| `[[1, 2], [3, 4]] * [[5, 6], [7, 8]]` | decided | `we exited <error("[[1, 2], [3, 4]] * [[5, 6], [7, 8]]: no '*' for a list and a list")> at 1:1` | \(b\) below | in |
 | `my(L= [10, 20, 30]); L[1..]` | open | `1:27 error unexpected punct ']'` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` | in |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` | in |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below | in |
@@ -112,21 +110,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ True` | in |
 | `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `we exited <error("\"2\" ^ 3: no '^' for a str and a uint")> at 1:33` (dispatch through the lexical scope) | `"2" ~* 3 \\ "222"` | in |
 
-- \(a\) `[rud1] my(a= [1, 2], b= [10, 20]); [a[i] + b[i] | i <- [0..#a-1]] \\ [11,22]`
 - \(c\) `[rud1] my(v= [10, 20, 30]); [v[i] | i <- [0..#v-1], 1 != i] \\ [10,30]`
-
-(b):
-
-```text
-[rud1]
-my
-( A= [[1, 2], [3, 4]]
-, B= [[5, 6], [7, 8]]
-, N= #B
-, P= #B[0]
-);
-[[sum([r[k] * B[k][j] | k <- [0..N-1]]) | j <- [0..P-1]] | r <- A]  \\> [[19,22],[43,50]]
-```
 
 The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` below 0).
 §8.1 of the spec gives rules for `inf`; its §11 lists the `inf` algebra as open.
