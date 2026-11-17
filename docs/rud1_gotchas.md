@@ -387,3 +387,7 @@ manual's.
     `n < -1` (Perl 5.44, Python 3.15, gp 2.19.0: with `n` at $`-5`$ true, run). In rud1 `<-`
     is one token, the arrow of a generator (`[x | x <- L]`), so `if(n<-1, …)` is the compile
     error `a generator 'x <- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n < -1'`. With the blank, `n < -1`, it is the comparison.
+68. **`v\2` is not gp's quotient.** In gp `\` is the Euclidean quotient (`[3,9,27]\2`
+    gives `[1, 4, 13]`, the user's run of gp). In rud1 a `\` after a value is the transpose
+    (A94.8), so `v\2` is the compile error `'\' after a value is the transpose; the quotient is '//': a // b`; but `v\-2` and `v\+2` compile, as `v` transposed minus 2: no
+    quotient. The quotient is `//`: `[3,9,27] // 2`.

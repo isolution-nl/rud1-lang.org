@@ -660,6 +660,10 @@ for what comes first): the last <code>END</code> met runs first.</li>
 <code>n &lt; -1</code> (Perl 5.44, Python 3.15, gp 2.19.0: with <code>n</code> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math> true, run). In rud1 <code>&lt;-</code>
 is one token, the arrow of a generator (<code>[x | x &lt;- L]</code>), so <code>if(n&lt;-1, …)</code> is the compile
 error <code>a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
+<li><strong><code>v\2</code> is not gp's quotient.</strong> In gp <code>\</code> is the Euclidean quotient (<code>[3,9,27]\2</code>
+gives <code>[1, 4, 13]</code>, the user's run of gp). In rud1 a <code>\</code> after a value is the transpose
+(A94.8), so <code>v\2</code> is the compile error <code>'\' after a value is the transpose; the quotient is '//': a // b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
+quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 </ol>
 </body>
 </html>
