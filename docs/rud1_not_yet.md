@@ -75,8 +75,8 @@ The check that `my(uint x= -1)` does not make, written out:
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `my(f(lazy v[...])= 1); f(1, 2)` | decided | `1:6 error not in the core yet: a lazy or sym rest parameter` | `my(f(v[...])= #v); f(1, 2) \\ 2` | in |
-| `my(f(sym v[...])= 1); f(1, 2)` | proposed | `1:6 error not in the core yet: a lazy or sym rest parameter` | — | in |
+| `my(f(lazy @v)= 1); f(1, 2)` | decided | `1:6 error not in the core yet: a lazy or sym rest parameter` | `my(f(@v)= #v); f(1, 2) \\ 2` | in |
+| `my(f(sym @v)= 1); f(1, 2)` | proposed | `1:6 error not in the core yet: a lazy or sym rest parameter` | — | in |
 | `my(f(lazy x= 1)= x); f()` | decided | `1:6 error not in the core yet: default on a lazy or sym parameter` | — | in |
 | `my(sq(x)= x^2); sq` | decided | `sq` (decided: `(x) -> x^2`) | — | in |
 | `x -> x^2` | decided | `(lam (params x) (pow x 2))` (the core term) | — | in |
@@ -325,8 +325,8 @@ Repaired in generation 31 (the other ten items of this list as it stood after th
 each with what it prints now:
 
 - Two spreads in one call are a compile error (spec §4a).\
-  `[rud1] my(f(a, b, c)= [a, b, c]); f([1][...], 0, [3][...])`\
-  `\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [L[...], M[...]]))`
+  `[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])`\
+  `\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))`
 - The same name twice in one destructuring declaration is a compile error (spec §4).\
   `[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'`
 - A template can be made of a `bytes` value (spec §5d: the way to names that are not

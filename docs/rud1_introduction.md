@@ -233,16 +233,16 @@ takes the default. An argument can be given by the parameter's name, `name: valu
 > ["[a[","<a<","[a>","[a)"]
 ```
 
-A rest parameter `v[...]` takes the arguments that are left, as a list; `L[...]` in a call
+A rest parameter `@v` takes the arguments that are left, as a list; `@L` in a call
 spreads a list over the arguments. A longer `my(…)` is laid out with leading commas, one
 item per line.
 
 ```text
 ? my
-  ( count(first, v[...])= [first, #v, v]
+  ( count(first, @v)= [first, #v, v]
   , L= [3, 4]
   );
-? [count(1), count(1, 2, L[...])]
+? [count(1), count(1, 2, @L)]
 > [[1,0,[]],[1,3,[2,3,4]]]
 ```
 

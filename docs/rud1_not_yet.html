@@ -353,14 +353,14 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>my(f(lazy v[...])= 1); f(1, 2)</code></td>
+<td style="text-align: left;"><code>my(f(lazy @v)= 1); f(1, 2)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:6 error not in the core yet: a lazy or sym rest parameter</code></td>
-<td style="text-align: left;"><code>my(f(v[...])= #v); f(1, 2) \\ 2</code></td>
+<td style="text-align: left;"><code>my(f(@v)= #v); f(1, 2) \\ 2</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f(sym v[...])= 1); f(1, 2)</code></td>
+<td style="text-align: left;"><code>my(f(sym @v)= 1); f(1, 2)</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:6 error not in the core yet: a lazy or sym rest parameter</code></td>
 <td style="text-align: left;">—</td>
@@ -1087,8 +1087,8 @@ destructuring assignment is a compile error (spec §2):<br />
 each with what it prints now:</p>
 <ul>
 <li>Two spreads in one call are a compile error (spec §4a).<br />
-<code>[rud1] my(f(a, b, c)= [a, b, c]); f([1][...], 0, [3][...])</code><br />
-<code>\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [L[...], M[...]]))</code></li>
+<code>[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])</code><br />
+<code>\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
 <li>The same name twice in one destructuring declaration is a compile error (spec §4).<br />
 <code>[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'</code></li>
 <li>A template can be made of a <code>bytes</code> value (spec §5d: the way to names that are not

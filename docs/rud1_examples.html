@@ -263,11 +263,11 @@ argument takes the default.</p>
 <pre class="text"><code>[rud1] my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]  \\&gt; [[1,5,6],[1,5,9]]
 [rud1] my(area(w, h= w)= w * h); [area(3), area(3, 4), area(h: 2, w: 5)]  \\&gt; [9,12,10]
 [rud1] my(f(a, b, c)= [a, b, c]); f(c: 9, a: 1, b: 5)  \\&gt; [1,5,9]</code></pre>
-<p><strong>Rest and spread.</strong> <code>v[...]</code> takes the remaining arguments as a list, <code>v[1...]</code> at least
-one; <code>L[...]</code> spreads a list over the parameters.</p>
-<pre class="text"><code>[rud1] my(f(a, v[...])= [a, v]); [f(1), f(1, 2, 3)]  \\&gt; [[1,[]],[1,[2,3]]]
-[rud1] my(mean(v[1...])= sum(v) / #v); mean(1, 2, 6)  \\&gt; 3
-[rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, L[...])  \\&gt; 7</code></pre>
+<p><strong>Rest and spread.</strong> <code>@v</code> takes the remaining arguments as a list, <code>@v[1...]</code> at least
+one; <code>@L</code> spreads a list over the parameters.</p>
+<pre class="text"><code>[rud1] my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]  \\&gt; [[1,[]],[1,[2,3]]]
+[rud1] my(mean(@v[1...])= sum(v) / #v); mean(1, 2, 6)  \\&gt; 3
+[rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, @L)  \\&gt; 7</code></pre>
 <p><strong>Operators as values.</strong> An operator between two <code>_</code> is a function.</p>
 <pre class="text"><code>[rud1] fold(_~_, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])  \\&gt; &quot;abc&quot;
 [rud1] [_&lt;=&gt;_(1, 2), _^_(2, 10)]  \\&gt; [-1,1024]</code></pre>

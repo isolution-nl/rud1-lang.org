@@ -755,12 +755,12 @@ argument is seldom meant so. Scala's <code>List(1, 2, 3).map(_ * 10)</code> give
 in every nesting, this one is short". Status: built. A policy switch on placeholders is
 proposed.</p>
 <h2 id="18-rest-parameters-spreads-named-arguments">18. Rest parameters, spreads, named arguments</h2>
-<p>One parameter, anywhere in the list, may collect the arguments the others leave: <code>v[...]</code>.
-An argument <code>L[...]</code> spreads a list into a call. Every parameter can be given by name
+<p>One parameter, anywhere in the list, may collect the arguments the others leave: <code>@v</code>.
+An argument <code>@L</code> spreads a list into a call. Every parameter can be given by name
 (<code>z: 9</code>); the names bind first, then the unnamed arguments fill what is left.</p>
 <pre class="text"><code>[rud1]
-my(f(a, v[...], z= 0)= [a, v, z]);
-[f(1), f(1, 2, 3), f(1, 2, z: 9), f([4, 5][...])]  \\&gt; [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]</code></pre>
+my(f(a, @v, z= 0)= [a, v, z]);
+[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]  \\&gt; [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]</code></pre>
 <p>The binding is resolved when the program is compiled, wherever the callee is known (section
 4). A rest takes unnamed arguments only, so a mistyped name is reported, never absorbed;
 there is no options bag. Status: built. Decided, not built: binding by type (<code>sort(cmp, L)</code>

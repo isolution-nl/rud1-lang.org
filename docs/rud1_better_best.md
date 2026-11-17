@@ -423,14 +423,14 @@ proposed.
 
 ## 18. Rest parameters, spreads, named arguments
 
-One parameter, anywhere in the list, may collect the arguments the others leave: `v[...]`.
-An argument `L[...]` spreads a list into a call. Every parameter can be given by name
+One parameter, anywhere in the list, may collect the arguments the others leave: `@v`.
+An argument `@L` spreads a list into a call. Every parameter can be given by name
 (`z: 9`); the names bind first, then the unnamed arguments fill what is left.
 
 ```text
 [rud1]
-my(f(a, v[...], z= 0)= [a, v, z]);
-[f(1), f(1, 2, 3), f(1, 2, z: 9), f([4, 5][...])]  \\> [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]
+my(f(a, @v, z= 0)= [a, v, z]);
+[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]  \\> [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]
 ```
 
 The binding is resolved when the program is compiled, wherever the callee is known (section

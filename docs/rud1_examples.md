@@ -118,13 +118,13 @@ argument takes the default.
 [rud1] my(f(a, b, c)= [a, b, c]); f(c: 9, a: 1, b: 5)  \\> [1,5,9]
 ```
 
-**Rest and spread.** `v[...]` takes the remaining arguments as a list, `v[1...]` at least
-one; `L[...]` spreads a list over the parameters.
+**Rest and spread.** `@v` takes the remaining arguments as a list, `@v[1...]` at least
+one; `@L` spreads a list over the parameters.
 
 ```text
-[rud1] my(f(a, v[...])= [a, v]); [f(1), f(1, 2, 3)]  \\> [[1,[]],[1,[2,3]]]
-[rud1] my(mean(v[1...])= sum(v) / #v); mean(1, 2, 6)  \\> 3
-[rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, L[...])  \\> 7
+[rud1] my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]  \\> [[1,[]],[1,[2,3]]]
+[rud1] my(mean(@v[1...])= sum(v) / #v); mean(1, 2, 6)  \\> 3
+[rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, @L)  \\> 7
 ```
 
 **Operators as values.** An operator between two `_` is a function.
