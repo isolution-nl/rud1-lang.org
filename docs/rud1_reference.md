@@ -417,6 +417,14 @@ the text of the values v0 by the format s0, as Perl's sprintf writes it
 
 A conversion not translated yet is an error that names it ("not yet").
 
+```
+? use("format");
+? format.sprintf("%5d|%-4s|", 42, "ab")
+> "   42|ab  |"
+? format.sprintf("%.3f %x %e", 2/3, 255, 12345)
+> "0.667 ff 1.234500e+04"
+```
+
 Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_unstar`](#format.fmt_unstar)
 
 <a id="max"></a>

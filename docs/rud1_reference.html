@@ -617,6 +617,11 @@ href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 it</p>
 <p>A conversion not translated yet is an error that names it ("not
 yet").</p>
+<pre><code>? use(&quot;format&quot;);
+? format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)
+&gt; &quot;   42|ab  |&quot;
+? format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)
+&gt; &quot;0.667 ff 1.234500e+04&quot;</code></pre>
 <p>Calls: <a href="#format.fmt_exact"><code>format.fmt_exact</code></a>,
 <a href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>,
 <a href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
