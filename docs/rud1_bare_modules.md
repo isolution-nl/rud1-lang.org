@@ -1,8 +1,8 @@
 # rud1: the bare modules
 
-The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_02")`, to the end of its block, or with `-p.bare.skip=bare_02` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
+The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
-## `bare_00`: the declaration and the program's end (A98.1)
+## `bare_000`: the declaration and the program's end (A98.1)
 
 The core has `__CORE__.my(…)`, with its chain (`__CORE__.my.mut(…)`, `__CORE__.my.sint(…)`, …), and `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
 
@@ -10,14 +10,14 @@ A scope's rules come from the core, from where they stand to the end of the bloc
 
 Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
 
-| With `bare_00` | Without |
+| With `bare_000` | Without |
 |---|---|
 | `my(x= 1)` | `__CORE__.my(x= 1)` |
 | `my.mut(i= 0)` | `__CORE__.my.mut(i= 0)` |
 | `my(.alias up= str.to_uppercase)` | `__CORE__.my(.alias up= str.to_uppercase)` |
 | `exit(n)` | `__CORE__.exit(n)` |
 
-## `bare_01`: the bare I/O on the standard handles (A105)
+## `bare_001`: the bare I/O on the standard handles (A105)
 
 The core has the standard handles' methods only: `stdout.say(…)`, `stdout.print(…)`, `stdout.write(s)`, `stdin.read()`, `stdin.read_line()`, and `stdout.flush()`, `stdout.buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
@@ -25,7 +25,7 @@ A leading dot names only what the lexical scope has (`.leave`, `.next`, `.return
 
 Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout.say("> ", @v))`.
 
-| With `bare_01` | Without |
+| With `bare_001` | Without |
 |---|---|
 | `say(a, b)` | `stdout.say(a, b)` |
 | `print(a, b)` | `stdout.print(a, b)` |
@@ -33,13 +33,13 @@ Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the 
 | `read()` | `stdin.read()` |
 | `read_line()` | `stdin.read_line()` |
 
-## `bare_02`: the bare control forms (A87.1, A87.6, A87.7, A105)
+## `bare_002`: the bare control forms (A87.1, A87.6, A87.7, A105)
 
 The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
 Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b].for(s))`.
 
-| With `bare_02` | Without |
+| With `bare_002` | Without |
 |---|---|
 | `if(c, a, b)` | `c.if(a, b)` |
 | `if(c1, a, c2, b, e)` | `c1.if(a, c2, b, e)` (flat, as `elsif`; AQ) |

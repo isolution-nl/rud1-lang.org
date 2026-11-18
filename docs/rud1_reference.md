@@ -4,9 +4,9 @@ Every function of the library with a doc comment, made from the doc comments the
 
 ## By area
 
-- **bare_00**: [`bare_00`](#bare_00)
-- **bare_01**: [`bare_01`](#bare_01)
-- **bare_02**: [`bare_02`](#bare_02)
+- **bare_000**: [`bare_000`](#bare_000)
+- **bare_001**: [`bare_001`](#bare_001)
+- **bare_002**: [`bare_002`](#bare_002)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
@@ -28,8 +28,8 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 
 a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
 
-<a id="bare_00"></a>
-### `bare_00` (bare_00)
+<a id="bare_000"></a>
+### `bare_000` (bare_000)
 
 the declaration and the program's end (A98.1)
 
@@ -44,8 +44,8 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
 - my(.alias up= str.to\_uppercase) → \_\_CORE\_\_.my(.alias up= str.to\_uppercase)
 - exit(n) → \_\_CORE\_\_.exit(n)
 
-<a id="bare_01"></a>
-### `bare_01` (bare_01)
+<a id="bare_001"></a>
+### `bare_001` (bare_001)
 
 the bare I/O on the standard handles (A105)
 
@@ -61,8 +61,8 @@ Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the 
 - read() → stdin.read()
 - read\_line() → stdin.read\_line()
 
-<a id="bare_02"></a>
-### `bare_02` (bare_02)
+<a id="bare_002"></a>
+### `bare_002` (bare_002)
 
 the bare control forms (A87.1, A87.6, A87.7, A105)
 

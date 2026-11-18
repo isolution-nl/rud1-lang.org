@@ -196,12 +196,12 @@ comments themselves (the REPL shows the same: <code>?NAME</code>,
 checked.</p>
 <h2 id="by-area">By area</h2>
 <ul>
-<li><strong>bare_00</strong>: <a
-href="#bare_00"><code>bare_00</code></a></li>
-<li><strong>bare_01</strong>: <a
-href="#bare_01"><code>bare_01</code></a></li>
-<li><strong>bare_02</strong>: <a
-href="#bare_02"><code>bare_02</code></a></li>
+<li><strong>bare_000</strong>: <a
+href="#bare_000"><code>bare_000</code></a></li>
+<li><strong>bare_001</strong>: <a
+href="#bare_001"><code>bare_001</code></a></li>
+<li><strong>bare_002</strong>: <a
+href="#bare_002"><code>bare_002</code></a></li>
 <li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -277,8 +277,8 @@ href="#exit_status"><code>exit_status</code></a></li>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
 L.await(), L.await("first_ok")</p>
-<p><a id="bare_00"></a></p>
-<h3 id="bare_00-bare_00"><code>bare_00</code> (bare_00)</h3>
+<p><a id="bare_000"></a></p>
+<h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
 <p>the declaration and the program's end (A98.1)</p>
 <p>The core has <code>__CORE__.my(…)</code>, with its chain
 (<code>__CORE__.my.mut(…)</code>, <code>__CORE__.my.sint(…)</code>, …),
@@ -308,8 +308,8 @@ to a site's <code>tidy</code> check outside the compiler (A98.2).</p>
 str.to_uppercase)</li>
 <li>exit(n) → __CORE__.exit(n)</li>
 </ul>
-<p><a id="bare_01"></a></p>
-<h3 id="bare_01-bare_01"><code>bare_01</code> (bare_01)</h3>
+<p><a id="bare_001"></a></p>
+<h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
 <p>the bare I/O on the standard handles (A105)</p>
 <p>The core has the standard handles' methods only:
 <code>stdout.say(…)</code>, <code>stdout.print(…)</code>,
@@ -334,8 +334,8 @@ still bind one of the names itself:
 <li>read() → stdin.read()</li>
 <li>read_line() → stdin.read_line()</li>
 </ul>
-<p><a id="bare_02"></a></p>
-<h3 id="bare_02-bare_02"><code>bare_02</code> (bare_02)</h3>
+<p><a id="bare_002"></a></p>
+<h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
 <p>the bare control forms (A87.1, A87.6, A87.7, A105)</p>
 <p>The core has the methods only; this module gives their bare
 spellings, each another way of writing its method, read by the compiler
