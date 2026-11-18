@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>rud1: Bare modules</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+<link rel="stylesheet" href="site.css" />
+</head>
+<body>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
+<p>The language's core has the method forms and the
+<code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
+own, give the short spellings over them. Each is loaded by default, so
+every other document is written with them; a program skips one with
+<code>no("bare_02")</code>, to the end of its block, or with
+<code>-p.bare.skip=bare_02</code> for its source. Trudi loads every one.
+Each table shows a form with the module and without it. Made from the
+modules' doc comments.</p>
+<h2
+id="bare_00-the-declaration-and-the-programs-end-a981"><code>bare_00</code>:
+the declaration and the program's end (A98.1)</h2>
+<p>The core has <code>__CORE__.my(…)</code>, with its chain
+(<code>__CORE__.my.mut(…)</code>, <code>__CORE__.my.sint(…)</code>, …),
+and <code>__CORE__.exit(n)</code>; this module gives their short
+spellings, <code>my(…)</code> and <code>exit(n)</code>. <code>my</code>
+stays a reserved word, one fixed meaning.</p>
+<p>A scope's rules come from the core, from where they stand to the end
+of the block and in the blocks inside it, tightened only
+(<code>mut= True</code> below a <code>False</code> is a compile error):
+<code>__CORE__.my.words(mut= False)</code> forbids a word of a binding
+(<code>mut</code>, <code>once</code>, <code>alias</code>), the error
+"'.mut' is forbidden in this scope"; <code>mut= False</code> forbids
+<code>.once</code> too, a <code>.once</code> being a change, so a scope
+without <code>mut</code> is pure.
+<code>__CORE__.exit.allowed(False)</code> refuses the program's end
+there: an <code>exit(n)</code> written in the scope gives the error
+"exit is refused in this scope" back instead, as a library's scope
+wants. rud1's own startup and modules are not bound by a program's
+rules. Naming rules (a prefix, a case per kind of name) are style, left
+to a site's <code>tidy</code> check outside the compiler (A98.2).</p>
+<p>Skipped, <code>my(x= 1)</code> gives "undeclared 'my'",
+<code>exit(1)</code> "undeclared 'exit'".</p>
+<table>
+<thead>
+<tr>
+<th>With <code>bare_00</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>my(x= 1)</code></td>
+<td><code>__CORE__.my(x= 1)</code></td>
+</tr>
+<tr>
+<td><code>my.mut(i= 0)</code></td>
+<td><code>__CORE__.my.mut(i= 0)</code></td>
+</tr>
+<tr>
+<td><code>my(.alias up= str.to_uppercase)</code></td>
+<td><code>__CORE__.my(.alias up= str.to_uppercase)</code></td>
+</tr>
+<tr>
+<td><code>exit(n)</code></td>
+<td><code>__CORE__.exit(n)</code></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="bare_01-the-bare-io-on-the-standard-handles-a105"><code>bare_01</code>:
+the bare I/O on the standard handles (A105)</h2>
+<p>The core has the standard handles' methods only:
+<code>stdout.say(…)</code>, <code>stdout.print(…)</code>,
+<code>stdout.write(s)</code>, <code>stdin.read()</code>,
+<code>stdin.read_line()</code>, and <code>stdout.flush()</code>,
+<code>stdout.buffer(m)</code>; this module gives the bare spellings,
+each another way of writing its method. Inside a DEBUG block
+<code>say</code> and <code>print</code> are the debug handle's
+(A76.2).</p>
+<p>A leading dot names only what the lexical scope has
+(<code>.leave</code>, <code>.next</code>, <code>.return</code>,
+<code>.defer</code>, <code>.self</code>, <code>.doc</code>,
+<code>.timeout</code>, <code>.now</code>, …): <code>.say(…)</code> is no
+handle's method, the error "'.say(…)': no handle outward has 'say'".</p>
+<p>Skipped, <code>say(1)</code> gives "undeclared 'say'"; a program may
+still bind one of the names itself:
+<code>my(say(@v)= stdout.say("&gt; ", @v))</code>.</p>
+<table>
+<thead>
+<tr>
+<th>With <code>bare_01</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>say(a, b)</code></td>
+<td><code>stdout.say(a, b)</code></td>
+</tr>
+<tr>
+<td><code>print(a, b)</code></td>
+<td><code>stdout.print(a, b)</code></td>
+</tr>
+<tr>
+<td><code>write(s)</code></td>
+<td><code>stdout.write(s)</code></td>
+</tr>
+<tr>
+<td><code>read()</code></td>
+<td><code>stdin.read()</code></td>
+</tr>
+<tr>
+<td><code>read_line()</code></td>
+<td><code>stdin.read_line()</code></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="bare_02-the-bare-control-forms-a871-a876-a877-a105"><code>bare_02</code>:
+the bare control forms (A87.1, A87.6, A87.7, A105)</h2>
+<p>The core has the methods only; this module gives their bare
+spellings, each another way of writing its method, read by the compiler
+with the method's laziness (<code>and(a, b)</code> evaluates
+<code>b</code> only where <code>a</code> is True).</p>
+<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'"; a program
+may still bind one of the names itself:
+<code>my(for(a, b, s)= [a .. b].for(s))</code>.</p>
+<table>
+<thead>
+<tr>
+<th>With <code>bare_02</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if(c, a, b)</code></td>
+<td><code>c.if(a, b)</code></td>
+</tr>
+<tr>
+<td><code>if(c1, a, c2, b, e)</code></td>
+<td><code>c1.if(a, c2, b, e)</code> (flat, as <code>elsif</code>;
+AQ)</td>
+</tr>
+<tr>
+<td><code>while(c, s)</code></td>
+<td><code>{c}.while(s)</code></td>
+</tr>
+<tr>
+<td><code>until(c, s)</code></td>
+<td><code>{c}.until(s)</code></td>
+</tr>
+<tr>
+<td><code>for(x &lt;- L, s)</code></td>
+<td><code>L.for((x) -&gt; s)</code> (a lambda assigns no outer
+<code>mut</code>: a loop that does is a <code>{…}.while</code> or a
+fold)</td>
+</tr>
+<tr>
+<td><code>for(i= a, b, s)</code></td>
+<td><code>[a .. b].for((i) -&gt; s)</code></td>
+</tr>
+<tr>
+<td><code>and(a, b, c)</code></td>
+<td><code>a.and(b, c)</code> (short-circuit on the first)</td>
+</tr>
+<tr>
+<td><code>or(a, b, c)</code></td>
+<td><code>a.or(b, c)</code> (short-circuit on the first)</td>
+</tr>
+<tr>
+<td><code>not(a)</code></td>
+<td><code>a.not()</code> (or <code>!a</code>)</td>
+</tr>
+<tr>
+<td><code>xor(a, b)</code></td>
+<td><code>a.xor(b)</code></td>
+</tr>
+<tr>
+<td><code>guard(x, h)</code></td>
+<td><code>x.guard(h)</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
