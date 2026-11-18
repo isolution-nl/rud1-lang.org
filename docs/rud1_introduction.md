@@ -170,7 +170,7 @@ cluster of more is an `error`; `str.to_codepoints(s)` gives every code point).
 
 ## Names
 
-`my(…)` declares names. A name is immutable unless it is declared with `mut my(…)`; an
+`my(…)` declares names. A name is immutable unless it is declared with `my.mut(…)`; an
 assignment to an immutable name is refused when the program is compiled. The initializers
 run in order, so a later one sees the earlier names.
 
@@ -178,7 +178,7 @@ run in order, so a later one sees the earlier names.
 ? my(a= 3, b= a + 1); a * b
 > 12
 
-? mut my(x= 3); x+= 4; x*= 2; x
+? my.mut(x= 3); x+= 4; x*= 2; x
 > 14
 ```
 
@@ -201,7 +201,7 @@ before the `=` and one after, is the style of the language, not a rule of the pa
 expression.
 
 ```text
-? mut my(a= 1, b= 2); [a, b]= [b, a]; [a, b]
+? my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]
 > [2,1]
 
 ? { my(a= 2); a * 3 } + 1
@@ -260,7 +260,7 @@ a name has when the lambda is made, and it cannot assign a `mut` of the code aro
 ? [sum(v), sum(v, _1^2), sum(v, x -> 2 * x), max(v)]
 > [6,14,12,3]
 
-? mut my(n= 1); my(f= () -> n); n= 2; [f(), n]
+? my.mut(n= 1); my(f= () -> n); n= 2; [f(), n]
 > [1,2]
 ```
 
@@ -295,11 +295,11 @@ An `if` without an "else" whose condition is false has no value: its result is `
 
 `while(c, body)` runs `body` as long as `c` is true; `until(c, body)` runs it and then
 tests. `for(i= a, b, body)` counts from `a` to `b`, both included; `for(x <- L, body)` walks a
-list. The counter is immutable in the body (`for(mut i= a, b, …)` makes it changeable).
+list. The counter is immutable in the body; a loop that changes its counter is a `while`.
 
 ```text
 ? my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));
-? mut my(n= 27, k= 0);
+? my.mut(n= 27, k= 0);
 ? while
   ( 1 != n
   , n= step(n);
@@ -313,7 +313,7 @@ list. The counter is immutable in the body (`for(mut i= a, b, …)` makes it cha
 `.leave(2)` ends two; `.next()` goes to the next round.
 
 ```text
-? mut my(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
+? my.mut(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
 > [1,2,4,5]
 ```
 
@@ -383,7 +383,7 @@ Assigning an element needs a `mut` name, and cannot make the list longer; `~=` d
 A list is a value: a copy does not change with the original.
 
 ```text
-? mut my(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]
+? my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]
 > [[9,2,3,4],[1,2,3]]
 ```
 
@@ -395,7 +395,7 @@ written with `;` between the rows.
 ? my(p= [name: "Ada", born: 1815]); [p.name, p[1], names(p)]
 > ["Ada",1815,["name","born"]]
 
-? mut my(q= [x: 1, y: 2]); q.x+= 10; q
+? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 > [x:11,y:2]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <- M]]
@@ -529,7 +529,7 @@ Nothing is shown as a result. Otherwise the status is 0.
 [rud1]
 my
 ( price(item)= if("tea" == item, 3, error("no such item: " ~ item))
-, total(items)= { mut my(t= 0); for(i <- items, t+= price(i)); t }
+, total(items)= { my.mut(t= 0); for(i <- items, t+= price(i)); t }
 );
 say(total(["tea", "tea"]));
 say(total(["tea", "milk"]));
@@ -571,7 +571,7 @@ itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 ```text
 [rud1]
 my(numbers(s)= [sint.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-mut my(line= read_line());
+my.mut(line= read_line());
 while
 ( is_defined(line)
 , say(numbers(line), " sum ", sum(numbers(line)));

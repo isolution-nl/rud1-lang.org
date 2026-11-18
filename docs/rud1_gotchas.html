@@ -579,7 +579,7 @@ to <code>x*</code>, since nothing was read when the second round met <code>z</co
 <li><strong>A surplus value in a destructuring or scatter assignment is an <code>error</code>.</strong>
 <code>my([a, b]= [1, 2, 3]); [a, b]</code> exits with
 <code>error("destructuring [a, b]: more than 2 values for 2 names")</code>, and so does
-<code>mut my(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; <code>mut my(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> with
+<code>my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; <code>my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> with
 <code>error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is
 written. A right side that is too short is an <code>error</code> too (<code>[a, b]= [1]</code>: an index out
 of range).</li>
@@ -605,7 +605,7 @@ in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, 
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met.</strong>
-<code>mut my(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
+<code>my.mut(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
 <code>defer 1</code> (the "Go rule"; Perl's <code>defer { … }</code> would write <code>defer 2</code>). A block
 is read at the exit: <code>.defer({ say("defer ", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
 belongs in a block: <code>.defer(say(exit_status()))</code> is a compile error that says so.</li>
@@ -636,7 +636,7 @@ manual's.</p>
 mark is needed: <code>my(f()= len(today())); f()</code> gives <code>10</code>, and so does a module that
 <code>use</code>s an impure one. What changes: a place that requires purity, a hook or the argument of
 <code>parsum</code>, refuses <code>f</code> and names the chain; under <code>policy.main.impure=1</code> the mark
-<code>impure my(f()= len(today()))</code> is required. Perl and gp have no such notion.</li>
+<code>my.impure(f()= len(today()))</code> is required. Perl and gp have no such notion.</li>
 <li><strong><code>say</code> alone does not make a function impure.</strong> <code>say</code> is pure while nothing depends on
 whether its write worked, so <code>my(f(n)= (say(n); n^2)); f(3)</code> needs no mark (it writes
 <code>3</code> and shows <code>9</code>); <code>guard(say(n), alt)</code> does need it. The lines are written later,

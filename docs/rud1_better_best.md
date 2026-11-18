@@ -28,7 +28,7 @@ means C++, Rust, Java, Perl, Python and gp.
 |---|---|---|---|---|
 | 1 | the last value is shown unless the text ends in `;` | gp | the rest | built |
 | 2 | `a= 1`, leading commas, the constant first; `rud1_fmt` | gofmt, rustfmt | a free layout | built |
-| 3 | immutable by default, `mut my(…)` | Rust, Haskell | C++, Java, Perl, Python, gp | built |
+| 3 | immutable by default, `my.mut(…)` | Rust, Haskell | C++, Java, Perl, Python, gp | built |
 | 4 | undeclared names, call counts and argument names are compile errors | C++, Rust, Java; Perl's `strict` for names | Python, gp | built |
 | 5 | whole numbers of any size, exact rationals; no float that rounds | gp, Haskell, Raku; Python for whole numbers; Julia for rationals | C++, Rust, Java, Perl, Julia (`Int` wraps) | built |
 | 6 | `3 - 5` of `uint`s is `underflow`, not a wrap | Rust in a debug build (a panic) | C++ (wraps), Java and Python (no unsigned type) | built |
@@ -110,7 +110,7 @@ rustfmt do for theirs.
 
 ## 3. Immutable by default
 
-A name declared with `my(…)` can't be assigned again; `mut my(…)` makes it changeable.
+A name declared with `my(…)` can't be assigned again; `my.mut(…)` makes it changeable.
 Values are immutable unless their type says otherwise: if `w` is a (dynamic or fixed length)
 array, then by default `w[0]= 9` builds a new list and rebinds `w`; in-place change comes
 with the `{mut}` type attribute (decided, with the type pass). A function
@@ -118,9 +118,9 @@ captures the values of the names it uses, not the names.
 
 ```text
 [rud1] my(a= 1); a= 2  \\> 1:11 error assignment to immutable 'a'
-[rud1] mut my(a= 1); a= 2; a  \\> 2
-[rud1] my(v= [1, 2, 3]); mut my(w= v); w[0]= 9; [v, w]  \\> [[1,2,3],[9,2,3]]
-[rud1] mut my(k= 1); my(f(x)= x + k); k= 10; f(1)  \\> 2
+[rud1] my.mut(a= 1); a= 2; a  \\> 2
+[rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \\> [[1,2,3],[9,2,3]]
+[rud1] my.mut(k= 1); my(f(x)= x + k); k= 10; f(1)  \\> 2
 ```
 
 Status: built.
@@ -660,8 +660,8 @@ cases; an audit of generation 30 lists twelve. Two of them, a value dropped with
 are an `error` since generation 40 (decided in generation 34):
 
 ```text
-[rud1] mut my(a, b); [a, b]= [1, 2, 3]; [a, b]  \\> we exited <error("destructuring [a, b]: more than 2 values for 2 names")> at 1:15
-[rud1] mut my(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \\> we exited <error("scatter assignment: more than 2 values for 2 positions")> at 1:23
+[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\> we exited <error("destructuring [a, b]: more than 2 values for 2 names")> at 1:15
+[rud1] my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \\> we exited <error("scatter assignment: more than 2 values for 2 positions")> at 1:23
 ```
 
 Others on that list: a type word that is not used (section 4), the binary float that section

@@ -92,7 +92,7 @@ A body of several steps is a block; `.leave(2, 0)` leaves the loop and the block
 [rud1]
 my
 ( is_prime(n)=
-  { mut my(d= 2);
+  { my.mut(d= 2);
     while(d * d <= n, if(0 == n % d, .leave(2, False)); d+= 1);
     n > 1
   }
@@ -148,7 +148,7 @@ one; `@L` spreads a list over the parameters.
 
 ```text
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]  \\> [10,40,[20,30],4]
-[rud1] mut my(v= [1, 2, 3]); v[1]= 9; v~= [4]; v  \\> [1,9,3,4]
+[rud1] my.mut(v= [1, 2, 3]); v[1]= 9; v~= [4]; v  \\> [1,9,3,4]
 [rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <- M]]  \\> [6,[1,2,3],[1,4]]
 ```
 
@@ -156,7 +156,7 @@ one; `@L` spreads a list over the parameters.
 
 ```text
 [rud1] my(v= [10, 20, 30, 40]); v[3, 0]  \\> [40,10]
-[rud1] mut my(v= [1, 2, 3]); v[0, 2]= v[2, 0]; v  \\> [3,2,1]
+[rud1] my.mut(v= [1, 2, 3]); v[0, 2]= v[2, 0]; v  \\> [3,2,1]
 ```
 
 **Stepped ranges.** As a list (a list of steps is taken in turn), and as positions: every
@@ -172,7 +172,7 @@ second element, the reverse.
 
 ```text
 [rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \\> [1,2,2,["x","y"]]
-[rud1] mut my(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
+[rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <- L]  \\> [2,12]
 ```
@@ -182,7 +182,7 @@ second element, the reverse.
 ```text
 [rud1] my([a, b]= [1, 2]); a + b  \\> 3
 [rud1] my(divmod(a, b)= [a // b, a % b], [q, r]= divmod(17, 5)); [q, r]  \\> [3,2]
-[rud1] mut my(a= 1, b= 2); [a, b]= [b, a]; [a, b]  \\> [2,1]
+[rud1] my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]  \\> [2,1]
 ```
 
 ## Loops
@@ -192,8 +192,8 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 **`for`.**
 
 ```text
-[rud1] mut my(s= 0); for(i= 1, 100, s+= i); s  \\> 5050
-[rud1] mut my(s= 0); for([a, b] <- [[1, 2], [3, 4]], s+= a * b); s  \\> 14
+[rud1] my.mut(s= 0); for(i= 1, 100, s+= i); s  \\> 5050
+[rud1] my.mut(s= 0); for([a, b] <- [[1, 2], [3, 4]], s+= a * b); s  \\> 14
 ```
 
 ```text
@@ -214,24 +214,24 @@ Output:
 **`while` and `until`.** `until` tests after the body, so its body runs at least once.
 
 ```text
-[rud1] mut my(i= 0, s= 0); while(i < 5, i+= 1; s+= i); [i, s]  \\> [5,15]
-[rud1] mut my(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k  \\> 111
-[rud1] mut my(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
+[rud1] my.mut(i= 0, s= 0); while(i < 5, i+= 1; s+= i); [i, s]  \\> [5,15]
+[rud1] my.mut(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k  \\> 111
+[rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
 ```
 
 **`leave`.** `.leave(, v)` ends the loop with the value `v`; `.leave(2, v)` ends two levels.
 
 ```text
 [rud1] my(first(L, p)= for(x <- L, if(p(x), .leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
-[rud1] mut my(k= 0); while(True, k+= 1; if(k^2 > 50, .leave())); k  \\> 8
+[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, .leave())); k  \\> 8
 [rud1] my(f(L)= { for(x <- L, if(x > 1, .leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
 **`next`.** `.next()` goes to the next round of its loop, `.next(2)` to the next round of the loop one level up.
 
 ```text
-[rud1] mut my(s= 0); for(i= 1, 10, if(0 == i % 2, .next()); s+= i); s  \\> 25
-[rud1] mut my(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, .next(2)); s+= x + y)); s  \\> 23
+[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, .next()); s+= i); s  \\> 25
+[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, .next(2)); s+= x + y)); s  \\> 23
 ```
 
 ## Strings and Unicode
@@ -371,7 +371,7 @@ Every line, to the end of input:
 
 ```text
 [rud1]
-mut my(n= 0, total= 0);
+my.mut(n= 0, total= 0);
 while
 ( is_defined(my(line= read_line()))
 , n+= 1;
@@ -757,7 +757,7 @@ my(count(n)= if("" == str(n), 1, uint.read(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
-    mut my(s= buf, c= 0, hand= b"");
+    my.mut(s= buf, c= 0, hand= b"");
     my(p= unpack(tpl_program, prog));
     for
     ( o <- p.ops
@@ -862,7 +862,7 @@ A whole number holds a bit vector: `bitset`, `bitclear`, `bitflip` give it with 
 [rud1]
 my
 ( sieve(N)=
-  { mut my(V= (1 << (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */
+  { my.mut(V= (1 << (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */
     V= bitclear(bitclear(V, 0), 1);
     for
     ( p <- [2 .. N]
@@ -929,7 +929,7 @@ FizzBuzz
 /* Rosetta Code: Sieve of Eratosthenes */
 my
 ( primes(n)=
-  { mut my(s= [True] ~* (n + 1), p= 2);
+  { my.mut(s= [True] ~* (n + 1), p= 2);
     while
     ( p * p <= n
     , if(s[p], for(m <- [p * p .. n; p], s[m]= False));
@@ -997,12 +997,12 @@ my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ .self(step(n)))
 , hlen(n)=
-  { mut my(m= n, k= 1);
+  { my.mut(m= n, k= 1);
     while(1 != m, m= step(m); k+= 1);
     k
   }
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-  { mut my(best= [1, 1]);
+  { my.mut(best= [1, 1]);
     for(n= 1, N, my(k= hlen(n)); if(k > best[1], best= [n, k]));
     best
   }

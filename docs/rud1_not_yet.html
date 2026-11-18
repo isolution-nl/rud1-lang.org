@@ -246,13 +246,6 @@ and the spec's own marks.</li>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>[1, 2] &gt;&gt;+&lt;&lt; [3, 4]</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error not in the core yet: '&gt;&gt;+&lt;&lt;'</code></td>
-<td style="text-align: left;">a comprehension: Lists and numbers, (a)</td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>my(_&lt;+&gt;_ : _+_ = (a, b) -&gt; a + b); 1 &lt;+&gt; 2</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:5 error expected ')', got op '&lt;'</code></td>
@@ -272,7 +265,7 @@ and the spec's own marks.</li>
 token. A number in a base can be read by a template today (<code>$bin</code>, <code>$oct</code>, <code>$dec</code>, <code>$hex</code>).</p>
 <h2 id="declarations-and-types-spec-4-6">Declarations and types (spec §4, §6)</h2>
 <p>Declared types are built (generation 45): a declaration, a parameter, a return type
-(<code>my(sint f(uint a)= a + 1)</code>) and a group type (<code>sint my(a= 1, b= 2)</code>) cast the value to the type,
+(<code>my(sint f(uint a)= a + 1)</code>) and a group type (<code>my.sint(a= 1, b= 2)</code>) cast the value to the type,
 along the promotion diamond. Where the compiler knows the kind of the value, one that does not
 fit is a compile error (<code>my(uint x= -1)</code>); elsewhere it is an <code>error</code> when the program runs. What
 the type pass of spec §10 adds beyond that (dispatch, variants, binding by type) is below.</p>
@@ -298,7 +291,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>my(x); x= 1; x</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:8 error assignment to immutable 'x'</code> (late init)</td>
-<td style="text-align: left;"><code>mut my(x); x= 1; x \\ 1</code></td>
+<td style="text-align: left;"><code>my.mut(x); x= 1; x \\ 1</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -353,23 +346,9 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>my(f(lazy @v)= 1); f(1, 2)</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:6 error not in the core yet: a lazy or sym rest parameter</code></td>
-<td style="text-align: left;"><code>my(f(@v)= #v); f(1, 2) \\ 2</code></td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>my(f(sym @v)= 1); f(1, 2)</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:6 error not in the core yet: a lazy or sym rest parameter</code></td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>my(f(lazy x= 1)= x); f()</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:6 error not in the core yet: default on a lazy or sym parameter</code></td>
+<td style="text-align: left;"><code>1:6 error not in the core yet: a sym rest parameter</code></td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -444,7 +423,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>state.set(impure); impure my(f()= len(today())); f()</code></td>
+<td style="text-align: left;"><code>state.set(impure); my.impure(f()= len(today())); f()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'state'</code></td>
 <td style="text-align: left;"><code>my(f()= len(today())); f() \\ 10</code></td>
@@ -504,7 +483,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>Map(["a", 42; "b", -1])</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'Map'</code>; no <code>Map</code> (A95.3, decision 670): a dictionary is a list by name</td>
-<td style="text-align: left;"><code>mut my(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
+<td style="text-align: left;"><code>my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -697,15 +676,15 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>write(stdout, "x")</code></td>
-<td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'write'</code> (handles, also <code>stderr</code>)</td>
-<td style="text-align: left;"><code>print("x"); \\ x</code></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>we exited &lt;error("((x) -&gt; …)(…, …): too many arguments")&gt; at 1:1</code> (the bare <code>write</code> is standard output's, A105)</td>
+<td style="text-align: left;"><code>stdout.write("x") \\ x</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(f= open("data.txt")); read(f)</code></td>
-<td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:26 error undeclared 'read'</code> (<code>open</code> and <code>f.read()</code> are built, the visible <code>read</code> is <code>stdin</code>'s)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><code>we exited &lt;error("(() -&gt; …)(…): too many arguments")&gt; at 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
 <td style="text-align: left;"><code>f.read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -727,8 +706,8 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 </table>
 <p>(a) Every line of standard input, here the three lines <code>3</code>, <code>4</code>, <code>5</code>:</p>
 <pre class="text"><code>[rud1]
-mut my(total= 0);
-mut my(line= read_line());
+my.mut(total= 0);
+my.mut(line= read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, &quot;\n&quot;)[0]);
@@ -844,13 +823,6 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>my(nt= use("numtheory")); nt</code></td>
-<td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:8 error undeclared 'use'</code></td>
-<td style="text-align: left;">the functions in the same file</td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>divisors(12)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'divisors'</code> (a name of gp)</td>
@@ -865,16 +837,16 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>__NAME__</code></td>
+<td style="text-align: left;"><code>__DIE__</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:1 error undeclared '__NAME__'</code> (also <code>__MAIN__</code>, <code>__DIE__</code>)</td>
+<td style="text-align: left;"><code>1:1 error undeclared '__DIE__'</code> (<code>__NAME__</code> and <code>__MAIN__</code> are built)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>__CORE__.sum([1, 2])</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:1 error undeclared '__CORE__'</code></td>
+<td style="text-align: left;"><code>1:1 error undeclared '__CORE__.sum'</code></td>
 <td style="text-align: left;"><code>sum([1, 2]) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -928,7 +900,7 @@ header of a template:</p>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
-be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</code>, the state <code>pending</code>.</p>
+be pure; <code>.async(x)</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
 <pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
 <table>
 <thead>
@@ -941,13 +913,6 @@ be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</cod
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"><code>.async(1)</code></td>
-<td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'async'</code> (also <code>await</code>)</td>
-<td style="text-align: left;">—</td>
-<td style="text-align: left;">in</td>
-</tr>
 <tr>
 <td style="text-align: left;"><code>parfor(i &lt;- [1..3], say(i))</code></td>
 <td style="text-align: left;">proposed</td>
@@ -1052,10 +1017,10 @@ be pure. Not built: <code>parfor</code>, <code>async</code> and <code>await</cod
 <code>rud1_run -e '.say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
 <code>rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)</code> and status 1 (an <code>exit(n)</code> with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):<br />
-<code>[rud1] mut my(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
+<code>[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule").<br />
-<code>[rud1] my(f(x)= say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code>[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { .defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 1</code><br />
 <code>\\ 0</code></p>
@@ -1064,7 +1029,7 @@ each with what it prints now:</p>
 <ul>
 <li>Two spreads in one call are a compile error (spec §4a).<br />
 <code>[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])</code><br />
-<code>\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
+<code>\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
 <li>The same name twice in one destructuring declaration is a compile error (spec §4).<br />
 <code>[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'</code></li>
 <li>A template can be made of a <code>bytes</code> value (spec §5d: the way to names that are not
@@ -1106,14 +1071,14 @@ the budget up, and what was written before is lost with it.<br />
 the cells and the elements it reached from the first ask on, each element computed once (a memo of the 64 lists used
 most recently, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>22</mn></msup><annotation encoding="application/x-tex">2^{22}</annotation></semantics></math> cells in all), so a loop over the indices is linear, as a walk is; a loop that takes turns
 over more than 64 such lists computes them again.<br />
-<code>[rud1] my(N= 2000, L= [1..N]); mut my(s= 0); for(i &lt;- [0..N-1], s+= L[i]); s \\ 2001000</code></li>
+<code>[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(i &lt;- [0..N-1], s+= L[i]); s \\ 2001000</code></li>
 <li>A walk is linear.<br />
-<code>[rud1] my(N= 2000, L= [1..N]); mut my(s= 0); for(x &lt;- L, s+= x); s \\ 2001000</code><br />
+<code>[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x &lt;- L, s+= x); s \\ 2001000</code><br />
 On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
 second 0.02 s; with <code>N= 4000</code> the first took 0.09 s (22 s before the memo).</li>
 <li><code>read_line()</code> in a loop is quadratic in the number of lines. On 4000 lines
 <code>abcdefghij</code> (<code>yes abcdefghij | head -4000</code>):<br />
-<code>[rud1] mut my(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000</code><br />
+<code>[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000</code><br />
 That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.</li>
 <li>Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
 <code>b"…"</code> literal of 240000 bytes. From the Handover: <code>rud1_run</code> writes its output after

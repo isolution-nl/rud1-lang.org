@@ -395,13 +395,13 @@ cluster of more is an <code>error</code>; <code>str.to_codepoints(s)</code> give
 <pre class="text"><code>? [str(42), uint.read(&quot;42&quot;), sint.read(&quot;-7&quot;), &quot;n = &quot; ~ str(5), uint(&quot;42&quot;)]
 &gt; [&quot;42&quot;,42,-7,&quot;n = 5&quot;,[52,50]]</code></pre>
 <h2 id="names">Names</h2>
-<p><code>my(…)</code> declares names. A name is immutable unless it is declared with <code>mut my(…)</code>; an
+<p><code>my(…)</code> declares names. A name is immutable unless it is declared with <code>my.mut(…)</code>; an
 assignment to an immutable name is refused when the program is compiled. The initializers
 run in order, so a later one sees the earlier names.</p>
 <pre class="text"><code>? my(a= 3, b= a + 1); a * b
 &gt; 12
 
-? mut my(x= 3); x+= 4; x*= 2; x
+? my.mut(x= 3); x+= 4; x*= 2; x
 &gt; 14</code></pre>
 <pre class="text"><code>[rud1]
 my(x= 3); x= 4</code></pre>
@@ -413,7 +413,7 @@ is an expression, with the assigned value as its value. The layout used here, no
 before the <code>=</code> and one after, is the style of the language, not a rule of the parser.
 <code>{ … }</code> is a block: a sequence with its own names, whose value is that of its last
 expression.</p>
-<pre class="text"><code>? mut my(a= 1, b= 2); [a, b]= [b, a]; [a, b]
+<pre class="text"><code>? my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]
 &gt; [2,1]
 
 ? { my(a= 2); a * 3 } + 1
@@ -455,7 +455,7 @@ a name has when the lambda is made, and it cannot assign a <code>mut</code> of t
 ? [sum(v), sum(v, _1^2), sum(v, x -&gt; 2 * x), max(v)]
 &gt; [6,14,12,3]
 
-? mut my(n= 1); my(f= () -&gt; n); n= 2; [f(), n]
+? my.mut(n= 1); my(f= () -&gt; n); n= 2; [f(), n]
 &gt; [1,2]</code></pre>
 <p>Functions are pure unless they have an effect (decided, not built): a pure function gives the
 same result for the same arguments, and cannot call an <code>impure</code> one; reading the clock or
@@ -481,9 +481,9 @@ Each part can be a sequence with <code>;</code>.</p>
 ("Errors are states").</p>
 <p><code>while(c, body)</code> runs <code>body</code> as long as <code>c</code> is true; <code>until(c, body)</code> runs it and then
 tests. <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
-list. The counter is immutable in the body (<code>for(mut i= a, b, …)</code> makes it changeable).</p>
+list. The counter is immutable in the body; a loop that changes its counter is a <code>while</code>.</p>
 <pre class="text"><code>? my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));
-? mut my(n= 27, k= 0);
+? my.mut(n= 27, k= 0);
 ? while
   ( 1 != n
   , n= step(n);
@@ -493,7 +493,7 @@ list. The counter is immutable in the body (<code>for(mut i= a, b, …)</code> m
 &gt; 111</code></pre>
 <p><code>.leave()</code> ends the innermost loop or block, <code>.leave(, v)</code> ends it with the value <code>v</code>,
 <code>.leave(2)</code> ends two; <code>.next()</code> goes to the next round.</p>
-<pre class="text"><code>? mut my(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
+<pre class="text"><code>? my.mut(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
 &gt; [1,2,4,5]</code></pre>
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
@@ -536,7 +536,7 @@ be a range or a list of positions, and then gives a list. A position outside the
 &gt; [10,50,[20,30,40],[10,50],[50,40,30,20,10]]</code></pre>
 <p>Assigning an element needs a <code>mut</code> name, and cannot make the list longer; <code>~=</code> does that.
 A list is a value: a copy does not change with the original.</p>
-<pre class="text"><code>? mut my(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]
+<pre class="text"><code>? my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]
 &gt; [[9,2,3,4],[1,2,3]]</code></pre>
 <p>An element can have a name; a list of named elements serves as a record. A field is read
 and assigned as <code>p.name</code>, and is still reached by its position. A matrix is a list of rows,
@@ -544,7 +544,7 @@ written with <code>;</code> between the rows.</p>
 <pre class="text"><code>? my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], names(p)]
 &gt; [&quot;Ada&quot;,1815,[&quot;name&quot;,&quot;born&quot;]]
 
-? mut my(q= [x: 1, y: 2]); q.x+= 10; q
+? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 &gt; [x:11,y:2]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]
@@ -645,7 +645,7 @@ Nothing is shown as a result. Otherwise the status is 0.</p>
 <pre class="text"><code>[rud1]
 my
 ( price(item)= if(&quot;tea&quot; == item, 3, error(&quot;no such item: &quot; ~ item))
-, total(items)= { mut my(t= 0); for(i &lt;- items, t+= price(i)); t }
+, total(items)= { my.mut(t= 0); for(i &lt;- items, t+= price(i)); t }
 );
 say(total([&quot;tea&quot;, &quot;tea&quot;]));
 say(total([&quot;tea&quot;, &quot;milk&quot;]));
@@ -669,7 +669,7 @@ an overview of which object can carry which state and how each spreads.</p>
 itself. With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <pre class="text"><code>[rud1]
 my(numbers(s)= [sint.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-mut my(line= read_line());
+my.mut(line= read_line());
 while
 ( is_defined(line)
 , say(numbers(line), &quot; sum &quot;, sum(numbers(line)));

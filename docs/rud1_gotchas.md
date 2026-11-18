@@ -305,7 +305,7 @@ backslash form exists only inside a quote or a set.
 54. **A surplus value in a destructuring or scatter assignment is an `error`.**
     `my([a, b]= [1, 2, 3]); [a, b]` exits with
     `error("destructuring [a, b]: more than 2 values for 2 names")`, and so does
-    `mut my(a, b); [a, b]= [1, 2, 3]; [a, b]`; `mut my(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` with
+    `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` with
     `error("scatter assignment: more than 2 values for 2 positions")`, before any element is
     written. A right side that is too short is an `error` too (`[a, b]= [1]`: an index out
     of range).
@@ -331,7 +331,7 @@ backslash form exists only inside a quote or a set.
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met.**
-    `mut my(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
+    `my.mut(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
     `defer 1` (the "Go rule"; Perl's `defer { … }` would write `defer 2`). A block
     is read at the exit: `.defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
     belongs in a block: `.defer(say(exit_status()))` is a compile error that says so.
@@ -363,7 +363,7 @@ manual's.
     mark is needed: `my(f()= len(today())); f()` gives `10`, and so does a module that
     `use`s an impure one. What changes: a place that requires purity, a hook or the argument of
     `parsum`, refuses `f` and names the chain; under `policy.main.impure=1` the mark
-    `impure my(f()= len(today()))` is required. Perl and gp have no such notion.
+    `my.impure(f()= len(today()))` is required. Perl and gp have no such notion.
 64. **`say` alone does not make a function impure.** `say` is pure while nothing depends on
     whether its write worked, so `my(f(n)= (say(n); n^2)); f(3)` needs no mark (it writes
     `3` and shows `9`); `guard(say(n), alt)` does need it. The lines are written later,

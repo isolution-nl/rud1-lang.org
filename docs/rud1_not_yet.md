@@ -40,7 +40,6 @@ How to read the tables:
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `0x1F` | — | `1:1 error malformed number '0x1F': a number in a base is \x{1F}` (stays an error, spec §1) | `\x{1F} \\ 31` | in |
-| `[1, 2] >>+<< [3, 4]` | decided | `1:1 error not in the core yet: '>>+<<'` | a comprehension: Lists and numbers, (a) | in |
 | `my(_<+>_ : _+_ = (a, b) -> a + b); 1 <+> 2` | decided | `1:5 error expected ')', got op '<'` | `my(plus(a, b)= a + b); plus(1, 2) \\ 3` | in |
 | `my(x= 5); f"x = {x}"` | proposed | `1:11 error not in the core yet: prefixed literal 'f"…"'` | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` | in |
 
@@ -50,7 +49,7 @@ token. A number in a base can be read by a template today (`$bin`, `$oct`, `$dec
 ## Declarations and types (spec §4, §6)
 
 Declared types are built (generation 45): a declaration, a parameter, a return type
-(`my(sint f(uint a)= a + 1)`) and a group type (`sint my(a= 1, b= 2)`) cast the value to the type,
+(`my(sint f(uint a)= a + 1)`) and a group type (`my.sint(a= 1, b= 2)`) cast the value to the type,
 along the promotion diamond. Where the compiler knows the kind of the value, one that does not
 fit is a compile error (`my(uint x= -1)`); elsewhere it is an `error` when the program runs. What
 the type pass of spec §10 adds beyond that (dispatch, variants, binding by type) is below.
@@ -58,7 +57,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `type T = uint {default: none}; my(T dn); dn= 1` | decided | `1:16 error a range of a type takes whole numbers: got ident 'default'` (decided: a compile error at `my(T dn)`, the value is given at the declaration) | `my(dn= 1); dn \\ 1` | in |
-| `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `mut my(x); x= 1; x \\ 1` | in |
+| `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `my.mut(x); x= 1; x \\ 1` | in |
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
 | `i64(5)` | decided | `1:1 error undeclared 'i64'` (also `f64`) | — | in |
 | `#bool()` | decided | `1:2 error wrong number of arguments to 'bool'` (multis and index types, spec §6.4) | — | in |
@@ -75,9 +74,7 @@ The check that `my(uint x= -1)` does not make, written out:
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `my(f(lazy @v)= 1); f(1, 2)` | decided | `1:6 error not in the core yet: a lazy or sym rest parameter` | `my(f(@v)= #v); f(1, 2) \\ 2` | in |
-| `my(f(sym @v)= 1); f(1, 2)` | proposed | `1:6 error not in the core yet: a lazy or sym rest parameter` | — | in |
-| `my(f(lazy x= 1)= x); f()` | decided | `1:6 error not in the core yet: default on a lazy or sym parameter` | — | in |
+| `my(f(sym @v)= 1); f(1, 2)` | proposed | `1:6 error not in the core yet: a sym rest parameter` | — | in |
 | `my(sq(x)= x^2); sq` | decided | `sq` (decided: `(x) -> x^2`) | — | in |
 | `x -> x^2` | decided | `(lam (params x) (pow x 2))` (the core term) | — | in |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` | in |
@@ -88,7 +85,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `-_(3)` | decided | `1:2 error undeclared '_'` (also `#_`, `!_`, `_[_]`) | `my(neg(x)= -x); neg(3) \\ -3` | in |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — | in |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — | in |
-| `state.set(impure); impure my(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
+| `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
 | `my(main()= 144)` | decided | `main` (decided: `main()` runs, `144`; spec §5b, generation 37) | `my(main()= 144); main() \\ 144` | in |
 | `my(at.main_start= () -> 1); 2` | decided | `1:6 error expected ')', got punct '.'` | — | in |
 
@@ -101,7 +98,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `my(L= [10, 20, 30]); L[1..]` | open | `1:27 error unexpected punct ']'` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` | in |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` | in |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below | in |
-| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `mut my(m= [:]); m["a"]= 42; m["a"] \\ 42` | in |
+| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42` | in |
 | `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` | in |
 | `sint(5/2)` | open | `1:6 error sint(5/2): a urat is not cast to a whole number, known when compiled [E074800]` (`sint(2.5)`: `the float 5/2 is not whole`; a whole float casts, `sint(2.0)` is 2, A21.12) | — | in |
 | `2^0.5` | open | `we exited <error("2 ^ 0.500000000000000: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — | in |
@@ -151,8 +148,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `write(stdout, "x")` | open | `1:1 error undeclared 'write'` (handles, also `stderr`) | `print("x"); \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | open | `1:26 error undeclared 'read'` (`open` and `f.read()` are built, the visible `read` is `stdin`'s) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `write(stdout, "x")` | — | `we exited <error("((x) -> …)(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("(() -> …)(…): too many arguments")> at 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs, timeouts, layers: their names are open) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
@@ -160,8 +157,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 ```text
 [rud1]
-mut my(total= 0);
-mut my(line= read_line());
+my.mut(total= 0);
+my.mut(line= read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, "\n")[0]);
@@ -210,11 +207,10 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `my(nt= use("numtheory")); nt` | proposed | `1:8 error undeclared 'use'` | the functions in the same file | in |
 | `divisors(12)` | decided | `1:1 error undeclared 'divisors'` (a name of gp) | \(a\) below | out |
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
-| `__NAME__` | proposed | `1:1 error undeclared '__NAME__'` (also `__MAIN__`, `__DIE__`) | — | in |
-| `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__'` | `sum([1, 2]) \\ 3` | in |
+| `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
+| `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
 | `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("exit.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
@@ -249,7 +245,7 @@ header of a template:
 
 Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
 the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
-be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
+be pure; `.async(x)` and `t.await()` are built. Not built: `parfor`, the state `pending`.
 
 ```text
 [rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3],[2,3],6]
@@ -257,7 +253,6 @@ be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `.async(1)` | proposed | `1:1 error undeclared 'async'` (also `await`) | — | in |
 | `parfor(i <- [1..3], say(i))` | proposed | `1:1 error undeclared 'parfor'` | `for(i <- [1..3], say(i)); 0` prints `1`<br>`2`<br>`3`<br>`0` | in |
 
 ## The symbolic layer (spec §9)
@@ -296,11 +291,11 @@ Repaired in generation 37: output lost on a full disk is told (spec §5a).
 `rud1_run -e '.say("hi"); 5' > /dev/full` gave status 0 and nothing on `stderr`; now
 `rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)` and status 1 (an `exit(n)` with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):\
-`[rud1] mut my(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment`
+`[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment`
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule").\
-`[rud1] my(f(x)= say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; say("body") }; 0`\
+`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { .defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 1`\
 `\\ 0`
@@ -310,7 +305,7 @@ each with what it prints now:
 
 - Two spreads in one call are a compile error (spec §4a).\
   `[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])`\
-  `\\ 1:43 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))`
+  `\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))`
 - The same name twice in one destructuring declaration is a compile error (spec §4).\
   `[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'`
 - A template can be made of a `bytes` value (spec §5d: the way to names that are not
@@ -352,14 +347,14 @@ each with what it prints now:
   the cells and the elements it reached from the first ask on, each element computed once (a memo of the 64 lists used
   most recently, $`2^{22}`$ cells in all), so a loop over the indices is linear, as a walk is; a loop that takes turns
   over more than 64 such lists computes them again.\
-  `[rud1] my(N= 2000, L= [1..N]); mut my(s= 0); for(i <- [0..N-1], s+= L[i]); s \\ 2001000`
+  `[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(i <- [0..N-1], s+= L[i]); s \\ 2001000`
 - A walk is linear.\
-  `[rud1] my(N= 2000, L= [1..N]); mut my(s= 0); for(x <- L, s+= x); s \\ 2001000`\
+  `[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x <- L, s+= x); s \\ 2001000`\
   On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
   second 0.02 s; with `N= 4000` the first took 0.09 s (22 s before the memo).
 - `read_line()` in a loop is quadratic in the number of lines. On 4000 lines
   `abcdefghij` (`yes abcdefghij | head -4000`):\
-  `[rud1] mut my(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000`\
+  `[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000`\
   That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.
 - Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
   `b"…"` literal of 240000 bytes. From the Handover: `rud1_run` writes its output after
