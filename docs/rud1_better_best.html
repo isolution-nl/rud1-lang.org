@@ -788,13 +788,13 @@ proposed.</p>
 has <code>str.</code> in front; <code>to_</code> marks a new value, <code>is_</code> a question.</p>
 <pre class="text"><code>[rud1] [str.to_uppercase(&quot;abc&quot;), is_defined(max([]))]  \\&gt; [&quot;ABC&quot;,False]
 [rud1] str.uc(&quot;abc&quot;)  \\&gt; 1:1 error no function &#39;str.uc&#39;
-[rud1] alias {isdef: is_defined}; isdef(max([]))  \\&gt; False</code></pre>
+[rud1] my(.alias isdef= is_defined); isdef(max([]))  \\&gt; False</code></pre>
 <p>Reason (the author, generation 18): "The long names are the main names, the ones that the
 compiler will put in a normalized transformation of a script"; "<code>str.to_uppercase</code> does
 send the message more, that it doesn't change in-place"; "shortnames leave the <code>core</code>, so
 an <code>alias.perl</code> module, or such, can bring perlish shortnames." Status: the names are
-built. Modules are not: today a script gives its own short names with <code>alias {…}</code>, as in
-the last line, a dotted one too (<code>alias {uc: to_uppercase}; str.uc("abc")</code> is <code>"ABC"</code>).</p>
+built. Modules are not: today a script gives its own short names with <code>my(.alias …)</code>, as in
+the last line, a dotted one too (<code>my(.alias uc= to_uppercase); str.uc("abc")</code> is <code>"ABC"</code>).</p>
 <h2 id="21-a-str-is-code-points-bytes-is-another-type-no-si">21. A <code>str</code> is characters; <code>bytes</code> is another type; <code>s[i]</code> is a character</h2>
 <p>A <code>str</code> is always well-formed UTF-8, and its length counts characters as Unicode defines
 them, the extended grapheme clusters (UAX #29): <code>é</code> written as <code>e</code> and a combining accent, a flag,

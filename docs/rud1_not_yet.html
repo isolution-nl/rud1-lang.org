@@ -628,7 +628,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>str.uc("a")</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:1 error no function 'str.uc'</code> (short names: a module, which needs <code>use</code>)</td>
-<td style="text-align: left;"><code>alias {uc: to_uppercase}; str.uc("a") \\ "A"</code></td>
+<td style="text-align: left;"><code>my(.alias uc= to_uppercase); str.uc("a") \\ "A"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>

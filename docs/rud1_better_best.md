@@ -478,15 +478,15 @@ has `str.` in front; `to_` marks a new value, `is_` a question.
 ```text
 [rud1] [str.to_uppercase("abc"), is_defined(max([]))]  \\> ["ABC",False]
 [rud1] str.uc("abc")  \\> 1:1 error no function 'str.uc'
-[rud1] alias {isdef: is_defined}; isdef(max([]))  \\> False
+[rud1] my(.alias isdef= is_defined); isdef(max([]))  \\> False
 ```
 
 Reason (the author, generation 18): "The long names are the main names, the ones that the
 compiler will put in a normalized transformation of a script"; "`str.to_uppercase` does
 send the message more, that it doesn't change in-place"; "shortnames leave the `core`, so
 an `alias.perl` module, or such, can bring perlish shortnames." Status: the names are
-built. Modules are not: today a script gives its own short names with `alias {…}`, as in
-the last line, a dotted one too (`alias {uc: to_uppercase}; str.uc("abc")` is `"ABC"`).
+built. Modules are not: today a script gives its own short names with `my(.alias …)`, as in
+the last line, a dotted one too (`my(.alias uc= to_uppercase); str.uc("abc")` is `"ABC"`).
 
 ## 21. A `str` is characters; `bytes` is another type; `s[i]` is a character
 
