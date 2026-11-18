@@ -528,7 +528,7 @@ alike". <code>(?u: %[à] || "x")</code> reads.</li>
 never used as a <code>str</code> by itself. Say which is meant: <code>str(t) == "C n"</code> or
 <code>t == template("C  n")</code>, <code>str(t) ~ " v"</code> or <code>t{[t, template(" v")]}</code>, <code>#str(t)</code>. And <code>str(t)</code>
 is the normalized form: <code>str(t{a[4]})</code> is <code>"a4"</code>, <code>str(t{C  n})</code> is <code>"C n"</code>, without
-comments and without a policy header. <code>.say(t)</code> writes it; a result shows <code>t{a4}</code>. Two
+comments and without a policy header. <code>say(t)</code> writes it; a result shows <code>t{a4}</code>. Two
 templates compare by it (<code>t{C  n} == t{C n}</code>), which is the same spelling, not the same
 meaning (<code>t{%[0-9]} !== t{&amp;d}</code>); <code>t === "C n"</code> is false without an <code>error</code>. A type of
 your own may allow more.</li>
@@ -589,7 +589,7 @@ and the compiler warns: "'_1' alone makes the argument of 'h' the function x -&g
 function of the whole, write 'x -&gt; …' around the call"; the function of <code>d</code> is
 <code>d -&gt; h(d) + 1</code> (<code>my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code> is 21). Where <code>h</code> takes a
 function nothing tells the two apart: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2, with the same
-warning. The handler of <code>guard</code> is the exception: in <code>guard(error("x"), .say(_1.message));</code>
+warning. The handler of <code>guard</code> is the exception: in <code>guard(error("x"), say(_1.message));</code>
 the <code>_1</code> is the failed result itself, not a function, so <code>say</code> gets the <code>error</code>,
 which ends its call, and the program exits with <code>error("x")</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
@@ -605,10 +605,10 @@ in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, 
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met.</strong>
-<code>mut my(a= 1); { .defer(.say("defer ", a)); a= 2; .say("body ", a) };</code> writes <code>body 2</code>, then
+<code>mut my(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
 <code>defer 1</code> (the "Go rule"; Perl's <code>defer { … }</code> would write <code>defer 2</code>). A block
-is read at the exit: <code>.defer({ .say("defer ", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
-belongs in a block: <code>.defer(.say(exit_status()))</code> is a compile error that says so.</li>
+is read at the exit: <code>.defer({ say("defer ", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
+belongs in a block: <code>.defer(say(exit_status()))</code> is a compile error that says so.</li>
 <li><strong><code>%[[:alpha:]]</code> is not Perl's class.</strong> It is a set with an inner bracket that holds the
 bytes <code>:</code>, <code>a</code>, <code>l</code>, <code>p</code>, <code>h</code>: its normalized form is <code>%[\: alpha\:]</code>,
 <code>unpack(t{%[[:alpha:]]+}, b"alpha:")</code> is <code>[b"alpha:"]</code>, and <code>xyz</code> is refused, with the
@@ -638,11 +638,11 @@ mark is needed: <code>my(f()= len(today())); f()</code> gives <code>10</code>, a
 <code>parsum</code>, refuses <code>f</code> and names the chain; under <code>policy.main.impure=1</code> the mark
 <code>impure my(f()= len(today()))</code> is required. Perl and gp have no such notion.</li>
 <li><strong><code>say</code> alone does not make a function impure.</strong> <code>say</code> is pure while nothing depends on
-whether its write worked, so <code>my(f(n)= (.say(n); n^2)); f(3)</code> needs no mark (it writes
-<code>3</code> and shows <code>9</code>); <code>guard(.say(n), alt)</code> does need it. The lines are written later,
+whether its write worked, so <code>my(f(n)= (say(n); n^2)); f(3)</code> needs no mark (it writes
+<code>3</code> and shows <code>9</code>); <code>guard(say(n), alt)</code> does need it. The lines are written later,
 before any read.</li>
-<li><strong>Perl's END block is no <code>defer</code> at the top level.</strong> <code>.defer(.say("end")); 5</code> is
-<code>1:1 error 'defer' outside a block</code>; <code>{ .defer(.say("end")); 5 }</code> writes <code>end</code> and
+<li><strong>Perl's END block is no <code>defer</code> at the top level.</strong> <code>.defer(say("end")); 5</code> is
+<code>1:1 error 'defer' outside a block</code>; <code>{ .defer(say("end")); 5 }</code> writes <code>end</code> and
 shows <code>5</code>. For the end of the program there is <code>END{ … }</code> (and <code>BEGIN{ … }</code>, <code>INIT{ … }</code>
 for what comes first): the last <code>END</code> met runs first.</li>
 </ol>

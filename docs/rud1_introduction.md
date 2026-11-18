@@ -60,7 +60,7 @@ one, and that value is shown after the program's output, unless the source ends 
 
 ```text
 [rud1]
-.say("hello")
+say("hello")
 ```
 
 Output:
@@ -81,7 +81,7 @@ after gp; built, with plain lines); the sessions here leave the numbers out.
 ? 2 + 3 * 4
 > 14
 
-? .say("hello");
+? say("hello");
 ```
 
 `\\` starts a comment that runs to the end of the line; the main form of a comment is
@@ -467,16 +467,16 @@ comparison.
 
 ## Printing
 
-`.say(…)` writes the texts of its arguments without anything between them, then a newline;
-`.print(…)` does the same without the newline. A string is written as it is, any other value
+`say(…)` writes the texts of its arguments without anything between them, then a newline;
+`print(…)` does the same without the newline. A string is written as it is, any other value
 as it is shown. Both give their last argument as their value.
 
 ```text
 [rud1]
 my(total= 3, parts= [1, 1/2, "x"]);
-.print("total: ");
-.say(total, " items, ", parts);
-.say("half: ", total / 2, ", as a float: ", total / 2.0);
+print("total: ");
+say(total, " items, ", parts);
+say("half: ", total / 2, ", as a float: ", total / 2.0);
 ```
 
 Output:
@@ -531,9 +531,9 @@ my
 ( price(item)= if("tea" == item, 3, error("no such item: " ~ item))
 , total(items)= { mut my(t= 0); for(i <- items, t+= price(i)); t }
 );
-.say(total(["tea", "tea"]));
-.say(total(["tea", "milk"]));
-.say("not reached");
+say(total(["tea", "tea"]));
+say(total(["tea", "milk"]));
+say("not reached");
 ```
 
 Output:
@@ -571,11 +571,11 @@ itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 ```text
 [rud1]
 my(numbers(s)= [sint.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-mut my(line= .read_line());
+mut my(line= read_line());
 while
 ( is_defined(line)
-, .say(numbers(line), " sum ", sum(numbers(line)));
-  line= .read_line()
+, say(numbers(line), " sum ", sum(numbers(line)));
+  line= read_line()
 );
 0;
 ```

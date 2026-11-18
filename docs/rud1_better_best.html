@@ -561,10 +561,10 @@ captures the values of the names it uses, not the names.</p>
 <p>A program is checked as a whole before its first step. An undeclared name, a name declared
 twice in one <code>my(…)</code>, and a call of a known function with a wrong count or a wrong argument
 name are compile errors: nothing has run.</p>
-<pre class="text"><code>[rud1] .say(&quot;start&quot;); .say(total)  \\&gt; 1:19 error undeclared &#39;total&#39;
+<pre class="text"><code>[rud1] say(&quot;start&quot;); say(total)  \\&gt; 1:19 error undeclared &#39;total&#39;
 [rud1] my(a= 1, a= 2); a  \\&gt; 1:1 error duplicate declaration &#39;a&#39;
 [rud1] my(g(a, b)= a - b); g(1, c: 3)  \\&gt; 1:21 error call of &#39;g&#39;: no parameter &#39;c&#39;</code></pre>
-<p><code>python3.12 -c '.print("start"); .print(total)'</code> prints <code>start</code>, then
+<p><code>python3.12 -c '.print("start"); print(total)'</code> prints <code>start</code>, then
 <code>NameError: name 'total' is not defined</code>.</p>
 <p>A callee is known when it is an immutable name bound to a function. Through a <code>mut</code> name or
 a parameter the same rule is checked when the call runs, and a break of it is an <code>error</code>.</p>
@@ -681,11 +681,11 @@ my
 ( half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))
 , twice_half(n)= 2 * half(n)
 );
-.say(guard(twice_half(7), -1));
+say(guard(twice_half(7), -1));
 my(r= max([]));
-.say(is_defined(r));
+say(is_defined(r));
 twice_half(7);
-.say(&quot;not reached&quot;)</code></pre>
+say(&quot;not reached&quot;)</code></pre>
 <p>Output:</p>
 <pre class="text"><code>-1
 False
@@ -693,7 +693,7 @@ we exited &lt;error(&quot;odd&quot;)&gt; at 2:35
   in (half at 3:22, twice_half at 8:1)</code></pre>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
-full disk as the case (<code>.write(f, d); .say("saved")</code> must not say "saved"). "It is exception
+full disk as the case (<code>write(f, d); say("saved")</code> must not say "saved"). "It is exception
 behaviour done with values: no new mechanism, <code>guard</code> is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: <code>state(x)</code>,
 <code>origin(x)</code>, a handler that is a function receiving the failure. A run-time error of an
@@ -770,15 +770,15 @@ accepted with a warning that names the order).</p>
 block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
 <pre class="text"><code>[rud1]
-{ .defer(.say(&quot;closed&quot;)); .say(&quot;work&quot;); 5 }</code></pre>
+{ .defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></pre>
 <p>Output:</p>
 <pre class="text"><code>work
 closed
 5</code></pre>
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
-<pre class="text"><code>[rud1] my(log(r)= .say(&quot;result &quot;, r)); { .defer(log); 5 }  \\&gt; result 5, then 5
-[rud1] { .defer((r) -&gt; .say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
+<pre class="text"><code>[rud1] my(log(r)= say(&quot;result &quot;, r)); { .defer(log); 5 }  \\&gt; result 5, then 5
+[rud1] { .defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built. <code>amend(f)</code>, a defer that replaces the block's result, is
 proposed.</p>
@@ -850,7 +850,7 @@ byte elsewhere, so it is refused. Status: built.</p>
 substituted. <code>read_line()</code> gives the text up to and including the next LF, <code>undef</code> at the
 end of input, and an <code>error</code> for a piece that is not well-formed UTF-8.</p>
 <pre class="text"><code>[rud1]
-my(a= .read_line(), b= .read_line(), c= .read_line()); [a, b, is_defined(c)]</code></pre>
+my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]</code></pre>
 <p>Run as <code>printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
 <pre class="text"><code>[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,False]</code></pre>
 <p>With the bytes <code>quit</code> CR LF in a file <code>f.txt</code>,

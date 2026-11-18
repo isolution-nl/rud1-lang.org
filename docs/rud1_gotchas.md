@@ -248,7 +248,7 @@ backslash form exists only inside a quote or a set.
     never used as a `str` by itself. Say which is meant: `str(t) == "C n"` or
     `t == template("C  n")`, `str(t) ~ " v"` or `t{[t, template(" v")]}`, `#str(t)`. And `str(t)`
     is the normalized form: `str(t{a[4]})` is `"a4"`, `str(t{C  n})` is `"C n"`, without
-    comments and without a policy header. `.say(t)` writes it; a result shows `t{a4}`. Two
+    comments and without a policy header. `say(t)` writes it; a result shows `t{a4}`. Two
     templates compare by it (`t{C  n} == t{C n}`), which is the same spelling, not the same
     meaning (`t{%[0-9]} !== t{&d}`); `t === "C n"` is false without an `error`. A type of
     your own may allow more.
@@ -315,7 +315,7 @@ backslash form exists only inside a quote or a set.
     function of the whole, write 'x -\> …' around the call"; the function of `d` is
     `d -> h(d) + 1` (`my(h(n)= n * 10, f= d -> h(d) + 1); f(2)` is 21). Where `h` takes a
     function nothing tells the two apart: `my(h(f)= f(1)); h(_1) + 1` is 2, with the same
-    warning. The handler of `guard` is the exception: in `guard(error("x"), .say(_1.message));`
+    warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
     the `_1` is the failed result itself, not a function, so `say` gets the `error`,
     which ends its call, and the program exits with `error("x")`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
@@ -331,10 +331,10 @@ backslash form exists only inside a quote or a set.
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met.**
-    `mut my(a= 1); { .defer(.say("defer ", a)); a= 2; .say("body ", a) };` writes `body 2`, then
+    `mut my(a= 1); { .defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
     `defer 1` (the "Go rule"; Perl's `defer { … }` would write `defer 2`). A block
-    is read at the exit: `.defer({ .say("defer ", a) })` writes `defer 2`. So `exit_status()`
-    belongs in a block: `.defer(.say(exit_status()))` is a compile error that says so.
+    is read at the exit: `.defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
+    belongs in a block: `.defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
     bytes `:`, `a`, `l`, `p`, `h`: its normalized form is `%[\: alpha\:]`,
     `unpack(t{%[[:alpha:]]+}, b"alpha:")` is `[b"alpha:"]`, and `xyz` is refused, with the
@@ -365,11 +365,11 @@ manual's.
     `parsum`, refuses `f` and names the chain; under `policy.main.impure=1` the mark
     `impure my(f()= len(today()))` is required. Perl and gp have no such notion.
 64. **`say` alone does not make a function impure.** `say` is pure while nothing depends on
-    whether its write worked, so `my(f(n)= (.say(n); n^2)); f(3)` needs no mark (it writes
-    `3` and shows `9`); `guard(.say(n), alt)` does need it. The lines are written later,
+    whether its write worked, so `my(f(n)= (say(n); n^2)); f(3)` needs no mark (it writes
+    `3` and shows `9`); `guard(say(n), alt)` does need it. The lines are written later,
     before any read.
-65. **Perl's END block is no `defer` at the top level.** `.defer(.say("end")); 5` is
-    `1:1 error 'defer' outside a block`; `{ .defer(.say("end")); 5 }` writes `end` and
+65. **Perl's END block is no `defer` at the top level.** `.defer(say("end")); 5` is
+    `1:1 error 'defer' outside a block`; `{ .defer(say("end")); 5 }` writes `end` and
     shows `5`. For the end of the program there is `END{ … }` (and `BEGIN{ … }`, `INIT{ … }`
     for what comes first): the last `END` met runs first.
 

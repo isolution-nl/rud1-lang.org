@@ -326,7 +326,7 @@ where a part goes: <strong>in</strong> the first Trudi, <strong>later</strong> a
 one, and that value is shown after the program's output, unless the source ends in <code>;</code>.
 <code>say</code> writes its arguments and a newline, and its value is its last argument:</p>
 <pre class="text"><code>[rud1]
-.say(&quot;hello&quot;)</code></pre>
+say(&quot;hello&quot;)</code></pre>
 <p>Output:</p>
 <pre class="text"><code>hello
 &quot;hello&quot;</code></pre>
@@ -338,7 +338,7 @@ after gp; built, with plain lines); the sessions here leave the numbers out.</p>
 <pre class="text"><code>? 2 + 3 * 4
 &gt; 14
 
-? .say(&quot;hello&quot;);</code></pre>
+? say(&quot;hello&quot;);</code></pre>
 <p><code>\\</code> starts a comment that runs to the end of the line; the main form of a comment is
 <code>/* … */</code>. White space and line ends carry no meaning.</p>
 <h2 id="numbers">Numbers</h2>
@@ -599,14 +599,14 @@ comparison.</p>
 ? [str(b), #str(b), b ~ b&quot;!&quot;]
 &gt; [&quot;ét&quot;,2,b&quot;\x{c3}\x{a9}t!&quot;]</code></pre>
 <h2 id="printing">Printing</h2>
-<p><code>.say(…)</code> writes the texts of its arguments without anything between them, then a newline;
-<code>.print(…)</code> does the same without the newline. A string is written as it is, any other value
+<p><code>say(…)</code> writes the texts of its arguments without anything between them, then a newline;
+<code>print(…)</code> does the same without the newline. A string is written as it is, any other value
 as it is shown. Both give their last argument as their value.</p>
 <pre class="text"><code>[rud1]
 my(total= 3, parts= [1, 1/2, &quot;x&quot;]);
-.print(&quot;total: &quot;);
-.say(total, &quot; items, &quot;, parts);
-.say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></pre>
+print(&quot;total: &quot;);
+say(total, &quot; items, &quot;, parts);
+say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>total: 3 items, [1,1/2,&quot;x&quot;]
 half: 3/2, as a float: 1.50000000000000</code></pre>
@@ -647,9 +647,9 @@ my
 ( price(item)= if(&quot;tea&quot; == item, 3, error(&quot;no such item: &quot; ~ item))
 , total(items)= { mut my(t= 0); for(i &lt;- items, t+= price(i)); t }
 );
-.say(total([&quot;tea&quot;, &quot;tea&quot;]));
-.say(total([&quot;tea&quot;, &quot;milk&quot;]));
-.say(&quot;not reached&quot;);</code></pre>
+say(total([&quot;tea&quot;, &quot;tea&quot;]));
+say(total([&quot;tea&quot;, &quot;milk&quot;]));
+say(&quot;not reached&quot;);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>6
 we exited &lt;error(&quot;no such item: milk&quot;)&gt; at 030.rud:2:37
@@ -669,11 +669,11 @@ an overview of which object can carry which state and how each spreads.</p>
 itself. With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <pre class="text"><code>[rud1]
 my(numbers(s)= [sint.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-mut my(line= .read_line());
+mut my(line= read_line());
 while
 ( is_defined(line)
-, .say(numbers(line), &quot; sum &quot;, sum(numbers(line)));
-  line= .read_line()
+, say(numbers(line), &quot; sum &quot;, sum(numbers(line)));
+  line= read_line()
 );
 0;</code></pre>
 <p>Output:</p>

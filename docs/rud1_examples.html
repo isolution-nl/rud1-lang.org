@@ -237,7 +237,7 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 [rud1] [str(42) ~ &quot;!&quot;, sint.read(&quot;42&quot;) + 1]  \\&gt; [&quot;42!&quot;,43]
 [rud1] str.split(&quot;a,b,c&quot;, &quot;,&quot;)  \\&gt; [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]
 [rud1] str.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)  \\&gt; &quot;a-b-c&quot;
-[rud1] .say(&quot;x = &quot;, 5);  \\&gt; x = 5</code></pre>
+[rud1] say(&quot;x = &quot;, 5);  \\&gt; x = 5</code></pre>
 <h2 id="functions">Functions</h2>
 <p><strong>Recursion.</strong> A function calls itself as <code>.self(…)</code>; the functions of one <code>my(…)</code>
 see each other, in any order, and call each other by name (<code>ev</code> and <code>od</code> below).</p>
@@ -304,7 +304,7 @@ second element, the reverse.</p>
 [rud1] mut my(s= 0); for([a, b] &lt;- [[1, 2], [3, 4]], s+= a * b); s  \\&gt; 14</code></pre>
 <pre class="text"><code>[rud1]
 my(N= 3);
-for(i= 1, N, .say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
+for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 0;</code></pre>
 <p>Output:</p>
 <pre class="text"><code>1 2 3
@@ -356,9 +356,9 @@ two code points.</p>
 <pre class="text"><code>[rud1] my(half(n)= if(0 != n % 2, error(&quot;odd&quot;), n / 2)); [half(8), guard(half(7), -1)]  \\&gt; [4,-1]</code></pre>
 <pre class="text"><code>[rud1]
 my(half(n)= if(0 != n % 2, error(&quot;odd: &quot; ~ str(n)), n / 2));
-.say(half(8));
-.say(half(7));
-.say(&quot;not reached&quot;);</code></pre>
+say(half(8));
+say(half(7));
+say(&quot;not reached&quot;);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>4
 we exited &lt;error(&quot;odd: 7&quot;)&gt; at 091.rud:1:28
@@ -367,16 +367,16 @@ we exited &lt;error(&quot;odd: 7&quot;)&gt; at 091.rud:1:28
 <p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>read_line()</code>
 at the end of input are not defined (the second line: run with an empty standard input).</p>
 <pre class="text"><code>[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\&gt; [False,True,False]
-[rud1] is_defined(.read_line())  \\&gt; False</code></pre>
+[rud1] is_defined(read_line())  \\&gt; False</code></pre>
 <p><strong><code>defer</code> and <code>exit</code>.</strong> What a block defers runs when the block ends, the last deferred
 first. <code>exit(n, msg)</code> ends the program with status <code>n</code>; the message of a status other than 0
 goes to standard error, and what was deferred still runs.</p>
 <pre class="text"><code>[rud1]
-{ .defer(.say(&quot;d1&quot;));
-  .defer(.say(&quot;d2&quot;));
-  .say(&quot;working&quot;);
+{ .defer(say(&quot;d1&quot;));
+  .defer(say(&quot;d2&quot;));
+  say(&quot;working&quot;);
   exit(2, &quot;giving up&quot;);
-  .say(&quot;not reached&quot;)
+  say(&quot;not reached&quot;)
 }</code></pre>
 <p>Output:</p>
 <pre class="text"><code>working
@@ -388,8 +388,8 @@ d1</code></pre>
 <p><code>read_line()</code> gives the input up to and including the next line feed, unchanged, and is not
 defined at the end of input. Run as <code>rud1_run FILE &lt; input</code>.</p>
 <pre class="text"><code>[rud1]
-my(name= str.split(.read_line(), &quot;\n&quot;)[0]);
-.say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></pre>
+my(name= str.split(read_line(), &quot;\n&quot;)[0]);
+say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></pre>
 <p>Input:</p>
 <pre class="text"><code>Ada</code></pre>
 <p>Output:</p>
@@ -398,11 +398,11 @@ my(name= str.split(.read_line(), &quot;\n&quot;)[0]);
 <pre class="text"><code>[rud1]
 mut my(n= 0, total= 0);
 while
-( is_defined(my(line= .read_line()))
+( is_defined(my(line= read_line()))
 , n+= 1;
   total+= sum([sint.read(w) | w &lt;- str.split(str.split(line, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w])
 );
-.say(n, &quot; lines, total &quot;, total);</code></pre>
+say(n, &quot; lines, total &quot;, total);</code></pre>
 <p>Input:</p>
 <pre class="text"><code>1 2 3
 40
@@ -827,9 +827,9 @@ my
 );
 for
 ( prog &lt;- [b&quot;R10-R+-L+3L9-L+6-L+2&quot;, b&quot;R10-R+-L+2L7-R+4-R+3&quot;]
-, .say(str(prog), &quot;  &quot;, run(prog, b&quot;piet mondrian &quot;))
+, say(str(prog), &quot;  &quot;, run(prog, b&quot;piet mondrian &quot;))
 );
-.say(run(b&quot;R10-R+-L+3L9-L+6-L+2&quot;, b&quot;abcdefghijklmn&quot;));</code></pre>
+say(run(b&quot;R10-R+-L+3L9-L+6-L+2&quot;, b&quot;abcdefghijklmn&quot;));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>R10-R+-L+3L9-L+6-L+2  i paint modern
 R10-R+-L+2L7-R+4-R+3  i paint modern
@@ -890,9 +890,9 @@ my(ways=
 , v -&gt; odd(v)                           /* by recursion, with even */
 , v -&gt; !even(v)
 ]);
-.say(#ways);
-.say([f(6) | f &lt;- ways]);
-.say([f(7) | f &lt;- ways]);</code></pre>
+say(#ways);
+say([f(6) | f &lt;- ways]);
+say([f(7) | f &lt;- ways]);</code></pre>
 <p>Output (the number of ways, then each way of 6, False, and of 7, True):</p>
 <pre class="text"><code>16
 [False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False]
@@ -911,7 +911,7 @@ my
     [j | j &lt;- [0 .. N], bittest(V, j)]
   }
 );
-.say(sieve(100));</code></pre>
+say(sieve(100));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></pre>
 <h2 id="classic-programs">Classic programs</h2>
@@ -928,7 +928,7 @@ my
   , n
   )
 );
-for(i= 1, 100, .say(fizzbuzz(i)));
+for(i= 1, 100, say(fizzbuzz(i)));
 0;</code></pre>
 <p>Output, the first 15 of 100 lines:</p>
 <pre class="text"><code>1
@@ -960,14 +960,14 @@ my
     [k | k &lt;- [2..n], s[k]]
   }
 );
-.say(primes(100));</code></pre>
+say(primes(100));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></pre>
 <h3 id="greatest-common-divisor-rosettabasicgreatest_common_divisorrud">Greatest common divisor (<code>rosetta/basic/Greatest_common_divisor.rud</code>)</h3>
 <pre class="text"><code>[rud1]
 /* Rosetta Code: Greatest common divisor */
 my(gcd(a, b)= if(0 == b, a, .self(b, a % b)));
-.say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></pre>
+say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>[21,21,17,0,1099511627776]</code></pre>
 <h3 id="fibonacci-sequence-rosettaseasonedfibonacci_sequencerud">Fibonacci sequence (<code>rosetta/seasoned/Fibonacci_sequence.rud</code>)</h3>
@@ -983,8 +983,8 @@ my
   )
 , fib(n)= fib2(n)[0]
 );
-.say([fib(n) | n &lt;- [0..20]]);
-.say(fib(100));</code></pre>
+say([fib(n) | n &lt;- [0..20]]);
+say(fib(100));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765]
 354224848179261915075</code></pre>
@@ -1006,8 +1006,8 @@ my
   }
 , h= hailstone(27)
 );
-.say(#h, &quot; elements: &quot;, h[0..3], &quot; ... &quot;, h[-4 .. -1]);
-.say(longest(703));</code></pre>
+say(#h, &quot; elements: &quot;, h[0..3], &quot; ... &quot;, h[-4 .. -1]);
+say(longest(703));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>112 elements: [27,82,41,124] ... [8,4,2,1]
 [703,171]</code></pre>
@@ -1015,8 +1015,8 @@ my
 <pre class="text"><code>[rud1]
 /* Rosetta Code: Reverse a string (by characters) */
 my(reverse(s)= fold((r, c) -&gt; c ~ r, &quot;&quot;, str.to_characters(s)));
-.say(reverse(&quot;asdf&quot;));
-.say(reverse(&quot;møøse&quot;));</code></pre>
+say(reverse(&quot;asdf&quot;));
+say(reverse(&quot;møøse&quot;));</code></pre>
 <p>Output:</p>
 <pre class="text"><code>fdsa
 esøøm</code></pre>
@@ -1025,7 +1025,7 @@ esøøm</code></pre>
 <pre class="text"><code>[rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-.say(sum(numbers(.read_line())));</code></pre>
+say(sum(numbers(read_line())));</code></pre>
 <p>Input:</p>
 <pre class="text"><code> 2  -3 </code></pre>
 <p>Output:</p>

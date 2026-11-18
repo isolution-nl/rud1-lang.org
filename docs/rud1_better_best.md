@@ -132,12 +132,12 @@ twice in one `my(…)`, and a call of a known function with a wrong count or a w
 name are compile errors: nothing has run.
 
 ```text
-[rud1] .say("start"); .say(total)  \\> 1:19 error undeclared 'total'
+[rud1] say("start"); say(total)  \\> 1:19 error undeclared 'total'
 [rud1] my(a= 1, a= 2); a  \\> 1:1 error duplicate declaration 'a'
 [rud1] my(g(a, b)= a - b); g(1, c: 3)  \\> 1:21 error call of 'g': no parameter 'c'
 ```
 
-`python3.12 -c '.print("start"); .print(total)'` prints `start`, then
+`python3.12 -c '.print("start"); print(total)'` prints `start`, then
 `NameError: name 'total' is not defined`.
 
 A callee is known when it is an immutable name bound to a function. Through a `mut` name or
@@ -308,11 +308,11 @@ my
 ( half(n)= if(0 == n % 2, n // 2, error("odd"))
 , twice_half(n)= 2 * half(n)
 );
-.say(guard(twice_half(7), -1));
+say(guard(twice_half(7), -1));
 my(r= max([]));
-.say(is_defined(r));
+say(is_defined(r));
 twice_half(7);
-.say("not reached")
+say("not reached")
 ```
 
 Output:
@@ -327,7 +327,7 @@ we exited <error("odd")> at 2:35
 A program whose last value is not defined ends with such a message and exit status 1.
 
 Reason (history, generation 11): the author, "evaluation should stop at `1/0`", with a
-full disk as the case (`.write(f, d); .say("saved")` must not say "saved"). "It is exception
+full disk as the case (`write(f, d); say("saved")` must not say "saved"). "It is exception
 behaviour done with values: no new mechanism, `guard` is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: `state(x)`,
 `origin(x)`, a handler that is a function receiving the failure. A run-time error of an
@@ -446,7 +446,7 @@ run newest first.
 
 ```text
 [rud1]
-{ .defer(.say("closed")); .say("work"); 5 }
+{ .defer(say("closed")); say("work"); 5 }
 ```
 
 Output:
@@ -461,8 +461,8 @@ A deferred function is called with the block's result, however the block ended; 
 `exit` it gets `undef`.
 
 ```text
-[rud1] my(log(r)= .say("result ", r)); { .defer(log); 5 }  \\> result 5, then 5
-[rud1] { .defer((r) -> .say("got ", is_defined(r))); exit(3) }  \\> got 0
+[rud1] my(log(r)= say("result ", r)); { .defer(log); 5 }  \\> result 5, then 5
+[rud1] { .defer((r) -> say("got ", is_defined(r))); exit(3) }  \\> got 0
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are
@@ -567,7 +567,7 @@ end of input, and an `error` for a piece that is not well-formed UTF-8.
 
 ```text
 [rud1]
-my(a= .read_line(), b= .read_line(), c= .read_line()); [a, b, is_defined(c)]
+my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]
 ```
 
 Run as `printf 'quit\r\nlast' | rud1 file.rud`. Output:

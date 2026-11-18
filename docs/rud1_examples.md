@@ -73,7 +73,7 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] [str(42) ~ "!", sint.read("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
 [rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
-[rud1] .say("x = ", 5);  \\> x = 5
+[rud1] say("x = ", 5);  \\> x = 5
 ```
 
 ## Functions
@@ -199,7 +199,7 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 ```text
 [rud1]
 my(N= 3);
-for(i= 1, N, .say(str.join([str(i * j) | j <- [1..N]], " ")));
+for(i= 1, N, say(str.join([str(i * j) | j <- [1..N]], " ")));
 0;
 ```
 
@@ -296,9 +296,9 @@ two code points.
 ```text
 [rud1]
 my(half(n)= if(0 != n % 2, error("odd: " ~ str(n)), n / 2));
-.say(half(8));
-.say(half(7));
-.say("not reached");
+say(half(8));
+say(half(7));
+say("not reached");
 ```
 
 Output:
@@ -316,7 +316,7 @@ at the end of input are not defined (the second line: run with an empty standard
 
 ```text
 [rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,False]
-[rud1] is_defined(.read_line())  \\> False
+[rud1] is_defined(read_line())  \\> False
 ```
 
 **`defer` and `exit`.** What a block defers runs when the block ends, the last deferred
@@ -325,11 +325,11 @@ goes to standard error, and what was deferred still runs.
 
 ```text
 [rud1]
-{ .defer(.say("d1"));
-  .defer(.say("d2"));
-  .say("working");
+{ .defer(say("d1"));
+  .defer(say("d2"));
+  say("working");
   exit(2, "giving up");
-  .say("not reached")
+  say("not reached")
 }
 ```
 
@@ -351,8 +351,8 @@ defined at the end of input. Run as `rud1_run FILE < input`.
 
 ```text
 [rud1]
-my(name= str.split(.read_line(), "\n")[0]);
-.say("Hello, ", name, ".");
+my(name= str.split(read_line(), "\n")[0]);
+say("Hello, ", name, ".");
 ```
 
 Input:
@@ -373,11 +373,11 @@ Every line, to the end of input:
 [rud1]
 mut my(n= 0, total= 0);
 while
-( is_defined(my(line= .read_line()))
+( is_defined(my(line= read_line()))
 , n+= 1;
   total+= sum([sint.read(w) | w <- str.split(str.split(line, "\n")[0], " "), "" != w])
 );
-.say(n, " lines, total ", total);
+say(n, " lines, total ", total);
 ```
 
 Input:
@@ -790,9 +790,9 @@ my
 );
 for
 ( prog <- [b"R10-R+-L+3L9-L+6-L+2", b"R10-R+-L+2L7-R+4-R+3"]
-, .say(str(prog), "  ", run(prog, b"piet mondrian "))
+, say(str(prog), "  ", run(prog, b"piet mondrian "))
 );
-.say(run(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
+say(run(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
 ```
 
 Output:
@@ -841,9 +841,9 @@ my(ways=
 , v -> odd(v)                           /* by recursion, with even */
 , v -> !even(v)
 ]);
-.say(#ways);
-.say([f(6) | f <- ways]);
-.say([f(7) | f <- ways]);
+say(#ways);
+say([f(6) | f <- ways]);
+say([f(7) | f <- ways]);
 ```
 
 Output (the number of ways, then each way of 6, False, and of 7, True):
@@ -871,7 +871,7 @@ my
     [j | j <- [0 .. N], bittest(V, j)]
   }
 );
-.say(sieve(100));
+say(sieve(100));
 ```
 
 Output:
@@ -898,7 +898,7 @@ my
   , n
   )
 );
-for(i= 1, 100, .say(fizzbuzz(i)));
+for(i= 1, 100, say(fizzbuzz(i)));
 0;
 ```
 
@@ -938,7 +938,7 @@ my
     [k | k <- [2..n], s[k]]
   }
 );
-.say(primes(100));
+say(primes(100));
 ```
 
 Output:
@@ -953,7 +953,7 @@ Output:
 [rud1]
 /* Rosetta Code: Greatest common divisor */
 my(gcd(a, b)= if(0 == b, a, .self(b, a % b)));
-.say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
+say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
 ```
 
 Output:
@@ -977,8 +977,8 @@ my
   )
 , fib(n)= fib2(n)[0]
 );
-.say([fib(n) | n <- [0..20]]);
-.say(fib(100));
+say([fib(n) | n <- [0..20]]);
+say(fib(100));
 ```
 
 Output:
@@ -1008,8 +1008,8 @@ my
   }
 , h= hailstone(27)
 );
-.say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
-.say(longest(703));
+say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
+say(longest(703));
 ```
 
 Output:
@@ -1025,8 +1025,8 @@ Output:
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
 my(reverse(s)= fold((r, c) -> c ~ r, "", str.to_characters(s)));
-.say(reverse("asdf"));
-.say(reverse("møøse"));
+say(reverse("asdf"));
+say(reverse("møøse"));
 ```
 
 Output:
@@ -1044,7 +1044,7 @@ Its standard input is `rosetta/in/A+B.in`.
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-.say(sum(numbers(.read_line())));
+say(sum(numbers(read_line())));
 ```
 
 Input:

@@ -125,7 +125,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — | in |
 | `str.to_graphemes("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `str.to_characters("x") \\ ["x"]` (the same since YK) | in |
 | `str.printf("%5d", 42)` | decided | `1:1 error no function 'str.printf'` (the format language: open) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` | later |
-| `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `.say(42); \\ 42` | later |
+| `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `say(42); \\ 42` | later |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str.to_text([1, 2]) \\ "[1,2]"` | in |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` | in |
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` | in |
@@ -151,8 +151,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `.write(stdout, "x")` | open | `1:1 error undeclared 'write'` (handles, also `stderr`) | `.print("x"); \\ x` | in |
-| `my(f= open("data.txt")); .read(f)` | open | `1:26 error undeclared 'read'` (`open` and `f.read()` are built, the visible `read` is `stdin`'s) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `write(stdout, "x")` | open | `1:1 error undeclared 'write'` (handles, also `stderr`) | `print("x"); \\ x` | in |
+| `my(f= open("data.txt")); read(f)` | open | `1:26 error undeclared 'read'` (`open` and `f.read()` are built, the visible `read` is `stdin`'s) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs, timeouts, layers: their names are open) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
@@ -161,11 +161,11 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 ```text
 [rud1]
 mut my(total= 0);
-mut my(line= .read_line());
+mut my(line= read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, "\n")[0]);
-  line= .read_line()
+  line= read_line()
 );
 total  \\> 12
 ```
@@ -212,10 +212,10 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 |---|---|---|---|---|
 | `my(nt= use("numtheory")); nt` | proposed | `1:8 error undeclared 'use'` | the functions in the same file | in |
 | `divisors(12)` | decided | `1:1 error undeclared 'divisors'` (a name of gp) | \(a\) below | out |
-| `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `.say("hi") \\ hi` | in |
+| `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
 | `__NAME__` | proposed | `1:1 error undeclared '__NAME__'` (also `__MAIN__`, `__DIE__`) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__'` | `sum([1, 2]) \\ 3` | in |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ .say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
+| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("exit.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
@@ -258,7 +258,7 @@ be pure. Not built: `parfor`, `async` and `await`, the state `pending`.
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `.async(1)` | proposed | `1:1 error undeclared 'async'` (also `await`) | — | in |
-| `parfor(i <- [1..3], .say(i))` | proposed | `1:1 error undeclared 'parfor'` | `for(i <- [1..3], .say(i)); 0` prints `1`<br>`2`<br>`3`<br>`0` | in |
+| `parfor(i <- [1..3], say(i))` | proposed | `1:1 error undeclared 'parfor'` | `for(i <- [1..3], say(i)); 0` prints `1`<br>`2`<br>`3`<br>`0` | in |
 
 ## The symbolic layer (spec §9)
 
@@ -300,7 +300,7 @@ destructuring assignment is a compile error (spec §2):\
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule").\
-`[rud1] my(f(x)= .say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; .say("body") }; 0`\
+`[rud1] my(f(x)= say("f ", x)); mut my(a= 1); { .defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 1`\
 `\\ 0`
@@ -343,9 +343,9 @@ each with what it prints now:
   1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
   calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
   the budget up, and what was written before is lost with it.\
-  `[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel`
+  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel`
 - `rud1_run -f N` sets the depth, `rud1_run -s N` the steps. The same program with `-f 1000000`:\
-  `[rud1] .say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)`\
+  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)`\
   `\\ start`\
   `\\ 20000`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps
