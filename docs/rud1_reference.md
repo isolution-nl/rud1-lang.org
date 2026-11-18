@@ -1,0 +1,979 @@
+# Reference
+
+Every function of the library with a doc comment, made from the doc comments themselves (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
+
+## By area
+
+- **bare_00**: [`bare_00`](#bare_00)
+- **bare_01**: [`bare_01`](#bare_01)
+- **bare_02**: [`bare_02`](#bare_02)
+- **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
+- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
+- **io**: [`print`](#print), [`read_line`](#read_line), [`say`](#say)
+- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
+- **numbers**: [`ceil`](#ceil), [`floor`](#floor), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sum`](#sum), [`truncate`](#truncate)
+- **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
+- **program**: [`exit`](#exit), [`exit_status`](#exit_status)
+
+## Entries
+
+<a id="apply"></a>
+### `apply(f, L)` (lists)
+
+f of each element of L, lazily (gp's apply; generation 68, ZN)
+
+<a id="await"></a>
+### `await(L, @mode[...1])` (parallel)
+
+a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
+
+<a id="bare_00"></a>
+### `bare_00` (bare_00)
+
+the declaration and the program's end (A98.1)
+
+The core has `__CORE__.my(…)`, with its chain (`__CORE__.my.mut(…)`, `__CORE__.my.sint(…)`, …), and `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
+
+A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `__CORE__.my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's `tidy` check outside the compiler (A98.2).
+
+Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
+
+- my(x= 1) → \_\_CORE\_\_.my(x= 1)
+- my.mut(i= 0) → \_\_CORE\_\_.my.mut(i= 0)
+- my(.alias up= str.to\_uppercase) → \_\_CORE\_\_.my(.alias up= str.to\_uppercase)
+- exit(n) → \_\_CORE\_\_.exit(n)
+
+<a id="bare_01"></a>
+### `bare_01` (bare_01)
+
+the bare I/O on the standard handles (A105)
+
+The core has the standard handles' methods only: `stdout.say(…)`, `stdout.print(…)`, `stdout.write(s)`, `stdin.read()`, `stdin.read_line()`, and `stdout.flush()`, `stdout.buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+
+A leading dot names only what the lexical scope has (`.leave`, `.next`, `.return`, `.defer`, `.self`, `.doc`, `.timeout`, `.now`, …): `.say(…)` is no handle's method, the error "'.say(…)': no handle outward has 'say'".
+
+Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout.say("> ", @v))`.
+
+- say(a, b) → stdout.say(a, b)
+- print(a, b) → stdout.print(a, b)
+- write(s) → stdout.write(s)
+- read() → stdin.read()
+- read\_line() → stdin.read\_line()
+
+<a id="bare_02"></a>
+### `bare_02` (bare_02)
+
+the bare control forms (A87.1, A87.6, A87.7, A105)
+
+The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
+
+Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b].for(s))`.
+
+- if(c, a, b) → c.if(a, b)
+- if(c1, a, c2, b, e) → c1.if(a, c2, b, e) -- flat, as `elsif`; AQ
+- while(c, s) → {c}.while(s)
+- until(c, s) → {c}.until(s)
+- for(x \<- L, s) → L.for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
+- for(i= a, b, s) → \[a .. b\].for((i) -\> s)
+- and(a, b, c) → a.and(b, c) -- short-circuit on the first
+- or(a, b, c) → a.or(b, c) -- short-circuit on the first
+- not(a) → a.not() -- or `!a`
+- xor(a, b) → a.xor(b)
+- guard(x, h) → x.guard(h)
+
+<a id="binand"></a>
+### `binand(a, b)` (bits)
+
+the bits of a and b both set; a negative number as in two's complement
+
+```
+? binand(12, 10)
+> 8
+```
+
+<a id="binnot"></a>
+### `binnot(a)` (bits)
+
+every bit flipped, two's complement
+
+<a id="binor"></a>
+### `binor(a, b)` (bits)
+
+the bits of a or b set
+
+<a id="binxor"></a>
+### `binxor(a, b)` (bits)
+
+the bits set in one of a and b
+
+<a id="bitand"></a>
+### `bitand(a, b)` (bits)
+
+the same as [`binand`](#binand) (gp's name)
+
+```
+? bitand(12, 10)
+> 8
+```
+
+Calls: [`binand`](#binand)
+
+<a id="bitclear"></a>
+### `bitclear(x, n)` (bits)
+
+x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
+
+Calls: [`__CORE__.bit`](#__CORE__.bit)
+
+<a id="bitflip"></a>
+### `bitflip(x, n)` (bits)
+
+x with bit n the other way
+
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
+
+<a id="bitneg"></a>
+### `bitneg(x, @n[...1])` (bits)
+
+every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
+
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot)
+
+<a id="bitnegimply"></a>
+### `bitnegimply(x, y)` (bits)
+
+the bits of x not in y
+
+Calls: [`binand`](#binand), [`binnot`](#binnot)
+
+<a id="bitor"></a>
+### `bitor(a, b)` (bits)
+
+the same as [`binor`](#binor) (gp's name)
+
+```
+? bitor(12, 10)
+> 14
+```
+
+Calls: [`binor`](#binor)
+
+<a id="bitset"></a>
+### `bitset(x, n)` (bits)
+
+x with bit n on
+
+Calls: [`__CORE__.bit`](#__CORE__.bit)
+
+<a id="bittest"></a>
+### `bittest(x, n)` (bits)
+
+whether bit n of x is on
+
+Calls: [`__CORE__.bit`](#__CORE__.bit)
+
+<a id="bitxor"></a>
+### `bitxor(a, b)` (bits)
+
+the same as [`binxor`](#binxor) (gp's name)
+
+```
+? bitxor(12, 10)
+> 6
+```
+
+Calls: [`binxor`](#binxor)
+
+<a id="call"></a>
+### `call(f, L)` (lists)
+
+f with the elements of L as its arguments, f(@L)
+
+```
+? call(max, [2, 9])
+> 9
+```
+
+<a id="ceil"></a>
+### `ceil(x)` (numbers)
+
+the least whole number not below x
+
+```
+? ceil(-1/2)
+> 0
+```
+
+Calls: [`__CORE__.number`](#__CORE__.number)
+
+<a id="cmp"></a>
+### `cmp(a, b)` (lists)
+
+-1, 0 or 1 by the universal order, 0 exactly when a === b (A103)
+
+```
+? cmp(1, "a")
+> -1
+```
+
+<a id="col"></a>
+### `col(v)` (lists)
+
+the column of v: a list of one-element rows (spec §7)
+
+<a id="convert"></a>
+### `convert(p, x)` (data)
+
+x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
+
+<a id="currency"></a>
+### `currency(amount, decimals)` (data)
+
+the decimals as data (A07)
+
+<a id="currency_read"></a>
+### `currency_read(s, decimals)` (data)
+
+the [`currency`](#currency) value of the text s, with that many decimals
+
+```
+? currency_read("12.50", 2)
+> [amount:1250,decimals:2]
+```
+
+Calls: [`currency`](#currency)
+
+<a id="currency_text"></a>
+### `currency_text(c)` (data)
+
+the text of a [`currency`](#currency) value: its amount with its decimals
+
+```
+? my(c= currency_read("12.50", 2)); currency_text(c)
+> "12.50"
+```
+
+<a id="dict"></a>
+### `dict(m)` (lists)
+
+a \[:: …\] as a dict, a key with one value each (A95.7)
+
+<a id="dot"></a>
+### `dot(v, w)` (lists)
+
+the sum of the products of the elements of v and w at each place
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`sum`](#sum)
+
+<a id="exit"></a>
+### `exit(n, @msg[...1])` (program)
+
+a message that is not defined: the host writes its dying message
+
+<a id="exit_status"></a>
+### `exit_status()` (program)
+
+the status of the exit under way; undef while none
+
+<a id="floor"></a>
+### `floor(x)` (numbers)
+
+the greatest whole number not above x
+
+```
+? floor(-1/2)
+> -1
+```
+
+Calls: [`__CORE__.number`](#__CORE__.number)
+
+<a id="fold"></a>
+### `fold(f, @a[...1], L)` (lists)
+
+fold(f, L) of an empty list: undef
+
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure)
+
+<a id="format"></a>
+### `format` (format)
+
+printf formats as templates of parts (Handover 0c; decisions 323 to 328)
+
+format(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; sprintf(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.py). A conversion that is not translated yet is an error that names it ("not yet").
+
+<a id="format.fmt_conv"></a>
+### `format.fmt_conv(cv)` (format)
+
+\[the template's text, the value as the tree takes it\]
+
+Calls: [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_vector`](#format.fmt_vector), [`sum`](#sum)
+
+<a id="format.fmt_count"></a>
+### `format.fmt_count(code, n)` (format)
+
+code with at least n digits
+
+<a id="format.fmt_digits"></a>
+### `format.fmt_digits(c)` (format)
+
+the code of an unsigned conversion, or undef
+
+<a id="format.fmt_exact"></a>
+### `format.fmt_exact(x)` (format)
+
+a float as the exact rational it is (A21.6); another number as is
+
+<a id="format.fmt_exp10"></a>
+### `format.fmt_exp10(a)` (format)
+
+e with 10\^e \<= a \< 10\^(e + 1), a \> 0
+
+<a id="format.fmt_frac"></a>
+### `format.fmt_frac(m, k, keep)` (format)
+
+%g's fraction: m in k digits, its zeros at the end gone unless keep
+
+<a id="format.fmt_is_number"></a>
+### `format.fmt_is_number(x)` (format)
+
+until the type pass
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="format.fmt_none_of"></a>
+### `format.fmt_none_of(code)` (format)
+
+digits that write no digit for 0 (a precision of 0, as C)
+
+<a id="format.fmt_percent"></a>
+### `format.fmt_percent(cv)` (format)
+
+%3%: a % in its width, a literal; it takes no value
+
+Calls: [`max`](#max)
+
+<a id="format.fmt_pieces"></a>
+### `format.fmt_pieces(s)` (format)
+
+the parts and, for each, how the tree takes its value (none: \[\])
+
+Calls: [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_percent`](#format.fmt_percent)
+
+<a id="format.fmt_plain"></a>
+### `format.fmt_plain(cv, f, c, prec, left, sharp)` (format)
+
+%s %c %u %x %X %o %b %B: \[text, value\]
+
+Calls: [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`max`](#max)
+
+<a id="format.fmt_prefix"></a>
+### `format.fmt_prefix(c)` (format)
+
+what the \# flag puts before a value that is not 0
+
+<a id="format.fmt_round"></a>
+### `format.fmt_round(q)` (format)
+
+the nearest whole number of q \>= 0, ties to even (C's printf)
+
+<a id="format.fmt_signed"></a>
+### `format.fmt_signed(cv, f, c, prec, left, sharp)` (format)
+
+%d %i %f %F %e %E %g %G: \[text, value\]
+
+Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_round`](#format.fmt_round), [`max`](#max)
+
+<a id="format.fmt_text"></a>
+### `format.fmt_text(cv)` (format)
+
+the conversion as written, without its size
+
+<a id="format.fmt_unstar"></a>
+### `format.fmt_unstar(s, v)` (format)
+
+the format with each \* replaced by its value, and the other values
+
+Calls: [`sum`](#sum)
+
+<a id="format.fmt_vector"></a>
+### `format.fmt_vector(cv, c)` (format)
+
+%vd and its kin: the ordinals of the characters, joined by "."
+
+Calls: [`format.fmt_digits`](#format.fmt_digits)
+
+<a id="format.format"></a>
+### `format.format(s)` (format)
+
+the template of parts that writes what Perl's sprintf(s, ...) writes
+
+Calls: [`format.fmt_pieces`](#format.fmt_pieces)
+
+<a id="format.sprintf"></a>
+### `format.sprintf(s0, @v0)` (format)
+
+the text of the values v0 by the format s0, as Perl's sprintf writes it
+
+A conversion not translated yet is an error that names it ("not yet").
+
+Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_unstar`](#format.fmt_unstar)
+
+<a id="max"></a>
+### `max(@v[1...])` (numbers)
+
+the greatest of the arguments, or of the elements of a single list, all of one kind
+
+```
+? max(3, 7, 5)
+> 7
+```
+
+Calls: [`__CORE__.extreme`](#__CORE__.extreme)
+
+<a id="min"></a>
+### `min(@v[1...])` (numbers)
+
+the least of the arguments, or of the elements of a single list, all of one kind
+
+```
+? min([3, 7, 5])
+> 3
+```
+
+Calls: [`__CORE__.extreme`](#__CORE__.extreme)
+
+<a id="parapply"></a>
+### `parapply(f, L)` (parallel)
+
+f of each element of L, forced in parallel (gp's parapply; A19)
+
+Calls: [`apply`](#apply)
+
+<a id="parselect"></a>
+### `parselect(f, L)` (parallel)
+
+the elements x of L with f(x), f in parallel
+
+<a id="parsum"></a>
+### `parsum(L, @f[...1])` (parallel)
+
+the sum, the terms forced in parallel
+
+Calls: [`apply`](#apply), [`sum`](#sum)
+
+<a id="parvector"></a>
+### `parvector(n, f)` (parallel)
+
+\[f(1), .., f(n)\], forced in parallel
+
+<a id="print"></a>
+### `print(@v)` (io)
+
+print(…), standard output's print (A80.10)
+
+Calls: [`__CORE__.h_output`](#__CORE__.h_output)
+
+<a id="prod"></a>
+### `prod(L, @f[...1])` (numbers)
+
+the product of the elements of L, or of f\[0\] of each; 1 for none
+
+```
+? prod([1, 2, 3, 4])
+> 24
+? prod([])
+> 1
+```
+
+Calls: [`__CORE__.total`](#__CORE__.total)
+
+<a id="read_line"></a>
+### `read_line()` (io)
+
+read\_line(), standard input's: up to and including the next LF, else undef (A80.10)
+
+<a id="round"></a>
+### `round(x)` (numbers)
+
+to the nearest whole number, a half to the even one
+
+```
+? round(5/2)
+> 2
+? round(7/2)
+> 4
+```
+
+Calls: [`__CORE__.number`](#__CORE__.number)
+
+<a id="say"></a>
+### `say(@v)` (io)
+
+say(…), standard output's say (A80.10)
+
+Calls: [`__CORE__.h_output`](#__CORE__.h_output)
+
+<a id="scan"></a>
+### `scan(f, @a[...1], L)` (lists)
+
+the values a [`fold`](#fold) passes through, one per element of L
+
+```
+? scan((a, b) -> a + b, [1, 2, 3])
+> [1,3,6]
+```
+
+Calls: [`__CORE__.pure`](#__CORE__.pure)
+
+<a id="select"></a>
+### `select(f, L)` (lists)
+
+the elements of L for which f holds, lazily (gp's select; ZN)
+
+<a id="set"></a>
+### `set(L)` (lists)
+
+L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103)
+
+```
+? set([2, 1, 2, "a"])
+> set([1,2,"a"])
+```
+
+Calls: [`__CORE__.seq`](#__CORE__.seq)
+
+<a id="shift"></a>
+### `shift(x, n)` (bits)
+
+x times 2\^n, as in gp; of a whole x a negative n cuts towards 0
+
+```
+? shift(5, 2)
+> 20
+? shift(-5, -1)
+> -2
+```
+
+<a id="sort"></a>
+### `sort(L, @f[...1])` (lists)
+
+L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep their order
+
+```
+? sort([3, 1, 2])
+> [1,2,3]
+```
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
+
+<a id="sum"></a>
+### `sum(L, @f[...1])` (numbers)
+
+the sum of the elements of L, or of f\[0\] of each; 0 for none
+
+```
+? sum([1, 2, 3])
+> 6
+? sum([1, 2, 3], (x) -> x^2)
+> 14
+? sum([])
+> 0
+```
+
+Calls: [`__CORE__.total`](#__CORE__.total)
+
+<a id="swap"></a>
+### `swap(v, r1, r2)` (lists)
+
+v with the blocks at the ranges r1 and r2 traded (spec §5)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why)
+
+<a id="t"></a>
+### `t(M)` (lists)
+
+M.t() is M\\, as [`transpose`](#transpose) (A94.8)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
+
+<a id="transpose"></a>
+### `transpose(M)` (lists)
+
+M\\ by name (gp mattranspose)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
+
+<a id="truncate"></a>
+### `truncate(x)` (numbers)
+
+x without its fraction, towards 0
+
+```
+? truncate(-7/2)
+> -3
+```
+
+Calls: [`__CORE__.number`](#__CORE__.number), [`ceil`](#ceil), [`floor`](#floor)
+
+## Internal
+
+The startup module's own functions and the REPL's, which a program does not call.
+
+<a id="__CORE__.as_part"></a>
+### `__CORE__.as_part(v, x)`
+
+x as a part of v: of an aspect, an aspect of its type (spec §7a.1, WF)
+
+<a id="__CORE__.bit"></a>
+### `__CORE__.bit(op, n)`
+
+2\^n, n a bit number
+
+<a id="__CORE__.bytes_from_sint"></a>
+### `__CORE__.bytes_from_sint(L)`
+
+a bytes value of numbers from -128 to 127 (spec §7a.1, VR)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
+
+<a id="__CORE__.call"></a>
+### `__CORE__.call(name, L)`
+
+a call as a message shows it: str.substr("abc", 5, 1)
+
+<a id="__CORE__.debug"></a>
+### `__CORE__.debug(id, v)`
+
+a DEBUG line (A17)
+
+<a id="__CORE__.decimals"></a>
+### `__CORE__.decimals(ty, x, v, d)`
+
+v, of a type with the presentation %.dd (A20.9): its denominator divides 10\^d; of a list each element
+
+Calls: [`__CORE__.slot`](#__CORE__.slot)
+
+<a id="__CORE__.elements"></a>
+### `__CORE__.elements(v)`
+
+the arguments, or the elements of a single list, str or bytes argument
+
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq)
+
+<a id="__CORE__.extreme"></a>
+### `__CORE__.extreme(name, g, v)`
+
+max and min: g over the elements, all of one kind (one compared with another)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.others`](#__CORE__.others)
+
+<a id="__CORE__.fits"></a>
+### `__CORE__.fits(ty, x, v, c)`
+
+c = \[t, L\]: of a bytes value its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
+
+Calls: [`__CORE__.slot`](#__CORE__.slot)
+
+<a id="__CORE__.fold"></a>
+### `__CORE__.fold(f, v)`
+
+f over the elements of v, the startup module's own f known to be pure
+
+<a id="__CORE__.h_output"></a>
+### `__CORE__.h_output(id, v, end)`
+
+a handle's say and print: one write; value: the last of v, or what failed
+
+Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+
+<a id="__CORE__.handle"></a>
+### `__CORE__.handle(id)`
+
+a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3
+
+Calls: [`__CORE__.h_output`](#__CORE__.h_output)
+
+<a id="__CORE__.hyper"></a>
+### `__CORE__.hyper(op, f, a, b, side)`
+
+the hyper operators (spec §7): a \>\>op\<\< b by place ("both"), a \>\>op s ("left"), s op\<\< a ("right"); recursive on nested lists
+
+Calls: [`__CORE__.hyper_at`](#__CORE__.hyper_at), [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+
+<a id="__CORE__.hyper1"></a>
+### `__CORE__.hyper1(op, f, a)`
+
+op\<\< a (spec §7): op on each element, recursive on nested lists
+
+Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+
+<a id="__CORE__.hyper_at"></a>
+### `__CORE__.hyper_at(op, f, x, y, side)`
+
+one place of a hyper operator: a nested list goes down, else f
+
+Calls: [`__CORE__.hyper`](#__CORE__.hyper)
+
+<a id="__CORE__.hyper_index"></a>
+### `__CORE__.hyper_index(f, M)`
+
+M \>\>\[j\] (spec §7): the index of each row
+
+Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+
+<a id="__CORE__.hyper_what"></a>
+### `__CORE__.hyper_what(x)`
+
+a wrong operand as a message names it
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="__CORE__.kind"></a>
+### `__CORE__.kind(x)`
+
+the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number"; "" if not defined
+
+<a id="__CORE__.level"></a>
+### `__CORE__.level(lv, place, on, v)`
+
+a line of the level lv (A59.6) on standard error: the time, the level, the place, the text; panic and abort then end the run (status 70 and 1)
+
+Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+
+<a id="__CORE__.main"></a>
+### `__CORE__.main(r)`
+
+\_\_MAIN\_\_, the program's process (A75.38): the descriptors of 0, 1, 2 found closed at start (\[\] as a rule; each got /dev/null), its standard handles
+
+Calls: [`__CORE__.std_handle`](#__CORE__.std_handle)
+
+<a id="__CORE__.mapped"></a>
+### `__CORE__.mapped(L, f)`
+
+L, or f\[0\] of each element when f holds a function
+
+<a id="__CORE__.mark_once"></a>
+### `__CORE__.mark_once(id, f)`
+
+mark\_once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
+
+<a id="__CORE__.merged"></a>
+### `__CORE__.merged(a, b, le)`
+
+the elements of a and b in order, those of a first among equals; a failed comparison instead
+
+<a id="__CORE__.no_number"></a>
+### `__CORE__.no_number(op, x)`
+
+why x, an argument of the call op, is no number
+
+Calls: [`__CORE__.not_number`](#__CORE__.not_number)
+
+<a id="__CORE__.not_number"></a>
+### `__CORE__.not_number(x)`
+
+"" for a number or a value not defined, else what x is
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="__CORE__.number"></a>
+### `__CORE__.number(name, x)`
+
+x, if a number; else an error that names the call name(x)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
+
+<a id="__CORE__.others"></a>
+### `__CORE__.others(k)`
+
+the kinds of k that differ from the first
+
+<a id="__CORE__.output"></a>
+### `__CORE__.output(v, end)`
+
+one write; value: the last of v, or what failed
+
+Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+
+<a id="__CORE__.part"></a>
+### `__CORE__.part(v, i, n)`
+
+the n elements of v from i on, a bytes value of a bytes value, a str of a str
+
+<a id="__CORE__.process"></a>
+### `__CORE__.process(r)`
+
+a child (A58.12, A36): a record of functions over the host's number r\[0\]; r\[1\] its process id; its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
+
+Calls: [`__CORE__.handle`](#__CORE__.handle)
+
+<a id="__CORE__.pure"></a>
+### `__CORE__.pure(f, a, b)`
+
+f of a and b, as a lazy element: an effect there is an error (YO.3)
+
+<a id="__CORE__.range_chars"></a>
+### `__CORE__.range_chars(a, c)`
+
+a range a .. c (spec §5): 1 of characters (both ends a str of one code point), 0 not, 2 a str end that is neither
+
+<a id="__CORE__.range_ends"></a>
+### `__CORE__.range_ends(op, r)`
+
+the first and last element of r, a range of consecutive integers
+
+<a id="__CORE__.range_of_chars"></a>
+### `__CORE__.range_of_chars(L)`
+
+the characters of a range of code points, the surrogates left out (spec §5)
+
+<a id="__CORE__.refine"></a>
+### `__CORE__.refine(ty, x, v, R)`
+
+v, a number of the type ty (spec §6.3): inside one of the ranges R; of a list each element
+
+Calls: [`__CORE__.slot`](#__CORE__.slot)
+
+<a id="__CORE__.round_half"></a>
+### `__CORE__.round_half(x, up)`
+
+the nearest whole number to x; a half goes up when up(f) for f the one below
+
+Calls: [`floor`](#floor)
+
+<a id="__CORE__.seq"></a>
+### `__CORE__.seq(x)`
+
+the elements of a str or a bytes value as a list (spec §7a.1, VQ), else x
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="__CORE__.slice"></a>
+### `__CORE__.slice(op, v, a, b, x)`
+
+v with v\[a..b\] replaced by x, a list or a bytes value as v is (spec §5)
+
+Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slice_why`](#__CORE__.slice_why), [`__CORE__.value_why`](#__CORE__.value_why)
+
+<a id="__CORE__.slice_why"></a>
+### `__CORE__.slice_why(op, v, a, b)`
+
+why v\[a..b\] is no slice of v, or ""
+
+<a id="__CORE__.slices"></a>
+### `__CORE__.slices(op, v, a, b, c, d, x, y)`
+
+v with v\[a..b\] and v\[c..d\] replaced by x and y, both on v as it is
+
+Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slices_why`](#__CORE__.slices_why), [`__CORE__.value_why`](#__CORE__.value_why)
+
+<a id="__CORE__.slices_why"></a>
+### `__CORE__.slices_why(op, v, a, b, c, d)`
+
+why v\[a..b\] and v\[c..d\] are no two slices of v, or ""
+
+Calls: [`__CORE__.slice_why`](#__CORE__.slice_why)
+
+<a id="__CORE__.slot"></a>
+### `__CORE__.slot(ty, x, v)`
+
+a slot of the type ty as a message names it: Pct(150), Pct p= 150
+
+<a id="__CORE__.sort_le"></a>
+### `__CORE__.sort_le(op, a, b, r)`
+
+whether a goes before b, by r, what the comparison of a and b gave
+
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number)
+
+<a id="__CORE__.sorted"></a>
+### `__CORE__.sorted(L, le)`
+
+merge sort; the halves and the merge are built by \~=, so that an index into them is not computed again
+
+Calls: [`__CORE__.merged`](#__CORE__.merged)
+
+<a id="__CORE__.std_handle"></a>
+### `__CORE__.std_handle(id, r)`
+
+a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\])
+
+Calls: [`__CORE__.handle`](#__CORE__.handle)
+
+<a id="__CORE__.str_eq_caseless"></a>
+### `__CORE__.str_eq_caseless(a, b)`
+
+str.eq\_caseless: a and b the same but for case
+
+Calls: [`__CORE__.call`](#__CORE__.call)
+
+<a id="__CORE__.str_substr"></a>
+### `__CORE__.str_substr(s, i, @n[...1])`
+
+str.substr, Perl's rules: i \< 0 from the end; n clamped
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
+
+<a id="__CORE__.str_to_text"></a>
+### `__CORE__.str_to_text(@v)`
+
+the texts of v joined, what print writes (spec §7a.1, VX); alias str.print
+
+Calls: [`__CORE__.fold`](#__CORE__.fold)
+
+<a id="__CORE__.total"></a>
+### `__CORE__.total(name, g, a, L, f)`
+
+sum and prod: g over the elements of L (f\[0\] of each), from a
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq)
+
+<a id="__CORE__.transpose"></a>
+### `__CORE__.transpose(M)`
+
+M\\ (A94.8)
+
+Calls: [`__CORE__.transposed`](#__CORE__.transposed)
+
+<a id="__CORE__.transposed"></a>
+### `__CORE__.transposed(op, M)`
+
+A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
+
+<a id="__CORE__.value_why"></a>
+### `__CORE__.value_why(op, v, a, b, x)`
+
+why x cannot replace the slice a..b of v, or ""
+
+<a id="__REPL__.chomp"></a>
+### `__REPL__.chomp(s)`
+
+a line without its line feed
+
+<a id="__REPL__.fix"></a>
+### `__REPL__.fix(t, n)`
+
+the tree with % and %` … numbered: n values so far (A52.4)
+
+<a id="__REPL__.line"></a>
+### `__REPL__.line(tree, env, values)`
+
+the tree compiled after the startup module and the bindings env, run with the REPL's values: \[value, env2\]
+
+<a id="__REPL__.mark"></a>
+### `__REPL__.mark(mark, k, on)`
+
+the mark of value k: %N the number (none with the numbers off), %% a %
+
+<a id="__REPL__.run"></a>
+### `__REPL__.run(prompt, mark, cont, indent)`
+
+the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark
+
+Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent)
+
+<a id="__REPL__.silent"></a>
+### `__REPL__.silent(s)`
+
+an entry ending in ';' shows no value
