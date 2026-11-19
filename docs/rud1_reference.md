@@ -406,7 +406,9 @@ Calls: [`format.fmt_digits`](#format.fmt_digits)
 <a id="format.format"></a>
 ### `format.format(s)` (format)
 
-the template of parts that writes what Perl's sprintf(s, ...) writes
+the template of parts that writes what Perl's sprintf(s, ...) writes;
+
+it reads too, and its tree holds the padding: plain values go through sprintf (A117)
 
 ```
 ? use("format");
@@ -414,6 +416,10 @@ the template of parts that writes what Perl's sprintf(s, ...) writes
 > t{(*policy.pack.unverified: 2) a* "|" a*}
 ? str(pack(format.format("%s|%s"), ["ab", "cd"]))
 > "ab|cd"
+? unpack(format.format("%5d|%s"), b"   42|ab")
+> [[b"   ",[[42]]],b"|",b"ab"]
+? str(pack(format.format("%5d|%s"), [[b"   ", [[42]]], "ab"]))
+> "   42|ab"
 ```
 
 Calls: [`format.fmt_pieces`](#format.fmt_pieces)
