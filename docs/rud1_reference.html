@@ -838,6 +838,10 @@ does not call.</p>
 <h3 id="__core__as_partv-x"><code>__CORE__.as_part(v, x)</code></h3>
 <p>x as a part of v: of an aspect, an aspect of its type (spec §7a.1,
 WF)</p>
+<p><a id="__CORE__.as_record"></a></p>
+<h3 id="__core__as_recordx"><code>__CORE__.as_record(x)</code></h3>
+<p>x when a list, else [] (a hook's value that is no record changes
+nothing)</p>
 <p><a id="__CORE__.bit"></a></p>
 <h3 id="__core__bitop-n"><code>__CORE__.bit(op, n)</code></h3>
 <p>2^n, n a bit number</p>
@@ -900,6 +904,26 @@ href="#__CORE__.str_to_text"><code>__CORE__.str_to_text</code></a></p>
 stdin, 1 stdout, 2 stderr, an open file from 3</p>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
+<p><a id="__CORE__.has_name"></a></p>
+<h3 id="__core__has_namer-s"><code>__CORE__.has_name(r, s)</code></h3>
+<p>whether the list r has a part named s</p>
+<p><a id="__CORE__.hook_default"></a></p>
+<h3
+id="__core__hook_defaultst"><code>__CORE__.hook_default(st)</code></h3>
+<p>after_hook's default (A121): the record st is the decision, its parts
+retry:, pause:, stop:, start:, exit: the ones the machinery knows; a
+hook_error: stops the task; the final call decides nothing</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
+<p><a id="__CORE__.hook_names"></a></p>
+<h3 id="__core__hook_names"><code>__CORE__.hook_names()</code></h3>
+<p>the hook points of .async and .spawn (A121)</p>
+<p><a id="__CORE__.hooks_check"></a></p>
+<h3 id="__core__hooks_checkh"><code>__CORE__.hooks_check(h)</code></h3>
+<p>h, a hooks: record whose parts are named by hook points (A121); else
+an error naming the first other</p>
+<p>Calls: <a
+href="#__CORE__.hook_names"><code>__CORE__.hook_names</code></a></p>
 <p><a id="__CORE__.hyper"></a></p>
 <h3
 id="__core__hyperop-f-a-b-side"><code>__CORE__.hyper(op, f, a, b, side)</code></h3>
@@ -963,6 +987,10 @@ standard error and as a mark, with the id (A17)</p>
 id="__core__mergeda-b-le"><code>__CORE__.merged(a, b, le)</code></h3>
 <p>the elements of a and b in order, those of a first among equals; a
 failed comparison instead</p>
+<p><a id="__CORE__.named_last"></a></p>
+<h3
+id="__core__named_lastr-s-d"><code>__CORE__.named_last(r, s, d)</code></h3>
+<p>the last part of r named s; d when none</p>
 <p><a id="__CORE__.no_number"></a></p>
 <h3
 id="__core__no_numberop-x"><code>__CORE__.no_number(op, x)</code></h3>
@@ -1102,6 +1130,51 @@ href="#min"><code>min</code></a></p>
 <p>the texts of v joined, what print writes (spec §7a.1, VX); alias
 str.print</p>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
+<p><a id="__CORE__.task_after"></a></p>
+<h3
+id="__core__task_afterh-k-o-rv-mx"><code>__CORE__.task_after(h, k, o, rv, mx)</code></h3>
+<p>a task's hooks after its kth try (A121), o: [ok, value or message,
+again by retries: alone]: after_result or after_fail, before_retry when
+it goes again, after_end when not; whether it goes again, or a hook's
+error</p>
+<p>Calls: <a
+href="#__CORE__.task_again"><code>__CORE__.task_again</code></a>, <a
+href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.task_again"></a></p>
+<h3
+id="__core__task_againd-auto-k-rv-mx"><code>__CORE__.task_again(d, auto, k, rv, mx)</code></h3>
+<p>whether a task goes again after its kth try (A121): no after a stop:
+or a refused retry:, a retry: asked within retries: (else the setting
+retries.max, HR), else auto, what retries: alone says</p>
+<p><a id="__CORE__.task_before"></a></p>
+<h3
+id="__core__task_beforeh-k"><code>__CORE__.task_before(h, k)</code></h3>
+<p>a task's hooks before its kth try (A121): before_start, asked before
+each try (AI); then after_start, and after_retry from the second; True
+to run it, False when the start is refused ([start: False]: that try's
+soft failure, [task.refused]), or a hook's error</p>
+<p>Calls: <a
+href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.task_hook"></a></p>
+<h3
+id="__core__task_hookh-name-k-w"><code>__CORE__.task_hook(h, name, k, w)</code></h3>
+<p>a hook point of a task (A121): h's hook name, when given, called with
+the moment [hook:, try:, value: or message:]; its record (or
+[hook_error: message]) goes on the stack, which after_hook (h's, given
+the default as its second argument, or the default) works through one
+record at a time, then once more with [final: True] (a record it gives
+then is the next round's); exit: carried out here; value: the decision
+[start, retry, stop], retry 0 not asked, 1 asked, 2 refused; a
+hook_error: left in it the error that ends the task</p>
+<p>Calls: <a
+href="#__CORE__.as_record"><code>__CORE__.as_record</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.named_last"><code>__CORE__.named_last</code></a>, <a
+href="#exit"><code>exit</code></a></p>
+<p><a id="__CORE__.task_refused"></a></p>
+<h3 id="__core__task_refused"><code>__CORE__.task_refused()</code></h3>
+<p>a try whose start its before_start hook refused (A121, [start:
+False]): a soft failure</p>
 <p><a id="__CORE__.total"></a></p>
 <h3
 id="__core__totalname-g-a-l-f"><code>__CORE__.total(name, g, a, L, f)</code></h3>

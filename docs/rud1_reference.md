@@ -781,6 +781,11 @@ The startup module's own functions and the REPL's, which a program does not call
 
 x as a part of v: of an aspect, an aspect of its type (spec §7a.1, WF)
 
+<a id="__CORE__.as_record"></a>
+### `__CORE__.as_record(x)`
+
+x when a list, else \[\] (a hook's value that is no record changes nothing)
+
 <a id="__CORE__.bit"></a>
 ### `__CORE__.bit(op, n)`
 
@@ -850,6 +855,30 @@ a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 st
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 
+<a id="__CORE__.has_name"></a>
+### `__CORE__.has_name(r, s)`
+
+whether the list r has a part named s
+
+<a id="__CORE__.hook_default"></a>
+### `__CORE__.hook_default(st)`
+
+after\_hook's default (A121): the record st is the decision, its parts retry:, pause:, stop:, start:, exit: the ones the machinery knows; a hook\_error: stops the task; the final call decides nothing
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name)
+
+<a id="__CORE__.hook_names"></a>
+### `__CORE__.hook_names()`
+
+the hook points of .async and .spawn (A121)
+
+<a id="__CORE__.hooks_check"></a>
+### `__CORE__.hooks_check(h)`
+
+h, a hooks: record whose parts are named by hook points (A121); else an error naming the first other
+
+Calls: [`__CORE__.hook_names`](#__CORE__.hook_names)
+
 <a id="__CORE__.hyper"></a>
 ### `__CORE__.hyper(op, f, a, b, side)`
 
@@ -918,6 +947,11 @@ mark\_once("key", v...) at the first call: v, made by f only then, on standard e
 ### `__CORE__.merged(a, b, le)`
 
 the elements of a and b in order, those of a first among equals; a failed comparison instead
+
+<a id="__CORE__.named_last"></a>
+### `__CORE__.named_last(r, s, d)`
+
+the last part of r named s; d when none
 
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)`
@@ -1077,6 +1111,37 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
 the texts of v joined, what print writes (spec §7a.1, VX); alias str.print
 
 Calls: [`__CORE__.fold`](#__CORE__.fold)
+
+<a id="__CORE__.task_after"></a>
+### `__CORE__.task_after(h, k, o, rv, mx)`
+
+a task's hooks after its kth try (A121), o: \[ok, value or message, again by retries: alone\]: after\_result or after\_fail, before\_retry when it goes again, after\_end when not; whether it goes again, or a hook's error
+
+Calls: [`__CORE__.task_again`](#__CORE__.task_again), [`__CORE__.task_hook`](#__CORE__.task_hook)
+
+<a id="__CORE__.task_again"></a>
+### `__CORE__.task_again(d, auto, k, rv, mx)`
+
+whether a task goes again after its kth try (A121): no after a stop: or a refused retry:, a retry: asked within retries: (else the setting retries.max, HR), else auto, what retries: alone says
+
+<a id="__CORE__.task_before"></a>
+### `__CORE__.task_before(h, k)`
+
+a task's hooks before its kth try (A121): before\_start, asked before each try (AI); then after\_start, and after\_retry from the second; True to run it, False when the start is refused (\[start: False\]: that try's soft failure, \[task.refused\]), or a hook's error
+
+Calls: [`__CORE__.task_hook`](#__CORE__.task_hook)
+
+<a id="__CORE__.task_hook"></a>
+### `__CORE__.task_hook(h, name, k, w)`
+
+a hook point of a task (A121): h's hook name, when given, called with the moment \[hook:, try:, value: or message:\]; its record (or \[hook\_error: message\]) goes on the stack, which after\_hook (h's, given the default as its second argument, or the default) works through one record at a time, then once more with \[final: True\] (a record it gives then is the next round's); exit: carried out here; value: the decision \[start, retry, stop\], retry 0 not asked, 1 asked, 2 refused; a hook\_error: left in it the error that ends the task
+
+Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`exit`](#exit)
+
+<a id="__CORE__.task_refused"></a>
+### `__CORE__.task_refused()`
+
+a try whose start its before\_start hook refused (A121, \[start: False\]): a soft failure
 
 <a id="__CORE__.total"></a>
 ### `__CORE__.total(name, g, a, L, f)`
