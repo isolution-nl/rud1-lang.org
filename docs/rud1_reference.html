@@ -272,6 +272,8 @@ href="#exit_status"><code>exit_status</code></a></li>
 <p><a id="apply"></a></p>
 <h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
 <p>f of each element of L, lazily (gp's apply; generation 68, ZN)</p>
+<pre><code>? my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)
+&gt; [1,4,9]</code></pre>
 <p><a id="await"></a></p>
 <h3 id="awaitl-mode1-parallel"><code>await(L, @mode[...1])</code>
 (parallel)</h3>
@@ -369,12 +371,18 @@ complement</p>
 <p><a id="binnot"></a></p>
 <h3 id="binnota-bits"><code>binnot(a)</code> (bits)</h3>
 <p>every bit flipped, two's complement</p>
+<pre><code>? binnot(5)
+&gt; -6</code></pre>
 <p><a id="binor"></a></p>
 <h3 id="binora-b-bits"><code>binor(a, b)</code> (bits)</h3>
 <p>the bits of a or b set</p>
+<pre><code>? binor(12, 10)
+&gt; 14</code></pre>
 <p><a id="binxor"></a></p>
 <h3 id="binxora-b-bits"><code>binxor(a, b)</code> (bits)</h3>
 <p>the bits set in one of a and b</p>
+<pre><code>? binxor(12, 10)
+&gt; 6</code></pre>
 <p><a id="bitand"></a></p>
 <h3 id="bitanda-b-bits"><code>bitand(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binand"><code>binand</code></a> (gp's name)</p>
@@ -385,22 +393,30 @@ complement</p>
 <h3 id="bitclearx-n-bits"><code>bitclear(x, n)</code> (bits)</h3>
 <p>x with bit n off; <a href="#binxor"><code>binxor</code></a>, for no
 number of all but one bit (A03)</p>
+<pre><code>? bitclear(15, 1)
+&gt; 13</code></pre>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bitflip"></a></p>
 <h3 id="bitflipx-n-bits"><code>bitflip(x, n)</code> (bits)</h3>
 <p>x with bit n the other way</p>
+<pre><code>? bitflip(8, 0)
+&gt; 9</code></pre>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binxor"><code>binxor</code></a></p>
 <p><a id="bitneg"></a></p>
 <h3 id="bitnegx-n1-bits"><code>bitneg(x, @n[...1])</code> (bits)</h3>
 <p>every bit flipped; of n[0] &gt;= 0 only the low n[0] bits are kept
 (gp)</p>
+<pre><code>? bitneg(5, 4)
+&gt; 10</code></pre>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitnegimply"></a></p>
 <h3 id="bitnegimplyx-y-bits"><code>bitnegimply(x, y)</code> (bits)</h3>
 <p>the bits of x not in y</p>
+<pre><code>? bitnegimply(12, 10)
+&gt; 4</code></pre>
 <p>Calls: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitor"></a></p>
@@ -412,10 +428,14 @@ href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitset"></a></p>
 <h3 id="bitsetx-n-bits"><code>bitset(x, n)</code> (bits)</h3>
 <p>x with bit n on</p>
+<pre><code>? bitset(8, 1)
+&gt; 10</code></pre>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bittest"></a></p>
 <h3 id="bittestx-n-bits"><code>bittest(x, n)</code> (bits)</h3>
 <p>whether bit n of x is on</p>
+<pre><code>? [bittest(5, 0), bittest(5, 1)]
+&gt; [True,False]</code></pre>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bitxor"></a></p>
 <h3 id="bitxora-b-bits"><code>bitxor(a, b)</code> (bits)</h3>
@@ -443,6 +463,8 @@ href="#__CORE__.number"><code>__CORE__.number</code></a></p>
 <p><a id="col"></a></p>
 <h3 id="colv-lists"><code>col(v)</code> (lists)</h3>
 <p>the column of v: a list of one-element rows (spec §7)</p>
+<pre><code>? my(v= [1, 2]); col(v)
+&gt; [[1],[2]]</code></pre>
 <p><a id="convert"></a></p>
 <h3 id="convertp-x-data"><code>convert(p, x)</code> (data)</h3>
 <p>x through the pair p= [r, w]: read by r, written by w, its named
@@ -470,9 +492,13 @@ its amount with its decimals</p>
 <p><a id="dict"></a></p>
 <h3 id="dictm-lists"><code>dict(m)</code> (lists)</h3>
 <p>a [:: …] as a dict, a key with one value each (A95.7)</p>
+<pre><code>? my(m= [:: a: 1, b: 2]); dict(m)
+&gt; [a:1,b:2]</code></pre>
 <p><a id="dot"></a></p>
 <h3 id="dotv-w-lists"><code>dot(v, w)</code> (lists)</h3>
 <p>the sum of the products of the elements of v and w at each place</p>
+<pre><code>? my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)
+&gt; 32</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="exit"></a></p>
@@ -492,6 +518,10 @@ href="#__CORE__.number"><code>__CORE__.number</code></a></p>
 <p><a id="fold"></a></p>
 <h3 id="foldf-a1-l-lists"><code>fold(f, @a[...1], L)</code> (lists)</h3>
 <p>fold(f, L) of an empty list: undef</p>
+<pre><code>? my(L= [1, 2, 3, 4]); fold((a, b) -&gt; a + b, L)
+&gt; 10
+? my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)
+&gt; 7</code></pre>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a></p>
 <p><a id="format"></a></p>
@@ -657,21 +687,29 @@ href="#__CORE__.extreme"><code>__CORE__.extreme</code></a></p>
 <h3 id="parapplyf-l-parallel"><code>parapply(f, L)</code>
 (parallel)</h3>
 <p>f of each element of L, forced in parallel (gp's parapply; A19)</p>
+<pre><code>? my(L= [1, 2]); parapply((x) -&gt; x + 1, L)
+&gt; [2,3]</code></pre>
 <p>Calls: <a href="#apply"><code>apply</code></a></p>
 <p><a id="parselect"></a></p>
 <h3 id="parselectf-l-parallel"><code>parselect(f, L)</code>
 (parallel)</h3>
 <p>the elements x of L with f(x), f in parallel</p>
+<pre><code>? my(L= [1, 2, 3]); parselect((x) -&gt; x &gt; 1, L)
+&gt; [2,3]</code></pre>
 <p><a id="parsum"></a></p>
 <h3 id="parsuml-f1-parallel"><code>parsum(L, @f[...1])</code>
 (parallel)</h3>
 <p>the sum, the terms forced in parallel</p>
+<pre><code>? my(L= [1, 2, 3]); parsum(L)
+&gt; 6</code></pre>
 <p>Calls: <a href="#apply"><code>apply</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="parvector"></a></p>
 <h3 id="parvectorn-f-parallel"><code>parvector(n, f)</code>
 (parallel)</h3>
 <p>[f(1), .., f(n)], forced in parallel</p>
+<pre><code>? parvector(3, (i) -&gt; i^2)
+&gt; [1,4,9]</code></pre>
 <p><a id="print"></a></p>
 <h3 id="printv-io"><code>print(@v)</code> (io)</h3>
 <p>print(…), standard output's print (A80.10)</p>
@@ -713,6 +751,8 @@ one per element of L</p>
 <p><a id="select"></a></p>
 <h3 id="selectf-l-lists"><code>select(f, L)</code> (lists)</h3>
 <p>the elements of L for which f holds, lazily (gp's select; ZN)</p>
+<pre><code>? my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)
+&gt; [2,4]</code></pre>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
@@ -751,6 +791,8 @@ href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
 <p><a id="swap"></a></p>
 <h3 id="swapv-r1-r2-lists"><code>swap(v, r1, r2)</code> (lists)</h3>
 <p>v with the blocks at the ranges r1 and r2 traded (spec §5)</p>
+<pre><code>? my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])
+&gt; [4,5,3,1,2]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.part"><code>__CORE__.part</code></a>, <a
 href="#__CORE__.range_ends"><code>__CORE__.range_ends</code></a>, <a
@@ -765,6 +807,8 @@ href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="transpose"></a></p>
 <h3 id="transposem-lists"><code>transpose(M)</code> (lists)</h3>
 <p>M\ by name (gp mattranspose)</p>
+<pre><code>? my(M= [[1, 2], [3, 4]]); transpose(M)
+&gt; [[1,3],[2,4]]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="truncate"></a></p>

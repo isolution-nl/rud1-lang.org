@@ -23,6 +23,11 @@ Every function of the library with a doc comment, made from the doc comments the
 
 f of each element of L, lazily (gp's apply; generation 68, ZN)
 
+```
+? my(L= [1, 2, 3]); apply((x) -> x^2, L)
+> [1,4,9]
+```
+
 <a id="await"></a>
 ### `await(L, @mode[...1])` (parallel)
 
@@ -97,15 +102,30 @@ the bits of a and b both set; a negative number as in two's complement
 
 every bit flipped, two's complement
 
+```
+? binnot(5)
+> -6
+```
+
 <a id="binor"></a>
 ### `binor(a, b)` (bits)
 
 the bits of a or b set
 
+```
+? binor(12, 10)
+> 14
+```
+
 <a id="binxor"></a>
 ### `binxor(a, b)` (bits)
 
 the bits set in one of a and b
+
+```
+? binxor(12, 10)
+> 6
+```
 
 <a id="bitand"></a>
 ### `bitand(a, b)` (bits)
@@ -124,12 +144,22 @@ Calls: [`binand`](#binand)
 
 x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 
+```
+? bitclear(15, 1)
+> 13
+```
+
 Calls: [`__CORE__.bit`](#__CORE__.bit)
 
 <a id="bitflip"></a>
 ### `bitflip(x, n)` (bits)
 
 x with bit n the other way
+
+```
+? bitflip(8, 0)
+> 9
+```
 
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
 
@@ -138,12 +168,22 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
 
 every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 
+```
+? bitneg(5, 4)
+> 10
+```
+
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot)
 
 <a id="bitnegimply"></a>
 ### `bitnegimply(x, y)` (bits)
 
 the bits of x not in y
+
+```
+? bitnegimply(12, 10)
+> 4
+```
 
 Calls: [`binand`](#binand), [`binnot`](#binnot)
 
@@ -164,12 +204,22 @@ Calls: [`binor`](#binor)
 
 x with bit n on
 
+```
+? bitset(8, 1)
+> 10
+```
+
 Calls: [`__CORE__.bit`](#__CORE__.bit)
 
 <a id="bittest"></a>
 ### `bittest(x, n)` (bits)
 
 whether bit n of x is on
+
+```
+? [bittest(5, 0), bittest(5, 1)]
+> [True,False]
+```
 
 Calls: [`__CORE__.bit`](#__CORE__.bit)
 
@@ -222,6 +272,11 @@ Calls: [`__CORE__.number`](#__CORE__.number)
 
 the column of v: a list of one-element rows (spec §7)
 
+```
+? my(v= [1, 2]); col(v)
+> [[1],[2]]
+```
+
 <a id="convert"></a>
 ### `convert(p, x)` (data)
 
@@ -259,10 +314,20 @@ the text of a [`currency`](#currency) value: its amount with its decimals
 
 a \[:: …\] as a dict, a key with one value each (A95.7)
 
+```
+? my(m= [:: a: 1, b: 2]); dict(m)
+> [a:1,b:2]
+```
+
 <a id="dot"></a>
 ### `dot(v, w)` (lists)
 
 the sum of the products of the elements of v and w at each place
+
+```
+? my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)
+> 32
+```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`sum`](#sum)
 
@@ -292,6 +357,13 @@ Calls: [`__CORE__.number`](#__CORE__.number)
 ### `fold(f, @a[...1], L)` (lists)
 
 fold(f, L) of an empty list: undef
+
+```
+? my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)
+> 10
+? my(L= [1, 2]); fold((a, b) -> a - b, 10, L)
+> 7
+```
 
 Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure)
 
@@ -470,6 +542,11 @@ Calls: [`__CORE__.extreme`](#__CORE__.extreme)
 
 f of each element of L, forced in parallel (gp's parapply; A19)
 
+```
+? my(L= [1, 2]); parapply((x) -> x + 1, L)
+> [2,3]
+```
+
 Calls: [`apply`](#apply)
 
 <a id="parselect"></a>
@@ -477,10 +554,20 @@ Calls: [`apply`](#apply)
 
 the elements x of L with f(x), f in parallel
 
+```
+? my(L= [1, 2, 3]); parselect((x) -> x > 1, L)
+> [2,3]
+```
+
 <a id="parsum"></a>
 ### `parsum(L, @f[...1])` (parallel)
 
 the sum, the terms forced in parallel
+
+```
+? my(L= [1, 2, 3]); parsum(L)
+> 6
+```
 
 Calls: [`apply`](#apply), [`sum`](#sum)
 
@@ -488,6 +575,11 @@ Calls: [`apply`](#apply), [`sum`](#sum)
 ### `parvector(n, f)` (parallel)
 
 \[f(1), .., f(n)\], forced in parallel
+
+```
+? parvector(3, (i) -> i^2)
+> [1,4,9]
+```
 
 <a id="print"></a>
 ### `print(@v)` (io)
@@ -553,6 +645,11 @@ Calls: [`__CORE__.pure`](#__CORE__.pure)
 
 the elements of L for which f holds, lazily (gp's select; ZN)
 
+```
+? my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)
+> [2,4]
+```
+
 <a id="set"></a>
 ### `set(L)` (lists)
 
@@ -610,6 +707,11 @@ Calls: [`__CORE__.total`](#__CORE__.total)
 
 v with the blocks at the ranges r1 and r2 traded (spec §5)
 
+```
+? my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])
+> [4,5,3,1,2]
+```
+
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why)
 
 <a id="t"></a>
@@ -623,6 +725,11 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.tran
 ### `transpose(M)` (lists)
 
 M\\ by name (gp mattranspose)
+
+```
+? my(M= [[1, 2], [3, 4]]); transpose(M)
+> [[1,3],[2,4]]
+```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
 
