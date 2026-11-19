@@ -408,6 +408,14 @@ Calls: [`format.fmt_digits`](#format.fmt_digits)
 
 the template of parts that writes what Perl's sprintf(s, ...) writes
 
+```
+? use("format");
+? format.format("%s|%s")
+> t{(*policy.pack.unverified: 2) a* "|" a*}
+? str(pack(format.format("%s|%s"), ["ab", "cd"]))
+> "ab|cd"
+```
+
 Calls: [`format.fmt_pieces`](#format.fmt_pieces)
 
 <a id="format.sprintf"></a>

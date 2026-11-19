@@ -608,6 +608,11 @@ href="#format.fmt_digits"><code>format.fmt_digits</code></a></p>
 (format)</h3>
 <p>the template of parts that writes what Perl's sprintf(s, ...)
 writes</p>
+<pre><code>? use(&quot;format&quot;);
+? format.format(&quot;%s|%s&quot;)
+&gt; t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}
+? str(pack(format.format(&quot;%s|%s&quot;), [&quot;ab&quot;, &quot;cd&quot;]))
+&gt; &quot;ab|cd&quot;</code></pre>
 <p>Calls: <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 <p><a id="format.sprintf"></a></p>
