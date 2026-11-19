@@ -598,6 +598,11 @@ Calls: [`apply`](#apply), [`sum`](#sum)
 
 print(…), standard output's print (A80.10)
 
+```
+? print("x = ", 3)
+> 3
+```
+
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 
 <a id="prod"></a>
