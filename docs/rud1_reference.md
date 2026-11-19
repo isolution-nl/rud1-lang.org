@@ -960,7 +960,7 @@ the n elements of v from i on, a bytes value of a bytes value, a str of a str
 <a id="__CORE__.process"></a>
 ### `__CORE__.process(r)`
 
-a child (A58.12, A36): a record of functions over the host's number r\[0\]; r\[1\] its process id; its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
+a child (A58.12, A36): a record of functions over the host's number r\[0\]; its process id by pid() (r\[1\] the first run's); its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
 
