@@ -279,6 +279,10 @@ href="#exit_status"><code>exit_status</code></a></li>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
 L.await(), L.await("first_ok")</p>
+<pre><code>? my(r= (1 + 2).async()); r.await()
+&gt; 3
+? my(L= [(1 + 2).async(), (2 * 3).async()]); L.await()
+&gt; [3,6]</code></pre>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
 <p>the declaration and the program's end (A98.1)</p>
@@ -469,6 +473,8 @@ href="#__CORE__.number"><code>__CORE__.number</code></a></p>
 <h3 id="convertp-x-data"><code>convert(p, x)</code> (data)</h3>
 <p>x through the pair p= [r, w]: read by r, written by w, its named
 fields passed on (A05.8); x a str or bytes, the result bytes</p>
+<pre><code>? my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)
+&gt; b&quot;31/2026&quot;</code></pre>
 <p><a id="currency"></a></p>
 <h3
 id="currencyamount-decimals-data"><code>currency(amount, decimals)</code>
@@ -739,6 +745,8 @@ href="#__CORE__.number"><code>__CORE__.number</code></a></p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
 <p>say(…), standard output's say (A80.10)</p>
+<pre><code>? say(&quot;x = &quot;, 3)
+&gt; 3</code></pre>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 <p><a id="scan"></a></p>
@@ -802,6 +810,8 @@ href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M.t() is M\, as <a href="#transpose"><code>transpose</code></a>
 (A94.8)</p>
+<pre><code>? my(M= [[1, 2], [3, 4]]); M.t()
+&gt; [[1,3],[2,4]]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="transpose"></a></p>

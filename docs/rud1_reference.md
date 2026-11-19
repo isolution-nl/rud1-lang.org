@@ -33,6 +33,13 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 
 a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
 
+```
+? my(r= (1 + 2).async()); r.await()
+> 3
+? my(L= [(1 + 2).async(), (2 * 3).async()]); L.await()
+> [3,6]
+```
+
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
@@ -281,6 +288,11 @@ the column of v: a list of one-element rows (spec §7)
 ### `convert(p, x)` (data)
 
 x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
+
+```
+? my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)
+> b"31/2026"
+```
 
 <a id="currency"></a>
 ### `currency(amount, decimals)` (data)
@@ -626,6 +638,11 @@ Calls: [`__CORE__.number`](#__CORE__.number)
 
 say(…), standard output's say (A80.10)
 
+```
+? say("x = ", 3)
+> 3
+```
+
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 
 <a id="scan"></a>
@@ -718,6 +735,11 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`_
 ### `t(M)` (lists)
 
 M.t() is M\\, as [`transpose`](#transpose) (A94.8)
+
+```
+? my(M= [[1, 2], [3, 4]]); M.t()
+> [[1,3],[2,4]]
+```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
 
