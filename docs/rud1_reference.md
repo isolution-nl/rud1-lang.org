@@ -620,9 +620,9 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 Calls: [`__CORE__.total`](#__CORE__.total)
 
 <a id="read_line"></a>
-### `read_line()` (io)
+### `read_line(timeout= -1)` (io)
 
-read\_line(), standard input's: up to and including the next LF, else undef (A80.10)
+read\_line(), standard input's: up to and including the next LF, else undef (A80.10); timeout: as a handle's (A72.6, EZ)
 
 <a id="round"></a>
 ### `round(x)` (numbers)
