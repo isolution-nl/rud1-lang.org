@@ -803,6 +803,41 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 
 a call as a message shows it: str.substr("abc", 5, 1)
 
+<a id="__CORE__.child_after"></a>
+### `__CORE__.child_after(h, id, k, o)`
+
+a hooked child's hooks after its kth try (A121), o its outcome \[ok, status or message, auto, moment, max\]: a retry made due (after\_result's retry: too, AF), else its end
+
+Calls: [`__CORE__.task_after`](#__CORE__.task_after)
+
+<a id="__CORE__.child_event"></a>
+### `__CORE__.child_event(h, id, e)`
+
+an event of a hooked child given to its hooks (A121): a run due started, before\_stop observed (AK), a run's end to after\_result or after\_fail
+
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook)
+
+<a id="__CORE__.child_try"></a>
+### `__CORE__.child_try(h, id)`
+
+a hooked child's next try (A121): its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
+
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.task_before`](#__CORE__.task_before)
+
+<a id="__CORE__.child_wait"></a>
+### `__CORE__.child_wait(h, id, t)`
+
+a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, undef or an error
+
+Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name)
+
+<a id="__CORE__.children_end"></a>
+### `__CORE__.children_end()`
+
+the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGINT, a warning naming it (AQ); with -p.children.unmanaged=error the program fails
+
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook)
+
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`
 
@@ -995,6 +1030,20 @@ the n elements of v from i on, a bytes value of a bytes value, a str of a str
 ### `__CORE__.process(r)`
 
 a child (A58.12, A36): a record of functions over the host's number r\[0\]; its process id by pid() (r\[1\] the first run's); its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
+
+Calls: [`__CORE__.process_with`](#__CORE__.process_with)
+
+<a id="__CORE__.process_hooked"></a>
+### `__CORE__.process_hooked(h, r)`
+
+a child with hooks: (A121): its first start the hooks' (before\_start asked before each try), each event its waits and polls see given to them (\_\_CORE\_\_.child\_wait)
+
+Calls: [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.hooks_check`](#__CORE__.hooks_check), [`__CORE__.process_with`](#__CORE__.process_with)
+
+<a id="__CORE__.process_with"></a>
+### `__CORE__.process_with(r, wt)`
+
+a child's record, its waits by wt(id, timeout)
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
 

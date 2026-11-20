@@ -855,6 +855,52 @@ href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l"><code>__CORE__.call(name, L)</code></h3>
 <p>a call as a message shows it: str.substr("abc", 5, 1)</p>
+<p><a id="__CORE__.child_after"></a></p>
+<h3
+id="__core__child_afterh-id-k-o"><code>__CORE__.child_after(h, id, k, o)</code></h3>
+<p>a hooked child's hooks after its kth try (A121), o its outcome [ok,
+status or message, auto, moment, max]: a retry made due (after_result's
+retry: too, AF), else its end</p>
+<p>Calls: <a
+href="#__CORE__.task_after"><code>__CORE__.task_after</code></a></p>
+<p><a id="__CORE__.child_event"></a></p>
+<h3
+id="__core__child_eventh-id-e"><code>__CORE__.child_event(h, id, e)</code></h3>
+<p>an event of a hooked child given to its hooks (A121): a run due
+started, before_stop observed (AK), a run's end to after_result or
+after_fail</p>
+<p>Calls: <a
+href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
+href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
+href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.child_try"></a></p>
+<h3
+id="__core__child_tryh-id"><code>__CORE__.child_try(h, id)</code></h3>
+<p>a hooked child's next try (A121): its hooks before it, then its
+start; a refused or failed start its after_fail, a retry made due after
+the pause, else its end; a hook's error its end</p>
+<p>Calls: <a
+href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
+href="#__CORE__.task_before"><code>__CORE__.task_before</code></a></p>
+<p><a id="__CORE__.child_wait"></a></p>
+<h3
+id="__core__child_waith-id-t"><code>__CORE__.child_wait(h, id, t)</code></h3>
+<p>a hooked child's wait or poll (A121): each event the host gives
+worked through by its hooks, then the wait again, until a status, undef
+or an error</p>
+<p>Calls: <a
+href="#__CORE__.child_event"><code>__CORE__.child_event</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
+<p><a id="__CORE__.children_end"></a></p>
+<h3 id="__core__children_end"><code>__CORE__.children_end()</code></h3>
+<p>the program's end (A121, AN): each child not detached and not over
+gets a last poll, its hooks given what it saw; one still running (or a
+run due) is not managed: its before_stop (observed), then SIGINT, a
+warning naming it (AQ); with -p.children.unmanaged=error the program
+fails</p>
+<p>Calls: <a
+href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
+href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>
@@ -1024,6 +1070,23 @@ of a str</p>
 <p>a child (A58.12, A36): a record of functions over the host's number
 r[0]; its process id by pid() (r[1] the first run's); its ends asked for
 as "pipe" as handles (r[2] to r[4], 0 for none)</p>
+<p>Calls: <a
+href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
+<p><a id="__CORE__.process_hooked"></a></p>
+<h3
+id="__core__process_hookedh-r"><code>__CORE__.process_hooked(h, r)</code></h3>
+<p>a child with hooks: (A121): its first start the hooks' (before_start
+asked before each try), each event its waits and polls see given to them
+(__CORE__.child_wait)</p>
+<p>Calls: <a
+href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
+href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
+href="#__CORE__.hooks_check"><code>__CORE__.hooks_check</code></a>, <a
+href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
+<p><a id="__CORE__.process_with"></a></p>
+<h3
+id="__core__process_withr-wt"><code>__CORE__.process_with(r, wt)</code></h3>
+<p>a child's record, its waits by wt(id, timeout)</p>
 <p>Calls: <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.pure"></a></p>
