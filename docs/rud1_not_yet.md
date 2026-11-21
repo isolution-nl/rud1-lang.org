@@ -369,3 +369,9 @@ each with what it prints now:
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
   end, else as a continued fraction (`1.0 / 3` is `0.[3]`); there is no negative zero; a function shows as its
   name or as a core term (rows above).
+- A task's ends (A72.6, decision 709): `"pipe"` and `"null"` are built; a handle the starter moves in,
+  `in: h`, `out: h`, `err: h` (FX; the user: "Generally the parent will (explicitly) supply it"), does not
+  compile yet; a task's ends are set up by its starter, a task never moves one itself (the user: "A bare say() can be
+  fine, if it was properly set up, before the thread starts."). The REPL tells no task's
+  output yet (FP), and its prompt is not read while tasks run (CZ).\
+  `[rud1] .async(1, in: stdin) \\ 1:15 error 'async' takes in: "pipe" or "null"; a handle moved in (in: h, A72.6 FX) is not built yet`

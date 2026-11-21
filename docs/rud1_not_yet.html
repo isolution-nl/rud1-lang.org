@@ -1093,6 +1093,12 @@ message (under <code>{underflow: keep}</code>, not built, the <code>sint</code> 
 <li>Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
 end, else as a continued fraction (<code>1.0 / 3</code> is <code>0.[3]</code>); there is no negative zero; a function shows as its
 name or as a core term (rows above).</li>
+<li>A task's ends (A72.6, decision 709): <code>"pipe"</code> and <code>"null"</code> are built; a handle the starter moves in,
+<code>in: h</code>, <code>out: h</code>, <code>err: h</code> (FX; the user: "Generally the parent will (explicitly) supply it"), does not
+compile yet; a task's ends are set up by its starter, a task never moves one itself (the user: "A bare say() can be
+fine, if it was properly set up, before the thread starts."). The REPL tells no task's
+output yet (FP), and its prompt is not read while tasks run (CZ).<br />
+<code>[rud1] .async(1, in: stdin) \\ 1:15 error 'async' takes in: "pipe" or "null"; a handle moved in (in: h, A72.6 FX) is not built yet</code></li>
 </ul>
 </body>
 </html>

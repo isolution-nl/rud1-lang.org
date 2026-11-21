@@ -1187,6 +1187,13 @@ a hook point of a task (A121): h's hook name, when given, called with the moment
 
 Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`exit`](#exit)
 
+<a id="__CORE__.task_record"></a>
+### `__CORE__.task_record(t, ids)`
+
+a task with its own pipes (A72.6, FY, GB): the task t, which await takes from the record, and its ends asked for as "pipe" as handles (ids, 0 for none), as a child's
+
+Calls: [`__CORE__.handle`](#__CORE__.handle)
+
 <a id="__CORE__.task_refused"></a>
 ### `__CORE__.task_refused()`
 
