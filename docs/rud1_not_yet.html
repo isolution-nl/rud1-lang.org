@@ -684,7 +684,7 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <tr>
 <td style="text-align: left;"><code>my(f= open("data.txt")); read(f)</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>we exited &lt;error("read(timeout: […; 8 elements]): the seconds are a number, 0 or more, or -1 for ever")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
+<td style="text-align: left;"><code>we exited &lt;error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or -1 for ever")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
 <td style="text-align: left;"><code>f.read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -900,7 +900,7 @@ header of a template:</p>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
-be pure; <code>.async(x)</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
+be pure; <code>.async(o, f)</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
 <pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
 <table>
 <thead>
@@ -1093,12 +1093,13 @@ message (under <code>{underflow: keep}</code>, not built, the <code>sint</code> 
 <li>Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
 end, else as a continued fraction (<code>1.0 / 3</code> is <code>0.[3]</code>); there is no negative zero; a function shows as its
 name or as a core term (rows above).</li>
-<li>A task's ends (A72.6, decision 709): <code>"pipe"</code> and <code>"null"</code> are built; a handle the starter moves in,
-<code>in: h</code>, <code>out: h</code>, <code>err: h</code> (FX; the user: "Generally the parent will (explicitly) supply it"), does not
-compile yet; a task's ends are set up by its starter, a task never moves one itself (the user: "A bare say() can be
-fine, if it was properly set up, before the thread starts."). The REPL tells no task's
-output yet (FP), and its prompt is not read while tasks run (CZ).<br />
-<code>[rud1] .async(1, in: stdin) \\ 1:15 error 'async' takes in: "pipe" or "null"; a handle moved in (in: h, A72.6 FX) is not built yet</code></li>
+<li>A task's handles (A72.6, decision 710): a task reads and writes what it opened or was given
+(<code>fd:</code>); a starter's handle it was not given halts it at run time, the violation <code>handle.not_owner</code>. The
+compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
+<code>fd:</code> is the low-level way; friendlier forms are not built. <code>~</code> forces its operands, so
+<code>[null, null, null] ~ [.pipe()]</code> is no list for <code>fd:</code> (open). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
+sets for <code>.async(f)</code> is not built: it reads the settings <code>task.NAME</code>.<br />
+<code>[rud1] my(h= open("data.txt")); my(t= .async((c) -&gt; h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
 </html>

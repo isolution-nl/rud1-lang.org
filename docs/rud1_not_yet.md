@@ -149,7 +149,7 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `write(stdout, "x")` | — | `we exited <error("((x) -> …)(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 8 elements]): the seconds are a number, 0 or more, or -1 for ever")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or -1 for ever")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1, 2)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
@@ -245,7 +245,7 @@ header of a template:
 
 Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
 the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
-be pure; `.async(x)` and `t.await()` are built. Not built: `parfor`, the state `pending`.
+be pure; `.async(o, f)` and `t.await()` are built. Not built: `parfor`, the state `pending`.
 
 ```text
 [rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3],[2,3],6]
@@ -369,9 +369,10 @@ each with what it prints now:
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
   end, else as a continued fraction (`1.0 / 3` is `0.[3]`); there is no negative zero; a function shows as its
   name or as a core term (rows above).
-- A task's ends (A72.6, decision 709): `"pipe"` and `"null"` are built; a handle the starter moves in,
-  `in: h`, `out: h`, `err: h` (FX; the user: "Generally the parent will (explicitly) supply it"), does not
-  compile yet; a task's ends are set up by its starter, a task never moves one itself (the user: "A bare say() can be
-  fine, if it was properly set up, before the thread starts."). The REPL tells no task's
-  output yet (FP), and its prompt is not read while tasks run (CZ).\
-  `[rud1] .async(1, in: stdin) \\ 1:15 error 'async' takes in: "pipe" or "null"; a handle moved in (in: h, A72.6 FX) is not built yet`
+- A task's handles (A72.6, decision 710): a task reads and writes what it opened or was given
+  (`fd:`); a starter's handle it was not given halts it at run time, the violation `handle.not_owner`. The
+  compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
+  `fd:` is the low-level way; friendlier forms are not built. `~` forces its operands, so
+  `[null, null, null] ~ [.pipe()]` is no list for `fd:` (open). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
+  sets for `.async(f)` is not built: it reads the settings `task.NAME`.\
+  `[rud1] my(h= open("data.txt")); my(t= .async((c) -> h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)`

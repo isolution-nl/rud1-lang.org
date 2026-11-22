@@ -733,7 +733,7 @@ C++, Java, Perl, Python and gp say nothing. Status: decided (generation 53, U4).
 
 ## 34. `async` is dataflow: `pending`
 
-`.async(e)` gives the state `pending`; an operation on a `pending` value gives
+`.async(o, f)` gives the state `pending`; an operation on a `pending` value gives
 `pending`, and the program waits only at `await`, at a read or a write, and at a condition.
 async/await asks for an `await` at
 each use. Status: decided.

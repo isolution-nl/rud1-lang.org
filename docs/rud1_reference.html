@@ -279,9 +279,9 @@ href="#exit_status"><code>exit_status</code></a></li>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
 L.await(), L.await("first_ok")</p>
-<pre><code>? my(r= (1 + 2).async()); r.await()
+<pre><code>? my(r= .async([], (c) -&gt; 1 + 2)); r.await()
 &gt; 3
-? my(L= [(1 + 2).async(), (2 * 3).async()]); L.await()
+? my(L= [.async([], (c) -&gt; 1 + 2), .async([], (c) -&gt; 2 * 3)]); L.await()
 &gt; [3,6]</code></pre>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
@@ -1219,6 +1219,25 @@ to run it, False when the start is refused ([start: False]: that try's
 soft failure, [task.refused]), or a hook's error</p>
 <p>Calls: <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.task_fd"></a></p>
+<h3 id="__core__task_fdk"><code>__CORE__.task_fd(k)</code></h3>
+<p>a descriptor of a task's fd: list as a value (A72.6, decision 710):
+null for nothing (k 0), else the handle of the host's number k - 1</p>
+<p>Calls: <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
+<p><a id="__CORE__.task_fds"></a></p>
+<h3 id="__core__task_fdsl"><code>__CORE__.task_fds(L)</code></h3>
+<p>a task's fd: list as the host takes it (A72.6, decision 710): 0 where
+it is null, each other element as it is (an error stays one); what is no
+list as it is, which the host refuses</p>
+<p><a id="__CORE__.task_given"></a></p>
+<h3
+id="__core__task_givenids"><code>__CORE__.task_given(ids)</code></h3>
+<p>what a task's function receives (A72.6, decision 710): fd, its
+descriptors by number (ids: [the starter's ends, the task's, the task's
+token and 0, 1, 2]); the empty record without one</p>
+<p>Calls: <a
+href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 <p><a id="__CORE__.task_hook"></a></p>
 <h3
 id="__core__task_hookh-name-k-w"><code>__CORE__.task_hook(h, name, k, w)</code></h3>
@@ -1238,11 +1257,11 @@ href="#exit"><code>exit</code></a></p>
 <p><a id="__CORE__.task_record"></a></p>
 <h3
 id="__core__task_recordt-ids"><code>__CORE__.task_record(t, ids)</code></h3>
-<p>a task with its own pipes (A72.6, FY, GB): the task t, which await
-takes from the record, and its ends asked for as "pipe" as handles (ids,
-0 for none), as a child's</p>
+<p>a task with pipes made at its start (A72.6, decision 710): the task
+t, which await takes from the record, and fd, the starter's ends by
+number, null where no pipe was made; t itself without a pipe</p>
 <p>Calls: <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
+href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 <p><a id="__CORE__.task_refused"></a></p>
 <h3 id="__core__task_refused"><code>__CORE__.task_refused()</code></h3>
 <p>a try whose start its before_start hook refused (A121, [start:

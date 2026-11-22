@@ -34,9 +34,9 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
 
 ```
-? my(r= (1 + 2).async()); r.await()
+? my(r= .async([], (c) -> 1 + 2)); r.await()
 > 3
-? my(L= [(1 + 2).async(), (2 * 3).async()]); L.await()
+? my(L= [.async([], (c) -> 1 + 2), .async([], (c) -> 2 * 3)]); L.await()
 > [3,6]
 ```
 
@@ -1180,6 +1180,25 @@ a task's hooks before its kth try (A121): before\_start, asked before each try (
 
 Calls: [`__CORE__.task_hook`](#__CORE__.task_hook)
 
+<a id="__CORE__.task_fd"></a>
+### `__CORE__.task_fd(k)`
+
+a descriptor of a task's fd: list as a value (A72.6, decision 710): null for nothing (k 0), else the handle of the host's number k - 1
+
+Calls: [`__CORE__.handle`](#__CORE__.handle)
+
+<a id="__CORE__.task_fds"></a>
+### `__CORE__.task_fds(L)`
+
+a task's fd: list as the host takes it (A72.6, decision 710): 0 where it is null, each other element as it is (an error stays one); what is no list as it is, which the host refuses
+
+<a id="__CORE__.task_given"></a>
+### `__CORE__.task_given(ids)`
+
+what a task's function receives (A72.6, decision 710): fd, its descriptors by number (ids: \[the starter's ends, the task's, the task's token and 0, 1, 2\]); the empty record without one
+
+Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
+
 <a id="__CORE__.task_hook"></a>
 ### `__CORE__.task_hook(h, name, k, w)`
 
@@ -1190,9 +1209,9 @@ Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__COR
 <a id="__CORE__.task_record"></a>
 ### `__CORE__.task_record(t, ids)`
 
-a task with its own pipes (A72.6, FY, GB): the task t, which await takes from the record, and its ends asked for as "pipe" as handles (ids, 0 for none), as a child's
+a task with pipes made at its start (A72.6, decision 710): the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made; t itself without a pipe
 
-Calls: [`__CORE__.handle`](#__CORE__.handle)
+Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
 
 <a id="__CORE__.task_refused"></a>
 ### `__CORE__.task_refused()`
