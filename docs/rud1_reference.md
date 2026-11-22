@@ -1209,7 +1209,7 @@ Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__COR
 <a id="__CORE__.task_record"></a>
 ### `__CORE__.task_record(t, ids)`
 
-a task with pipes made at its start (A72.6, decision 710): the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made; t itself without a pipe
+a task with pipes made at its start (A72.6, decision 710): the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made (its parts names, so the record is made whole and await sees the task in it); t itself without a pipe
 
 Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
 

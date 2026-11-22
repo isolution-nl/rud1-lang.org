@@ -725,7 +725,7 @@ generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</c
 <p>A range and a comprehension <code>[e | x &lt;- L, filter, …]</code> give their elements when asked, so a
 list may be endless (<code>oo</code> as a bound).</p>
 <pre class="text"><code>[rud1] [x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]  \\&gt; [9,36,81,144]</code></pre>
-<p>gp's comprehensions are strict. Status: built: an element is computed once, at the first ask,
+<p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
 then kept; <code>my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1_run -p.marks.fd=2</code>
 writes one mark line.</p>
 <h2 id="16-an-operator-is-a-function-with-a-name">16. An operator is a function with a name</h2>

@@ -372,7 +372,7 @@ each with what it prints now:
 - A task's handles (A72.6, decision 710): a task reads and writes what it opened or was given
   (`fd:`); a starter's handle it was not given halts it at run time, the violation `handle.not_owner`. The
   compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
-  `fd:` is the low-level way; friendlier forms are not built. `~` forces its operands, so
-  `[null, null, null] ~ [.pipe()]` is no list for `fd:` (open). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
+  `fd:` is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
+  it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
   sets for `.async(f)` is not built: it reads the settings `task.NAME`.\
   `[rud1] my(h= open("data.txt")); my(t= .async((c) -> h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)`

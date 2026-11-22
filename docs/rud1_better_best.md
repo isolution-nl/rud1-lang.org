@@ -378,7 +378,7 @@ list may be endless (`oo` as a bound).
 [rud1] [x^2 | x <- [1..oo], 0 == x % 3][0..3]  \\> [9,36,81,144]
 ```
 
-gp's comprehensions are strict. Status: built: an element is computed once, at the first ask,
+gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
 then kept; `my(L= [mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1_run -p.marks.fd=2`
 writes one mark line.
 
