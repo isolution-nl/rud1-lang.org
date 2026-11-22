@@ -373,6 +373,7 @@ each with what it prints now:
   (`fd:`); a starter's handle it was not given halts it at run time, the violation `handle.not_owner`. The
   compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
   `fd:` is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
-  it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
-  sets for `.async(f)` is not built: it reads the settings `task.NAME`.\
+  it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
+  start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `.defaults`;
+  the settings `task.NAME` tune from outside.\
   `[rud1] my(h= open("data.txt")); my(t= .async((c) -> h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)`

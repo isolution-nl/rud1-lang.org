@@ -1097,8 +1097,9 @@ name or as a core term (rows above).</li>
 (<code>fd:</code>); a starter's handle it was not given halts it at run time, the violation <code>handle.not_owner</code>. The
 compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
 <code>fd:</code> is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
-it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). A defaults record the program
-sets for <code>.async(f)</code> is not built: it reads the settings <code>task.NAME</code>.<br />
+it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
+start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>.defaults</code>;
+the settings <code>task.NAME</code> tune from outside.<br />
 <code>[rud1] my(h= open("data.txt")); my(t= .async((c) -&gt; h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
