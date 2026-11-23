@@ -1021,7 +1021,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 <a id="__CORE__.oo_parts"></a>
 ### `__CORE__.oo_parts(r, name, place)`
 
-a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values\], such a part that is oo 0 among the values, ever whether the last such part is oo
+a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
 <a id="__CORE__.others"></a>
 ### `__CORE__.others(k)`
