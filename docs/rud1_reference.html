@@ -945,8 +945,7 @@ pure</p>
 id="__core__h_outputid-v-end"><code>__CORE__.h_output(id, v, end)</code></h3>
 <p>a handle's say and print: one write; value: the last of v, or what
 failed</p>
-<p>Calls: <a
-href="#__CORE__.str_to_text"><code>__CORE__.str_to_text</code></a></p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.handle"></a></p>
 <h3 id="__core__handleid"><code>__CORE__.handle(id)</code></h3>
 <p>a handle (A59.4): a record of functions over the host's number id: 0
@@ -1016,15 +1015,15 @@ href="#__CORE__.hyper_what"><code>__CORE__.hyper_what</code></a></p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx"><code>__CORE__.kind(x)</code></h3>
 <p>the kind of x as a message names it: "a bool", "a str", "a list", "a
-bytes value", "a number"; "" if not defined</p>
+bytes value", "a number" (oo and -oo too, decision 717); "" if not
+defined</p>
 <p><a id="__CORE__.level"></a></p>
 <h3
 id="__core__levellv-place-on-v"><code>__CORE__.level(lv, place, on, v)</code></h3>
 <p>a line of the level lv (A59.6) on standard error: the time, the
 level, the place, the text; panic and abort then end the run (status 70
 and 1)</p>
-<p>Calls: <a
-href="#__CORE__.str_to_text"><code>__CORE__.str_to_text</code></a></p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr"><code>__CORE__.main(r)</code></h3>
 <p>__MAIN__, the program's process (A75.38): the descriptors of 0, 1, 2
@@ -1080,8 +1079,7 @@ was written), ever whether the last such part is oo</p>
 <p><a id="__CORE__.output"></a></p>
 <h3 id="__core__outputv-end"><code>__CORE__.output(v, end)</code></h3>
 <p>one write; value: the last of v, or what failed</p>
-<p>Calls: <a
-href="#__CORE__.str_to_text"><code>__CORE__.str_to_text</code></a></p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.part"></a></p>
 <h3 id="__core__partv-i-n"><code>__CORE__.part(v, i, n)</code></h3>
 <p>the n elements of v from i on, a bytes value of a bytes value, a str
@@ -1089,8 +1087,8 @@ of a str</p>
 <p><a id="__CORE__.process"></a></p>
 <h3 id="__core__processr"><code>__CORE__.process(r)</code></h3>
 <p>a child (A58.12, A36): a record of functions over the host's number
-r[0]; its process id by pid() (r[1] the first run's); its ends asked for
-as "pipe" as handles (r[2] to r[4], 0 for none)</p>
+r[0]; its id by tid() (decision 716; r[1] the first run's pid); its ends
+asked for as "pipe" as handles (r[2] to r[4], 0 for none)</p>
 <p>Calls: <a
 href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
 <p><a id="__CORE__.process_hooked"></a></p>
@@ -1220,7 +1218,7 @@ href="#min"><code>min</code></a></p>
 <h3 id="__core__str_to_textv"><code>__CORE__.str_to_text(@v)</code></h3>
 <p>the texts of v joined, what print writes (spec §7a.1, VX); alias
 str.print</p>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx"><code>__CORE__.task_after(h, k, o, rv, mx)</code></h3>
@@ -1294,6 +1292,12 @@ href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 <h3 id="__core__task_refused"><code>__CORE__.task_refused()</code></h3>
 <p>a try whose start its before_start hook refused (A121, [start:
 False]): a soft failure</p>
+<p><a id="__CORE__.texts"></a></p>
+<h3 id="__core__textsv"><code>__CORE__.texts(v)</code></h3>
+<p>the texts of the elements of the list v joined; v is one argument, so
+an element in a state is that element's alone: an oo is written oo
+(decision 717)</p>
+<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
 <p><a id="__CORE__.total"></a></p>
 <h3
 id="__core__totalname-g-a-l-f"><code>__CORE__.total(name, g, a, L, f)</code></h3>

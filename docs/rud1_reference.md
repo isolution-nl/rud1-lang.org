@@ -883,7 +883,7 @@ f over the elements of v, the startup module's own f known to be pure
 
 a handle's say and print: one write; value: the last of v, or what failed
 
-Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.handle"></a>
 ### `__CORE__.handle(id)`
@@ -961,14 +961,14 @@ Calls: [`__CORE__.kind`](#__CORE__.kind)
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)`
 
-the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number"; "" if not defined
+the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number" (oo and -oo too, decision 717); "" if not defined
 
 <a id="__CORE__.level"></a>
 ### `__CORE__.level(lv, place, on, v)`
 
 a line of the level lv (A59.6) on standard error: the time, the level, the place, the text; panic and abort then end the run (status 70 and 1)
 
-Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)`
@@ -1033,7 +1033,7 @@ the kinds of k that differ from the first
 
 one write; value: the last of v, or what failed
 
-Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
+Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.part"></a>
 ### `__CORE__.part(v, i, n)`
@@ -1043,7 +1043,7 @@ the n elements of v from i on, a bytes value of a bytes value, a str of a str
 <a id="__CORE__.process"></a>
 ### `__CORE__.process(r)`
 
-a child (A58.12, A36): a record of functions over the host's number r\[0\]; its process id by pid() (r\[1\] the first run's); its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
+a child (A58.12, A36): a record of functions over the host's number r\[0\]; its id by tid() (decision 716; r\[1\] the first run's pid); its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
 
 Calls: [`__CORE__.process_with`](#__CORE__.process_with)
 
@@ -1180,7 +1180,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
 
 the texts of v joined, what print writes (spec §7a.1, VX); alias str.print
 
-Calls: [`__CORE__.fold`](#__CORE__.fold)
+Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)`
@@ -1238,6 +1238,13 @@ Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
 ### `__CORE__.task_refused()`
 
 a try whose start its before\_start hook refused (A121, \[start: False\]): a soft failure
+
+<a id="__CORE__.texts"></a>
+### `__CORE__.texts(v)`
+
+the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
+
+Calls: [`__CORE__.fold`](#__CORE__.fold)
 
 <a id="__CORE__.total"></a>
 ### `__CORE__.total(name, g, a, L, f)`
