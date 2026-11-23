@@ -34,9 +34,9 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
 
 ```
-? my(r= .async([], (c) -> 1 + 2)); r.await()
+? my(r= task(() -> 1 + 2).run()); r.await()
 > 3
-? my(L= [.async([], (c) -> 1 + 2), .async([], (c) -> 2 * 3)]); L.await()
+? my(L= [task(() -> 1 + 2).run(), task(() -> 2 * 3).run()]); L.await()
 > [3,6]
 ```
 
@@ -914,7 +914,7 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name)
 <a id="__CORE__.hook_names"></a>
 ### `__CORE__.hook_names()`
 
-the hook points of .async and .spawn (A121)
+the hook points of a task and of .spawn (A121)
 
 <a id="__CORE__.hooks_check"></a>
 ### `__CORE__.hooks_check(h)`
@@ -1238,6 +1238,11 @@ Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
 ### `__CORE__.task_refused()`
 
 a try whose start its before\_start hook refused (A121, \[start: False\]): a soft failure
+
+<a id="__CORE__.task_vals"></a>
+### `__CORE__.task_vals(l)`
+
+the parts of a task-record as .task gives them (decision 725): each part is kept as a function of no parameter, called where the part is read
 
 <a id="__CORE__.texts"></a>
 ### `__CORE__.texts(v)`

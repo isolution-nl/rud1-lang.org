@@ -279,9 +279,9 @@ href="#exit_status"><code>exit_status</code></a></li>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
 L.await(), L.await("first_ok")</p>
-<pre><code>? my(r= .async([], (c) -&gt; 1 + 2)); r.await()
+<pre><code>? my(r= task(() -&gt; 1 + 2).run()); r.await()
 &gt; 3
-? my(L= [.async([], (c) -&gt; 1 + 2), .async([], (c) -&gt; 2 * 3)]); L.await()
+? my(L= [task(() -&gt; 1 + 2).run(), task(() -&gt; 2 * 3).run()]); L.await()
 &gt; [3,6]</code></pre>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
@@ -974,7 +974,7 @@ hook_error: stops the task; the final call decides nothing</p>
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
 <p><a id="__CORE__.hook_names"></a></p>
 <h3 id="__core__hook_names"><code>__CORE__.hook_names()</code></h3>
-<p>the hook points of .async and .spawn (A121)</p>
+<p>the hook points of a task and of .spawn (A121)</p>
 <p><a id="__CORE__.hooks_check"></a></p>
 <h3 id="__core__hooks_checkh"><code>__CORE__.hooks_check(h)</code></h3>
 <p>h, a hooks: record whose parts are named by hook points (A121); else
@@ -1292,6 +1292,11 @@ href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 <h3 id="__core__task_refused"><code>__CORE__.task_refused()</code></h3>
 <p>a try whose start its before_start hook refused (A121, [start:
 False]): a soft failure</p>
+<p><a id="__CORE__.task_vals"></a></p>
+<h3 id="__core__task_valsl"><code>__CORE__.task_vals(l)</code></h3>
+<p>the parts of a task-record as .task gives them (decision 725): each
+part is kept as a function of no parameter, called where the part is
+read</p>
 <p><a id="__CORE__.texts"></a></p>
 <h3 id="__core__textsv"><code>__CORE__.texts(v)</code></h3>
 <p>the texts of the elements of the list v joined; v is one argument, so
