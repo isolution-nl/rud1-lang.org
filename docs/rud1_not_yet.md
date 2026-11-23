@@ -149,7 +149,7 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `write(stdout, "x")` | — | `we exited <error("((x) -> …)(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or -1 for ever")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1, 2)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 

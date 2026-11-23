@@ -732,10 +732,12 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 &gt; 1</code></pre>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
 <p><a id="read_line"></a></p>
-<h3 id="read_linetimeout--1-io"><code>read_line(timeout= -1)</code>
+<h3 id="read_linetimeout-oo-io"><code>read_line(timeout= oo)</code>
 (io)</h3>
 <p>read_line(), standard input's: up to and including the next LF, else
 undef (A80.10); timeout: as a handle's (A72.6, EZ)</p>
+<p>Calls: <a
+href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
 <p><a id="round"></a></p>
 <h3 id="roundx-numbers"><code>round(x)</code> (numbers)</h3>
 <p>to the nearest whole number, a half to the even one</p>
@@ -950,10 +952,19 @@ href="#__CORE__.str_to_text"><code>__CORE__.str_to_text</code></a></p>
 <p>a handle (A59.4): a record of functions over the host's number id: 0
 stdin, 1 stdout, 2 stderr, an open file from 3</p>
 <p>Calls: <a
-href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
+href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
+href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
 <p><a id="__CORE__.has_name"></a></p>
 <h3 id="__core__has_namer-s"><code>__CORE__.has_name(r, s)</code></h3>
 <p>whether the list r has a part named s</p>
+<p><a id="__CORE__.heartbeat_in"></a></p>
+<h3
+id="__core__heartbeat_inh"><code>__CORE__.heartbeat_in(h)</code></h3>
+<p>a heartbeat: value as the host takes it (decision 715): oo none, as
+0; a record whose misses: is oo ends by no number of misses ([True, …],
+__CORE__.oo_parts)</p>
+<p>Calls: <a
+href="#__CORE__.oo_parts"><code>__CORE__.oo_parts</code></a></p>
 <p><a id="__CORE__.hook_default"></a></p>
 <h3
 id="__core__hook_defaultst"><code>__CORE__.hook_default(st)</code></h3>
@@ -1054,6 +1065,14 @@ href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
+<p><a id="__CORE__.oo_parts"></a></p>
+<h3
+id="__core__oo_partsr-name-place"><code>__CORE__.oo_parts(r, name, place)</code></h3>
+<p>a start's option r as the host takes it (decision 715): oo is a state
+and no part of a list a host call can read, so a part named name (or the
+unnamed one at place) that is oo is told apart: [False, r] for what is
+no list; for a list [ever, names, values], such a part that is oo 0
+among the values, ever whether the last such part is oo</p>
 <p><a id="__CORE__.others"></a></p>
 <h3 id="__core__othersk"><code>__CORE__.others(k)</code></h3>
 <p>the kinds of k that differ from the first</p>
@@ -1088,8 +1107,8 @@ href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
 <h3
 id="__core__process_withr-wt"><code>__CORE__.process_with(r, wt)</code></h3>
 <p>a child's record, its waits by wt(id, timeout)</p>
-<p>Calls: <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
+<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
+<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
 <p><a id="__CORE__.pure"></a></p>
 <h3 id="__core__puref-a-b"><code>__CORE__.pure(f, a, b)</code></h3>
 <p>f of a and b, as a lazy element: an effect there is an error
@@ -1114,6 +1133,13 @@ id="__core__refinety-x-v-r"><code>__CORE__.refine(ty, x, v, R)</code></h3>
 <p>v, a number of the type ty (spec §6.3): inside one of the ranges R;
 of a list each element</p>
 <p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a></p>
+<p><a id="__CORE__.retries_in"></a></p>
+<h3 id="__core__retries_inr"><code>__CORE__.retries_in(r)</code></h3>
+<p>a retries: value as the host takes it (decision 715): oo, and a
+record whose max: is oo, retries without end ([True, …],
+__CORE__.oo_parts); any other state, null too, goes as it is</p>
+<p>Calls: <a
+href="#__CORE__.oo_parts"><code>__CORE__.oo_parts</code></a></p>
 <p><a id="__CORE__.round_half"></a></p>
 <h3
 id="__core__round_halfx-up"><code>__CORE__.round_half(x, up)</code></h3>
@@ -1291,6 +1317,13 @@ transpose</p>
 <h3
 id="__core__value_whyop-v-a-b-x"><code>__CORE__.value_why(op, v, a, b, x)</code></h3>
 <p>why x cannot replace the slice a..b of v, or ""</p>
+<p><a id="__CORE__.wait_time"></a></p>
+<h3
+id="__core__wait_timewhat-t"><code>__CORE__.wait_time(what, t)</code></h3>
+<p>the timeout t of a wait or a read as the host takes it (A72.6,
+decision 715): oo, for ever, is the host's own -1 (oo is a state and no
+argument of a host call); a program's -1 is refused as every number
+below 0 is</p>
 <p><a id="__REPL__.chomp"></a></p>
 <h3 id="__repl__chomps"><code>__REPL__.chomp(s)</code></h3>
 <p>a line without its line feed</p>

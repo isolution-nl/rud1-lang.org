@@ -620,9 +620,11 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 Calls: [`__CORE__.total`](#__CORE__.total)
 
 <a id="read_line"></a>
-### `read_line(timeout= -1)` (io)
+### `read_line(timeout= oo)` (io)
 
 read\_line(), standard input's: up to and including the next LF, else undef (A80.10); timeout: as a handle's (A72.6, EZ)
+
+Calls: [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="round"></a>
 ### `round(x)` (numbers)
@@ -888,12 +890,19 @@ Calls: [`__CORE__.str_to_text`](#__CORE__.str_to_text)
 
 a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3
 
-Calls: [`__CORE__.h_output`](#__CORE__.h_output)
+Calls: [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="__CORE__.has_name"></a>
 ### `__CORE__.has_name(r, s)`
 
 whether the list r has a part named s
+
+<a id="__CORE__.heartbeat_in"></a>
+### `__CORE__.heartbeat_in(h)`
+
+a heartbeat: value as the host takes it (decision 715): oo none, as 0; a record whose misses: is oo ends by no number of misses (\[True, …\], \_\_CORE\_\_.oo\_parts)
+
+Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts)
 
 <a id="__CORE__.hook_default"></a>
 ### `__CORE__.hook_default(st)`
@@ -1009,6 +1018,11 @@ x, if a number; else an error that names the call name(x)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
 
+<a id="__CORE__.oo_parts"></a>
+### `__CORE__.oo_parts(r, name, place)`
+
+a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values\], such a part that is oo 0 among the values, ever whether the last such part is oo
+
 <a id="__CORE__.others"></a>
 ### `__CORE__.others(k)`
 
@@ -1045,7 +1059,7 @@ Calls: [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__C
 
 a child's record, its waits by wt(id, timeout)
 
-Calls: [`__CORE__.handle`](#__CORE__.handle)
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)`
@@ -1073,6 +1087,13 @@ the characters of a range of code points, the surrogates left out (spec §5)
 v, a number of the type ty (spec §6.3): inside one of the ranges R; of a list each element
 
 Calls: [`__CORE__.slot`](#__CORE__.slot)
+
+<a id="__CORE__.retries_in"></a>
+### `__CORE__.retries_in(r)`
+
+a retries: value as the host takes it (decision 715): oo, and a record whose max: is oo, retries without end (\[True, …\], \_\_CORE\_\_.oo\_parts); any other state, null too, goes as it is
+
+Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts)
 
 <a id="__CORE__.round_half"></a>
 ### `__CORE__.round_half(x, up)`
@@ -1241,6 +1262,11 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 ### `__CORE__.value_why(op, v, a, b, x)`
 
 why x cannot replace the slice a..b of v, or ""
+
+<a id="__CORE__.wait_time"></a>
+### `__CORE__.wait_time(what, t)`
+
+the timeout t of a wait or a read as the host takes it (A72.6, decision 715): oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
 
 <a id="__REPL__.chomp"></a>
 ### `__REPL__.chomp(s)`
