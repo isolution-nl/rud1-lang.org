@@ -836,7 +836,7 @@ Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#_
 <a id="__CORE__.children_end"></a>
 ### `__CORE__.children_end()`
 
-the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGINT, a warning naming it (AQ); with -p.children.unmanaged=error the program fails
+the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.children.unmanaged=error the program fails
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook)
 

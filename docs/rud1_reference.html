@@ -898,9 +898,9 @@ href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
 <h3 id="__core__children_end"><code>__CORE__.children_end()</code></h3>
 <p>the program's end (A121, AN): each child not detached and not over
 gets a last poll, its hooks given what it saw; one still running (or a
-run due) is not managed: its before_stop (observed), then SIGINT, a
-warning naming it (AQ); with -p.children.unmanaged=error the program
-fails</p>
+run due) is not managed: its before_stop (observed), then SIGTERM
+(decision 721), a warning naming it (AQ); with
+-p.children.unmanaged=error the program fails</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
