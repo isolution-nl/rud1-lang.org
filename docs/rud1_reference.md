@@ -11,6 +11,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **io**: [`print`](#print), [`read_line`](#read_line), [`say`](#say)
+- **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
 - **numbers**: [`ceil`](#ceil), [`floor`](#floor), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sum`](#sum), [`truncate`](#truncate)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
@@ -525,6 +526,18 @@ A conversion not translated yet is an error that names it ("not yet").
 
 Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_unstar`](#format.fmt_unstar)
 
+<a id="lax_bool"></a>
+### `lax_bool` (lax_bool)
+
+conditions that take any value (the user: "We can suply some cast\_ or lax\_ modules.")
+
+With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). Without it a condition takes a bool only (decision 521). The normalized code shows each such condition as its comparison (n != 0, s != "", \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code.
+
+```
+? use("lax_bool"); if(1, "y", "n")
+> "y"
+```
+
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
 
@@ -1000,6 +1013,11 @@ Calls: [`__CORE__.kind`](#__CORE__.kind)
 ### `__CORE__.kind(x)`
 
 the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number" (oo and -oo too, decision 717); "" if not defined
+
+<a id="__CORE__.lax_bool"></a>
+### `__CORE__.lax_bool(x)`
+
+x where a bool is expected, under use("lax\_bool"): its type's bool\_r\_w, False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
 
 <a id="__CORE__.level"></a>
 ### `__CORE__.level(lv, place, on, v)`

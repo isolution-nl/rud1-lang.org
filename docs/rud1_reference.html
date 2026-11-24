@@ -243,6 +243,8 @@ href="#format.sprintf"><code>format.sprintf</code></a></li>
 <li><strong>io</strong>: <a href="#print"><code>print</code></a>, <a
 href="#read_line"><code>read_line</code></a>, <a
 href="#say"><code>say</code></a></li>
+<li><strong>lax_bool</strong>: <a
+href="#lax_bool"><code>lax_bool</code></a></li>
 <li><strong>lists</strong>: <a href="#apply"><code>apply</code></a>, <a
 href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
@@ -673,6 +675,20 @@ yet").</p>
 <a href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>,
 <a href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
 href="#format.fmt_unstar"><code>format.fmt_unstar</code></a></p>
+<p><a id="lax_bool"></a></p>
+<h3 id="lax_bool-lax_bool"><code>lax_bool</code> (lax_bool)</h3>
+<p>conditions that take any value (the user: "We can suply some cast_ or
+lax_ modules.")</p>
+<p>With use("lax_bool") in a scope, a condition there (of if, while, !,
+and, or, a guard) takes a value of any type by that type's bool_r_w:
+False for the type's zero or empty (0, "", [], an empty record, set or
+bytes value), True for everything else ("0", [0], [[]] are True).
+Without it a condition takes a bool only (decision 521). The normalized
+code shows each such condition as its comparison (n != 0, s != "", #L !=
+0), or as lax_bool.bool_r_w(x) where the type is not seen in the
+code.</p>
+<pre><code>? use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)
+&gt; &quot;y&quot;</code></pre>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
@@ -1070,6 +1086,12 @@ its input</p>
 <p>the kind of x as a message names it: "a bool", "a str", "a list", "a
 bytes value", "a number" (oo and -oo too, decision 717); "" if not
 defined</p>
+<p><a id="__CORE__.lax_bool"></a></p>
+<h3 id="__core__lax_boolx"><code>__CORE__.lax_bool(x)</code></h3>
+<p>x where a bool is expected, under use("lax_bool"): its type's
+bool_r_w, False for the type's zero or empty (0, "", [], an empty
+record, set or bytes value), True for everything else ("0", [0], [[]]
+are True); oo and -oo True; a value not defined stays as it is</p>
 <p><a id="__CORE__.level"></a></p>
 <h3
 id="__core__levellv-place-on-v"><code>__CORE__.level(lv, place, on, v)</code></h3>
