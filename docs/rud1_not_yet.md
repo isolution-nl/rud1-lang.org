@@ -121,7 +121,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.is_casefolded("a")` | decided | `True` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.to_casefold("a") \\ True` (without normalization) | in |
 | `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — | in |
 | `str.to_graphemes("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `str.to_characters("x") \\ ["x"]` (the same since YK) | in |
-| `str.printf("%5d", 42)` | decided | `1:1 error no function 'str.printf'` (the format language: open) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` | later |
+| `str.printf("%5d", 42)` | decided | `" 42"` (built in stage 3: `format.sprintf`, found without a `use`) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) | in |
 | `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `say(42); \\ 42` | later |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str.to_text([1, 2]) \\ "[1,2]"` | in |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` | in |
