@@ -847,9 +847,9 @@ the handle of a clone: or system: task (decision 733), one handle for the three 
 Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle)
 
 <a id="__CORE__.child_task"></a>
-### `__CORE__.child_task(aw, h, code, r)`
+### `__CORE__.child_task(aw, h, code, r, rec)`
 
-a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none); the handle
+a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none), rec the clone's task-record (.task in the clone: its parts each a function of no parameter; False for a program); the handle
 
 Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check)
 
@@ -882,9 +882,9 @@ before a look at the queue of reports (decision 735): each started clone: or sys
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 
 <a id="__CORE__.clone_run"></a>
-### `__CORE__.clone_run(f)`
+### `__CORE__.clone_run(f, t)`
 
-the code of a clone (decision 731, RL): its value is the clone's exit value, a uint 0 to 255, or a bool as exit takes it; any other value, an error too, is told on the clone's standard error and the clone ends with 255
+the code of a clone (decision 731, RL), t its task-record (.task from here on): its value is the clone's exit value, a uint 0 to 255, or a bool as exit takes it; any other value, an error too, is told on the clone's standard error and the clone ends with 255
 
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`

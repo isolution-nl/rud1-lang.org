@@ -917,11 +917,13 @@ href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.child_task"></a></p>
 <h3
-id="__core__child_taskaw-h-code-r"><code>__CORE__.child_task(aw, h, code, r)</code></h3>
+id="__core__child_taskaw-h-code-r-rec"><code>__CORE__.child_task(aw, h, code, r, rec)</code></h3>
 <p>a clone: or system: task defined (decisions 730 to 733): aw whether
 its run awaits, h its hooks (False for none), code the clone's code
 (False for a program), r what the host gives: its number r[0], its ends
-asked for as "pipe" (r[2] to r[4], 0 for none); the handle</p>
+asked for as "pipe" (r[2] to r[4], 0 for none), rec the clone's
+task-record (.task in the clone: its parts each a function of no
+parameter; False for a program); the handle</p>
 <p>Calls: <a
 href="#__CORE__.child_handle"><code>__CORE__.child_handle</code></a>, <a
 href="#__CORE__.hooks_check"><code>__CORE__.hooks_check</code></a></p>
@@ -964,11 +966,11 @@ value:]</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
 <p><a id="__CORE__.clone_run"></a></p>
-<h3 id="__core__clone_runf"><code>__CORE__.clone_run(f)</code></h3>
-<p>the code of a clone (decision 731, RL): its value is the clone's exit
-value, a uint 0 to 255, or a bool as exit takes it; any other value, an
-error too, is told on the clone's standard error and the clone ends with
-255</p>
+<h3 id="__core__clone_runf-t"><code>__CORE__.clone_run(f, t)</code></h3>
+<p>the code of a clone (decision 731, RL), t its task-record (.task from
+here on): its value is the clone's exit value, a uint 0 to 255, or a
+bool as exit takes it; any other value, an error too, is told on the
+clone's standard error and the clone ends with 255</p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>
