@@ -900,7 +900,7 @@ header of a template:</p>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
-be pure; <code>.async(o, f)</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
+be pure; <code>task(…)</code>, <code>t.run()</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
 <pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
 <table>
 <thead>
@@ -1100,7 +1100,7 @@ compiler does not see that yet: a starter's handle named in a task's function co
 it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
 start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>.defaults</code>;
 the settings <code>task.NAME</code> tune from outside.<br />
-<code>[rud1] my(h= open("data.txt")); my(t= .async((c) -&gt; h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
+<code>[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h.read_line()).run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
 </html>

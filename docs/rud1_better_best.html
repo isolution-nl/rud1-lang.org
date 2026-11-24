@@ -957,7 +957,7 @@ binding module removes it by declared rules, for libpari by the type of a result
 predicate over the call (gp's <code>ispseudoprime(x, {flag})</code>: a 0 is exact, a 1 stays <code>apx</code>).
 C++, Java, Perl, Python and gp say nothing. Status: decided (generation 53, U4).</p>
 <h2 id="34-pending">34. <code>async</code> is dataflow: <code>pending</code></h2>
-<p><code>.async(o, f)</code> gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
+<p>A task that was started (<code>t.run()</code>) gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
 <code>pending</code>, and the program waits only at <code>await</code>, at a read or a write, and at a condition.
 async/await asks for an <code>await</code> at
 each use. Status: decided.</p>

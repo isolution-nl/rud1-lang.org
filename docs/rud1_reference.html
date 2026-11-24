@@ -866,6 +866,15 @@ status or message, auto, moment, max]: a retry made due (after_result's
 retry: too, AF), else its end</p>
 <p>Calls: <a
 href="#__CORE__.task_after"><code>__CORE__.task_after</code></a></p>
+<p><a id="__CORE__.child_await"></a></p>
+<h3
+id="__core__child_awaiths-id"><code>__CORE__.child_await(hs, id)</code></h3>
+<p>t.await() of a clone: or system: task (decision 733): waits for its
+end, which is met here and does not enter the queue (QD); its exit
+value, any value (RN), or the error of an end by a signal or of a start
+that failed</p>
+<p>Calls: <a
+href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
 <p><a id="__CORE__.child_event"></a></p>
 <h3
 id="__core__child_eventh-id-e"><code>__CORE__.child_event(h, id, e)</code></h3>
@@ -876,6 +885,30 @@ after_fail</p>
 href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
 href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.child_handle"></a></p>
+<h3
+id="__core__child_handleaw-hs-r"><code>__CORE__.child_handle(aw, hs, r)</code></h3>
+<p>the handle of a clone: or system: task (decision 733), one handle for
+the three modes: run() starts it once and gives the handle (with await:
+True its exit value), await() its exit value when it has ended (an error
+when a signal ended it or it could not be started), signal(n) sends the
+system's signal (decision 734), tid() its starter's .tid with the pid of
+its run, alive() whether it runs</p>
+<p>Calls: <a
+href="#__CORE__.child_await"><code>__CORE__.child_await</code></a>, <a
+href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
+href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
+<p><a id="__CORE__.child_task"></a></p>
+<h3
+id="__core__child_taskaw-h-code-r"><code>__CORE__.child_task(aw, h, code, r)</code></h3>
+<p>a clone: or system: task defined (decisions 730 to 733): aw whether
+its run awaits, h its hooks (False for none), code the clone's code
+(False for a program), r what the host gives: its number r[0], its ends
+asked for as "pipe" (r[2] to r[4], 0 for none); the handle</p>
+<p>Calls: <a
+href="#__CORE__.child_handle"><code>__CORE__.child_handle</code></a>, <a
+href="#__CORE__.hooks_check"><code>__CORE__.hooks_check</code></a></p>
 <p><a id="__CORE__.child_try"></a></p>
 <h3
 id="__core__child_tryh-id"><code>__CORE__.child_try(h, id)</code></h3>
@@ -884,6 +917,7 @@ start; a refused or failed start its after_fail, a retry made due after
 the pause, else its end; a hook's error its end</p>
 <p>Calls: <a
 href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
+href="#__CORE__.clone_run"><code>__CORE__.clone_run</code></a>, <a
 href="#__CORE__.task_before"><code>__CORE__.task_before</code></a></p>
 <p><a id="__CORE__.child_wait"></a></p>
 <h3
@@ -904,6 +938,21 @@ run due) is not managed: its before_stop (observed), then SIGTERM
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
+<p><a id="__CORE__.children_harvest"></a></p>
+<h3
+id="__core__children_harvest"><code>__CORE__.children_harvest()</code></h3>
+<p>before a look at the queue of reports (decision 735): each started
+clone: or system: task of the task that runs gets a poll, its hooks
+given what it saw; one that ended enters the queue, [tid:, at:, state:,
+value:]</p>
+<p>Calls: <a
+href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
+<p><a id="__CORE__.clone_run"></a></p>
+<h3 id="__core__clone_runf"><code>__CORE__.clone_run(f)</code></h3>
+<p>the code of a clone (decision 731, RL): its value is the clone's exit
+value, a uint 0 to 255, or a bool as exit takes it; any other value, an
+error too, is told on the clone's standard error and the clone ends with
+255</p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>
@@ -974,7 +1023,7 @@ hook_error: stops the task; the final call decides nothing</p>
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
 <p><a id="__CORE__.hook_names"></a></p>
 <h3 id="__core__hook_names"><code>__CORE__.hook_names()</code></h3>
-<p>the hook points of a task and of .spawn (A121)</p>
+<p>the hook points of a task (A121)</p>
 <p><a id="__CORE__.hooks_check"></a></p>
 <h3 id="__core__hooks_checkh"><code>__CORE__.hooks_check(h)</code></h3>
 <p>h, a hooks: record whose parts are named by hook points (A121); else
@@ -1012,6 +1061,10 @@ href="#__CORE__.hyper_what"><code>__CORE__.hyper_what</code></a></p>
 <h3 id="__core__hyper_whatx"><code>__CORE__.hyper_what(x)</code></h3>
 <p>a wrong operand as a message names it</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a></p>
+<p><a id="__CORE__.id2msg"></a></p>
+<h3 id="__core__id2msgid"><code>__CORE__.id2msg(id)</code></h3>
+<p>.id2msg(id) (decision 736), the text of a message id; built small:
+its input</p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx"><code>__CORE__.kind(x)</code></h3>
 <p>the kind of x as a message names it: "a bool", "a str", "a list", "a
@@ -1084,30 +1137,6 @@ was written), ever whether the last such part is oo</p>
 <h3 id="__core__partv-i-n"><code>__CORE__.part(v, i, n)</code></h3>
 <p>the n elements of v from i on, a bytes value of a bytes value, a str
 of a str</p>
-<p><a id="__CORE__.process"></a></p>
-<h3 id="__core__processr"><code>__CORE__.process(r)</code></h3>
-<p>a child (A58.12, A36): a record of functions over the host's number
-r[0]; its id by tid() (decision 716; r[1] the first run's pid); its ends
-asked for as "pipe" as handles (r[2] to r[4], 0 for none)</p>
-<p>Calls: <a
-href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
-<p><a id="__CORE__.process_hooked"></a></p>
-<h3
-id="__core__process_hookedh-r"><code>__CORE__.process_hooked(h, r)</code></h3>
-<p>a child with hooks: (A121): its first start the hooks' (before_start
-asked before each try), each event its waits and polls see given to them
-(__CORE__.child_wait)</p>
-<p>Calls: <a
-href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
-href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
-href="#__CORE__.hooks_check"><code>__CORE__.hooks_check</code></a>, <a
-href="#__CORE__.process_with"><code>__CORE__.process_with</code></a></p>
-<p><a id="__CORE__.process_with"></a></p>
-<h3
-id="__core__process_withr-wt"><code>__CORE__.process_with(r, wt)</code></h3>
-<p>a child's record, its waits by wt(id, timeout)</p>
-<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
-<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
 <p><a id="__CORE__.pure"></a></p>
 <h3 id="__core__puref-a-b"><code>__CORE__.pure(f, a, b)</code></h3>
 <p>f of a and b, as a lazy element: an effect there is an error

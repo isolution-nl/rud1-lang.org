@@ -812,6 +812,13 @@ a hooked child's hooks after its kth try (A121), o its outcome \[ok, status or m
 
 Calls: [`__CORE__.task_after`](#__CORE__.task_after)
 
+<a id="__CORE__.child_await"></a>
+### `__CORE__.child_await(hs, id)`
+
+t.await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its exit value, any value (RN), or the error of an end by a signal or of a start that failed
+
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
+
 <a id="__CORE__.child_event"></a>
 ### `__CORE__.child_event(h, id, e)`
 
@@ -819,12 +826,26 @@ an event of a hooked child given to its hooks (A121): a run due started, before\
 
 Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook)
 
+<a id="__CORE__.child_handle"></a>
+### `__CORE__.child_handle(aw, hs, r)`
+
+the handle of a clone: or system: task (decision 733), one handle for the three modes: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .tid with the pid of its run, alive() whether it runs
+
+Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle)
+
+<a id="__CORE__.child_task"></a>
+### `__CORE__.child_task(aw, h, code, r)`
+
+a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none); the handle
+
+Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check)
+
 <a id="__CORE__.child_try"></a>
 ### `__CORE__.child_try(h, id)`
 
 a hooked child's next try (A121): its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
 
-Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.task_before`](#__CORE__.task_before)
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before)
 
 <a id="__CORE__.child_wait"></a>
 ### `__CORE__.child_wait(h, id, t)`
@@ -839,6 +860,18 @@ Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#_
 the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.children.unmanaged=error the program fails
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook)
+
+<a id="__CORE__.children_harvest"></a>
+### `__CORE__.children_harvest()`
+
+before a look at the queue of reports (decision 735): each started clone: or system: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
+
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
+
+<a id="__CORE__.clone_run"></a>
+### `__CORE__.clone_run(f)`
+
+the code of a clone (decision 731, RL): its value is the clone's exit value, a uint 0 to 255, or a bool as exit takes it; any other value, an error too, is told on the clone's standard error and the clone ends with 255
 
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`
@@ -914,7 +947,7 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name)
 <a id="__CORE__.hook_names"></a>
 ### `__CORE__.hook_names()`
 
-the hook points of a task and of .spawn (A121)
+the hook points of a task (A121)
 
 <a id="__CORE__.hooks_check"></a>
 ### `__CORE__.hooks_check(h)`
@@ -957,6 +990,11 @@ Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what)
 a wrong operand as a message names it
 
 Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="__CORE__.id2msg"></a>
+### `__CORE__.id2msg(id)`
+
+.id2msg(id) (decision 736), the text of a message id; built small: its input
 
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)`
@@ -1039,27 +1077,6 @@ Calls: [`__CORE__.texts`](#__CORE__.texts)
 ### `__CORE__.part(v, i, n)`
 
 the n elements of v from i on, a bytes value of a bytes value, a str of a str
-
-<a id="__CORE__.process"></a>
-### `__CORE__.process(r)`
-
-a child (A58.12, A36): a record of functions over the host's number r\[0\]; its id by tid() (decision 716; r\[1\] the first run's pid); its ends asked for as "pipe" as handles (r\[2\] to r\[4\], 0 for none)
-
-Calls: [`__CORE__.process_with`](#__CORE__.process_with)
-
-<a id="__CORE__.process_hooked"></a>
-### `__CORE__.process_hooked(h, r)`
-
-a child with hooks: (A121): its first start the hooks' (before\_start asked before each try), each event its waits and polls see given to them (\_\_CORE\_\_.child\_wait)
-
-Calls: [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.hooks_check`](#__CORE__.hooks_check), [`__CORE__.process_with`](#__CORE__.process_with)
-
-<a id="__CORE__.process_with"></a>
-### `__CORE__.process_with(r, wt)`
-
-a child's record, its waits by wt(id, timeout)
-
-Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)`

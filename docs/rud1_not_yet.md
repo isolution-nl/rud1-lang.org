@@ -245,7 +245,7 @@ header of a template:
 
 Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
 the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
-be pure; `.async(o, f)` and `t.await()` are built. Not built: `parfor`, the state `pending`.
+be pure; `task(…)`, `t.run()` and `t.await()` are built. Not built: `parfor`, the state `pending`.
 
 ```text
 [rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3],[2,3],6]
@@ -376,4 +376,4 @@ each with what it prints now:
   it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
   start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `.defaults`;
   the settings `task.NAME` tune from outside.\
-  `[rud1] my(h= open("data.txt")); my(t= .async((c) -> h.read_line())); \\ 1:46 violation 'handle.not_owner' (nothing after it ran, nothing written)`
+  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h.read_line()).run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`
