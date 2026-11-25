@@ -320,7 +320,7 @@ Output:
 ```text
 -1
 False
-we exited <error("odd")> at 2:35
+we exited <error("odd [E0d6b77]")> at 2:35
   in (half at 3:22, twice_half at 8:1)
 ```
 

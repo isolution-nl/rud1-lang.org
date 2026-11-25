@@ -305,7 +305,7 @@ Output:
 
 ```text
 4
-we exited <error("odd: 7")> at 091.rud:1:28
+we exited <error("odd: 7 [E0f5eea]")> at 091.rud:1:28
   in (half at 091.rud:3:5, say at 091.rud:3:1)
 ```
 

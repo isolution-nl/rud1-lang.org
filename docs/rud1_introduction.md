@@ -540,7 +540,7 @@ Output:
 
 ```text
 6
-we exited <error("no such item: milk")> at 030.rud:2:37
+we exited <error("no such item: milk [E04cd7e]")> at 030.rud:2:37
   in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)
 ```
 
