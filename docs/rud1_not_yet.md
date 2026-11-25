@@ -196,7 +196,7 @@ strict; `||` ("or else") says that the first one wins:
 ```
 
 ```text
-[rud1] unpack(t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex || &dec}, b"15")  \\> [[b"15"]]
+[rud1] unpack(t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex || &dec}, b"15")  \\> [b"15"]
 ```
 
 ## Modules (spec §9a, §9b)
@@ -311,9 +311,9 @@ each with what it prints now:
   UTF-8).\
   `[rud1] template(b"C n") \\ t{C n}`
 - A pattern that is recursive through another pattern can be a variant.\
-  `[rud1] unpack(t{&val ::= &arr | $dec+ ; &arr ::= "[" &val "]" ; &val}, b"7") \\ [[7]]`
+  `[rud1] unpack(t{&val ::= &arr | $dec+ ; &arr ::= "[" &val "]" ; &val}, b"7") \\ [7]`
 - A repeat of a pattern inside itself ends.\
-  `[rud1] unpack(t{&p ::= "(" &p* ")" ; &p}, b"()") \\ [[b"(",[],b")"]]`
+  `[rud1] unpack(t{&p ::= "(" &p* ")" ; &p}, b"()") \\ [b"(",[],b")"]`
 - A failure deep inside a recursive pattern is final: once a variant or a round has read
   bytes and then enters a recursive pattern, nothing else takes over.\
   `[rud1] unpack(t{&r ::= "(" &r ")" | "a" ; &r || x*}, b"((a")`\

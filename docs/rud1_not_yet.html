@@ -800,7 +800,7 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 strict; <code>||</code> ("or else") says that the first one wins:</p>
 <pre class="text"><code>[rud1] unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec}, b&quot;15&quot;)
 \\ 1:8 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></pre>
-<pre class="text"><code>[rud1] unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec}, b&quot;15&quot;)  \\&gt; [[b&quot;15&quot;]]</code></pre>
+<pre class="text"><code>[rud1] unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec}, b&quot;15&quot;)  \\&gt; [b&quot;15&quot;]</code></pre>
 <h2 id="modules-spec-9a-9b">Modules (spec §9a, §9b)</h2>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
 <code>say</code>, …) is the only module, and it is always there.</p>
@@ -1029,9 +1029,9 @@ each with what it prints now:</p>
 UTF-8).<br />
 <code>[rud1] template(b"C n") \\ t{C n}</code></li>
 <li>A pattern that is recursive through another pattern can be a variant.<br />
-<code>[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [[7]]</code></li>
+<code>[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
 <li>A repeat of a pattern inside itself ends.<br />
-<code>[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [[b"(",[],b")"]]</code></li>
+<code>[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(",[],b")"]</code></li>
 <li>A failure deep inside a recursive pattern is final: once a variant or a round has read
 bytes and then enters a recursive pattern, nothing else takes over.<br />
 <code>[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />

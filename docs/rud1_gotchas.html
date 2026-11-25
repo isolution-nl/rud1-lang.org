@@ -345,7 +345,7 @@ the shortest text both read (<code>1</code>: "variants 1 and 2 can read the same
 through, a tie goes to the first listed; and <code>pack</code> reads back what it wrote. With
 ranking lax the first listed wins silently: the decimal 15 is written as <code>15</code> and read as
 hex. Write <code>||</code> where one variant is meant to win (<code>&amp;hex || &amp;dec</code> reads <code>15</code> as
-<code>[[b"15"]]</code>). Only <code>policy.ranking</code> 2 lets a tie through the compiler
+<code>[b"15"]</code>). Only <code>policy.ranking</code> 2 lets a tie through the compiler
 (<code>rud1_template -p.ranking=2</code> takes the <code>|</code>); a template can't ask for it
 ("policy.ranking comes from outside a template").</li>
 <li><strong><code>|</code> takes the longest variant; Perl's takes the first listed.</strong> <code>"foo" | "foot"</code> on

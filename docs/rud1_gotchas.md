@@ -51,7 +51,7 @@ backslash form exists only inside a quote or a set.
     through, a tie goes to the first listed; and `pack` reads back what it wrote. With
     ranking lax the first listed wins silently: the decimal 15 is written as `15` and read as
     hex. Write `||` where one variant is meant to win (`&hex || &dec` reads `15` as
-    `[[b"15"]]`). Only `policy.ranking` 2 lets a tie through the compiler
+    `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler
     (`rud1_template -p.ranking=2` takes the `|`); a template can't ask for it
     ("policy.ranking comes from outside a template").
 2.  **`|` takes the longest variant; Perl's takes the first listed.** `"foo" | "foot"` on
