@@ -886,9 +886,10 @@ href="#__CORE__.task_after"><code>__CORE__.task_after</code></a></p>
 <h3
 id="__core__child_awaiths-id"><code>__CORE__.child_await(hs, id)</code></h3>
 <p>t.await() of a clone: or system: task (decision 733): waits for its
-end, which is met here and does not enter the queue (QD); its exit
-value, any value (RN), or the error of an end by a signal or of a start
-that failed</p>
+end, which is met here and does not enter the queue (QD); its dressed
+ending when one came (2026-11-25): the value, or the state with its
+origin in the child; else its exit value, any value (RN), or the error
+of an end by a signal or of a start that failed</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
 <p><a id="__CORE__.child_event"></a></p>
@@ -968,9 +969,11 @@ href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
 <p><a id="__CORE__.clone_run"></a></p>
 <h3 id="__core__clone_runf-t"><code>__CORE__.clone_run(f, t)</code></h3>
 <p>the code of a clone (decision 731, RL), t its task-record (.task from
-here on): its value is the clone's exit value, a uint 0 to 255, or a
-bool as exit takes it; any other value, an error too, is told on the
-clone's standard error and the clone ends with 255</p>
+here on): what its code gives is its ending, dressed for its starter
+(2026-11-25): the value whole, or the state with its origin; the exit
+value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a
+state, which is told on the clone's standard error too; a value that
+cannot travel (a function) is told, and the clone ends with 255</p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>

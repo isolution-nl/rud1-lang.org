@@ -828,7 +828,7 @@ Calls: [`__CORE__.task_after`](#__CORE__.task_after)
 <a id="__CORE__.child_await"></a>
 ### `__CORE__.child_await(hs, id)`
 
-t.await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its exit value, any value (RN), or the error of an end by a signal or of a start that failed
+t.await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 
@@ -884,7 +884,7 @@ Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)`
 
-the code of a clone (decision 731, RL), t its task-record (.task from here on): its value is the clone's exit value, a uint 0 to 255, or a bool as exit takes it; any other value, an error too, is told on the clone's standard error and the clone ends with 255
+the code of a clone (decision 731, RL), t its task-record (.task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255
 
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`
