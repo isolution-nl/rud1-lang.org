@@ -79,7 +79,6 @@ The check that `my(uint x= -1)` does not make, written out:
 | `x -> x^2` | decided | `(lam (params x) (pow x 2))` (the core term) | — | in |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` | in |
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` | in |
-| `my(f(e)= 5); guard(error("x"), f)` | decided | `f` (the handler `f` is not called) | `guard(error("x"), 5) \\ 5` | in |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — | in |
 | `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error undeclared '_'` | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` | in |
 | `-_(3)` | decided | `1:2 error undeclared '_'` (also `#_`, `!_`, `_[_]`) | `my(neg(x)= -x); neg(3) \\ -3` | in |

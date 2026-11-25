@@ -381,13 +381,6 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f(e)= 5); guard(error("x"), f)</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>f</code> (the handler <code>f</code> is not called)</td>
-<td style="text-align: left;"><code>guard(error("x"), 5) \\ 5</code></td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>{ amend((r) -&gt; 9); 5 }</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:3 error undeclared 'amend'</code></td>
