@@ -316,8 +316,10 @@ backslash form exists only inside a quote or a set.
     `d -> h(d) + 1` (`my(h(n)= n * 10, f= d -> h(d) + 1); f(2)` is 21). Where `h` takes a
     function nothing tells the two apart: `my(h(f)= f(1)); h(_1) + 1` is 2, with the same
     warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
-    the `_1` is the failed result itself, not a function, so `say` gets the `error`,
-    which ends its call, and the program exits with `error("x")`.
+    the `_1` is the failed result itself, not a function, so a part read on it would only spread
+    the state: the compiler refuses it and names the language's call that reads the part,
+    `_1._text()` (2026-11-26, UY), with which `guard(error("x"), say(_1._text()))` writes
+    `x [E0bf88a]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as
     `[10, 20, 30][2]` is. So `my(a= 4); a/2 - 3` is an `underflow` (a `uint` less a
