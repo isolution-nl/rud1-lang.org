@@ -13,6 +13,10 @@ went wrong is a state that travels with it, and reading and writing data share o
 description. The prototype is written in [Lean 4](https://lean-lang.org), with proofs of
 parts of its semantics; ports to C++, Rust and the JVM are to follow.
 
+rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number of the type specimen of
+*Rudapithecus hungaricus*, a jaw found at Rudabánya in 1965
+([RUD 1 (Rudi)](https://hu.wikipedia.org/wiki/RUD_1_%28Rudi%29), Hungarian Wikipedia).
+
 rud1 is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
 silent ambiguity, checks before a program runs, errors that say where, and data formats
@@ -38,6 +42,15 @@ condition is false is `undef`, and `guard` gives a fallback.
 
 ```
 [rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), "odd")]  \\ [5,"odd"]
+```
+
+Nothing is dropped silently: a statement whose result is thrown away while in a state other
+than `undef` stops the program, and a `guard` handler that is a function reads the state by
+its parts.
+
+```
+[rud1] my(r); r; say("a")  \\ we exited <error("the statement's result is <missing(\"r\")> from 1:1, dropped: guard(…) to go on [E05d570]")> at 1:1
+[rud1] my(uint a= 1); [guard(a - 2, (e) -> e.state), guard(a - 2, 0)]  \\ ["underflow",0]
 ```
 
 **One description for reading and writing.** A template `t{…}` is a checked literal: it is
