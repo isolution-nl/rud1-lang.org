@@ -75,8 +75,8 @@ The check that `my(uint x= -1)` does not make, written out:
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `my(f(sym @v)= 1); f(1, 2)` | proposed | `1:6 error not in the core yet: a sym rest parameter` | — | in |
-| `my(sq(x)= x^2); sq` | decided | `sq` (decided: `(x) -> x^2`) | — | in |
-| `x -> x^2` | decided | `(lam (params x) (pow x 2))` (the core term) | — | in |
+| `my(sq(x)= x^2); sq` | decided | `<function sq(x) at 1:4>` (decided by TE, 2026-11-26: a function shows its name, parameters and place) | — | in |
+| `x -> x^2` | decided | `<function (x) at 1:1>` (TE, 2026-11-26: a lambda shows its parameters and place) | — | in |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` | in |
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` | in |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — | in |
@@ -85,7 +85,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — | in |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — | in |
 | `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
-| `my(main()= 144)` | decided | `main` (decided: `main()` runs, `144`; spec §5b, generation 37) | `my(main()= 144); main() \\ 144` | in |
+| `my(main()= 144)` | decided | `<function main() at 1:4>` (decided: `main()` runs, `144`; spec §5b, generation 37) | `my(main()= 144); main() \\ 144` | in |
 | `my(at.main_start= () -> 1); 2` | decided | `1:6 error expected ')', got punct '.'` | — | in |
 
 The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
@@ -147,7 +147,7 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `write(stdout, "x")` | — | `we exited <error("((x) -> …)(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
+| `write(stdout, "x")` | — | `we exited <error("<function write>(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
 | `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1, 2)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
@@ -211,7 +211,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
 | `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
-| `exit.max` | decided | `we exited <error("exit.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
+| `exit.max` | decided | `we exited <error("<function exit>.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
 

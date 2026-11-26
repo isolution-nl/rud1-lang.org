@@ -355,14 +355,14 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(sq(x)= x^2); sq</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>sq</code> (decided: <code>(x) -&gt; x^2</code>)</td>
+<td style="text-align: left;"><code>&lt;function sq(x) at 1:4&gt;</code> (decided by TE, 2026-11-26: a function shows its name, parameters and place)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>x -&gt; x^2</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>(lam (params x) (pow x 2))</code> (the core term)</td>
+<td style="text-align: left;"><code>&lt;function (x) at 1:1&gt;</code> (TE, 2026-11-26: a lambda shows its parameters and place)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -425,7 +425,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(main()= 144)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>main</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
+<td style="text-align: left;"><code>&lt;function main() at 1:4&gt;</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
 <td style="text-align: left;"><code>my(main()= 144); main() \\ 144</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -670,7 +670,7 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <tr>
 <td style="text-align: left;"><code>write(stdout, "x")</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>we exited &lt;error("((x) -&gt; …)(…, …): too many arguments")&gt; at 1:1</code> (the bare <code>write</code> is standard output's, A105)</td>
+<td style="text-align: left;"><code>we exited &lt;error("&lt;function write&gt;(…, …): too many arguments")&gt; at 1:1</code> (the bare <code>write</code> is standard output's, A105)</td>
 <td style="text-align: left;"><code>stdout.write("x") \\ x</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -853,7 +853,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <tr>
 <td style="text-align: left;"><code>exit.max</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("exit.max: a function has no named parts: only a list has")&gt; at 1:1</code> (the largest exit status, a constant of the host)</td>
+<td style="text-align: left;"><code>we exited &lt;error("&lt;function exit&gt;.max: a function has no named parts: only a list has")&gt; at 1:1</code> (the largest exit status, a constant of the host)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>

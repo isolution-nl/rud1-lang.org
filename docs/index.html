@@ -203,6 +203,11 @@ then, a result that went wrong is a state that travels with it, and
 reading and writing data share one description. The prototype is written
 in <a href="https://lean-lang.org">Lean 4</a>, with proofs of parts of
 its semantics; ports to C++, Rust and the JVM are to follow.</p>
+<p>rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number
+of the type specimen of <em>Rudapithecus hungaricus</em>, a jaw found at
+Rudabánya in 1965 (<a
+href="https://hu.wikipedia.org/wiki/RUD_1_%28Rudi%29">RUD 1 (Rudi)</a>,
+Hungarian Wikipedia).</p>
 <p>rud1 is meant for more than coders. Auditors, companies and AI tools
 are expected to welcome it too, because it caters for their needs
 wherever feasible: no silent limits and no silent ambiguity, checks
@@ -225,6 +230,12 @@ and travels outward until something catches it: an <code>if</code>
 without "else" whose condition is false is <code>undef</code>, and
 <code>guard</code> gives a fallback.</p>
 <pre><code>[rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]  \\ [5,&quot;odd&quot;]</code></pre>
+<p>Nothing is dropped silently: a statement whose result is thrown away
+while in a state other than <code>undef</code> stops the program, and a
+<code>guard</code> handler that is a function reads the state by its
+parts.</p>
+<pre><code>[rud1] my(r); r; say(&quot;a&quot;)  \\ we exited &lt;error(&quot;the statement&#39;s result is &lt;missing(\&quot;r\&quot;)&gt; from 1:1, dropped: guard(…) to go on [E05d570]&quot;)&gt; at 1:1
+[rud1] my(uint a= 1); [guard(a - 2, (e) -&gt; e.state), guard(a - 2, 0)]  \\ [&quot;underflow&quot;,0]</code></pre>
 <p><strong>One description for reading and writing.</strong> A template
 <code>t{…}</code> is a checked literal: it is compiled with the program,
 and <code>unpack</code> reads bytes by it, <code>pack</code> writes
