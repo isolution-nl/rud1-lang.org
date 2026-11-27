@@ -455,12 +455,16 @@ href="#binnot"><code>binnot</code></a></p>
 <pre><code>? call(max, [2, 9])
 &gt; 9</code></pre>
 <p><a id="ceil"></a></p>
-<h3 id="ceilx-numbers"><code>ceil(x)</code> (numbers)</h3>
-<p>the least whole number not below x</p>
+<h3 id="ceilx-step1-numbers"><code>ceil(x, @step[...1])</code>
+(numbers)</h3>
+<p>the least whole number not below x; with a step, the least multiple
+of it (UF, VA)</p>
 <pre><code>? ceil(-1/2)
-&gt; 0</code></pre>
+&gt; 0
+? ceil(7/2, 2)
+&gt; 4</code></pre>
 <p>Calls: <a
-href="#__CORE__.number"><code>__CORE__.number</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="cmp"></a></p>
 <h3 id="cmpa-b-lists"><code>cmp(a, b)</code> (lists)</h3>
 <p>-1, 0 or 1 by the universal order, 0 exactly when a === b (A103)</p>
@@ -517,12 +521,16 @@ href="#sum"><code>sum</code></a></p>
 <h3 id="exit_status-program"><code>exit_status()</code> (program)</h3>
 <p>the status of the exit under way; undef while none</p>
 <p><a id="floor"></a></p>
-<h3 id="floorx-numbers"><code>floor(x)</code> (numbers)</h3>
-<p>the greatest whole number not above x</p>
+<h3 id="floorx-step1-numbers"><code>floor(x, @step[...1])</code>
+(numbers)</h3>
+<p>the greatest whole number not above x; with a step, the greatest
+multiple of it (UF, VA)</p>
 <pre><code>? floor(-1/2)
-&gt; -1</code></pre>
+&gt; -1
+? floor(-654, 100)
+&gt; -700</code></pre>
 <p>Calls: <a
-href="#__CORE__.number"><code>__CORE__.number</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="fold"></a></p>
 <h3 id="foldf-a1-l-lists"><code>fold(f, @a[...1], L)</code> (lists)</h3>
 <p>fold(f, L) of an empty list: undef</p>
@@ -755,14 +763,19 @@ undef (A80.10); timeout: as a handle's (A72.6, EZ)</p>
 <p>Calls: <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
 <p><a id="round"></a></p>
-<h3 id="roundx-numbers"><code>round(x)</code> (numbers)</h3>
-<p>to the nearest whole number, a half to the even one</p>
+<h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
+(numbers)</h3>
+<p>to the nearest whole number, a half to the even one; with a step, to
+the nearest multiple of it (UF, VA)</p>
 <pre><code>? round(5/2)
 &gt; 2
 ? round(7/2)
-&gt; 4</code></pre>
+&gt; 4
+? round(1234, 100)
+&gt; 1200</code></pre>
 <p>Calls: <a
-href="#__CORE__.number"><code>__CORE__.number</code></a></p>
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
 <p>say(…), standard output's say (A80.10)</p>
@@ -843,11 +856,15 @@ href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="truncate"></a></p>
-<h3 id="truncatex-numbers"><code>truncate(x)</code> (numbers)</h3>
-<p>x without its fraction, towards 0</p>
+<h3 id="truncatex-step1-numbers"><code>truncate(x, @step[...1])</code>
+(numbers)</h3>
+<p>x without its fraction, towards 0; with a step, the multiple of it
+towards 0 (UF, VA)</p>
 <pre><code>? truncate(-7/2)
-&gt; -3</code></pre>
-<p>Calls: <a href="#__CORE__.number"><code>__CORE__.number</code></a>,
+&gt; -3
+? truncate(-654, 100)
+&gt; -600</code></pre>
+<p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
 <a href="#ceil"><code>ceil</code></a>, <a
 href="#floor"><code>floor</code></a></p>
 <h2 id="internal">Internal</h2>
@@ -1199,8 +1216,18 @@ href="#__CORE__.oo_parts"><code>__CORE__.oo_parts</code></a></p>
 <h3
 id="__core__round_halfx-up"><code>__CORE__.round_half(x, up)</code></h3>
 <p>the nearest whole number to x; a half goes up when up(f) for f the
-one below</p>
+one below; through floor, so the result keeps the sign of x's type</p>
 <p>Calls: <a href="#floor"><code>floor</code></a></p>
+<p><a id="__CORE__.round_half_random"></a></p>
+<h3
+id="__core__round_half_randomx-step1"><code>__CORE__.round_half_random(x, @step[...1])</code></h3>
+<p>round.half_random, a stand-in until the random stream (WW): a tie
+goes the other way from the previous tie, the first up, one count per
+process; other values as round; impure: a lazy context refuses it, a
+task claimed pure too [async.impure]</p>
+<p>Calls: <a
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.seq"></a></p>
 <h3 id="__core__seqx"><code>__CORE__.seq(x)</code></h3>
 <p>the elements of a str or a bytes value as a list (spec §7a.1, VQ),
@@ -1258,6 +1285,17 @@ host told at start (r: __CORE__.std_info's [missing, tty,
 buffering])</p>
 <p>Calls: <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
+<p><a id="__CORE__.stepped"></a></p>
+<h3
+id="__core__steppedname-g-x-s"><code>__CORE__.stepped(name, g, x, s)</code></h3>
+<p>g, a rounding to a whole number, of the number x, the call name(x);
+with a step s[0] (UF, VA), the multiple of the step that g picks, g(x /
+s[0]) * s[0]: a negative step gives the same multiples, a step of 0 is
+an error; the result then has the type of x, a float a float (a whole x
+with a step that is not whole gives a rational)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
+href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 <p><a id="__CORE__.str_eq_caseless"></a></p>
 <h3
 id="__core__str_eq_caselessa-b"><code>__CORE__.str_eq_caseless(a, b)</code></h3>

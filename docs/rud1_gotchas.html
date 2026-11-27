@@ -591,8 +591,8 @@ function of the whole, write 'x -&gt; …' around the call"; the function of <co
 function nothing tells the two apart: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2, with the same
 warning. The handler of <code>guard</code> is the exception: in <code>guard(error("x"), say(_1.message));</code>
 the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
-the state: the compiler refuses it and names the language's call that reads the part,
-<code>_1._text()</code> (2026-11-26, UY), with which <code>guard(error("x"), say(_1._text()))</code> writes
+the state: the compiler refuses it and names the language's call on the state's container,
+<code>?1._state()</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code>guard(error("x"), say(?1._text()))</code> writes
 <code>x [E0bf88a]</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
 <code>4/2</code> is a <code>t_INT</code>: <code>4/2 === 2</code> is <code>True</code>, and <code>[10, 20, 30][4/2]</code> is 30, as

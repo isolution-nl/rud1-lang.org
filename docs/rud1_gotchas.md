@@ -317,8 +317,8 @@ backslash form exists only inside a quote or a set.
     function nothing tells the two apart: `my(h(f)= f(1)); h(_1) + 1` is 2, with the same
     warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
     the `_1` is the failed result itself, not a function, so a part read on it would only spread
-    the state: the compiler refuses it and names the language's call that reads the part,
-    `_1._text()` (2026-11-26, UY), with which `guard(error("x"), say(_1._text()))` writes
+    the state: the compiler refuses it and names the language's call on the state's container,
+    `?1._state()` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1._text()))` writes
     `x [E0bf88a]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as

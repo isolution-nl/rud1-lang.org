@@ -254,16 +254,18 @@ f with the elements of L as its arguments, f(@L)
 ```
 
 <a id="ceil"></a>
-### `ceil(x)` (numbers)
+### `ceil(x, @step[...1])` (numbers)
 
-the least whole number not below x
+the least whole number not below x; with a step, the least multiple of it (UF, VA)
 
 ```
 ? ceil(-1/2)
 > 0
+? ceil(7/2, 2)
+> 4
 ```
 
-Calls: [`__CORE__.number`](#__CORE__.number)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="cmp"></a>
 ### `cmp(a, b)` (lists)
@@ -355,16 +357,18 @@ a message that is not defined: the host writes its dying message
 the status of the exit under way; undef while none
 
 <a id="floor"></a>
-### `floor(x)` (numbers)
+### `floor(x, @step[...1])` (numbers)
 
-the greatest whole number not above x
+the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
 
 ```
 ? floor(-1/2)
 > -1
+? floor(-654, 100)
+> -700
 ```
 
-Calls: [`__CORE__.number`](#__CORE__.number)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="fold"></a>
 ### `fold(f, @a[...1], L)` (lists)
@@ -640,18 +644,20 @@ read\_line(), standard input's: up to and including the next LF, else undef (A80
 Calls: [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="round"></a>
-### `round(x)` (numbers)
+### `round(x, @step[...1])` (numbers)
 
-to the nearest whole number, a half to the even one
+to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
 
 ```
 ? round(5/2)
 > 2
 ? round(7/2)
 > 4
+? round(1234, 100)
+> 1200
 ```
 
-Calls: [`__CORE__.number`](#__CORE__.number)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="say"></a>
 ### `say(@v)` (io)
@@ -776,16 +782,18 @@ M\\ by name (gp mattranspose)
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
 
 <a id="truncate"></a>
-### `truncate(x)` (numbers)
+### `truncate(x, @step[...1])` (numbers)
 
-x without its fraction, towards 0
+x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
 
 ```
 ? truncate(-7/2)
 > -3
+? truncate(-654, 100)
+> -600
 ```
 
-Calls: [`__CORE__.number`](#__CORE__.number), [`ceil`](#ceil), [`floor`](#floor)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor)
 
 ## Internal
 
@@ -1133,9 +1141,16 @@ Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts)
 <a id="__CORE__.round_half"></a>
 ### `__CORE__.round_half(x, up)`
 
-the nearest whole number to x; a half goes up when up(f) for f the one below
+the nearest whole number to x; a half goes up when up(f) for f the one below; through floor, so the result keeps the sign of x's type
 
 Calls: [`floor`](#floor)
+
+<a id="__CORE__.round_half_random"></a>
+### `__CORE__.round_half_random(x, @step[...1])`
+
+round.half\_random, a stand-in until the random stream (WW): a tie goes the other way from the previous tie, the first up, one count per process; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.seq"></a>
 ### `__CORE__.seq(x)`
@@ -1195,6 +1210,13 @@ Calls: [`__CORE__.merged`](#__CORE__.merged)
 a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\])
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
+
+<a id="__CORE__.stepped"></a>
+### `__CORE__.stepped(name, g, x, s)`
+
+g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a float a float (a whole x with a step that is not whole gives a rational)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
 
 <a id="__CORE__.str_eq_caseless"></a>
 ### `__CORE__.str_eq_caseless(a, b)`
