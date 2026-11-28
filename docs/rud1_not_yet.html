@@ -395,13 +395,6 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>_[_]([10, 20], 1)</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error undeclared '_'</code> (<code>-_</code>, <code>+_</code>, <code>#_</code>, <code>!_</code> are built, 2026-11-27: <code>-_(3)</code> is <code>-3</code>)</td>
-<td style="text-align: left;"><code>my(neg(x)= -x); neg(3) \\ -3</code></td>
-<td style="text-align: left;">in</td>
-</tr>
-<tr>
 <td style="text-align: left;"><code>len(today())</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>10</code> (decided: <code>10</code>, the top level's impurity inferred, spec §2, generation 53; a compile error under <code>policy.main.impure=1</code>)</td>
@@ -425,7 +418,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(main()= 144)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>&lt;function main() at 1:4&gt;</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
+<td style="text-align: left;"><code>1:4 error 'main' is bound and never read</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
 <td style="text-align: left;"><code>my(main()= 144); main() \\ 144</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -517,7 +510,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(pow(str s, uint k)= s ~* k); "2"^3</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("\"2\" ^ 3: no '^' for a str and a uint")&gt; at 1:33</code> (dispatch through the lexical scope)</td>
+<td style="text-align: left;"><code>1:4 error 'pow' is bound and never read</code> (dispatch through the lexical scope; the <code>pow</code> that <code>^</code> does not see is unread, YJ)</td>
 <td style="text-align: left;"><code>"2" ~* 3 \\ "222"</code></td>
 <td style="text-align: left;">in</td>
 </tr>

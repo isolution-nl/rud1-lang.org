@@ -81,11 +81,10 @@ The check that `my(uint x= -1)` does not make, written out:
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` | in |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — | in |
 | `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error undeclared '_'` | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` | in |
-| `_[_]([10, 20], 1)` | decided | `1:1 error undeclared '_'` (`-_`, `+_`, `#_`, `!_` are built, 2026-11-27: `-_(3)` is `-3`) | `my(neg(x)= -x); neg(3) \\ -3` | in |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — | in |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — | in |
 | `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
-| `my(main()= 144)` | decided | `<function main() at 1:4>` (decided: `main()` runs, `144`; spec §5b, generation 37) | `my(main()= 144); main() \\ 144` | in |
+| `my(main()= 144)` | decided | `1:4 error 'main' is bound and never read` (decided: `main()` runs, `144`; spec §5b, generation 37) | `my(main()= 144); main() \\ 144` | in |
 | `my(at.main_start= () -> 1); 2` | decided | `1:6 error expected ')', got punct '.'` | — | in |
 
 The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
@@ -103,7 +102,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `-0.0` | decided | `0.00000000000000` (no negative zero: a bug of the prototype's float) | — | in |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — | in |
 | `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ True` | in |
-| `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `we exited <error("\"2\" ^ 3: no '^' for a str and a uint")> at 1:33` (dispatch through the lexical scope) | `"2" ~* 3 \\ "222"` | in |
+| `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `1:4 error 'pow' is bound and never read` (dispatch through the lexical scope; the `pow` that `^` does not see is unread, YJ) | `"2" ~* 3 \\ "222"` | in |
 
 - \(c\) `[rud1] my(v= [10, 20, 30]); [v[i] | i <- [0..#v-1], 1 != i] \\ [10,30]`
 
