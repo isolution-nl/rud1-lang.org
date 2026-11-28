@@ -245,7 +245,7 @@ are not false (decision 521).
 
 ```text
 [rud1] [uint(True) + uint(True), #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]
-[rud1] True < 2  \\> we exited <error("True < 2: a bool and a uint are not compared ('===' tells whether two values are the same)")> at 1:1
+[rud1] True < 2  \\> 1:1 error 'True < 2': a bool and a uint are not compared ('===' tells whether two values are the same)
 [rud1] [10, 20][uint(True)]  \\> 20
 ```
 
@@ -264,7 +264,7 @@ different families are an `error` under `==` and plainly not identical under `==
 ```text
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
-[rud1] "1" == 1  \\> we exited <error("\"1\" == 1: a str and a uint are not compared ('===' tells whether two values are the same)")> at 1:1
+[rud1] "1" == 1  \\> 027.rud:1:1 error '"1" == 1': a str and a uint are not compared ('===' tells whether two values are the same)
 [rud1] "1" === 1  \\> False
 ```
 

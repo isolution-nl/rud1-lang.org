@@ -638,7 +638,7 @@ pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0
 <code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(True, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
 are not false (decision 521).</p>
 <pre class="text"><code>[rud1] [uint(True) + uint(True), #[x | x &lt;- [1, 5, 7], x &gt; 3]]  \\&gt; [2,2]
-[rud1] True &lt; 2  \\&gt; we exited &lt;error(&quot;True &lt; 2: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)&quot;)&gt; at 1:1
+[rud1] True &lt; 2  \\&gt; 1:1 error &#39;True &lt; 2&#39;: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)
 [rud1] [10, 20][uint(True)]  \\&gt; 20</code></pre>
 <p><code>python3.12 -c '.print(True == 1, [10, 20][True])'</code> prints <code>True 20</code>; Rust and Java refuse
 <code>True + True</code> when compiled.</p>
@@ -650,7 +650,7 @@ is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>.</p>
 <pre class="text"><code>[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\&gt; [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \\&gt; [True,False]
-[rud1] &quot;1&quot; == 1  \\&gt; we exited &lt;error(&quot;\&quot;1\&quot; == 1: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)&quot;)&gt; at 1:1
+[rud1] &quot;1&quot; == 1  \\&gt; 027.rud:1:1 error &#39;&quot;1&quot; == 1&#39;: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)
 [rud1] &quot;1&quot; === 1  \\&gt; False</code></pre>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and
 <code>0.1 == 1/10</code> would disagree. On the <code>error</code> (generation 29): "let's not allow <code>==</code> between

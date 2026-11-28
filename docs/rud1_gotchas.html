@@ -625,8 +625,8 @@ is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <code>we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:11</code>, <code>"a" ~ 1</code> with <code>"a" ~ 1: no '~' for a str and a uint</code>; a function too: <code>my(n= -1); uint(n)</code> ends with <code>uint(-1): -1 is negative</code>. Of literals alone, <code>1/0</code> and <code>uint(-1)</code>, the same message is a compile error, <code>known when compiled</code>.
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
-<li><strong>Positions in messages count bytes.</strong> <code>"é"; zz</code> gives <code>1:7 error undeclared 'zz'</code>,
-<code>"e"; zz</code> gives <code>1:6</code>: the <code>é</code> is two bytes of UTF-8. Inside a template too:
+<li><strong>Positions in messages count bytes.</strong> <code>say("é"); zz</code> gives <code>1:7 error undeclared 'zz'</code>,
+<code>say("e"); zz</code> gives <code>1:6</code>: the <code>é</code> is two bytes of UTF-8. Inside a template too:
 <code>unpack(t{"é" C}, b"\x{c3}\x{a9}")</code> reports its <code>C</code> at <code>template 1:6</code>, with <code>"e"</code> at
 <code>1:5</code>.</li>
 </ol>

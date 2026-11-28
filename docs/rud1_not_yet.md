@@ -81,7 +81,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` | in |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — | in |
 | `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error undeclared '_'` | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` | in |
-| `-_(3)` | decided | `1:2 error undeclared '_'` (also `#_`, `!_`, `_[_]`) | `my(neg(x)= -x); neg(3) \\ -3` | in |
+| `_[_]([10, 20], 1)` | decided | `1:1 error undeclared '_'` (`-_`, `+_`, `#_`, `!_` are built, 2026-11-27: `-_(3)` is `-3`) | `my(neg(x)= -x); neg(3) \\ -3` | in |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — | in |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — | in |
 | `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
@@ -362,8 +362,8 @@ each with what it prints now:
   `[rud1] my(a= 3); a - 5 \\ we exited <underflow> at 1:11`
 - Some origins are terms of the core, not places in the source.\
   `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at (index #0 #2)`
-- A column counts bytes, not characters: this `zz` is the sixth character.\
-  `[rud1] "é"; zz \\ 1:7 error undeclared 'zz'`
+- A column counts bytes, not characters: this `zz` is the eleventh character.\
+  `[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'`
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
   end, else as a continued fraction (`1.0 / 3` is `0.[3]`); there is no negative zero; a function shows as its
   name or as a core term (rows above).

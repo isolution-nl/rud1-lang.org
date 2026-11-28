@@ -351,8 +351,8 @@ backslash form exists only inside a quote or a set.
     `we exited <error("1 / 0: division by zero")> at FILE:1:11`, `"a" ~ 1` with `"a" ~ 1: no '~' for a str and a uint`; a function too: `my(n= -1); uint(n)` ends with `uint(-1): -1 is negative`. Of literals alone, `1/0` and `uint(-1)`, the same message is a compile error, `known when compiled`.
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
-62. **Positions in messages count bytes.** `"é"; zz` gives `1:7 error undeclared 'zz'`,
-    `"e"; zz` gives `1:6`: the `é` is two bytes of UTF-8. Inside a template too:
+62. **Positions in messages count bytes.** `say("é"); zz` gives `1:7 error undeclared 'zz'`,
+    `say("e"); zz` gives `1:6`: the `é` is two bytes of UTF-8. Inside a template too:
     `unpack(t{"é" C}, b"\x{c3}\x{a9}")` reports its `C` at `template 1:6`, with `"e"` at
     `1:5`.
 
