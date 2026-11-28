@@ -133,7 +133,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 
 ```text
 [rud1]
-my(BASE= 2, digits(n)= if(n < BASE, [n], .self(n // BASE) ~ [n % BASE]));
+my(BASE= 2, digits(n)= if(n < BASE, [n], ._self(n // BASE) ~ [n % BASE]));
 digits(91)  \\> [1,0,1,1,0,1,1]
 ```
 
@@ -146,8 +146,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `write(stdout, "x")` | — | `we exited <error("<function write>(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout.write("x") \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f.read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `write(stdout, "x")` | — | `we exited <error("<function _write>(…, …): too many arguments")> at 1:1` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` | in |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
 | `read_line(1, 2)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
@@ -209,7 +209,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ .defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
+| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("<function exit>.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
@@ -243,7 +243,7 @@ header of a template:
 
 Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
 the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
-be pure; `task(…)`, `t.run()` and `t.await()` are built. Not built: `parfor`, the state `pending`.
+be pure; `task(…)`, `t._run()` and `t._await()` are built. Not built: `parfor`, the state `pending`.
 
 ```text
 [rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3],[2,3],6]
@@ -293,7 +293,7 @@ destructuring assignment is a compile error (spec §2):\
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule").\
-`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { .defer(f(a)); a= 2; say("body") }; 0`\
+`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 1`\
 `\\ 0`
@@ -336,9 +336,9 @@ each with what it prints now:
   1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
   calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
   the budget up, and what was written before is lost with it.\
-  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel`
+  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel`
 - `rud1_run -f N` sets the depth, `rud1_run -s N` the steps. The same program with `-f 1000000`:\
-  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)`\
+  `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)`\
   `\\ start`\
   `\\ 20000`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps
@@ -372,6 +372,6 @@ each with what it prints now:
   compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
   `fd:` is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
   it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
-  start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `.defaults`;
+  start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `._defaults`;
   the settings `task.NAME` tune from outside.\
-  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h.read_line()).run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`
+  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`

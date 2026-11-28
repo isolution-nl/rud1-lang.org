@@ -252,21 +252,22 @@ to a site's <code>tidy</code> check outside the compiler (A98.2).</p>
 id="bare_001-the-bare-io-on-the-standard-handles-a105"><code>bare_001</code>:
 the bare I/O on the standard handles (A105)</h2>
 <p>The core has the standard handles' methods only:
-<code>stdout.say(…)</code>, <code>stdout.print(…)</code>,
-<code>stdout.write(s)</code>, <code>stdin.read()</code>,
-<code>stdin.read_line()</code>, and <code>stdout.flush()</code>,
-<code>stdout.buffer(m)</code>; this module gives the bare spellings,
+<code>stdout._say(…)</code>, <code>stdout._print(…)</code>,
+<code>stdout._write(s)</code>, <code>stdin._read()</code>,
+<code>stdin._read_line()</code>, and <code>stdout._flush()</code>,
+<code>stdout._buffer(m)</code>; this module gives the bare spellings,
 each another way of writing its method. Inside a DEBUG block
 <code>say</code> and <code>print</code> are the debug handle's
 (A76.2).</p>
-<p>A leading dot names only what the lexical scope has
-(<code>.leave</code>, <code>.next</code>, <code>.return</code>,
-<code>.defer</code>, <code>.self</code>, <code>.doc</code>,
-<code>.timeout</code>, <code>.now</code>, …): <code>.say(…)</code> is no
-handle's method, the error "'.say(…)': no handle outward has 'say'".</p>
+<p>A leading <code>._</code> names the language's own (2026-11-26):
+<code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
+<code>._now</code>, …, and the core's and this module's top names,
+<code>._say(…)</code> this module's <code>say</code> even where a
+program binds its own; skipped, <code>._say(1)</code> gives "undeclared
+'._say'".</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'"; a program may
 still bind one of the names itself:
-<code>my(say(@v)= stdout.say("&gt; ", @v))</code>.</p>
+<code>my(say(@v)= stdout._say("&gt; ", @v))</code>.</p>
 <table>
 <thead>
 <tr>
@@ -277,23 +278,23 @@ still bind one of the names itself:
 <tbody>
 <tr>
 <td><code>say(a, b)</code></td>
-<td><code>stdout.say(a, b)</code></td>
+<td><code>stdout._say(a, b)</code></td>
 </tr>
 <tr>
 <td><code>print(a, b)</code></td>
-<td><code>stdout.print(a, b)</code></td>
+<td><code>stdout._print(a, b)</code></td>
 </tr>
 <tr>
 <td><code>write(s)</code></td>
-<td><code>stdout.write(s)</code></td>
+<td><code>stdout._write(s)</code></td>
 </tr>
 <tr>
 <td><code>read()</code></td>
-<td><code>stdin.read()</code></td>
+<td><code>stdin._read()</code></td>
 </tr>
 <tr>
 <td><code>read_line()</code></td>
-<td><code>stdin.read_line()</code></td>
+<td><code>stdin._read_line()</code></td>
 </tr>
 </tbody>
 </table>
@@ -306,7 +307,7 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
 <p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'"; a program
 may still bind one of the names itself:
-<code>my(for(a, b, s)= [a .. b].for(s))</code>.</p>
+<code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <table>
 <thead>
 <tr>
@@ -317,50 +318,50 @@ may still bind one of the names itself:
 <tbody>
 <tr>
 <td><code>if(c, a, b)</code></td>
-<td><code>c.if(a, b)</code></td>
+<td><code>c._if(a, b)</code></td>
 </tr>
 <tr>
 <td><code>if(c1, a, c2, b, e)</code></td>
-<td><code>c1.if(a, c2, b, e)</code> (flat, as <code>elsif</code>;
+<td><code>c1._if(a, c2, b, e)</code> (flat, as <code>elsif</code>;
 AQ)</td>
 </tr>
 <tr>
 <td><code>while(c, s)</code></td>
-<td><code>{c}.while(s)</code></td>
+<td><code>{c}._while(s)</code></td>
 </tr>
 <tr>
 <td><code>until(c, s)</code></td>
-<td><code>{c}.until(s)</code></td>
+<td><code>{c}._until(s)</code></td>
 </tr>
 <tr>
 <td><code>for(x &lt;- L, s)</code></td>
-<td><code>L.for((x) -&gt; s)</code> (a lambda assigns no outer
+<td><code>L._for((x) -&gt; s)</code> (a lambda assigns no outer
 <code>mut</code>: a loop that does is a <code>{…}.while</code> or a
 fold)</td>
 </tr>
 <tr>
 <td><code>for(i= a, b, s)</code></td>
-<td><code>[a .. b].for((i) -&gt; s)</code></td>
+<td><code>[a .. b]._for((i) -&gt; s)</code></td>
 </tr>
 <tr>
 <td><code>and(a, b, c)</code></td>
-<td><code>a.and(b, c)</code> (short-circuit on the first)</td>
+<td><code>a._and(b, c)</code> (short-circuit on the first)</td>
 </tr>
 <tr>
 <td><code>or(a, b, c)</code></td>
-<td><code>a.or(b, c)</code> (short-circuit on the first)</td>
+<td><code>a._or(b, c)</code> (short-circuit on the first)</td>
 </tr>
 <tr>
 <td><code>not(a)</code></td>
-<td><code>a.not()</code> (or <code>!a</code>)</td>
+<td><code>a._not()</code> (or <code>!a</code>)</td>
 </tr>
 <tr>
 <td><code>xor(a, b)</code></td>
-<td><code>a.xor(b)</code></td>
+<td><code>a._xor(b)</code></td>
 </tr>
 <tr>
 <td><code>guard(x, h)</code></td>
-<td><code>x.guard(h)</code></td>
+<td><code>x._guard(h)</code></td>
 </tr>
 </tbody>
 </table>

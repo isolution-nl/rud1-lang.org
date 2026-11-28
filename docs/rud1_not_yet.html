@@ -642,7 +642,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </table>
 <p>(a):</p>
 <pre class="text"><code>[rud1]
-my(BASE= 2, digits(n)= if(n &lt; BASE, [n], .self(n // BASE) ~ [n % BASE]));
+my(BASE= 2, digits(n)= if(n &lt; BASE, [n], ._self(n // BASE) ~ [n % BASE]));
 digits(91)  \\&gt; [1,0,1,1,0,1,1]</code></pre>
 <h2 id="input-and-output-spec-5a-5c">Input and output (spec §5a, §5c)</h2>
 <p>Built: <code>read_line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
@@ -663,15 +663,15 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <tr>
 <td style="text-align: left;"><code>write(stdout, "x")</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>we exited &lt;error("&lt;function write&gt;(…, …): too many arguments")&gt; at 1:1</code> (the bare <code>write</code> is standard output's, A105)</td>
-<td style="text-align: left;"><code>stdout.write("x") \\ x</code></td>
+<td style="text-align: left;"><code>we exited &lt;error("&lt;function _write&gt;(…, …): too many arguments")&gt; at 1:1</code> (the bare <code>write</code> is standard output's, A105)</td>
+<td style="text-align: left;"><code>stdout._write("x") \\ x</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(f= open("data.txt")); read(f)</code></td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;"><code>we exited &lt;error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
-<td style="text-align: left;"><code>f.read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
+<td style="text-align: left;"><code>f._read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -840,7 +840,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.exit_status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code>{ .defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code>{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -886,7 +886,7 @@ header of a template:</p>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
-be pure; <code>task(…)</code>, <code>t.run()</code> and <code>t.await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
+be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
 <pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
 <table>
 <thead>
@@ -1006,7 +1006,7 @@ destructuring assignment is a compile error (spec §2):<br />
 <code>[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule").<br />
-<code>[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { .defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code>[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 1</code><br />
 <code>\\ 0</code></p>
@@ -1048,9 +1048,9 @@ where the items count them.<br />
 1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
 calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
 the budget up, and what was written before is lost with it.<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000) \\ out of fuel</code></li>
+<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel</code></li>
 <li><code>rud1_run -f N</code> sets the depth, <code>rud1_run -s N</code> the steps. The same program with <code>-f 1000000</code>:<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + .self(n - 1))); f(20000)</code><br />
+<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)</code><br />
 <code>\\ start</code><br />
 <code>\\ 20000</code></li>
 <li>Indexing a list is linear in the index. A list made by a range or a comprehension keeps
@@ -1084,9 +1084,9 @@ name or as a core term (rows above).</li>
 compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
 <code>fd:</code> is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
 it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
-start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>.defaults</code>;
+start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>._defaults</code>;
 the settings <code>task.NAME</code> tune from outside.<br />
-<code>[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h.read_line()).run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
+<code>[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
 </html>

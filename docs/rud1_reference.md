@@ -32,12 +32,12 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 <a id="await"></a>
 ### `await(L, @mode[...1])` (parallel)
 
-a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.await(), L.await("first\_ok")
+a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.\_await(), L.\_await("first\_ok")
 
 ```
-? my(r= task(() -> 1 + 2).run()); r.await()
+? my(r= task(() -> 1 + 2)._run()); r._await()
 > 3
-? my(L= [task(() -> 1 + 2).run(), task(() -> 2 * 3).run()]); L.await()
+? my(L= [task(() -> 1 + 2)._run(), task(() -> 2 * 3)._run()]); L._await()
 > [3,6]
 ```
 
@@ -62,17 +62,17 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
 
 the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `stdout.say(…)`, `stdout.print(…)`, `stdout.write(s)`, `stdin.read()`, `stdin.read_line()`, and `stdout.flush()`, `stdout.buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `stdout._say(…)`, `stdout._print(…)`, `stdout._write(s)`, `stdin._read()`, `stdin._read_line()`, and `stdout._flush()`, `stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
-A leading dot names only what the lexical scope has (`.leave`, `.next`, `.return`, `.defer`, `.self`, `.doc`, `.timeout`, `.now`, …): `.say(…)` is no handle's method, the error "'.say(…)': no handle outward has 'say'".
+A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
-Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout.say("> ", @v))`.
+Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout._say("> ", @v))`.
 
-- say(a, b) → stdout.say(a, b)
-- print(a, b) → stdout.print(a, b)
-- write(s) → stdout.write(s)
-- read() → stdin.read()
-- read\_line() → stdin.read\_line()
+- say(a, b) → stdout.\_say(a, b)
+- print(a, b) → stdout.\_print(a, b)
+- write(s) → stdout.\_write(s)
+- read() → stdin.\_read()
+- read\_line() → stdin.\_read\_line()
 
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
@@ -81,19 +81,19 @@ the bare control forms (A87.1, A87.6, A87.7, A105)
 
 The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b].for(s))`.
+Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
 
-- if(c, a, b) → c.if(a, b)
-- if(c1, a, c2, b, e) → c1.if(a, c2, b, e) -- flat, as `elsif`; AQ
-- while(c, s) → {c}.while(s)
-- until(c, s) → {c}.until(s)
-- for(x \<- L, s) → L.for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
-- for(i= a, b, s) → \[a .. b\].for((i) -\> s)
-- and(a, b, c) → a.and(b, c) -- short-circuit on the first
-- or(a, b, c) → a.or(b, c) -- short-circuit on the first
-- not(a) → a.not() -- or `!a`
-- xor(a, b) → a.xor(b)
-- guard(x, h) → x.guard(h)
+- if(c, a, b) → c.\_if(a, b)
+- if(c1, a, c2, b, e) → c1.\_if(a, c2, b, e) -- flat, as `elsif`; AQ
+- while(c, s) → {c}.\_while(s)
+- until(c, s) → {c}.\_until(s)
+- for(x \<- L, s) → L.\_for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
+- for(i= a, b, s) → \[a .. b\].\_for((i) -\> s)
+- and(a, b, c) → a.\_and(b, c) -- short-circuit on the first
+- or(a, b, c) → a.\_or(b, c) -- short-circuit on the first
+- not(a) → a.\_not() -- or `!a`
+- xor(a, b) → a.\_xor(b)
+- guard(x, h) → x.\_guard(h)
 
 <a id="binand"></a>
 ### `binand(a, b)` (bits)
@@ -760,10 +760,10 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`_
 <a id="t"></a>
 ### `t(M)` (lists)
 
-M.t() is M\\, as [`transpose`](#transpose) (A94.8)
+M.\_t() is M\\, as [`transpose`](#transpose) (A94.8)
 
 ```
-? my(M= [[1, 2], [3, 4]]); M.t()
+? my(M= [[1, 2], [3, 4]]); M._t()
 > [[1,3],[2,4]]
 ```
 
@@ -836,7 +836,7 @@ Calls: [`__CORE__.task_after`](#__CORE__.task_after)
 <a id="__CORE__.child_await"></a>
 ### `__CORE__.child_await(hs, id)`
 
-t.await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
+t.\_await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 
@@ -850,14 +850,14 @@ Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#
 <a id="__CORE__.child_handle"></a>
 ### `__CORE__.child_handle(aw, hs, r)`
 
-the handle of a clone: or system: task (decision 733), one handle for the three modes: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .tid with the pid of its run, alive() whether it runs
+the handle of a clone: or system: task (decision 733), one handle for the three modes: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .\_tid with the pid of its run, alive() whether it runs
 
 Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle)
 
 <a id="__CORE__.child_task"></a>
 ### `__CORE__.child_task(aw, h, code, r, rec)`
 
-a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none), rec the clone's task-record (.task in the clone: its parts each a function of no parameter; False for a program); the handle
+a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
 
 Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check)
 
@@ -892,7 +892,7 @@ Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)`
 
-the code of a clone (decision 731, RL), t its task-record (.task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255
+the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255
 
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`
@@ -1015,7 +1015,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind)
 <a id="__CORE__.id2msg"></a>
 ### `__CORE__.id2msg(id)`
 
-.id2msg(id) (decision 736), the text of a message id; built small: its input
+.\_id2msg(id) (decision 736), the text of a message id; built small: its input
 
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)`
@@ -1299,7 +1299,7 @@ a try whose start its before\_start hook refused (A121, \[start: False\]): a sof
 <a id="__CORE__.task_vals"></a>
 ### `__CORE__.task_vals(l)`
 
-the parts of a task-record as .task gives them (decision 725): each part is kept as a function of no parameter, called where the part is read
+the parts of a task-record as .\_task gives them (decision 725): each part is kept as a function of no parameter, called where the part is read
 
 <a id="__CORE__.texts"></a>
 ### `__CORE__.texts(v)`

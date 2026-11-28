@@ -420,13 +420,13 @@ expression.</p>
 &gt; 7</code></pre>
 <h2 id="functions">Functions</h2>
 <p>A function is declared in <code>my(…)</code> as <code>name(parameters)= body</code>. A lambda is <code>x -&gt; body</code> or
-<code>(a, b) -&gt; body</code>, a value like any other. A function calls itself as <code>.self(…)</code>, and the functions
+<code>(a, b) -&gt; body</code>, a value like any other. A function calls itself as <code>._self(…)</code>, and the functions
 of one <code>my(…)</code> call each other by name.</p>
 <pre class="text"><code>? my(sq(x)= x^2, cube= x -&gt; x^3, add= (a, b) -&gt; a + b);
 ? [sq(5), cube(2), add(1, 2)]
 &gt; [25,8,3]
 
-? my(fact(n)= if(n &lt; 2, 1, n * .self(n - 1)));
+? my(fact(n)= if(n &lt; 2, 1, n * ._self(n - 1)));
 ? fact(30)
 &gt; 265252859812191058636308480000000</code></pre>
 <p>A parameter can have a default, which sees the parameters before it. An empty argument
@@ -491,17 +491,17 @@ list. The counter is immutable in the body; a loop that changes its counter is a
   );
 ? k
 &gt; 111</code></pre>
-<p><code>.leave()</code> ends the innermost loop or block, <code>.leave(, v)</code> ends it with the value <code>v</code>,
-<code>.leave(2)</code> ends two; <code>.next()</code> goes to the next round.</p>
-<pre class="text"><code>? my.mut(r= []); for(i= 1, 9, if(3 == i, .next()); if(6 == i, .leave()); r~= [i]); r
+<p><code>._leave()</code> ends the innermost loop or block, <code>._leave(, v)</code> ends it with the value <code>v</code>,
+<code>._leave(2)</code> ends two; <code>._next()</code> goes to the next round.</p>
+<pre class="text"><code>? my.mut(r= []); for(i= 1, 9, if(3 == i, ._next()); if(6 == i, ._leave()); r~= [i]); r
 &gt; [1,2,4,5]</code></pre>
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
-<p>A loop has a value: that of its last round, or what <code>.leave(, v)</code> gives it, and <code>undef</code> when
+<p>A loop has a value: that of its last round, or what <code>._leave(, v)</code> gives it, and <code>undef</code> when
 no round ran. A script that ends in a loop, or in an <code>if</code> without "else", can so end without
 a value, which is a failure ("Errors are states"). The compiler warns on every run:</p>
 <pre class="text"><code>[rud1]
-for(i= 1, 99, if(i^2 &gt; 200, .leave(, i)))</code></pre>
+for(i= 1, 99, if(i^2 &gt; 200, ._leave(, i)))</code></pre>
 <p>Output:</p>
 <pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39;, which can be undef (exit status 1): end it with &#39;0;&#39; [W0c95f2]
 15</code></pre>

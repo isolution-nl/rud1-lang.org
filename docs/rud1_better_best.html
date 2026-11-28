@@ -766,19 +766,19 @@ my(f(a, @v, z= 0)= [a, v, z]);
 there is no options bag. Status: built. Decided, not built: binding by type (<code>sort(cmp, L)</code>
 accepted with a warning that names the order).</p>
 <h2 id="19-defer">19. <code>defer</code></h2>
-<p><code>.defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
+<p><code>._defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
 block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
 <pre class="text"><code>[rud1]
-{ .defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></pre>
+{ ._defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></pre>
 <p>Output:</p>
 <pre class="text"><code>work
 closed
 5</code></pre>
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
-<pre class="text"><code>[rud1] my(log(r)= say(&quot;result &quot;, r)); { .defer(log); 5 }  \\&gt; result 5, then 5
-[rud1] { .defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
+<pre class="text"><code>[rud1] my(log(r)= say(&quot;result &quot;, r)); { ._defer(log); 5 }  \\&gt; result 5, then 5
+[rud1] { ._defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built. <code>amend(f)</code>, a defer that replaces the block's result, is
 proposed.</p>
@@ -957,7 +957,7 @@ binding module removes it by declared rules, for libpari by the type of a result
 predicate over the call (gp's <code>ispseudoprime(x, {flag})</code>: a 0 is exact, a 1 stays <code>apx</code>).
 C++, Java, Perl, Python and gp say nothing. Status: decided (generation 53, U4).</p>
 <h2 id="34-pending">34. <code>async</code> is dataflow: <code>pending</code></h2>
-<p>A task that was started (<code>t.run()</code>) gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
+<p>A task that was started (<code>t._run()</code>) gives the state <code>pending</code>; an operation on a <code>pending</code> value gives
 <code>pending</code>, and the program waits only at <code>await</code>, at a read or a write, and at a condition.
 async/await asks for an <code>await</code> at
 each use. Status: decided.</p>

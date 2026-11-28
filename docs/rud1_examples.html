@@ -239,16 +239,16 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 [rud1] str.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)  \\&gt; &quot;a-b-c&quot;
 [rud1] say(&quot;x = &quot;, 5);  \\&gt; x = 5</code></pre>
 <h2 id="functions">Functions</h2>
-<p><strong>Recursion.</strong> A function calls itself as <code>.self(…)</code>; the functions of one <code>my(…)</code>
+<p><strong>Recursion.</strong> A function calls itself as <code>._self(…)</code>; the functions of one <code>my(…)</code>
 see each other, in any order, and call each other by name (<code>ev</code> and <code>od</code> below).</p>
-<pre class="text"><code>[rud1] my(fact(n)= if(n &lt; 2, 1, n * .self(n - 1))); fact(30)  \\&gt; 265252859812191058636308480000000
+<pre class="text"><code>[rud1] my(fact(n)= if(n &lt; 2, 1, n * ._self(n - 1))); fact(30)  \\&gt; 265252859812191058636308480000000
 [rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\&gt; 1</code></pre>
-<p>A body of several steps is a block; <code>.leave(2, 0)</code> leaves the loop and the block with 0.</p>
+<p>A body of several steps is a block; <code>._leave(2, 0)</code> leaves the loop and the block with 0.</p>
 <pre class="text"><code>[rud1]
 my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d &lt;= n, if(0 == n % d, .leave(2, False)); d+= 1);
+    while(d * d &lt;= n, if(0 == n % d, ._leave(2, False)); d+= 1);
     n &gt; 1
   }
 );
@@ -314,13 +314,13 @@ for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 <pre class="text"><code>[rud1] my.mut(i= 0, s= 0); while(i &lt; 5, i+= 1; s+= i); [i, s]  \\&gt; [5,15]
 [rud1] my.mut(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k  \\&gt; 111
 [rud1] my.mut(n= 1234); until(n &gt; 1000, n*= 2); n  \\&gt; 2468</code></pre>
-<p><strong><code>leave</code>.</strong> <code>.leave(, v)</code> ends the loop with the value <code>v</code>; <code>.leave(2, v)</code> ends two levels.</p>
-<pre class="text"><code>[rud1] my(first(L, p)= for(x &lt;- L, if(p(x), .leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)  \\&gt; 12
-[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, .leave())); k  \\&gt; 8
-[rud1] my(f(L)= { for(x &lt;- L, if(x &gt; 1, .leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\&gt; [2,0]</code></pre>
-<p><strong><code>next</code>.</strong> <code>.next()</code> goes to the next round of its loop, <code>.next(2)</code> to the next round of the loop one level up.</p>
-<pre class="text"><code>[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, .next()); s+= i); s  \\&gt; 25
-[rud1] my.mut(s= 0); for(x &lt;- [1, 2], for(y &lt;- [10, 20], if(20 == y, .next(2)); s+= x + y)); s  \\&gt; 23</code></pre>
+<p><strong><code>leave</code>.</strong> <code>._leave(, v)</code> ends the loop with the value <code>v</code>; <code>._leave(2, v)</code> ends two levels.</p>
+<pre class="text"><code>[rud1] my(first(L, p)= for(x &lt;- L, if(p(x), ._leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)  \\&gt; 12
+[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, ._leave())); k  \\&gt; 8
+[rud1] my(f(L)= { for(x &lt;- L, if(x &gt; 1, ._leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\&gt; [2,0]</code></pre>
+<p><strong><code>next</code>.</strong> <code>._next()</code> goes to the next round of its loop, <code>._next(2)</code> to the next round of the loop one level up.</p>
+<pre class="text"><code>[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, ._next()); s+= i); s  \\&gt; 25
+[rud1] my.mut(s= 0); for(x &lt;- [1, 2], for(y &lt;- [10, 20], if(20 == y, ._next(2)); s+= x + y)); s  \\&gt; 23</code></pre>
 <h2 id="strings-and-unicode">Strings and Unicode</h2>
 <p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.to_characters</code> splits it
 into its characters, each a <code>str</code> of one: <code>str.to_characters("e\u{301}")</code> is <code>["é"]</code>, one character of
@@ -372,8 +372,8 @@ at the end of input are not defined (the second line: run with an empty standard
 first. <code>exit(n, msg)</code> ends the program with status <code>n</code>; the message of a status other than 0
 goes to standard error, and what was deferred still runs.</p>
 <pre class="text"><code>[rud1]
-{ .defer(say(&quot;d1&quot;));
-  .defer(say(&quot;d2&quot;));
+{ ._defer(say(&quot;d1&quot;));
+  ._defer(say(&quot;d2&quot;));
   say(&quot;working&quot;);
   exit(2, &quot;giving up&quot;);
   say(&quot;not reached&quot;)
@@ -758,16 +758,16 @@ pieces in the order of the target. A text of bytes is written <code>b"…"</code
 ? anagram(b&quot;abcdefghijklmn&quot;)
 &gt; &quot;knalbhdefgicjm&quot;</code></pre>
 <h3 id="five-swaps">Five swaps</h3>
-<p><code>v.swap(r1, r2)</code> is <code>swap(v, r1, r2)</code>: the list <code>v</code> with the blocks at the two ranges
+<p><code>v._swap(r1, r2)</code> is <code>swap(v, r1, r2)</code>: the list <code>v</code> with the blocks at the two ranges
 traded, which may differ in length. Here the swaps work on the list of characters, and
 <code>str.join</code> makes a text of them again; a <code>str</code> takes the same swaps by character. A search found no way with four swaps.</p>
 <pre class="text"><code>? my
-  ( c= &quot;piet mondrian &quot;.to_characters()
-    .swap([0..0], [1..1])
-    .swap([1..12], [13..13])
-    .swap([3..3], [4..9])
-    .swap([3..6], [7..7])
-    .swap([3..10], [12..12])
+  ( c= &quot;piet mondrian &quot;._to_characters()
+    ._swap([0..0], [1..1])
+    ._swap([1..12], [13..13])
+    ._swap([3..3], [4..9])
+    ._swap([3..6], [7..7])
+    ._swap([3..10], [12..12])
   );
 ? str.join(c)
 &gt; &quot;i paint modern&quot;</code></pre>
@@ -966,7 +966,7 @@ say(primes(100));</code></pre>
 <h3 id="greatest-common-divisor-rosettabasicgreatest_common_divisorrud">Greatest common divisor (<code>rosetta/basic/Greatest_common_divisor.rud</code>)</h3>
 <pre class="text"><code>[rud1]
 /* Rosetta Code: Greatest common divisor */
-my(gcd(a, b)= if(0 == b, a, .self(b, a % b)));
+my(gcd(a, b)= if(0 == b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></pre>
 <p>Output:</p>
 <pre class="text"><code>[21,21,17,0,1099511627776]</code></pre>
@@ -978,7 +978,7 @@ my
   if
   ( 0 == n
   , [0, 1]
-  , my([a, b]= .self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
+  , my([a, b]= ._self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
     if(0 != n % 2, [d, c + d], [c, d])
   )
 , fib(n)= fib2(n)[0]
@@ -993,7 +993,7 @@ say(fib(100));</code></pre>
 /* Rosetta Code: Hailstone sequence */
 my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
-, hailstone(n)= if(1 == n, [1], [n] ~ .self(step(n)))
+, hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , hlen(n)=
   { my.mut(m= n, k= 1);
     while(1 != m, m= step(m); k+= 1);

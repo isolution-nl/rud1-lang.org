@@ -78,22 +78,22 @@ with its result after `\\>` or in a block headed "Output:".
 
 ## Functions
 
-**Recursion.** A function calls itself as `.self(…)`; the functions of one `my(…)`
+**Recursion.** A function calls itself as `._self(…)`; the functions of one `my(…)`
 see each other, in any order, and call each other by name (`ev` and `od` below).
 
 ```text
-[rud1] my(fact(n)= if(n < 2, 1, n * .self(n - 1))); fact(30)  \\> 265252859812191058636308480000000
+[rud1] my(fact(n)= if(n < 2, 1, n * ._self(n - 1))); fact(30)  \\> 265252859812191058636308480000000
 [rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\> 1
 ```
 
-A body of several steps is a block; `.leave(2, 0)` leaves the loop and the block with 0.
+A body of several steps is a block; `._leave(2, 0)` leaves the loop and the block with 0.
 
 ```text
 [rud1]
 my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d <= n, if(0 == n % d, .leave(2, False)); d+= 1);
+    while(d * d <= n, if(0 == n % d, ._leave(2, False)); d+= 1);
     n > 1
   }
 );
@@ -219,19 +219,19 @@ Output:
 [rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
 ```
 
-**`leave`.** `.leave(, v)` ends the loop with the value `v`; `.leave(2, v)` ends two levels.
+**`leave`.** `._leave(, v)` ends the loop with the value `v`; `._leave(2, v)` ends two levels.
 
 ```text
-[rud1] my(first(L, p)= for(x <- L, if(p(x), .leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
-[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, .leave())); k  \\> 8
-[rud1] my(f(L)= { for(x <- L, if(x > 1, .leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
+[rud1] my(first(L, p)= for(x <- L, if(p(x), ._leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
+[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, ._leave())); k  \\> 8
+[rud1] my(f(L)= { for(x <- L, if(x > 1, ._leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
-**`next`.** `.next()` goes to the next round of its loop, `.next(2)` to the next round of the loop one level up.
+**`next`.** `._next()` goes to the next round of its loop, `._next(2)` to the next round of the loop one level up.
 
 ```text
-[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, .next()); s+= i); s  \\> 25
-[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, .next(2)); s+= x + y)); s  \\> 23
+[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, ._next()); s+= i); s  \\> 25
+[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, ._next(2)); s+= x + y)); s  \\> 23
 ```
 
 ## Strings and Unicode
@@ -325,8 +325,8 @@ goes to standard error, and what was deferred still runs.
 
 ```text
 [rud1]
-{ .defer(say("d1"));
-  .defer(say("d2"));
+{ ._defer(say("d1"));
+  ._defer(say("d2"));
   say("working");
   exit(2, "giving up");
   say("not reached")
@@ -713,18 +713,18 @@ pieces in the order of the target. A text of bytes is written `b"…"`.
 
 ### Five swaps
 
-`v.swap(r1, r2)` is `swap(v, r1, r2)`: the list `v` with the blocks at the two ranges
+`v._swap(r1, r2)` is `swap(v, r1, r2)`: the list `v` with the blocks at the two ranges
 traded, which may differ in length. Here the swaps work on the list of characters, and
 `str.join` makes a text of them again; a `str` takes the same swaps by character. A search found no way with four swaps.
 
 ```text
 ? my
-  ( c= "piet mondrian ".to_characters()
-    .swap([0..0], [1..1])
-    .swap([1..12], [13..13])
-    .swap([3..3], [4..9])
-    .swap([3..6], [7..7])
-    .swap([3..10], [12..12])
+  ( c= "piet mondrian "._to_characters()
+    ._swap([0..0], [1..1])
+    ._swap([1..12], [13..13])
+    ._swap([3..3], [4..9])
+    ._swap([3..6], [7..7])
+    ._swap([3..10], [12..12])
   );
 ? str.join(c)
 > "i paint modern"
@@ -952,7 +952,7 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Greatest common divisor */
-my(gcd(a, b)= if(0 == b, a, .self(b, a % b)));
+my(gcd(a, b)= if(0 == b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
 ```
 
@@ -972,7 +972,7 @@ my
   if
   ( 0 == n
   , [0, 1]
-  , my([a, b]= .self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
+  , my([a, b]= ._self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
     if(0 != n % 2, [d, c + d], [c, d])
   )
 , fib(n)= fib2(n)[0]
@@ -995,7 +995,7 @@ Output:
 /* Rosetta Code: Hailstone sequence */
 my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
-, hailstone(n)= if(1 == n, [1], [n] ~ .self(step(n)))
+, hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , hlen(n)=
   { my.mut(m= n, k= 1);
     while(1 != m, m= step(m); k+= 1);

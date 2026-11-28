@@ -280,10 +280,10 @@ href="#exit_status"><code>exit_status</code></a></li>
 <h3 id="awaitl-mode1-parallel"><code>await(L, @mode[...1])</code>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
-L.await(), L.await("first_ok")</p>
-<pre><code>? my(r= task(() -&gt; 1 + 2).run()); r.await()
+L._await(), L._await("first_ok")</p>
+<pre><code>? my(r= task(() -&gt; 1 + 2)._run()); r._await()
 &gt; 3
-? my(L= [task(() -&gt; 1 + 2).run(), task(() -&gt; 2 * 3).run()]); L.await()
+? my(L= [task(() -&gt; 1 + 2)._run(), task(() -&gt; 2 * 3)._run()]); L._await()
 &gt; [3,6]</code></pre>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
@@ -320,27 +320,28 @@ str.to_uppercase)</li>
 <h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
 <p>the bare I/O on the standard handles (A105)</p>
 <p>The core has the standard handles' methods only:
-<code>stdout.say(…)</code>, <code>stdout.print(…)</code>,
-<code>stdout.write(s)</code>, <code>stdin.read()</code>,
-<code>stdin.read_line()</code>, and <code>stdout.flush()</code>,
-<code>stdout.buffer(m)</code>; this module gives the bare spellings,
+<code>stdout._say(…)</code>, <code>stdout._print(…)</code>,
+<code>stdout._write(s)</code>, <code>stdin._read()</code>,
+<code>stdin._read_line()</code>, and <code>stdout._flush()</code>,
+<code>stdout._buffer(m)</code>; this module gives the bare spellings,
 each another way of writing its method. Inside a DEBUG block
 <code>say</code> and <code>print</code> are the debug handle's
 (A76.2).</p>
-<p>A leading dot names only what the lexical scope has
-(<code>.leave</code>, <code>.next</code>, <code>.return</code>,
-<code>.defer</code>, <code>.self</code>, <code>.doc</code>,
-<code>.timeout</code>, <code>.now</code>, …): <code>.say(…)</code> is no
-handle's method, the error "'.say(…)': no handle outward has 'say'".</p>
+<p>A leading <code>._</code> names the language's own (2026-11-26):
+<code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
+<code>._now</code>, …, and the core's and this module's top names,
+<code>._say(…)</code> this module's <code>say</code> even where a
+program binds its own; skipped, <code>._say(1)</code> gives "undeclared
+'._say'".</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'"; a program may
 still bind one of the names itself:
-<code>my(say(@v)= stdout.say("&gt; ", @v))</code>.</p>
+<code>my(say(@v)= stdout._say("&gt; ", @v))</code>.</p>
 <ul>
-<li>say(a, b) → stdout.say(a, b)</li>
-<li>print(a, b) → stdout.print(a, b)</li>
-<li>write(s) → stdout.write(s)</li>
-<li>read() → stdin.read()</li>
-<li>read_line() → stdin.read_line()</li>
+<li>say(a, b) → stdout._say(a, b)</li>
+<li>print(a, b) → stdout._print(a, b)</li>
+<li>write(s) → stdout._write(s)</li>
+<li>read() → stdin._read()</li>
+<li>read_line() → stdin._read_line()</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -351,22 +352,22 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
 <p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'"; a program
 may still bind one of the names itself:
-<code>my(for(a, b, s)= [a .. b].for(s))</code>.</p>
+<code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <ul>
-<li>if(c, a, b) → c.if(a, b)</li>
-<li>if(c1, a, c2, b, e) → c1.if(a, c2, b, e) -- flat, as
+<li>if(c, a, b) → c._if(a, b)</li>
+<li>if(c1, a, c2, b, e) → c1._if(a, c2, b, e) -- flat, as
 <code>elsif</code>; AQ</li>
-<li>while(c, s) → {c}.while(s)</li>
-<li>until(c, s) → {c}.until(s)</li>
-<li>for(x &lt;- L, s) → L.for((x) -&gt; s) -- a lambda assigns no outer
+<li>while(c, s) → {c}._while(s)</li>
+<li>until(c, s) → {c}._until(s)</li>
+<li>for(x &lt;- L, s) → L._for((x) -&gt; s) -- a lambda assigns no outer
 <code>mut</code>: a loop that does is a <code>{…}.while</code> or a
 fold</li>
-<li>for(i= a, b, s) → [a .. b].for((i) -&gt; s)</li>
-<li>and(a, b, c) → a.and(b, c) -- short-circuit on the first</li>
-<li>or(a, b, c) → a.or(b, c) -- short-circuit on the first</li>
-<li>not(a) → a.not() -- or <code>!a</code></li>
-<li>xor(a, b) → a.xor(b)</li>
-<li>guard(x, h) → x.guard(h)</li>
+<li>for(i= a, b, s) → [a .. b]._for((i) -&gt; s)</li>
+<li>and(a, b, c) → a._and(b, c) -- short-circuit on the first</li>
+<li>or(a, b, c) → a._or(b, c) -- short-circuit on the first</li>
+<li>not(a) → a._not() -- or <code>!a</code></li>
+<li>xor(a, b) → a._xor(b)</li>
+<li>guard(x, h) → x._guard(h)</li>
 </ul>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
@@ -842,9 +843,9 @@ href="#__CORE__.slices"><code>__CORE__.slices</code></a>, <a
 href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a></p>
 <p><a id="t"></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
-<p>M.t() is M\, as <a href="#transpose"><code>transpose</code></a>
+<p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
 (A94.8)</p>
-<pre><code>? my(M= [[1, 2], [3, 4]]); M.t()
+<pre><code>? my(M= [[1, 2], [3, 4]]); M._t()
 &gt; [[1,3],[2,4]]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
@@ -902,7 +903,7 @@ href="#__CORE__.task_after"><code>__CORE__.task_after</code></a></p>
 <p><a id="__CORE__.child_await"></a></p>
 <h3
 id="__core__child_awaiths-id"><code>__CORE__.child_await(hs, id)</code></h3>
-<p>t.await() of a clone: or system: task (decision 733): waits for its
+<p>t._await() of a clone: or system: task (decision 733): waits for its
 end, which is met here and does not enter the queue (QD); its dressed
 ending when one came (2026-11-25): the value, or the state with its
 origin in the child; else its exit value, any value (RN), or the error
@@ -926,8 +927,8 @@ id="__core__child_handleaw-hs-r"><code>__CORE__.child_handle(aw, hs, r)</code></
 the three modes: run() starts it once and gives the handle (with await:
 True its exit value), await() its exit value when it has ended (an error
 when a signal ended it or it could not be started), signal(n) sends the
-system's signal (decision 734), tid() its starter's .tid with the pid of
-its run, alive() whether it runs</p>
+system's signal (decision 734), tid() its starter's ._tid with the pid
+of its run, alive() whether it runs</p>
 <p>Calls: <a
 href="#__CORE__.child_await"><code>__CORE__.child_await</code></a>, <a
 href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
@@ -940,7 +941,7 @@ id="__core__child_taskaw-h-code-r-rec"><code>__CORE__.child_task(aw, h, code, r,
 its run awaits, h its hooks (False for none), code the clone's code
 (False for a program), r what the host gives: its number r[0], its ends
 asked for as "pipe" (r[2] to r[4], 0 for none), rec the clone's
-task-record (.task in the clone: its parts each a function of no
+task-record (._task in the clone: its parts each a function of no
 parameter; False for a program); the handle</p>
 <p>Calls: <a
 href="#__CORE__.child_handle"><code>__CORE__.child_handle</code></a>, <a
@@ -985,12 +986,12 @@ value:]</p>
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a></p>
 <p><a id="__CORE__.clone_run"></a></p>
 <h3 id="__core__clone_runf-t"><code>__CORE__.clone_run(f, t)</code></h3>
-<p>the code of a clone (decision 731, RL), t its task-record (.task from
-here on): what its code gives is its ending, dressed for its starter
-(2026-11-25): the value whole, or the state with its origin; the exit
-value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a
-state, which is told on the clone's standard error too; a value that
-cannot travel (a function) is told, and the clone ends with 255</p>
+<p>the code of a clone (decision 731, RL), t its task-record (._task
+from here on): what its code gives is its ending, dressed for its
+starter (2026-11-25): the value whole, or the state with its origin; the
+exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1
+for a state, which is told on the clone's standard error too; a value
+that cannot travel (a function) is told, and the clone ends with 255</p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>
@@ -1101,7 +1102,7 @@ href="#__CORE__.hyper_what"><code>__CORE__.hyper_what</code></a></p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a></p>
 <p><a id="__CORE__.id2msg"></a></p>
 <h3 id="__core__id2msgid"><code>__CORE__.id2msg(id)</code></h3>
-<p>.id2msg(id) (decision 736), the text of a message id; built small:
+<p>._id2msg(id) (decision 736), the text of a message id; built small:
 its input</p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx"><code>__CORE__.kind(x)</code></h3>
@@ -1388,7 +1389,7 @@ href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 False]): a soft failure</p>
 <p><a id="__CORE__.task_vals"></a></p>
 <h3 id="__core__task_valsl"><code>__CORE__.task_vals(l)</code></h3>
-<p>the parts of a task-record as .task gives them (decision 725): each
+<p>the parts of a task-record as ._task gives them (decision 725): each
 part is kept as a function of no parameter, called where the part is
 read</p>
 <p><a id="__CORE__.texts"></a></p>

@@ -19,36 +19,36 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `stdout.say(…)`, `stdout.print(…)`, `stdout.write(s)`, `stdin.read()`, `stdin.read_line()`, and `stdout.flush()`, `stdout.buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `stdout._say(…)`, `stdout._print(…)`, `stdout._write(s)`, `stdin._read()`, `stdin._read_line()`, and `stdout._flush()`, `stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
-A leading dot names only what the lexical scope has (`.leave`, `.next`, `.return`, `.defer`, `.self`, `.doc`, `.timeout`, `.now`, …): `.say(…)` is no handle's method, the error "'.say(…)': no handle outward has 'say'".
+A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
-Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout.say("> ", @v))`.
+Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout._say("> ", @v))`.
 
 | With `bare_001` | Without |
 |---|---|
-| `say(a, b)` | `stdout.say(a, b)` |
-| `print(a, b)` | `stdout.print(a, b)` |
-| `write(s)` | `stdout.write(s)` |
-| `read()` | `stdin.read()` |
-| `read_line()` | `stdin.read_line()` |
+| `say(a, b)` | `stdout._say(a, b)` |
+| `print(a, b)` | `stdout._print(a, b)` |
+| `write(s)` | `stdout._write(s)` |
+| `read()` | `stdin._read()` |
+| `read_line()` | `stdin._read_line()` |
 
 ## `bare_002`: the bare control forms (A87.1, A87.6, A87.7, A105)
 
 The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b].for(s))`.
+Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
 
 | With `bare_002` | Without |
 |---|---|
-| `if(c, a, b)` | `c.if(a, b)` |
-| `if(c1, a, c2, b, e)` | `c1.if(a, c2, b, e)` (flat, as `elsif`; AQ) |
-| `while(c, s)` | `{c}.while(s)` |
-| `until(c, s)` | `{c}.until(s)` |
-| `for(x <- L, s)` | `L.for((x) -> s)` (a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold) |
-| `for(i= a, b, s)` | `[a .. b].for((i) -> s)` |
-| `and(a, b, c)` | `a.and(b, c)` (short-circuit on the first) |
-| `or(a, b, c)` | `a.or(b, c)` (short-circuit on the first) |
-| `not(a)` | `a.not()` (or `!a`) |
-| `xor(a, b)` | `a.xor(b)` |
-| `guard(x, h)` | `x.guard(h)` |
+| `if(c, a, b)` | `c._if(a, b)` |
+| `if(c1, a, c2, b, e)` | `c1._if(a, c2, b, e)` (flat, as `elsif`; AQ) |
+| `while(c, s)` | `{c}._while(s)` |
+| `until(c, s)` | `{c}._until(s)` |
+| `for(x <- L, s)` | `L._for((x) -> s)` (a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold) |
+| `for(i= a, b, s)` | `[a .. b]._for((i) -> s)` |
+| `and(a, b, c)` | `a._and(b, c)` (short-circuit on the first) |
+| `or(a, b, c)` | `a._or(b, c)` (short-circuit on the first) |
+| `not(a)` | `a._not()` (or `!a`) |
+| `xor(a, b)` | `a._xor(b)` |
+| `guard(x, h)` | `x._guard(h)` |
