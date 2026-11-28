@@ -557,8 +557,10 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._task(x)</code></td>
 </tr>
 <tr>
-<td><code>apply(x)</code></td>
-<td><code>._apply(x)</code></td>
+<td><code>apply(f, L)</code></td>
+<td><code>L._apply(f)</code> (the list is the receiver (the user,
+2026-11-28: "The dot-underscore-names should be their base form.");
+<code>._apply(f, L)</code> keeps gp's order)</td>
 </tr>
 <tr>
 <td><code>await(x)</code></td>
@@ -617,8 +619,8 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._bitxor(x)</code></td>
 </tr>
 <tr>
-<td><code>call(x)</code></td>
-<td><code>._call(x)</code></td>
+<td><code>call(f, L)</code></td>
+<td><code>L._call(f)</code></td>
 </tr>
 <tr>
 <td><code>ceil(x)</code></td>
@@ -665,8 +667,8 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._floor(x)</code></td>
 </tr>
 <tr>
-<td><code>fold(x)</code></td>
-<td><code>._fold(x)</code></td>
+<td><code>fold(f, a, L)</code></td>
+<td><code>L._fold(f, a)</code></td>
 </tr>
 <tr>
 <td><code>max(x)</code></td>
@@ -677,12 +679,12 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._min(x)</code></td>
 </tr>
 <tr>
-<td><code>parapply(x)</code></td>
-<td><code>._parapply(x)</code></td>
+<td><code>parapply(f, L)</code></td>
+<td><code>L._parapply(f)</code></td>
 </tr>
 <tr>
-<td><code>parselect(x)</code></td>
-<td><code>._parselect(x)</code></td>
+<td><code>parselect(p, L)</code></td>
+<td><code>L._parselect(p)</code></td>
 </tr>
 <tr>
 <td><code>parsum(x)</code></td>
@@ -701,12 +703,12 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._round(x)</code></td>
 </tr>
 <tr>
-<td><code>scan(x)</code></td>
-<td><code>._scan(x)</code></td>
+<td><code>scan(f, a, L)</code></td>
+<td><code>L._scan(f, a)</code></td>
 </tr>
 <tr>
-<td><code>select(x)</code></td>
-<td><code>._select(x)</code></td>
+<td><code>select(p, L)</code></td>
+<td><code>L._select(p)</code></td>
 </tr>
 <tr>
 <td><code>set(x)</code></td>
@@ -717,8 +719,8 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._shift(x)</code></td>
 </tr>
 <tr>
-<td><code>sort(x)</code></td>
-<td><code>._sort(x)</code></td>
+<td><code>sort(L, f)</code></td>
+<td><code>L._sort(f)</code></td>
 </tr>
 <tr>
 <td><code>sum(x)</code></td>

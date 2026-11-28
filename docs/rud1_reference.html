@@ -429,7 +429,9 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>unpack(x) → ._unpack(x)</li>
 <li>urat(x) → ._urat(x)</li>
 <li>task(x) → ._task(x)</li>
-<li>apply(x) → ._apply(x)</li>
+<li>apply(f, L) → L._apply(f) -- the list is the receiver (the user,
+2026-11-28: "The dot-underscore-names should be their base form.");
+<code>._apply(f, L)</code> keeps gp's order</li>
 <li>await(x) → ._await(x)</li>
 <li>binand(x) → ._binand(x)</li>
 <li>binnot(x) → ._binnot(x)</li>
@@ -444,7 +446,7 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>bitset(x) → ._bitset(x)</li>
 <li>bittest(x) → ._bittest(x)</li>
 <li>bitxor(x) → ._bitxor(x)</li>
-<li>call(x) → ._call(x)</li>
+<li>call(f, L) → L._call(f)</li>
 <li>ceil(x) → ._ceil(x)</li>
 <li>cmp(x) → ._cmp(x)</li>
 <li>col(x) → ._col(x)</li>
@@ -456,20 +458,20 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>dot(x) → ._dot(x)</li>
 <li>exit_status(x) → ._exit_status(x)</li>
 <li>floor(x) → ._floor(x)</li>
-<li>fold(x) → ._fold(x)</li>
+<li>fold(f, a, L) → L._fold(f, a)</li>
 <li>max(x) → ._max(x)</li>
 <li>min(x) → ._min(x)</li>
-<li>parapply(x) → ._parapply(x)</li>
-<li>parselect(x) → ._parselect(x)</li>
+<li>parapply(f, L) → L._parapply(f)</li>
+<li>parselect(p, L) → L._parselect(p)</li>
 <li>parsum(x) → ._parsum(x)</li>
 <li>parvector(x) → ._parvector(x)</li>
 <li>prod(x) → ._prod(x)</li>
 <li>round(x) → ._round(x)</li>
-<li>scan(x) → ._scan(x)</li>
-<li>select(x) → ._select(x)</li>
+<li>scan(f, a, L) → L._scan(f, a)</li>
+<li>select(p, L) → L._select(p)</li>
 <li>set(x) → ._set(x)</li>
 <li>shift(x) → ._shift(x)</li>
-<li>sort(x) → ._sort(x)</li>
+<li>sort(L, f) → L._sort(f)</li>
 <li>sum(x) → ._sum(x)</li>
 <li>swap(x) → ._swap(x)</li>
 <li>t(x) → ._t(x)</li>

@@ -217,10 +217,10 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 [rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\&gt; [8/27,1/8,4]
 [rud1] sum([1/k | k &lt;- [1..10]])  \\&gt; 7381/2520
 [rud1] [1/4 + 0.5, 0.5 == 1/2]  \\&gt; [0.750000000000000,True]</code></pre>
-<p><strong>Ranges.</strong> A step follows <code>;</code>; a range among other elements is spliced in.</p>
+<p><strong>Ranges.</strong> A step follows <code>;</code>; a range among other elements is spliced in, in parentheses after a lone element (<code>[1, 3..9]</code> is a compile error that names the step).</p>
 <pre class="text"><code>[rud1] [1..10]  \\&gt; [1,2,3,4,5,6,7,8,9,10]
 [rud1] [[1..9;2], [10..1;-3]]  \\&gt; [[1,3,5,7,9],[10,7,4,1]]
-[rud1] [1, 5..7, 9]  \\&gt; [1,5,6,7,9]
+[rud1] [1, (5..7), 9]  \\&gt; [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \\&gt; [1,2,3,4,5]</code></pre>
 <p><strong>Comprehensions.</strong> Filters follow the generator; several generators stand in a bracket.</p>
 <pre class="text"><code>[rud1] [x^2 | x &lt;- [1..8]]  \\&gt; [1,4,9,16,25,36,49,64]

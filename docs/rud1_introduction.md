@@ -26,8 +26,8 @@ holds the proofs about the language's rules; its executable is named `rud1_run`,
 
 | Part | Status | Trudi |
 |---|---|---|
-| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | proposed; today `rud1_run`, the REPL with plain lines | in |
-| C++ as the host language, whole numbers by GMP | proposed (the author: "most likely") | in |
+| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built as `rud1_run` (the REPL with plain lines), and in Trudi | in |
+| C++ as the host language, whole numbers by GMP | built in Trudi (`trud1`), its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) | in |
 | the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built (plain lines), in Trudi too | in |
 | the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built | in |
 | results with a state (`error`, `undef`, `underflow`, …) instead of exceptions | built | in |
@@ -41,7 +41,7 @@ holds the proofs about the language's rules; its executable is named `rud1_run`,
 | messages with an id and an explanation: `rud1 --explain` | built | in |
 | policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack`, in Trudi too | in |
 | `sprintf` with Perl's formats, written in rud1 with templates | built, as a library file | later |
-| `use` and modules | proposed | in |
+| `use` and modules | built (`use("format")`, the bare modules); Trudi the bare modules only | in |
 | files and handles | not designed yet | in |
 | a binding to libpari, as a module | proposed | out |
 

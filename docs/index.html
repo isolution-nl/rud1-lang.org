@@ -230,11 +230,12 @@ and travels outward until something catches it: an <code>if</code>
 without "else" whose condition is false is <code>undef</code>, and
 <code>guard</code> gives a fallback.</p>
 <pre><code>[rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]  \\ [5,&quot;odd&quot;]</code></pre>
-<p>Nothing is dropped silently: a statement whose result is thrown away
-while in a state other than <code>undef</code> stops the program, and a
+<p>Nothing is dropped silently: what the compiler sees is a compile
+error; at run time a statement whose result is thrown away while in a
+state other than <code>undef</code> stops the program. A
 <code>guard</code> handler that is a function reads the state by its
 parts.</p>
-<pre><code>[rud1] my(r); r; say(&quot;a&quot;)  \\ we exited &lt;error(&quot;the statement&#39;s result is &lt;missing(\&quot;r\&quot;)&gt; from 1:1, dropped: guard(…) to go on [E05d570]&quot;)&gt; at 1:1
+<pre><code>[rud1] my(r); r; say(&quot;a&quot;)  \\ 1:8 error &#39;r&#39; is read before any value: my(r) gives it none (definite assignment), write my(r= …)
 [rud1] my(uint a= 1); [guard(a - 2, (e) -&gt; e.state), guard(a - 2, 0)]  \\ [&quot;underflow&quot;,0]</code></pre>
 <p><strong>One description for reading and writing.</strong> A template
 <code>t{…}</code> is a checked literal: it is compiled with the program,

@@ -59,7 +59,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 | `type T = uint {default: none}; my(T dn); dn= 1` | decided | `1:16 error a range of a type takes whole numbers: got ident 'default'` (decided: a compile error at `my(T dn)`, the value is given at the declaration) | `my(dn= 1); dn \\ 1` | in |
 | `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `my.mut(x); x= 1; x \\ 1` | in |
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
-| `i64(5)` | decided | `1:1 error undeclared 'i64'` (also `f64`) | — | in |
+| `s64(5)` | decided | `5`: `s64` is the aspect `int64le` under its old short name (spec §7a.1), so the native type of AAI (2026-11-28, was `i64`) is not reachable by that name; the names collide, open (`f64` undeclared) | — | in |
 | `#bool()` | decided | `1:2 error wrong number of arguments to 'bool'` (multis and index types, spec §6.4) | — | in |
 | `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ False` | in |
 | `my(x= [1][5]); origin(x)` | decided | `1:16 error undeclared 'origin'` | — | in |
@@ -80,7 +80,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` | in |
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` | in |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — | in |
-| `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error undeclared '_'` | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` | in |
+| `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error '_' is the sink, _= e: it is never bound and never read` (AAE) | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` | in |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — | in |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — | in |
 | `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` | in |
@@ -359,8 +359,8 @@ each with what it prints now:
 - Since generation 38 a `uint` below 0 is the state `underflow`, not an `error`; it carries no
   message (under `{underflow: keep}`, not built, the `sint` result; of literals alone, `3 - 5`, the fold gives the `sint` -2).\
   `[rud1] my(a= 3); a - 5 \\ we exited <underflow> at 1:11`
-- Some origins are terms of the core, not places in the source.\
-  `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at (index #0 #2)`
+- Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.\
+  `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at 1:26`
 - A column counts bytes, not characters: this `zz` is the eleventh character.\
   `[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'`
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they

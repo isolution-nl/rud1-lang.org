@@ -44,12 +44,13 @@ condition is false is `undef`, and `guard` gives a fallback.
 [rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), "odd")]  \\ [5,"odd"]
 ```
 
-Nothing is dropped silently: a statement whose result is thrown away while in a state other
-than `undef` stops the program, and a `guard` handler that is a function reads the state by
+Nothing is dropped silently: what the compiler sees is a compile error; at run time a
+statement whose result is thrown away while in a state other than `undef` stops the
+program. A `guard` handler that is a function reads the state by
 its parts.
 
 ```
-[rud1] my(r); r; say("a")  \\ we exited <error("the statement's result is <missing(\"r\")> from 1:1, dropped: guard(…) to go on [E05d570]")> at 1:1
+[rud1] my(r); r; say("a")  \\ 1:8 error 'r' is read before any value: my(r) gives it none (definite assignment), write my(r= …)
 [rud1] my(uint a= 1); [guard(a - 2, (e) -> e.state), guard(a - 2, 0)]  \\ ["underflow",0]
 ```
 

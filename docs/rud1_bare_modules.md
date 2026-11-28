@@ -103,7 +103,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `unpack(x)` | `._unpack(x)` |
 | `urat(x)` | `._urat(x)` |
 | `task(x)` | `._task(x)` |
-| `apply(x)` | `._apply(x)` |
+| `apply(f, L)` | `L._apply(f)` (the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
 | `binand(x)` | `._binand(x)` |
 | `binnot(x)` | `._binnot(x)` |
@@ -118,7 +118,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `bitset(x)` | `._bitset(x)` |
 | `bittest(x)` | `._bittest(x)` |
 | `bitxor(x)` | `._bitxor(x)` |
-| `call(x)` | `._call(x)` |
+| `call(f, L)` | `L._call(f)` |
 | `ceil(x)` | `._ceil(x)` |
 | `cmp(x)` | `._cmp(x)` |
 | `col(x)` | `._col(x)` |
@@ -130,20 +130,20 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `dot(x)` | `._dot(x)` |
 | `exit_status(x)` | `._exit_status(x)` |
 | `floor(x)` | `._floor(x)` |
-| `fold(x)` | `._fold(x)` |
+| `fold(f, a, L)` | `L._fold(f, a)` |
 | `max(x)` | `._max(x)` |
 | `min(x)` | `._min(x)` |
-| `parapply(x)` | `._parapply(x)` |
-| `parselect(x)` | `._parselect(x)` |
+| `parapply(f, L)` | `L._parapply(f)` |
+| `parselect(p, L)` | `L._parselect(p)` |
 | `parsum(x)` | `._parsum(x)` |
 | `parvector(x)` | `._parvector(x)` |
 | `prod(x)` | `._prod(x)` |
 | `round(x)` | `._round(x)` |
-| `scan(x)` | `._scan(x)` |
-| `select(x)` | `._select(x)` |
+| `scan(f, a, L)` | `L._scan(f, a)` |
+| `select(p, L)` | `L._select(p)` |
 | `set(x)` | `._set(x)` |
 | `shift(x)` | `._shift(x)` |
-| `sort(x)` | `._sort(x)` |
+| `sort(L, f)` | `L._sort(f)` |
 | `sum(x)` | `._sum(x)` |
 | `swap(x)` | `._swap(x)` |
 | `t(x)` | `._t(x)` |

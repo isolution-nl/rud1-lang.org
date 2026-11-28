@@ -39,12 +39,12 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.750000000000000,True]
 ```
 
-**Ranges.** A step follows `;`; a range among other elements is spliced in.
+**Ranges.** A step follows `;`; a range among other elements is spliced in, in parentheses after a lone element (`[1, 3..9]` is a compile error that names the step).
 
 ```text
 [rud1] [1..10]  \\> [1,2,3,4,5,6,7,8,9,10]
 [rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9],[10,7,4,1]]
-[rud1] [1, 5..7, 9]  \\> [1,5,6,7,9]
+[rud1] [1, (5..7), 9]  \\> [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \\> [1,2,3,4,5]
 ```
 

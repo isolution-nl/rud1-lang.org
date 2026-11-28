@@ -588,7 +588,7 @@ whole (<code>0.1 * 3 * 10</code> is <code>3</code>). A binary64 is asked for by 
 (<code>my(f64 x= 0.1)</code> is an error).</p>
 <p>Reason: gp's numbers; the author's first principle (generation 29): "Types are by default
 of infinite precision." Status: <code>uint</code>, <code>sint</code>, rationals and the exact float are built. Decided, not built:
-native floats under names like <code>float8</code>, a native <code>i64</code> for whoever asks for it.</p>
+native floats under names like <code>float8</code>, a native <code>s64</code> for whoever asks for it.</p>
 <h2 id="6-uint---uint-below-zero-is-the-state-underflow-prefix--makes-an-sint">6. A <code>uint</code> does not go below zero silently; prefix <code>+</code> makes a <code>sint</code></h2>
 <p>A literal without a sign is a <code>uint</code>, and the difference of two <code>uint</code>s is a <code>uint</code>: it does
 not silently become negative. A prefix <code>+</code> gives a <code>sint</code>, and the subtraction then happens
@@ -711,9 +711,9 @@ list type for translated gp code, <code>vector</code>, is proposed.</p>
 <h2 id="14-ranges-hold-both-ends-take-a-step-after--and-splice">14. Ranges hold both ends, take a step after <code>;</code>, and splice</h2>
 <p><code>[a..b]</code> runs from <code>a</code> to <code>b</code>, both included; backwards it is empty. A step follows a <code>;</code>
 and its sign is the direction: <code>[a..b;s]</code>. A range among the other elements of a list is
-spliced in, so <code>[1, 3..9]</code> is 1, then 3 to 9, and not the odd numbers. The same forms work
+spliced in when it stands in parentheses, so <code>[1, (3..9)]</code> is 1, then 3 to 9; a bare <code>[1, 3..9]</code>, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.</p>
-<pre class="text"><code>[rud1] [[1..4], [4..1], [1, 3..5, 9]]  \\&gt; [[1,2,3,4],[],[1,3,4,5,9]]
+<pre class="text"><code>[rud1] [[1..4], [4..1], [1, (3..5), 9]]  \\&gt; [[1,2,3,4],[],[1,3,4,5,9]]
 [rud1] [[1..9;2], [10..1;-3]]  \\&gt; [[1,3,5,7,9],[10,7,4,1]]
 [rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\&gt; [[20,30,40],[50,30,10]]</code></pre>
 <p><code>python3.12 -c '.print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
@@ -939,7 +939,7 @@ variant. Status: decided; refinements built (<code>Pct(150)</code> is an <code>e
 value), while the prototype still lets a <code>Pct</code> pass where a <code>uint</code> is wanted.</p>
 <h2 id="31-floats-and-overflow">31. Floats of infinite precision; a type picks its overflow</h2>
 <p>The default float has no fixed precision, as <code>uint</code> has no fixed size; a native <code>f64</code> or
-<code>i64</code> is there for whoever asks for it. A type declares what overflow gives: <code>sat</code>, <code>wrap</code>
+<code>s64</code> is there for whoever asks for it. A type declares what overflow gives: <code>sat</code>, <code>wrap</code>
 or <code>oo</code>, and the state is always <code>overflow</code>. C++, Java, Perl and Python compute in binary64,
 Rust and C++ in fixed widths unless asked; Rust names the wrap per operation
 (<code>wrapping_sub</code>). Reason (the author, generation 29): “Types are by default of infinite

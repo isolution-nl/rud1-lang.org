@@ -171,7 +171,7 @@ whole (`0.1 * 3 * 10` is `3`). A binary64 is asked for by name, `f64`, and refus
 
 Reason: gp's numbers; the author's first principle (generation 29): "Types are by default
 of infinite precision." Status: `uint`, `sint`, rationals and the exact float are built. Decided, not built:
-native floats under names like `float8`, a native `i64` for whoever asks for it.
+native floats under names like `float8`, a native `s64` for whoever asks for it.
 
 ## 6. A `uint` does not go below zero silently; prefix `+` makes a `sint`
 
@@ -353,11 +353,11 @@ list type for translated gp code, `vector`, is proposed.
 
 `[a..b]` runs from `a` to `b`, both included; backwards it is empty. A step follows a `;`
 and its sign is the direction: `[a..b;s]`. A range among the other elements of a list is
-spliced in, so `[1, 3..9]` is 1, then 3 to 9, and not the odd numbers. The same forms work
+spliced in when it stands in parentheses, so `[1, (3..9)]` is 1, then 3 to 9; a bare `[1, 3..9]`, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.
 
 ```text
-[rud1] [[1..4], [4..1], [1, 3..5, 9]]  \\> [[1,2,3,4],[],[1,3,4,5,9]]
+[rud1] [[1..4], [4..1], [1, (3..5), 9]]  \\> [[1,2,3,4],[],[1,3,4,5,9]]
 [rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9],[10,7,4,1]]
 [rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\> [[20,30,40],[50,30,10]]
 ```
@@ -709,7 +709,7 @@ value), while the prototype still lets a `Pct` pass where a `uint` is wanted.
 ## 31. Floats of infinite precision; a type picks its overflow
 
 The default float has no fixed precision, as `uint` has no fixed size; a native `f64` or
-`i64` is there for whoever asks for it. A type declares what overflow gives: `sat`, `wrap`
+`s64` is there for whoever asks for it. A type declares what overflow gives: `sat`, `wrap`
 or `oo`, and the state is always `overflow`. C++, Java, Perl and Python compute in binary64,
 Rust and C++ in fixed widths unless asked; Rust names the wrap per operation
 (`wrapping_sub`). Reason (the author, generation 29): "Types are by default of infinite
