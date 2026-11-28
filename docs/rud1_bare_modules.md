@@ -33,7 +33,7 @@ Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the 
 | `read()` | `stdin._read()` |
 | `read_line()` | `stdin._read_line()` |
 
-## `bare_002`: the bare control forms (A87.1, A87.6, A87.7, A105)
+## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 
 The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
@@ -52,3 +52,100 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of 
 | `not(a)` | `a._not()` (or `!a`) |
 | `xor(a, b)` | `a._xor(b)` |
 | `guard(x, h)` | `x._guard(h)` |
+| `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the user, 2026-11-28)) |
+| `is_assigned(x)` | `x._is_assigned()` (x a variable) |
+| `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
+
+## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
+
+The core keeps no bare name: this module gives the bare spellings of the eager builtins, of the core's and of the startup module's, each another way of writing its core name, `._abs(x)`; the arguments are evaluated before the call, as the core's are.
+
+Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY), and a program may still bind one of the names itself: `my(abs(x)= if(x < 0, -x, x))`. `repeat(s, n)` is the eager repetition `s ~* n`, no keyword.
+
+| With `bare_003` | Without |
+|---|---|
+| `abs(x)` | `._abs(x)` |
+| `panic(x)` | `._panic(x)` |
+| `alert(x)` | `._alert(x)` |
+| `abort(x)` | `._abort(x)` |
+| `err(x)` | `._err(x)` |
+| `warn(x)` | `._warn(x)` |
+| `notice(x)` | `._notice(x)` |
+| `info(x)` | `._info(x)` |
+| `dbg(x)` | `._dbg(x)` |
+| `bool(x)` | `._bool(x)` |
+| `bytes(x)` | `._bytes(x)` |
+| `error(x)` | `._error(x)` |
+| `errorf(x)` | `._errorf(x)` |
+| `len(x)` | `._len(x)` |
+| `names(x)` | `._names(x)` |
+| `violation(x)` | `._violation(x)` |
+| `now(x)` | `._now(x)` |
+| `pack(x)` | `._pack(x)` |
+| `open(x)` | `._open(x)` |
+| `spawn(x)` | `._spawn(x)` |
+| `signal(x)` | `._signal(x)` |
+| `near(x)` | `._near(x)` |
+| `repeat(x)` | `._repeat(x)` |
+| `sint(x)` | `._sint(x)` |
+| `sqrt(x)` | `._sqrt(x)` |
+| `exp(x)` | `._exp(x)` |
+| `log(x)` | `._log(x)` |
+| `contfrac(x)` | `._contfrac(x)` |
+| `srat(x)` | `._srat(x)` |
+| `str(x)` | `._str(x)` |
+| `named(x)` | `._named(x)` |
+| `decimal(x)` | `._decimal(x)` |
+| `template(x)` | `._template(x)` |
+| `time(x)` | `._time(x)` |
+| `today(x)` | `._today(x)` |
+| `uint(x)` | `._uint(x)` |
+| `unpack(x)` | `._unpack(x)` |
+| `urat(x)` | `._urat(x)` |
+| `task(x)` | `._task(x)` |
+| `apply(x)` | `._apply(x)` |
+| `await(x)` | `._await(x)` |
+| `binand(x)` | `._binand(x)` |
+| `binnot(x)` | `._binnot(x)` |
+| `binor(x)` | `._binor(x)` |
+| `binxor(x)` | `._binxor(x)` |
+| `bitand(x)` | `._bitand(x)` |
+| `bitclear(x)` | `._bitclear(x)` |
+| `bitflip(x)` | `._bitflip(x)` |
+| `bitneg(x)` | `._bitneg(x)` |
+| `bitnegimply(x)` | `._bitnegimply(x)` |
+| `bitor(x)` | `._bitor(x)` |
+| `bitset(x)` | `._bitset(x)` |
+| `bittest(x)` | `._bittest(x)` |
+| `bitxor(x)` | `._bitxor(x)` |
+| `call(x)` | `._call(x)` |
+| `ceil(x)` | `._ceil(x)` |
+| `cmp(x)` | `._cmp(x)` |
+| `col(x)` | `._col(x)` |
+| `convert(x)` | `._convert(x)` |
+| `currency(x)` | `._currency(x)` |
+| `currency_read(x)` | `._currency_read(x)` |
+| `currency_text(x)` | `._currency_text(x)` |
+| `dict(x)` | `._dict(x)` |
+| `dot(x)` | `._dot(x)` |
+| `exit_status(x)` | `._exit_status(x)` |
+| `floor(x)` | `._floor(x)` |
+| `fold(x)` | `._fold(x)` |
+| `max(x)` | `._max(x)` |
+| `min(x)` | `._min(x)` |
+| `parapply(x)` | `._parapply(x)` |
+| `parselect(x)` | `._parselect(x)` |
+| `parsum(x)` | `._parsum(x)` |
+| `parvector(x)` | `._parvector(x)` |
+| `prod(x)` | `._prod(x)` |
+| `round(x)` | `._round(x)` |
+| `scan(x)` | `._scan(x)` |
+| `select(x)` | `._select(x)` |
+| `set(x)` | `._set(x)` |
+| `shift(x)` | `._shift(x)` |
+| `sort(x)` | `._sort(x)` |
+| `sum(x)` | `._sum(x)` |
+| `swap(x)` | `._swap(x)` |
+| `t(x)` | `._t(x)` |
+| `transpose(x)` | `._transpose(x)` |
+| `truncate(x)` | `._truncate(x)` |

@@ -489,7 +489,7 @@ half: 3/2, as a float: 1.50000000000000
 `sprintf(format, values)` writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is
 written in rud1 itself: it takes the format apart with a template and writes the values with
 another, and it is checked against Perl's own `sprintf`. Today it is a library file that a
-program stands after; with `use` (proposed) it becomes a module. `str.printf`, the same as a
+program stands after; with `use` (proposed) it becomes a module. `str._printf`, the call of the memory handle `str` (ZE, the user, 2026-11-28), the same as a
 function of the `str` family, is decided.
 
 ## Errors are states

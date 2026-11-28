@@ -621,8 +621,8 @@ in a set %[&amp;alpha]" (for the 14 names). The letters are <code>&amp;alpha</co
 a zero byte and takes it: <code>unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")</code> is
 <code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(t{a["\x{0}"]}, b"abc")</code>
 is <code>[b"abc"]</code>, no <code>error</code>.</li>
-<li><strong>A run-time error of an operator says what and why.</strong> <code>my(z= 0); 1/z</code> ends the program with
-<code>we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:11</code>, <code>"a" ~ 1</code> with <code>"a" ~ 1: no '~' for a str and a uint</code>; a function too: <code>my(n= -1); uint(n)</code> ends with <code>uint(-1): -1 is negative</code>. Of literals alone, <code>1/0</code> and <code>uint(-1)</code>, the same message is a compile error, <code>known when compiled</code>.
+<li><strong>A run-time error of an operator says what and why.</strong> <code>my(inv(z)= 1/z); inv(0)</code> ends the program with
+<code>we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:12</code>, <code>my(join(a, b)= a ~ b); join("a", 1)</code> with <code>"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
 <li><strong>Positions in messages count bytes.</strong> <code>say("é"); zz</code> gives <code>1:7 error undeclared 'zz'</code>,

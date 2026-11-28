@@ -202,6 +202,8 @@ href="#bare_000"><code>bare_000</code></a></li>
 href="#bare_001"><code>bare_001</code></a></li>
 <li><strong>bare_002</strong>: <a
 href="#bare_002"><code>bare_002</code></a></li>
+<li><strong>bare_003</strong>: <a
+href="#bare_003"><code>bare_003</code></a></li>
 <li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -345,7 +347,8 @@ still bind one of the names itself:
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
-<p>the bare control forms (A87.1, A87.6, A87.7, A105)</p>
+<p>the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
+A105)</p>
 <p>The core has the methods only; this module gives their bare
 spellings, each another way of writing its method, read by the compiler
 with the method's laziness (<code>and(a, b)</code> evaluates
@@ -368,6 +371,110 @@ fold</li>
 <li>not(a) → a._not() -- or <code>!a</code></li>
 <li>xor(a, b) → a._xor(b)</li>
 <li>guard(x, h) → x._guard(h)</li>
+<li>is_defined(x) → x._is_defined() -- the tests of a state, lazy as
+guard (the user, 2026-11-28)</li>
+<li>is_assigned(x) → x._is_assigned() -- x a variable</li>
+<li>is_missing(p) → p._is_missing() -- p a parameter with a default</li>
+</ul>
+<p><a id="bare_003"></a></p>
+<h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
+<p>the eager builtins (the user, 2026-11-28: "let's move those to the
+bare-modules-side as well.")</p>
+<p>The core keeps no bare name: this module gives the bare spellings of
+the eager builtins, of the core's and of the startup module's, each
+another way of writing its core name, <code>._abs(x)</code>; the
+arguments are evaluated before the call, as the core's are.</p>
+<p>Skipped, <code>abs(-2)</code> gives "undeclared 'abs'";
+<code>._abs(-2)</code> names it for sure (VY), and a program may still
+bind one of the names itself:
+<code>my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
+is the eager repetition <code>s ~* n</code>, no keyword.</p>
+<ul>
+<li>abs(x) → ._abs(x)</li>
+<li>panic(x) → ._panic(x)</li>
+<li>alert(x) → ._alert(x)</li>
+<li>abort(x) → ._abort(x)</li>
+<li>err(x) → ._err(x)</li>
+<li>warn(x) → ._warn(x)</li>
+<li>notice(x) → ._notice(x)</li>
+<li>info(x) → ._info(x)</li>
+<li>dbg(x) → ._dbg(x)</li>
+<li>bool(x) → ._bool(x)</li>
+<li>bytes(x) → ._bytes(x)</li>
+<li>error(x) → ._error(x)</li>
+<li>errorf(x) → ._errorf(x)</li>
+<li>len(x) → ._len(x)</li>
+<li>names(x) → ._names(x)</li>
+<li>violation(x) → ._violation(x)</li>
+<li>now(x) → ._now(x)</li>
+<li>pack(x) → ._pack(x)</li>
+<li>open(x) → ._open(x)</li>
+<li>spawn(x) → ._spawn(x)</li>
+<li>signal(x) → ._signal(x)</li>
+<li>near(x) → ._near(x)</li>
+<li>repeat(x) → ._repeat(x)</li>
+<li>sint(x) → ._sint(x)</li>
+<li>sqrt(x) → ._sqrt(x)</li>
+<li>exp(x) → ._exp(x)</li>
+<li>log(x) → ._log(x)</li>
+<li>contfrac(x) → ._contfrac(x)</li>
+<li>srat(x) → ._srat(x)</li>
+<li>str(x) → ._str(x)</li>
+<li>named(x) → ._named(x)</li>
+<li>decimal(x) → ._decimal(x)</li>
+<li>template(x) → ._template(x)</li>
+<li>time(x) → ._time(x)</li>
+<li>today(x) → ._today(x)</li>
+<li>uint(x) → ._uint(x)</li>
+<li>unpack(x) → ._unpack(x)</li>
+<li>urat(x) → ._urat(x)</li>
+<li>task(x) → ._task(x)</li>
+<li>apply(x) → ._apply(x)</li>
+<li>await(x) → ._await(x)</li>
+<li>binand(x) → ._binand(x)</li>
+<li>binnot(x) → ._binnot(x)</li>
+<li>binor(x) → ._binor(x)</li>
+<li>binxor(x) → ._binxor(x)</li>
+<li>bitand(x) → ._bitand(x)</li>
+<li>bitclear(x) → ._bitclear(x)</li>
+<li>bitflip(x) → ._bitflip(x)</li>
+<li>bitneg(x) → ._bitneg(x)</li>
+<li>bitnegimply(x) → ._bitnegimply(x)</li>
+<li>bitor(x) → ._bitor(x)</li>
+<li>bitset(x) → ._bitset(x)</li>
+<li>bittest(x) → ._bittest(x)</li>
+<li>bitxor(x) → ._bitxor(x)</li>
+<li>call(x) → ._call(x)</li>
+<li>ceil(x) → ._ceil(x)</li>
+<li>cmp(x) → ._cmp(x)</li>
+<li>col(x) → ._col(x)</li>
+<li>convert(x) → ._convert(x)</li>
+<li>currency(x) → ._currency(x)</li>
+<li>currency_read(x) → ._currency_read(x)</li>
+<li>currency_text(x) → ._currency_text(x)</li>
+<li>dict(x) → ._dict(x)</li>
+<li>dot(x) → ._dot(x)</li>
+<li>exit_status(x) → ._exit_status(x)</li>
+<li>floor(x) → ._floor(x)</li>
+<li>fold(x) → ._fold(x)</li>
+<li>max(x) → ._max(x)</li>
+<li>min(x) → ._min(x)</li>
+<li>parapply(x) → ._parapply(x)</li>
+<li>parselect(x) → ._parselect(x)</li>
+<li>parsum(x) → ._parsum(x)</li>
+<li>parvector(x) → ._parvector(x)</li>
+<li>prod(x) → ._prod(x)</li>
+<li>round(x) → ._round(x)</li>
+<li>scan(x) → ._scan(x)</li>
+<li>select(x) → ._select(x)</li>
+<li>set(x) → ._set(x)</li>
+<li>shift(x) → ._shift(x)</li>
+<li>sort(x) → ._sort(x)</li>
+<li>sum(x) → ._sum(x)</li>
+<li>swap(x) → ._swap(x)</li>
+<li>t(x) → ._t(x)</li>
+<li>transpose(x) → ._transpose(x)</li>
+<li>truncate(x) → ._truncate(x)</li>
 </ul>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
@@ -1297,6 +1404,16 @@ with a step that is not whole gives a rational)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
+<p><a id="__CORE__.str__print"></a></p>
+<h3 id="__core__str__printv"><code>__CORE__.str__print(@v)</code></h3>
+<p>str._print, the memory handle's print (ZE, the user, 2026-11-28): the
+texts of v joined, what print writes (spec §7a.1)</p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
+<p><a id="__CORE__.str__say"></a></p>
+<h3 id="__core__str__sayv"><code>__CORE__.str__say(@v)</code></h3>
+<p>str._say, the memory handle's say (ZE): the texts of v joined and a
+newline, what say writes</p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.str_eq_caseless"></a></p>
 <h3
 id="__core__str_eq_caselessa-b"><code>__CORE__.str_eq_caseless(a, b)</code></h3>
@@ -1309,11 +1426,6 @@ id="__core__str_substrs-i-n1"><code>__CORE__.str_substr(s, i, @n[...1])</code></
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#max"><code>max</code></a>, <a
 href="#min"><code>min</code></a></p>
-<p><a id="__CORE__.str_to_text"></a></p>
-<h3 id="__core__str_to_textv"><code>__CORE__.str_to_text(@v)</code></h3>
-<p>the texts of v joined, what print writes (spec §7a.1, VX); alias
-str.print</p>
-<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx"><code>__CORE__.task_after(h, k, o, rv, mx)</code></h3>

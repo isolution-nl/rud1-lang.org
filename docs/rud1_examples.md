@@ -328,8 +328,7 @@ goes to standard error, and what was deferred still runs.
 { ._defer(say("d1"));
   ._defer(say("d2"));
   say("working");
-  exit(2, "giving up");
-  say("not reached")
+  exit(2, "giving up")
 }
 ```
 

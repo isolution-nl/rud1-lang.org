@@ -343,7 +343,7 @@ out of range is an `error`, reading as well as storing.
 
 ```text
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\> [10,40,[10,40]]
-[rud1] [10, 20, 30][3]  \\> we exited <error("[10, 20, 30][3]: index 3 is outside 0 .. 2")> at 1:1
+[rud1] [10, 20, 30][3]  \\> 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]
 ```
 
 It departs from gp: `echo '[10, 20, 30][1]' | gp -q` gives `10`. Status: built. A 1-based
@@ -504,7 +504,7 @@ itself (`uint.read("42")`, `str(42)`; `uint("42")` is the code points `[52,50]`)
 [rud1] [str.to_codepoints("hé"), str.to_characters("hé")]  \\> [[\x{68},\x{e9}],["h","é"]]
 [rud1] ["héllo"[1], "héllo"[1..2], b"abc"[1]]  \\> ["é","él",\x{62}]
 
-[rud1] "abc" + "def"  \\> we exited <error("\"abc\" + \"def\": no '+' for a str and a str")> at 1:1
+[rud1] "abc" + "def"  \\> 1:1 error "abc" + "def": no '+' for a str and a str, known when compiled [E0a6fe6]
 ```
 
 `perl -e 'print length("hé")'` and `echo '#"hé"' | gp -q` give `3`;

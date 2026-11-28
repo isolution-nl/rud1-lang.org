@@ -347,8 +347,8 @@ backslash form exists only inside a quote or a set.
     a zero byte and takes it: `unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")` is
     `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(t{a["\x{0}"]}, b"abc")`
     is `[b"abc"]`, no `error`.
-61. **A run-time error of an operator says what and why.** `my(z= 0); 1/z` ends the program with
-    `we exited <error("1 / 0: division by zero")> at FILE:1:11`, `"a" ~ 1` with `"a" ~ 1: no '~' for a str and a uint`; a function too: `my(n= -1); uint(n)` ends with `uint(-1): -1 is negative`. Of literals alone, `1/0` and `uint(-1)`, the same message is a compile error, `known when compiled`.
+61. **A run-time error of an operator says what and why.** `my(inv(z)= 1/z); inv(0)` ends the program with
+    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the user, 2026-11-28: "What the compiler can catch, it should.'').
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
 62. **Positions in messages count bytes.** `say("é"); zz` gives `1:7 error undeclared 'zz'`,

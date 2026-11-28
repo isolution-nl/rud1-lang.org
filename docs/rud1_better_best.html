@@ -705,7 +705,7 @@ indexed, so <code>v[-1]</code> is the last element; a computed position below 0 
 end of the list as in Python; several indices gather. A position
 out of range is an <code>error</code>, reading as well as storing.</p>
 <pre class="text"><code>[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\&gt; [10,40,[10,40]]
-[rud1] [10, 20, 30][3]  \\&gt; we exited &lt;error(&quot;[10, 20, 30][3]: index 3 is outside 0 .. 2&quot;)&gt; at 1:1</code></pre>
+[rud1] [10, 20, 30][3]  \\&gt; 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]</code></pre>
 <p>It departs from gp: <code>echo '[10, 20, 30][1]' | gp -q</code> gives <code>10</code>. Status: built. A 1-based
 list type for translated gp code, <code>vector</code>, is proposed.</p>
 <h2 id="14-ranges-hold-both-ends-take-a-step-after--and-splice">14. Ranges hold both ends, take a step after <code>;</code>, and splice</h2>
@@ -808,7 +808,7 @@ itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</co
 [rud1] [str.to_codepoints(&quot;hé&quot;), str.to_characters(&quot;hé&quot;)]  \\&gt; [[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]
 [rud1] [&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]  \\&gt; [&quot;é&quot;,&quot;él&quot;,\x{62}]
 
-[rud1] &quot;abc&quot; + &quot;def&quot;  \\&gt; we exited &lt;error(&quot;\&quot;abc\&quot; + \&quot;def\&quot;: no &#39;+&#39; for a str and a str&quot;)&gt; at 1:1</code></pre>
+[rud1] &quot;abc&quot; + &quot;def&quot;  \\&gt; 1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0a6fe6]</code></pre>
 <p><code>perl -e 'print length("hé")'</code> and <code>echo '#"hé"' | gp -q</code> give <code>3</code>;
 <code>python3.12 -c '.print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
 <code>.chars().count()</code> <code>2</code>, <code>s[0]</code> is a compile error, and a slice counts bytes: <code>&amp;s[0..3]</code> of
