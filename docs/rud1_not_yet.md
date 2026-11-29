@@ -59,7 +59,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 | `type T = uint {default: none}; my(T dn); dn= 1` | decided | `1:16 error a range of a type takes whole numbers: got ident 'default'` (decided: a compile error at `my(T dn)`, the value is given at the declaration) | `my(dn= 1); dn \\ 1` | in |
 | `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `my.mut(x); x= 1; x \\ 1` | in |
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
-| `s64(5)` | decided | `5`: `s64` is the aspect `int64le` under its old short name (spec §7a.1), so the native type of AAI (2026-11-28, was `i64`) is not reachable by that name; the names collide, open (`f64` undeclared) | — | in |
+| `s64(5)` | decided | `1:1 error not in the core yet: the type s64`: `s64` names the native signed 64-bit type of AAI (2026-11-28, was `i64`), not built yet; the aspect `int64le` no longer takes `s64` as its short name (2026-11-29; `int64le(5)` and `s64le(5)` reach it; `f64` undeclared) | — | in |
 | `#bool()` | decided | `1:2 error wrong number of arguments to 'bool'` (multis and index types, spec §6.4) | — | in |
 | `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ False` | in |
 | `my(x= [1][5]); origin(x)` | decided | `1:16 error undeclared 'origin'` | — | in |
@@ -93,7 +93,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `my(L= [10, 20, 30]); L[1..]` | open | `1:27 error unexpected punct ']'` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` | in |
+| `my(L= [10, 20, 30]); L[1..]` | decided (AAU, 2026-11-28) | `1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` | in |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` | in |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below | in |
 | `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42` | in |

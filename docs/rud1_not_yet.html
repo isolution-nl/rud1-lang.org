@@ -304,7 +304,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>s64(5)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>5</code>: <code>s64</code> is the aspect <code>int64le</code> under its old short name (spec §7a.1), so the native type of AAI (2026-11-28, was <code>i64</code>) is not reachable by that name; the names collide, open (<code>f64</code> undeclared)</td>
+<td style="text-align: left;"><code>1:1 error not in the core yet: the type s64</code>: <code>s64</code> names the native signed 64-bit type of AAI (2026-11-28, was <code>i64</code>), not built yet; the aspect <code>int64le</code> no longer takes <code>s64</code> as its short name (2026-11-29; <code>int64le(5)</code> and <code>s64le(5)</code> reach it; <code>f64</code> undeclared)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -446,8 +446,8 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tbody>
 <tr>
 <td style="text-align: left;"><code>my(L= [10, 20, 30]); L[1..]</code></td>
-<td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:27 error unexpected punct ']'</code></td>
+<td style="text-align: left;">decided (AAU, 2026-11-28)</td>
+<td style="text-align: left;"><code>1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]</code></td>
 <td style="text-align: left;"><code>my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]</code></td>
 <td style="text-align: left;">in</td>
 </tr>

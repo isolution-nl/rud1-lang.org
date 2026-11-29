@@ -311,7 +311,7 @@ my
 say(guard(twice_half(7), -1));
 my(r= max([]));
 say(is_defined(r));
-twice_half(7);
+_= twice_half(7);
 say("not reached")
 ```
 
@@ -321,7 +321,7 @@ Output:
 -1
 False
 we exited <error("odd [E0d6b77]")> at 2:35
-  in (half at 3:22, twice_half at 8:1)
+  in (half at 3:22, twice_half at 8:4)
 ```
 
 A program whose last value is not defined ends with such a message and exit status 1.

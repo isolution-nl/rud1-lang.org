@@ -684,13 +684,13 @@ my
 say(guard(twice_half(7), -1));
 my(r= max([]));
 say(is_defined(r));
-twice_half(7);
+_= twice_half(7);
 say(&quot;not reached&quot;)</code></pre>
 <p>Output:</p>
 <pre class="text"><code>-1
 False
 we exited &lt;error(&quot;odd [E0d6b77]&quot;)&gt; at 2:35
-  in (half at 3:22, twice_half at 8:1)</code></pre>
+  in (half at 3:22, twice_half at 8:4)</code></pre>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
 full disk as the case (<code>write(f, d); say("saved")</code> must not say "saved"). "It is exception
