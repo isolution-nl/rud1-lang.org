@@ -1034,9 +1034,9 @@ f over the elements of v, the startup module's own f known to be pure
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end)`
 
-a handle's say and print: one write; value: the last of v, or what failed
+a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
-Calls: [`__CORE__.texts`](#__CORE__.texts)
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced)
 
 <a id="__CORE__.handle"></a>
 ### `__CORE__.handle(id)`
@@ -1194,9 +1194,9 @@ the kinds of k that differ from the first
 <a id="__CORE__.output"></a>
 ### `__CORE__.output(v, end)`
 
-one write; value: the last of v, or what failed
+one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
-Calls: [`__CORE__.texts`](#__CORE__.texts)
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced)
 
 <a id="__CORE__.part"></a>
 ### `__CORE__.part(v, i, n)`
@@ -1411,6 +1411,13 @@ the parts of a task-record as .\_task gives them (decision 725): each part is ke
 ### `__CORE__.texts(v)`
 
 the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
+
+Calls: [`__CORE__.fold`](#__CORE__.fold)
+
+<a id="__CORE__.texts_faced"></a>
+### `__CORE__.texts_faced(v)`
+
+\_\_CORE\_\_.texts with an element in a bad state of a list in v written as its state in place (R3 \[U\])
 
 Calls: [`__CORE__.fold`](#__CORE__.fold)
 

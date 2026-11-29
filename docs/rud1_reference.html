@@ -1141,8 +1141,11 @@ pure</p>
 <h3
 id="__core__h_outputid-v-end"><code>__CORE__.h_output(id, v, end)</code></h3>
 <p>a handle's say and print: one write; value: the last of v, or what
-failed</p>
-<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
+failed; a list with an element in a bad state (R3 [U], the user: "mostly
+U, yes") is written with that element shown as its state in place, and
+its value is that state</p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
+href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a></p>
 <p><a id="__CORE__.handle"></a></p>
 <h3 id="__core__handleid"><code>__CORE__.handle(id)</code></h3>
 <p>a handle (A59.4): a record of functions over the host's number id: 0
@@ -1285,8 +1288,12 @@ was written), ever whether the last such part is oo</p>
 <p>the kinds of k that differ from the first</p>
 <p><a id="__CORE__.output"></a></p>
 <h3 id="__core__outputv-end"><code>__CORE__.output(v, end)</code></h3>
-<p>one write; value: the last of v, or what failed</p>
-<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
+<p>one write; value: the last of v, or what failed; a list with an
+element in a bad state (R3 [U], the user: "mostly U, yes") is written
+with that element shown as its state in place, and its value is that
+state</p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
+href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a></p>
 <p><a id="__CORE__.part"></a></p>
 <h3 id="__core__partv-i-n"><code>__CORE__.part(v, i, n)</code></h3>
 <p>the n elements of v from i on, a bytes value of a bytes value, a str
@@ -1511,6 +1518,11 @@ read</p>
 <p>the texts of the elements of the list v joined; v is one argument, so
 an element in a state is that element's alone: an oo is written oo
 (decision 717)</p>
+<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
+<p><a id="__CORE__.texts_faced"></a></p>
+<h3 id="__core__texts_facedv"><code>__CORE__.texts_faced(v)</code></h3>
+<p>__CORE__.texts with an element in a bad state of a list in v written
+as its state in place (R3 [U])</p>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
 <p><a id="__CORE__.total"></a></p>
 <h3
