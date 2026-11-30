@@ -102,7 +102,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `-0.0` | decided | `0.00000000000000` (no negative zero: a bug of the prototype's float) | — | in |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — | in |
 | `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ True` | in |
-| `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `1:4 error 'pow' is bound and never read` (dispatch through the lexical scope; the `pow` that `^` does not see is unread, YJ) | `"2" ~* 3 \\ "222"` | in |
+| `my(pow(str s, uint k)= s ~* k); "2"^3` | decided | `1:33 error '"2" ^ 3': no '^' for a str and a uint` (dispatch through the lexical scope: `^` does not see the `pow`, so it is `^` of a `str`, refused when compiled, 2026-11-29; without it the `pow` is unread, YJ) | `"2" ~* 3 \\ "222"` | in |
 
 - \(c\) `[rud1] my(v= [10, 20, 30]); [v[i] | i <- [0..#v-1], 1 != i] \\ [10,30]`
 
