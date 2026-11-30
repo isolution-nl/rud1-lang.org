@@ -60,7 +60,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 | `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `my.mut(x); x= 1; x \\ 1` | in |
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
 | `s64(5)` | decided | `1:1 error not in the core yet: the type s64`: `s64` names the native signed 64-bit type of AAI (2026-11-28, was `i64`), not built yet; the aspect `int64le` no longer takes `s64` as its short name (2026-11-29; `int64le(5)` and `s64le(5)` reach it; `f64` undeclared) | — | in |
-| `#bool()` | decided | `1:2 error wrong number of arguments to 'bool'` (multis and index types, spec §6.4) | — | in |
+| `#bool()` | built | `2` (since 2026-11-30, ACU and AAZ: `bool()` is the type as a value, `#` the number of its values; multis and index types, spec §6.4) | — | in |
 | `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ False` | in |
 | `my(x= [1][5]); origin(x)` | decided | `1:16 error undeclared 'origin'` | — | in |
 
