@@ -998,10 +998,10 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 destructuring assignment is a compile error (spec §2):<br />
 <code>[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
-<code>defer</code> is met (spec §8, "Go rule").<br />
+<code>defer</code> is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a <code>mut</code> is read when the defer runs.<br />
 <code>[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
-<code>\\ f 1</code><br />
+<code>\\ f 2</code><br />
 <code>\\ 0</code></p>
 <p>Repaired in generation 31 (the other ten items of this list as it stood after the audit),
 each with what it prints now:</p>

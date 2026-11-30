@@ -332,9 +332,9 @@ backslash form exists only inside a quote or a set.
     in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(True) + 1`, and
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
-58. **`defer` evaluates its call's arguments where the `defer` is met.**
+58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
     `my.mut(a= 1); { ._defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
-    `defer 1` (the "Go rule"; Perl's `defer { … }` would write `defer 2`). A block
+    `defer 2` (ACO, the user 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
     is read at the exit: `._defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
     belongs in a block: `._defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the

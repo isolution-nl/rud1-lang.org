@@ -291,10 +291,10 @@ destructuring assignment is a compile error (spec §2):\
 `[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment`
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
-`defer` is met (spec §8, "Go rule").\
+`defer` is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a `mut` is read when the defer runs.\
 `[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
-`\\ f 1`\
+`\\ f 2`\
 `\\ 0`
 
 Repaired in generation 31 (the other ten items of this list as it stood after the audit),

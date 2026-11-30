@@ -606,9 +606,9 @@ in the startup module, the message points at the call of <code>max</code>. Nor i
 in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, <code>uint(True) + 1</code>, and
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
-<li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met.</strong>
+<li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met, a <code>mut</code> when it runs.</strong>
 <code>my.mut(a= 1); { ._defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
-<code>defer 1</code> (the "Go rule"; Perl's <code>defer { … }</code> would write <code>defer 2</code>). A block
+<code>defer 2</code> (ACO, the user 2026-11-30: an argument that reads a <code>mut</code> is read when the defer runs; before, <code>defer 1</code>, the "Go rule"). An argument that reads no <code>mut</code> is taken where the <code>defer</code> is met. A block
 is read at the exit: <code>._defer({ say("defer ", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
 belongs in a block: <code>._defer(say(exit_status()))</code> is a compile error that says so.</li>
 <li><strong><code>%[[:alpha:]]</code> is not Perl's class.</strong> It is a set with an inner bracket that holds the
