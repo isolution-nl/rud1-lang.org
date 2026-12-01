@@ -43,12 +43,12 @@ holds the proofs about the language's rules; its executable is named `rud1_run`,
 | `sprintf` with Perl's formats, written in rud1 with templates | built, as a library file | later |
 | `use` and modules | built (`use("format")`, the bare modules); Trudi the bare modules only | in |
 | files and handles | not designed yet | in |
-| a binding to libpari, as a module | decided: the separate package `PARI.rud`, for Trudi alone; the Lean prototype refuses `use("PARI")` | PARI |
+| a binding to libpari, as a module | decided: the separate package `pari.rud`, for Trudi alone (`use("pari")`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use("pari")` | PARI |
 
 Trudi (`trud1`) is a tiny rud1 in C++ for boot scripts, a rescue shell
 and the bootstrap: it may refuse where rud1 answers, never answer otherwise. Its column says
 where a part goes: **in** the first Trudi, **later** a plugin left out of the first one,
-**out** `rud1`'s alone, **PARI** through the separate package `PARI.rud`,
+**out** `rud1`'s alone, **PARI** through the separate package `pari.rud`,
 whose libpari binding is Trudi's alone (the user: "trud1 only'').
 
 ## Running code

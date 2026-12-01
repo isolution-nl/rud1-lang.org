@@ -311,7 +311,7 @@ holds the proofs about the language's rules; its executable is named <code>rud1_
 </tr>
 <tr>
 <td style="text-align: left;">a binding to libpari, as a module</td>
-<td style="text-align: left;">decided: the separate package <code>PARI.rud</code>, for Trudi alone; the Lean prototype refuses <code>use("PARI")</code></td>
+<td style="text-align: left;">decided: the separate package <code>pari.rud</code>, for Trudi alone (<code>use("pari")</code>, <code>pari.factorint(n)</code>, values of the type <code>GEN_</code>); the Lean prototype refuses <code>use("pari")</code></td>
 <td style="text-align: left;">PARI</td>
 </tr>
 </tbody>
@@ -319,7 +319,7 @@ holds the proofs about the language's rules; its executable is named <code>rud1_
 <p>Trudi (<code>trud1</code>) is a tiny rud1 in C++ for boot scripts, a rescue shell
 and the bootstrap: it may refuse where rud1 answers, never answer otherwise. Its column says
 where a part goes: <strong>in</strong> the first Trudi, <strong>later</strong> a plugin left out of the first one,
-<strong>out</strong> <code>rud1</code>'s alone, <strong>PARI</strong> through the separate package <code>PARI.rud</code>,
+<strong>out</strong> <code>rud1</code>'s alone, <strong>PARI</strong> through the separate package <code>pari.rud</code>,
 whose libpari binding is Trudi's alone (the user: “trud1 only'').</p>
 <h2 id="running-code">Running code</h2>
 <p><code>rud1 'code'</code> runs a one-liner, <code>rud1 file.rud</code> a file; source files end in <code>.rud</code>.</p>

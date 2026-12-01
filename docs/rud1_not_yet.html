@@ -223,8 +223,8 @@ shorter than writing it out yourself.</li>
 otherwise) says where each form goes once it is built: <strong>in</strong> the first Trudi, <strong>later</strong> a plugin
 left out of the first Trudi (templates, <code>pack</code>, <code>unpack</code>, <code>sprintf</code> on them),
 <strong>out</strong> <code>rud1</code>'s alone (the tools around the language), <strong>PARI</strong> Trudi's through the
-separate package <code>PARI.rud</code>, its libpari binding written for Trudi alone (the user, 2026-11-19:
-“trud1 only''; decided 2026-12-01), the Lean prototype refusing <code>use("PARI")</code>.</li>
+separate package <code>pari.rud</code>, its libpari binding written for Trudi alone (the user, 2026-11-19:
+“trud1 only''; decided 2026-12-01), the Lean prototype refusing <code>use("pari")</code>; <code>pari.factorint(n)</code>, its values of the type <code>GEN_</code> (kinds <code>t_INT_</code>, <code>t_FRAC_</code>, …).</li>
 <li>A form without a row is not thereby built: the list follows the audit of generation 30
 and the spec's own marks.</li>
 </ul>
@@ -969,7 +969,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <td style="text-align: left;">a compiler mode that writes the standard version of a program</td>
 <td style="text-align: left;">backlog</td>
 <td style="text-align: left;">no such mode</td>
-<td style="text-align: left;"><code>rud1_run -c</code>: the core term, (a) below</td>
+<td style="text-align: left;"><code>rud1_run --core</code>: the core term, (a) below</td>
 <td style="text-align: left;">out</td>
 </tr>
 <tr>

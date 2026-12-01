@@ -581,10 +581,8 @@ to <code>x*</code>, since nothing was read when the second round met <code>z</co
 Where the lengths are written in the code it is a compile error (2026-12-01):
 <code>my([a, b]= [1, 2, 3]); [a, b]</code> is <code>destructuring [a, b]: 3 values for 2 names</code>, and so is
 <code>my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; a right side that is too short too (<code>my.mut(a, b); [a, b]= [1]; [a, b]</code>: <code>1 value for 2 names</code>).
-Where a length is known only at run time, and in a scatter assignment for now, it is an
-<code>error</code>: <code>my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> exits with
-<code>error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is
-written.</li>
+A scatter assignment as well: <code>my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> is <code>scatter assignment: 3 values for 2 positions</code>.
+Where a length is known only at run time it is an <code>error</code>, <code>error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is written.</li>
 <li><strong>A placeholder makes the nearest enclosing argument the function.</strong> With
 <code>my(h(n)= n * 10)</code>, <code>h(_1) + 1</code> is <code>h(x -&gt; x) + 1</code>, an <code>error</code> (a function times 10),
 and the compiler warns: "'_1' alone makes the argument of 'h' the function x -&gt; x: for a

@@ -32,8 +32,8 @@ How to read the tables:
   otherwise) says where each form goes once it is built: **in** the first Trudi, **later** a plugin
   left out of the first Trudi (templates, `pack`, `unpack`, `sprintf` on them),
   **out** `rud1`'s alone (the tools around the language), **PARI** Trudi's through the
-  separate package `PARI.rud`, its libpari binding written for Trudi alone (the user, 2026-11-19:
-  "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use("PARI")`.
+  separate package `pari.rud`, its libpari binding written for Trudi alone (the user, 2026-11-19:
+  "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use("pari")`; `pari.factorint(n)`, its values of the type `GEN_` (kinds `t_INT_`, `t_FRAC_`, …).
 - A form without a row is not thereby built: the list follows the audit of generation 30
   and the spec's own marks.
 
@@ -270,7 +270,7 @@ be pure; `task(…)`, `t._run()` and `t._await()` are built. Not built: `parfor`
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| a compiler mode that writes the standard version of a program | backlog | no such mode | `rud1_run -c`: the core term, (a) below | out |
+| a compiler mode that writes the standard version of a program | backlog | no such mode | `rud1_run --core`: the core term, (a) below | out |
 | a tool that finds holes in templates (two templates that read one text differently, bytes that do not come back) | backlog: not designed | nothing | the compile error for two variants that read one text (Templates, (a)) | later |
 | a REPL (spec §4a: `x= 1` at its top level declares) | decided | no executable | `rud1 'code'` | in |
 

@@ -307,10 +307,8 @@ backslash form exists only inside a quote or a set.
     Where the lengths are written in the code it is a compile error (2026-12-01):
     `my([a, b]= [1, 2, 3]); [a, b]` is `destructuring [a, b]: 3 values for 2 names`, and so is
     `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; a right side that is too short too (`my.mut(a, b); [a, b]= [1]; [a, b]`: `1 value for 2 names`).
-    Where a length is known only at run time, and in a scatter assignment for now, it is an
-    `error`: `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` exits with
-    `error("scatter assignment: more than 2 values for 2 positions")`, before any element is
-    written.
+    A scatter assignment as well: `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` is `scatter assignment: 3 values for 2 positions`.
+    Where a length is known only at run time it is an `error`, `error("scatter assignment: more than 2 values for 2 positions")`, before any element is written.
 55. **A placeholder makes the nearest enclosing argument the function.** With
     `my(h(n)= n * 10)`, `h(_1) + 1` is `h(x -> x) + 1`, an `error` (a function times 10),
     and the compiler warns: "'_1' alone makes the argument of 'h' the function x -\> x: for a
