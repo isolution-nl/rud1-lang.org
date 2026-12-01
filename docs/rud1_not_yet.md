@@ -31,7 +31,9 @@ How to read the tables:
 - Trudi (`trud1`, the tiny rud1 in C++ that may refuse where rud1 answers, never answer
   otherwise) says where each form goes once it is built: **in** the first Trudi, **later** a plugin
   left out of the first Trudi (templates, `pack`, `unpack`, `sprintf` on them),
-  **out** `rud1`'s alone (libpari, the tools around the language).
+  **out** `rud1`'s alone (the tools around the language), **PARI** Trudi's through the
+  separate package `PARI.rud`, its libpari binding written for Trudi alone (the user, 2026-11-19:
+  "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use("PARI")`.
 - A form without a row is not thereby built: the list follows the audit of generation 30
   and the spec's own marks.
 
@@ -204,7 +206,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `divisors(12)` | decided | `1:1 error undeclared 'divisors'` (a name of gp) | \(a\) below | out |
+| `divisors(12)` | decided | `1:1 error undeclared 'divisors'` (a name of gp) | \(a\) below | PARI |
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
@@ -262,7 +264,7 @@ be pure; `task(…)`, `t._run()` and `t._await()` are built. Not built: `parfor`
 | `my(y= 1); $y` | open | `1:11 error not in the core yet: '$'` (a splice) | — | in |
 | `eval(1)` | — | `1:1 error undeclared 'eval'` (decided: no `eval`) | a function value: `my(f()= 1); f() \\ 1` | in |
 | `my(f(sym e)= e[0]); f(1 + 2)` | decided | `we exited <error("3[0]: a uint has no positions")> at 1:14`<br>`  in f at 1:21` (a `sym` parameter is by name; its expression can't be inspected) | `my(f(sym e)= e); f(1 + 2) \\ 3` | in |
-| `x^2 + 1` | open | `1:1 error undeclared 'x'` (a free variable; polynomials are to be a library) | `my(p(x)= x^2 + 1); p(3) \\ 10` | out |
+| `x^2 + 1` | open | `1:1 error undeclared 'x'` (a free variable; polynomials are to be a library) | `my(p(x)= x^2 + 1); p(3) \\ 10` | PARI |
 
 ## Tools (spec §10)
 

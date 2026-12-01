@@ -222,7 +222,9 @@ shorter than writing it out yourself.</li>
 <li>Trudi (<code>trud1</code>, the tiny rud1 in C++ that may refuse where rud1 answers, never answer
 otherwise) says where each form goes once it is built: <strong>in</strong> the first Trudi, <strong>later</strong> a plugin
 left out of the first Trudi (templates, <code>pack</code>, <code>unpack</code>, <code>sprintf</code> on them),
-<strong>out</strong> <code>rud1</code>'s alone (libpari, the tools around the language).</li>
+<strong>out</strong> <code>rud1</code>'s alone (the tools around the language), <strong>PARI</strong> Trudi's through the
+separate package <code>PARI.rud</code>, its libpari binding written for Trudi alone (the user, 2026-11-19:
+“trud1 only''; decided 2026-12-01), the Lean prototype refusing <code>use("PARI")</code>.</li>
 <li>A form without a row is not thereby built: the list follows the audit of generation 30
 and the spec's own marks.</li>
 </ul>
@@ -806,7 +808,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'divisors'</code> (a name of gp)</td>
 <td style="text-align: left;">(a) below</td>
-<td style="text-align: left;">out</td>
+<td style="text-align: left;">PARI</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>CORE.say("hi")</code></td>
@@ -947,7 +949,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <td style="text-align: left;">open</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'x'</code> (a free variable; polynomials are to be a library)</td>
 <td style="text-align: left;"><code>my(p(x)= x^2 + 1); p(3) \\ 10</code></td>
-<td style="text-align: left;">out</td>
+<td style="text-align: left;">PARI</td>
 </tr>
 </tbody>
 </table>
