@@ -761,7 +761,7 @@ its input when it is called, each line with its line end, as
 <code>h._read_line()</code> gives it:
 <code>for(line &lt;- lines(stdin), …)</code>;
 <code>str.chomp(line)</code> takes the LF off.
-<code>opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])</code>
+<code>opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
 gives the options by name and the operands as <code>args:</code>; a
 wrong argument writes the usage line on standard error and ends the
 program with status 2.</p>

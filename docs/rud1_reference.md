@@ -202,7 +202,7 @@ lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK"
 
 The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.words(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
 Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
@@ -660,9 +660,9 @@ With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a
 <a id="lines"></a>
 ### `lines(h)` (io)
 
-each line of the handle h to the end of its input, in order, each as h.\_read\_line() gives it, with its line end (queue 155): for(line \<- lines(stdin), …); read when called, all of it (spec §5c: no list that reads when an element is forced)
+a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"): for(line \<- lines(h), …) reads one line of the handle h per round, as h.\_read\_line() gives it, with its line end, and stops reading when the loop stops (the end of the input, a .\_leave(), an error); the compiler refuses lines(h) anywhere else (\#lines(h), lines(h)\[0\], my(L= lines(h))), so this function is reached only through a value the compiler did not see (spec §5c: no list that reads when an element is forced)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.has_name`](#__CORE__.has_name)
+Calls: [`__CORE__.call`](#__CORE__.call)
 
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
@@ -691,10 +691,10 @@ Calls: [`__CORE__.extreme`](#__CORE__.extreme)
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: "uint", default: 10\]; short: and default: may be left out, type: is "str" (when left out), "uint", "sint" or "bool"; one without default: is required, a "bool" one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a "bool" one -v or --name; "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, one each; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line, and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name; "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, one each; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line, and the program ends with status 2 (queue 155)
 
 ```
-? opts(["-n", "5", "x"], [n: [short: "n", type: "uint", default: 10]], ["WORD"])
+? opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
 > [n:5,args:["x"]]
 ```
 
@@ -1181,6 +1181,18 @@ x where a bool is expected, under use("lax\_bool"): its type's bool\_r\_w, False
 a line of the level lv (A59.6) on standard error: the time, the level, the place, the text; panic and abort then end the run (status 70 and 1)
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
+
+<a id="__CORE__.lines_handle"></a>
+### `__CORE__.lines_handle(h)`
+
+the handle h of for(line \<- lines(h), …), checked (queue 159)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.has_name`](#__CORE__.has_name)
+
+<a id="__CORE__.lines_next"></a>
+### `__CORE__.lines_next(h)`
+
+the next line of the handle h for a round of for(line \<- lines(h), …): h.\_read\_line() (queue 159)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)`

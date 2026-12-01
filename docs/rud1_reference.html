@@ -500,7 +500,7 @@ its input when it is called, each line with its line end, as
 <code>h._read_line()</code> gives it:
 <code>for(line &lt;- lines(stdin), …)</code>;
 <code>str.chomp(line)</code> takes the LF off.
-<code>opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])</code>
+<code>opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
 gives the options by name and the operands as <code>args:</code>; a
 wrong argument writes the usage line on standard error and ends the
 program with status 2.</p>
@@ -843,12 +843,15 @@ code.</p>
 &gt; &quot;y&quot;</code></pre>
 <p><a id="lines"></a></p>
 <h3 id="linesh-io"><code>lines(h)</code> (io)</h3>
-<p>each line of the handle h to the end of its input, in order, each as
-h._read_line() gives it, with its line end (queue 155): for(line &lt;-
-lines(stdin), …); read when called, all of it (spec §5c: no list that
-reads when an element is forced)</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
+<p>a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"):
+for(line &lt;- lines(h), …) reads one line of the handle h per round, as
+h._read_line() gives it, with its line end, and stops reading when the
+loop stops (the end of the input, a ._leave(), an error); the compiler
+refuses lines(h) anywhere else (#lines(h), lines(h)[0], my(L=
+lines(h))), so this function is reached only through a value the
+compiler did not see (spec §5c: no list that reads when an element is
+forced)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
@@ -870,19 +873,19 @@ href="#__CORE__.extreme"><code>__CORE__.extreme</code></a></p>
 id="optsargs-spec-operands1-program"><code>opts(args, spec, @operands[...1])</code>
 (program)</h3>
 <p>the options in args by spec, a record of options by their long names,
-each [short: "n", type: "uint", default: 10]; short: and default: may be
-left out, type: is "str" (when left out), "uint", "sint" or "bool"; one
-without default: is required, a "bool" one takes no value and is False
-when not given. The value: spec's names with their values, and args: the
-operands. Written -n V, -nV, --name V, --name=V, a "bool" one -v or
---name; "--" ends the options, and so does the first operand ("-" is
-one). operands: the names of the operands the program takes, one each;
-none when left out. A wrong argument (an unknown option, one given
-twice, one without its value, a value not of its type, a required one
-missing, an operand too many or too few): on standard error the
-program's name and what is wrong, then the usage line, and the program
-ends with status 2 (queue 155)</p>
-<pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: &quot;uint&quot;, default: 10]], [&quot;WORD&quot;])
+each [short: "n", type: uint(), default: 10]; short: and default: may be
+left out, type: is a type as a value (queue 158), str() (when left out),
+uint(), sint() or bool(); one without default: is required, a bool() one
+takes no value and is False when not given. The value: spec's names with
+their values, and args: the operands. Written -n V, -nV, --name V,
+--name=V, a bool() one -v or --name; "--" ends the options, and so does
+the first operand ("-" is one). operands: the names of the operands the
+program takes, one each; none when left out. A wrong argument (an
+unknown option, one given twice, one without its value, a value not of
+its type, a required one missing, an operand too many or too few): on
+standard error the program's name and what is wrong, then the usage
+line, and the program ends with status 2 (queue 155)</p>
+<pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])
 &gt; [n:5,args:[&quot;x&quot;]]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a>, <a
@@ -1313,6 +1316,16 @@ id="__core__levellv-place-on-v"><code>__CORE__.level(lv, place, on, v)</code></h
 level, the place, the text; panic and abort then end the run (status 70
 and 1)</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
+<p><a id="__CORE__.lines_handle"></a></p>
+<h3
+id="__core__lines_handleh"><code>__CORE__.lines_handle(h)</code></h3>
+<p>the handle h of for(line &lt;- lines(h), …), checked (queue 159)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
+<p><a id="__CORE__.lines_next"></a></p>
+<h3 id="__core__lines_nexth"><code>__CORE__.lines_next(h)</code></h3>
+<p>the next line of the handle h for a round of for(line &lt;- lines(h),
+…): h._read_line() (queue 159)</p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr"><code>__CORE__.main(r)</code></h3>
 <p>__MAIN__, the program's process (A75.38): the descriptors of 0, 1, 2
