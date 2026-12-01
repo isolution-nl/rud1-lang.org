@@ -1101,7 +1101,13 @@ from here on): what its code gives is its ending, dressed for its
 starter (2026-11-25): the value whole, or the state with its origin; the
 exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1
 for a state, which is told on the clone's standard error too; a value
-that cannot travel (a function) is told, and the clone ends with 255</p>
+that cannot travel (a function) is told, and the clone ends with 255;
+its own children are stopped as at the program's end (children_end; the
+Linux gate, 2026-12-01: a cancelled clone left them running), whose
+failure (-p.children.unmanaged=error) is the clone's when its code did
+not fail</p>
+<p>Calls: <a
+href="#__CORE__.children_end"><code>__CORE__.children_end</code></a></p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v"><code>__CORE__.debug(id, v)</code></h3>
 <p>a DEBUG line (A17)</p>

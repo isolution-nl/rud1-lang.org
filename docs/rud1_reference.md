@@ -991,7 +991,9 @@ Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)`
 
-the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255
+the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end; the Linux gate, 2026-12-01: a cancelled clone left them running), whose failure (-p.children.unmanaged=error) is the clone's when its code did not fail
+
+Calls: [`__CORE__.children_end`](#__CORE__.children_end)
 
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)`
