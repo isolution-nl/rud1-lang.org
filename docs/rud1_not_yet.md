@@ -226,7 +226,7 @@ The spec lets a policy (of a company, of a project) turn a warning into an error
 silence. Built: the switches of `rud1_run` (`rud1_run -h` lists them): `-p.warnings=N` and
 `-p.warnings.NAME=N` (a warning silenced or kept), `-p.errors=1` and `-p.errors.NAME=1` (a warning
 made a compile error), `-p.underflow.trace=1`, `-p.debug.fd=N`, `-p.marks.fd=N`,
-`-p.kept_bytes.max=N`, `-p.self_by_name=1`, `-p.messages.funny=N`, and several in one argument,
+`-p.kept_bytes.max=N`, `-p.messages.funny=N`, and several in one argument,
 `-p.{NAME=N:…}`. Not built: the configuration file (its format is open), strict mode (open), and a
 form in a program that sets a policy. The one policy that a program can ask for today stands in the
 header of a template:
