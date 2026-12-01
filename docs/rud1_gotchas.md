@@ -51,9 +51,10 @@ backslash form exists only inside a quote or a set.
     through, a tie goes to the first listed; and `pack` reads back what it wrote. With
     ranking lax the first listed wins silently: the decimal 15 is written as `15` and read as
     hex. Write `||` where one variant is meant to win (`&hex || &dec` reads `15` as
-    `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler
-    (`rud1_template -p.ranking=2` takes the `|`); a template can't ask for it
-    ("policy.ranking comes from outside a template").
+    `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler, and only the code asks for it
+    (2026-12-01): `template(t{…}, ranking: 2)` takes the `|`. From outside a setting
+    only goes down: `rud1_template -p.ranking=2` is an error that names that form, and a
+    template's header can't ask for it ("policy.ranking comes from outside a template").
 2.  **`|` takes the longest variant; Perl's takes the first listed.** `"foo" | "foot"` on
     `foot` reads `foot`: `unpack(t{"foo" | "foot"}, b"foot")` is `[b"foot"]`. Perl's
     `foo|foot` on `barefoot` gives `foo` (run). The compile-time checks go by the same rule.
@@ -70,7 +71,7 @@ backslash form exists only inside a quote or a set.
     (`%[^\(\)]`) or stands in an inner bracket (`%[^[()]]`), and the normalized form writes
     the backslash: `%[^\,]`, not `%[^,]`. The setting is `policy.punctuation.bare`: a
     template asks for lax with the header `(*policy.punctuation.bare: 2)` at its top,
-    `rud1_template -p.punctuation.bare=N` gives the value from outside, and a `t{…}` in a
+    `rud1_template -p.punctuation.bare=N` gives the value from outside (only down: 0 or 1), and a `t{…}` in a
     program is strict unless its header asks.
 7.  **`(?i: … )` does not reach into a pattern used inside it.** `(?i: &kw)` with
     `&kw ::= "select" ;` refuses `SELECT`; the definition carries its own group:
@@ -303,12 +304,13 @@ backslash form exists only inside a quote or a set.
 ## The language: values and messages
 
 54. **A surplus value in a destructuring or scatter assignment is an `error`.**
-    `my([a, b]= [1, 2, 3]); [a, b]` exits with
-    `error("destructuring [a, b]: more than 2 values for 2 names")`, and so does
-    `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` with
+    Where the lengths are written in the code it is a compile error (2026-12-01):
+    `my([a, b]= [1, 2, 3]); [a, b]` is `destructuring [a, b]: 3 values for 2 names`, and so is
+    `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; a right side that is too short too (`my.mut(a, b); [a, b]= [1]; [a, b]`: `1 value for 2 names`).
+    Where a length is known only at run time, and in a scatter assignment for now, it is an
+    `error`: `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` exits with
     `error("scatter assignment: more than 2 values for 2 positions")`, before any element is
-    written. A right side that is too short is an `error` too (`[a, b]= [1]`: an index out
-    of range).
+    written.
 55. **A placeholder makes the nearest enclosing argument the function.** With
     `my(h(n)= n * 10)`, `h(_1) + 1` is `h(x -> x) + 1`, an `error` (a function times 10),
     and the compiler warns: "'_1' alone makes the argument of 'h' the function x -\> x: for a

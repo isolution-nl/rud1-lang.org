@@ -657,10 +657,10 @@ unless the call gives a limit; by the type, not by the value.
 
 Status: decided; the refusal when compiled is not built. The prototype still has silent
 cases; an audit of generation 30 lists twelve. Two of them, a value dropped without a word,
-are an `error` since generation 40 (decided in generation 34):
+are an `error` since generation 40 (decided in generation 34), and where the lengths are written in the code a compile error since 2026-12-01 (rule 12: if the compiler can detect it, always error):
 
 ```text
-[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\> we exited <error("destructuring [a, b]: more than 2 values for 2 names")> at 1:15
+[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\> 1:23 error destructuring [a, b]: 3 values for 2 names
 [rud1] my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \\> we exited <error("scatter assignment: more than 2 values for 2 positions")> at 1:23
 ```
 

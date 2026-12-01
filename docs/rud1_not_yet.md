@@ -182,7 +182,7 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 | `unpack(b"C n", b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` (a template in a `bytes` value) | `unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]` | later |
 | `unpack(q{C n}, b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` | `unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]` | later |
 | `my(hex= t{%[0-9a-f]}); unpack(t{&hex}, b"a")` | proposed | `1:31 error template 1:1: the pattern &hex is not defined` | `unpack(t{&hex ::= %[0-9a-f] ; &hex}, b"a") \\ [b"a"]` | later |
-| `template(t{C}, ranking: 2)` | decided | `1:1 error wrong number of arguments to 'template'` (settings from a program; also `use template(…)`, a configuration) | "or else" between the variants: (a) below | later |
+| `template(t{C}, ranking: 2)` | built (2026-12-01) | `t{C}` (a setting from a program: `ranking: 2` lets a tie through; from outside the ranking only goes down; `use template(…)`, a configuration, is not built) | "or else" between the variants: (a) below | in |
 | `unpack(t{f}, b"\x{00}\x{00}\x{80}\x{7f}")` | — | `we exited <error("unpack(t{f}, b\"\\x{00}\\x{00}\\x{80}\\x{7f}\"): template 1:1: 'f' on an infinity or a NaN: not read yet")> at 1:1` (a float that is an infinity or a NaN) | — | later |
 | hooks (a function on a group or a brace pair) | open: not designed | no form to try | — | later |
 | `P"%d"` | open | `1:1 error not in the core yet: prefixed literal 'P"…"'` (formats as templates: ideas, not decided) | — | later |

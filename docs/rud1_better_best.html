@@ -903,8 +903,8 @@ format whose text can be endless (a rational in decimal: <code>1/9</code>) is re
 unless the call gives a limit; by the type, not by the value.</p>
 <p>Status: decided; the refusal when compiled is not built. The prototype still has silent
 cases; an audit of generation 30 lists twelve. Two of them, a value dropped without a word,
-are an <code>error</code> since generation 40 (decided in generation 34):</p>
-<pre class="text"><code>[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\&gt; we exited &lt;error(&quot;destructuring [a, b]: more than 2 values for 2 names&quot;)&gt; at 1:15
+are an <code>error</code> since generation 40 (decided in generation 34), and where the lengths are written in the code a compile error since 2026-12-01 (rule 12: if the compiler can detect it, always error):</p>
+<pre class="text"><code>[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\&gt; 1:23 error destructuring [a, b]: 3 values for 2 names
 [rud1] my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \\&gt; we exited &lt;error(&quot;scatter assignment: more than 2 values for 2 positions&quot;)&gt; at 1:23</code></pre>
 <p>Others on that list: a type word that is not used (section 4), the binary float that section
 5 replaced (exact since A21.6), and an old <code>[1, 3..9]</code> that changed its meaning with section
