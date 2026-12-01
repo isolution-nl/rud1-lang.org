@@ -204,6 +204,8 @@ href="#bare_001"><code>bare_001</code></a></li>
 href="#bare_002"><code>bare_002</code></a></li>
 <li><strong>bare_003</strong>: <a
 href="#bare_003"><code>bare_003</code></a></li>
+<li><strong>bare_004</strong>: <a
+href="#bare_004"><code>bare_004</code></a></li>
 <li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -242,7 +244,8 @@ href="#format.fmt_unstar"><code>format.fmt_unstar</code></a>, <a
 href="#format.fmt_vector"><code>format.fmt_vector</code></a>, <a
 href="#format.format"><code>format.format</code></a>, <a
 href="#format.sprintf"><code>format.sprintf</code></a></li>
-<li><strong>io</strong>: <a href="#print"><code>print</code></a>, <a
+<li><strong>io</strong>: <a href="#lines"><code>lines</code></a>, <a
+href="#print"><code>print</code></a>, <a
 href="#read_line"><code>read_line</code></a>, <a
 href="#say"><code>say</code></a></li>
 <li><strong>lax_bool</strong>: <a
@@ -252,6 +255,7 @@ href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
 href="#dict"><code>dict</code></a>, <a href="#dot"><code>dot</code></a>,
 <a href="#fold"><code>fold</code></a>, <a
+href="#reverse"><code>reverse</code></a>, <a
 href="#scan"><code>scan</code></a>, <a
 href="#select"><code>select</code></a>, <a
 href="#set"><code>set</code></a>, <a href="#sort"><code>sort</code></a>,
@@ -270,7 +274,8 @@ href="#parselect"><code>parselect</code></a>, <a
 href="#parsum"><code>parsum</code></a>, <a
 href="#parvector"><code>parvector</code></a></li>
 <li><strong>program</strong>: <a href="#exit"><code>exit</code></a>, <a
-href="#exit_status"><code>exit_status</code></a></li>
+href="#exit_status"><code>exit_status</code></a>, <a
+href="#opts"><code>opts</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
 <p><a id="apply"></a></p>
@@ -478,6 +483,34 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>t(x) → ._t(x)</li>
 <li>transpose(x) → ._transpose(x)</li>
 <li>truncate(x) → ._truncate(x)</li>
+</ul>
+<p><a id="bare_004"></a></p>
+<h3 id="bare_004-bare_004"><code>bare_004</code> (bare_004)</h3>
+<p>lines, reverse and opts, for filters (queue 155; the user,
+2026-12-01: "AFO: OK")</p>
+<p>The startup module has <code>lines(h)</code>, <code>reverse(L)</code>
+and <code>opts(args, spec)</code>; this module gives their bare
+spellings, each another way of writing its core name, as
+<code>bare_003</code> does. Beside them the startup module has
+<code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
+<code>str.words(s)</code> and <code>str.chomp(s)</code>, in the name
+space <code>str</code>, which no bare module gives.</p>
+<p><code>lines(h)</code> reads the handle <code>h</code> to the end of
+its input when it is called, each line with its line end, as
+<code>h._read_line()</code> gives it:
+<code>for(line &lt;- lines(stdin), …)</code>;
+<code>str.chomp(line)</code> takes the LF off.
+<code>opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])</code>
+gives the options by name and the operands as <code>args:</code>; a
+wrong argument writes the usage line on standard error and ends the
+program with status 2.</p>
+<p>Skipped, <code>lines(stdin)</code> gives "undeclared 'lines'";
+<code>._lines(stdin)</code> names it for sure, and a program may still
+bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
+<ul>
+<li>lines(h) → ._lines(h)</li>
+<li>reverse(L) → ._reverse(L)</li>
+<li>opts(a, s, o) → ._opts(a, s, o)</li>
 </ul>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
@@ -808,6 +841,14 @@ code shows each such condition as its comparison (n != 0, s != "", #L !=
 code.</p>
 <pre><code>? use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)
 &gt; &quot;y&quot;</code></pre>
+<p><a id="lines"></a></p>
+<h3 id="linesh-io"><code>lines(h)</code> (io)</h3>
+<p>each line of the handle h to the end of its input, in order, each as
+h._read_line() gives it, with its line end (queue 155): for(line &lt;-
+lines(stdin), …); read when called, all of it (spec §5c: no list that
+reads when an element is forced)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a></p>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
@@ -824,6 +865,30 @@ of one kind</p>
 &gt; 3</code></pre>
 <p>Calls: <a
 href="#__CORE__.extreme"><code>__CORE__.extreme</code></a></p>
+<p><a id="opts"></a></p>
+<h3
+id="optsargs-spec-operands1-program"><code>opts(args, spec, @operands[...1])</code>
+(program)</h3>
+<p>the options in args by spec, a record of options by their long names,
+each [short: "n", type: "uint", default: 10]; short: and default: may be
+left out, type: is "str" (when left out), "uint", "sint" or "bool"; one
+without default: is required, a "bool" one takes no value and is False
+when not given. The value: spec's names with their values, and args: the
+operands. Written -n V, -nV, --name V, --name=V, a "bool" one -v or
+--name; "--" ends the options, and so does the first operand ("-" is
+one). operands: the names of the operands the program takes, one each;
+none when left out. A wrong argument (an unknown option, one given
+twice, one without its value, a value not of its type, a required one
+missing, an operand too many or too few): on standard error the
+program's name and what is wrong, then the usage line, and the program
+ends with status 2 (queue 155)</p>
+<pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: &quot;uint&quot;, default: 10]], [&quot;WORD&quot;])
+&gt; [n:5,args:[&quot;x&quot;]]</code></pre>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a>, <a
+href="#__CORE__.opts_usage"><code>__CORE__.opts_usage</code></a>, <a
+href="#__CORE__.opts_value"><code>__CORE__.opts_value</code></a>, <a
+href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <p><a id="parapply"></a></p>
 <h3 id="parapplyf-l-parallel"><code>parapply(f, L)</code>
 (parallel)</h3>
@@ -873,6 +938,13 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 undef (A80.10); timeout: as a handle's (A72.6, EZ)</p>
 <p>Calls: <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
+<p><a id="reverse"></a></p>
+<h3 id="reversel-lists"><code>reverse(L)</code> (lists)</h3>
+<p>the elements of the list L last first, or the characters of the str
+L</p>
+<pre><code>? [reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([])]
+&gt; [[3,2,1],&quot;cba&quot;,[]]</code></pre>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
 <p><a id="round"></a></p>
 <h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
 (numbers)</h3>
@@ -1290,6 +1362,32 @@ unnamed one at place) that is oo is told apart: [False, r] for what is
 no list; for a list [ever, names, values, flags], such a part that is oo
 0 among the values and True among the flags (a message shows oo where it
 was written), ever whether the last such part is oo</p>
+<p><a id="__CORE__.opts_option"></a></p>
+<h3
+id="__core__opts_optionop-n-o"><code>__CORE__.opts_option(op, n, o)</code></h3>
+<p>the option n of opts's spec, its record o checked: [name, short or
+"", type, not required, default]</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.named_last"><code>__CORE__.named_last</code></a></p>
+<p><a id="__CORE__.opts_usage"></a></p>
+<h3
+id="__core__opts_usageprog-os-operands"><code>__CORE__.opts_usage(prog, os, operands)</code></h3>
+<p>the usage line: the program, each option ([ ] round one that is not
+required, its type after it), the operands</p>
+<p>Calls: <a
+href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
+<p><a id="__CORE__.opts_value"></a></p>
+<h3
+id="__core__opts_valueo-v"><code>__CORE__.opts_value(o, v)</code></h3>
+<p>the text v of the option o read by its type: [[value]], or [[], what
+is wrong]</p>
+<p>Calls: <a
+href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
+<p><a id="__CORE__.opts_word"></a></p>
+<h3 id="__core__opts_wordo"><code>__CORE__.opts_word(o)</code></h3>
+<p>an option as the usage line and a message write it: -n, else
+--name</p>
 <p><a id="__CORE__.others"></a></p>
 <h3 id="__core__othersk"><code>__CORE__.others(k)</code></h3>
 <p>the kinds of k that differ from the first</p>
@@ -1430,11 +1528,43 @@ texts of v joined, what print writes (spec §7a.1)</p>
 <p>str._say, the memory handle's say (ZE): the texts of v joined and a
 newline, what say writes</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
+<p><a id="__CORE__.str_args"></a></p>
+<h3
+id="__core__str_argsname-l"><code>__CORE__.str_args(name, L)</code></h3>
+<p>the error of a call of str.NAME whose arguments are not all str, else
+True</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
+<p><a id="__CORE__.str_chomp"></a></p>
+<h3 id="__core__str_chomps"><code>__CORE__.str_chomp(s)</code></h3>
+<p>str.chomp: s without the LF it ends in, if any; nothing else taken
+off (a CR before it stays: only LF ends a line, spec §5c)</p>
+<pre><code>? [str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]
+&gt; [&quot;one&quot;,&quot;two&quot;,&quot;three\x{0d}&quot;,&quot;\x{0a}&quot;]</code></pre>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
+<p><a id="__CORE__.str_contains"></a></p>
+<h3
+id="__core__str_containss-t"><code>__CORE__.str_contains(s, t)</code></h3>
+<p>str.contains: whether s holds t, as str.index finds it</p>
+<pre><code>? [str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]
+&gt; [True,False]</code></pre>
+<p>Calls: <a
+href="#__CORE__.str_index"><code>__CORE__.str_index</code></a></p>
 <p><a id="__CORE__.str_eq_caseless"></a></p>
 <h3
 id="__core__str_eq_caselessa-b"><code>__CORE__.str_eq_caseless(a, b)</code></h3>
 <p>str.eq_caseless: a and b the same but for case</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
+<p><a id="__CORE__.str_index"></a></p>
+<h3 id="__core__str_indexs-t"><code>__CORE__.str_index(s, t)</code></h3>
+<p>str.index: the position of the first t in s, counted in characters as
+str.substr counts them, a match being whole characters each == its own
+(canonically equivalent); undef when s has none (2026-12-01, by the
+rules: no position stands for none)</p>
+<pre><code>? [str.index(&quot;banana&quot;, &quot;na&quot;), str.index(&quot;banana&quot;, &quot;&quot;), is_defined(str.index(&quot;banana&quot;, &quot;x&quot;))]
+&gt; [2,0,False]</code></pre>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.str_substr"></a></p>
 <h3
 id="__core__str_substrs-i-n1"><code>__CORE__.str_substr(s, i, @n[...1])</code></h3>
@@ -1442,6 +1572,14 @@ id="__core__str_substrs-i-n1"><code>__CORE__.str_substr(s, i, @n[...1])</code></
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#max"><code>max</code></a>, <a
 href="#min"><code>min</code></a></p>
+<p><a id="__CORE__.str_words"></a></p>
+<h3 id="__core__str_wordss"><code>__CORE__.str_words(s)</code></h3>
+<p>str.words: the parts of s between spaces and tabs, none empty; a line
+end stays in its part (str.chomp takes it off)</p>
+<pre><code>? str.words(&quot;  one\ttwo  three &quot;)
+&gt; [&quot;one&quot;,&quot;two&quot;,&quot;three&quot;]</code></pre>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx"><code>__CORE__.task_after(h, k, o, rv, mx)</code></h3>

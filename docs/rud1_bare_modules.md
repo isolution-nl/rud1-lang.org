@@ -149,3 +149,17 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `t(x)` | `._t(x)` |
 | `transpose(x)` | `._transpose(x)` |
 | `truncate(x)` | `._truncate(x)` |
+
+## `bare_004`: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+
+The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.words(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+
+`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+
+Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
+
+| With `bare_004` | Without |
+|---|---|
+| `lines(h)` | `._lines(h)` |
+| `reverse(L)` | `._reverse(L)` |
+| `opts(a, s, o)` | `._opts(a, s, o)` |

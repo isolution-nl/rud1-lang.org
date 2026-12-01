@@ -8,15 +8,16 @@ Every function of the library with a doc comment, made from the doc comments the
 - **bare_001**: [`bare_001`](#bare_001)
 - **bare_002**: [`bare_002`](#bare_002)
 - **bare_003**: [`bare_003`](#bare_003)
+- **bare_004**: [`bare_004`](#bare_004)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
-- **io**: [`print`](#print), [`read_line`](#read_line), [`say`](#say)
+- **io**: [`lines`](#lines), [`print`](#print), [`read_line`](#read_line), [`say`](#say)
 - **lax_bool**: [`lax_bool`](#lax_bool)
-- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
+- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
 - **numbers**: [`ceil`](#ceil), [`floor`](#floor), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sum`](#sum), [`truncate`](#truncate)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
-- **program**: [`exit`](#exit), [`exit_status`](#exit_status)
+- **program**: [`exit`](#exit), [`exit_status`](#exit_status), [`opts`](#opts)
 
 ## Entries
 
@@ -193,6 +194,21 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - t(x) → .\_t(x)
 - transpose(x) → .\_transpose(x)
 - truncate(x) → .\_truncate(x)
+
+<a id="bare_004"></a>
+### `bare_004` (bare_004)
+
+lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+
+The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.words(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+
+`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+
+Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
+
+- lines(h) → .\_lines(h)
+- reverse(L) → .\_reverse(L)
+- opts(a, s, o) → .\_opts(a, s, o)
 
 <a id="binand"></a>
 ### `binand(a, b)` (bits)
@@ -641,6 +657,13 @@ With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a
 > "y"
 ```
 
+<a id="lines"></a>
+### `lines(h)` (io)
+
+each line of the handle h to the end of its input, in order, each as h.\_read\_line() gives it, with its line end (queue 155): for(line \<- lines(stdin), …); read when called, all of it (spec §5c: no list that reads when an element is forced)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.has_name`](#__CORE__.has_name)
+
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
 
@@ -664,6 +687,18 @@ the least of the arguments, or of the elements of a single list, all of one kind
 ```
 
 Calls: [`__CORE__.extreme`](#__CORE__.extreme)
+
+<a id="opts"></a>
+### `opts(args, spec, @operands[...1])` (program)
+
+the options in args by spec, a record of options by their long names, each \[short: "n", type: "uint", default: 10\]; short: and default: may be left out, type: is "str" (when left out), "uint", "sint" or "bool"; one without default: is required, a "bool" one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a "bool" one -v or --name; "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, one each; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line, and the program ends with status 2 (queue 155)
+
+```
+? opts(["-n", "5", "x"], [n: [short: "n", type: "uint", default: 10]], ["WORD"])
+> [n:5,args:["x"]]
+```
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_option`](#__CORE__.opts_option), [`__CORE__.opts_usage`](#__CORE__.opts_usage), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word)
 
 <a id="parapply"></a>
 ### `parapply(f, L)` (parallel)
@@ -741,6 +776,18 @@ Calls: [`__CORE__.total`](#__CORE__.total)
 read\_line(), standard input's: up to and including the next LF, else undef (A80.10); timeout: as a handle's (A72.6, EZ)
 
 Calls: [`__CORE__.wait_time`](#__CORE__.wait_time)
+
+<a id="reverse"></a>
+### `reverse(L)` (lists)
+
+the elements of the list L last first, or the characters of the str L
+
+```
+? [reverse([1, 2, 3]), reverse("abc"), reverse([])]
+> [[3,2,1],"cba",[]]
+```
+
+Calls: [`__CORE__.call`](#__CORE__.call)
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -1188,6 +1235,32 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 
 a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
+<a id="__CORE__.opts_option"></a>
+### `__CORE__.opts_option(op, n, o)`
+
+the option n of opts's spec, its record o checked: \[name, short or "", type, not required, default\]
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last)
+
+<a id="__CORE__.opts_usage"></a>
+### `__CORE__.opts_usage(prog, os, operands)`
+
+the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands
+
+Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
+
+<a id="__CORE__.opts_value"></a>
+### `__CORE__.opts_value(o, v)`
+
+the text v of the option o read by its type: \[\[value\]\], or \[\[\], what is wrong\]
+
+Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
+
+<a id="__CORE__.opts_word"></a>
+### `__CORE__.opts_word(o)`
+
+an option as the usage line and a message write it: -n, else --name
+
 <a id="__CORE__.others"></a>
 ### `__CORE__.others(k)`
 
@@ -1333,6 +1406,37 @@ str.\_say, the memory handle's say (ZE): the texts of v joined and a newline, wh
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
+<a id="__CORE__.str_args"></a>
+### `__CORE__.str_args(name, L)`
+
+the error of a call of str.NAME whose arguments are not all str, else True
+
+Calls: [`__CORE__.call`](#__CORE__.call)
+
+<a id="__CORE__.str_chomp"></a>
+### `__CORE__.str_chomp(s)`
+
+str.chomp: s without the LF it ends in, if any; nothing else taken off (a CR before it stays: only LF ends a line, spec §5c)
+
+```
+? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
+> ["one","two","three\x{0d}","\x{0a}"]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args)
+
+<a id="__CORE__.str_contains"></a>
+### `__CORE__.str_contains(s, t)`
+
+str.contains: whether s holds t, as str.index finds it
+
+```
+? [str.contains("banana", "nan"), str.contains("banana", "nab")]
+> [True,False]
+```
+
+Calls: [`__CORE__.str_index`](#__CORE__.str_index)
+
 <a id="__CORE__.str_eq_caseless"></a>
 ### `__CORE__.str_eq_caseless(a, b)`
 
@@ -1340,12 +1444,36 @@ str.eq\_caseless: a and b the same but for case
 
 Calls: [`__CORE__.call`](#__CORE__.call)
 
+<a id="__CORE__.str_index"></a>
+### `__CORE__.str_index(s, t)`
+
+str.index: the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); undef when s has none (2026-12-01, by the rules: no position stands for none)
+
+```
+? [str.index("banana", "na"), str.index("banana", ""), is_defined(str.index("banana", "x"))]
+> [2,0,False]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args)
+
 <a id="__CORE__.str_substr"></a>
 ### `__CORE__.str_substr(s, i, @n[...1])`
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
+
+<a id="__CORE__.str_words"></a>
+### `__CORE__.str_words(s)`
+
+str.words: the parts of s between spaces and tabs, none empty; a line end stays in its part (str.chomp takes it off)
+
+```
+? str.words("  one\ttwo  three ")
+> ["one","two","three"]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)`

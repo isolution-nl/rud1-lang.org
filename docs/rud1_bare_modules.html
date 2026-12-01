@@ -745,5 +745,50 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 </tr>
 </tbody>
 </table>
+<h2
+id="bare_004-lines-reverse-and-opts-for-filters-queue-155-the-user-2026-12-01-afo-ok"><code>bare_004</code>:
+lines, reverse and opts, for filters (queue 155; the user, 2026-12-01:
+"AFO: OK")</h2>
+<p>The startup module has <code>lines(h)</code>, <code>reverse(L)</code>
+and <code>opts(args, spec)</code>; this module gives their bare
+spellings, each another way of writing its core name, as
+<code>bare_003</code> does. Beside them the startup module has
+<code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
+<code>str.words(s)</code> and <code>str.chomp(s)</code>, in the name
+space <code>str</code>, which no bare module gives.</p>
+<p><code>lines(h)</code> reads the handle <code>h</code> to the end of
+its input when it is called, each line with its line end, as
+<code>h._read_line()</code> gives it:
+<code>for(line &lt;- lines(stdin), …)</code>;
+<code>str.chomp(line)</code> takes the LF off.
+<code>opts(._sys.args, [n: [short: "n", type: "uint", default: 10]], ["WORD"])</code>
+gives the options by name and the operands as <code>args:</code>; a
+wrong argument writes the usage line on standard error and ends the
+program with status 2.</p>
+<p>Skipped, <code>lines(stdin)</code> gives "undeclared 'lines'";
+<code>._lines(stdin)</code> names it for sure, and a program may still
+bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>With <code>bare_004</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lines(h)</code></td>
+<td><code>._lines(h)</code></td>
+</tr>
+<tr>
+<td><code>reverse(L)</code></td>
+<td><code>._reverse(L)</code></td>
+</tr>
+<tr>
+<td><code>opts(a, s, o)</code></td>
+<td><code>._opts(a, s, o)</code></td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>
