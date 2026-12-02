@@ -790,5 +790,49 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 </tr>
 </tbody>
 </table>
+<h2
+id="bare_005-regex-match-matchall-subst-and-split-afw-a-the-user-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
+regex, match, matchall, subst and split (AFW A; the user, 2026-12-01:
+"Are we postponing having regex-functionality? grep has -E.")</h2>
+<p>The startup module has the regular expressions of the spec:
+<code>regex(s)</code> and the literal <code>re"…"</code>,
+<code>match(r, s)</code>, <code>matchall(r, s)</code>,
+<code>subst(r, s, t)</code> and <code>split(r, s)</code>, RE2's syntax
+and semantics on a str by grapheme clusters, on bytes by bytes; this
+module gives their bare spellings, each another way of writing its core
+name, as <code>bare_003</code> does.</p>
+<p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
+<code>._match(re"a", "a")</code> names it for sure, and a program may
+still bind one of the names itself: <code>my(split(s)= s)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>With <code>bare_005</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regex(s)</code></td>
+<td><code>._regex(s)</code></td>
+</tr>
+<tr>
+<td><code>match(r, s)</code></td>
+<td><code>._match(r, s)</code></td>
+</tr>
+<tr>
+<td><code>matchall(r, s)</code></td>
+<td><code>._matchall(r, s)</code></td>
+</tr>
+<tr>
+<td><code>subst(r, s, t)</code></td>
+<td><code>._subst(r, s, t)</code></td>
+</tr>
+<tr>
+<td><code>split(r, s)</code></td>
+<td><code>._split(r, s)</code></td>
+</tr>
+</tbody>
+</table>
 </body>
 </html>

@@ -9,6 +9,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **bare_002**: [`bare_002`](#bare_002)
 - **bare_003**: [`bare_003`](#bare_003)
 - **bare_004**: [`bare_004`](#bare_004)
+- **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
@@ -18,6 +19,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **numbers**: [`ceil`](#ceil), [`floor`](#floor), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sum`](#sum), [`truncate`](#truncate)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`exit`](#exit), [`exit_status`](#exit_status), [`opts`](#opts)
+- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`subst`](#subst)
 
 ## Entries
 
@@ -209,6 +211,21 @@ Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it fo
 - lines(h) → .\_lines(h)
 - reverse(L) → .\_reverse(L)
 - opts(a, s, o) → .\_opts(a, s, o)
+
+<a id="bare_005"></a>
+### `bare_005` (bare_005)
+
+regex, match, matchall, subst and split (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+
+The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)`, `subst(r, s, t)` and `split(r, s)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does.
+
+Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(split(s)= s)`.
+
+- regex(s) → .\_regex(s)
+- match(r, s) → .\_match(r, s)
+- matchall(r, s) → .\_matchall(r, s)
+- subst(r, s, t) → .\_subst(r, s, t)
+- split(r, s) → .\_split(r, s)
 
 <a id="binand"></a>
 ### `binand(a, b)` (bits)
@@ -664,6 +681,26 @@ a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"): for(line \<- lines
 
 Calls: [`__CORE__.call`](#__CORE__.call)
 
+<a id="match"></a>
+### `match(r, s)` (text)
+
+the leftmost match of the regex r in the str or bytes s: \[whole, …\], element 0 the whole match, then each group in order, a named one (`(?P<name>…)`) by its name, False for a group that took no part; undef when there is none
+
+```
+? match(re"(\d+)-(\d+)", "on 2024-12")
+> ["2024-12","2024","12"]
+```
+
+<a id="matchall"></a>
+### `matchall(r, s)` (text)
+
+every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
+
+```
+? matchall(re"a+", "caaba")
+> [["aa"],["a"]]
+```
+
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
 
@@ -691,14 +728,16 @@ Calls: [`__CORE__.extreme`](#__CORE__.extreme)
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name; "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, one each; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line, and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
 
 ```
 ? opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
 > [n:5,args:["x"]]
+? opts(["-lw", "a", "b"], [l: [short: "l", type: bool()], w: [short: "w", type: bool()]], ["FILE..."])
+> [l:True,w:True,args:["a","b"]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_option`](#__CORE__.opts_option), [`__CORE__.opts_usage`](#__CORE__.opts_usage), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word)
 
 <a id="parapply"></a>
 ### `parapply(f, L)` (parallel)
@@ -776,6 +815,16 @@ Calls: [`__CORE__.total`](#__CORE__.total)
 read\_line(), standard input's: up to and including the next LF, else undef (A80.10); timeout: as a handle's (A72.6, EZ)
 
 Calls: [`__CORE__.wait_time`](#__CORE__.wait_time)
+
+<a id="regex"></a>
+### `regex(s)` (text)
+
+the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
+
+```
+? regex("[0-9]+")
+> re"[0-9]+"
+```
 
 <a id="reverse"></a>
 ### `reverse(L)` (lists)
@@ -874,6 +923,26 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
+
+<a id="split"></a>
+### `split(r, s)` (text)
+
+the pieces of s between the matches of the regex r; an empty match at the start or at the end gives no empty piece there
+
+```
+? split(re",\s*", "a, b,c")
+> ["a","b","c"]
+```
+
+<a id="subst"></a>
+### `subst(r, s, t, count= oo)` (text)
+
+s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes
+
+```
+? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
+> "[ann] [bob]"
+```
 
 <a id="sum"></a>
 ### `sum(L, @f[...1])` (numbers)
@@ -1247,6 +1316,11 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 
 a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
+<a id="__CORE__.opts_operand"></a>
+### `__CORE__.opts_operand(op, w)`
+
+an operand's name of opts's spec as \[name, kind\]: 0 one (NAME), 1 one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue 166)
+
 <a id="__CORE__.opts_option"></a>
 ### `__CORE__.opts_option(op, n, o)`
 
@@ -1254,10 +1328,34 @@ the option n of opts's spec, its record o checked: \[name, short or "", type, no
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last)
 
-<a id="__CORE__.opts_usage"></a>
-### `__CORE__.opts_usage(prog, os, operands)`
+<a id="__CORE__.opts_prog"></a>
+### `__CORE__.opts_prog()`
 
-the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands
+the program's name as opts writes it, the last part of its path; -e for -e (read only when needed: a core without .\_sys.program reads the rest)
+
+<a id="__CORE__.opts_spec"></a>
+### `__CORE__.opts_spec(op, spec, operands)`
+
+opts's spec and operands checked: \[the options, each as opts\_option gives it, the operands, each as opts\_operand gives it\]
+
+Calls: [`__CORE__.opts_operand`](#__CORE__.opts_operand), [`__CORE__.opts_option`](#__CORE__.opts_option)
+
+<a id="__CORE__.opts_usage"></a>
+### `__CORE__.opts_usage(spec, @operands[...1])`
+
+opts.usage: the usage line opts writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
+
+```
+? opts.usage([n: [short: "n", type: uint(), default: 10], v: [short: "v", type: bool()]], ["FILE..."])
+> "usage: -e [-n uint] [-v] [FILE...]"
+```
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line)
+
+<a id="__CORE__.opts_usage_line"></a>
+### `__CORE__.opts_usage_line(prog, os, ps)`
+
+the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands (\[NAME\] one that may be left out, \[NAME...\] any number, NAME... one or more)
 
 Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
 

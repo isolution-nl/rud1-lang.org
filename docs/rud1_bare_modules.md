@@ -163,3 +163,17 @@ Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it fo
 | `lines(h)` | `._lines(h)` |
 | `reverse(L)` | `._reverse(L)` |
 | `opts(a, s, o)` | `._opts(a, s, o)` |
+
+## `bare_005`: regex, match, matchall, subst and split (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+
+The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)`, `subst(r, s, t)` and `split(r, s)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does.
+
+Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(split(s)= s)`.
+
+| With `bare_005` | Without |
+|---|---|
+| `regex(s)` | `._regex(s)` |
+| `match(r, s)` | `._match(r, s)` |
+| `matchall(r, s)` | `._matchall(r, s)` |
+| `subst(r, s, t)` | `._subst(r, s, t)` |
+| `split(r, s)` | `._split(r, s)` |

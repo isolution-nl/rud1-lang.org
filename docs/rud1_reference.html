@@ -206,6 +206,8 @@ href="#bare_002"><code>bare_002</code></a></li>
 href="#bare_003"><code>bare_003</code></a></li>
 <li><strong>bare_004</strong>: <a
 href="#bare_004"><code>bare_004</code></a></li>
+<li><strong>bare_005</strong>: <a
+href="#bare_005"><code>bare_005</code></a></li>
 <li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -276,6 +278,11 @@ href="#parvector"><code>parvector</code></a></li>
 <li><strong>program</strong>: <a href="#exit"><code>exit</code></a>, <a
 href="#exit_status"><code>exit_status</code></a>, <a
 href="#opts"><code>opts</code></a></li>
+<li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
+href="#matchall"><code>matchall</code></a>, <a
+href="#regex"><code>regex</code></a>, <a
+href="#split"><code>split</code></a>, <a
+href="#subst"><code>subst</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
 <p><a id="apply"></a></p>
@@ -511,6 +518,27 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <li>lines(h) → ._lines(h)</li>
 <li>reverse(L) → ._reverse(L)</li>
 <li>opts(a, s, o) → ._opts(a, s, o)</li>
+</ul>
+<p><a id="bare_005"></a></p>
+<h3 id="bare_005-bare_005"><code>bare_005</code> (bare_005)</h3>
+<p>regex, match, matchall, subst and split (AFW A; the user, 2026-12-01:
+"Are we postponing having regex-functionality? grep has -E.")</p>
+<p>The startup module has the regular expressions of the spec:
+<code>regex(s)</code> and the literal <code>re"…"</code>,
+<code>match(r, s)</code>, <code>matchall(r, s)</code>,
+<code>subst(r, s, t)</code> and <code>split(r, s)</code>, RE2's syntax
+and semantics on a str by grapheme clusters, on bytes by bytes; this
+module gives their bare spellings, each another way of writing its core
+name, as <code>bare_003</code> does.</p>
+<p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
+<code>._match(re"a", "a")</code> names it for sure, and a program may
+still bind one of the names itself: <code>my(split(s)= s)</code>.</p>
+<ul>
+<li>regex(s) → ._regex(s)</li>
+<li>match(r, s) → ._match(r, s)</li>
+<li>matchall(r, s) → ._matchall(r, s)</li>
+<li>subst(r, s, t) → ._subst(r, s, t)</li>
+<li>split(r, s) → ._split(r, s)</li>
 </ul>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
@@ -852,6 +880,20 @@ lines(h))), so this function is reached only through a value the
 compiler did not see (spec §5c: no list that reads when an element is
 forced)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
+<p><a id="match"></a></p>
+<h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
+<p>the leftmost match of the regex r in the str or bytes s: [whole, …],
+element 0 the whole match, then each group in order, a named one
+(<code>(?P&lt;name&gt;…)</code>) by its name, False for a group that
+took no part; undef when there is none</p>
+<pre><code>? match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)
+&gt; [&quot;2024-12&quot;,&quot;2024&quot;,&quot;12&quot;]</code></pre>
+<p><a id="matchall"></a></p>
+<h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
+<p>every match of the regex r in s, left to right, each as match gives
+it; an empty match right after a match is none (RE2's rule)</p>
+<pre><code>? matchall(re&quot;a+&quot;, &quot;caaba&quot;)
+&gt; [[&quot;aa&quot;],[&quot;a&quot;]]</code></pre>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
@@ -878,19 +920,25 @@ left out, type: is a type as a value (queue 158), str() (when left out),
 uint(), sint() or bool(); one without default: is required, a bool() one
 takes no value and is False when not given. The value: spec's names with
 their values, and args: the operands. Written -n V, -nV, --name V,
---name=V, a bool() one -v or --name; "--" ends the options, and so does
-the first operand ("-" is one). operands: the names of the operands the
-program takes, one each; none when left out. A wrong argument (an
-unknown option, one given twice, one without its value, a value not of
-its type, a required one missing, an operand too many or too few): on
-standard error the program's name and what is wrong, then the usage
-line, and the program ends with status 2 (queue 155)</p>
+--name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w
+(queue 166); "--" ends the options, and so does the first operand ("-"
+is one). operands: the names of the operands the program takes, NAME
+one, NAME? one or none, NAME... any number, NAME+... one or more (queue
+166), in that order; none when left out; args: gives them as one list. A
+wrong argument (an unknown option, one given twice, one without its
+value, a value not of its type, a valued one in a bundle, a required one
+missing, an operand too many or too few): on standard error the
+program's name and what is wrong, then the usage line (opts.usage), and
+the program ends with status 2 (queue 155)</p>
 <pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])
-&gt; [n:5,args:[&quot;x&quot;]]</code></pre>
+&gt; [n:5,args:[&quot;x&quot;]]
+? opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])
+&gt; [l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></pre>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a>, <a
-href="#__CORE__.opts_usage"><code>__CORE__.opts_usage</code></a>, <a
-href="#__CORE__.opts_value"><code>__CORE__.opts_value</code></a>, <a
+href="#__CORE__.opts_prog"><code>__CORE__.opts_prog</code></a>, <a
+href="#__CORE__.opts_spec"><code>__CORE__.opts_spec</code></a>, <a
+href="#__CORE__.opts_usage_line"><code>__CORE__.opts_usage_line</code></a>,
+<a href="#__CORE__.opts_value"><code>__CORE__.opts_value</code></a>, <a
 href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <p><a id="parapply"></a></p>
 <h3 id="parapplyf-l-parallel"><code>parapply(f, L)</code>
@@ -941,6 +989,15 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 undef (A80.10); timeout: as a handle's (A72.6, EZ)</p>
 <p>Calls: <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
+<p><a id="regex"></a></p>
+<h3 id="regexs-text"><code>regex(s)</code> (text)</h3>
+<p>the str s as a regular expression, compiled at run time, an invalid
+one an error; re"…" is one compiled when compiled. RE2's syntax and
+semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear
+time, leftmost-first; on a str by grapheme clusters (. is one cluster, a
+class takes one), on bytes by bytes</p>
+<pre><code>? regex(&quot;[0-9]+&quot;)
+&gt; re&quot;[0-9]+&quot;</code></pre>
 <p><a id="reverse"></a></p>
 <h3 id="reversel-lists"><code>reverse(L)</code> (lists)</h3>
 <p>the elements of the list L last first, or the characters of the str
@@ -1006,6 +1063,20 @@ href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
 href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
+<p><a id="split"></a></p>
+<h3 id="splitr-s-text"><code>split(r, s)</code> (text)</h3>
+<p>the pieces of s between the matches of the regex r; an empty match at
+the start or at the end gives no empty piece there</p>
+<pre><code>? split(re&quot;,\s*&quot;, &quot;a, b,c&quot;)
+&gt; [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></pre>
+<p><a id="subst"></a></p>
+<h3 id="substr-s-t-count-oo-text"><code>subst(r, s, t, count= oo)</code>
+(text)</h3>
+<p>s with each match of the regex r (the first count of them) replaced
+by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
+and \\ a backslash (RE2's); t is of s's kind, str or bytes</p>
+<pre><code>? subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)
+&gt; &quot;[ann] [bob]&quot;</code></pre>
 <p><a id="sum"></a></p>
 <h3 id="suml-f1-numbers"><code>sum(L, @f[...1])</code> (numbers)</h3>
 <p>the sum of the elements of L, or of f[0] of each; 0 for none</p>
@@ -1375,6 +1446,12 @@ unnamed one at place) that is oo is told apart: [False, r] for what is
 no list; for a list [ever, names, values, flags], such a part that is oo
 0 among the values and True among the flags (a message shows oo where it
 was written), ever whether the last such part is oo</p>
+<p><a id="__CORE__.opts_operand"></a></p>
+<h3
+id="__core__opts_operandop-w"><code>__CORE__.opts_operand(op, w)</code></h3>
+<p>an operand's name of opts's spec as [name, kind]: 0 one (NAME), 1 one
+or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue
+166)</p>
 <p><a id="__CORE__.opts_option"></a></p>
 <h3
 id="__core__opts_optionop-n-o"><code>__CORE__.opts_option(op, n, o)</code></h3>
@@ -1383,11 +1460,37 @@ id="__core__opts_optionop-n-o"><code>__CORE__.opts_option(op, n, o)</code></h3>
 <p>Calls: <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.named_last"><code>__CORE__.named_last</code></a></p>
+<p><a id="__CORE__.opts_prog"></a></p>
+<h3 id="__core__opts_prog"><code>__CORE__.opts_prog()</code></h3>
+<p>the program's name as opts writes it, the last part of its path; -e
+for -e (read only when needed: a core without ._sys.program reads the
+rest)</p>
+<p><a id="__CORE__.opts_spec"></a></p>
+<h3
+id="__core__opts_specop-spec-operands"><code>__CORE__.opts_spec(op, spec, operands)</code></h3>
+<p>opts's spec and operands checked: [the options, each as opts_option
+gives it, the operands, each as opts_operand gives it]</p>
+<p>Calls: <a
+href="#__CORE__.opts_operand"><code>__CORE__.opts_operand</code></a>, <a
+href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a></p>
 <p><a id="__CORE__.opts_usage"></a></p>
 <h3
-id="__core__opts_usageprog-os-operands"><code>__CORE__.opts_usage(prog, os, operands)</code></h3>
+id="__core__opts_usagespec-operands1"><code>__CORE__.opts_usage(spec, @operands[...1])</code></h3>
+<p>opts.usage: the usage line opts writes for spec and operands, for a
+program's own checks of its arguments, which then write it on standard
+error and end with status 2 (queue 166)</p>
+<pre><code>? opts.usage([n: [short: &quot;n&quot;, type: uint(), default: 10], v: [short: &quot;v&quot;, type: bool()]], [&quot;FILE...&quot;])
+&gt; &quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></pre>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.opts_prog"><code>__CORE__.opts_prog</code></a>, <a
+href="#__CORE__.opts_spec"><code>__CORE__.opts_spec</code></a>, <a
+href="#__CORE__.opts_usage_line"><code>__CORE__.opts_usage_line</code></a></p>
+<p><a id="__CORE__.opts_usage_line"></a></p>
+<h3
+id="__core__opts_usage_lineprog-os-ps"><code>__CORE__.opts_usage_line(prog, os, ps)</code></h3>
 <p>the usage line: the program, each option ([ ] round one that is not
-required, its type after it), the operands</p>
+required, its type after it), the operands ([NAME] one that may be left
+out, [NAME...] any number, NAME... one or more)</p>
 <p>Calls: <a
 href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <p><a id="__CORE__.opts_value"></a></p>

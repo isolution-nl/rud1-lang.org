@@ -613,11 +613,11 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>re"a+"</code></td>
+<td style="text-align: left;"><code>match(re"a+", "caab")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error not in the core yet: prefixed literal 're"…"'</code> (also <code>match</code>, <code>regex</code>: undeclared)</td>
+<td style="text-align: left;"><code>["aa"]</code> (built 2026-12-01: <code>re"…"</code>, <code>regex</code>, <code>match</code>, <code>matchall</code>, <code>subst</code>, <code>split</code>, RE2's semantics by grapheme clusters; not in the core)</td>
 <td style="text-align: left;"><code>unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]</code> (a template)</td>
-<td style="text-align: left;">later</td>
+<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>to_characters("ab")</code></td>
