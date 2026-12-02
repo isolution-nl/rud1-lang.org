@@ -2,42 +2,55 @@
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
-## `bare_000`: the declaration and the program's end (A98.1)
+## `bare_000`: the declaration, the program's end, use and embed, the types (A98.1; queue 175, 177)
 
-The core has `__CORE__.my(…)`, with its chain (`__CORE__.my.mut(…)`, `__CORE__.my.sint(…)`, …), and `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
+The core has `._my(…)`, with its chain (`._my.mut(…)`, `._my.sint(…)`, …), also written `__CORE__.my(…)`, and `._exit(n)`, also written `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
 
-A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `__CORE__.my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
+The core keeps no bare name (the user, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the user, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
-Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'".
+A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
+
+Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use("csv")` "undeclared 'use'", `str(1)` "undeclared 'str'"; `._my(x= 1)`, `._use("csv")` and `._types.str(1)` name them for sure.
 
 | With `bare_000` | Without |
 |---|---|
-| `my(x= 1)` | `__CORE__.my(x= 1)` |
-| `my.mut(i= 0)` | `__CORE__.my.mut(i= 0)` |
-| `my(.alias up= str.to_uppercase)` | `__CORE__.my(.alias up= str.to_uppercase)` |
-| `exit(n)` | `__CORE__.exit(n)` |
+| `my(x= 1)` | `._my(x= 1)` |
+| `my.mut(i= 0)` | `._my.mut(i= 0)` |
+| `my(.alias up= str.to_uppercase)` | `._my(.alias up= ._types.str.to_uppercase)` |
+| `exit(n)` | `._exit(n)` |
+| `use("csv")` | `._use("csv")` |
+| `embed("data.txt")` | `._embed("data.txt")` |
+| `embed.dir("data")` | `._embed.dir("data")` |
+| `str(x)` | `._types.str(x)` (the cast; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
+| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as uint.read(s), bytes.from_sint(L)) |
+| `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)) |
+| `decimal(x, d)` | `._decimal(x, d)` (as decimal.read(s, d)) |
+| `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `stdout._say(…)`, `stdout._print(…)`, `stdout._write(s)`, `stdin._read()`, `stdin._read_line()`, and `stdout._flush()`, `stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._read_line()`, and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
-Skipped, `say(1)` gives "undeclared 'say'"; a program may still bind one of the names itself: `my(say(@v)= stdout._say("> ", @v))`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`.
+
+Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
 | With `bare_001` | Without |
 |---|---|
-| `say(a, b)` | `stdout._say(a, b)` |
-| `print(a, b)` | `stdout._print(a, b)` |
-| `write(s)` | `stdout._write(s)` |
-| `read()` | `stdin._read()` |
-| `read_line()` | `stdin._read_line()` |
+| `say(a, b)` | `._stdout._say(a, b)` |
+| `print(a, b)` | `._stdout._print(a, b)` |
+| `write(s)` | `._stdout._write(s)` |
+| `read()` | `._stdin._read()` |
+| `read_line()` | `._stdin._read_line()` |
+| `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
 
 ## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 
 The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
+Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
 
 | With `bare_002` | Without |
 |---|---|
@@ -55,6 +68,9 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'"; a program may still bind one of 
 | `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the user, 2026-11-28)) |
 | `is_assigned(x)` | `x._is_assigned()` (x a variable) |
 | `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
+| `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
+| `leave(v)` | `._leave(v)` |
+| `next()` | `._next()` |
 
 ## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
@@ -73,8 +89,6 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `notice(x)` | `._notice(x)` |
 | `info(x)` | `._info(x)` |
 | `dbg(x)` | `._dbg(x)` |
-| `bool(x)` | `._bool(x)` |
-| `bytes(x)` | `._bytes(x)` |
 | `error(x)` | `._error(x)` |
 | `errorf(x)` | `._errorf(x)` |
 | `len(x)` | `._len(x)` |
@@ -87,21 +101,14 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `signal(x)` | `._signal(x)` |
 | `near(x)` | `._near(x)` |
 | `repeat(x)` | `._repeat(x)` |
-| `sint(x)` | `._sint(x)` |
 | `sqrt(x)` | `._sqrt(x)` |
 | `exp(x)` | `._exp(x)` |
 | `log(x)` | `._log(x)` |
-| `contfrac(x)` | `._contfrac(x)` |
-| `srat(x)` | `._srat(x)` |
-| `str(x)` | `._str(x)` |
 | `named(x)` | `._named(x)` |
-| `decimal(x)` | `._decimal(x)` |
 | `template(x)` | `._template(x)` |
 | `time(x)` | `._time(x)` |
 | `today(x)` | `._today(x)` |
-| `uint(x)` | `._uint(x)` |
 | `unpack(x)` | `._unpack(x)` |
-| `urat(x)` | `._urat(x)` |
 | `task(x)` | `._task(x)` |
 | `apply(f, L)` | `L._apply(f)` (the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
@@ -149,6 +156,19 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `t(x)` | `._t(x)` |
 | `transpose(x)` | `._transpose(x)` |
 | `truncate(x)` | `._truncate(x)` |
+| `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
+| `mark(x)` | `._mark(x)` (the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
+| `mark_once(x)` | `._mark_once(x)` |
+| `mark_once_if(c, x)` | `._mark_once_if(c, x)` |
+| `field(r, k)` | `._field(r, k)` |
+| `unset(x)` | `._unset(x)` |
+| `oo` | `._oo` |
+| `Pi` | `._Pi` (as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's) |
+| `Euler` | `._Euler` |
+| `null` | `._null` |
+| `env.get(k)` | `._env.get(k)` (as env.names()) |
+| `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
+| `process.start_time()` | `._process.start_time()` |
 
 ## `bare_004`: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
@@ -163,12 +183,13 @@ Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it fo
 | `lines(h)` | `._lines(h)` |
 | `reverse(L)` | `._reverse(L)` |
 | `opts(a, s, o)` | `._opts(a, s, o)` |
+| `opts.usage(s, o)` | `._opts.usage(s, o)` (opts' name space (queue 175)) |
 
-## `bare_005`: regex, match, matchall, subst and split (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+## `bare_005`: regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
-The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)`, `subst(r, s, t)` and `split(r, s)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does.
+The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
 
-Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(split(s)= s)`.
+Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(match(s)= s)`.
 
 | With `bare_005` | Without |
 |---|---|
@@ -176,4 +197,3 @@ Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` n
 | `match(r, s)` | `._match(r, s)` |
 | `matchall(r, s)` | `._matchall(r, s)` |
 | `subst(r, s, t)` | `._subst(r, s, t)` |
-| `split(r, s)` | `._split(r, s)` |

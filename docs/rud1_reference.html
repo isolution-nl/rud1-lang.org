@@ -290,7 +290,6 @@ href="#opts"><code>opts</code></a></li>
 <li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
 href="#matchall"><code>matchall</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
-href="#split"><code>split</code></a>, <a
 href="#subst"><code>subst</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
@@ -310,16 +309,37 @@ L._await(), L._await("first_ok")</p>
 &gt; [3,6]</code></pre>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
-<p>the declaration and the program's end (A98.1)</p>
-<p>The core has <code>__CORE__.my(…)</code>, with its chain
-(<code>__CORE__.my.mut(…)</code>, <code>__CORE__.my.sint(…)</code>, …),
-and <code>__CORE__.exit(n)</code>; this module gives their short
-spellings, <code>my(…)</code> and <code>exit(n)</code>. <code>my</code>
-stays a reserved word, one fixed meaning.</p>
+<p>the declaration, the program's end, use and embed, the types (A98.1;
+queue 175, 177)</p>
+<p>The core has <code>._my(…)</code>, with its chain
+(<code>._my.mut(…)</code>, <code>._my.sint(…)</code>, …), also written
+<code>__CORE__.my(…)</code>, and <code>._exit(n)</code>, also written
+<code>__CORE__.exit(n)</code>; this module gives their short spellings,
+<code>my(…)</code> and <code>exit(n)</code>. <code>my</code> stays a
+reserved word, one fixed meaning.</p>
+<p>The core keeps no bare name (the user, 2026-12-02: "Even use can be
+created (early) in bare_000, etc. Yes, get rid of anything feasible."):
+this module gives early, so that modules can still be loaded,
+<code>use(…)</code> and <code>embed(…)</code> (with
+<code>embed.dir(…)</code>), the core's <code>._use(…)</code> and
+<code>._embed(…)</code>; and the types with their name spaces (the user,
+2026-12-02: "All types can probably live under ._types. Then all
+base-type-bare-names probably also get set up in bare_000."):
+<code>str(x)</code> is <code>._types.str(x)</code>, <code>str()</code>
+the type, <code>str.to_uppercase(s)</code> is
+<code>._types.str.to_uppercase(s)</code>, the same for
+<code>bool</code>, <code>bytes</code>, <code>sint</code>,
+<code>uint</code>, <code>srat</code>, <code>urat</code>,
+<code>list</code>, <code>f64</code>, the short names <code>int</code>,
+<code>nat</code>, <code>rat</code>, and the native types <code>s8</code>
+to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177,
+none built yet); <code>decimal(x, d)</code> and
+<code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code> and
+<code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
-<code>__CORE__.my.words(mut= False)</code> forbids a word of a binding
+<code>._my.words(mut= False)</code> forbids a word of a binding
 (<code>mut</code>, <code>once</code>, <code>alias</code>), the error
 "'.mut' is forbidden in this scope"; <code>mut= False</code> forbids
 <code>.once</code> too, a <code>.once</code> being a change, so a scope
@@ -332,22 +352,36 @@ rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
 <p>Skipped, <code>my(x= 1)</code> gives "undeclared 'my'",
-<code>exit(1)</code> "undeclared 'exit'".</p>
+<code>exit(1)</code> "undeclared 'exit'", <code>use("csv")</code>
+"undeclared 'use'", <code>str(1)</code> "undeclared 'str'";
+<code>._my(x= 1)</code>, <code>._use("csv")</code> and
+<code>._types.str(1)</code> name them for sure.</p>
 <ul>
-<li>my(x= 1) → __CORE__.my(x= 1)</li>
-<li>my.mut(i= 0) → __CORE__.my.mut(i= 0)</li>
-<li>my(.alias up= str.to_uppercase) → __CORE__.my(.alias up=
-str.to_uppercase)</li>
-<li>exit(n) → __CORE__.exit(n)</li>
+<li>my(x= 1) → ._my(x= 1)</li>
+<li>my.mut(i= 0) → ._my.mut(i= 0)</li>
+<li>my(.alias up= str.to_uppercase) → ._my(.alias up=
+._types.str.to_uppercase)</li>
+<li>exit(n) → ._exit(n)</li>
+<li>use("csv") → ._use("csv")</li>
+<li>embed("data.txt") → ._embed("data.txt")</li>
+<li>embed.dir("data") → ._embed.dir("data")</li>
+<li>str(x) → ._types.str(x) -- the cast; str() the type, as bool, bytes,
+sint, uint, srat, urat, list, f64, int, nat, rat</li>
+<li>str.to_uppercase(s) → ._types.str.to_uppercase(s) -- a type's name
+space, as uint.read(s), bytes.from_sint(L)</li>
+<li>s128() → ._types.s128() -- the native types s8, s16, s32, s64, s128,
+u8, u16, u32, u64, u128 (queue 177)</li>
+<li>decimal(x, d) → ._decimal(x, d) -- as decimal.read(s, d)</li>
+<li>contfrac(x) → ._contfrac(x) -- as contfrac.nearest(x)</li>
 </ul>
 <p><a id="bare_001"></a></p>
 <h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
 <p>the bare I/O on the standard handles (A105)</p>
 <p>The core has the standard handles' methods only:
-<code>stdout._say(…)</code>, <code>stdout._print(…)</code>,
-<code>stdout._write(s)</code>, <code>stdin._read()</code>,
-<code>stdin._read_line()</code>, and <code>stdout._flush()</code>,
-<code>stdout._buffer(m)</code>; this module gives the bare spellings,
+<code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
+<code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
+<code>._stdin._read_line()</code>, and <code>._stdout._flush()</code>,
+<code>._stdout._buffer(m)</code>; this module gives the bare spellings,
 each another way of writing its method. Inside a DEBUG block
 <code>say</code> and <code>print</code> are the debug handle's
 (A76.2).</p>
@@ -357,15 +391,22 @@ each another way of writing its method. Inside a DEBUG block
 <code>._say(…)</code> this module's <code>say</code> even where a
 program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 '._say'".</p>
-<p>Skipped, <code>say(1)</code> gives "undeclared 'say'"; a program may
-still bind one of the names itself:
-<code>my(say(@v)= stdout._say("&gt; ", @v))</code>.</p>
+<p>The standard handles themselves, <code>stdin</code>,
+<code>stdout</code>, <code>stderr</code>, are this module's too (queue
+175, the user, 2026-12-02), the core's <code>._stdin</code>,
+<code>._stdout</code>, <code>._stderr</code>.</p>
+<p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
+<code>stdout._say(1)</code> "undeclared 'stdout'";
+<code>._stdout._say(1)</code> names it for sure, and a program may still
+bind one of the names itself:
+<code>my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <ul>
-<li>say(a, b) → stdout._say(a, b)</li>
-<li>print(a, b) → stdout._print(a, b)</li>
-<li>write(s) → stdout._write(s)</li>
-<li>read() → stdin._read()</li>
-<li>read_line() → stdin._read_line()</li>
+<li>say(a, b) → ._stdout._say(a, b)</li>
+<li>print(a, b) → ._stdout._print(a, b)</li>
+<li>write(s) → ._stdout._write(s)</li>
+<li>read() → ._stdin._read()</li>
+<li>read_line() → ._stdin._read_line()</li>
+<li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -375,8 +416,9 @@ A105)</p>
 spellings, each another way of writing its method, read by the compiler
 with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
-<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'"; a program
-may still bind one of the names itself:
+<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
+<code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
+of the names itself:
 <code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <ul>
 <li>if(c, a, b) → c._if(a, b)</li>
@@ -397,6 +439,10 @@ fold</li>
 guard (the user, 2026-11-28)</li>
 <li>is_assigned(x) → x._is_assigned() -- x a variable</li>
 <li>is_missing(p) → p._is_missing() -- p a parameter with a default</li>
+<li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
+the user, 2026-12-02), the core's</li>
+<li>leave(v) → ._leave(v)</li>
+<li>next() → ._next()</li>
 </ul>
 <p><a id="bare_003"></a></p>
 <h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
@@ -421,8 +467,6 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>notice(x) → ._notice(x)</li>
 <li>info(x) → ._info(x)</li>
 <li>dbg(x) → ._dbg(x)</li>
-<li>bool(x) → ._bool(x)</li>
-<li>bytes(x) → ._bytes(x)</li>
 <li>error(x) → ._error(x)</li>
 <li>errorf(x) → ._errorf(x)</li>
 <li>len(x) → ._len(x)</li>
@@ -435,21 +479,14 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>signal(x) → ._signal(x)</li>
 <li>near(x) → ._near(x)</li>
 <li>repeat(x) → ._repeat(x)</li>
-<li>sint(x) → ._sint(x)</li>
 <li>sqrt(x) → ._sqrt(x)</li>
 <li>exp(x) → ._exp(x)</li>
 <li>log(x) → ._log(x)</li>
-<li>contfrac(x) → ._contfrac(x)</li>
-<li>srat(x) → ._srat(x)</li>
-<li>str(x) → ._str(x)</li>
 <li>named(x) → ._named(x)</li>
-<li>decimal(x) → ._decimal(x)</li>
 <li>template(x) → ._template(x)</li>
 <li>time(x) → ._time(x)</li>
 <li>today(x) → ._today(x)</li>
-<li>uint(x) → ._uint(x)</li>
 <li>unpack(x) → ._unpack(x)</li>
-<li>urat(x) → ._urat(x)</li>
 <li>task(x) → ._task(x)</li>
 <li>apply(f, L) → L._apply(f) -- the list is the receiver (the user,
 2026-11-28: "The dot-underscore-names should be their base form.");
@@ -499,6 +536,23 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>t(x) → ._t(x)</li>
 <li>transpose(x) → ._transpose(x)</li>
 <li>truncate(x) → ._truncate(x)</li>
+<li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
+space, as the other round.half_…</li>
+<li>mark(x) → ._mark(x) -- the marks, field, unset, oo and the name
+spaces env, fs, process (queue 175, the user, 2026-12-02), the
+core's</li>
+<li>mark_once(x) → ._mark_once(x)</li>
+<li>mark_once_if(c, x) → ._mark_once_if(c, x)</li>
+<li>field(r, k) → ._field(r, k)</li>
+<li>unset(x) → ._unset(x)</li>
+<li>oo → ._oo</li>
+<li>Pi → ._Pi -- as oo, the constants Pi and Euler (no name binds them)
+and the state null, written ∅ too (decision 710), the core's</li>
+<li>Euler → ._Euler</li>
+<li>null → ._null</li>
+<li>env.get(k) → ._env.get(k) -- as env.names()</li>
+<li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
+<li>process.start_time() → ._process.start_time()</li>
 </ul>
 <p><a id="bare_004"></a></p>
 <h3 id="bare_004-bare_004"><code>bare_004</code> (bare_004)</h3>
@@ -527,27 +581,31 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <li>lines(h) → ._lines(h)</li>
 <li>reverse(L) → ._reverse(L)</li>
 <li>opts(a, s, o) → ._opts(a, s, o)</li>
+<li>opts.usage(s, o) → ._opts.usage(s, o) -- opts' name space (queue
+175)</li>
 </ul>
 <p><a id="bare_005"></a></p>
 <h3 id="bare_005-bare_005"><code>bare_005</code> (bare_005)</h3>
-<p>regex, match, matchall, subst and split (AFW A; the user, 2026-12-01:
-"Are we postponing having regex-functionality? grep has -E.")</p>
+<p>regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are
+we postponing having regex-functionality? grep has -E.")</p>
 <p>The startup module has the regular expressions of the spec:
 <code>regex(s)</code> and the literal <code>re"…"</code>,
-<code>match(r, s)</code>, <code>matchall(r, s)</code>,
-<code>subst(r, s, t)</code> and <code>split(r, s)</code>, RE2's syntax
-and semantics on a str by grapheme clusters, on bytes by bytes; this
-module gives their bare spellings, each another way of writing its core
-name, as <code>bare_003</code> does.</p>
+<code>match(r, s)</code>, <code>matchall(r, s)</code> and
+<code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
+grapheme clusters, on bytes by bytes; this module gives their bare
+spellings, each another way of writing its core name, as
+<code>bare_003</code> does. A split by a regex is no function of its own
+(queue 173, 2026-12-02): <code>str.split(s, r)</code>,
+<code>s._split(r)</code>, the pieces and each match's groups between
+them.</p>
 <p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
 <code>._match(re"a", "a")</code> names it for sure, and a program may
-still bind one of the names itself: <code>my(split(s)= s)</code>.</p>
+still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
 <ul>
 <li>regex(s) → ._regex(s)</li>
 <li>match(r, s) → ._match(r, s)</li>
 <li>matchall(r, s) → ._matchall(r, s)</li>
 <li>subst(r, s, t) → ._subst(r, s, t)</li>
-<li>split(r, s) → ._split(r, s)</li>
 </ul>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
@@ -1008,19 +1066,21 @@ id="optsargs-spec-operands1-program"><code>opts(args, spec, @operands[...1])</co
 <p>the options in args by spec, a record of options by their long names,
 each [short: "n", type: uint(), default: 10]; short: and default: may be
 left out, type: is a type as a value (queue 158), str() (when left out),
-uint(), sint() or bool(); one without default: is required, a bool() one
-takes no value and is False when not given. The value: spec's names with
-their values, and args: the operands. Written -n V, -nV, --name V,
---name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w
-(queue 166); "--" ends the options, and so does the first operand ("-"
-is one). operands: the names of the operands the program takes, NAME
-one, NAME? one or none, NAME... any number, NAME+... one or more (queue
-166), in that order; none when left out; args: gives them as one list. A
-wrong argument (an unknown option, one given twice, one without its
-value, a value not of its type, a valued one in a bundle, a required one
-missing, an operand too many or too few): on standard error the
-program's name and what is wrong, then the usage line (opts.usage), and
-the program ends with status 2 (queue 155)</p>
+uint(), sint() or bool(), or a native type, s8() to u128(), not in the
+core yet (queue 177): a value given for it is that error; one without
+default: is required, a bool() one takes no value and is False when not
+given. The value: spec's names with their values, and args: the
+operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or
+--name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the
+options, and so does the first operand ("-" is one). operands: the names
+of the operands the program takes, NAME one, NAME? one or none, NAME...
+any number, NAME+... one or more (queue 166), in that order; none when
+left out; args: gives them as one list. A wrong argument (an unknown
+option, one given twice, one without its value, a value not of its type,
+a valued one in a bundle, a required one missing, an operand too many or
+too few): on standard error the program's name and what is wrong, then
+the usage line (opts.usage), and the program ends with status 2 (queue
+155)</p>
 <pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])
 &gt; [n:5,args:[&quot;x&quot;]]
 ? opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])
@@ -1154,12 +1214,6 @@ href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
 href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
-<p><a id="split"></a></p>
-<h3 id="splitr-s-text"><code>split(r, s)</code> (text)</h3>
-<p>the pieces of s between the matches of the regex r; an empty match at
-the start or at the end gives no empty piece there</p>
-<pre><code>? split(re&quot;,\s*&quot;, &quot;a, b,c&quot;)
-&gt; [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></pre>
 <p><a id="subst"></a></p>
 <h3 id="substr-s-t-count-oo-text"><code>subst(r, s, t, count= oo)</code>
 (text)</h3>
@@ -1876,6 +1930,16 @@ an element in a state is that element's alone: an oo is written oo
 <p>__CORE__.texts with an element in a bad state of a list in v written
 as its state in place (R3 [U])</p>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
+<p><a id="__CORE__.to_substrings"></a></p>
+<h3
+id="__core__to_substringss-sep"><code>__CORE__.to_substrings(s, sep)</code></h3>
+<p>str.to_substrings(s, sep) where the compiler does not know sep to be
+a str or a length (queue 173, 2026-12-02): with a regex, the pieces
+between its matches and each match's groups between them, a group that
+took no part missing; an empty match at the start or at the end gives no
+empty piece there (Go's rule)</p>
+<pre><code>? str.to_substrings(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)
+&gt; [&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></pre>
 <p><a id="__CORE__.total"></a></p>
 <h3
 id="__core__totalname-g-a-l-f"><code>__CORE__.total(name, g, a, L, f)</code></h3>

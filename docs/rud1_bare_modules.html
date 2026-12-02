@@ -199,17 +199,38 @@ every other document is written with them; a program skips one with
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-the-declaration-and-the-programs-end-a981"><code>bare_000</code>:
-the declaration and the program's end (A98.1)</h2>
-<p>The core has <code>__CORE__.my(…)</code>, with its chain
-(<code>__CORE__.my.mut(…)</code>, <code>__CORE__.my.sint(…)</code>, …),
-and <code>__CORE__.exit(n)</code>; this module gives their short
-spellings, <code>my(…)</code> and <code>exit(n)</code>. <code>my</code>
-stays a reserved word, one fixed meaning.</p>
+id="bare_000-the-declaration-the-programs-end-use-and-embed-the-types-a981-queue-175-177"><code>bare_000</code>:
+the declaration, the program's end, use and embed, the types (A98.1;
+queue 175, 177)</h2>
+<p>The core has <code>._my(…)</code>, with its chain
+(<code>._my.mut(…)</code>, <code>._my.sint(…)</code>, …), also written
+<code>__CORE__.my(…)</code>, and <code>._exit(n)</code>, also written
+<code>__CORE__.exit(n)</code>; this module gives their short spellings,
+<code>my(…)</code> and <code>exit(n)</code>. <code>my</code> stays a
+reserved word, one fixed meaning.</p>
+<p>The core keeps no bare name (the user, 2026-12-02: "Even use can be
+created (early) in bare_000, etc. Yes, get rid of anything feasible."):
+this module gives early, so that modules can still be loaded,
+<code>use(…)</code> and <code>embed(…)</code> (with
+<code>embed.dir(…)</code>), the core's <code>._use(…)</code> and
+<code>._embed(…)</code>; and the types with their name spaces (the user,
+2026-12-02: "All types can probably live under ._types. Then all
+base-type-bare-names probably also get set up in bare_000."):
+<code>str(x)</code> is <code>._types.str(x)</code>, <code>str()</code>
+the type, <code>str.to_uppercase(s)</code> is
+<code>._types.str.to_uppercase(s)</code>, the same for
+<code>bool</code>, <code>bytes</code>, <code>sint</code>,
+<code>uint</code>, <code>srat</code>, <code>urat</code>,
+<code>list</code>, <code>f64</code>, the short names <code>int</code>,
+<code>nat</code>, <code>rat</code>, and the native types <code>s8</code>
+to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177,
+none built yet); <code>decimal(x, d)</code> and
+<code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code> and
+<code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
-<code>__CORE__.my.words(mut= False)</code> forbids a word of a binding
+<code>._my.words(mut= False)</code> forbids a word of a binding
 (<code>mut</code>, <code>once</code>, <code>alias</code>), the error
 "'.mut' is forbidden in this scope"; <code>mut= False</code> forbids
 <code>.once</code> too, a <code>.once</code> being a change, so a scope
@@ -222,7 +243,10 @@ rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
 <p>Skipped, <code>my(x= 1)</code> gives "undeclared 'my'",
-<code>exit(1)</code> "undeclared 'exit'".</p>
+<code>exit(1)</code> "undeclared 'exit'", <code>use("csv")</code>
+"undeclared 'use'", <code>str(1)</code> "undeclared 'str'";
+<code>._my(x= 1)</code>, <code>._use("csv")</code> and
+<code>._types.str(1)</code> name them for sure.</p>
 <table>
 <thead>
 <tr>
@@ -233,19 +257,54 @@ to a site's style check outside the compiler,
 <tbody>
 <tr>
 <td><code>my(x= 1)</code></td>
-<td><code>__CORE__.my(x= 1)</code></td>
+<td><code>._my(x= 1)</code></td>
 </tr>
 <tr>
 <td><code>my.mut(i= 0)</code></td>
-<td><code>__CORE__.my.mut(i= 0)</code></td>
+<td><code>._my.mut(i= 0)</code></td>
 </tr>
 <tr>
 <td><code>my(.alias up= str.to_uppercase)</code></td>
-<td><code>__CORE__.my(.alias up= str.to_uppercase)</code></td>
+<td><code>._my(.alias up= ._types.str.to_uppercase)</code></td>
 </tr>
 <tr>
 <td><code>exit(n)</code></td>
-<td><code>__CORE__.exit(n)</code></td>
+<td><code>._exit(n)</code></td>
+</tr>
+<tr>
+<td><code>use("csv")</code></td>
+<td><code>._use("csv")</code></td>
+</tr>
+<tr>
+<td><code>embed("data.txt")</code></td>
+<td><code>._embed("data.txt")</code></td>
+</tr>
+<tr>
+<td><code>embed.dir("data")</code></td>
+<td><code>._embed.dir("data")</code></td>
+</tr>
+<tr>
+<td><code>str(x)</code></td>
+<td><code>._types.str(x)</code> (the cast; str() the type, as bool,
+bytes, sint, uint, srat, urat, list, f64, int, nat, rat)</td>
+</tr>
+<tr>
+<td><code>str.to_uppercase(s)</code></td>
+<td><code>._types.str.to_uppercase(s)</code> (a type's name space, as
+uint.read(s), bytes.from_sint(L))</td>
+</tr>
+<tr>
+<td><code>s128()</code></td>
+<td><code>._types.s128()</code> (the native types s8, s16, s32, s64,
+s128, u8, u16, u32, u64, u128 (queue 177))</td>
+</tr>
+<tr>
+<td><code>decimal(x, d)</code></td>
+<td><code>._decimal(x, d)</code> (as decimal.read(s, d))</td>
+</tr>
+<tr>
+<td><code>contfrac(x)</code></td>
+<td><code>._contfrac(x)</code> (as contfrac.nearest(x))</td>
 </tr>
 </tbody>
 </table>
@@ -253,10 +312,10 @@ to a site's style check outside the compiler,
 id="bare_001-the-bare-io-on-the-standard-handles-a105"><code>bare_001</code>:
 the bare I/O on the standard handles (A105)</h2>
 <p>The core has the standard handles' methods only:
-<code>stdout._say(…)</code>, <code>stdout._print(…)</code>,
-<code>stdout._write(s)</code>, <code>stdin._read()</code>,
-<code>stdin._read_line()</code>, and <code>stdout._flush()</code>,
-<code>stdout._buffer(m)</code>; this module gives the bare spellings,
+<code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
+<code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
+<code>._stdin._read_line()</code>, and <code>._stdout._flush()</code>,
+<code>._stdout._buffer(m)</code>; this module gives the bare spellings,
 each another way of writing its method. Inside a DEBUG block
 <code>say</code> and <code>print</code> are the debug handle's
 (A76.2).</p>
@@ -266,9 +325,15 @@ each another way of writing its method. Inside a DEBUG block
 <code>._say(…)</code> this module's <code>say</code> even where a
 program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 '._say'".</p>
-<p>Skipped, <code>say(1)</code> gives "undeclared 'say'"; a program may
-still bind one of the names itself:
-<code>my(say(@v)= stdout._say("&gt; ", @v))</code>.</p>
+<p>The standard handles themselves, <code>stdin</code>,
+<code>stdout</code>, <code>stderr</code>, are this module's too (queue
+175, the user, 2026-12-02), the core's <code>._stdin</code>,
+<code>._stdout</code>, <code>._stderr</code>.</p>
+<p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
+<code>stdout._say(1)</code> "undeclared 'stdout'";
+<code>._stdout._say(1)</code> names it for sure, and a program may still
+bind one of the names itself:
+<code>my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <table>
 <thead>
 <tr>
@@ -279,23 +344,27 @@ still bind one of the names itself:
 <tbody>
 <tr>
 <td><code>say(a, b)</code></td>
-<td><code>stdout._say(a, b)</code></td>
+<td><code>._stdout._say(a, b)</code></td>
 </tr>
 <tr>
 <td><code>print(a, b)</code></td>
-<td><code>stdout._print(a, b)</code></td>
+<td><code>._stdout._print(a, b)</code></td>
 </tr>
 <tr>
 <td><code>write(s)</code></td>
-<td><code>stdout._write(s)</code></td>
+<td><code>._stdout._write(s)</code></td>
 </tr>
 <tr>
 <td><code>read()</code></td>
-<td><code>stdin._read()</code></td>
+<td><code>._stdin._read()</code></td>
 </tr>
 <tr>
 <td><code>read_line()</code></td>
-<td><code>stdin._read_line()</code></td>
+<td><code>._stdin._read_line()</code></td>
+</tr>
+<tr>
+<td><code>stdout</code></td>
+<td><code>._stdout</code> (the standard handles, as stdin, stderr)</td>
 </tr>
 </tbody>
 </table>
@@ -307,8 +376,9 @@ A105)</h2>
 spellings, each another way of writing its method, read by the compiler
 with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
-<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'"; a program
-may still bind one of the names itself:
+<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
+<code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
+of the names itself:
 <code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <table>
 <thead>
@@ -378,6 +448,19 @@ fold)</td>
 <td><code>is_missing(p)</code></td>
 <td><code>p._is_missing()</code> (p a parameter with a default)</td>
 </tr>
+<tr>
+<td><code>defer(e)</code></td>
+<td><code>._defer(e)</code> (the jumps and the block's end (queue 175,
+the user, 2026-12-02), the core's)</td>
+</tr>
+<tr>
+<td><code>leave(v)</code></td>
+<td><code>._leave(v)</code></td>
+</tr>
+<tr>
+<td><code>next()</code></td>
+<td><code>._next()</code></td>
+</tr>
 </tbody>
 </table>
 <h2
@@ -438,14 +521,6 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._dbg(x)</code></td>
 </tr>
 <tr>
-<td><code>bool(x)</code></td>
-<td><code>._bool(x)</code></td>
-</tr>
-<tr>
-<td><code>bytes(x)</code></td>
-<td><code>._bytes(x)</code></td>
-</tr>
-<tr>
 <td><code>error(x)</code></td>
 <td><code>._error(x)</code></td>
 </tr>
@@ -494,10 +569,6 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._repeat(x)</code></td>
 </tr>
 <tr>
-<td><code>sint(x)</code></td>
-<td><code>._sint(x)</code></td>
-</tr>
-<tr>
 <td><code>sqrt(x)</code></td>
 <td><code>._sqrt(x)</code></td>
 </tr>
@@ -510,24 +581,8 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._log(x)</code></td>
 </tr>
 <tr>
-<td><code>contfrac(x)</code></td>
-<td><code>._contfrac(x)</code></td>
-</tr>
-<tr>
-<td><code>srat(x)</code></td>
-<td><code>._srat(x)</code></td>
-</tr>
-<tr>
-<td><code>str(x)</code></td>
-<td><code>._str(x)</code></td>
-</tr>
-<tr>
 <td><code>named(x)</code></td>
 <td><code>._named(x)</code></td>
-</tr>
-<tr>
-<td><code>decimal(x)</code></td>
-<td><code>._decimal(x)</code></td>
 </tr>
 <tr>
 <td><code>template(x)</code></td>
@@ -542,16 +597,8 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>._today(x)</code></td>
 </tr>
 <tr>
-<td><code>uint(x)</code></td>
-<td><code>._uint(x)</code></td>
-</tr>
-<tr>
 <td><code>unpack(x)</code></td>
 <td><code>._unpack(x)</code></td>
-</tr>
-<tr>
-<td><code>urat(x)</code></td>
-<td><code>._urat(x)</code></td>
 </tr>
 <tr>
 <td><code>task(x)</code></td>
@@ -743,6 +790,62 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <td><code>truncate(x)</code></td>
 <td><code>._truncate(x)</code></td>
 </tr>
+<tr>
+<td><code>round.half_to_even(x)</code></td>
+<td><code>._round.half_to_even(x)</code> (round's name space, as the
+other round.half_…)</td>
+</tr>
+<tr>
+<td><code>mark(x)</code></td>
+<td><code>._mark(x)</code> (the marks, field, unset, oo and the name
+spaces env, fs, process (queue 175, the user, 2026-12-02), the
+core's)</td>
+</tr>
+<tr>
+<td><code>mark_once(x)</code></td>
+<td><code>._mark_once(x)</code></td>
+</tr>
+<tr>
+<td><code>mark_once_if(c, x)</code></td>
+<td><code>._mark_once_if(c, x)</code></td>
+</tr>
+<tr>
+<td><code>field(r, k)</code></td>
+<td><code>._field(r, k)</code></td>
+</tr>
+<tr>
+<td><code>unset(x)</code></td>
+<td><code>._unset(x)</code></td>
+</tr>
+<tr>
+<td><code>oo</code></td>
+<td><code>._oo</code></td>
+</tr>
+<tr>
+<td><code>Pi</code></td>
+<td><code>._Pi</code> (as oo, the constants Pi and Euler (no name binds
+them) and the state null, written ∅ too (decision 710), the core's)</td>
+</tr>
+<tr>
+<td><code>Euler</code></td>
+<td><code>._Euler</code></td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td><code>._null</code></td>
+</tr>
+<tr>
+<td><code>env.get(k)</code></td>
+<td><code>._env.get(k)</code> (as env.names())</td>
+</tr>
+<tr>
+<td><code>fs.read(p)</code></td>
+<td><code>._fs.read(p)</code> (as the other fs. functions)</td>
+</tr>
+<tr>
+<td><code>process.start_time()</code></td>
+<td><code>._process.start_time()</code></td>
+</tr>
 </tbody>
 </table>
 <h2
@@ -788,22 +891,29 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <td><code>opts(a, s, o)</code></td>
 <td><code>._opts(a, s, o)</code></td>
 </tr>
+<tr>
+<td><code>opts.usage(s, o)</code></td>
+<td><code>._opts.usage(s, o)</code> (opts' name space (queue 175))</td>
+</tr>
 </tbody>
 </table>
 <h2
-id="bare_005-regex-match-matchall-subst-and-split-afw-a-the-user-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
-regex, match, matchall, subst and split (AFW A; the user, 2026-12-01:
-"Are we postponing having regex-functionality? grep has -E.")</h2>
+id="bare_005-regex-match-matchall-and-subst-afw-a-the-user-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
+regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we
+postponing having regex-functionality? grep has -E.")</h2>
 <p>The startup module has the regular expressions of the spec:
 <code>regex(s)</code> and the literal <code>re"…"</code>,
-<code>match(r, s)</code>, <code>matchall(r, s)</code>,
-<code>subst(r, s, t)</code> and <code>split(r, s)</code>, RE2's syntax
-and semantics on a str by grapheme clusters, on bytes by bytes; this
-module gives their bare spellings, each another way of writing its core
-name, as <code>bare_003</code> does.</p>
+<code>match(r, s)</code>, <code>matchall(r, s)</code> and
+<code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
+grapheme clusters, on bytes by bytes; this module gives their bare
+spellings, each another way of writing its core name, as
+<code>bare_003</code> does. A split by a regex is no function of its own
+(queue 173, 2026-12-02): <code>str.split(s, r)</code>,
+<code>s._split(r)</code>, the pieces and each match's groups between
+them.</p>
 <p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
 <code>._match(re"a", "a")</code> names it for sure, and a program may
-still bind one of the names itself: <code>my(split(s)= s)</code>.</p>
+still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
 <table>
 <thead>
 <tr>
@@ -827,10 +937,6 @@ still bind one of the names itself: <code>my(split(s)= s)</code>.</p>
 <tr>
 <td><code>subst(r, s, t)</code></td>
 <td><code>._subst(r, s, t)</code></td>
-</tr>
-<tr>
-<td><code>split(r, s)</code></td>
-<td><code>._split(r, s)</code></td>
 </tr>
 </tbody>
 </table>
