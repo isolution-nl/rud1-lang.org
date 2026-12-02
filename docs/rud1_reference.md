@@ -656,7 +656,9 @@ the code of an unsigned conversion, or undef
 <a id="format.fmt_exact"></a>
 ### `format.fmt_exact(x)` (format)
 
-a float as the exact rational it is (A21.6); another number as is
+a float with a decimal text as the exact rational it is (A21.6); another number, a
+
+surd among them, as is (item 176, 2026-12-02)
 
 <a id="format.fmt_exp10"></a>
 ### `format.fmt_exp10(a)` (format)
