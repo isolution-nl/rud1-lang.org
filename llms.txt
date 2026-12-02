@@ -1,0 +1,490 @@
+# rud1
+
+> rud1 (files `.rud`) is a mostly functional programming language for scripts and filters: exact
+> numbers (whole numbers of any size, fractions, roots as `sqrt(2)`), strings counted in grapheme
+> clusters, lists, records, regular expressions (RE2), CSV, binary templates and child-processes.
+> A run is a dry run unless asked otherwise: what would change the outside (writing a file,
+> starting a child-process) is reported and held, not done. The compiler refuses much that other
+> languages let pass (an unread variable, a condition known when compiled, a value that goes
+> nowhere, a lossy conversion), each with a message that says what to write instead. Two
+> runtimes run the same language: `rud1` (Lean 4, the reference) and `trud1` (C++); the commands
+> below say `rud1`, and every example here is checked with `trud1`. Site: https://rud1-lang.org.
+
+## Running a program
+
+- `rud1 FILE ARG...` runs a file, `rud1 -e 'SOURCE'` a program given as text; `rud1` alone is the
+  REPL (`? ` the prompt). `-c` only compiles: every compile error, nothing run. `-e` writes the
+  program's value when it does not end with `;`.
+- A file may start with `#!/usr/bin/env rud1` (or `trud1`) and be run as an executable.
+- The three run modes. A dry run is the default: reads, the clock and the waits are real; each
+  effect that changes the outside (writing, removing or renaming a file, an open for writing,
+  starting a child-process, the network) is not done but reported on standard error as
+  `didn't execute … [dry_run.held]`, and gives what it would have given. `-w0` is a real run that
+  changes nothing outside: such an effect is a compile error where the compiler sees it, else a
+  run error; a harness may allow `-w0` without asking, since such a run only reads. `-w` (`-w1`)
+  carries the effects out.
+
+```sh
+$ rud1 -e 'fs.write("o.txt", "hi\n");'; ls
+didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry_run.held]
+$ rud1 -w0 -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
+1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -w0 is a read-only run, -w allows it
+status 1
+$ rud1 -w -e 'fs.write("o.txt", "hi\n");'; cat o.txt
+hi
+```
+
+- Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable, `n+= 1`; `~` joins
+  strings, `#x` is a length; `[1, 2, 3]` a list, `[a: 1, b: 2]` a record (`r.a`), `[:]` an empty
+  map; `(x) -> x + 1` a lambda, `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the
+  last; `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
+  `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`; most bare
+  names below are another way of writing one.
+
+## Bare names by module
+
+The names a program has without declaring them, from the modules `bare_000` to `bare_005` that
+every run loads; each row is a form and the core's form it is another way of writing.
+
+### bare_000: the declaration, the program's end, use and embed, the types (A98.1; queue 175, 177)
+
+- `my(x= 1)` (the core's `._my(x= 1)`): binds a name once, as a value: my(a= 1, b= 2) binds two; my(f(x)= …) a function
+  e.g. `my(x= 2); x * 3` is `6`
+- `my.mut(i= 0)` (the core's `._my.mut(i= 0)`): binds a variable, which may be assigned (i= 5, i+= 1, s~= "x", L~= [v])
+  e.g. `my.mut(i= 0); i+= 5; i` is `5`
+- `my(.alias up= str.to_uppercase)` (the core's `._my(.alias up= ._types.str.to_uppercase)`): another name for a function, called as the function itself
+  e.g. `my(.alias up= str.to_uppercase); up("abc")` is `"ABC"`
+- `exit(n)` (the core's `._exit(n)`): ends the program with the status n (after its defers)
+  (the run ends: see Exit statuses below)
+- `use("csv")` (the core's `._use("csv")`): loads a module of the library or of the program's own folder; its names under its own name
+  e.g. `use("csv"); csv.number("-1.5")` is `[-3/2]`
+- `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
+  (it reads a file beside the program)
+- `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
+  (it reads a folder beside the program)
+- `str(x)` (the core's `._types.str(x)`): the text of a value (the cast); str() the type
+  e.g. `str(3/4) ~ "!"` is `"3/4!"`
+- `str.to_uppercase(s)` (the core's `._types.str.to_uppercase(s)`): a str function by its type's name space; Unicode's full case mapping
+  e.g. `str.to_uppercase("straße")` is `"STRASSE"`
+- `s128()` (the core's `._types.s128()`): a native type (s8 to s128, u8 to u128), as a value
+  e.g. `s128()` is `s128()`
+- `decimal(x, d)` (the core's `._decimal(x, d)`): the exact decimal text of x / 10^d, d places at least
+  e.g. `decimal(1200, 2)` is `"12.00"`
+- `contfrac(x)` (the core's `._contfrac(x)`): the regular continued fraction of x
+  (trud1 refuses it: not in the core)
+
+### bare_001: the bare I/O on the standard handles (A105)
+
+- `say(a, b)` (the core's `._stdout._say(a, b)`): writes its arguments' texts and a line end to standard output; its value is its last argument
+  e.g. `say("a", "b")` is `"b"`
+- `print(a, b)` (the core's `._stdout._print(a, b)`): writes its arguments' texts to standard output, no line end; its value is its last argument
+  e.g. `print("a", "b")` is `"b"`
+- `write(s)` (the core's `._stdout._write(s)`): writes the str s as it is to standard output; its value is the count of bytes
+  e.g. `write("no line end")` is `11`
+- `read()` (the core's `._stdin._read()`): the rest of standard input as a str
+  (it reads standard input: see the idioms)
+- `read_line()` (the core's `._stdin._read_line()`): the next line of standard input, its line end kept; undef at the end
+  (it reads standard input: see the idioms)
+- `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
+  e.g. `stderr._say("to standard error")` is `"to standard error"`
+
+### bare_002: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
+
+- `if(c, a, b)` (the core's `c._if(a, b)`): a when c is True, else b (only the one taken is evaluated)
+  e.g. `my(big(n)= if(n > 9, "big", "small")); big(12)` is `"big"`
+- `if(c1, a, c2, b, e)` (the core's `c1._if(a, c2, b, e)`): flat: a when c1, else b when c2, else e
+  e.g. `my(sgn(n)= if(n < 0, "neg", n == 0, "zero", "pos")); sgn(-2)` is `"neg"`
+- `while(c, s)` (the core's `{c}._while(s)`): runs s as long as c is True
+  e.g. `my.mut(i= 1); while(i < 100, i*= 2); i` is `128`
+- `until(c, s)` (the core's `{c}._until(s)`): runs s until c is True
+  e.g. `my.mut(i= 1); until(i > 100, i*= 3); i` is `243`
+- `for(x <- L, s)` (the core's `L._for((x) -> s)`): runs s for each element x of L
+  e.g. `my.mut(s= 0); for(x <- [1, 2, 3], s+= x); s` is `6`
+- `for(i= a, b, s)` (the core's `[a .. b]._for((i) -> s)`): runs s for i from a to b
+  e.g. `my.mut(s= 0); for(i= 1, 4, s+= i); s` is `10`
+- `and(a, b, c)` (the core's `a._and(b, c)`): True when all are True, stopping at the first that is not
+  e.g. `and(1 < 2, 2 < 3)` is `True`
+- `or(a, b, c)` (the core's `a._or(b, c)`): True when one is True, stopping at the first that is
+  e.g. `or(1 > 2, 2 < 3)` is `True`
+- `not(a)` (the core's `a._not()`): the other bool
+  e.g. `not(1 > 2)` is `True`
+- `xor(a, b)` (the core's `a._xor(b)`): True when exactly one is True
+  e.g. `xor(True, False)` is `True`
+- `guard(x, h)` (the core's `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
+  e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
+- `is_defined(x)` (the core's `x._is_defined()`): whether x is a value (not undef)
+  e.g. `is_defined(match(re"x", "abc"))` is `False`
+- `is_assigned(x)` (the core's `x._is_assigned()`): whether the variable x has been given a value
+  e.g. `my.mut(x); is_assigned(x)` is `False`
+- `is_missing(p)` (the core's `p._is_missing()`): whether the parameter p was left out by the caller
+  e.g. `my(f(!a, b= 1)= is_missing(b)); f(1)` is `True`
+- `defer(e)` (the core's `._defer(e)`): runs e when the block ends; for now written ._defer(e) (the bare spelling is refused, [say.bare])
+  e.g. `my(f()= { ._defer(say("bye")); say("hi"); 1 }); f()` is `1`
+- `leave(v)` (the core's `._leave(v)`): leaves the loop, its value v; for now written ._leave(), ._leave(, v) (the bare spelling is refused, [say.bare])
+  e.g. `for(x <- [1, 2, 3, 4], if(x > 2, ._leave(, x)))` is `3`
+- `next()` (the core's `._next()`): goes on with the loop's next round; for now written ._next() (the bare spelling is refused, [say.bare])
+  e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, ._next()); s+= x }); s` is `8`
+
+### bare_003: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
+
+- `abs(x)` (the core's `._abs(x)`): the absolute value
+  e.g. `abs(-7/2)` is `7/2`
+- `panic(x)` (the core's `._panic(x)`): reports x on standard error at the level panic and ends the run
+  (it ends the run)
+- `alert(x)` (the core's `._alert(x)`): reports x on standard error at the level alert (a time, the level, the place, the text); its value x
+  e.g. `alert("disk low")` is `"disk low"`
+- `abort(x)` (the core's `._abort(x)`): reports x at the level abort and ends the run
+  (it ends the run)
+- `err(x)` (the core's `._err(x)`): reports x at the level err; its value x
+  e.g. `err("x")` is `"x"`
+- `warn(x)` (the core's `._warn(x)`): reports x at the level warn; its value x
+  e.g. `warn("careful")` is `"careful"`
+- `notice(x)` (the core's `._notice(x)`): reports x at the level notice; its value x
+  e.g. `notice("starting")` is `"starting"`
+- `info(x)` (the core's `._info(x)`): reports x at the level info; its value x
+  e.g. `info("note")` is `"note"`
+- `dbg(x)` (the core's `._dbg(x)`): reports x at the level dbg (shown when debugging is asked); its value x
+  e.g. `dbg(42)` is `42`
+- `error(x)` (the core's `._error(x)`): an error with the message x, which a guard catches
+  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0aa3b3]"`
+- `errorf(x)` (the core's `._errorf(x)`): an error with a message by a format, as str._printf
+  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0176ad]"`
+- `len(x)` (the core's `._len(x)`): the length, as #x: a str's in grapheme clusters
+  e.g. `len("née")` is `3`
+- `names(x)` (the core's `._names(x)`): the names of a record's fields
+  e.g. `names([a: 1, b: 2])` is `["a","b"]`
+- `violation(x)` (the core's `._violation(x)`): ends the run at once with status 70, the name reported; no guard sees it
+  (it ends the run)
+- `now(x)` (the core's `._now(x)`): the time now, a str
+  e.g. `#now() > 0` is `True`
+- `pack(x)` (the core's `._pack(x)`): the bytes a template t{…} writes of a value
+  e.g. `pack(t{n:$uint "," m:$uint}, [n: 12, m: 34])` is `b"12,34"`
+- `open(x)` (the core's `._open(x)`): a file opened for reading (a handle); an error when it is not there
+  e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
+- `spawn(x)` (the core's `._spawn(x)`): the core's ._spawn; a child-process is started by task([system: [path, arg, …]])
+  (not shown here: see the idioms)
+- `signal(x)` (the core's `._signal(x)`): the signals by name, as numbers
+  e.g. `signal.term` is `15`
+- `near(x)` (the core's `._near(x)`): whether abs(x - y) < eps, as near(x, y, eps)
+  (trud1 refuses it: not in the core)
+- `repeat(x)` (the core's `._repeat(x)`): s repeated k times, as s ~* k
+  e.g. `repeat("ab", 3)` is `"ababab"`
+- `sqrt(x)` (the core's `._sqrt(x)`): the exact square root: a rational where it is one, else a surd as sqrt(2)
+  e.g. `sqrt(16/9)` is `4/3`
+- `exp(x)` (the core's `._exp(x)`): the exponential, an exact lazy real; exp(1) is e
+  e.g. `exp(0) + 1` is `2`
+- `log(x)` (the core's `._log(x)`): the natural logarithm, an exact lazy real
+  e.g. `log(1)` is `0`
+- `named(x)` (the core's `._named(x)`): the fields of a record that have a name
+  e.g. `named([a: 1, 2, b: 3])` is `[a:1,b:3]`
+- `template(x)` (the core's `._template(x)`): a binary template of its text, as t{…} is one when compiled
+  e.g. `template("n:$uint")` is `t{n:$uint}`
+- `time(x)` (the core's `._time(x)`): seconds since the Unix epoch
+  e.g. `time() > 1700000000` is `True`
+- `today(x)` (the core's `._today(x)`): today's date
+  e.g. `#str(today()) == 10` is `True`
+- `unpack(x)` (the core's `._unpack(x)`): the value a template t{…} reads of bytes
+  e.g. `unpack(t{n:$uint "," s:$uint}, b"12,34")` is `[n:12,b",",s:34]`
+- `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a child-process [system: [path, arg, …]]
+  e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
+- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily (gp's apply; generation 68, ZN)
+  e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
+- `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
+  e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
+- `binand(x)` (the core's `._binand(x)`): the bits of a and b both set; a negative number as in two's complement
+  e.g. `binand(12, 10)` is `8`
+- `binnot(x)` (the core's `._binnot(x)`): every bit flipped, two's complement
+  e.g. `binnot(5)` is `-6`
+- `binor(x)` (the core's `._binor(x)`): the bits of a or b set
+  e.g. `binor(12, 10)` is `14`
+- `binxor(x)` (the core's `._binxor(x)`): the bits set in one of a and b
+  e.g. `binxor(12, 10)` is `6`
+- `bitand(x)` (the core's `._bitand(x)`): the same as binand (gp's name)
+  e.g. `bitand(12, 10)` is `8`
+- `bitclear(x)` (the core's `._bitclear(x)`): x with bit n off; binxor, for no number of all but one bit (A03)
+  e.g. `bitclear(15, 1)` is `13`
+- `bitflip(x)` (the core's `._bitflip(x)`): x with bit n the other way
+  e.g. `bitflip(8, 0)` is `9`
+- `bitneg(x)` (the core's `._bitneg(x)`): every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
+  e.g. `bitneg(5, 4)` is `10`
+- `bitnegimply(x)` (the core's `._bitnegimply(x)`): the bits of x not in y
+  e.g. `bitnegimply(12, 10)` is `4`
+- `bitor(x)` (the core's `._bitor(x)`): the same as binor (gp's name)
+  e.g. `bitor(12, 10)` is `14`
+- `bitset(x)` (the core's `._bitset(x)`): x with bit n on
+  e.g. `bitset(8, 1)` is `10`
+- `bittest(x)` (the core's `._bittest(x)`): whether bit n of x is on
+  e.g. `[bittest(5, 0), bittest(5, 1)]` is `[True,False]`
+- `bitxor(x)` (the core's `._bitxor(x)`): the same as binxor (gp's name)
+  e.g. `bitxor(12, 10)` is `6`
+- `call(f, L)` (the core's `L._call(f)`): f with the elements of L as its arguments, f(@L)
+  e.g. `call(max, [2, 9])` is `9`
+- `ceil(x)` (the core's `._ceil(x)`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
+  e.g. `ceil(-1/2)` is `0`
+- `cmp(x)` (the core's `._cmp(x)`): -1, 0 or 1 by the universal order, 0 exactly when a === b (A103)
+  e.g. `cmp(1, "a")` is `-1`
+- `col(x)` (the core's `._col(x)`): the column of v: a list of one-element rows (spec §7)
+  e.g. `my(v= [1, 2]); col(v)` is `[[1],[2]]`
+- `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
+  e.g. `my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)` is `b"31/2026"`
+- `currency(x)` (the core's `._currency(x)`): a currency: its decimals as data
+  (see currency_read and currency_text)
+- `currency_read(x)` (the core's `._currency_read(x)`): the currency value of the text s, with that many decimals
+  e.g. `currency_read("12.50", 2)` is `[amount:1250,decimals:2]`
+- `currency_text(x)` (the core's `._currency_text(x)`): the text of a currency value: its amount with its decimals
+  e.g. `my(c= currency_read("12.50", 2)); currency_text(c)` is `"12.50"`
+- `dict(x)` (the core's `._dict(x)`): a [:: …] as a dict, a key with one value each
+  (trud1 refuses it: not in the core (multidict))
+- `dot(x)` (the core's `._dot(x)`): the sum of the products of the elements of v and w at each place
+  e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
+- `exit_status(x)` (the core's `._exit_status(x)`): the status of the exit under way, in a defer; undef while none
+  (it is read while the run ends)
+- `floor(x)` (the core's `._floor(x)`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
+  e.g. `floor(-1/2)` is `-1`
+- `fold(f, a, L)` (the core's `L._fold(f, a)`): fold(f, L) of an empty list: undef
+  e.g. `my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)` is `10`
+- `max(x)` (the core's `._max(x)`): the greatest of the arguments, or of the elements of a single list, all of one kind
+  e.g. `max(3, 7, 5)` is `7`
+- `min(x)` (the core's `._min(x)`): the least of the arguments, or of the elements of a single list, all of one kind
+  e.g. `min([3, 7, 5])` is `3`
+- `parapply(f, L)` (the core's `L._parapply(f)`): f of each element of L, forced in parallel (gp's parapply; A19)
+  e.g. `my(L= [1, 2]); parapply((x) -> x + 1, L)` is `[2,3]`
+- `parselect(p, L)` (the core's `L._parselect(p)`): the elements x of L with f(x), f in parallel
+  e.g. `my(L= [1, 2, 3]); parselect((x) -> x > 1, L)` is `[2,3]`
+- `parsum(x)` (the core's `._parsum(x)`): the sum, the terms forced in parallel
+  e.g. `my(L= [1, 2, 3]); parsum(L)` is `6`
+- `parvector(x)` (the core's `._parvector(x)`): [f(1), .., f(n)], forced in parallel
+  e.g. `parvector(3, (i) -> i^2)` is `[1,4,9]`
+- `prod(x)` (the core's `._prod(x)`): the product of the elements of L, or of f[0] of each; 1 for none
+  e.g. `prod([1, 2, 3, 4])` is `24`
+- `round(x)` (the core's `._round(x)`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
+  e.g. `round(5/2)` is `2`
+- `scan(f, a, L)` (the core's `L._scan(f, a)`): the values a fold passes through, one per element of L
+  e.g. `scan((a, b) -> a + b, [1, 2, 3])` is `[1,3,6]`
+- `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily (gp's select; ZN)
+  e.g. `my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)` is `[2,4]`
+- `set(x)` (the core's `._set(x)`): L sorted by cmp, each element once
+  (trud1 refuses it: not in the core)
+- `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
+  e.g. `shift(5, 2)` is `20`
+- `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order
+  e.g. `sort([3, 1, 2])` is `[1,2,3]`
+- `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
+  e.g. `sum([1, 2, 3])` is `6`
+- `swap(x)` (the core's `._swap(x)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
+  e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
+- `t(x)` (the core's `._t(x)`): M._t() is M\, as transpose (A94.8)
+  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3],[2,4]]`
+- `transpose(x)` (the core's `._transpose(x)`): M\ by name (gp mattranspose)
+  e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3],[2,4]]`
+- `truncate(x)` (the core's `._truncate(x)`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
+  e.g. `truncate(-7/2)` is `-3`
+- `round.half_to_even(x)` (the core's `._round.half_to_even(x)`): round's name space: a half to the even one
+  e.g. `round.half_to_even(5/2)` is `2`
+- `mark(x)` (the core's `._mark(x)`): v itself, its mark written to -p.marks.fd when that is set
+  e.g. `mark([1, 2])` is `[1,2]`
+- `mark_once(x)` (the core's `._mark_once(x)`): a mark by a literal key, written once
+  (its value is only compared with 0)
+- `mark_once_if(c, x)` (the core's `._mark_once_if(c, x)`): mark_once when c is True
+  (its value is only compared with 0)
+- `field(r, k)` (the core's `._field(r, k)`): the field of the record r by the name k, a str
+  e.g. `field([a: 1, b: 2], "b")` is `2`
+- `unset(x)` (the core's `._unset(x)`): the state of no value
+  e.g. `my(x= unset()); is_defined(x)` is `False`
+- `oo` (the core's `._oo`): infinity, above every number
+  e.g. `oo > 10^100` is `True`
+- `Pi` (the core's `._Pi`): the constant π, exact
+  (trud1 refuses it: not in the core)
+- `Euler` (the core's `._Euler`): Euler's constant γ
+  (trud1 refuses it: not in the core)
+- `null` (the core's `._null`): the state null, written ∅ too
+  e.g. `is_defined(null)` is `False`
+- `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; undef when it is not set
+  e.g. `is_defined(env.get("HOME"))` is `True`
+- `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
+  e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
+- `process.start_time()` (the core's `._process.start_time()`): when the run started
+  e.g. `is_defined(process.start_time())` is `True`
+
+### bare_004: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+
+- `lines(h)` (the core's `._lines(h)`): the lines of the handle h, one per round of a for, read as the loop goes
+  (only in a for: see the idioms)
+- `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
+  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba",[]]`
+- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128(), not in the core yet (queue 177): a value given for it is that error; one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
+  e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
+- `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
+  e.g. `opts.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
+
+### bare_005: regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+
+- `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
+  e.g. `regex("[0-9]+")` is `re"[0-9]+"`
+- `match(r, s)` (the core's `._match(r, s)`): the leftmost match of the regex r in the str or bytes s: [whole, …], element 0 the whole match, then each group in order, a named one (`(?Pname…)`) by its name, False for a group that took no part; undef when there is none
+  e.g. `match(re"(\d+)-(\d+)", "on 2024-12")` is `["2024-12","2024","12"]`
+- `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
+  e.g. `matchall(re"a+", "caaba")` is `[["aa"],["a"]]`
+- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes
+  e.g. `subst(re"(\w+)@", "ann@ bob@", q"[\1]")` is `"[ann] [bob]"`
+
+## Idioms
+
+Read standard input line by line (each line keeps its line end; `str.chomp(l)` drops it):
+
+```sh
+$ printf 'one\ntwo\n' | rud1 -e 'for(line <- lines(stdin), write(str.to_uppercase(line))); 0;'
+ONE
+TWO
+```
+
+Split a string, by a separator or into words:
+
+```sh
+$ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.words("  two  words "));'
+["a","b","","c"]
+["two","words"]
+```
+
+A regular expression (RE2: no backreferences, linear time); `match` gives undef when there is
+none:
+
+```sh
+$ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1], " ", m[2]); say(subst(re"o+", "foo boo", "0"));'
+2024 12
+f0 b0
+```
+
+CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list of rows:
+
+```sh
+$ printf 'name,qty\npen,3\ncup,12\n' > stock.csv
+$ rud1 -w0 -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
+["pen","3"]
+```
+
+Sum a column (`csv.number` is the exact number of a field in a list, empty when the field is no
+number; `uint.read("12")` reads one whole number):
+
+```sh
+$ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
+$ rud1 -w0 -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+31/2
+```
+
+A child-process: its program by its full path, no shell; `out: "pipe"` to read its output,
+`._await()` its exit status (it needs `-w`; a dry run holds it and says what it assumed):
+
+```sh
+$ rud1 -w -e 'my(c= task([system: ["/bin/echo", "hi"], out: "pipe"])._run()); write(c.stdout._read()); say(c._await());'
+hi
+0
+$ rud1 -e 'say(task([system: ["/bin/echo", "hi"]])._run()._await());'
+didn't execute task([system: ["/bin/echo", "hi"]]) at 1:5 [dry_run.held]
+didn't execute await(task([system: ["/bin/echo", "hi"]])): gave status 0, no output at 1:5 [dry_run.held]
+0
+```
+
+Exit statuses: `exit(n)` ends the program with status n; an error that nothing guards is
+status 1, a wrong argument to `opts` status 2; `guard(x, (e) -> …)` catches an error, `e.text` its
+message:
+
+```sh
+$ rud1 -e 'exit(3);'; echo "status $?"
+status 3
+$ rud1 -e 'my(n= uint.read(._sys.args[0])); say(100 / n);' 0; echo "status $?"
+we exited <error("100 / 0: division by zero")> at 1:38
+  in say at 1:34
+status 1
+$ rud1 -e 'say(guard(uint.read("x"), (!e) -> "not a number"));'
+not a number
+```
+
+## Traps
+
+Each of these is a compile error (status 1, nothing run) or a warning, with the message shown.
+
+A variable is declared, `my.mut` when it changes; `my` binds once:
+
+```sh
+$ rud1 -e 'x = 1; say(x);'
+1:1 error assignment to undeclared 'x'
+$ rud1 -e 'my(x= 1); x+= 1; say(x);'
+1:11 error assignment to immutable 'x'
+```
+
+Strings join with `~`, never `+`; values of two kinds are not compared with `==`:
+
+```sh
+$ rud1 -e 'say("n = " + 1);'
+1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0a6fe6]
+$ rud1 -e 'say(1 == "1");'
+1:5 error '1 == "1"': a uint and a str are not compared ('===' tells whether two values are the same)
+```
+
+A number from text is `uint.read(s)` (or `sint.read`, `csv.number`); `int(s)` is the cast, the
+codes of the characters:
+
+```sh
+$ rud1 -e 'say(int("12")); say(uint.read("12") + 1);'
+[49,50]
+13
+```
+
+Everything bound is read (`!x` marks one unread on purpose), and every value goes somewhere:
+
+```sh
+$ rud1 -e 'my(a= 1, b= 2); say(a);'
+1:10 error 'b' is bound and never read
+$ rud1 -e 'my(L= [3, 1, 2]); L._sort(); say(L);'
+1:19 error 'L._sort()': its value goes nowhere (void context): write _= L._sort()
+```
+
+A lambda does not assign an outer variable; a `for` loop does:
+
+```sh
+$ rud1 -e 'my.mut(n= 0); [1, 2].apply((x) -> n+= x); say(n);'
+1:35 error closure assigns captured 'n'
+```
+
+A slice takes both its bounds; an index outside the list is an error, not undef:
+
+```sh
+$ rud1 -e 'my(L= [1, 2, 3]); say(L[1 ..]);'
+1:25 error a slice takes both its bounds (AAU): write L[1 .. -1]
+$ rud1 -e 'my(L= [1, 2]); say(L[5]);'
+1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0a6fe6]
+```
+
+A condition known when compiled is refused (the branch never runs); a jump is a method:
+
+```sh
+$ rud1 -e 'say(if(2 > 1, "yes", "no"));'
+1:22 error this branch never runs: the condition is always True
+$ rud1 -e 'for(x <- [1, 2, 3], if(x == 2, next())); 0;'
+1:32 error 'next(…)' is a method: write ._next(…) [say.bare]
+```
+
+There is no `return`: a function's value is its body's last value (`._return(v)` leaves early):
+
+```sh
+$ rud1 -e 'my(f(x)= { return x + 1 }); say(f(1));'
+1:19 error expected ';', got ident 'x'
+```
+
+A script that ends in a `for` (whose value may be undef) is warned; end it with `0;`:
+
+```sh
+$ rud1 -e 'for(x <- [1, 2], say(x));'
+1:1 warning: the script ends in a 'for', which can be undef (exit status 1): end it with '0;' [W0c95f2]
+1
+2
+```
+
+Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
+(`str.length_bytes` the bytes):
+
+```sh
+$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", str.length_bytes("naïve"));'
+5/2 2 2 5 6
+```
