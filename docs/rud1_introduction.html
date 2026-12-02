@@ -310,6 +310,11 @@ holds the proofs about the language's rules; its executable is named <code>rud1_
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
+<td style="text-align: left;">filters as executable scripts (<code>#!/usr/bin/env trud1</code>): <code>cat</code>, <code>grep</code>, <code>sed</code>, <code>sort</code>, <code>cut</code>, <code>diff</code> and more, and the CSV ones, <code>csvcut</code>, <code>csvgrep</code>, <code>csvsort</code>, <code>csvjoin</code>, <code>csvstat</code>, by the module <code>csv</code> (RFC 4180)</td>
+<td style="text-align: left;">built, in <code>doc/examples/filters/</code></td>
+<td style="text-align: left;">in</td>
+</tr>
+<tr>
 <td style="text-align: left;">a binding to libpari, as a module</td>
 <td style="text-align: left;">decided: the separate package <code>pari.rud</code>, for Trudi alone (<code>use("pari")</code>, <code>pari.factorint(n)</code>, values of the type <code>GEN_</code>); the Lean prototype refuses <code>use("pari")</code></td>
 <td style="text-align: left;">PARI</td>
@@ -321,6 +326,10 @@ and the bootstrap: it may refuse where rud1 answers, never answer otherwise. Its
 where a part goes: <strong>in</strong> the first Trudi, <strong>later</strong> a plugin left out of the first one,
 <strong>out</strong> <code>rud1</code>'s alone, <strong>PARI</strong> through the separate package <code>pari.rud</code>,
 whose libpari binding is Trudi's alone (the user: “trud1 only'').</p>
+<p>The filters are a start (the user, 2026-12-01: “A, an then ask the community-to-be, to deliver
+more.''): more filters, and what the CSV ones leave out (other separators and quote characters,
+a join by row position, types beyond number and text, <code>csvlook</code>, <code>csvstack</code>,
+<code>in2csv</code> and their kin), are welcome from the community, each a script with its cases.</p>
 <h2 id="running-code">Running code</h2>
 <p><code>rud1 'code'</code> runs a one-liner, <code>rud1 file.rud</code> a file; source files end in <code>.rud</code>.</p>
 <p>A program is a sequence of expressions separated by <code>;</code>. Its value is the value of the last

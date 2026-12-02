@@ -11,6 +11,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **bare_004**: [`bare_004`](#bare_004)
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **io**: [`lines`](#lines), [`print`](#print), [`read_line`](#read_line), [`say`](#say)
@@ -428,6 +429,98 @@ x through the pair p= \[r, w\]: read by r, written by w, its named fields passed
 ? my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)
 > b"31/2026"
 ```
+
+<a id="csv"></a>
+### `csv` (csv)
+
+CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
+
+A module: use("csv"); csv.rows(s, ",") reads the str s as rows, each a list of its fields (str); csv.table(s, ",") the same rows, checked against the first, the header; csv.records(s, ",") each row after the header as a dict by it; csv.columns(h, "2,name") the columns a list names in the header h; csv.line(fs, ",") writes a row back. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
+
+<a id="csv.columns"></a>
+### `csv.columns(h, cols)` (csv)
+
+the columns that the str cols names in the header h, as indexes from 0 in the order named: a list split by ",", each a name of h, a number from 1, or a range of numbers, 2-4, 3- (to the last); a number that is also a name of h is refused, as is a name not in h
+
+```
+? use("csv"); csv.columns(["id", "name", "n"], "n,1-2,name")
+> [2,0,1,1]
+```
+
+<a id="csv.csv_check"></a>
+### `csv.csv_check(op, sep)` (csv)
+
+the separator sep checked for the function op: one character, not ", CR or LF
+
+<a id="csv.field"></a>
+### `csv.field(f, sep)` (csv)
+
+the field f (a str) as a CSV or TSV line writes it with the separator sep: in quotes, each " doubled, where it holds sep, a ", a CR or a LF
+
+```
+? use("csv"); [csv.field("a", ","), csv.field("a,b", ","), csv.field("say \"hi\"", "\t")]
+> ["a","\"a,b\"","\"say \"\"hi\"\"\""]
+```
+
+Calls: [`csv.csv_check`](#csv.csv_check)
+
+<a id="csv.line"></a>
+### `csv.line(fs, sep)` (csv)
+
+the fields fs as one line of CSV or TSV with the separator sep, each written by field, without the line end
+
+```
+? use("csv"); csv.line(["a", "b,c", ""], ",")
+> "a,\"b,c\","
+```
+
+Calls: [`csv.field`](#csv.field)
+
+<a id="csv.number"></a>
+### `csv.number(s)` (csv)
+
+the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact (1.5 is 3/2), never a float
+
+```
+? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
+> [[-5/4],[7],[],[]]
+```
+
+<a id="csv.records"></a>
+### `csv.records(s, sep)` (csv)
+
+the rows of the CSV or TSV text s after its first, the header: each a dict of its fields by the header's names, in their order; refused as table refuses
+
+```
+? use("csv"); csv.records("name,n\nab,1\ncd,2\n", ",")
+> [[name:"ab",n:"1"],[name:"cd",n:"2"]]
+```
+
+Calls: [`csv.table`](#csv.table)
+
+<a id="csv.rows"></a>
+### `csv.rows(s, sep)` (csv)
+
+the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list of its fields (str); an empty s has none
+
+```
+? use("csv"); csv.rows("a,\"b,c\"\r\n\"say \"\"hi\"\"\",2\n", ",")
+> [["a","b,c"],["say \"hi\"","2"]]
+```
+
+Calls: [`csv.csv_check`](#csv.csv_check)
+
+<a id="csv.table"></a>
+### `csv.table(s, sep)` (csv)
+
+the rows of the CSV or TSV text s, as rows gives them, its first the header: refused where the header names a column twice or a row has more or fewer fields than it
+
+```
+? use("csv"); csv.table("name,n\nab,1\n", ",")
+> [["name","n"],["ab","1"]]
+```
+
+Calls: [`csv.rows`](#csv.rows)
 
 <a id="currency"></a>
 ### `currency(amount, decimals)` (data)

@@ -222,6 +222,15 @@ href="#bitset"><code>bitset</code></a>, <a
 href="#bittest"><code>bittest</code></a>, <a
 href="#bitxor"><code>bitxor</code></a>, <a
 href="#shift"><code>shift</code></a></li>
+<li><strong>csv</strong>: <a href="#csv"><code>csv</code></a>, <a
+href="#csv.columns"><code>csv.columns</code></a>, <a
+href="#csv.csv_check"><code>csv.csv_check</code></a>, <a
+href="#csv.field"><code>csv.field</code></a>, <a
+href="#csv.line"><code>csv.line</code></a>, <a
+href="#csv.number"><code>csv.number</code></a>, <a
+href="#csv.records"><code>csv.records</code></a>, <a
+href="#csv.rows"><code>csv.rows</code></a>, <a
+href="#csv.table"><code>csv.table</code></a></li>
 <li><strong>data</strong>: <a href="#convert"><code>convert</code></a>,
 <a href="#currency"><code>currency</code></a>, <a
 href="#currency_read"><code>currency_read</code></a>, <a
@@ -653,6 +662,88 @@ href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 fields passed on (A05.8); x a str or bytes, the result bytes</p>
 <pre><code>? my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)
 &gt; b&quot;31/2026&quot;</code></pre>
+<p><a id="csv"></a></p>
+<h3 id="csv-csv"><code>csv</code> (csv)</h3>
+<p>CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user,
+2026-12-01: "A, an then ask the community-to-be, to deliver more.")</p>
+<p>A module: use("csv"); csv.rows(s, ",") reads the str s as rows, each
+a list of its fields (str); csv.table(s, ",") the same rows, checked
+against the first, the header; csv.records(s, ",") each row after the
+header as a dict by it; csv.columns(h, "2,name") the columns a list
+names in the header h; csv.line(fs, ",") writes a row back. The
+separator is "," for CSV, "\t" for TSV, or another one character (not ",
+CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted
+where it holds the separator, a ", a CR or a LF; inside quotes "" is one
+", and the separator and line ends are the field's. A line ends with
+CRLF or LF; the last one may lack it. Spaces belong to the field. Read
+by grapheme clusters, as everything on a str: a mark that combines with
+a separator makes it no separator. Refused, never guessed (rule 9): a "
+inside a field that is not quoted, anything but the separator or a line
+end after a closing quote, a quote not closed, a CR alone; for table and
+records a header that names a column twice, a row with more or fewer
+fields than the header. Each error names the line where it is. Not here
+(the community is invited to deliver more): a separator of more than one
+character, other quote or escape characters, comments, the types of the
+fields (they stay str).</p>
+<p><a id="csv.columns"></a></p>
+<h3 id="csvcolumnsh-cols-csv"><code>csv.columns(h, cols)</code>
+(csv)</h3>
+<p>the columns that the str cols names in the header h, as indexes from
+0 in the order named: a list split by ",", each a name of h, a number
+from 1, or a range of numbers, 2-4, 3- (to the last); a number that is
+also a name of h is refused, as is a name not in h</p>
+<pre><code>? use(&quot;csv&quot;); csv.columns([&quot;id&quot;, &quot;name&quot;, &quot;n&quot;], &quot;n,1-2,name&quot;)
+&gt; [2,0,1,1]</code></pre>
+<p><a id="csv.csv_check"></a></p>
+<h3 id="csvcsv_checkop-sep-csv"><code>csv.csv_check(op, sep)</code>
+(csv)</h3>
+<p>the separator sep checked for the function op: one character, not ",
+CR or LF</p>
+<p><a id="csv.field"></a></p>
+<h3 id="csvfieldf-sep-csv"><code>csv.field(f, sep)</code> (csv)</h3>
+<p>the field f (a str) as a CSV or TSV line writes it with the separator
+sep: in quotes, each " doubled, where it holds sep, a ", a CR or a
+LF</p>
+<pre><code>? use(&quot;csv&quot;); [csv.field(&quot;a&quot;, &quot;,&quot;), csv.field(&quot;a,b&quot;, &quot;,&quot;), csv.field(&quot;say \&quot;hi\&quot;&quot;, &quot;\t&quot;)]
+&gt; [&quot;a&quot;,&quot;\&quot;a,b\&quot;&quot;,&quot;\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;&quot;]</code></pre>
+<p>Calls: <a href="#csv.csv_check"><code>csv.csv_check</code></a></p>
+<p><a id="csv.line"></a></p>
+<h3 id="csvlinefs-sep-csv"><code>csv.line(fs, sep)</code> (csv)</h3>
+<p>the fields fs as one line of CSV or TSV with the separator sep, each
+written by field, without the line end</p>
+<pre><code>? use(&quot;csv&quot;); csv.line([&quot;a&quot;, &quot;b,c&quot;, &quot;&quot;], &quot;,&quot;)
+&gt; &quot;a,\&quot;b,c\&quot;,&quot;</code></pre>
+<p>Calls: <a href="#csv.field"><code>csv.field</code></a></p>
+<p><a id="csv.number"></a></p>
+<h3 id="csvnumbers-csv"><code>csv.number(s)</code> (csv)</h3>
+<p>the str s read as a number when it is one, [x], else []: an optional
+sign, digits, and a point with digits after it; exact (1.5 is 3/2),
+never a float</p>
+<pre><code>? use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]
+&gt; [[-5/4],[7],[],[]]</code></pre>
+<p><a id="csv.records"></a></p>
+<h3 id="csvrecordss-sep-csv"><code>csv.records(s, sep)</code> (csv)</h3>
+<p>the rows of the CSV or TSV text s after its first, the header: each a
+dict of its fields by the header's names, in their order; refused as
+table refuses</p>
+<pre><code>? use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)
+&gt; [[name:&quot;ab&quot;,n:&quot;1&quot;],[name:&quot;cd&quot;,n:&quot;2&quot;]]</code></pre>
+<p>Calls: <a href="#csv.table"><code>csv.table</code></a></p>
+<p><a id="csv.rows"></a></p>
+<h3 id="csvrowss-sep-csv"><code>csv.rows(s, sep)</code> (csv)</h3>
+<p>the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
+each a list of its fields (str); an empty s has none</p>
+<pre><code>? use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)
+&gt; [[&quot;a&quot;,&quot;b,c&quot;],[&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></pre>
+<p>Calls: <a href="#csv.csv_check"><code>csv.csv_check</code></a></p>
+<p><a id="csv.table"></a></p>
+<h3 id="csvtables-sep-csv"><code>csv.table(s, sep)</code> (csv)</h3>
+<p>the rows of the CSV or TSV text s, as rows gives them, its first the
+header: refused where the header names a column twice or a row has more
+or fewer fields than it</p>
+<pre><code>? use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)
+&gt; [[&quot;name&quot;,&quot;n&quot;],[&quot;ab&quot;,&quot;1&quot;]]</code></pre>
+<p>Calls: <a href="#csv.rows"><code>csv.rows</code></a></p>
 <p><a id="currency"></a></p>
 <h3
 id="currencyamount-decimals-data"><code>currency(amount, decimals)</code>
