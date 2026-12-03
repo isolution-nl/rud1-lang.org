@@ -20,7 +20,7 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] [7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]  \\> [7/2,3,1,-4,1]
 [rud1] [2^10, -3^2, 2^3^2]  \\> [1024,-9,512]
 [rud1] [1 < 2 <= 3, 7 <=> 3, abs(-5)]  \\> [True,1,5]
-[rud1] [1.5 + 0.25, 3.0 / 4]  \\> [1.75000000000000,0.750000000000000]
+[rud1] [1.5 + 0.25, 3.0 / 4]  \\> [1.75,0.75]
 ```
 
 **Big numbers.** Whole numbers have no upper limit.
@@ -35,7 +35,7 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] 1/3 + 1/6  \\> 1/2
 [rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\> [8/27,1/8,4]
 [rud1] sum([1/k | k <- [1..10]])  \\> 7381/2520
-[rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.750000000000000,True]
+[rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.75,True]
 ```
 
 **Ranges.** A step follows `;`; a range among other elements is spliced in, in parentheses after a lone element (`[1, 3..9]` is a compile error that names the step).

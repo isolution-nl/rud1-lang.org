@@ -59,13 +59,13 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `exit(n)` (the core's `._exit(n)`): ends the program with the status n (after its defers)
   (the run ends: see Exit statuses below)
 - `use("csv")` (the core's `._use("csv")`): loads a module of the library or of the program's own folder; its names under its own name
-  e.g. `use("csv"); csv.number("-1.5")` is `[-3/2]`
+  e.g. `use("csv"); csv.number("-1.5")` is `[-1.5]`
 - `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
   (it reads a file beside the program)
 - `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
   (it reads a folder beside the program)
 - `str(x)` (the core's `._types.str(x)`): the text of a value (the cast); str() the type
-  e.g. `str(3/4) ~ "!"` is `"3/4!"`
+  e.g. `str(3/4) ~ "!"` is `"0.75!"`
 - `str.to_uppercase(s)` (the core's `._types.str.to_uppercase(s)`): a str function by its type's name space; Unicode's full case mapping
   e.g. `str.to_uppercase("straße")` is `"STRASSE"`
 - `s128()` (the core's `._types.s128()`): a native type (s8 to s128, u8 to u128), as a value
@@ -130,7 +130,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 ### bare_003: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
 - `abs(x)` (the core's `._abs(x)`): the absolute value
-  e.g. `abs(-7/2)` is `7/2`
+  e.g. `abs(-7/2)` is `3.5`
 - `panic(x)` (the core's `._panic(x)`): reports x on standard error at the level panic and ends the run
   (it ends the run)
 - `alert(x)` (the core's `._alert(x)`): reports x on standard error at the level alert (a time, the level, the place, the text); its value x
@@ -236,7 +236,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `currency_text(x)` (the core's `._currency_text(x)`): the text of a currency value: its amount with its decimals
   e.g. `my(c= currency_read("12.50", 2)); currency_text(c)` is `"12.50"`
 - `dict(x)` (the core's `._dict(x)`): a [:: …] as a dict, a key with one value each
-  (trud1 refuses it: not in the core (multidict))
+  e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
 - `dot(x)` (the core's `._dot(x)`): the sum of the products of the elements of v and w at each place
   e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
 - `exit_status(x)` (the core's `._exit_status(x)`): the status of the exit under way, in a defer; undef while none
@@ -266,7 +266,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily (gp's select; ZN)
   e.g. `my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)` is `[2,4]`
 - `set(x)` (the core's `._set(x)`): L sorted by cmp, each element once
-  (trud1 refuses it: not in the core)
+  e.g. `set([2, 1, 2, "a"])` is `set([1,2,"a"])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
 - `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order
@@ -281,6 +281,26 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3],[2,4]]`
 - `truncate(x)` (the core's `._truncate(x)`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
   e.g. `truncate(-7/2)` is `-3`
+- `gcd(x, y)` (the core's `._gcd(x, y)`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+  e.g. `gcd(12, 18)` is `6`
+- `lcm(x, y)` (the core's `._lcm(x, y)`): the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
+  e.g. `lcm(4, 6)` is `12`
+- `valuation(x, p)` (the core's `._valuation(x, p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
+  e.g. `valuation(48, 2)` is `4`
+- `logint(x, b)` (the core's `._logint(x, b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
+  e.g. `logint(1000, 10)` is `3`
+- `sqrtint(x)` (the core's `._sqrtint(x)`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
+  e.g. `sqrtint(99)` is `9`
+- `sqrtnint(x, k)` (the core's `._sqrtnint(x, k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
+  e.g. `sqrtnint(1000, 3)` is `10`
+- `binomial(n, k)` (the core's `._binomial(n, k)`): the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
+  e.g. `binomial(5, 2)` is `10`
+- `Mod(a, n)` (the core's `._Mod(a, n)`): a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - * / and ^ stay modular (Mod(3, 7)^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) < 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
+  e.g. `Mod(3, 7)^200` is `Mod(2, 7)`
+- `lift(m)` (the core's `._lift(m)`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
+  e.g. `lift(Mod(-1, 7))` is `6`
+- `centerlift(m)` (the core's `._centerlift(m)`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift; AHP)
+  e.g. `centerlift(Mod(6, 7))` is `-1`
 - `round.half_to_even(x)` (the core's `._round.half_to_even(x)`): round's name space: a half to the even one
   e.g. `round.half_to_even(5/2)` is `2`
 - `mark(x)` (the core's `._mark(x)`): v itself, its mark written to -p.marks.fd when that is set
@@ -314,7 +334,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   (only in a for: see the idioms)
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba",[]]`
-- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128(), not in the core yet (queue 177): a value given for it is that error; one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
+- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
   e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
 - `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
   e.g. `opts.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
@@ -379,7 +399,7 @@ number; `uint.read("12")` reads one whole number):
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
 $ rud1 -w0 -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
-31/2
+15.5
 ```
 
 A child-process: its program by its full path, no shell; `out: "pipe"` to read its output,
@@ -495,5 +515,5 @@ Division is exact (`//` and `%` for whole numbers); a str counts grapheme cluste
 
 ```sh
 $ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", str.length_bytes("naïve"));'
-5/2 2 2 5 6
+2.5 2 2 5 6
 ```

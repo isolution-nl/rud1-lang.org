@@ -35,7 +35,7 @@ width) remain available where speed matters. `/` gives a fraction when the divis
 come out, and the remainder is never negative.
 
 ```
-[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]
+[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [3.5,1267650600228229401496703205376,1,True]
 [rud1] [sqrt(53/8), sqrt(2)^2, str._printf("%.6f", sqrt(2))]  \\ [1/4 * sqrt(106),2,"1.414214"]
 ```
 

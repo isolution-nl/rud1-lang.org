@@ -19,12 +19,26 @@ Every function of the library with a doc comment, made from the doc comments the
 - **io**: [`lines`](#lines), [`print`](#print), [`read_line`](#read_line), [`say`](#say)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
-- **numbers**: [`ceil`](#ceil), [`floor`](#floor), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sum`](#sum), [`truncate`](#truncate)
+- **numbers**: [`Mod`](#Mod), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`logint`](#logint), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`exit`](#exit), [`exit_status`](#exit_status), [`opts`](#opts)
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`subst`](#subst)
 
 ## Entries
+
+<a id="Mod"></a>
+### `Mod(a, n)` (numbers)
+
+a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ stay modular (Mod(3, 7)\^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) \< 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
+
+```
+? Mod(3, 7)^200
+> Mod(2, 7)
+? Mod(10, 7) == 3
+> True
+? (Mod(1, 6) + Mod(1, 4)) == Mod(0, 2)
+> True
+```
 
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
@@ -226,6 +240,16 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - t(x) → .\_t(x)
 - transpose(x) → .\_transpose(x)
 - truncate(x) → .\_truncate(x)
+- gcd(x, y) → .\_gcd(x, y) -- the number theory of gp, AHO (the user, 2026-12-03), and Mod with lift and centerlift, AHP
+- lcm(x, y) → .\_lcm(x, y)
+- valuation(x, p) → .\_valuation(x, p)
+- logint(x, b) → .\_logint(x, b)
+- sqrtint(x) → .\_sqrtint(x)
+- sqrtnint(x, k) → .\_sqrtnint(x, k)
+- binomial(n, k) → .\_binomial(n, k)
+- Mod(a, n) → .\_Mod(a, n)
+- lift(m) → .\_lift(m)
+- centerlift(m) → .\_centerlift(m)
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
 - mark(x) → .\_mark(x) -- the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's
 - mark\_once(x) → .\_mark\_once(x)
@@ -288,6 +312,18 @@ every bit flipped, two's complement
 ```
 ? binnot(5)
 > -6
+```
+
+<a id="binomial"></a>
+### `binomial(n, k)` (numbers)
+
+the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
+
+```
+? binomial(5, 2)
+> 10
+? binomial(-1, 3)
+> -1
 ```
 
 <a id="binor"></a>
@@ -459,6 +495,16 @@ the least whole number not below x; with a step, the least multiple of it (UF, V
 
 Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 
+<a id="centerlift"></a>
+### `centerlift(m)` (numbers)
+
+the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of a list each element (gp's centerlift; AHP)
+
+```
+? centerlift(Mod(6, 7))
+> -1
+```
+
 <a id="cmp"></a>
 ### `cmp(a, b)` (lists)
 
@@ -542,7 +588,7 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 
 ```
 ? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
-> [[-5/4],[7],[],[]]
+> [[-1.25],[7],[],[]]
 ```
 
 <a id="csv.records"></a>
@@ -816,6 +862,20 @@ A conversion not translated yet is an error that names it ("not yet").
 
 Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_unstar`](#format.fmt_unstar)
 
+<a id="gcd"></a>
+### `gcd(x, @y[...1])` (numbers)
+
+the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+
+```
+? gcd(12, 18)
+> 6
+? gcd([12, -18, 8])
+> 2
+```
+
+Calls: [`__CORE__.fold`](#__CORE__.fold)
+
 <a id="lax_bool"></a>
 ### `lax_bool` (lax_bool)
 
@@ -828,12 +888,48 @@ With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a
 > "y"
 ```
 
+<a id="lcm"></a>
+### `lcm(x, @y[...1])` (numbers)
+
+the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
+
+```
+? lcm(4, 6)
+> 12
+? lcm([2, 3, 4])
+> 12
+```
+
+Calls: [`__CORE__.fold`](#__CORE__.fold)
+
+<a id="lift"></a>
+### `lift(m)` (numbers)
+
+the residue of the Mod m, in \[0, n); a whole number as it is; of a list each element (gp's lift; AHP)
+
+```
+? lift(Mod(-1, 7))
+> 6
+```
+
 <a id="lines"></a>
 ### `lines(h)` (io)
 
 a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"): for(line \<- lines(h), …) reads one line of the handle h per round, as h.\_read\_line() gives it, with its line end, and stops reading when the loop stops (the end of the input, a .\_leave(), an error); the compiler refuses lines(h) anywhere else (\#lines(h), lines(h)\[0\], my(L= lines(h))), so this function is reached only through a value the compiler did not see (spec §5c: no list that reads when an element is forced)
 
 Calls: [`__CORE__.call`](#__CORE__.call)
+
+<a id="logint"></a>
+### `logint(x, b)` (numbers)
+
+the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
+
+```
+? logint(1000, 10)
+> 3
+? logint(999, 10)
+> 2
+```
 
 <a id="match"></a>
 ### `match(r, s)` (text)
@@ -882,7 +978,7 @@ Calls: [`__CORE__.extreme`](#__CORE__.extreme)
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128(), not in the core yet (queue 177): a value given for it is that error; one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
 
 ```
 ? opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
@@ -1078,6 +1174,30 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
 
+<a id="sqrtint"></a>
+### `sqrtint(x)` (numbers)
+
+the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
+
+```
+? sqrtint(99)
+> 9
+? sqrtint(10^20)
+> 10000000000
+```
+
+<a id="sqrtnint"></a>
+### `sqrtnint(x, k)` (numbers)
+
+the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
+
+```
+? sqrtnint(1000, 3)
+> 10
+? sqrtnint(2^100 - 1, 10)
+> 1023
+```
+
 <a id="subst"></a>
 ### `subst(r, s, t, count= oo)` (text)
 
@@ -1153,6 +1273,18 @@ x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF
 ```
 
 Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor)
+
+<a id="valuation"></a>
+### `valuation(x, p)` (numbers)
+
+the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
+
+```
+? valuation(48, 2)
+> 4
+? valuation(5/72, 3)
+> -2
+```
 
 ## Internal
 
@@ -1263,7 +1395,7 @@ a DEBUG line (A17)
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)`
 
-v, of a type with the presentation %.dd (A20.9): its denominator divides 10\^d, of %.\*d (d -1) any decimal form (item 195); of a list each element
+v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %.\*d (d -1) one with a decimal form (item 195); of a list each element
 
 Calls: [`__CORE__.slot`](#__CORE__.slot)
 
@@ -1489,6 +1621,11 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 
 a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
+<a id="__CORE__.opts_native"></a>
+### `__CORE__.opts_native(t, z)`
+
+the whole number z as the native type named t (s8 to s128, u8 to u128), a state where it is outside its range
+
 <a id="__CORE__.opts_operand"></a>
 ### `__CORE__.opts_operand(op, w)`
 
@@ -1537,7 +1674,7 @@ Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
 
 the text v of the option o read by its type: \[\[value\]\], or \[\[\], what is wrong\]
 
-Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
+Calls: [`__CORE__.opts_native`](#__CORE__.opts_native), [`__CORE__.opts_word`](#__CORE__.opts_word)
 
 <a id="__CORE__.opts_word"></a>
 ### `__CORE__.opts_word(o)`

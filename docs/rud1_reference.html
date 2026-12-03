@@ -276,13 +276,22 @@ href="#select"><code>select</code></a>, <a
 href="#set"><code>set</code></a>, <a href="#sort"><code>sort</code></a>,
 <a href="#swap"><code>swap</code></a>, <a href="#t"><code>t</code></a>,
 <a href="#transpose"><code>transpose</code></a></li>
-<li><strong>numbers</strong>: <a href="#ceil"><code>ceil</code></a>, <a
+<li><strong>numbers</strong>: <a href="#Mod"><code>Mod</code></a>, <a
+href="#binomial"><code>binomial</code></a>, <a
+href="#ceil"><code>ceil</code></a>, <a
+href="#centerlift"><code>centerlift</code></a>, <a
 href="#floor"><code>floor</code></a>, <a
+href="#gcd"><code>gcd</code></a>, <a href="#lcm"><code>lcm</code></a>,
+<a href="#lift"><code>lift</code></a>, <a
+href="#logint"><code>logint</code></a>, <a
 href="#max"><code>max</code></a>, <a href="#min"><code>min</code></a>,
 <a href="#prod"><code>prod</code></a>, <a
 href="#round"><code>round</code></a>, <a
+href="#sqrtint"><code>sqrtint</code></a>, <a
+href="#sqrtnint"><code>sqrtnint</code></a>, <a
 href="#sum"><code>sum</code></a>, <a
-href="#truncate"><code>truncate</code></a></li>
+href="#truncate"><code>truncate</code></a>, <a
+href="#valuation"><code>valuation</code></a></li>
 <li><strong>parallel</strong>: <a href="#await"><code>await</code></a>,
 <a href="#parapply"><code>parapply</code></a>, <a
 href="#parselect"><code>parselect</code></a>, <a
@@ -297,6 +306,19 @@ href="#regex"><code>regex</code></a>, <a
 href="#subst"><code>subst</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
+<p><a id="Mod"></a></p>
+<h3 id="moda-n-numbers"><code>Mod(a, n)</code> (numbers)</h3>
+<p>a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - * /
+and ^ stay modular (Mod(3, 7)^200 by modular powering), a whole number
+with a Mod joins its modulus, == with a whole number compares within it,
+no order (lift(m) &lt; 3); Mods with different moduli make a pending
+value, known modulo their gcd: what that knowledge answers is answered,
+else an error names why</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>Mod(3, 7)^200</code></td><td class="r"><code>Mod(2, 7)</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>Mod(10, 7) == 3</code></td><td class="r"><code>True</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>(Mod(1, 6) + Mod(1, 4)) == Mod(0, 2)</code></td><td class="r"><code>True</code></td></tr>
+</table></div>
 <p><a id="_perlish"></a></p>
 <h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
 <p>Perl's case names as aliases of rud1's (AHB A, AHE; the user,
@@ -568,6 +590,17 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>t(x) → ._t(x)</li>
 <li>transpose(x) → ._transpose(x)</li>
 <li>truncate(x) → ._truncate(x)</li>
+<li>gcd(x, y) → ._gcd(x, y) -- the number theory of gp, AHO (the user,
+2026-12-03), and Mod with lift and centerlift, AHP</li>
+<li>lcm(x, y) → ._lcm(x, y)</li>
+<li>valuation(x, p) → ._valuation(x, p)</li>
+<li>logint(x, b) → ._logint(x, b)</li>
+<li>sqrtint(x) → ._sqrtint(x)</li>
+<li>sqrtnint(x, k) → ._sqrtnint(x, k)</li>
+<li>binomial(n, k) → ._binomial(n, k)</li>
+<li>Mod(a, n) → ._Mod(a, n)</li>
+<li>lift(m) → ._lift(m)</li>
+<li>centerlift(m) → ._centerlift(m)</li>
 <li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
 space, as the other round.half_…</li>
 <li>mark(x) → ._mark(x) -- the marks, field, unset, oo and the name
@@ -651,6 +684,14 @@ complement</p>
 <p>every bit flipped, two's complement</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
+</table></div>
+<p><a id="binomial"></a></p>
+<h3 id="binomialn-k-numbers"><code>binomial(n, k)</code> (numbers)</h3>
+<p>the binomial coefficient of whole numbers n and k, n negative too, 0
+for k below 0 (gp's binomial; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binomial(5, 2)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binomial(-1, 3)</code></td><td class="r"><code>-1</code></td></tr>
 </table></div>
 <p><a id="binor"></a></p>
 <h3 id="binora-b-bits"><code>binor(a, b)</code> (bits)</h3>
@@ -779,6 +820,13 @@ of it (UF, VA)</p>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p><a id="centerlift"></a></p>
+<h3 id="centerliftm-numbers"><code>centerlift(m)</code> (numbers)</h3>
+<p>the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as
+it is; of a list each element (gp's centerlift; AHP)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>centerlift(Mod(6, 7))</code></td><td class="r"><code>-1</code></td></tr>
+</table></div>
 <p><a id="cmp"></a></p>
 <h3 id="cmpa-b-lists"><code>cmp(a, b)</code> (lists)</h3>
 <p>-1, 0 or 1 by the universal order, 0 exactly when a === b (A103)</p>
@@ -859,7 +907,7 @@ written by field, without the line end</p>
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-5/4],[7],[],[]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25],[7],[],[]]</code></td></tr>
 </table></div>
 <p><a id="csv.records"></a></p>
 <h3 id="csvrecordss-sep-csv"><code>csv.records(s, sep)</code> (csv)</h3>
@@ -1093,6 +1141,15 @@ yet").</p>
 <a href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>,
 <a href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
 href="#format.fmt_unstar"><code>format.fmt_unstar</code></a></p>
+<p><a id="gcd"></a></p>
+<h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
+<p>the greatest common divisor of whole numbers, of two or of a list's
+elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd(12, 18)</code></td><td class="r"><code>6</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd([12, -18, 8])</code></td><td class="r"><code>2</code></td></tr>
+</table></div>
+<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
 <p><a id="lax_bool"></a></p>
 <h3 id="lax_bool-lax_bool"><code>lax_bool</code> (lax_bool)</h3>
 <p>conditions that take any value (the user: "We can suply some cast_ or
@@ -1108,6 +1165,22 @@ code.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
+<p><a id="lcm"></a></p>
+<h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
+<p>the least common multiple of whole numbers, of two or of a list's
+elements, never negative, 0 with a 0 (gp's lcm; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm(4, 6)</code></td><td class="r"><code>12</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm([2, 3, 4])</code></td><td class="r"><code>12</code></td></tr>
+</table></div>
+<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a></p>
+<p><a id="lift"></a></p>
+<h3 id="liftm-numbers"><code>lift(m)</code> (numbers)</h3>
+<p>the residue of the Mod m, in [0, n); a whole number as it is; of a
+list each element (gp's lift; AHP)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lift(Mod(-1, 7))</code></td><td class="r"><code>6</code></td></tr>
+</table></div>
 <p><a id="lines"></a></p>
 <h3 id="linesh-io"><code>lines(h)</code> (io)</h3>
 <p>a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"):
@@ -1119,6 +1192,14 @@ lines(h))), so this function is reached only through a value the
 compiler did not see (spec §5c: no list that reads when an element is
 forced)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
+<p><a id="logint"></a></p>
+<h3 id="logintx-b-numbers"><code>logint(x, b)</code> (numbers)</h3>
+<p>the greatest whole e with b^e &lt;= x, x above 0, b a whole number
+from 2, exact (gp's logint; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>logint(1000, 10)</code></td><td class="r"><code>3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>logint(999, 10)</code></td><td class="r"><code>2</code></td></tr>
+</table></div>
 <p><a id="match"></a></p>
 <h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
 <p>the leftmost match of the regex r in the str or bytes s: [whole, …],
@@ -1160,21 +1241,20 @@ id="optsargs-spec-operands1-program"><code class="long">opts(args, spec, @operan
 <p>the options in args by spec, a record of options by their long names,
 each [short: "n", type: uint(), default: 10]; short: and default: may be
 left out, type: is a type as a value (queue 158), str() (when left out),
-uint(), sint() or bool(), or a native type, s8() to u128(), not in the
-core yet (queue 177): a value given for it is that error; one without
-default: is required, a bool() one takes no value and is False when not
-given. The value: spec's names with their values, and args: the
-operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or
---name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the
-options, and so does the first operand ("-" is one). operands: the names
-of the operands the program takes, NAME one, NAME? one or none, NAME...
-any number, NAME+... one or more (queue 166), in that order; none when
-left out; args: gives them as one list. A wrong argument (an unknown
-option, one given twice, one without its value, a value not of its type,
-a valued one in a bundle, a required one missing, an operand too many or
-too few): on standard error the program's name and what is wrong, then
-the usage line (opts.usage), and the program ends with status 2 (queue
-155)</p>
+uint(), sint() or bool(), or a native type, s8() to u128() (a value
+outside its range is a wrong argument); one without default: is
+required, a bool() one takes no value and is False when not given. The
+value: spec's names with their values, and args: the operands. Written
+-n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones
+bundled, -lw for -l -w (queue 166); "--" ends the options, and so does
+the first operand ("-" is one). operands: the names of the operands the
+program takes, NAME one, NAME? one or none, NAME... any number, NAME+...
+one or more (queue 166), in that order; none when left out; args: gives
+them as one list. A wrong argument (an unknown option, one given twice,
+one without its value, a value not of its type, a valued one in a
+bundle, a required one missing, an operand too many or too few): on
+standard error the program's name and what is wrong, then the usage line
+(opts.usage), and the program ends with status 2 (queue 155)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,args:[&quot;x&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
@@ -1319,6 +1399,22 @@ href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
 href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
+<p><a id="sqrtint"></a></p>
+<h3 id="sqrtintx-numbers"><code>sqrtint(x)</code> (numbers)</h3>
+<p>the greatest whole number whose square is not above x, x not below 0
+(gp's sqrtint; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(99)</code></td><td class="r"><code>9</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(10^20)</code></td><td class="r"><code>10000000000</code></td></tr>
+</table></div>
+<p><a id="sqrtnint"></a></p>
+<h3 id="sqrtnintx-k-numbers"><code>sqrtnint(x, k)</code> (numbers)</h3>
+<p>the whole k-th root of x, the greatest whole number whose k-th power
+is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtnint(1000, 3)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtnint(2^100 - 1, 10)</code></td><td class="r"><code>1023</code></td></tr>
+</table></div>
 <p><a id="subst"></a></p>
 <h3 id="substr-s-t-count-oo-text"><code>subst(r, s, t, count= oo)</code>
 (text)</h3>
@@ -1377,6 +1473,16 @@ towards 0 (UF, VA)</p>
 <p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
 <a href="#ceil"><code>ceil</code></a>, <a
 href="#floor"><code>floor</code></a></p>
+<p><a id="valuation"></a></p>
+<h3 id="valuationx-p-numbers"><code>valuation(x, p)</code>
+(numbers)</h3>
+<p>the p-adic valuation of x, the exponent of p in it, p a whole number
+from 2 (the 2-adic valuation(x, 2) the common case), negative for a
+rational's denominator, oo of 0 (gp's valuation; AHO)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>valuation(48, 2)</code></td><td class="r"><code>4</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>valuation(5/72, 3)</code></td><td class="r"><code>-2</code></td></tr>
+</table></div>
 <h2 id="internal">Internal</h2>
 <p>The startup module's own functions and the REPL's, which a program
 does not call.</p>
@@ -1513,9 +1619,10 @@ href="#__CORE__.children_end"><code>__CORE__.children_end</code></a></p>
 <p><a id="__CORE__.decimals"></a></p>
 <h3
 id="__core__decimalsty-x-v-d"><code>__CORE__.decimals(ty, x, v, d)</code></h3>
-<p>v, of a type with the presentation %.dd (A20.9): its denominator
-divides 10^d, of %.*d (d -1) any decimal form (item 195); of a list each
-element</p>
+<p>v, of a type with the presentation %.dd: any value, the places are
+writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy,
+and any rounding must be explicit."); of %.*d (d -1) one with a decimal
+form (item 195); of a list each element</p>
 <p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a></p>
 <p><a id="__CORE__.elements"></a></p>
 <h3 id="__core__elementsv"><code>__CORE__.elements(v)</code></h3>
@@ -1727,6 +1834,11 @@ unnamed one at place) that is oo is told apart: [False, r] for what is
 no list; for a list [ever, names, values, flags], such a part that is oo
 0 among the values and True among the flags (a message shows oo where it
 was written), ever whether the last such part is oo</p>
+<p><a id="__CORE__.opts_native"></a></p>
+<h3
+id="__core__opts_nativet-z"><code>__CORE__.opts_native(t, z)</code></h3>
+<p>the whole number z as the native type named t (s8 to s128, u8 to
+u128), a state where it is outside its range</p>
 <p><a id="__CORE__.opts_operand"></a></p>
 <h3
 id="__core__opts_operandop-w"><code>__CORE__.opts_operand(op, w)</code></h3>
@@ -1781,6 +1893,7 @@ id="__core__opts_valueo-v"><code>__CORE__.opts_value(o, v)</code></h3>
 <p>the text v of the option o read by its type: [[value]], or [[], what
 is wrong]</p>
 <p>Calls: <a
+href="#__CORE__.opts_native"><code>__CORE__.opts_native</code></a>, <a
 href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <p><a id="__CORE__.opts_word"></a></p>
 <h3 id="__core__opts_wordo"><code>__CORE__.opts_word(o)</code></h3>

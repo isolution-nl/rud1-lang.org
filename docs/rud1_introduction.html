@@ -360,10 +360,10 @@ and <code>urat</code>. <code>/</code> is exact and gives a fraction when the div
 power.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]
-</code></td><td class="r"><code>[7/2,3,1,3,1/2]</code></td></tr>
+</code></td><td class="r"><code>[3.5,3,1,3,0.5]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[-7 // 2, -7 % 2, 7 // -2, 7 % -2]
 </code></td><td class="r"><code>[-4,1,-3,1]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[2^100, 2^-3, -3^2]</code></td><td class="r"><code>[1267650600228229401496703205376,1/8,-9]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[2^100, 2^-3, -3^2]</code></td><td class="r"><code>[1267650600228229401496703205376,0.125,-9]</code></td></tr>
 </table></div>
 <p>Sound all over: a value is what it says, or there is none. A <code>uint</code> minus a larger <code>uint</code>
 does not silently become a negative number, which protects an index; the result is the state
@@ -384,14 +384,14 @@ not end), and a whole result is an integer (<code>1.5 * 2</code> is 3). Without 
 and tightened there as far as it goes.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1.5 + 1, 7 / 2.0, 1.0e3, 1e3, 2e-3]
-</code></td><td class="r"><code>[2.50000000000000,3.50000000000000,1000.00000000000,1000,1/500]</code></td></tr>
+</code></td><td class="r"><code>[2.5,3.5,1000,1000,0.002]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[0.25 + 0.5 == 0.75, 1/10 + 2/10 == 3/10]</code></td><td class="r"><code>[True,True]</code></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0.1 + 0.2</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>0.300000000000000</code></pre>
+<pre class="text"><code>0.3</code></pre>
 <p>A comparison gives a <code>bool</code>, shown as <code>1</code> or <code>0</code>. <code>==</code> compares values across the kinds of
 number and refuses two values it cannot compare (a number and a <code>str</code>); <code>===</code> asks whether two
 values are the same, and gives <code>0</code> there. Comparisons chain. There is no <code>&amp;&amp;</code> and no
@@ -626,8 +626,8 @@ say(total, &quot; items, &quot;, parts);
 say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>total: 3 items, [1,1/2,&quot;x&quot;]
-half: 3/2, as a float: 1.50000000000000</code></pre>
+<pre class="text"><code>total: 3 items, [1,0.5,&quot;x&quot;]
+half: 1.5, as a float: 1.5</code></pre>
 <p><code>sprintf(format, values)</code> writes Perl's formats (<code>%d</code>, <code>%-5s</code>, <code>%#6x</code>, <code>%.3f</code>, …). It is
 written in rud1 itself: it takes the format apart with a template and writes the values with
 another, and it is checked against Perl's own <code>sprintf</code>. Today it is a library file that a

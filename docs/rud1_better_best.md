@@ -154,8 +154,8 @@ exact rational. Nothing overflows in silence or becomes a float by itself.
 
 ```text
 [rud1] 2^64 + 1  \\> 18446744073709551617
-[rud1] 1/3 + 1/6  \\> 1/2
-[rud1] [7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]  \\> [7/2,1/8,3/2,3]
+[rud1] 1/3 + 1/6  \\> 0.5
+[rud1] [7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]  \\> [3.5,0.125,1.5,3]
 ```
 
 `perl -e 'print 2**64 + 1'` gives `1.84467440737096e+19`; `python3.12 -c '.print(1/3 + 1/6)'`
@@ -164,8 +164,8 @@ but `typemax(Int) + 1` is `-9223372036854775808`; Haskell's `2^70` and Raku's `2
 are exact.
 
 A float has a dot with a digit after it (`1.5`), and the prototype keeps it exact, as a
-rational: `0.1 + 0.2` is `0.300000000000000`, exactly $`3/10`$; `1.0 / 3` shows as the
-continued fraction `0.[3]`; `2.0^100` is the integer it equals, as is any float result that is
+rational: `0.1 + 0.2` is `0.3`, exactly $`3/10`$; `1.0 / 3` shows as
+`1/3`; `2.0^100` is the integer it equals, as is any float result that is
 whole (`0.1 * 3 * 10` is `3`). A binary64 is asked for by name, `f64`, and refuses a value it does not hold exactly
 (`my(f64 x= 0.1)` is an error).
 

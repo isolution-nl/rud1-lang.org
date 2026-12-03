@@ -156,6 +156,16 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `t(x)` | `._t(x)` |
 | `transpose(x)` | `._transpose(x)` |
 | `truncate(x)` | `._truncate(x)` |
+| `gcd(x, y)` | `._gcd(x, y)` (the number theory of gp, AHO (the user, 2026-12-03), and Mod with lift and centerlift, AHP) |
+| `lcm(x, y)` | `._lcm(x, y)` |
+| `valuation(x, p)` | `._valuation(x, p)` |
+| `logint(x, b)` | `._logint(x, b)` |
+| `sqrtint(x)` | `._sqrtint(x)` |
+| `sqrtnint(x, k)` | `._sqrtnint(x, k)` |
+| `binomial(n, k)` | `._binomial(n, k)` |
+| `Mod(a, n)` | `._Mod(a, n)` |
+| `lift(m)` | `._lift(m)` |
+| `centerlift(m)` | `._centerlift(m)` |
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
 | `mark(x)` | `._mark(x)` (the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
 | `mark_once(x)` | `._mark_once(x)` |

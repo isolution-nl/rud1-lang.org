@@ -104,13 +104,13 @@ power.
 
 ```text
 ? [7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]
-> [7/2,3,1,3,1/2]
+> [3.5,3,1,3,0.5]
 
 ? [-7 // 2, -7 % 2, 7 // -2, 7 % -2]
 > [-4,1,-3,1]
 
 ? [2^100, 2^-3, -3^2]
-> [1267650600228229401496703205376,1/8,-9]
+> [1267650600228229401496703205376,0.125,-9]
 ```
 
 Sound all over: a value is what it says, or there is none. A `uint` minus a larger `uint`
@@ -137,7 +137,7 @@ and tightened there as far as it goes.
 
 ```text
 ? [1.5 + 1, 7 / 2.0, 1.0e3, 1e3, 2e-3]
-> [2.50000000000000,3.50000000000000,1000.00000000000,1000,1/500]
+> [2.5,3.5,1000,1000,0.002]
 
 ? [0.25 + 0.5 == 0.75, 1/10 + 2/10 == 3/10]
 > [True,True]
@@ -151,7 +151,7 @@ and tightened there as far as it goes.
 Output:
 
 ```text
-0.300000000000000
+0.3
 ```
 
 A comparison gives a `bool`, shown as `1` or `0`. `==` compares values across the kinds of
@@ -491,8 +491,8 @@ say("half: ", total / 2, ", as a float: ", total / 2.0);
 Output:
 
 ```text
-total: 3 items, [1,1/2,"x"]
-half: 3/2, as a float: 1.50000000000000
+total: 3 items, [1,0.5,"x"]
+half: 1.5, as a float: 1.5
 ```
 
 `sprintf(format, values)` writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is

@@ -203,10 +203,10 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 <p><strong>Arithmetic.</strong> <code>/</code> is exact, <code>//</code> and <code>%</code> are the Euclidean quotient and its remainder, which is never negative.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 + 2 * 3</code></td><td class="r"><code>7</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]</code></td><td class="r"><code>[7/2,3,1,-4,1]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>[7/2,3,1,-4,1]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[2^10, -3^2, 2^3^2]</code></td><td class="r"><code>[1024,-9,512]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 &lt; 2 &lt;= 3, 7 &lt;=&gt; 3, abs(-5)]</code></td><td class="r"><code>[True,1,5]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1.5 + 0.25, 3.0 / 4]</code></td><td class="r"><code>[1.75000000000000,0.750000000000000]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1.5 + 0.25, 3.0 / 4]</code></td><td class="r"><code>[1.75,0.75]</code></td></tr>
 </table></div>
 <p><strong>Big numbers.</strong> Whole numbers have no upper limit.</p>
 <div class="ex"><table class="ex">
@@ -214,10 +214,10 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 </table></div>
 <p><strong>Rationals.</strong></p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1/3 + 1/6</code></td><td class="r"><code>1/2</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[(2/3)^3, 2^-3, (1/2)^-2]</code></td><td class="r"><code>[8/27,1/8,4]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1/3 + 1/6<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>1/2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[(2/3)^3, 2^-3, (1/2)^-2]<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>[8/27,1/8,4]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sum([1/k | k &lt;- [1..10]])</code></td><td class="r"><code>7381/2520</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1/4 + 0.5, 0.5 == 1/2]</code></td><td class="r"><code>[0.750000000000000,True]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1/4 + 0.5, 0.5 == 1/2]</code></td><td class="r"><code>[0.75,True]</code></td></tr>
 </table></div>
 <p><strong>Ranges.</strong> A step follows <code>;</code>; a range among other elements is spliced in, in parentheses after a lone element (<code>[1, 3..9]</code> is a compile error that names the step).</p>
 <div class="ex"><table class="ex">
