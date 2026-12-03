@@ -188,7 +188,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
 <p>Every function of the library with a doc comment, made from the doc
 comments themselves (the REPL shows the same: <code>?NAME</code>,
@@ -296,17 +296,18 @@ href="#subst"><code>subst</code></a></li>
 <p><a id="apply"></a></p>
 <h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
 <p>f of each element of L, lazily (gp's apply; generation 68, ZN)</p>
-<pre><code>? my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)
-&gt; [1,4,9]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+</table></div>
 <p><a id="await"></a></p>
 <h3 id="awaitl-mode1-parallel"><code>await(L, @mode[...1])</code>
 (parallel)</h3>
 <p>a run's result, or a list's by its mode (A72, A73.4; spec §9a):
 L._await(), L._await("first_ok")</p>
-<pre><code>? my(r= task(() -&gt; 1 + 2)._run()); r._await()
-&gt; 3
-? my(L= [task(() -&gt; 1 + 2)._run(), task(() -&gt; 2 * 3)._run()]); L._await()
-&gt; [3,6]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= task(() -&gt; 1 + 2)._run()); r._await()</code></td><td class="r"><code>3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [task(() -&gt; 1 + 2)._run(), task(() -&gt; 2 * 3)._run()]); L._await()</code></td><td class="r"><code>[3,6]</code></td></tr>
+</table></div>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
 <p>the declaration, the program's end, use and embed, the types (A98.1;
@@ -399,7 +400,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 <code>stdout._say(1)</code> "undeclared 'stdout'";
 <code>._stdout._say(1)</code> names it for sure, and a program may still
 bind one of the names itself:
-<code>my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
+<code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <ul>
 <li>say(a, b) → ._stdout._say(a, b)</li>
 <li>print(a, b) → ._stdout._print(a, b)</li>
@@ -419,7 +420,7 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 <p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
-<code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
+<code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <ul>
 <li>if(c, a, b) → c._if(a, b)</li>
 <li>if(c1, a, c2, b, e) → c1._if(a, c2, b, e) -- flat, as
@@ -456,7 +457,7 @@ arguments are evaluated before the call, as the core's are.</p>
 <p>Skipped, <code>abs(-2)</code> gives "undeclared 'abs'";
 <code>._abs(-2)</code> names it for sure (VY), and a program may still
 bind one of the names itself:
-<code>my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
+<code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <ul>
 <li>abs(x) → ._abs(x)</li>
@@ -569,9 +570,9 @@ space <code>str</code>, which no bare module gives.</p>
 <p><code>lines(h)</code> reads the handle <code>h</code> to the end of
 its input when it is called, each line with its line end, as
 <code>h._read_line()</code> gives it:
-<code>for(line &lt;- lines(stdin), …)</code>;
+<code class="long">for(line &lt;- lines(stdin), …)</code>;
 <code>str.chomp(line)</code> takes the LF off.
-<code>opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
+<code class="long">opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
 gives the options by name and the operands as <code>args:</code>; a
 wrong argument writes the usage line on standard error and ends the
 program with status 2.</p>
@@ -612,115 +613,132 @@ still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
 <p>the bits of a and b both set; a negative number as in two's
 complement</p>
-<pre><code>? binand(12, 10)
-&gt; 8</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
+</table></div>
 <p><a id="binnot"></a></p>
 <h3 id="binnota-bits"><code>binnot(a)</code> (bits)</h3>
 <p>every bit flipped, two's complement</p>
-<pre><code>? binnot(5)
-&gt; -6</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
+</table></div>
 <p><a id="binor"></a></p>
 <h3 id="binora-b-bits"><code>binor(a, b)</code> (bits)</h3>
 <p>the bits of a or b set</p>
-<pre><code>? binor(12, 10)
-&gt; 14</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
+</table></div>
 <p><a id="binxor"></a></p>
 <h3 id="binxora-b-bits"><code>binxor(a, b)</code> (bits)</h3>
 <p>the bits set in one of a and b</p>
-<pre><code>? binxor(12, 10)
-&gt; 6</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
+</table></div>
 <p><a id="bitand"></a></p>
 <h3 id="bitanda-b-bits"><code>bitand(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binand"><code>binand</code></a> (gp's name)</p>
-<pre><code>? bitand(12, 10)
-&gt; 8</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
+</table></div>
 <p>Calls: <a href="#binand"><code>binand</code></a></p>
 <p><a id="bitclear"></a></p>
 <h3 id="bitclearx-n-bits"><code>bitclear(x, n)</code> (bits)</h3>
 <p>x with bit n off; <a href="#binxor"><code>binxor</code></a>, for no
 number of all but one bit (A03)</p>
-<pre><code>? bitclear(15, 1)
-&gt; 13</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitclear(15, 1)</code></td><td class="r"><code>13</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bitflip"></a></p>
 <h3 id="bitflipx-n-bits"><code>bitflip(x, n)</code> (bits)</h3>
 <p>x with bit n the other way</p>
-<pre><code>? bitflip(8, 0)
-&gt; 9</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitflip(8, 0)</code></td><td class="r"><code>9</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binxor"><code>binxor</code></a></p>
 <p><a id="bitneg"></a></p>
 <h3 id="bitnegx-n1-bits"><code>bitneg(x, @n[...1])</code> (bits)</h3>
 <p>every bit flipped; of n[0] &gt;= 0 only the low n[0] bits are kept
 (gp)</p>
-<pre><code>? bitneg(5, 4)
-&gt; 10</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitneg(5, 4)</code></td><td class="r"><code>10</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitnegimply"></a></p>
 <h3 id="bitnegimplyx-y-bits"><code>bitnegimply(x, y)</code> (bits)</h3>
 <p>the bits of x not in y</p>
-<pre><code>? bitnegimply(12, 10)
-&gt; 4</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitnegimply(12, 10)</code></td><td class="r"><code>4</code></td></tr>
+</table></div>
 <p>Calls: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitor"></a></p>
 <h3 id="bitora-b-bits"><code>bitor(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binor"><code>binor</code></a> (gp's name)</p>
-<pre><code>? bitor(12, 10)
-&gt; 14</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
+</table></div>
 <p>Calls: <a href="#binor"><code>binor</code></a></p>
 <p><a id="bitset"></a></p>
 <h3 id="bitsetx-n-bits"><code>bitset(x, n)</code> (bits)</h3>
 <p>x with bit n on</p>
-<pre><code>? bitset(8, 1)
-&gt; 10</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bittest"></a></p>
 <h3 id="bittestx-n-bits"><code>bittest(x, n)</code> (bits)</h3>
 <p>whether bit n of x is on</p>
-<pre><code>? [bittest(5, 0), bittest(5, 1)]
-&gt; [True,False]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[bittest(5, 0), bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
 <p><a id="bitxor"></a></p>
 <h3 id="bitxora-b-bits"><code>bitxor(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binxor"><code>binxor</code></a> (gp's name)</p>
-<pre><code>? bitxor(12, 10)
-&gt; 6</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
+</table></div>
 <p>Calls: <a href="#binxor"><code>binxor</code></a></p>
 <p><a id="call"></a></p>
 <h3 id="callf-l-lists"><code>call(f, L)</code> (lists)</h3>
 <p>f with the elements of L as its arguments, f(@L)</p>
-<pre><code>? call(max, [2, 9])
-&gt; 9</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>call(max, [2, 9])</code></td><td class="r"><code>9</code></td></tr>
+</table></div>
 <p><a id="ceil"></a></p>
 <h3 id="ceilx-step1-numbers"><code>ceil(x, @step[...1])</code>
 (numbers)</h3>
 <p>the least whole number not below x; with a step, the least multiple
 of it (UF, VA)</p>
-<pre><code>? ceil(-1/2)
-&gt; 0
-? ceil(7/2, 2)
-&gt; 4</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>ceil(-1/2)</code></td><td class="r"><code>0</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>ceil(7/2, 2)</code></td><td class="r"><code>4</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="cmp"></a></p>
 <h3 id="cmpa-b-lists"><code>cmp(a, b)</code> (lists)</h3>
 <p>-1, 0 or 1 by the universal order, 0 exactly when a === b (A103)</p>
-<pre><code>? cmp(1, &quot;a&quot;)
-&gt; -1</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>cmp(1, &quot;a&quot;)</code></td><td class="r"><code>-1</code></td></tr>
+</table></div>
 <p><a id="col"></a></p>
 <h3 id="colv-lists"><code>col(v)</code> (lists)</h3>
 <p>the column of v: a list of one-element rows (spec §7)</p>
-<pre><code>? my(v= [1, 2]); col(v)
-&gt; [[1],[2]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2]); col(v)</code></td><td class="r"><code>[[1],[2]]</code></td></tr>
+</table></div>
 <p><a id="convert"></a></p>
 <h3 id="convertp-x-data"><code>convert(p, x)</code> (data)</h3>
 <p>x through the pair p= [r, w]: read by r, written by w, its named
 fields passed on (A05.8); x a str or bytes, the result bytes</p>
-<pre><code>? my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)
-&gt; b&quot;31/2026&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)</code></td><td class="r"><code>b&quot;31/2026&quot;</code></td></tr>
+</table></div>
 <p><a id="csv"></a></p>
 <h3 id="csv-csv"><code>csv</code> (csv)</h3>
 <p>CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user,
@@ -751,8 +769,9 @@ fields (they stay str).</p>
 0 in the order named: a list split by ",", each a name of h, a number
 from 1, or a range of numbers, 2-4, 3- (to the last); a number that is
 also a name of h is refused, as is a name not in h</p>
-<pre><code>? use(&quot;csv&quot;); csv.columns([&quot;id&quot;, &quot;name&quot;, &quot;n&quot;], &quot;n,1-2,name&quot;)
-&gt; [2,0,1,1]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.columns([&quot;id&quot;, &quot;name&quot;, &quot;n&quot;], &quot;n,1-2,name&quot;)</code></td><td class="r"><code>[2,0,1,1]</code></td></tr>
+</table></div>
 <p><a id="csv.csv_check"></a></p>
 <h3 id="csvcsv_checkop-sep-csv"><code>csv.csv_check(op, sep)</code>
 (csv)</h3>
@@ -763,45 +782,51 @@ CR or LF</p>
 <p>the field f (a str) as a CSV or TSV line writes it with the separator
 sep: in quotes, each " doubled, where it holds sep, a ", a CR or a
 LF</p>
-<pre><code>? use(&quot;csv&quot;); [csv.field(&quot;a&quot;, &quot;,&quot;), csv.field(&quot;a,b&quot;, &quot;,&quot;), csv.field(&quot;say \&quot;hi\&quot;&quot;, &quot;\t&quot;)]
-&gt; [&quot;a&quot;,&quot;\&quot;a,b\&quot;&quot;,&quot;\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.field(&quot;a&quot;, &quot;,&quot;), csv.field(&quot;a,b&quot;, &quot;,&quot;), csv.field(&quot;say \&quot;hi\&quot;&quot;, &quot;\t&quot;)]</code></td><td class="r"><code>[&quot;a&quot;,&quot;\&quot;a,b\&quot;&quot;,&quot;\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;&quot;]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#csv.csv_check"><code>csv.csv_check</code></a></p>
 <p><a id="csv.line"></a></p>
 <h3 id="csvlinefs-sep-csv"><code>csv.line(fs, sep)</code> (csv)</h3>
 <p>the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end</p>
-<pre><code>? use(&quot;csv&quot;); csv.line([&quot;a&quot;, &quot;b,c&quot;, &quot;&quot;], &quot;,&quot;)
-&gt; &quot;a,\&quot;b,c\&quot;,&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.line([&quot;a&quot;, &quot;b,c&quot;, &quot;&quot;], &quot;,&quot;)</code></td><td class="r"><code>&quot;a,\&quot;b,c\&quot;,&quot;</code></td></tr>
+</table></div>
 <p>Calls: <a href="#csv.field"><code>csv.field</code></a></p>
 <p><a id="csv.number"></a></p>
 <h3 id="csvnumbers-csv"><code>csv.number(s)</code> (csv)</h3>
 <p>the str s read as a number when it is one, [x], else []: an optional
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
-<pre><code>? use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]
-&gt; [[-5/4],[7],[],[]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-5/4],[7],[],[]]</code></td></tr>
+</table></div>
 <p><a id="csv.records"></a></p>
 <h3 id="csvrecordss-sep-csv"><code>csv.records(s, sep)</code> (csv)</h3>
 <p>the rows of the CSV or TSV text s after its first, the header: each a
 dict of its fields by the header's names, in their order; refused as
 table refuses</p>
-<pre><code>? use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)
-&gt; [[name:&quot;ab&quot;,n:&quot;1&quot;],[name:&quot;cd&quot;,n:&quot;2&quot;]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;],[name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#csv.table"><code>csv.table</code></a></p>
 <p><a id="csv.rows"></a></p>
 <h3 id="csvrowss-sep-csv"><code>csv.rows(s, sep)</code> (csv)</h3>
 <p>the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
 each a list of its fields (str); an empty s has none</p>
-<pre><code>? use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)
-&gt; [[&quot;a&quot;,&quot;b,c&quot;],[&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b,c&quot;],[&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#csv.csv_check"><code>csv.csv_check</code></a></p>
 <p><a id="csv.table"></a></p>
 <h3 id="csvtables-sep-csv"><code>csv.table(s, sep)</code> (csv)</h3>
 <p>the rows of the CSV or TSV text s, as rows gives them, its first the
 header: refused where the header names a column twice or a row has more
 or fewer fields than it</p>
-<pre><code>? use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)
-&gt; [[&quot;name&quot;,&quot;n&quot;],[&quot;ab&quot;,&quot;1&quot;]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;],[&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#csv.rows"><code>csv.rows</code></a></p>
 <p><a id="currency"></a></p>
 <h3
@@ -814,25 +839,29 @@ id="currency_reads-decimals-data"><code>currency_read(s, decimals)</code>
 (data)</h3>
 <p>the <a href="#currency"><code>currency</code></a> value of the text
 s, with that many decimals</p>
-<pre><code>? currency_read(&quot;12.50&quot;, 2)
-&gt; [amount:1250,decimals:2]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>currency_read(&quot;12.50&quot;, 2)</code></td><td class="r"><code>[amount:1250,decimals:2]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#currency"><code>currency</code></a></p>
 <p><a id="currency_text"></a></p>
 <h3 id="currency_textc-data"><code>currency_text(c)</code> (data)</h3>
 <p>the text of a <a href="#currency"><code>currency</code></a> value:
 its amount with its decimals</p>
-<pre><code>? my(c= currency_read(&quot;12.50&quot;, 2)); currency_text(c)
-&gt; &quot;12.50&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(c= currency_read(&quot;12.50&quot;, 2)); currency_text(c)</code></td><td class="r"><code>&quot;12.50&quot;</code></td></tr>
+</table></div>
 <p><a id="dict"></a></p>
 <h3 id="dictm-lists"><code>dict(m)</code> (lists)</h3>
 <p>a [:: …] as a dict, a key with one value each (A95.7)</p>
-<pre><code>? my(m= [:: a: 1, b: 2]); dict(m)
-&gt; [a:1,b:2]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= [:: a: 1, b: 2]); dict(m)</code></td><td class="r"><code>[a:1,b:2]</code></td></tr>
+</table></div>
 <p><a id="dot"></a></p>
 <h3 id="dotv-w-lists"><code>dot(v, w)</code> (lists)</h3>
 <p>the sum of the products of the elements of v and w at each place</p>
-<pre><code>? my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)
-&gt; 32</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)</code></td><td class="r"><code>32</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="exit"></a></p>
@@ -847,19 +876,19 @@ href="#sum"><code>sum</code></a></p>
 (numbers)</h3>
 <p>the greatest whole number not above x; with a step, the greatest
 multiple of it (UF, VA)</p>
-<pre><code>? floor(-1/2)
-&gt; -1
-? floor(-654, 100)
-&gt; -700</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>floor(-1/2)</code></td><td class="r"><code>-1</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>floor(-654, 100)</code></td><td class="r"><code>-700</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="fold"></a></p>
 <h3 id="foldf-a1-l-lists"><code>fold(f, @a[...1], L)</code> (lists)</h3>
 <p>fold(f, L) of an empty list: undef</p>
-<pre><code>? my(L= [1, 2, 3, 4]); fold((a, b) -&gt; a + b, L)
-&gt; 10
-? my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)
-&gt; 7</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); fold((a, b) -&gt; a + b, L)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)</code></td><td class="r"><code>7</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a></p>
 <p><a id="format"></a></p>
@@ -928,7 +957,7 @@ id="formatfmt_none_ofcode-format"><code>format.fmt_none_of(code)</code>
 <a href="#format.fmt_percent"><code>format.fmt_percent</code></a></p>
 <p><a id="format.fmt_plain"></a></p>
 <h3
-id="formatfmt_plaincv-f-c-prec-left-sharp-format"><code>format.fmt_plain(cv, f, c, prec, left, sharp)</code>
+id="formatfmt_plaincv-f-c-prec-left-sharp-format"><code class="long">format.fmt_plain(cv, f, c, prec, left, sharp)</code>
 (format)</h3>
 <p>%s %c %u %x %X %o %b %B: [text, value]</p>
 <p>Calls: <a href="#format.fmt_count"><code>format.fmt_count</code></a>,
@@ -947,7 +976,7 @@ href="#max"><code>max</code></a></p>
 <p>the nearest whole number of q &gt;= 0, ties to even (C's printf)</p>
 <p><a id="format.fmt_signed"></a></p>
 <h3
-id="formatfmt_signedcv-f-c-prec-left-sharp-format"><code>format.fmt_signed(cv, f, c, prec, left, sharp)</code>
+id="formatfmt_signedcv-f-c-prec-left-sharp-format"><code class="long">format.fmt_signed(cv, f, c, prec, left, sharp)</code>
 (format)</h3>
 <p>%d %i %f %F %e %E %g %G: [text, value]</p>
 <p>Calls: <a href="#format.fmt_exact"><code>format.fmt_exact</code></a>,
@@ -980,15 +1009,13 @@ href="#format.fmt_digits"><code>format.fmt_digits</code></a></p>
 writes;</p>
 <p>it reads too, and its tree holds the padding: plain values go through
 sprintf (A117)</p>
-<pre><code>? use(&quot;format&quot;);
-? format.format(&quot;%s|%s&quot;)
-&gt; t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}
-? str(pack(format.format(&quot;%s|%s&quot;), [&quot;ab&quot;, &quot;cd&quot;]))
-&gt; &quot;ab|cd&quot;
-? unpack(format.format(&quot;%5d|%s&quot;), b&quot;   42|ab&quot;)
-&gt; [[b&quot;   &quot;,[[42]]],b&quot;|&quot;,b&quot;ab&quot;]
-? str(pack(format.format(&quot;%5d|%s&quot;), [[b&quot;   &quot;, [[42]]], &quot;ab&quot;]))
-&gt; &quot;   42|ab&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%s|%s&quot;), [&quot;ab&quot;, &quot;cd&quot;]))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(format.format(&quot;%5d|%s&quot;), b&quot;   42|ab&quot;)</code></td><td class="r"><code>[[b&quot;   &quot;,[[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%5d|%s&quot;), [[b&quot;   &quot;, [[42]]], &quot;ab&quot;]))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 <p><a id="format.sprintf"></a></p>
@@ -998,11 +1025,11 @@ href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 it</p>
 <p>A conversion not translated yet is an error that names it ("not
 yet").</p>
-<pre><code>? use(&quot;format&quot;);
-? format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)
-&gt; &quot;   42|ab  |&quot;
-? format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)
-&gt; &quot;0.667 ff 1.234500e+04&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
+</table></div>
 <p>Calls: <a href="#format.fmt_exact"><code>format.fmt_exact</code></a>,
 <a href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>,
 <a href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
@@ -1019,8 +1046,9 @@ Without it a condition takes a bool only (decision 521). The normalized
 code shows each such condition as its comparison (n != 0, s != "", #L !=
 0), or as lax_bool.bool_r_w(x) where the type is not seen in the
 code.</p>
-<pre><code>? use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)
-&gt; &quot;y&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
+</table></div>
 <p><a id="lines"></a></p>
 <h3 id="linesh-io"><code>lines(h)</code> (io)</h3>
 <p>a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"):
@@ -1038,33 +1066,37 @@ forced)</p>
 element 0 the whole match, then each group in order, a named one
 (<code>(?P&lt;name&gt;…)</code>) by its name, False for a group that
 took no part; undef when there is none</p>
-<pre><code>? match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)
-&gt; [&quot;2024-12&quot;,&quot;2024&quot;,&quot;12&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,&quot;12&quot;]</code></td></tr>
+</table></div>
 <p><a id="matchall"></a></p>
 <h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
 <p>every match of the regex r in s, left to right, each as match gives
 it; an empty match right after a match is none (RE2's rule)</p>
-<pre><code>? matchall(re&quot;a+&quot;, &quot;caaba&quot;)
-&gt; [[&quot;aa&quot;],[&quot;a&quot;]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>matchall(re&quot;a+&quot;, &quot;caaba&quot;)</code></td><td class="r"><code>[[&quot;aa&quot;],[&quot;a&quot;]]</code></td></tr>
+</table></div>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
 all of one kind</p>
-<pre><code>? max(3, 7, 5)
-&gt; 7</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>max(3, 7, 5)</code></td><td class="r"><code>7</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.extreme"><code>__CORE__.extreme</code></a></p>
 <p><a id="min"></a></p>
 <h3 id="minv1-numbers"><code>min(@v[1...])</code> (numbers)</h3>
 <p>the least of the arguments, or of the elements of a single list, all
 of one kind</p>
-<pre><code>? min([3, 7, 5])
-&gt; 3</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>min([3, 7, 5])</code></td><td class="r"><code>3</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.extreme"><code>__CORE__.extreme</code></a></p>
 <p><a id="opts"></a></p>
 <h3
-id="optsargs-spec-operands1-program"><code>opts(args, spec, @operands[...1])</code>
+id="optsargs-spec-operands1-program"><code class="long">opts(args, spec, @operands[...1])</code>
 (program)</h3>
 <p>the options in args by spec, a record of options by their long names,
 each [short: "n", type: uint(), default: 10]; short: and default: may be
@@ -1084,10 +1116,10 @@ a valued one in a bundle, a required one missing, an operand too many or
 too few): on standard error the program's name and what is wrong, then
 the usage line (opts.usage), and the program ends with status 2 (queue
 155)</p>
-<pre><code>? opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])
-&gt; [n:5,args:[&quot;x&quot;]]
-? opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])
-&gt; [l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,args:[&quot;x&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opts_prog"><code>__CORE__.opts_prog</code></a>, <a
 href="#__CORE__.opts_spec"><code>__CORE__.opts_spec</code></a>, <a
@@ -1098,43 +1130,48 @@ href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <h3 id="parapplyf-l-parallel"><code>parapply(f, L)</code>
 (parallel)</h3>
 <p>f of each element of L, forced in parallel (gp's parapply; A19)</p>
-<pre><code>? my(L= [1, 2]); parapply((x) -&gt; x + 1, L)
-&gt; [2,3]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); parapply((x) -&gt; x + 1, L)</code></td><td class="r"><code>[2,3]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#apply"><code>apply</code></a></p>
 <p><a id="parselect"></a></p>
 <h3 id="parselectf-l-parallel"><code>parselect(f, L)</code>
 (parallel)</h3>
 <p>the elements x of L with f(x), f in parallel</p>
-<pre><code>? my(L= [1, 2, 3]); parselect((x) -&gt; x &gt; 1, L)
-&gt; [2,3]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); parselect((x) -&gt; x &gt; 1, L)</code></td><td class="r"><code>[2,3]</code></td></tr>
+</table></div>
 <p><a id="parsum"></a></p>
 <h3 id="parsuml-f1-parallel"><code>parsum(L, @f[...1])</code>
 (parallel)</h3>
 <p>the sum, the terms forced in parallel</p>
-<pre><code>? my(L= [1, 2, 3]); parsum(L)
-&gt; 6</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); parsum(L)</code></td><td class="r"><code>6</code></td></tr>
+</table></div>
 <p>Calls: <a href="#apply"><code>apply</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="parvector"></a></p>
 <h3 id="parvectorn-f-parallel"><code>parvector(n, f)</code>
 (parallel)</h3>
 <p>[f(1), .., f(n)], forced in parallel</p>
-<pre><code>? parvector(3, (i) -&gt; i^2)
-&gt; [1,4,9]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>parvector(3, (i) -&gt; i^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+</table></div>
 <p><a id="print"></a></p>
 <h3 id="printv-io"><code>print(@v)</code> (io)</h3>
 <p>print(…), standard output's print (A80.10)</p>
-<pre><code>? print(&quot;x = &quot;, 3)
-&gt; 3</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>print(&quot;x = &quot;, 3)</code></td><td class="r"><code>3</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 <p><a id="prod"></a></p>
 <h3 id="prodl-f1-numbers"><code>prod(L, @f[...1])</code> (numbers)</h3>
 <p>the product of the elements of L, or of f[0] of each; 1 for none</p>
-<pre><code>? prod([1, 2, 3, 4])
-&gt; 24
-? prod([])
-&gt; 1</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>prod([1, 2, 3, 4])</code></td><td class="r"><code>24</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>prod([])</code></td><td class="r"><code>1</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
 <p><a id="read_line"></a></p>
 <h3 id="read_linetimeout-oo-io"><code>read_line(timeout= oo)</code>
@@ -1150,68 +1187,74 @@ one an error; re"…" is one compiled when compiled. RE2's syntax and
 semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear
 time, leftmost-first; on a str by grapheme clusters (. is one cluster, a
 class takes one), on bytes by bytes</p>
-<pre><code>? regex(&quot;[0-9]+&quot;)
-&gt; re&quot;[0-9]+&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;[0-9]+&quot;)</code></td><td class="r"><code>re&quot;[0-9]+&quot;</code></td></tr>
+</table></div>
 <p><a id="reverse"></a></p>
 <h3 id="reversel-lists"><code>reverse(L)</code> (lists)</h3>
 <p>the elements of the list L last first, or the characters of the str
 L</p>
-<pre><code>? [reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([])]
-&gt; [[3,2,1],&quot;cba&quot;,[]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([])]</code></td><td class="r"><code>[[3,2,1],&quot;cba&quot;,[]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
 <p><a id="round"></a></p>
 <h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
 (numbers)</h3>
 <p>to the nearest whole number, a half to the even one; with a step, to
 the nearest multiple of it (UF, VA)</p>
-<pre><code>? round(5/2)
-&gt; 2
-? round(7/2)
-&gt; 4
-? round(1234, 100)
-&gt; 1200</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>round(5/2)</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>round(7/2)</code></td><td class="r"><code>4</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>round(1234, 100)</code></td><td class="r"><code>1200</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
 <p>say(…), standard output's say (A80.10)</p>
-<pre><code>? say(&quot;x = &quot;, 3)
-&gt; 3</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;x = &quot;, 3)</code></td><td class="r"><code>3</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 <p><a id="scan"></a></p>
 <h3 id="scanf-a1-l-lists"><code>scan(f, @a[...1], L)</code> (lists)</h3>
 <p>the values a <a href="#fold"><code>fold</code></a> passes through,
 one per element of L</p>
-<pre><code>? scan((a, b) -&gt; a + b, [1, 2, 3])
-&gt; [1,3,6]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>scan((a, b) -&gt; a + b, [1, 2, 3])</code></td><td class="r"><code>[1,3,6]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.pure"><code>__CORE__.pure</code></a></p>
 <p><a id="select"></a></p>
 <h3 id="selectf-l-lists"><code>select(f, L)</code> (lists)</h3>
 <p>the elements of L for which f holds, lazily (gp's select; ZN)</p>
-<pre><code>? my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)
-&gt; [2,4]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)</code></td><td class="r"><code>[2,4]</code></td></tr>
+</table></div>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
 the widest kind of === ones (A103)</p>
-<pre><code>? set([2, 1, 2, &quot;a&quot;])
-&gt; set([1,2,&quot;a&quot;])</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([2, 1, 2, &quot;a&quot;])</code></td><td class="r"><code>set([1,2,&quot;a&quot;])</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
 <p><a id="shift"></a></p>
 <h3 id="shiftx-n-bits"><code>shift(x, n)</code> (bits)</h3>
 <p>x times 2^n, as in gp; of a whole x a negative n cuts towards 0</p>
-<pre><code>? shift(5, 2)
-&gt; 20
-? shift(-5, -1)
-&gt; -2</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>shift(5, 2)</code></td><td class="r"><code>20</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>shift(-5, -1)</code></td><td class="r"><code>-2</code></td></tr>
+</table></div>
 <p><a id="sort"></a></p>
 <h3 id="sortl-f1-lists"><code>sort(L, @f[...1])</code> (lists)</h3>
 <p>L in order by f[0], else by <a href="#cmp"><code>cmp</code></a>
 (A103); stable: equal elements keep their order</p>
-<pre><code>? sort([3, 1, 2])
-&gt; [1,2,3]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
@@ -1223,23 +1266,24 @@ href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
 and \\ a backslash (RE2's); t is of s's kind, str or bytes</p>
-<pre><code>? subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)
-&gt; &quot;[ann] [bob]&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
+</table></div>
 <p><a id="sum"></a></p>
 <h3 id="suml-f1-numbers"><code>sum(L, @f[...1])</code> (numbers)</h3>
 <p>the sum of the elements of L, or of f[0] of each; 0 for none</p>
-<pre><code>? sum([1, 2, 3])
-&gt; 6
-? sum([1, 2, 3], (x) -&gt; x^2)
-&gt; 14
-? sum([])
-&gt; 0</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([1, 2, 3])</code></td><td class="r"><code>6</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([1, 2, 3], (x) -&gt; x^2)</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([])</code></td><td class="r"><code>0</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
 <p><a id="swap"></a></p>
 <h3 id="swapv-r1-r2-lists"><code>swap(v, r1, r2)</code> (lists)</h3>
 <p>v with the blocks at the ranges r1 and r2 traded (spec §5)</p>
-<pre><code>? my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])
-&gt; [4,5,3,1,2]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])</code></td><td class="r"><code>[4,5,3,1,2]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.part"><code>__CORE__.part</code></a>, <a
 href="#__CORE__.range_ends"><code>__CORE__.range_ends</code></a>, <a
@@ -1249,15 +1293,17 @@ href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
 (A94.8)</p>
-<pre><code>? my(M= [[1, 2], [3, 4]]); M._t()
-&gt; [[1,3],[2,4]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); M._t()</code></td><td class="r"><code>[[1,3],[2,4]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="transpose"></a></p>
 <h3 id="transposem-lists"><code>transpose(M)</code> (lists)</h3>
 <p>M\ by name (gp mattranspose)</p>
-<pre><code>? my(M= [[1, 2], [3, 4]]); transpose(M)
-&gt; [[1,3],[2,4]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); transpose(M)</code></td><td class="r"><code>[[1,3],[2,4]]</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="truncate"></a></p>
@@ -1265,10 +1311,10 @@ href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 (numbers)</h3>
 <p>x without its fraction, towards 0; with a step, the multiple of it
 towards 0 (UF, VA)</p>
-<pre><code>? truncate(-7/2)
-&gt; -3
-? truncate(-654, 100)
-&gt; -600</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>truncate(-7/2)</code></td><td class="r"><code>-3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>truncate(-654, 100)</code></td><td class="r"><code>-600</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
 <a href="#ceil"><code>ceil</code></a>, <a
 href="#floor"><code>floor</code></a></p>
@@ -1298,7 +1344,7 @@ href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 <p>a call as a message shows it: str.substr("abc", 5, 1)</p>
 <p><a id="__CORE__.child_after"></a></p>
 <h3
-id="__core__child_afterh-id-k-o"><code>__CORE__.child_after(h, id, k, o)</code></h3>
+id="__core__child_afterh-id-k-o"><code class="long">__CORE__.child_after(h, id, k, o)</code></h3>
 <p>a hooked child's hooks after its kth try (A121), o its outcome [ok,
 status or message, auto, moment, max]: a retry made due (after_result's
 retry: too, AF), else its end</p>
@@ -1326,7 +1372,7 @@ href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
 <p><a id="__CORE__.child_handle"></a></p>
 <h3
-id="__core__child_handleaw-hs-r"><code>__CORE__.child_handle(aw, hs, r)</code></h3>
+id="__core__child_handleaw-hs-r"><code class="long">__CORE__.child_handle(aw, hs, r)</code></h3>
 <p>the handle of a clone: or system: task (decision 733), one handle for
 the three modes: run() starts it once and gives the handle (with await:
 True its exit value), await() its exit value when it has ended (an error
@@ -1340,7 +1386,7 @@ href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.child_task"></a></p>
 <h3
-id="__core__child_taskaw-h-code-r-rec"><code>__CORE__.child_task(aw, h, code, r, rec)</code></h3>
+id="__core__child_taskaw-h-code-r-rec"><code class="long">__CORE__.child_task(aw, h, code, r, rec)</code></h3>
 <p>a clone: or system: task defined (decisions 730 to 733): aw whether
 its run awaits, h its hooks (False for none), code the clone's code
 (False for a program), r what the host gives: its number r[0], its ends
@@ -1484,7 +1530,7 @@ an error naming the first other</p>
 href="#__CORE__.hook_names"><code>__CORE__.hook_names</code></a></p>
 <p><a id="__CORE__.hyper"></a></p>
 <h3
-id="__core__hyperop-f-a-b-side"><code>__CORE__.hyper(op, f, a, b, side)</code></h3>
+id="__core__hyperop-f-a-b-side"><code class="long">__CORE__.hyper(op, f, a, b, side)</code></h3>
 <p>the hyper operators (spec §7): a &gt;&gt;op&lt;&lt; b by place
 ("both"), a &gt;&gt;op s ("left"), s op&lt;&lt; a ("right"); recursive
 on nested lists</p>
@@ -1500,7 +1546,7 @@ lists</p>
 href="#__CORE__.hyper_what"><code>__CORE__.hyper_what</code></a></p>
 <p><a id="__CORE__.hyper_at"></a></p>
 <h3
-id="__core__hyper_atop-f-x-y-side"><code>__CORE__.hyper_at(op, f, x, y, side)</code></h3>
+id="__core__hyper_atop-f-x-y-side"><code class="long">__CORE__.hyper_at(op, f, x, y, side)</code></h3>
 <p>one place of a hyper operator: a nested list goes down, else f</p>
 <p>Calls: <a href="#__CORE__.hyper"><code>__CORE__.hyper</code></a></p>
 <p><a id="__CORE__.hyper_index"></a></p>
@@ -1530,7 +1576,7 @@ record, set or bytes value), True for everything else ("0", [0], [[]]
 are True); oo and -oo True; a value not defined stays as it is</p>
 <p><a id="__CORE__.level"></a></p>
 <h3
-id="__core__levellv-place-on-v"><code>__CORE__.level(lv, place, on, v)</code></h3>
+id="__core__levellv-place-on-v"><code class="long">__CORE__.level(lv, place, on, v)</code></h3>
 <p>a line of the level lv (A59.6) on standard error: the time, the
 level, the place, the text; panic and abort then end the run (status 70
 and 1)</p>
@@ -1614,7 +1660,7 @@ href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 <p><a id="__CORE__.oo_parts"></a></p>
 <h3
-id="__core__oo_partsr-name-place"><code>__CORE__.oo_parts(r, name, place)</code></h3>
+id="__core__oo_partsr-name-place"><code class="long">__CORE__.oo_parts(r, name, place)</code></h3>
 <p>a start's option r as the host takes it (decision 715): oo is a state
 and no part of a list a host call can read, so a part named name (or the
 unnamed one at place) that is oo is told apart: [False, r] for what is
@@ -1642,7 +1688,7 @@ for -e (read only when needed: a core without ._sys.program reads the
 rest)</p>
 <p><a id="__CORE__.opts_spec"></a></p>
 <h3
-id="__core__opts_specop-spec-operands"><code>__CORE__.opts_spec(op, spec, operands)</code></h3>
+id="__core__opts_specop-spec-operands"><code class="long">__CORE__.opts_spec(op, spec, operands)</code></h3>
 <p>opts's spec and operands checked: [the options, each as opts_option
 gives it, the operands, each as opts_operand gives it]</p>
 <p>Calls: <a
@@ -1650,19 +1696,20 @@ href="#__CORE__.opts_operand"><code>__CORE__.opts_operand</code></a>, <a
 href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a></p>
 <p><a id="__CORE__.opts_usage"></a></p>
 <h3
-id="__core__opts_usagespec-operands1"><code>__CORE__.opts_usage(spec, @operands[...1])</code></h3>
+id="__core__opts_usagespec-operands1"><code class="long">__CORE__.opts_usage(spec, @operands[...1])</code></h3>
 <p>opts.usage: the usage line opts writes for spec and operands, for a
 program's own checks of its arguments, which then write it on standard
 error and end with status 2 (queue 166)</p>
-<pre><code>? opts.usage([n: [short: &quot;n&quot;, type: uint(), default: 10], v: [short: &quot;v&quot;, type: bool()]], [&quot;FILE...&quot;])
-&gt; &quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts.usage([n: [short: &quot;n&quot;, type: uint(), default: 10], v: [short: &quot;v&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>&quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></td></tr>
+</table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opts_prog"><code>__CORE__.opts_prog</code></a>, <a
 href="#__CORE__.opts_spec"><code>__CORE__.opts_spec</code></a>, <a
 href="#__CORE__.opts_usage_line"><code>__CORE__.opts_usage_line</code></a></p>
 <p><a id="__CORE__.opts_usage_line"></a></p>
 <h3
-id="__core__opts_usage_lineprog-os-ps"><code>__CORE__.opts_usage_line(prog, os, ps)</code></h3>
+id="__core__opts_usage_lineprog-os-ps"><code class="long">__CORE__.opts_usage_line(prog, os, ps)</code></h3>
 <p>the usage line: the program, each option ([ ] round one that is not
 required, its type after it), the operands ([NAME] one that may be left
 out, [NAME...] any number, NAME... one or more)</p>
@@ -1733,7 +1780,7 @@ one below; through floor, so the result keeps the sign of x's type</p>
 <p>Calls: <a href="#floor"><code>floor</code></a></p>
 <p><a id="__CORE__.round_half_random"></a></p>
 <h3
-id="__core__round_half_randomx-step1"><code>__CORE__.round_half_random(x, @step[...1])</code></h3>
+id="__core__round_half_randomx-step1"><code class="long">__CORE__.round_half_random(x, @step[...1])</code></h3>
 <p>round.half_random, a stand-in until the random stream (WW): a tie
 goes the other way from the previous tie, the first up, one count per
 process; other values as round; impure: a lazy context refuses it, a
@@ -1757,11 +1804,11 @@ href="#__CORE__.slice_why"><code>__CORE__.slice_why</code></a>, <a
 href="#__CORE__.value_why"><code>__CORE__.value_why</code></a></p>
 <p><a id="__CORE__.slice_why"></a></p>
 <h3
-id="__core__slice_whyop-v-a-b"><code>__CORE__.slice_why(op, v, a, b)</code></h3>
+id="__core__slice_whyop-v-a-b"><code class="long">__CORE__.slice_why(op, v, a, b)</code></h3>
 <p>why v[a..b] is no slice of v, or ""</p>
 <p><a id="__CORE__.slices"></a></p>
 <h3
-id="__core__slicesop-v-a-b-c-d-x-y"><code>__CORE__.slices(op, v, a, b, c, d, x, y)</code></h3>
+id="__core__slicesop-v-a-b-c-d-x-y"><code class="long">__CORE__.slices(op, v, a, b, c, d, x, y)</code></h3>
 <p>v with v[a..b] and v[c..d] replaced by x and y, both on v as it
 is</p>
 <p>Calls: <a href="#__CORE__.as_part"><code>__CORE__.as_part</code></a>,
@@ -1770,7 +1817,7 @@ href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a>, <a
 href="#__CORE__.value_why"><code>__CORE__.value_why</code></a></p>
 <p><a id="__CORE__.slices_why"></a></p>
 <h3
-id="__core__slices_whyop-v-a-b-c-d"><code>__CORE__.slices_why(op, v, a, b, c, d)</code></h3>
+id="__core__slices_whyop-v-a-b-c-d"><code class="long">__CORE__.slices_why(op, v, a, b, c, d)</code></h3>
 <p>why v[a..b] and v[c..d] are no two slices of v, or ""</p>
 <p>Calls: <a
 href="#__CORE__.slice_why"><code>__CORE__.slice_why</code></a></p>
@@ -1800,7 +1847,7 @@ buffering])</p>
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.stepped"></a></p>
 <h3
-id="__core__steppedname-g-x-s"><code>__CORE__.stepped(name, g, x, s)</code></h3>
+id="__core__steppedname-g-x-s"><code class="long">__CORE__.stepped(name, g, x, s)</code></h3>
 <p>g, a rounding to a whole number, of the number x, the call name(x);
 with a step s[0] (UF, VA), the multiple of the step that g picks, g(x /
 s[0]) * s[0]: a negative step gives the same multiples, a step of 0 is
@@ -1829,16 +1876,18 @@ True</p>
 <h3 id="__core__str_chomps"><code>__CORE__.str_chomp(s)</code></h3>
 <p>str.chomp: s without the LF it ends in, if any; nothing else taken
 off (a CR before it stays: only LF ends a line, spec §5c)</p>
-<pre><code>? [str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]
-&gt; [&quot;one&quot;,&quot;two&quot;,&quot;three\x{0d}&quot;,&quot;\x{0a}&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three\x{0d}&quot;,&quot;\x{0a}&quot;]</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.str_contains"></a></p>
 <h3
 id="__core__str_containss-t"><code>__CORE__.str_contains(s, t)</code></h3>
 <p>str.contains: whether s holds t, as str.index finds it</p>
-<pre><code>? [str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]
-&gt; [True,False]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]</code></td><td class="r"><code>[True,False]</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.str_index"><code>__CORE__.str_index</code></a></p>
 <p><a id="__CORE__.str_eq_caseless"></a></p>
@@ -1852,13 +1901,14 @@ id="__core__str_eq_caselessa-b"><code>__CORE__.str_eq_caseless(a, b)</code></h3>
 str.substr counts them, a match being whole characters each == its own
 (canonically equivalent); undef when s has none (2026-12-01, by the
 rules: no position stands for none)</p>
-<pre><code>? [str.index(&quot;banana&quot;, &quot;na&quot;), str.index(&quot;banana&quot;, &quot;&quot;), is_defined(str.index(&quot;banana&quot;, &quot;x&quot;))]
-&gt; [2,0,False]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.index(&quot;banana&quot;, &quot;na&quot;), str.index(&quot;banana&quot;, &quot;&quot;), is_defined(str.index(&quot;banana&quot;, &quot;x&quot;))]</code></td><td class="r"><code>[2,0,False]</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.str_substr"></a></p>
 <h3
-id="__core__str_substrs-i-n1"><code>__CORE__.str_substr(s, i, @n[...1])</code></h3>
+id="__core__str_substrs-i-n1"><code class="long">__CORE__.str_substr(s, i, @n[...1])</code></h3>
 <p>str.substr, Perl's rules: i &lt; 0 from the end; n clamped</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#max"><code>max</code></a>, <a
@@ -1867,13 +1917,14 @@ href="#min"><code>min</code></a></p>
 <h3 id="__core__str_wordss"><code>__CORE__.str_words(s)</code></h3>
 <p>str.words: the parts of s between spaces and tabs, none empty; a line
 end stays in its part (str.chomp takes it off)</p>
-<pre><code>? str.words(&quot;  one\ttwo  three &quot;)
-&gt; [&quot;one&quot;,&quot;two&quot;,&quot;three&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str.words(&quot;  one\ttwo  three &quot;)</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;]</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
-id="__core__task_afterh-k-o-rv-mx"><code>__CORE__.task_after(h, k, o, rv, mx)</code></h3>
+id="__core__task_afterh-k-o-rv-mx"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code></h3>
 <p>a task's hooks after its kth try (A121), o: [ok, value or message,
 again by retries: alone]: after_result or after_fail, before_retry when
 it goes again, after_end when not; whether it goes again, or a hook's
@@ -1883,7 +1934,7 @@ href="#__CORE__.task_again"><code>__CORE__.task_again</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a></p>
 <p><a id="__CORE__.task_again"></a></p>
 <h3
-id="__core__task_againd-auto-k-rv-mx"><code>__CORE__.task_again(d, auto, k, rv, mx)</code></h3>
+id="__core__task_againd-auto-k-rv-mx"><code class="long">__CORE__.task_again(d, auto, k, rv, mx)</code></h3>
 <p>whether a task goes again after its kth try (A121): no after a stop:
 or a refused retry:, a retry: asked within retries: (else the setting
 retries.max, HR), else auto, what retries: alone says</p>
@@ -1917,7 +1968,7 @@ token and 0, 1, 2]); the empty record without one</p>
 href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a></p>
 <p><a id="__CORE__.task_hook"></a></p>
 <h3
-id="__core__task_hookh-name-k-w"><code>__CORE__.task_hook(h, name, k, w)</code></h3>
+id="__core__task_hookh-name-k-w"><code class="long">__CORE__.task_hook(h, name, k, w)</code></h3>
 <p>a hook point of a task (A121): h's hook name, when given, called with
 the moment [hook:, try:, value: or message:]; its record (or
 [hook_error: message]) goes on the stack, which after_hook (h's, given
@@ -1968,11 +2019,12 @@ a str or a length (queue 173, 2026-12-02): with a regex, the pieces
 between its matches and each match's groups between them, a group that
 took no part missing; an empty match at the start or at the end gives no
 empty piece there (Go's rule)</p>
-<pre><code>? str.to_substrings(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)
-&gt; [&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str.to_substrings(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></td></tr>
+</table></div>
 <p><a id="__CORE__.total"></a></p>
 <h3
-id="__core__totalname-g-a-l-f"><code>__CORE__.total(name, g, a, L, f)</code></h3>
+id="__core__totalname-g-a-l-f"><code class="long">__CORE__.total(name, g, a, L, f)</code></h3>
 <p>sum and prod: g over the elements of L (f[0] of each), from a</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
@@ -1992,7 +2044,7 @@ id="__core__transposedop-m"><code>__CORE__.transposed(op, M)</code></h3>
 transpose</p>
 <p><a id="__CORE__.value_why"></a></p>
 <h3
-id="__core__value_whyop-v-a-b-x"><code>__CORE__.value_why(op, v, a, b, x)</code></h3>
+id="__core__value_whyop-v-a-b-x"><code class="long">__CORE__.value_why(op, v, a, b, x)</code></h3>
 <p>why x cannot replace the slice a..b of v, or ""</p>
 <p><a id="__CORE__.wait_time"></a></p>
 <h3
@@ -2009,7 +2061,7 @@ below 0 is</p>
 <p>the tree with % and %` … numbered: n values so far (A52.4)</p>
 <p><a id="__REPL__.line"></a></p>
 <h3
-id="__repl__linetree-env-values"><code>__REPL__.line(tree, env, values)</code></h3>
+id="__repl__linetree-env-values"><code class="long">__REPL__.line(tree, env, values)</code></h3>
 <p>the tree compiled after the startup module and the bindings env, run
 with the REPL's values: [value, env2]</p>
 <p><a id="__REPL__.mark"></a></p>
@@ -2019,7 +2071,7 @@ id="__repl__markmark-k-on"><code>__REPL__.mark(mark, k, on)</code></h3>
 %</p>
 <p><a id="__REPL__.run"></a></p>
 <h3
-id="__repl__runprompt-mark-cont-indent"><code>__REPL__.run(prompt, mark, cont, indent)</code></h3>
+id="__repl__runprompt-mark-cont-indent"><code class="long">__REPL__.run(prompt, mark, cont, indent)</code></h3>
 <p>the REPL (spec §4a): entries read until the input ends or \q, each
 value shown after the mark</p>
 <p>Calls: <a href="#__REPL__.chomp"><code>__REPL__.chomp</code></a>, <a

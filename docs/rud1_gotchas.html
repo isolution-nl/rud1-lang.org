@@ -189,7 +189,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html" class="here">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html" class="here">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-gotchas">rud1 gotchas</h1>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -202,18 +202,20 @@ they were used.</p>
 <h2 id="from-perls-regex-to-a-template">From Perl's regex to a template</h2>
 <p>A backslash letter that stands outside a quote in Perl is <code>&amp;</code> and the same letter here. A
 backslash form exists only inside a quote or a set.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:18.7%"><col style="width:16.0%"><col style="width:65.3%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Perl</th>
-<th style="text-align: left;">rud1</th>
+<th style="text-align: left;">rud1<span class="mark-rud1" aria-hidden="true"></span></th>
 <th style="text-align: left;">Mind</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>\d \D \s \S \w \W</code></td>
-<td style="text-align: left;"><code>&amp;d &amp;D &amp;s &amp;S &amp;w &amp;W</code></td>
+<td style="text-align: left;"><code class="long">&amp;d &amp;D &amp;s &amp;S &amp;w &amp;W</code></td>
 <td style="text-align: left;">ASCII only, always (Perl: 680 digits without <code>/a</code> at Unicode 15.0.0, 770 at 17.0.0; run)</td>
 </tr>
 <tr>
@@ -332,7 +334,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;">white space and <code>#</code> comments are free outside quotes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="templates-reading">Templates: reading</h2>
 <ol>
 <li><strong>Two variants of a <code>|</code> can read the same bytes.</strong> With <code>&amp;hex ::= %[0-9A-Fa-f]+ ;</code> and
@@ -347,7 +349,7 @@ hex. Write <code>||</code> where one variant is meant to win (<code>&amp;hex || 
 only goes down: <code>rud1_template -p.ranking=2</code> is an error that names that form, and a
 template's header can't ask for it ("policy.ranking comes from outside a template").</li>
 <li><strong><code>|</code> takes the longest variant; Perl's takes the first listed.</strong> <code>"foo" | "foot"</code> on
-<code>foot</code> reads <code>foot</code>: <code>unpack(t{"foo" | "foot"}, b"foot")</code> is <code>[b"foot"]</code>. Perl's
+<code>foot</code> reads <code>foot</code>: <code class="long">unpack(t{"foo" | "foot"}, b"foot")</code> is <code>[b"foot"]</code>. Perl's
 <code>foo|foot</code> on <code>barefoot</code> gives <code>foo</code> (run). The compile-time checks go by the same rule.</li>
 <li><strong><code>X??[e]</code> is <code>X</code>, then a test.</strong> In Perl <code>X??</code> is the non-greedy optional (run). An
 optional <code>X</code> before a test is <code>X???[e]</code>. <code>unpack(t{"a"??[1 == 1]}, b"a")</code> is <code>[b"a"]</code>,
@@ -362,18 +364,18 @@ that is no syntax there is a compile error while the setting is strict; it is es
 (<code>%[^\(\)]</code>) or stands in an inner bracket (<code>%[^[()]]</code>), and the normalized form writes
 the backslash: <code>%[^\,]</code>, not <code>%[^,]</code>. The setting is <code>policy.punctuation.bare</code>: a
 template asks for lax with the header <code>(*policy.punctuation.bare: 2)</code> at its top,
-<code>rud1_template -p.punctuation.bare=N</code> gives the value from outside (only down: 0 or 1), and a <code>t{…}</code> in a
+<code class="long">rud1_template -p.punctuation.bare=N</code> gives the value from outside (only down: 0 or 1), and a <code>t{…}</code> in a
 program is strict unless its header asks.</li>
 <li><strong><code>(?i: … )</code> does not reach into a pattern used inside it.</strong> <code>(?i: &amp;kw)</code> with
 <code>&amp;kw ::= "select" ;</code> refuses <code>SELECT</code>; the definition carries its own group:
 <code>&amp;kw ::= (?i: "select") ;</code> reads <code>SELECT</code>. Perl's modifiers behave so too (run).</li>
 <li><strong><code>&amp;h</code> and <code>&amp;v</code> are ASCII only.</strong> <code>&amp;h</code> refuses <code>\x{a0}</code>, <code>&amp;v</code> refuses <code>\x{85}</code>.
 Perl's <code>\h</code> also holds <code>\x{a0}</code> and its <code>\v</code> <code>\x{85}</code>, even under <code>/a</code> (run).</li>
-<li><strong>A repeat does not look at what follows it.</strong> <code>(&amp;h16 ":")[..5] &amp;h16 "::"</code> refuses
-<code>1:2::3</code>: the second round takes <code>2:</code>. Reworded as <code>&amp;h16 (":" &amp;h16)[..5] "::"</code> it reads
+<li><strong>A repeat does not look at what follows it.</strong> <code class="long">(&amp;h16 ":")[..5] &amp;h16 "::"</code> refuses
+<code>1:2::3</code>: the second round takes <code>2:</code>. Reworded as <code class="long">&amp;h16 (":" &amp;h16)[..5] "::"</code> it reads
 (a model run on 729951 addresses). With <code>&amp;h16 ::= %[0-9a-f]+ ;</code> before each and <code>x*</code> after
 each for the <code>3</code>, the first is an <code>error</code> at byte 4, the second is
-<code>[[b"1"],[[b":",[b"2"]]],b"::",b"3"]</code>. Perl's possessive <code>a++a</code> fails the same way (run).</li>
+<code class="long">[[b"1"],[[b":",[b"2"]]],b"::",b"3"]</code>. Perl's possessive <code>a++a</code> fails the same way (run).</li>
 <li><strong>A star leaves room for a tail only on a code.</strong> <code>data:a* crc:V isize:V</code> works and gives
 <code>[data:b"hello",crc:1,isize:2]</code>; a set's run (<code>%[…]*</code>) and a group's repeat stay local:
 <code>%[a-z]* "o"</code> on <code>hello</code> and <code>("a")* "a"</code> on <code>aaa</code> are an <code>error</code> (entry 52).</li>
@@ -387,7 +389,7 @@ is <code>r.name[0][0]</code>.</li>
 <li><strong>A required round may be empty.</strong> <code>(%[0-9]*)+</code> on <code>x</code> is one empty round, no <code>error</code>:
 with <code>x*</code> after it for the <code>x</code>, <code>[[[b""]],b"x"]</code>. The empty round that ends an open repeat
 shows in the uncondensed tree only.</li>
-<li><strong>Without <code>(*commit)</code> a broken variant falls through to <code>||</code>.</strong> <code>"select" &amp;s+ $dec+ || name:&amp;w+ &amp;s+ arg:&amp;w+</code> reads <code>select x</code> by the second part, as a statement named
+<li><strong>Without <code>(*commit)</code> a broken variant falls through to <code>||</code>.</strong> <code class="long">"select" &amp;s+ $dec+ || name:&amp;w+ &amp;s+ arg:&amp;w+</code> reads <code>select x</code> by the second part, as a statement named
 <code>select</code>: <code>[name:b"select",b" ",arg:b"x"]</code>; with <code>(*commit)</code> after <code>"select"</code> it is an
 <code>error</code>. Perl's <code>(*COMMIT)</code> is the counterpart (run).</li>
 <li><strong>A reference that turned out empty still matches.</strong> <code>"\g{tag}"</code> with an empty <code>tag</code>
@@ -427,13 +429,13 @@ backspace in a class.</li>
 <li><strong><code>b</code> and <code>B</code> give a number of that many bits</strong>, not Perl's text of <code>0</code>s and <code>1</code>s; <code>b</code>
 takes the low bits of a byte first. Bit fields in a row share bytes: on the byte <code>0d</code>,
 <code>b3 b5</code> is <code>[5,1]</code> and <code>B3 B5</code> is <code>[0,13]</code>.</li>
-<li><strong><code>s S l L q Q</code> are little-endian without a mark</strong>, never the machine's order; <code>i I j J</code>, <code>p P</code> and <code>!</code> are gone. <code>unpack(t{s S}, b"\x{01}\x{00}\x{01}\x{00}")</code> is <code>[1,1]</code>.</li>
+<li><strong><code>s S l L q Q</code> are little-endian without a mark</strong>, never the machine's order; <code>i I j J</code>, <code>p P</code> and <code>!</code> are gone. <code class="long">unpack(t{s S}, b"\x{01}\x{00}\x{01}\x{00}")</code> is <code>[1,1]</code>.</li>
 <li><strong><code>W</code> is the varint with the low group first</strong> (300 is <code>AC 02</code>); Perl's <code>w</code> has the
 high group first and stays; Perl's own <code>W</code> is gone. <code>unpack(t{W}, b"\x{ac}\x{02}")</code> and
 <code>unpack(t{w}, b"\x{82}\x{2c}")</code> are both <code>[300]</code>. A varint written longer than
 needed (<code>AC 82 00</code>) is an <code>error</code>, where Perl's <code>w</code> reads it; the template's header
 <code>(*policy.varint.overlong: 2)</code> reads it too:
-<code>unpack(t{(*policy.varint.overlong: 2) W}, b"\x{ac}\x{82}\x{00}")</code> is <code>[300]</code>.</li>
+<code class="long">unpack(t{(*policy.varint.overlong: 2) W}, b"\x{ac}\x{82}\x{00}")</code> is <code>[300]</code>.</li>
 <li><strong><code>.</code> is the start mark, <code>@</code> counts from it</strong>; a group that starts with a jump comes
 back when it closes (a visit); <code>=here:@</code> reads nothing and holds the offset; a bare <code>@</code>
 is a compile error. <code>(@2 C) C x*</code> on the bytes 1, 2, 3 is <code>[[2,3],1,b"\x{02}\x{03}"]</code>:
@@ -452,10 +454,10 @@ stays out of the result (but entry 17).</li>
 the program (<code>we exited &lt;missing(…)&gt;</code>); <code>is_defined(r.name)</code> on it works.</li>
 <li><strong>gp's <code>v[^i]</code> has no counterpart.</strong> In gp <code>[10, 20, 30][^2]</code> is <code>[10, 30]</code> (run); here
 <code>^</code> before a name is the outer-name prefix, and <code>v[^1]</code> is the compile error "'^' needs
-a name". Write <code>[v[i] | i &lt;- [0..#v-1], 1 != i]</code>.</li>
+a name". Write <code class="long">[v[i] | i &lt;- [0..#v-1], 1 != i]</code>.</li>
 <li><strong><code>0177</code> is an error, octal is <code>\o{177}</code>.</strong> Perl reads <code>0177</code> as 127 in source and as 177
 from a string, gp as 177 (run). <code>0177</code> is
-<code>1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})</code>, and
+<code class="long">1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})</code>, and
 <code>0_177</code> is an error too, also in <code>uint.read("0_177")</code> and a template's <code>$uint</code>. A number in a base
 is spelled as a byte's escape: <code>\o{177}</code> is 127, so are <code>\x{7F}</code> and <code>\b{111_1111}</code>; one <code>_</code> between two
 digits is ignored (<code>1_000</code>), <code>1__2</code> and <code>1_</code> are errors.</li>
@@ -512,7 +514,7 @@ match there (run).</li>
 <li><strong>A variant can't start like another and then take its width from the data.</strong> The
 reader never tries a variant and gives it up, so where the look-ahead of one variant
 stops (a count from the data, a recursion, a bit field), no other variant may still be
-possible: <code>"foo" =n:C a[=n] | "foot"</code> and <code>&amp;p ::= C | "(" &amp;p ")" ;</code> are compile errors
+possible: <code>"foo" =n:C a[=n] | "foot"</code> and <code class="long">&amp;p ::= C | "(" &amp;p ")" ;</code> are compile errors
 that show the shortest input (<code>"foot"</code>, <code>"("</code>). Factor out what they share, make one
 narrower (<code>%[a-z] | "(" &amp;p ")"</code>), or write <code>||</code>.</li>
 <li><strong><code>&amp;e ::= &amp;e "-" C | C ;</code> is a compile error.</strong> Left recursion never reads a byte; the
@@ -540,7 +542,7 @@ patterns of both pieces are pooled (one defined in both, differently, is an <cod
 are the headers. Each piece has to be a template by itself: a count can't be named in one
 piece and used in the next (<code>t{ a[=n]}</code> alone is a compile error). A join that is no
 template is an <code>error</code> at run time, a compile error when every part is a literal.</li>
-<li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code>unpack(t{name:C/a}, b"\x{02}hi")</code> is
+<li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/a}, b"\x{02}hi")</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
 <code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
 (<code>h</code>, <code>H</code>) are a <code>str</code>.</li>
@@ -563,11 +565,11 @@ runs to the end.</li>
 <code>("a" (*commit) C)*</code> the second round's missing byte is an <code>error</code>.</p>
 <ul>
 <li><code>(*commit)</code>, also inside alternatives and repeats: <code>"a" (*commit) "b" || x*</code> and
-<code>"a" (*commit) ("b" | "c") || x*</code> on <code>ad</code> are an <code>error</code>, and so is
-<code>("a" (*commit) ("b" | "c"))* x*</code> on <code>abad</code>.</li>
+<code class="long">"a" (*commit) ("b" | "c") || x*</code> on <code>ad</code> are an <code>error</code>, and so is
+<code class="long">("a" (*commit) ("b" | "c"))* x*</code> on <code>abad</code>.</li>
 <li>A recursive pattern: a failure is final once a variant or a round has read bytes and then
 enters a recursive pattern, and it stays final after that pattern returns. With
-<code>&amp;r ::= "(" &amp;r ")" | "a" ;</code>, <code>&amp;r</code>, <code>&amp;r || x*</code> and <code>(&amp;r)* x*</code> on <code>(a</code> are each an
+<code class="long">&amp;r ::= "(" &amp;r ")" | "a" ;</code>, <code>&amp;r</code>, <code>&amp;r || x*</code> and <code>(&amp;r)* x*</code> on <code>(a</code> are each an
 <code>error</code> (the <code>)</code> is missing); <code>(&amp;r)* x*</code> on <code>(a)zz</code> reads one round and leaves <code>zz</code>
 to <code>x*</code>, since nothing was read when the second round met <code>z</code>.</li>
 </ul></li>
@@ -576,20 +578,20 @@ to <code>x*</code>, since nothing was read when the second round met <code>z</co
 <ol start="54">
 <li><strong>A surplus value in a destructuring or scatter assignment is an <code>error</code>.</strong>
 Where the lengths are written in the code it is a compile error (2026-12-01):
-<code>my([a, b]= [1, 2, 3]); [a, b]</code> is <code>destructuring [a, b]: 3 values for 2 names</code>, and so is
-<code>my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; a right side that is too short too (<code>my.mut(a, b); [a, b]= [1]; [a, b]</code>: <code>1 value for 2 names</code>).
-A scatter assignment as well: <code>my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> is <code>scatter assignment: 3 values for 2 positions</code>.
-Where a length is known only at run time it is an <code>error</code>, <code>error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is written.</li>
+<code>my([a, b]= [1, 2, 3]); [a, b]</code> is <code class="long">destructuring [a, b]: 3 values for 2 names</code>, and so is
+<code class="long">my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; a right side that is too short too (<code class="long">my.mut(a, b); [a, b]= [1]; [a, b]</code>: <code>1 value for 2 names</code>).
+A scatter assignment as well: <code class="long">my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> is <code class="long">scatter assignment: 3 values for 2 positions</code>.
+Where a length is known only at run time it is an <code>error</code>, <code class="long">error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is written.</li>
 <li><strong>A placeholder makes the nearest enclosing argument the function.</strong> With
 <code>my(h(n)= n * 10)</code>, <code>h(_1) + 1</code> is <code>h(x -&gt; x) + 1</code>, an <code>error</code> (a function times 10),
 and the compiler warns: "'_1' alone makes the argument of 'h' the function x -&gt; x: for a
 function of the whole, write 'x -&gt; …' around the call"; the function of <code>d</code> is
-<code>d -&gt; h(d) + 1</code> (<code>my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code> is 21). Where <code>h</code> takes a
+<code>d -&gt; h(d) + 1</code> (<code class="long">my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code> is 21). Where <code>h</code> takes a
 function nothing tells the two apart: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2, with the same
-warning. The handler of <code>guard</code> is the exception: in <code>guard(error("x"), say(_1.message));</code>
+warning. The handler of <code>guard</code> is the exception: in <code class="long">guard(error("x"), say(_1.message));</code>
 the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
 the state: the compiler refuses it and names the language's call on the state's container,
-<code>?1._state()</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code>guard(error("x"), say(?1._text()))</code> writes
+<code>?1._state()</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1._text()))</code> writes
 <code>x [E0bf88a]</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
 <code>4/2</code> is a <code>t_INT</code>: <code>4/2 === 2</code> is <code>True</code>, and <code>[10, 20, 30][4/2]</code> is 30, as
@@ -604,27 +606,27 @@ in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, 
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met, a <code>mut</code> when it runs.</strong>
-<code>my.mut(a= 1); { ._defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
+<code class="long">my.mut(a= 1); { ._defer(say("defer ", a)); a= 2; say("body ", a) };</code> writes <code>body 2</code>, then
 <code>defer 2</code> (ACO, the user 2026-11-30: an argument that reads a <code>mut</code> is read when the defer runs; before, <code>defer 1</code>, the "Go rule"). An argument that reads no <code>mut</code> is taken where the <code>defer</code> is met. A block
 is read at the exit: <code>._defer({ say("defer ", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
 belongs in a block: <code>._defer(say(exit_status()))</code> is a compile error that says so.</li>
 <li><strong><code>%[[:alpha:]]</code> is not Perl's class.</strong> It is a set with an inner bracket that holds the
 bytes <code>:</code>, <code>a</code>, <code>l</code>, <code>p</code>, <code>h</code>: its normalized form is <code>%[\: alpha\:]</code>,
-<code>unpack(t{%[[:alpha:]]+}, b"alpha:")</code> is <code>[b"alpha:"]</code>, and <code>xyz</code> is refused, with the
+<code class="long">unpack(t{%[[:alpha:]]+}, b"alpha:")</code> is <code>[b"alpha:"]</code>, and <code>xyz</code> is refused, with the
 compile warning "'[:alpha:]' is POSIX's class, not a set of its bytes: the pattern is &amp;alpha,
 in a set %[&amp;alpha]" (for the 14 names). The letters are <code>&amp;alpha</code> (<code>&amp;alpha+</code> reads
 <code>xyz</code>), inside a set <code>%[&amp;alpha _]</code>.</li>
 <li><strong>An end mark that is missing takes the rest of the data.</strong> <code>a["\x{0}"]</code> reads up to
-a zero byte and takes it: <code>unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")</code> is
+a zero byte and takes it: <code class="long">unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")</code> is
 <code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(t{a["\x{0}"]}, b"abc")</code>
 is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <li><strong>A run-time error of an operator says what and why.</strong> <code>my(inv(z)= 1/z); inv(0)</code> ends the program with
-<code>we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:12</code>, <code>my(join(a, b)= a ~ b); join("a", 1)</code> with <code>"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
+<code class="long">we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
 <li><strong>Positions in messages count bytes.</strong> <code>say("é"); zz</code> gives <code>1:7 error undeclared 'zz'</code>,
 <code>say("e"); zz</code> gives <code>1:6</code>: the <code>é</code> is two bytes of UTF-8. Inside a template too:
-<code>unpack(t{"é" C}, b"\x{c3}\x{a9}")</code> reports its <code>C</code> at <code>template 1:6</code>, with <code>"e"</code> at
+<code class="long">unpack(t{"é" C}, b"\x{c3}\x{a9}")</code> reports its <code>C</code> at <code>template 1:6</code>, with <code>"e"</code> at
 <code>1:5</code>.</li>
 </ol>
 <p>The gp side at large (0-based lists, <code>my(r)</code> without a value, <code>quit</code>) is the <code>pari2rud1</code>
@@ -641,7 +643,7 @@ whether its write worked, so <code>my(f(n)= (say(n); n^2)); f(3)</code> needs no
 <code>3</code> and shows <code>9</code>); <code>guard(say(n), alt)</code> does need it. The lines are written later,
 before any read.</li>
 <li><strong>Perl's END block is no <code>defer</code> at the top level.</strong> <code>._defer(say("end")); 5</code> is
-<code>1:1 error 'defer' outside a block</code>; <code>{ ._defer(say("end")); 5 }</code> writes <code>end</code> and
+<code class="long">1:1 error 'defer' outside a block</code>; <code>{ ._defer(say("end")); 5 }</code> writes <code>end</code> and
 shows <code>5</code>. For the end of the program there is <code>END{ … }</code> (and <code>BEGIN{ … }</code>, <code>INIT{ … }</code>
 for what comes first): the last <code>END</code> met runs first.</li>
 </ol>
@@ -649,7 +651,7 @@ for what comes first): the last <code>END</code> met runs first.</li>
 <ol start="66">
 <li><strong><code>%d</code> does not make a number whole: you do.</strong> Perl's <code>sprintf("%d", -3.75)</code> gives
 <code>-3</code> (towards zero, Perl 5.44, run), gp's <code>printf("%d", -3.75)</code> gives <code>-4</code> (floored, gp
-2.19.0, run). In rud1 <code>sprintf("%d", -3.75)</code> is an <code>error</code>, <code>%d takes a whole number, not -3.75 [E02b613]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
+2.19.0, run). In rud1 <code>sprintf("%d", -3.75)</code> is an <code>error</code>, <code class="long">%d takes a whole number, not -3.75 [E02b613]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
 <code>-4</code> (floor, as gp; <code>[3.75 // 1, -3.75 // 1]</code> is <code>[3,-4]</code>); <code>truncate(-3.75)</code> is <code>-3</code>
 (towards zero, as Perl's <code>int</code>); <code>%s</code> writes the number as it is.</li>
 </ol>
@@ -658,10 +660,10 @@ for what comes first): the last <code>END</code> met runs first.</li>
 <li><strong><code>n&lt;-1</code> is a generator, not a comparison.</strong> In C, Perl, Python and gp <code>n&lt;-1</code> is
 <code>n &lt; -1</code> (Perl 5.44, Python 3.15, gp 2.19.0: with <code>n</code> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math> true, run). In rud1 <code>&lt;-</code>
 is one token, the arrow of a generator (<code>[x | x &lt;- L]</code>), so <code>if(n&lt;-1, …)</code> is the compile
-error <code>a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
+error <code class="long">a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
 <li><strong><code>v\2</code> is not gp's quotient.</strong> In gp <code>\</code> is the Euclidean quotient (<code>[3,9,27]\2</code>
 gives <code>[1, 4, 13]</code>, the user's run of gp). In rud1 a <code>\</code> after a value is the transpose
-(A94.8), so <code>v\2</code> is the compile error <code>'\' after a value is the transpose; the quotient is '//': a // b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
+(A94.8), so <code>v\2</code> is the compile error <code class="long">'\' after a value is the transpose; the quotient is '//': a // b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
 quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 </ol>
 </body>

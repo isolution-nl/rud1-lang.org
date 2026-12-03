@@ -188,7 +188,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
@@ -247,7 +247,9 @@ to a site's style check outside the compiler,
 "undeclared 'use'", <code>str(1)</code> "undeclared 'str'";
 <code>._my(x= 1)</code>, <code>._use("csv")</code> and
 <code>._types.str(1)</code> name them for sure.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:27.6%"><col style="width:72.4%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_000</code></th>
@@ -264,8 +266,8 @@ to a site's style check outside the compiler,
 <td><code>._my.mut(i= 0)</code></td>
 </tr>
 <tr>
-<td><code>my(.alias up= str.to_uppercase)</code></td>
-<td><code>._my(.alias up= ._types.str.to_uppercase)</code></td>
+<td><code class="long">my(.alias up= str.to_uppercase)</code></td>
+<td><code class="long">._my(.alias up= ._types.str.to_uppercase)</code></td>
 </tr>
 <tr>
 <td><code>exit(n)</code></td>
@@ -307,7 +309,7 @@ s128, u8, u16, u32, u64, u128 (queue 177))</td>
 <td><code>._contfrac(x)</code> (as contfrac.nearest(x))</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2
 id="bare_001-the-bare-io-on-the-standard-handles-a105"><code>bare_001</code>:
 the bare I/O on the standard handles (A105)</h2>
@@ -333,8 +335,10 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 <code>stdout._say(1)</code> "undeclared 'stdout'";
 <code>._stdout._say(1)</code> names it for sure, and a program may still
 bind one of the names itself:
-<code>my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
-<table>
+<code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
+<div class="tw"><table>
+<colgroup><col style="width:29.5%"><col style="width:70.5%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_001</code></th>
@@ -367,7 +371,7 @@ bind one of the names itself:
 <td><code>._stdout</code> (the standard handles, as stdin, stderr)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2
 id="bare_002-the-bare-control-forms-and-the-tests-of-a-state-a871-a876-a877-a105"><code>bare_002</code>:
 the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
@@ -379,8 +383,10 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 <p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
-<code>my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
-<table>
+<code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
+<div class="tw"><table>
+<colgroup><col style="width:26.9%"><col style="width:73.1%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_002</code></th>
@@ -463,7 +469,7 @@ with none)</td>
 <td><code>._next()</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2
 id="bare_003-the-eager-builtins-the-user-2026-11-28-lets-move-those-to-the-bare-modules-side-as-well"><code>bare_003</code>:
 the eager builtins (the user, 2026-11-28: "let's move those to the
@@ -475,9 +481,11 @@ arguments are evaluated before the call, as the core's are.</p>
 <p>Skipped, <code>abs(-2)</code> gives "undeclared 'abs'";
 <code>._abs(-2)</code> names it for sure (VY), and a program may still
 bind one of the names itself:
-<code>my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
+<code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:38.0%"><col style="width:62.0%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_003</code></th>
@@ -848,7 +856,7 @@ them) and the state null, written ∅ too (decision 710), the core's)</td>
 <td><code>._process.start_time()</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2
 id="bare_004-lines-reverse-and-opts-for-filters-queue-155-the-user-2026-12-01-afo-ok"><code>bare_004</code>:
 lines, reverse and opts, for filters (queue 155; the user, 2026-12-01:
@@ -863,16 +871,18 @@ space <code>str</code>, which no bare module gives.</p>
 <p><code>lines(h)</code> reads the handle <code>h</code> to the end of
 its input when it is called, each line with its line end, as
 <code>h._read_line()</code> gives it:
-<code>for(line &lt;- lines(stdin), …)</code>;
+<code class="long">for(line &lt;- lines(stdin), …)</code>;
 <code>str.chomp(line)</code> takes the LF off.
-<code>opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
+<code class="long">opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
 gives the options by name and the operands as <code>args:</code>; a
 wrong argument writes the usage line on standard error and ends the
 program with status 2.</p>
 <p>Skipped, <code>lines(stdin)</code> gives "undeclared 'lines'";
 <code>._lines(stdin)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:37.4%"><col style="width:62.6%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_004</code></th>
@@ -897,7 +907,7 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <td><code>._opts.usage(s, o)</code> (opts' name space (queue 175))</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2
 id="bare_005-regex-match-matchall-and-subst-afw-a-the-user-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
 regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we
@@ -915,7 +925,9 @@ them.</p>
 <p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
 <code>._match(re"a", "a")</code> names it for sure, and a program may
 still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:46.7%"><col style="width:53.3%"></colgroup>
+
 <thead>
 <tr>
 <th>With <code>bare_005</code></th>
@@ -940,6 +952,6 @@ still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
 <td><code>._subst(r, s, t)</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </body>
 </html>

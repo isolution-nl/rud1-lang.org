@@ -1,15 +1,14 @@
 # rud1 examples
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release. Every program in it runs on today's prototype too; what the prototype does not do yet
-is the document "Not yet".*
+release. A program that today's prototype does not run yet carries the mark 🚧 after its first
+line; every other program runs on it as shown. What is not built yet is the document "Not yet".*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
-How far today's prototype is, is the document "Not yet".
 
 Running: `rud1 'code'` or `rud1 file.rud`; source files end in `.rud`. The value of the last expression is shown, unless the source ends
 in `;`. A one-liner is given as `[rud1] code \\> result`: `\\` starts a comment, so the line
-without its `[rud1]` is valid code; the `>` marks the value, as in the REPL. A longer program is a block that starts with `[rud1]`,
+without its `[rud1]` is valid code; the `>` marks the value, as in the REPL. On the site the `[rud1]` is the mark 🦧, which a copy leaves out. A longer program is a block that starts with `[rud1]`,
 with its result after `\\>` or in a block headed "Output:".
 
 ## One-liners
@@ -238,14 +237,24 @@ Output:
 
 **The `str.` family.** An index of a `str` gives a character (`"héllo"[1]` is `"é"`); `str.to_characters` splits it
 into its characters, each a `str` of one: `str.to_characters("e\u{301}")` is `["é"]`, one character of
-two code points.
+two code points. A function of the family is also called on the value, with `._`: `"hello"._substr(-3)` is `str.substr("hello", -3)`.
 
 ```text
 [rud1] str.to_characters("héllo")  \\> ["h","é","l","l","o"]
-[rud1] [str.substr("hello", 1, 3), str.substr("hello", -3)]  \\> ["ell","llo"]
+[rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"],["h","é","é"]]
 [rud1] my(c= str.to_characters("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
 [rud1] str.join([str.to_titlecase_first(w) | w <- str.split("a red fox", " ")], " ")  \\> "A Red Fox"
+[rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
+[rud1] [._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
+[rud1] "a red fox"._splitw.to_titlecase_first.join(" ")  \\> "A Red Fox"
+```
+
+```text
+[rud1]
+use("_perlish");
+\\ ...
+"a red fox"._splitw.ucfirst.join(" ")  \\> "A Red Fox"
 ```
 
 **Case mapping.** Unicode's full mappings, untailored.

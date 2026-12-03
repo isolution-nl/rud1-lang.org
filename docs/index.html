@@ -188,7 +188,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
@@ -225,67 +225,89 @@ value is written in a rounded form). Native types (<code>f64</code>,
 types derived with a fixed width) remain available where speed matters.
 <code>/</code> gives a fraction when the division does not come out, and
 the remainder is never negative.</p>
-<pre><code>[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]
-[rud1] [sqrt(53/8), sqrt(2)^2, str._printf(&quot;%.6f&quot;, sqrt(2))]  \\ [1/4 * sqrt(106),2,&quot;1.414214&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]</code></td><td class="r"><code>[7/2,1267650600228229401496703205376,1,True]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sqrt(53/8), sqrt(2)^2, str._printf(&quot;%.6f&quot;, sqrt(2))]</code></td><td class="r"><code>[1/4 * sqrt(106),2,&quot;1.414214&quot;]</code></td></tr>
+</table></div>
 <p><strong>Errors are states, not exceptions.</strong> A result that
 went wrong carries its state (<code>error</code>, <code>undef</code>, …)
 and travels outward until something catches it: an <code>if</code>
 without "else" whose condition is false is <code>undef</code>, and
 <code>guard</code> gives a fallback.</p>
-<pre><code>[rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]  \\ [5,&quot;odd&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+</table></div>
 <p>Nothing is dropped silently: what the compiler sees is a compile
 error; at run time a statement whose result is thrown away while in a
 state other than <code>undef</code> stops the program. A
 <code>guard</code> handler that is a function reads the state by its
 parts.</p>
-<pre><code>[rud1] my(r); r; say(&quot;a&quot;)  \\ 1:8 error &#39;r&#39; is read before any value: my(r) gives it none (definite assignment), write my(r= …)
-[rud1] my(uint a= 1); [guard(a - 2, (e) -&gt; e.state), guard(a - 2, 0)]  \\ [&quot;underflow&quot;,0]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); r; say(&quot;a&quot;)</code></td><td class="r"><code>1:8 error &#39;r&#39; is read before any value: my(r) gives it none (definite assignment), write my(r= …)</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(uint a= 1); [guard(a - 2, (e) -&gt; e.state), guard(a - 2, 0)]</code></td><td class="r"><code>[&quot;underflow&quot;,0]</code></td></tr>
+</table></div>
 <p><strong>One description for reading and writing.</strong> A template
 <code>t{…}</code> is a checked literal: it is compiled with the program,
 and <code>unpack</code> reads bytes by it, <code>pack</code> writes
 them.</p>
-<pre><code>[rud1] unpack(t{id:n flags:C size:V}, b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;)  \\ [id:258,flags:7,size:16]
-[rud1] pack(t{id:n flags:C size:V}, [id:258, flags:7, size:16])  \\ b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{id:n flags:C size:V}, b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;)</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack(t{id:n flags:C size:V}, [id:258, flags:7, size:16])</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
+</table></div>
 <p><strong>Templates and comments are first-class.</strong> A template
 is a value of its own type, as an integer is: it is bound to a name,
 kept in a list, joined with <code>~</code>, compared, shown. So is a doc
 comment <code>/*{ … }*/</code>: <code>._doc</code> gives the one of the
 block it stands in (a format handler can turn its text into data).</p>
-<pre><code>[rud1] my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]  \\ [&quot;id:n flags:C&quot;,t{id:n flags:C V}]
-[rud1] my(help()= { /*{ prints help }*/ ._doc }); help()  \\ &quot; prints help &quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]</code></td><td class="r"><code>[&quot;id:n flags:C&quot;,t{id:n flags:C V}]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(help()= { /*{ prints help }*/ ._doc }); help()</code></td><td class="r"><code>&quot; prints help &quot;</code></td></tr>
+</table></div>
 <p><strong>No silent ambiguity.</strong> <code>unpack</code> never tries
 again: two variants that can read the same text are refused when the
 template is compiled, before any data is read, unless <code>||</code>
 says which one wins. And <code>pack</code> reads back what it wrote:
 bytes that would not read back as the same tree are an error, not a file
 that some other reader takes differently.</p>
-<pre><code>[rud1] unpack(t{$dec+ | $hex[2]}, b&quot;15&quot;)  \\ 1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;11&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win
-[rud1] unpack(t{$dec+ || $hex[2]}, b&quot;15&quot;)  \\ [15]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{$dec+ | $hex[2]}, b&quot;15&quot;)</code></td><td class="r"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;11&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{$dec+ || $hex[2]}, b&quot;15&quot;)</code></td><td class="r"><code>[15]</code></td></tr>
+</table></div>
 <p><strong>Unicode as the Standard has it.</strong> A <code>str</code>
 is characters (extended grapheme clusters), <code>bytes</code> is
 another type, and case mapping is the Standard's full one.</p>
-<pre><code>[rud1] #&quot;he\u{301}llo&quot;  \\ 5
-[rud1] str.to_uppercase(&quot;straße&quot;)  \\ &quot;STRASSE&quot;</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>#&quot;he\u{301}llo&quot;</code></td><td class="r"><code>5</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.to_uppercase(&quot;straße&quot;)</code></td><td class="r"><code>&quot;STRASSE&quot;</code></td></tr>
+</table></div>
 <p><strong>Terse where it counts.</strong> Comprehensions, ranges that
 hold both ends, placeholders, <code>defer</code>, named arguments, lazy
 lists.</p>
-<pre><code>[rud1] [x^2 | x &lt;- [1..10], 0 == x % 3]  \\ [9,36,81]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
+</table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
 it is told to: without <code>-w</code> an effect such as writing a file
 is held and reported, and <code>-w0</code> makes every held effect an
 error.</p>
-<pre><code>[rud1] fs.write(&quot;o.txt&quot;, &quot;hi&quot;)  \\ didn&#39;t execute fs.write(&quot;o.txt&quot;, 2 bytes) at 1:1 [dry_run.held], then its value 2</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fs.write(&quot;o.txt&quot;, &quot;hi&quot;)</code></td><td class="r"><code>didn&#39;t execute fs.write(&quot;o.txt&quot;, 2 bytes) at 1:1 [dry_run.held], then its value 2</code></td></tr>
+</table></div>
 <p><strong>One-liners.</strong> <code>-e</code> runs a program given on
 the command line; <code>-ep</code> also writes its value,
 <code>-el</code> runs it once for each line of the input
 (<code>_1</code> is the line), and <code>-elp</code> writes each
 value.</p>
-<pre><code>$ printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.words(_1)[1]&#39;  \\ b, then d</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.words(_1)[1]&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
+</table></div>
 <p><strong>Spellings from other languages.</strong> A form that another
 language has, and rud1 writes otherwise, is an error that names rud1's
 form.</p>
-<pre><code>[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E0dded3]
-[rud1] my(a= 1, b= 0); a &amp;&amp; b  \\ 1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E04dedd]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E0dded3]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, b= 0); a &amp;&amp; b</code></td><td class="r"><code>1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E04dedd]</code></td></tr>
+</table></div>
 <h2 id="what-is-to-come-decided-or-planned">What is to come (decided or
 planned)</h2>
 <ul>
@@ -316,7 +338,9 @@ violations, such as guarded data that crosses to where it may not
 go.</li>
 </ul>
 <h2 id="documents">Documents</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:14.6%"><col style="width:85.4%"></colgroup>
+
 <thead>
 <tr>
 <th>Document</th>
@@ -369,7 +393,7 @@ case</td>
 and a checked example</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each example in the documents is run again before a document is
 published.</p>
 <h2 id="author">Author</h2>

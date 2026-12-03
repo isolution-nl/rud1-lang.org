@@ -189,7 +189,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html" class="here">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">Not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html" class="here">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
@@ -212,11 +212,13 @@ A language not run is not named.</p>
 <h1 id="at-a-glance">At a glance</h1>
 <p>One row a section: what rud1 chose, where others choose alike, and where they don't. "The rest"
 means C++, Rust, Java, Perl, Python and gp.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:3.3%"><col style="width:44.2%"><col style="width:18.8%"><col style="width:24.8%"><col style="width:8.9%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">§</th>
-<th style="text-align: left;">rud1</th>
+<th style="text-align: left;">rud1<span class="mark-rud1" aria-hidden="true"></span></th>
 <th style="text-align: left;">Alike</th>
 <th style="text-align: left;">Unlike</th>
 <th style="text-align: left;">Status</th>
@@ -518,12 +520,14 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 <td style="text-align: left;">decided</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="1-the-result-is-shown-unless-the-text-ends-in-">1. The result is shown, unless the text ends in <code>;</code></h2>
 <p>The value of the last expression of a program is shown after its output. A final <code>;</code>
 silences it. Display only: the value, and the way the program ends, stay the same.</p>
-<pre class="text"><code>[rud1] 1 + 1  \\&gt; 2
-[rud1] 1 + 1;  \\&gt; (no output)</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 + 1</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 + 1;</code></td><td class="r"><code>(no output)</code></td></tr>
+</table></div>
 <p>Reason: gp's rule, taken over "a file never shows" and "never shown outside the REPL": one
 rule for a file, a one-liner and the REPL, "the most predictable too" (the author).
 Status: built.</p>
@@ -533,13 +537,16 @@ writes an assignment operator with no space before it and one after (<code>a= 1<
 <code>v[i]= e</code>); other operators keep their spaces. A long <code>my(…)</code> or call has one item per
 line, the comma in front. Example code puts the constant first in <code>==</code> and <code>!=</code>, so that a
 slip of <code>=</code> for <code>==</code> is a compile error.</p>
-<pre class="text"><code>[rud1]
-my
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( width= 3
 , height= 4
 );
-width * height  \\&gt; 12</code></pre>
-<pre class="text"><code>[rud1] my(n= 2); if(1 = n, &quot;one&quot;, &quot;other&quot;)  \\&gt; 1:16 error invalid assignment target</code></pre>
+width * height</code></td><td class="r"><code>12</code></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(n= 2); if(1 = n, &quot;one&quot;, &quot;other&quot;)</code></td><td class="r"><code>1:16 error invalid assignment target</code></td></tr>
+</table></div>
 <p>Reason: the missing space sets assignment apart, "as <code>:=</code> does elsewhere". Status: built;
 the formatter <code>rud1 -n</code> writes the normalized form in this style (generation 62), as gofmt and
 rustfmt do for theirs.</p>
@@ -549,20 +556,24 @@ Values are immutable unless their type says otherwise: if <code>w</code> is a (d
 array, then by default <code>w[0]= 9</code> builds a new list and rebinds <code>w</code>; in-place change comes
 with the <code>{mut}</code> type attribute (decided, with the type pass). A function
 captures the values of the names it uses, not the names.</p>
-<pre class="text"><code>[rud1] my(a= 1); a= 2  \\&gt; 1:11 error assignment to immutable &#39;a&#39;
-[rud1] my.mut(a= 1); a= 2; a  \\&gt; 2
-[rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \\&gt; [[1,2,3],[9,2,3]]
-[rud1] my.mut(k= 1); my(f(x)= x + k); k= 10; f(1)  \\&gt; 2</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); a= 2</code></td><td class="r"><code>1:11 error assignment to immutable &#39;a&#39;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(a= 1); a= 2; a</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]</code></td><td class="r"><code>[[1,2,3],[9,2,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 1); my(f(x)= x + k); k= 10; f(1)</code></td><td class="r"><code>2</code></td></tr>
+</table></div>
 <p>Status: built.</p>
 <h2 id="4-static-checks-before-the-program-runs">4. Static checks before the program runs</h2>
 <p>A program is checked as a whole before its first step. An undeclared name, a name declared
 twice in one <code>my(…)</code>, and a call of a known function with a wrong count or a wrong argument
 name are compile errors: nothing has run.</p>
-<pre class="text"><code>[rud1] say(&quot;start&quot;); say(total)  \\&gt; 1:19 error undeclared &#39;total&#39;
-[rud1] my(a= 1, a= 2); a  \\&gt; 1:1 error duplicate declaration &#39;a&#39;
-[rud1] my(g(a, b)= a - b); g(1, c: 3)  \\&gt; 1:21 error call of &#39;g&#39;: no parameter &#39;c&#39;</code></pre>
-<p><code>python3.12 -c '.print("start"); print(total)'</code> prints <code>start</code>, then
-<code>NameError: name 'total' is not defined</code>.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;start&quot;); say(total)</code></td><td class="r"><code>1:19 error undeclared &#39;total&#39;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, a= 2); a</code></td><td class="r"><code>1:1 error duplicate declaration &#39;a&#39;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(g(a, b)= a - b); g(1, c: 3)</code></td><td class="r"><code>1:21 error call of &#39;g&#39;: no parameter &#39;c&#39;</code></td></tr>
+</table></div>
+<p><code class="long">python3.12 -c '.print("start"); print(total)'</code> prints <code>start</code>, then
+<code class="long">NameError: name 'total' is not defined</code>.</p>
 <p>A callee is known when it is an immutable name bound to a function. Through a <code>mut</code> name or
 a parameter the same rule is checked when the call runs, and a break of it is an <code>error</code>.</p>
 <p>Reason (spec, principles): "whatever can feasibly be solved (or proved) at compile time is,
@@ -571,10 +582,12 @@ declared types (generation 45): <code>my(uint a= -1)</code> is a compile error.<
 <h2 id="5-whole-numbers-and-fractions-are-exact-of-any-size">5. Whole numbers and fractions are exact, of any size</h2>
 <p><code>uint</code> (0 and up) and <code>sint</code> have arbitrary precision, and <code>/</code> on exact numbers gives an
 exact rational. Nothing overflows in silence or becomes a float by itself.</p>
-<pre class="text"><code>[rud1] 2^64 + 1  \\&gt; 18446744073709551617
-[rud1] 1/3 + 1/6  \\&gt; 1/2
-[rud1] [7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]  \\&gt; [7/2,1/8,3/2,3]</code></pre>
-<p><code>perl -e 'print 2**64 + 1'</code> gives <code>1.84467440737096e+19</code>; <code>python3.12 -c '.print(1/3 + 1/6)'</code>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>2^64 + 1</code></td><td class="r"><code>18446744073709551617</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1/3 + 1/6</code></td><td class="r"><code>1/2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 2^-3, 1/2 + 1, 1.5 * 2]</code></td><td class="r"><code>[7/2,1/8,3/2,3]</code></td></tr>
+</table></div>
+<p><code>perl -e 'print 2**64 + 1'</code> gives <code>1.84467440737096e+19</code>; <code class="long">python3.12 -c '.print(1/3 + 1/6)'</code>
 gives <code>0.5</code>; <code>echo '1/3 + 1/6' | gp -q</code> gives <code>1/2</code>. In Julia <code>1//3 + 1//6</code> is <code>1//2</code>,
 but <code>typemax(Int) + 1</code> is <code>-9223372036854775808</code>; Haskell's <code>2^70</code> and Raku's <code>2**70</code>
 are exact.</p>
@@ -591,10 +604,12 @@ native floats under names like <code>float8</code>, a native <code>s64</code> fo
 not silently become negative. A prefix <code>+</code> gives a <code>sint</code>, and the subtraction then happens
 in <code>sint</code>. The rule protects an index: a position that went below 0 is not read as "from the
 end", while a literal negative position is.</p>
-<pre class="text"><code>[rud1] +2 - 3  \\&gt; -1
-[rud1] my(a= 3, b= 5); abs(+a - b)  \\&gt; 2
-[rud1] my(v= [10, 20, 30], i= 0); [v[-1], guard(v[i - 1], &quot;none&quot;)]  \\&gt; [30,&quot;none&quot;]</code></pre>
-<p><code>python3.12 -c '.print([10, 20, 30][0 - 1])'</code> prints <code>30</code>. Rust's <code>3 - 5</code> of two <code>u32</code>s
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>+2 - 3</code></td><td class="r"><code>-1</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 3, b= 5); abs(+a - b)</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30], i= 0); [v[-1], guard(v[i - 1], &quot;none&quot;)]</code></td><td class="r"><code>[30,&quot;none&quot;]</code></td></tr>
+</table></div>
+<p><code class="long">python3.12 -c '.print([10, 20, 30][0 - 1])'</code> prints <code>30</code>. Rust's <code>3 - 5</code> of two <code>u32</code>s
 panics in a debug build (“attempt to subtract with overflow'') and gives <code>4294967294</code> in a
 release build, as C++ does.</p>
 <p>Reason (history, generation 11): the author reasons from full types, <code>nat 3 - nat 5</code> "will
@@ -605,9 +620,11 @@ prefix <code>+</code> are built, and so is a <code>sint</code> context from a de
 <h2 id="7-division-and-remainder-are-euclidean">7. Division and remainder are Euclidean</h2>
 <p><code>//</code> is the whole quotient, <code>%</code> the remainder; the remainder is never negative, and
 <code>a == b*(a // b) + a % b</code> holds. <code>/</code> is the exact division.</p>
-<pre class="text"><code>[rud1] [7 // -2, 7 % -2, -7 // 2, -7 % 2]  \\&gt; [-3,1,-4,1]</code></pre>
-<p>For the first two: <code>python3.12 -c '.print(7 // -2, 7 % -2)'</code> gives <code>-4 -1</code>;
-<code>perl -e 'print int(7 / -2), " ", 7 % -2'</code> gives <code>-3 -1</code>; <code>echo '[7 \ -2, 7 % -2]' | gp -q</code>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 // -2, 7 % -2, -7 // 2, -7 % 2]</code></td><td class="r"><code>[-3,1,-4,1]</code></td></tr>
+</table></div>
+<p>For the first two: <code class="long">python3.12 -c '.print(7 // -2, 7 % -2)'</code> gives <code>-4 -1</code>;
+<code class="long">perl -e 'print int(7 / -2), " ", 7 % -2'</code> gives <code>-3 -1</code>; <code class="long">echo '[7 \ -2, 7 % -2]' | gp -q</code>
 gives <code>[-3, 1]</code>. Rust and Java give <code>-3 1</code> (truncation); Rust's <code>div_euclid</code> and
 <code>rem_euclid</code> are Euclidean. Raku's <code>7 div -2</code> and Lua's <code>7 // -2</code> give <code>-4</code>.</p>
 <p>Reason: as gp's <code>\</code> and <code>%</code>, with the invariant above. Status: built.</p>
@@ -618,11 +635,13 @@ and one <code>_</code> between two digits of a number is ignored
 <code>sint.read(s)</code> and for a template's <code>$uint</code> and <code>$sint</code>. Built in generation 66: a number
 in a base is spelled as the escape of a byte, <code>\x{7F}</code>, <code>\o{177}</code>, <code>\b{111_1111}</code>, a whole number
 of any size; <code>0_177</code>, octal up to then, is an error that names <code>\o{177}</code>.</p>
-<pre class="text"><code>[rud1] 0177  \\&gt; 1:1 error malformed number &#39;0177&#39;: a 0 before a digit (an octal number is \o{177})
-[rud1] [\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint.read(&quot;1_000&quot;)]  \\&gt; [127,3735928559,9,1000000,1000]
-[rud1] 0x1F  \\&gt; 1:1 error malformed number &#39;0x1F&#39;: a number in a base is \x{1F}</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0177</code></td><td class="r"><code>1:1 error malformed number &#39;0177&#39;: a 0 before a digit (an octal number is \o{177})</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint.read(&quot;1_000&quot;)]</code></td><td class="r"><code>[127,3735928559,9,1000000,1000]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0x1F</code></td><td class="r"><code>1:1 error malformed number &#39;0x1F&#39;: a number in a base is \x{1F}</code></td></tr>
+</table></div>
 <p>Reason: the readings elsewhere
-disagree. <code>perl -e 'print 0177, " ", "0177" + 0'</code> gives <code>127 177</code>;
+disagree. <code class="long">perl -e 'print 0177, " ", "0177" + 0'</code> gives <code>127 177</code>;
 <code>python3.12 -c '.print(0177)'</code> is a <code>SyntaxError</code> ("leading zeros in decimal integer literals
 are not permitted"); <code>echo '0177' | gp -q</code> gives <code>177</code>; Java gives <code>127</code>, Rust <code>177</code>, Raku <code>177</code> with a
 warning. The braces make every number in a base findable by a search (the author: "Most coders love
@@ -634,10 +653,12 @@ pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0
 <code>!=</code> (<code>True == 1</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
 <code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(True, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
 are not false (decision 521).</p>
-<pre class="text"><code>[rud1] [uint(True) + uint(True), #[x | x &lt;- [1, 5, 7], x &gt; 3]]  \\&gt; [2,2]
-[rud1] True &lt; 2  \\&gt; 1:1 error &#39;True &lt; 2&#39;: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)
-[rud1] [10, 20][uint(True)]  \\&gt; 20</code></pre>
-<p><code>python3.12 -c '.print(True == 1, [10, 20][True])'</code> prints <code>True 20</code>; Rust and Java refuse
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[uint(True) + uint(True), #[x | x &lt;- [1, 5, 7], x &gt; 3]]</code></td><td class="r"><code>[2,2]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>True &lt; 2</code></td><td class="r"><code>1:1 error &#39;True &lt; 2&#39;: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20][uint(True)]</code></td><td class="r"><code>20</code></td></tr>
+</table></div>
+<p><code class="long">python3.12 -c '.print(True == 1, [10, 20][True])'</code> prints <code>True 20</code>; Rust and Java refuse
 <code>True + True</code> when compiled.</p>
 <p>Reason (the author, generation 29): "Built-ins should be strict where feasible"; a user's
 type may allow more. Status: built.</p>
@@ -645,10 +666,12 @@ type may allow more. Status: built.</p>
 <p><code>==</code> promotes numbers as arithmetic does and ignores the names of a list's fields. <code>===</code>
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>.</p>
-<pre class="text"><code>[rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\&gt; [True,True,True,True]
-[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\&gt; [True,False]
-[rud1] &quot;1&quot; == 1  \\&gt; 027.rud:1:1 error &#39;&quot;1&quot; == 1&#39;: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)
-[rud1] &quot;1&quot; === 1  \\&gt; False</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]</code></td><td class="r"><code>[True,True,True,True]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[True,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; == 1</code></td><td class="r"><code>027.rud:1:1 error &#39;&quot;1&quot; == 1&#39;: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; === 1</code></td><td class="r"><code>False</code></td></tr>
+</table></div>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and
 <code>0.1 == 1/10</code> would disagree. On the <code>error</code> (generation 29): "let's not allow <code>==</code> between
 differently typed values, unless they are really of the exact same family". Status: built.
@@ -657,12 +680,14 @@ keeps <code>0.1</code> exact, section 5).</p>
 <h2 id="11-comparisons-chain-in-one-direction">11. Comparisons chain, in one direction</h2>
 <p><code>a &lt; b &lt;= c</code> means <code>a &lt; b</code> and <code>b &lt;= c</code>, with <code>b</code> evaluated once. A chain mixes <code>&lt;</code>, <code>&lt;=</code>,
 <code>==</code> or <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, never both directions; <code>!=</code>, <code>!==</code> and <code>&lt;=&gt;</code> do not chain.</p>
-<pre class="text"><code>[rud1] [1 &lt; 2 &lt; 3, 3 &gt; 2 &gt; 1, 1 &lt;= 1 &lt; 2]  \\&gt; [True,True,True]
-[rud1] 1 &lt; 3 &gt; 2  \\&gt; 1:7 error comparison chain mixes &#39;&lt;&#39; and &#39;&gt;&#39;
-[rud1] 1 &lt; 2 != 3  \\&gt; 1:7 error &#39;!=&#39; doesn&#39;t chain</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 &lt; 2 &lt; 3, 3 &gt; 2 &gt; 1, 1 &lt;= 1 &lt; 2]</code></td><td class="r"><code>[True,True,True]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 &lt; 3 &gt; 2</code></td><td class="r"><code>1:7 error comparison chain mixes &#39;&lt;&#39; and &#39;&gt;&#39;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 &lt; 2 != 3</code></td><td class="r"><code>1:7 error &#39;!=&#39; doesn&#39;t chain</code></td></tr>
+</table></div>
 <p><code>echo '3 &gt; 2 &gt; 1' | gp -q</code> gives <code>0</code> (the result of <code>3 &gt; 2</code> against 1);
-<code>python3.12 -c '.print(1 &lt; 3 &gt; 2)'</code> prints <code>True</code>; Perl chains since 5.32, also
-in both directions: <code>perl -e 'print 1 &lt; 3 &gt; 2'</code> prints <code>1</code>. C++ compares a <code>bool</code>
+<code class="long">python3.12 -c '.print(1 &lt; 3 &gt; 2)'</code> prints <code>True</code>; Perl chains since 5.32, also
+in both directions: <code class="long">perl -e 'print 1 &lt; 3 &gt; 2'</code> prints <code>1</code>. C++ compares a <code>bool</code>
 with the third operand, and clang 21 refuses <code>3 &gt; 2 &gt; 1</code> by default (<code>-Wparentheses</code>);
 rustc refuses a chain (“comparison operators cannot be chained''), javac a <code>boolean</code> against a
 number, GHC <code>1 &lt; 2 &lt; 3</code> (“cannot mix''); Raku and Julia chain, as Perl, in both directions.</p>
@@ -673,8 +698,8 @@ combined, and the code around it goes on. <code>error</code> is hard: it ends ea
 call around it, up to the nearest <code>guard(x, h)</code>, which gives <code>h</code> in its place. Each call
 that an <code>error</code> ends is added to its stack. There is no <code>throw</code>, no <code>try</code>, no <code>return</code>. A
 state is no value: it has no literal and no <code>==</code>; <code>is_defined(x)</code> asks.</p>
-<pre class="text"><code>[rud1]
-my
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))
 , twice_half(n)= 2 * half(n)
 );
@@ -682,7 +707,8 @@ say(guard(twice_half(7), -1));
 my(r= max([]));
 say(is_defined(r));
 _= twice_half(7);
-say(&quot;not reached&quot;)</code></pre>
+say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
+</table></div>
 <p>Output:</p>
 <pre class="text"><code>-1
 False
@@ -694,15 +720,17 @@ full disk as the case (<code>write(f, d); say("saved")</code> must not say "save
 behaviour done with values: no new mechanism, <code>guard</code> is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: <code>state(x)</code>,
 <code>origin(x)</code>, a handler that is a function receiving the failure. A run-time error of an
-operator says why since generation 31 (<code>1/0</code> is <code>error(1̈ / 0: division by zero)̈</code>); <code>2 - 3</code>
+operator says why since generation 31 (<code>1/0</code> is <code class="long">error(1̈ / 0: division by zero)̈</code>); <code>2 - 3</code>
 in section 6 is the state <code>underflow</code>, which carries no message.</p>
 <h2 id="13-positions-count-from-0-a-literal-negative-one-from-the-end">13. Positions count from 0, a literal negative one from the end</h2>
 <p>Lists are indexed from 0; a literal <code>-N</code> means <code>#__ - N</code>, where <code>__</code> is the list being
 indexed, so <code>v[-1]</code> is the last element; a computed position below 0 is the state <code>underflow</code>, not the
 end of the list as in Python; several indices gather. A position
 out of range is an <code>error</code>, reading as well as storing.</p>
-<pre class="text"><code>[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\&gt; [10,40,[10,40]]
-[rud1] [10, 20, 30][3]  \\&gt; 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]</code></td><td class="r"><code>[10,40,[10,40]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20, 30][3]</code></td><td class="r"><code>1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]</code></td></tr>
+</table></div>
 <p>It departs from gp: <code>echo '[10, 20, 30][1]' | gp -q</code> gives <code>10</code>. Status: built. A 1-based
 list type for translated gp code, <code>vector</code>, is proposed.</p>
 <h2 id="14-ranges-hold-both-ends-take-a-step-after--and-splice">14. Ranges hold both ends, take a step after <code>;</code>, and splice</h2>
@@ -710,10 +738,12 @@ list type for translated gp code, <code>vector</code>, is proposed.</p>
 and its sign is the direction: <code>[a..b;s]</code>. A range among the other elements of a list is
 spliced in when it stands in parentheses, so <code>[1, (3..9)]</code> is 1, then 3 to 9; a bare <code>[1, 3..9]</code>, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.</p>
-<pre class="text"><code>[rud1] [[1..4], [4..1; -1], [1, (3..5), 9]]  \\&gt; [[1,2,3,4],[4,3,2,1],[1,3,4,5,9]]
-[rud1] [[1..9;2], [10..1;-3]]  \\&gt; [[1,3,5,7,9],[10,7,4,1]]
-[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\&gt; [[20,30,40],[50,30,10]]</code></pre>
-<p><code>python3.12 -c '.print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..4], [4..1; -1], [1, (3..5), 9]]</code></td><td class="r"><code>[[1,2,3,4],[4,3,2,1],[1,3,4,5,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9],[10,7,4,1]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]</code></td><td class="r"><code>[[20,30,40],[50,30,10]]</code></td></tr>
+</table></div>
+<p><code class="long">python3.12 -c '.print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
 <p>Reason: the step mimics gp's <code>forstep</code>; the older spelling with a second element
 (<code>[7, 5..0]</code>) went because it "is just ugly, is much harder to explain" (the author,
 generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</code>). Status: built
@@ -721,15 +751,19 @@ generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</c
 <h2 id="15-lists-and-comprehensions-are-lazy">15. Lists and comprehensions are lazy</h2>
 <p>A range and a comprehension <code>[e | x &lt;- L, filter, …]</code> give their elements when asked, so a
 list may be endless (<code>oo</code> as a bound).</p>
-<pre class="text"><code>[rud1] [x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]  \\&gt; [9,36,81,144]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
+</table></div>
 <p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; <code>my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1_run -p.marks.fd=2</code>
+then kept; <code class="long">my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1_run -p.marks.fd=2</code>
 writes one mark line.</p>
 <h2 id="16-an-operator-is-a-function-with-a-name">16. An operator is a function with a name</h2>
 <p>A binary operator has the name <code>_op_</code>, one token without spaces, and the name is its
 function as a value. The names are sealed: a script can't rebind <code>_+_</code>.</p>
-<pre class="text"><code>[rud1] [fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]  \\&gt; [55,42,[3,4,6]]
-[rud1] my(_+_= 5); 1  \\&gt; 1:4 error &#39;_+_&#39;: names starting with &#39;_&#39; belong to the language</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]</code></td><td class="r"><code>[55,42,[3,4,6]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(_+_= 5); 1</code></td><td class="r"><code>1:4 error &#39;_+_&#39;: names starting with &#39;_&#39; belong to the language</code></td></tr>
+</table></div>
 <p>Reason: operators are calls of internal names; the names <code>_+_</code> are those of gp's library, libpari (gp's own syntax has no such form).
 The spec's example of what sealing prevents: <code>_+_</code> rebound to a concatenation. Status: the
 binary names as values are built; the prefix names (<code>-_</code>, <code>#_</code>) and operators declared by
@@ -741,10 +775,12 @@ call around a placeholder takes it as its own argument: <code>h(_1) + 1</code> i
 The second line shows both readings; here they happen to agree, and the compiler still warns
 on <code>h(_1) + 1</code>, since a bare placeholder argument of a call that is itself an operand or an
 argument is seldom meant so. Scala's <code>List(1, 2, 3).map(_ * 10)</code> gives
-<code>List(10, 20, 30)</code>, Elixir's <code>Enum.map([1,2,3], &amp;(&amp;1 * 10))</code> gives <code>[10, 20, 30]</code>.</p>
-<pre class="text"><code>[rud1] [sum([1..10], _1^2), fold(_1 + 2 * _2, [1, 2, 3])]  \\&gt; [385,11]
-[rud1] my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\&gt; [2,2]
-1:29 warning: &#39;_1&#39; alone makes the argument of &#39;h&#39; the function x -&gt; x: for a function of the whole, write &#39;x -&gt; …&#39; around the call [W03d207]</code></pre>
+<code>List(10, 20, 30)</code>, Elixir's <code class="long">Enum.map([1,2,3], &amp;(&amp;1 * 10))</code> gives <code>[10, 20, 30]</code>.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sum([1..10], _1^2), fold(_1 + 2 * _2, [1, 2, 3])]</code></td><td class="r"><code>[385,11]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\&gt; [2,2]
+1:29 warning: &#39;_1&#39; alone makes the argument of &#39;h&#39; the function x -&gt; x: for a function of the whole, write &#39;x -&gt; …&#39; around the call [W03d207]</code></td><td class="r"></td></tr>
+</table></div>
 <p>Where it matters, the arrow form names the variable: <code>d -&gt; h(d) + 1</code>. The handler of
 <code>guard</code> is the exception: <code>_1</code> there is the failed result itself (<code>guard(v[i], str(_1))</code>).</p>
 <p>Reason (history, generation 12): rud1 is to be as short as gp, whose iterator forms
@@ -755,9 +791,10 @@ proposed.</p>
 <p>One parameter, anywhere in the list, may collect the arguments the others leave: <code>@v</code>.
 An argument <code>@L</code> spreads a list into a call. Every parameter can be given by name
 (<code>z: 9</code>); the names bind first, then the unnamed arguments fill what is left.</p>
-<pre class="text"><code>[rud1]
-my(f(a, @v, z= 0)= [a, v, z]);
-[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]  \\&gt; [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v, z= 0)= [a, v, z]);
+[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]</code></td><td class="r"><code>[[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]</code></td></tr>
+</table></div>
 <p>The binding is resolved when the program is compiled, wherever the callee is known (section
 4). A rest takes unnamed arguments only, so a mistyped name is reported, never absorbed;
 there is no options bag. Status: built. Decided, not built: binding by type (<code>sort(cmp, L)</code>
@@ -766,16 +803,19 @@ accepted with a warning that names the order).</p>
 <p><code>._defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
 block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
-<pre class="text"><code>[rud1]
-{ ._defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ ._defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>
+</table></div>
 <p>Output:</p>
 <pre class="text"><code>work
 closed
 5</code></pre>
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
-<pre class="text"><code>[rud1] my(log(r)= say(&quot;result &quot;, r)); { ._defer(log); 5 }  \\&gt; result 5, then 5
-[rud1] { ._defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }  \\&gt; got 0</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(log(r)= say(&quot;result &quot;, r)); { ._defer(log); 5 }</code></td><td class="r"><code>result 5, then 5</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ ._defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }</code></td><td class="r"><code>got 0</code></td></tr>
+</table></div>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built. <code>amend(f)</code>, a defer that replaces the block's result, is
 proposed.</p>
@@ -783,15 +823,17 @@ proposed.</p>
 <p>The names of the language are full words, taken from the standards where they have them
 (the Unicode Standard's toUppercase is <code>str.to_uppercase</code>). A function that makes a text
 has <code>str.</code> in front; <code>to_</code> marks a new value, <code>is_</code> a question.</p>
-<pre class="text"><code>[rud1] [str.to_uppercase(&quot;abc&quot;), is_defined(max([]))]  \\&gt; [&quot;ABC&quot;,False]
-[rud1] str.uc(&quot;abc&quot;)  \\&gt; 1:1 error no function &#39;str.uc&#39;
-[rud1] my(.alias isdef= is_defined); isdef(max([]))  \\&gt; False</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_uppercase(&quot;abc&quot;), is_defined(max([]))]</code></td><td class="r"><code>[&quot;ABC&quot;,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.uc(&quot;abc&quot;)</code></td><td class="r"><code>1:1 error no function &#39;str.uc&#39;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(.alias isdef= is_defined); isdef(max([]))</code></td><td class="r"><code>False</code></td></tr>
+</table></div>
 <p>Reason (the author, generation 18): "The long names are the main names, the ones that the
 compiler will put in a normalized transformation of a script"; "<code>str.to_uppercase</code> does
 send the message more, that it doesn't change in-place"; "shortnames leave the <code>core</code>, so
 an <code>alias.perl</code> module, or such, can bring perlish shortnames." Status: the names are
 built. Modules are not: today a script gives its own short names with <code>my(.alias …)</code>, as in
-the last line, a dotted one too (<code>my(.alias uc= to_uppercase); str.uc("abc")</code> is <code>"ABC"</code>).</p>
+the last line, a dotted one too (<code class="long">my(.alias uc= to_uppercase); str.uc("abc")</code> is <code>"ABC"</code>).</p>
 <h2 id="21-a-str-is-code-points-bytes-is-another-type-no-si">21. A <code>str</code> is characters; <code>bytes</code> is another type; <code>s[i]</code> is a character</h2>
 <p>A <code>str</code> is always well-formed UTF-8, and its length counts characters as Unicode defines
 them, the extended grapheme clusters (UAX #29): <code>é</code> written as <code>e</code> and a combining accent, a flag,
@@ -801,13 +843,15 @@ to read and to assign; the code points are <code>str.to_codepoints(s)</code>; <c
 <code>bytes</code> value act as lists of their elements, <code>max</code> and <code>sort</code> included (<code>sum</code> of the bytes).
 Text is joined with <code>~</code>; <code>+</code> is never defined for it, and no text turns into a number by
 itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</code> is the code points <code>[52,50]</code>). A <code>str</code> is never normalized unasked.</p>
-<pre class="text"><code>[rud1] [#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;]  \\&gt; [2,3]
-[rud1] [str.to_codepoints(&quot;hé&quot;), str.to_characters(&quot;hé&quot;)]  \\&gt; [[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]
-[rud1] [&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]  \\&gt; [&quot;é&quot;,&quot;él&quot;,\x{62}]
-
-[rud1] &quot;abc&quot; + &quot;def&quot;  \\&gt; 1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0a6fe6]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;]</code></td><td class="r"><code>[2,3]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_codepoints(&quot;hé&quot;), str.to_characters(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]  \\&gt; [&quot;é&quot;,&quot;él&quot;,\x{62}]
+</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;abc&quot; + &quot;def&quot;</code></td><td class="r"><code>1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0a6fe6]</code></td></tr>
+</table></div>
 <p><code>perl -e 'print length("hé")'</code> and <code>echo '#"hé"' | gp -q</code> give <code>3</code>;
-<code>python3.12 -c '.print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
+<code class="long">python3.12 -c '.print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
 <code>.chars().count()</code> <code>2</code>, <code>s[0]</code> is a compile error, and a slice counts bytes: <code>&amp;s[0..3]</code> of
 <code>"héllo"</code> is <code>hé</code>, <code>&amp;s[1..2]</code> panics inside the <code>é</code>; Python's <code>"héllo"[1:3]</code> is <code>él</code>; Java's <code>length()</code> counts UTF-16
 units, 2 for one code point above FFFF.</p>
@@ -819,9 +863,11 @@ as well. Not built: the compile error for a <code>str</code> joined with <code>b
 <p><code>str.to_uppercase</code>, <code>str.to_lowercase</code> and <code>str.to_casefold</code> use the full mappings of the
 Standard (data of Unicode 18.0.0): a result can be longer than its input, and lowercasing
 follows Final_Sigma. No language or locale setting changes a result.</p>
-<pre class="text"><code>[rud1] [str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ΟΔΟΣ&quot;)]  \\&gt; [&quot;STRASSE&quot;,&quot;οδος&quot;]</code></pre>
-<p><code>perl -CS -Mutf8 -e 'print lc("ΟΔΟΣ")'</code> gives <code>οδοσ</code>;
-<code>python3.12 -c '.print("ΟΔΟΣ".lower())'</code> gives <code>οδος</code>. Rust's <code>to_lowercase</code> gives
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ΟΔΟΣ&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;οδος&quot;]</code></td></tr>
+</table></div>
+<p><code class="long">perl -CS -Mutf8 -e 'print lc("ΟΔΟΣ")'</code> gives <code>οδοσ</code>;
+<code class="long">python3.12 -c '.print("ΟΔΟΣ".lower())'</code> gives <code>οδος</code>. Rust's <code>to_lowercase</code> gives
 <code>σας</code> for <code>ΣΑΣ</code>, and Java's too with <code>Locale.ROOT</code>; Java's result depends on the locale
 (<code>"I"</code> lowercases to <code>ı</code> in Turkish).</p>
 <p>Reason (history, generation 18): a simple uppercase leaves <code>straße</code> as <code>STRAßE</code>, "so a
@@ -834,10 +880,12 @@ language; <code>str.is_casefolded</code> is built since generation 67 (YN).</p>
 <p>A byte is <code>\x{89}</code> in hex, <code>\o{211}</code> in octal or <code>\b{10001001}</code> in binary, and values are
 shown the same way. <code>\x89</code> without braces is a compile error. <code>\0</code> to <code>\7</code> are one digit
 each, and a digit right after one is a compile error too (<code>"\012"</code>).</p>
-<pre class="text"><code>[rud1] b&quot;\x{89}PNG&quot; ~ b&quot;\o{15}\b{00001010}&quot;  \\&gt; b&quot;\x{89}PNG\x{0d}\x{0a}&quot;
-[rud1] b&quot;\x89PNG&quot;  \\&gt; 1:1 error \x needs braces: \x{...}
-[rud1] [b&quot;\x{0}&quot;, b&quot;\0&quot;, b&quot;\o{0}&quot;, b&quot;\b{0}&quot;]  \\&gt; [b&quot;\x{00}&quot;,b&quot;\x{00}&quot;,b&quot;\x{00}&quot;,b&quot;\x{00}&quot;]</code></pre>
-<p><code>perl -e 'print "\012" eq "\n" ? "LF" : "other"'</code> prints <code>LF</code>. Java has no <code>\x</code> (“illegal escape character''); Rust refuses
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>b&quot;\x{89}PNG&quot; ~ b&quot;\o{15}\b{00001010}&quot;</code></td><td class="r"><code>b&quot;\x{89}PNG\x{0d}\x{0a}&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>b&quot;\x89PNG&quot;</code></td><td class="r"><code>1:1 error \x needs braces: \x{...}</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;\x{0}&quot;, b&quot;\0&quot;, b&quot;\o{0}&quot;, b&quot;\b{0}&quot;]</code></td><td class="r"><code>[b&quot;\x{00}&quot;,b&quot;\x{00}&quot;,b&quot;\x{00}&quot;,b&quot;\x{00}&quot;]</code></td></tr>
+</table></div>
+<p><code class="long">perl -e 'print "\012" eq "\n" ? "LF" : "other"'</code> prints <code>LF</code>. Java has no <code>\x</code> (“illegal escape character''); Rust refuses
 <code>"\x89"</code> in a string (“out of range hex escape'') and writes <code>\u{89}</code> with braces.</p>
 <p>Reason: the author, generation 23: "Let's make braces required for now"; they balance,
 which a <code>t{…}</code> literal needs (section 25). <code>"\012"</code> would be three bytes here and is one
@@ -846,12 +894,13 @@ byte elsewhere, so it is refused. Status: built.</p>
 <p>A read gives what came: no line end taken off, no CR dropped, no signature removed, nothing
 substituted. <code>read_line()</code> gives the text up to and including the next LF, <code>undef</code> at the
 end of input, and an <code>error</code> for a piece that is not well-formed UTF-8.</p>
-<pre class="text"><code>[rud1]
-my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]</code></pre>
-<p>Run as <code>printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
-<pre class="text"><code>[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,False]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]</code></td><td class="r"></td></tr>
+</table></div>
+<p>Run as <code class="long">printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
+<pre class="text"><code class="long">[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,False]</code></pre>
 <p>With the bytes <code>quit</code> CR LF in a file <code>f.txt</code>,
-<code>python3.12 -c '.print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
+<code class="long">python3.12 -c '.print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
 <p>Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
 CRLF and NEL alike on input. Status: the principle is decided; <code>read_line()</code> on standard
@@ -862,12 +911,15 @@ alternatives and named patterns. A template is a literal <code>t{…}</code>, a 
 and no <code>str</code>. It is parsed when the program is compiled, so a wrong template is a compile
 error. The check goes beyond syntax: two variants of a <code>|</code> that can read the same text are
 refused, with the shortest such text in the message; <code>||</code> ("or else") lets the first win.</p>
-<pre class="text"><code>[rud1] unpack(t{magic:a4 w:n}, b&quot;\x{89}PNG\x{00}\x{10}&quot;)  \\&gt; [magic:b&quot;\x{89}PNG&quot;,w:16]
-[rud1] unpack(t{n a[=k]}, b&quot;A&quot;)  \\&gt; 1:8 error template 1:5: the count =k is not named before its use</code></pre>
-<pre class="text"><code>[rud1]
-unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b&quot;15&quot;)</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{magic:a4 w:n}, b&quot;\x{89}PNG\x{00}\x{10}&quot;)</code></td><td class="r"><code>[magic:b&quot;\x{89}PNG&quot;,w:16]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{n a[=k]}, b&quot;A&quot;)</code></td><td class="r"><code>1:8 error template 1:5: the count =k is not named before its use</code></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b&quot;15&quot;)</code></td><td class="r"></td></tr>
+</table></div>
 <p>Output:</p>
-<pre class="text"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></pre>
+<pre class="text"><code class="long">1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></pre>
 <p>Reason (history): a template in a cooked <code>"…"</code> was unreadable (<code>a["\n"]</code> became
 <code>"a[\"\\n\"]"</code>), hence the raw literal; the check on variants has to hold for every input,
 as a search over short texts "would leave a silent hole". Status: built: the literal, the
@@ -878,15 +930,18 @@ proposed.</p>
 <p>The reader goes through the data once. A <code>|</code> takes the variant that reads furthest, not the
 first listed. A repeat takes what it can and gives nothing back. The template has to cover
 the data: bytes left over are an <code>error</code>, unless it ends in <code>x*</code>, which takes them.</p>
-<pre class="text"><code>[rud1] unpack(t{&quot;foo&quot; | &quot;foot&quot;}, b&quot;foot&quot;)  \\&gt; [b&quot;foot&quot;]
-[rud1] unpack(t{C x*}, b&quot;AB&quot;)  \\&gt; [65,b&quot;B&quot;]</code></pre>
-<pre class="text"><code>[rud1]
-unpack(t{%[a-z]* &quot;z&quot;}, b&quot;abz&quot;)</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&quot;foo&quot; | &quot;foot&quot;}, b&quot;foot&quot;)</code></td><td class="r"><code>[b&quot;foot&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{C x*}, b&quot;AB&quot;)</code></td><td class="r"><code>[65,b&quot;B&quot;]</code></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[a-z]* &quot;z&quot;}, b&quot;abz&quot;)</code></td><td class="r"></td></tr>
+</table></div>
 <p>Output:</p>
-<pre class="text"><code>we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></pre>
-<p>In Perl: <code>perl -e '"foot" =~ /foo|foot/; print $&amp;'</code> gives <code>foo</code>;
-<code>perl -e 'print unpack("C", "AB")'</code> gives <code>65</code>, the <code>B</code> ignored;
-<code>perl -e 'print "abz" =~ /^[a-z]*z$/ ? "match" : "no match"'</code> gives <code>match</code>.</p>
+<pre class="text"><code class="long">we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></pre>
+<p>In Perl: <code class="long">perl -e '"foot" =~ /foo|foot/; print $&amp;'</code> gives <code>foo</code>;
+<code class="long">perl -e 'print unpack("C", "AB")'</code> gives <code>65</code>, the <code>B</code> ignored;
+<code class="long">perl -e 'print "abz" =~ /^[a-z]*z$/ ? "match" : "no match"'</code> gives <code>match</code>.</p>
 <p>Reason (history, generation 25): a model of a reader that tries variants showed "the cost
 doubling per nesting level"; a reader that never tries again is a function of the input,
 which makes the check of section 25 possible. The price: a grammar written for a parser
@@ -901,8 +956,10 @@ unless the call gives a limit; by the type, not by the value.</p>
 <p>Status: decided; the refusal when compiled is not built. The prototype still has silent
 cases; an audit of generation 30 lists twelve. Two of them, a value dropped without a word,
 are an <code>error</code> since generation 40 (decided in generation 34), and where the lengths are written in the code a compile error since 2026-12-01 (rule 12: if the compiler can detect it, always error):</p>
-<pre class="text"><code>[rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \\&gt; 1:23 error destructuring [a, b]: 3 values for 2 names
-[rud1] my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \\&gt; 1:32 error scatter assignment: 3 values for 2 positions</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code></td><td class="r"><code>1:23 error destructuring [a, b]: 3 values for 2 names</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v</code></td><td class="r"><code>1:32 error scatter assignment: 3 values for 2 positions</code></td></tr>
+</table></div>
 <p>Others on that list: a type word that is not used (section 4), the binary float that section
 5 replaced (exact since A21.6), and an old <code>[1, 3..9]</code> that changed its meaning with section
 14. What counts as a silent limit (a value dropped, an argument ignored, a meaning changed,
@@ -912,8 +969,10 @@ a digit cut) is not written down yet.</p>
 of a seed and its dotted name (a warning: <code>W0</code>, by a seed of its own), so a changed text keeps its id.
 <code>rud1 --explain ID</code> prints the explanation, written beside the code that raises the message;
 a policy names a warning by its id or its dotted name.</p>
-<pre class="text"><code>[rud1] t{[t{=n:C}, t{=n:C}]}  \\&gt; 1:1 error a template of parts: both parts name n [E038b37]</code></pre>
-<p><code>rud1_run --explain E038b37</code> starts with <code>E038b37 template.parts.same_name</code> and lists the ways
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>t{[t{=n:C}, t{=n:C}]}</code></td><td class="r"><code>1:1 error a template of parts: both parts name n [E038b37]</code></td></tr>
+</table></div>
+<p><code>rud1_run --explain E038b37</code> starts with <code class="long">E038b37 template.parts.same_name</code> and lists the ways
 out. Rust has the same idea (<code>rustc --explain E0308</code>), its ids from a counter.
 Reason (spec, principles): ids come from their origin, “predictable, good for parallelization,
 lock-free'' (the author). Status: built.</p>

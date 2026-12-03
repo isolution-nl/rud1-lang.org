@@ -189,7 +189,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">Good, better, best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html" class="here">Not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html" class="here">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -226,7 +226,9 @@ separate package <code>pari.rud</code>, its libpari binding written for Trudi al
 and the spec's own marks.</li>
 </ul>
 <h2 id="lexical-and-literals-spec-1">Lexical and literals (spec §1)</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:16.3%"><col style="width:5.4%"><col style="width:53.3%"><col style="width:20.4%"><col style="width:4.6%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -240,26 +242,26 @@ and the spec's own marks.</li>
 <tr>
 <td style="text-align: left;"><code>0x1F</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>1:1 error malformed number '0x1F': a number in a base is \x{1F}</code> (stays an error, spec §1)</td>
+<td style="text-align: left;"><code class="long">1:1 error malformed number '0x1F': a number in a base is \x{1F}</code> (stays an error, spec §1)</td>
 <td style="text-align: left;"><code>\x{1F} \\ 31</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(_&lt;+&gt;_ : _+_ = (a, b) -&gt; a + b); 1 &lt;+&gt; 2</code></td>
+<td style="text-align: left;"><code class="long">my(_&lt;+&gt;_ : _+_ = (a, b) -&gt; a + b); 1 &lt;+&gt; 2</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:5 error expected ')', got op '&lt;'</code></td>
-<td style="text-align: left;"><code>my(plus(a, b)= a + b); plus(1, 2) \\ 3</code></td>
+<td style="text-align: left;"><code class="long">1:5 error expected ')', got op '&lt;'</code></td>
+<td style="text-align: left;"><code class="long">my(plus(a, b)= a + b); plus(1, 2) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(x= 5); f"x = {x}"</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E0f3966]</code> (the rud1 form named, 2026-12-02)</td>
-<td style="text-align: left;"><code>my(x= 5); "x = " ~ str(x) \\ "x = 5"</code></td>
+<td style="text-align: left;"><code class="long">1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E0f3966]</code> (the rud1 form named, 2026-12-02)</td>
+<td style="text-align: left;"><code class="long">my(x= 5); "x = " ~ str(x) \\ "x = 5"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The other hyper operators (<code>&gt;&gt;*</code>, <code>*&lt;&lt;</code>, <code>&gt;&gt;[</code>) give the same message with their own
 token. A number in a base can be read by a template today (<code>$bin</code>, <code>$oct</code>, <code>$dec</code>, <code>$hex</code>).</p>
 <h2 id="declarations-and-types-spec-4-6">Declarations and types (spec §4, §6)</h2>
@@ -268,7 +270,9 @@ token. A number in a base can be read by a template today (<code>$bin</code>, <c
 along the promotion diamond. Where the compiler knows the kind of the value, one that does not
 fit is a compile error (<code>my(uint x= -1)</code>); elsewhere it is an <code>error</code> when the program runs. What
 the type pass of spec §10 adds beyond that (dispatch, variants, binding by type) is below.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:17.4%"><col style="width:6.0%"><col style="width:63.1%"><col style="width:8.8%"><col style="width:4.7%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -280,21 +284,21 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>type T = uint {default: none}; my(T dn); dn= 1</code></td>
+<td style="text-align: left;"><code class="long">type T = uint {default: none}; my(T dn); dn= 1</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:16 error a range of a type takes whole numbers: got ident 'default'</code> (decided: a compile error at <code>my(T dn)</code>, the value is given at the declaration)</td>
+<td style="text-align: left;"><code class="long">1:16 error a range of a type takes whole numbers: got ident 'default'</code> (decided: a compile error at <code>my(T dn)</code>, the value is given at the declaration)</td>
 <td style="text-align: left;"><code>my(dn= 1); dn \\ 1</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(x); x= 1; x</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:8 error assignment to immutable 'x'</code> (late init)</td>
+<td style="text-align: left;"><code class="long">1:8 error assignment to immutable 'x'</code> (late init)</td>
 <td style="text-align: left;"><code>my.mut(x); x= 1; x \\ 1</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))</code></td>
+<td style="text-align: left;"><code class="long">type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>5</code> (the type is built, generation 65; a <code>Pct</code> passes where a <code>uint</code> is wanted until the type pass of spec §10 refuses it, H1)</td>
 <td style="text-align: left;">—</td>
@@ -303,7 +307,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>s64(5)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error not in the core yet: the type s64</code>: <code>s64</code> names the native signed 64-bit type of AAI (2026-11-28, was <code>i64</code>), not built yet; the aspect <code>int64le</code> no longer takes <code>s64</code> as its short name (2026-11-29; <code>int64le(5)</code> and <code>s64le(5)</code> reach it; <code>f64</code> undeclared)</td>
+<td style="text-align: left;"><code class="long">1:1 error not in the core yet: the type s64</code>: <code>s64</code> names the native signed 64-bit type of AAI (2026-11-28, was <code>i64</code>), not built yet; the aspect <code>int64le</code> no longer takes <code>s64</code> as its short name (2026-11-29; <code>int64le(5)</code> and <code>s64le(5)</code> reach it; <code>f64</code> undeclared)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -329,11 +333,15 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The check that <code>my(uint x= -1)</code> does not make, written out:</p>
-<pre class="text"><code>[rud1] my(x= uint(-1)); x  \\&gt; 1:12 error uint(-1): -1 is negative, known when compiled [E074800]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= uint(-1)); x</code></td><td class="r"><code>1:12 error uint(-1): -1 is negative, known when compiled [E074800]</code></td></tr>
+</table></div>
 <h2 id="functions-spec-4a-8">Functions (spec §4a, §8)</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:22.6%"><col style="width:7.1%"><col style="width:49.1%"><col style="width:15.8%"><col style="width:5.4%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -347,7 +355,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(f(sym @v)= 1); f(1, 2)</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:6 error not in the core yet: a sym rest parameter</code></td>
+<td style="text-align: left;"><code class="long">1:6 error not in the core yet: a sym rest parameter</code></td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -366,17 +374,17 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(sint diff(x, y)= x - y); diff(3, 5)</code></td>
+<td style="text-align: left;"><code class="long">my(sint diff(x, y)= x - y); diff(3, 5)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>-2</code> (the return type is built; variants by return type are not)</td>
-<td style="text-align: left;"><code>my(diff(x, y)= +x - y); diff(3, 5) \\ -2</code></td>
+<td style="text-align: left;"><code class="long">my(diff(x, y)= +x - y); diff(3, 5) \\ -2</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f(sint n, str s)= s ~* n); f("ab", 2)</code></td>
+<td style="text-align: left;"><code class="long">my(f(sint n, str s)= s ~* n); f("ab", 2)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:33 error sint n: a str is no sint</code> (binding by type)</td>
-<td style="text-align: left;"><code>my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"</code></td>
+<td style="text-align: left;"><code class="long">1:33 error sint n: a str is no sint</code> (binding by type)</td>
+<td style="text-align: left;"><code class="long">my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -387,10 +395,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f(x, y)= x - y, g= f(_, 2)); g(5)</code></td>
+<td style="text-align: left;"><code class="long">my(f(x, y)= x - y, g= f(_, 2)); g(5)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:25 error '_' is the sink, _= e: it is never bound and never read</code> (AAE)</td>
-<td style="text-align: left;"><code>my(f(x, y)= x - y, g= x -&gt; f(x, 2)); g(5) \\ 3</code></td>
+<td style="text-align: left;"><code class="long">1:25 error '_' is the sink, _= e: it is never bound and never read</code> (AAE)</td>
+<td style="text-align: left;"><code class="long">my(f(x, y)= x - y, g= x -&gt; f(x, 2)); g(5) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -408,31 +416,33 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>state.set(impure); my.impure(f()= len(today())); f()</code></td>
+<td style="text-align: left;"><code class="long">state.set(impure); my.impure(f()= len(today())); f()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'state'</code></td>
-<td style="text-align: left;"><code>my(f()= len(today())); f() \\ 10</code></td>
+<td style="text-align: left;"><code class="long">my(f()= len(today())); f() \\ 10</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(main()= 144)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:4 error 'main' is bound and never read</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
+<td style="text-align: left;"><code class="long">1:4 error 'main' is bound and never read</code> (decided: <code>main()</code> runs, <code>144</code>; spec §5b, generation 37)</td>
 <td style="text-align: left;"><code>my(main()= 144); main() \\ 144</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(at.main_start= () -&gt; 1); 2</code></td>
+<td style="text-align: left;"><code class="long">my(at.main_start= () -&gt; 1); 2</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:6 error expected ')', got punct '.'</code></td>
+<td style="text-align: left;"><code class="long">1:6 error expected ')', got punct '.'</code></td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The names of the binary operators are built: <code>[rud1] _+_(1, 2) \\ 3</code>.</p>
 <h2 id="lists-and-numbers-spec-5-7-81">Lists and numbers (spec §5, §7, §8.1)</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:12.3%"><col style="width:6.3%"><col style="width:64.3%"><col style="width:12.5%"><col style="width:4.6%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -446,21 +456,21 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(L= [10, 20, 30]); L[1..]</code></td>
 <td style="text-align: left;">decided (AAU, 2026-11-28)</td>
-<td style="text-align: left;"><code>1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]</code></td>
-<td style="text-align: left;"><code>my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]</code></td>
+<td style="text-align: left;"><code class="long">1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]</code></td>
+<td style="text-align: left;"><code class="long">my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[0..^3]</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:6 error '^' needs a name, got uint '3'</code></td>
+<td style="text-align: left;"><code class="long">1:6 error '^' needs a name, got uint '3'</code></td>
 <td style="text-align: left;"><code>[0..2] \\ [0,1,2]</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(v= [10, 20, 30]); v[^1]</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:25 error '^' needs a name, got uint '1'</code></td>
+<td style="text-align: left;"><code class="long">1:25 error '^' needs a name, got uint '1'</code></td>
 <td style="text-align: left;">(c) below</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -468,20 +478,20 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>Map(["a", 42; "b", -1])</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'Map'</code>; no <code>Map</code> (A95.3, decision 670): a dictionary is a list by name</td>
-<td style="text-align: left;"><code>my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
+<td style="text-align: left;"><code class="long">my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>3 - 5</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>-2</code>, folded when compiled to a <code>sint</code> (generation 73); <code>my(a= 3); a - 5</code> is <code>we exited &lt;underflow&gt; at 1:11</code> (the state built in generation 38; decided: under <code>{underflow: keep}</code> its payload is the <code>sint</code> result)</td>
+<td style="text-align: left;"><code>-2</code>, folded when compiled to a <code>sint</code> (generation 73); <code>my(a= 3); a - 5</code> is <code class="long">we exited &lt;underflow&gt; at 1:11</code> (the state built in generation 38; decided: under <code>{underflow: keep}</code> its payload is the <code>sint</code> result)</td>
 <td style="text-align: left;"><code>+3 - 5 \\ -2</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>2^0.5</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>we exited &lt;error("2 ^ 0.5: an exponent that is not whole is not in the core yet")&gt; at 1:1</code> (a float exponent)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("2 ^ 0.5: an exponent that is not whole is not in the core yet")&gt; at 1:1</code> (a float exponent)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -495,7 +505,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>oo // 2</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>we exited &lt;error("not in the core yet: '//' with oo")&gt; at 1:1</code> (also <code>%</code>, <code>^</code>, <code>sqrt</code>; the other operations on <code>oo</code> built in generation 55, spec §8.1)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("not in the core yet: '//' with oo")&gt; at 1:1</code> (also <code>%</code>, <code>^</code>, <code>sqrt</code>; the other operations on <code>oo</code> built in generation 55, spec §8.1)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -507,21 +517,23 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(pow(str s, uint k)= s ~* k); "2"^3</code></td>
+<td style="text-align: left;"><code class="long">my(pow(str s, uint k)= s ~* k); "2"^3</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:33 error '"2" ^ 3': no '^' for a str and a uint</code> (dispatch through the lexical scope: <code>^</code> does not see the <code>pow</code>, so it is <code>^</code> of a <code>str</code>, refused when compiled, 2026-11-29; without it the <code>pow</code> is unread, YJ)</td>
+<td style="text-align: left;"><code class="long">1:33 error '"2" ^ 3': no '^' for a str and a uint</code> (dispatch through the lexical scope: <code>^</code> does not see the <code>pow</code>, so it is <code>^</code> of a <code>str</code>, refused when compiled, 2026-11-29; without it the <code>pow</code> is unread, YJ)</td>
 <td style="text-align: left;"><code>"2" ~* 3 \\ "222"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li>(c) <code>[rud1] my(v= [10, 20, 30]); [v[i] | i &lt;- [0..#v-1], 1 != i] \\ [10,30]</code></li>
+<li>(c) <code class="long">[rud1] my(v= [10, 20, 30]); [v[i] | i &lt;- [0..#v-1], 1 != i] \\ [10,30]</code></li>
 </ul>
 <p>The comprehensions with <code>#a-1</code> are an <code>error</code> for an empty list (<code>uint - uint</code> below 0).
 §8.1 of the spec gives rules for <code>inf</code>; its §11 lists the <code>inf</code> algebra as open.</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:16.6%"><col style="width:6.3%"><col style="width:45.4%"><col style="width:26.9%"><col style="width:4.8%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -535,14 +547,14 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>str.to_titlecase("o'neil")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("str.to_titlecase(\"o'neil\"): not built yet (it waits for the word boundaries of UAX #29)")&gt; at 1:1</code></td>
-<td style="text-align: left;"><code>str.to_titlecase_first("o'neil") \\ "O'neil"</code></td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("str.to_titlecase(\"o'neil\"): not built yet (it waits for the word boundaries of UAX #29)")&gt; at 1:1</code></td>
+<td style="text-align: left;"><code class="long">str.to_titlecase_first("o'neil") \\ "O'neil"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str.is_titlecase("A")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("str.is_titlecase(\"A\"): not built yet (it waits for the word boundaries of UAX #29)")&gt; at 1:1</code></td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("str.is_titlecase(\"A\"): not built yet (it waits for the word boundaries of UAX #29)")&gt; at 1:1</code></td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -550,7 +562,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>str.is_casefolded("a")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>True</code> (built in generation 67, YN: D142, on the NFD form)</td>
-<td style="text-align: left;"><code>"a" == str.to_casefold("a") \\ True</code> (without normalization)</td>
+<td style="text-align: left;"><code class="long">"a" == str.to_casefold("a") \\ True</code> (without normalization)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -564,14 +576,14 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>str.to_graphemes("x")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>["x"]</code> (built in generation 67, YD, YG: <code>#s</code> and <code>s[i]</code> count these)</td>
-<td style="text-align: left;"><code>str.to_characters("x") \\ ["x"]</code> (the same since YK)</td>
+<td style="text-align: left;"><code class="long">str.to_characters("x") \\ ["x"]</code> (the same since YK)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str._printf("%5d", 42)</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>" 42"</code> (built in stage 3: <code>format.sprintf</code>, found without a <code>use</code>)</td>
-<td style="text-align: left;"><code>my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"</code> (by hand)</td>
+<td style="text-align: left;"><code class="long">my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"</code> (by hand)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -584,64 +596,67 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>str.pretty([1, 2])</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error no function 'str.pretty'</code></td>
+<td style="text-align: left;"><code class="long">1:1 error no function 'str.pretty'</code></td>
 <td style="text-align: left;"><code>str._print([1, 2]) \\ "[1,2]"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>str.substr("hello", 1, 2, "XX")</code></td>
+<td style="text-align: left;"><code class="long">str.substr("hello", 1, 2, "XX")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4</code></td>
-<td style="text-align: left;"><code>my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"</code></td>
+<td style="text-align: left;"><code class="long">1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4</code></td>
+<td style="text-align: left;"><code class="long">my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(f= str.is_cased); f("a")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:7 error undeclared 'str'</code> (a startup <code>str.</code> function as a value)</td>
-<td style="text-align: left;"><code>my(f(s)= str.is_cased(s)); f("a") \\ True</code></td>
+<td style="text-align: left;"><code class="long">my(f(s)= str.is_cased(s)); f("a") \\ True</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str.uc("a")</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:1 error no function 'str.uc'</code> (short names: a module, which needs <code>use</code>)</td>
-<td style="text-align: left;"><code>my(.alias uc= to_uppercase); str.uc("a") \\ "A"</code></td>
+<td style="text-align: left;"><code class="long">my(.alias uc= to_uppercase); str.uc("a") \\ "A"</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>match(re"a+", "caab")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>["aa"]</code> (built 2026-12-01: <code>re"…"</code>, <code>regex</code>, <code>match</code>, <code>matchall</code>, <code>subst</code>, <code>split</code>, RE2's semantics by grapheme clusters; not in the core)</td>
-<td style="text-align: left;"><code>unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]</code> (a template)</td>
+<td style="text-align: left;"><code class="long">unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]</code> (a template)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>to_characters("ab")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'to_characters'</code> (dispatch on the type of the first argument; for the type pass)</td>
-<td style="text-align: left;"><code>str.to_characters("ab") \\ ["a","b"]</code></td>
+<td style="text-align: left;"><code class="long">1:1 error undeclared 'to_characters'</code> (dispatch on the type of the first argument; for the type pass)</td>
+<td style="text-align: left;"><code class="long">str.to_characters("ab") \\ ["a","b"]</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>uint.split(91, base: 2)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error no function 'uint.split'</code></td>
+<td style="text-align: left;"><code class="long">1:1 error no function 'uint.split'</code></td>
 <td style="text-align: left;">(a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(a):</p>
-<pre class="text"><code>[rud1]
-my(BASE= 2, digits(n)= if(n &lt; BASE, [n], ._self(n // BASE) ~ [n % BASE]));
-digits(91)  \\&gt; [1,0,1,1,0,1,1]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(BASE= 2, digits(n)= if(n &lt; BASE, [n], ._self(n // BASE) ~ [n % BASE]));
+digits(91)</code></td><td class="r"><code>[1,0,1,1,0,1,1]</code></td></tr>
+</table></div>
 <h2 id="input-and-output-spec-5a-5c">Input and output (spec §5a, §5c)</h2>
 <p>Built: <code>read_line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
 <code>exit(n, msg)</code> (the message goes to standard error); <code>unpack(t)</code> on standard input (spec §5d);
 <code>mark(v)</code>, a line (node, process id, value) on the file descriptor that <code>rud1_run -p.marks.fd=N</code>
-names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code> gives <code>[65,b"B"]</code>.</p>
-<table>
+names, none without it. <code class="long">printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code> gives <code>[65,b"B"]</code>.</p>
+<div class="tw"><table>
+<colgroup><col style="width:19.1%"><col style="width:4.2%"><col style="width:58.8%"><col style="width:14.2%"><col style="width:3.6%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -655,21 +670,21 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <tr>
 <td style="text-align: left;"><code>write(stdout, "x")</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>127.rud:1:1 error call of 'stdout._write': too many arguments</code> (the bare <code>write</code> is standard output's, A105)</td>
+<td style="text-align: left;"><code class="long">127.rud:1:1 error call of 'stdout._write': too many arguments</code> (the bare <code>write</code> is standard output's, A105)</td>
 <td style="text-align: left;"><code>stdout._write("x") \\ x</code></td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(f= open("data.txt")); read(f)</code></td>
+<td style="text-align: left;"><code class="long">my(f= open("data.txt")); read(f)</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>we exited &lt;error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
-<td style="text-align: left;"><code>f._read()</code>, or the shell: <code>rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
+<td style="text-align: left;"><code>f._read()</code>, or the shell: <code class="long">rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>read_line(1, 2)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error call of 'read_line': too many arguments</code> (the other read verbs and the layers: their names are open; a read's <code>timeout:</code> is built, A72.6)</td>
+<td style="text-align: left;"><code class="long">1:1 error call of 'read_line': too many arguments</code> (the other read verbs and the layers: their names are open; a read's <code>timeout:</code> is built, A72.6)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -681,24 +696,27 @@ names, none without it. <code>printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(a) Every line of standard input, here the three lines <code>3</code>, <code>4</code>, <code>5</code>:</p>
-<pre class="text"><code>[rud1]
-my.mut(total= 0);
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(total= 0);
 my.mut(line= read_line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, &quot;\n&quot;)[0]);
   line= read_line()
 );
-total  \\&gt; 12</code></pre>
+total</code></td><td class="r"><code>12</code></td></tr>
+</table></div>
 <h2 id="templates-spec-5d">Templates (spec §5d)</h2>
 <p>Built: <code>unpack(t, b)</code> and <code>unpack(t, b, given: g)</code> on a <code>bytes</code> value, with every form that
 the template parser reads; <code>pack(t, r)</code>, the simple version (generation 41, spec §5d "The writer's rules");
 the template parser reads, and the <code>template</code> value (<code>t{…}</code>, <code>template(s)</code>, the join <code>t{[t, u]}</code>;
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).
 Sentences of the spec that still say "<code>unpack</code> is not built" are older than that build.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:20.4%"><col style="width:7.8%"><col style="width:49.2%"><col style="width:18.7%"><col style="width:3.9%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -717,38 +735,38 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>unpack(t{"\N{DIGIT ONE}"}, b"1")</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{"\N{DIGIT ONE}"}, b"1")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:8 error template 1:1: \N{name} is not built yet (it waits for the table of names)</code></td>
-<td style="text-align: left;"><code>unpack(t{"\x{31}"}, b"1") \\ [b"1"]</code></td>
+<td style="text-align: left;"><code class="long">1:8 error template 1:1: \N{name} is not built yet (it waits for the table of names)</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{"\x{31}"}, b"1") \\ [b"1"]</code></td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>unpack(t{&amp;X}, b"e\x{cc}\x{81}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{&amp;X}, b"e\x{cc}\x{81}")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:8 error template 1:1: the built-in pattern &amp;X is not built yet</code></td>
-<td style="text-align: left;"><code>unpack(t{(?u: a2)}, b"e\x{cc}\x{81}") \\ ["é"]</code> (code points, counted by hand)</td>
+<td style="text-align: left;"><code class="long">1:8 error template 1:1: the built-in pattern &amp;X is not built yet</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{(?u: a2)}, b"e\x{cc}\x{81}") \\ ["é"]</code> (code points, counted by hand)</td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>unpack(b"C n", b"A\x{00}\x{01}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"C n", b"A\x{00}\x{01}")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code> (a template in a <code>bytes</code> value)</td>
-<td style="text-align: left;"><code>unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]</code></td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code> (a template in a <code>bytes</code> value)</td>
+<td style="text-align: left;"><code class="long">unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]</code></td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>unpack(q{C n}, b"A\x{00}\x{01}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(q{C n}, b"A\x{00}\x{01}")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code></td>
-<td style="text-align: left;"><code>unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]</code></td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code></td>
+<td style="text-align: left;"><code class="long">unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]</code></td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>my(hex= t{%[0-9a-f]}); unpack(t{&amp;hex}, b"a")</code></td>
+<td style="text-align: left;"><code class="long">my(hex= t{%[0-9a-f]}); unpack(t{&amp;hex}, b"a")</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:31 error template 1:1: the pattern &amp;hex is not defined</code></td>
-<td style="text-align: left;"><code>unpack(t{&amp;hex ::= %[0-9a-f] ; &amp;hex}, b"a") \\ [b"a"]</code></td>
+<td style="text-align: left;"><code class="long">1:31 error template 1:1: the pattern &amp;hex is not defined</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{&amp;hex ::= %[0-9a-f] ; &amp;hex}, b"a") \\ [b"a"]</code></td>
 <td style="text-align: left;">later</td>
 </tr>
 <tr>
@@ -759,9 +777,9 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>unpack(t{f}, b"\x{00}\x{00}\x{80}\x{7f}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{f}, b"\x{00}\x{00}\x{80}\x{7f}")</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code>we exited &lt;error("unpack(t{f}, b\"\\x{00}\\x{00}\\x{80}\\x{7f}\"): template 1:1: 'f' on an infinity or a NaN: not read yet")&gt; at 1:1</code> (a float that is an infinity or a NaN)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(t{f}, b\"\\x{00}\\x{00}\\x{80}\\x{7f}\"): template 1:1: 'f' on an infinity or a NaN: not read yet")&gt; at 1:1</code> (a float that is an infinity or a NaN)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">later</td>
 </tr>
@@ -775,21 +793,27 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <tr>
 <td style="text-align: left;"><code>P"%d"</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error not in the core yet: prefixed literal 'P"…"'</code> (formats as templates: ideas, not decided)</td>
+<td style="text-align: left;"><code class="long">1:1 error not in the core yet: prefixed literal 'P"…"'</code> (formats as templates: ideas, not decided)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">later</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>(a) Two variants that can read the same text are a compile error while ranking is
 strict; <code>||</code> ("or else") says that the first one wins:</p>
-<pre class="text"><code>[rud1] unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec}, b&quot;15&quot;)
-\\ 1:8 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></pre>
-<pre class="text"><code>[rud1] unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec}, b&quot;15&quot;)  \\&gt; [b&quot;15&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec}, b&quot;15&quot;)
+\\ 1:8 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td><td class="r"></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec}, b&quot;15&quot;)</code></td><td class="r"><code>[b&quot;15&quot;]</code></td></tr>
+</table></div>
 <h2 id="modules-spec-9a-9b">Modules (spec §9a, §9b)</h2>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
 <code>say</code>, …) is the only module, and it is always there.</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:15.8%"><col style="width:9.1%"><col style="width:51.5%"><col style="width:17.2%"><col style="width:6.4%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -803,7 +827,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <tr>
 <td style="text-align: left;"><code>divisors(12)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'divisors'</code> (a name of gp)</td>
+<td style="text-align: left;"><code class="long">1:1 error undeclared 'divisors'</code> (a name of gp)</td>
 <td style="text-align: left;">(a) below</td>
 <td style="text-align: left;">PARI</td>
 </tr>
@@ -824,7 +848,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <tr>
 <td style="text-align: left;"><code>__CORE__.sum([1, 2])</code></td>
 <td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code>1:1 error undeclared '__CORE__.sum'</code></td>
+<td style="text-align: left;"><code class="long">1:1 error undeclared '__CORE__.sum'</code></td>
 <td style="text-align: left;"><code>sum([1, 2]) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -832,13 +856,13 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.exit_status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code>{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code class="long">{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>exit.max</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("&lt;function exit&gt;.max: a function has no named parts: only a list has")&gt; at 1:1</code> (the largest exit status, a constant of the host)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("&lt;function exit&gt;.max: a function has no named parts: only a list has")&gt; at 1:1</code> (the largest exit status, a constant of the host)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -857,9 +881,9 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul>
-<li>(a) <code>[rud1] my(divisors(n)= [d | d &lt;- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
+<li>(a) <code class="long">[rud1] my(divisors(n)= [d | d &lt;- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
 </ul>
 <p>Certified modules and capabilities (spec §9b) are proposed and have no form to try
 beyond <code>use</code>.</p>
@@ -872,15 +896,23 @@ made a compile error), <code>-p.underflow.trace=1</code>, <code>-p.debug.fd=N</c
 <code>-p.{NAME=N:…}</code>. Not built: the configuration file (its format is open), strict mode (open), and a
 form in a program that sets a policy. The one policy that a program can ask for today stands in the
 header of a template:</p>
-<pre class="text"><code>[rud1] unpack(t{%[.]}, b&quot;.&quot;)
-\\ 1:8 error template 1:3: the byte &#39;.&#39; of a set is escaped (\.) or stands in an inner bracket ([.])</code></pre>
-<pre class="text"><code>[rud1] unpack(t{(*policy.punctuation.bare: 2) %[.]}, b&quot;.&quot;)  \\&gt; [b&quot;.&quot;]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[.]}, b&quot;.&quot;)
+\\ 1:8 error template 1:3: the byte &#39;.&#39; of a set is escaped (\.) or stands in an inner bracket ([.])</code></td><td class="r"></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{(*policy.punctuation.bare: 2) %[.]}, b&quot;.&quot;)</code></td><td class="r"><code>[b&quot;.&quot;]</code></td></tr>
+</table></div>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built (spec §9a, A19): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, over
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
 be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
-<pre class="text"><code>[rud1] [parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]  \\&gt; [[2,3],[2,3],6]</code></pre>
-<table>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]</code></td><td class="r"><code>[[2,3],[2,3],6]</code></td></tr>
+</table></div>
+<div class="tw"><table>
+<colgroup><col style="width:24.9%"><col style="width:8.8%"><col style="width:26.4%"><col style="width:34.0%"><col style="width:5.9%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -899,10 +931,12 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="the-symbolic-layer-spec-9">The symbolic layer (spec §9)</h2>
 <p>§9 states it; §11 lists the quoting as open ("tentative").</p>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:12.4%"><col style="width:6.7%"><col style="width:56.6%"><col style="width:18.5%"><col style="width:5.8%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -916,14 +950,14 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <tr>
 <td style="text-align: left;"><code>'(1 + 2)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:1 error not in the core yet: '''</code> (a quoted expression; also <code>'x</code>)</td>
+<td style="text-align: left;"><code class="long">1:1 error not in the core yet: '''</code> (a quoted expression; also <code>'x</code>)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>my(y= 1); $y</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>1:11 error not in the core yet: '$'</code> (a splice)</td>
+<td style="text-align: left;"><code class="long">1:11 error not in the core yet: '$'</code> (a splice)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -937,7 +971,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <tr>
 <td style="text-align: left;"><code>my(f(sym e)= e[0]); f(1 + 2)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>we exited &lt;error("3[0]: a uint has no positions")&gt; at 1:14</code><br /><code>  in f at 1:21</code> (a <code>sym</code> parameter is by name; its expression can't be inspected)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("3[0]: a uint has no positions")&gt; at 1:14</code><br /><code>  in f at 1:21</code> (a <code>sym</code> parameter is by name; its expression can't be inspected)</td>
 <td style="text-align: left;"><code>my(f(sym e)= e); f(1 + 2) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -949,9 +983,11 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <td style="text-align: left;">PARI</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="tools-spec-10">Tools (spec §10)</h2>
-<table>
+<div class="tw"><table>
+<colgroup><col style="width:47.5%"><col style="width:9.9%"><col style="width:9.2%"><col style="width:28.6%"><col style="width:4.8%"></colgroup>
+
 <thead>
 <tr>
 <th style="text-align: left;">Form</th>
@@ -984,21 +1020,23 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <td style="text-align: left;">in</td>
 </tr>
 </tbody>
-</table>
-<p>(a) <code>rud1_run -c -e 'my(x= 1); x + 2'</code> (<code>1 + 2</code> alone is folded when compiled, to <code>3</code>):</p>
-<pre class="text"><code>[rud1] my(x= 1); x + 2
+</table></div>
+<p>(a) <code class="long">rud1_run -c -e 'my(x= 1); x + 2'</code> (<code>1 + 2</code> alone is folded when compiled, to <code>3</code>):</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 1); x + 2
 \\ (seq (seq (decl x 1)) (add x 2))
-\\ 3</code></pre>
+\\ 3</code></td><td class="r"></td></tr>
+</table></div>
 <h2 id="built-but-different-from-the-spec-today">Built, but different from the spec today</h2>
 <p>None of the confirmed bugs of the audit of generation 30 is left.</p>
 <p>Repaired in generation 37: output lost on a full disk is told (spec §5a).
-<code>rud1_run -e '.say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
-<code>rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)</code> and status 1 (an <code>exit(n)</code> with n not 0 keeps its status). A name twice in a
+<code class="long">rud1_run -e '.say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
+<code class="long">rud1_run: cannot write standard output: resource exhausted (error code: 28, no space left on device)</code> and status 1 (an <code>exit(n)</code> with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):<br />
-<code>[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
+<code class="long">[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a <code>mut</code> is read when the defer runs.<br />
-<code>[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code class="long">[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 2</code><br />
 <code>\\ 0</code></p>
@@ -1006,33 +1044,33 @@ destructuring assignment is a compile error (spec §2):<br />
 each with what it prints now:</p>
 <ul>
 <li>Two spreads in one call are a compile error (spec §4a).<br />
-<code>[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])</code><br />
-<code>\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
+<code class="long">[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])</code><br />
+<code class="long">\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
 <li>The same name twice in one destructuring declaration is a compile error (spec §4).<br />
-<code>[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'</code></li>
+<code class="long">[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'</code></li>
 <li>A template can be made of a <code>bytes</code> value (spec §5d: the way to names that are not
 UTF-8).<br />
-<code>[rud1] template(b"C n") \\ t{C n}</code></li>
+<code class="long">[rud1] template(b"C n") \\ t{C n}</code></li>
 <li>A pattern that is recursive through another pattern can be a variant.<br />
-<code>[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
+<code class="long">[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
 <li>A repeat of a pattern inside itself ends.<br />
-<code>[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(",[],b")"]</code></li>
+<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(",[],b")"]</code></li>
 <li>A failure deep inside a recursive pattern is final: once a variant or a round has read
 bytes and then enters a recursive pattern, nothing else takes over.<br />
-<code>[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />
-<code>\\ we exited &lt;error("unpack(t{&amp;r ::= \"(\" &amp;r \")\" | \"a\" ; &amp;r || x*}, b\"((a\"): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />
+<code class="long">\\ we exited &lt;error("unpack(t{&amp;r ::= \"(\" &amp;r \")\" | \"a\" ; &amp;r || x*}, b\"((a\"): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")&gt; at 1:1</code></li>
 <li>A failure after <code>(*commit)</code> is final out of alternatives and repeats too.<br />
-<code>[rud1] unpack(t{"a" (*commit) ("b" | "c") || x*}, b"ad")</code><br />
-<code>\\ we exited &lt;error("unpack(t{\"a\" (*commit) (\"b\" | \"c\") || x*}, b\"ad\"): template 1:16: the literal \"b\" is not at byte 1: \"d\"")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(t{"a" (*commit) ("b" | "c") || x*}, b"ad")</code><br />
+<code class="long">\\ we exited &lt;error("unpack(t{\"a\" (*commit) (\"b\" | \"c\") || x*}, b\"ad\"): template 1:16: the literal \"b\" is not at byte 1: \"d\"")&gt; at 1:1</code></li>
 <li>A size on a pattern that is one set is applied.<br />
-<code>[rud1] unpack(t{&amp;[3]d}, b"1")</code><br />
-<code>\\ we exited &lt;error("unpack(t{&amp;[3]d}, b\"1\"): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(t{&amp;[3]d}, b"1")</code><br />
+<code class="long">\\ we exited &lt;error("unpack(t{&amp;[3]d}, b\"1\"): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")&gt; at 1:1</code></li>
 <li>A value of the call used as a count is a whole number.<br />
-<code>[rud1] unpack(t{(*given: at) @[=at] x*}, b"hello", given: [at: "abc"])</code><br />
-<code>\\ we exited &lt;error("unpack(t{(*given: at) @[=at] x*}, b\"hello\", given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(t{(*given: at) @[=at] x*}, b"hello", given: [at: "abc"])</code><br />
+<code class="long">\\ we exited &lt;error("unpack(t{(*given: at) @[=at] x*}, b\"hello\", given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")&gt; at 1:1</code></li>
 <li>Inside <code>(?u: … )</code> the room that <code>*</code> leaves for what follows is counted in code points
 where the items count them.<br />
-<code>[rud1] unpack(t{(?u: s:a* t:a2)}, b"ab\x{c3}\x{a9}\x{c3}\x{a9}") \\ [s:"ab",t:"éé"]</code></li>
+<code class="long">[rud1] unpack(t{(?u: s:a* t:a2)}, b"ab\x{c3}\x{a9}\x{c3}\x{a9}") \\ [s:"ab",t:"éé"]</code></li>
 </ul>
 <h2 id="known-limits-of-the-prototype">Known limits of the prototype</h2>
 <ul>
@@ -1040,34 +1078,34 @@ where the items count them.<br />
 1000000000 by default: a round of a loop and a call take a step each. A loop and a chain of tail
 calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
 the budget up, and what was written before is lost with it.<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel</code></li>
+<code class="long">[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel</code></li>
 <li><code>rud1_run -f N</code> sets the depth, <code>rud1_run -s N</code> the steps. The same program with <code>-f 1000000</code>:<br />
-<code>[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)</code><br />
+<code class="long">[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)</code><br />
 <code>\\ start</code><br />
 <code>\\ 20000</code></li>
 <li>Indexing a list is linear in the index. A list made by a range or a comprehension keeps
 the cells and the elements it reached from the first ask on, each element computed once (a memo of the 64 lists used
 most recently, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>22</mn></msup><annotation encoding="application/x-tex">2^{22}</annotation></semantics></math> cells in all), so a loop over the indices is linear, as a walk is; a loop that takes turns
 over more than 64 such lists computes them again.<br />
-<code>[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(i &lt;- [0..N-1], s+= L[i]); s \\ 2001000</code></li>
+<code class="long">[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(i &lt;- [0..N-1], s+= L[i]); s \\ 2001000</code></li>
 <li>A walk is linear.<br />
-<code>[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x &lt;- L, s+= x); s \\ 2001000</code><br />
+<code class="long">[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x &lt;- L, s+= x); s \\ 2001000</code><br />
 On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
 second 0.02 s; with <code>N= 4000</code> the first took 0.09 s (22 s before the memo).</li>
 <li><code>read_line()</code> in a loop is quadratic in the number of lines. On 4000 lines
 <code>abcdefghij</code> (<code>yes abcdefghij | head -4000</code>):<br />
-<code>[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000</code><br />
+<code class="long">[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000</code><br />
 That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.</li>
 <li>Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
 <code>b"…"</code> literal of 240000 bytes. From the Handover: <code>rud1_run</code> writes its output after
 the run and fetches standard input whole at the first read, so it is not interactive.</li>
 <li>Since generation 38 a <code>uint</code> below 0 is the state <code>underflow</code>, not an <code>error</code>; it carries no
 message (under <code>{underflow: keep}</code>, not built, the <code>sint</code> result; of literals alone, <code>3 - 5</code>, the fold gives the <code>sint</code> -2).<br />
-<code>[rud1] my(a= 3); a - 5 \\ we exited &lt;underflow&gt; at 1:11</code></li>
+<code class="long">[rud1] my(a= 3); a - 5 \\ we exited &lt;underflow&gt; at 1:11</code></li>
 <li>Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.<br />
-<code>[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited &lt;error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")&gt; at 1:26</code></li>
+<code class="long">[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited &lt;error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")&gt; at 1:26</code></li>
 <li>A column counts bytes, not characters: this <code>zz</code> is the eleventh character.<br />
-<code>[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'</code></li>
+<code class="long">[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'</code></li>
 <li>Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
 end, else as a continued fraction (<code>1.0 / 3</code> is <code>0.[3]</code>); there is no negative zero; a function shows as its
 name or as a core term (rows above).</li>
@@ -1078,7 +1116,7 @@ compiler does not see that yet: a starter's handle named in a task's function co
 it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
 start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>._defaults</code>;
 the settings <code>task.NAME</code> tune from outside.<br />
-<code>[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
+<code class="long">[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
 </html>
