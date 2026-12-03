@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.1.74)</small>
+<small>(v0.1.75)</small>
 
 **Exact numbers, errors as states of a value, and one checked template language that reads
 and writes binary and text formats.**
@@ -11,7 +11,8 @@ rud1 (pronounced Rudi; `.rud`) started out inspired by pari/gp, Perl and C++, an
 It has grown its own character: what can be decided before a program runs is decided then, a result that
 went wrong is a state that travels with it, and reading and writing data share one
 description. The prototype is written in [Lean 4](https://lean-lang.org), with proofs of
-parts of its semantics; ports to C++, Rust and the JVM are to follow.
+parts of its semantics; a second runtime, trud1 (in C++), gives the same answers on the whole
+test corpus.
 
 rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number of the type specimen of
 *Rudapithecus hungaricus*, a jaw found at Rudabánya in 1965
@@ -27,13 +28,15 @@ came out.
 
 ## What is special already (built)
 
-**Exact by default.** Numbers have no size limit by default: whole numbers and fractions in
-the prototype, and a default float of unlimited precision is decided. Native types (`f64`,
-types derived with a fixed width) remain available where speed matters. `/` gives a fraction
-when the division does not come out, and the remainder is never negative.
+**Exact by default.** Numbers have no size limit by default: whole numbers, fractions, and
+reals of unlimited precision, kept exact as surds where they can be (rounding happens only
+when a value is written in a rounded form). Native types (`f64`, types derived with a fixed
+width) remain available where speed matters. `/` gives a fraction when the division does not
+come out, and the remainder is never negative.
 
 ```
 [rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]
+[rud1] [sqrt(53/8), sqrt(2)^2, str._printf("%.6f", sqrt(2))]  \\ [1/4 * sqrt(106),2,"1.414214"]
 ```
 
 **Errors are states, not exceptions.** A result that went wrong carries its state (`error`,
@@ -97,6 +100,28 @@ named arguments, lazy lists.
 [rud1] [x^2 | x <- [1..10], 0 == x % 3]  \\ [9,36,81]
 ```
 
+**Dry by default.** A run changes nothing outside until it is told to: without `-w` an effect
+such as writing a file is held and reported, and `-w0` makes every held effect an error.
+
+```
+[rud1] fs.write("o.txt", "hi")  \\ didn't execute fs.write("o.txt", 2 bytes) at 1:1 [dry_run.held], then its value 2
+```
+
+**One-liners.** `-e` runs a program given on the command line; `-ep` also writes its value,
+`-el` runs it once for each line of the input (`_1` is the line), and `-elp` writes each value.
+
+```
+$ printf 'a b\nc d\n' | rud1 -elp 'str.words(_1)[1]'  \\ b, then d
+```
+
+**Spellings from other languages.** A form that another language has, and rud1 writes
+otherwise, is an error that names rud1's form.
+
+```
+[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E0dded3]
+[rud1] my(a= 1, b= 0); a && b  \\ 1:19 error '&&' is C's and JavaScript's; rud1 writes and(a, b) [E04dedd]
+```
+
 ## What is to come (decided or planned)
 
 - A type pass: types inferred, the run-time checks of today made static.
@@ -104,7 +129,7 @@ named arguments, lazy lists.
   sub-formats are functions, so that modules add conversions; later `pandoc.rud`.
 - Templates that change what they read next from the data (hooks), and the rest of text:
   word boundaries.
-- A compiler, with ports of the prototype to C++, Rust and the JVM; a compiled program that
+- A compiler, and more runtimes beside the C++ one (Rust, the JVM); a compiled program that
   carries enough to give back its normalized source.
 - A small core, with the rest written in rud1 itself: a port to a host language replaces a
   feature by the host's own where that is faster, and is checked against the rud1
@@ -130,6 +155,7 @@ named arguments, lazy lists.
 | [Reference](docs/rud1_reference.md) | every documented function, alphabetical, with an index by area and its checked examples; made from the doc comments, as the REPL's help (`?NAME`) |
 | [Gotchas](docs/rud1_gotchas.md) | where rud1 does what a coder may not expect, each with the smallest case |
 | [Not yet](docs/rud1_not_yet.md) | what is decided or proposed and not yet built |
+| [llms.txt](docs/llms.txt) | rud1 for AI tools, in plain text: the bare names, each with one line and a checked example |
 
 Each example in the documents is run again before a document is published.
 

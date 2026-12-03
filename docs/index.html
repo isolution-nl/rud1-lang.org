@@ -192,7 +192,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.1.74)</small></p>
+<p><small>(v0.1.75)</small></p>
 <p><strong>Exact numbers, errors as states of a value, and one checked
 template language that reads and writes binary and text
 formats.</strong></p>
@@ -202,7 +202,8 @@ its own character: what can be decided before a program runs is decided
 then, a result that went wrong is a state that travels with it, and
 reading and writing data share one description. The prototype is written
 in <a href="https://lean-lang.org">Lean 4</a>, with proofs of parts of
-its semantics; ports to C++, Rust and the JVM are to follow.</p>
+its semantics; a second runtime, trud1 (in C++), gives the same answers
+on the whole test corpus.</p>
 <p>rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number
 of the type specimen of <em>Rudapithecus hungaricus</em>, a jaw found at
 Rudabánya in 1965 (<a
@@ -218,12 +219,14 @@ a comment, and what follows is what came out.</p>
 <h2 id="what-is-special-already-built">What is special already
 (built)</h2>
 <p><strong>Exact by default.</strong> Numbers have no size limit by
-default: whole numbers and fractions in the prototype, and a default
-float of unlimited precision is decided. Native types (<code>f64</code>,
+default: whole numbers, fractions, and reals of unlimited precision,
+kept exact as surds where they can be (rounding happens only when a
+value is written in a rounded form). Native types (<code>f64</code>,
 types derived with a fixed width) remain available where speed matters.
 <code>/</code> gives a fraction when the division does not come out, and
 the remainder is never negative.</p>
-<pre><code>[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]</code></pre>
+<pre><code>[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [7/2,1267650600228229401496703205376,1,True]
+[rud1] [sqrt(53/8), sqrt(2)^2, str._printf(&quot;%.6f&quot;, sqrt(2))]  \\ [1/4 * sqrt(106),2,&quot;1.414214&quot;]</code></pre>
 <p><strong>Errors are states, not exceptions.</strong> A result that
 went wrong carries its state (<code>error</code>, <code>undef</code>, …)
 and travels outward until something catches it: an <code>if</code>
@@ -267,6 +270,22 @@ another type, and case mapping is the Standard's full one.</p>
 hold both ends, placeholders, <code>defer</code>, named arguments, lazy
 lists.</p>
 <pre><code>[rud1] [x^2 | x &lt;- [1..10], 0 == x % 3]  \\ [9,36,81]</code></pre>
+<p><strong>Dry by default.</strong> A run changes nothing outside until
+it is told to: without <code>-w</code> an effect such as writing a file
+is held and reported, and <code>-w0</code> makes every held effect an
+error.</p>
+<pre><code>[rud1] fs.write(&quot;o.txt&quot;, &quot;hi&quot;)  \\ didn&#39;t execute fs.write(&quot;o.txt&quot;, 2 bytes) at 1:1 [dry_run.held], then its value 2</code></pre>
+<p><strong>One-liners.</strong> <code>-e</code> runs a program given on
+the command line; <code>-ep</code> also writes its value,
+<code>-el</code> runs it once for each line of the input
+(<code>_1</code> is the line), and <code>-elp</code> writes each
+value.</p>
+<pre><code>$ printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.words(_1)[1]&#39;  \\ b, then d</code></pre>
+<p><strong>Spellings from other languages.</strong> A form that another
+language has, and rud1 writes otherwise, is an error that names rud1's
+form.</p>
+<pre><code>[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E0dded3]
+[rud1] my(a= 1, b= 0); a &amp;&amp; b  \\ 1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E04dedd]</code></pre>
 <h2 id="what-is-to-come-decided-or-planned">What is to come (decided or
 planned)</h2>
 <ul>
@@ -277,7 +296,7 @@ static.</li>
 conversions; later <code>pandoc.rud</code>.</li>
 <li>Templates that change what they read next from the data (hooks), and
 the rest of text: word boundaries.</li>
-<li>A compiler, with ports of the prototype to C++, Rust and the JVM; a
+<li>A compiler, and more runtimes beside the C++ one (Rust, the JVM); a
 compiled program that carries enough to give back its normalized
 source.</li>
 <li>A small core, with the rest written in rud1 itself: a port to a host
@@ -343,6 +362,11 @@ case</td>
 <tr>
 <td><a href="rud1_not_yet.html">Not yet</a></td>
 <td>what is decided or proposed and not yet built</td>
+</tr>
+<tr>
+<td><a href="docs/llms.txt">llms.txt</a></td>
+<td>rud1 for AI tools, in plain text: the bare names, each with one line
+and a checked example</td>
 </tr>
 </tbody>
 </table>
