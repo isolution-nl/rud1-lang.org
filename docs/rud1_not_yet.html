@@ -227,7 +227,7 @@ and the spec's own marks.</li>
 </ul>
 <h2 id="lexical-and-literals-spec-1">Lexical and literals (spec §1)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:16.3%"><col style="width:5.4%"><col style="width:53.3%"><col style="width:20.4%"><col style="width:4.6%"></colgroup>
+<colgroup><col style="width:14.4%"><col style="width:4.8%"><col style="width:58.8%"><col style="width:18.0%"><col style="width:4.1%"></colgroup>
 
 <thead>
 <tr>
@@ -249,7 +249,7 @@ and the spec's own marks.</li>
 <tr>
 <td style="text-align: left;"><code class="long">my(_&lt;+&gt;_ : _+_ = (a, b) -&gt; a + b); 1 &lt;+&gt; 2</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:5 error expected ')', got op '&lt;'</code></td>
+<td style="text-align: left;"><code class="long">1:10 error expected ')', got punct ':'</code> (the borrowed level <code>: _+_</code> not built; <code>my(_&lt;+&gt;_(a, b)= a + b)</code> is, 2026-12-03)</td>
 <td style="text-align: left;"><code class="long">my(plus(a, b)= a + b); plus(1, 2) \\ 3</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -271,7 +271,7 @@ along the promotion diamond. Where the compiler knows the kind of the value, one
 fit is a compile error (<code>my(uint x= -1)</code>); elsewhere it is an <code>error</code> when the program runs. What
 the type pass of spec §10 adds beyond that (dispatch, variants, binding by type) is below.</p>
 <div class="tw"><table>
-<colgroup><col style="width:17.4%"><col style="width:6.0%"><col style="width:63.1%"><col style="width:8.8%"><col style="width:4.7%"></colgroup>
+<colgroup><col style="width:17.0%"><col style="width:5.8%"><col style="width:64.0%"><col style="width:8.6%"><col style="width:4.5%"></colgroup>
 
 <thead>
 <tr>
@@ -286,7 +286,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code class="long">type T = uint {default: none}; my(T dn); dn= 1</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:16 error a range of a type takes whole numbers: got ident 'default'</code> (decided: a compile error at <code>my(T dn)</code>, the value is given at the declaration)</td>
+<td style="text-align: left;"><code class="long">1:25 error type T: the part 'default' is a literal, a str or a whole number</code> (a type's braces hold its own parts since 2026-12-03, <code>{code: "EUR"}</code>) (decided: a compile error at <code>my(T dn)</code>, the value is given at the declaration)</td>
 <td style="text-align: left;"><code>my(dn= 1); dn \\ 1</code></td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -307,7 +307,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>s64(5)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:1 error not in the core yet: the type s64</code>: <code>s64</code> names the native signed 64-bit type of AAI (2026-11-28, was <code>i64</code>), not built yet; the aspect <code>int64le</code> no longer takes <code>s64</code> as its short name (2026-11-29; <code>int64le(5)</code> and <code>s64le(5)</code> reach it; <code>f64</code> undeclared)</td>
+<td style="text-align: left;"><code>5</code>: <code>s64</code> names the native signed 64-bit type of AAI (2026-11-28, was <code>i64</code>), built 2026-12-03; the aspect <code>int64le</code> no longer takes <code>s64</code> as its short name (2026-11-29; <code>int64le(5)</code> and <code>s64le(5)</code> reach it; <code>f64</code> undeclared)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -812,7 +812,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
 <code>say</code>, …) is the only module, and it is always there.</p>
 <div class="tw"><table>
-<colgroup><col style="width:15.8%"><col style="width:9.1%"><col style="width:51.5%"><col style="width:17.2%"><col style="width:6.4%"></colgroup>
+<colgroup><col style="width:15.8%"><col style="width:9.1%"><col style="width:51.6%"><col style="width:17.0%"><col style="width:6.5%"></colgroup>
 
 <thead>
 <tr>
@@ -856,7 +856,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.exit_status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code class="long">{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code class="long">{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -1036,7 +1036,7 @@ destructuring assignment is a compile error (spec §2):<br />
 <code class="long">[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a <code>mut</code> is read when the defer runs.<br />
-<code class="long">[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code class="long">[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 2</code><br />
 <code>\\ 0</code></p>

@@ -42,7 +42,7 @@ How to read the tables:
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `0x1F` | — | `1:1 error malformed number '0x1F': a number in a base is \x{1F}` (stays an error, spec §1) | `\x{1F} \\ 31` | in |
-| `my(_<+>_ : _+_ = (a, b) -> a + b); 1 <+> 2` | decided | `1:5 error expected ')', got op '<'` | `my(plus(a, b)= a + b); plus(1, 2) \\ 3` | in |
+| `my(_<+>_ : _+_ = (a, b) -> a + b); 1 <+> 2` | decided | `1:10 error expected ')', got punct ':'` (the borrowed level `: _+_` not built; `my(_<+>_(a, b)= a + b)` is, 2026-12-03) | `my(plus(a, b)= a + b); plus(1, 2) \\ 3` | in |
 | `my(x= 5); f"x = {x}"` | proposed | `1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E0f3966]` (the rud1 form named, 2026-12-02) | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` | in |
 
 The other hyper operators (`>>*`, `*<<`, `>>[`) give the same message with their own
@@ -58,10 +58,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
-| `type T = uint {default: none}; my(T dn); dn= 1` | decided | `1:16 error a range of a type takes whole numbers: got ident 'default'` (decided: a compile error at `my(T dn)`, the value is given at the declaration) | `my(dn= 1); dn \\ 1` | in |
+| `type T = uint {default: none}; my(T dn); dn= 1` | decided | `1:25 error type T: the part 'default' is a literal, a str or a whole number` (a type's braces hold its own parts since 2026-12-03, `{code: "EUR"}`) (decided: a compile error at `my(T dn)`, the value is given at the declaration) | `my(dn= 1); dn \\ 1` | in |
 | `my(x); x= 1; x` | decided | `1:8 error assignment to immutable 'x'` (late init) | `my.mut(x); x= 1; x \\ 1` | in |
 | `type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))` | decided | `5` (the type is built, generation 65; a `Pct` passes where a `uint` is wanted until the type pass of spec §10 refuses it, H1) | — | in |
-| `s64(5)` | decided | `1:1 error not in the core yet: the type s64`: `s64` names the native signed 64-bit type of AAI (2026-11-28, was `i64`), not built yet; the aspect `int64le` no longer takes `s64` as its short name (2026-11-29; `int64le(5)` and `s64le(5)` reach it; `f64` undeclared) | — | in |
+| `s64(5)` | decided | `5`: `s64` names the native signed 64-bit type of AAI (2026-11-28, was `i64`), built 2026-12-03; the aspect `int64le` no longer takes `s64` as its short name (2026-11-29; `int64le(5)` and `s64le(5)` reach it; `f64` undeclared) | — | in |
 | `#bool()` | built | `2` (since 2026-11-30, ACU and AAZ: `bool()` is the type as a value, `#` the number of its values; multis and index types, spec §6.4) | — | in |
 | `my(r); state(r)` | decided | `1:8 error undeclared 'state'` | `my(r); is_defined(r) \\ False` | in |
 | `my(x= [1][5]); origin(x)` | decided | `1:16 error undeclared 'origin'` | — | in |
@@ -210,7 +210,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ ._defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
+| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("<function exit>.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
@@ -294,7 +294,7 @@ destructuring assignment is a compile error (spec §2):\
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a `mut` is read when the defer runs.\
-`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { ._defer(f(a)); a= 2; say("body") }; 0`\
+`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 2`\
 `\\ 0`

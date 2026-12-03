@@ -85,14 +85,14 @@ see each other, in any order, and call each other by name (`ev` and `od` below).
 [rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\> 1
 ```
 
-A body of several steps is a block; `._leave(2, 0)` leaves the loop and the block with 0.
+A body of several steps is a block; `leave(2, 0)` leaves the loop and the block with 0.
 
 ```text
 [rud1]
 my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d <= n, if(0 == n % d, ._leave(2, False)); d+= 1);
+    while(d * d <= n, if(0 == n % d, leave(2, False)); d+= 1);
     n > 1
   }
 );
@@ -218,19 +218,19 @@ Output:
 [rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
 ```
 
-**`leave`.** `._leave(, v)` ends the loop with the value `v`; `._leave(2, v)` ends two levels.
+**`leave`.** `leave(, v)` ends the loop with the value `v`; `leave(2, v)` ends two levels.
 
 ```text
-[rud1] my(first(L, p)= for(x <- L, if(p(x), ._leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
-[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, ._leave())); k  \\> 8
-[rud1] my(f(L)= { for(x <- L, if(x > 1, ._leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
+[rud1] my(first(L, p)= for(x <- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
+[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, leave())); k  \\> 8
+[rud1] my(f(L)= { for(x <- L, if(x > 1, leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
-**`next`.** `._next()` goes to the next round of its loop, `._next(2)` to the next round of the loop one level up.
+**`next`.** `next()` goes to the next round of its loop, `next(2)` to the next round of the loop one level up.
 
 ```text
-[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, ._next()); s+= i); s  \\> 25
-[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, ._next(2)); s+= x + y)); s  \\> 23
+[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, next()); s+= i); s  \\> 25
+[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, next(2)); s+= x + y)); s  \\> 23
 ```
 
 ## Strings and Unicode
@@ -248,11 +248,7 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
 [rud1] [._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
 [rud1] "a red fox"._splitw.to_titlecase_first.join(" ")  \\> "A Red Fox"
-```
-
-```text
-[rud1]
-use("_perlish");
+[rud1] use("_perlish");
 \\ ...
 "a red fox"._splitw.ucfirst.join(" ")  \\> "A Red Fox"
 ```
@@ -334,8 +330,8 @@ goes to standard error, and what was deferred still runs.
 
 ```text
 [rud1]
-{ ._defer(say("d1"));
-  ._defer(say("d2"));
+{ defer(say("d1"));
+  defer(say("d2"));
   say("working");
   exit(2, "giving up")
 }
@@ -772,7 +768,7 @@ my
     , my(k= count(o.n), op= str(o.op));
       if
       ( "R" == op, c= (c + k) % (len - #hand)
-      , "L" == op, c= (c - k) % (len - #hand)
+      , "L" == op, c= (sint(c) - k) % (len - #hand)
       , "-" == op
       , if
         ( c + k <= len

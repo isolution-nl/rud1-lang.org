@@ -800,11 +800,11 @@ An argument <code>@L</code> spreads a list into a call. Every parameter can be g
 there is no options bag. Status: built. Decided, not built: binding by type (<code>sort(cmp, L)</code>
 accepted with a warning that names the order).</p>
 <h2 id="19-defer">19. <code>defer</code></h2>
-<p><code>._defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
+<p><code>defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
 block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ ._defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
 <pre class="text"><code>work
@@ -813,8 +813,8 @@ closed
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(log(r)= say(&quot;result &quot;, r)); { ._defer(log); 5 }</code></td><td class="r"><code>result 5, then 5</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ ._defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }</code></td><td class="r"><code>got 0</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(log(r)= say(&quot;result &quot;, r)); { defer(log); 5 }</code></td><td class="r"><code>result 5, then 5</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer((r) -&gt; say(&quot;got &quot;, is_defined(r))); exit(3) }</code></td><td class="r"><code>got 0</code></td></tr>
 </table></div>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built. <code>amend(f)</code>, a defer that replaces the block's result, is

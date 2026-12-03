@@ -120,12 +120,12 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my.mut(x); is_assigned(x)` is `False`
 - `is_missing(p)` (the core's `p._is_missing()`): whether the parameter p was left out by the caller
   e.g. `my(f(!a, b= 1)= is_missing(b)); f(1)` is `True`
-- `defer(e)` (the core's `._defer(e)`): runs e when the block ends; for now written ._defer(e) (the bare spelling is refused, [say.bare])
-  e.g. `my(f()= { ._defer(say("bye")); say("hi"); 1 }); f()` is `1`
-- `leave(v)` (the core's `._leave(, v)`): leaves the loop, its value v; for now written ._leave(), ._leave(, v) (the bare spelling is refused, [say.bare])
-  e.g. `for(x <- [1, 2, 3, 4], if(x > 2, ._leave(, x)))` is `3`
-- `next()` (the core's `._next()`): goes on with the loop's next round; for now written ._next() (the bare spelling is refused, [say.bare])
-  e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, ._next()); s+= x }); s` is `8`
+- `defer(e)` (the core's `._defer(e)`): runs e when the block ends
+  e.g. `my(f()= { defer(say("bye")); say("hi"); 1 }); f()` is `1`
+- `leave(v)` (the core's `._leave(, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
+  e.g. `for(x <- [1, 2, 3, 4], if(x > 2, leave(, x)))` is `3`
+- `next()` (the core's `._next()`): goes on with the loop's next round
+  e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, next()); s+= x }); s` is `8`
 
 ### bare_003: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
@@ -466,7 +466,7 @@ $ rud1 -e 'my(L= [1, 2]); say(L[5]);'
 1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0a6fe6]
 ```
 
-A condition known when compiled is refused (the branch never runs); a jump is written bare, `next()`, `leave(v)`, `defer(e)`, or as the method `._next()`:
+A condition known when compiled is refused (the branch never runs); a jump is written bare: `next()`, `leave(, v)`, `defer(e)`:
 
 ```sh
 $ rud1 -e 'say(if(2 > 1, "yes", "no"));'

@@ -255,12 +255,12 @@ see each other, in any order, and call each other by name (<code>ev</code> and <
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(fact(n)= if(n &lt; 2, 1, n * ._self(n - 1))); fact(30)</code></td><td class="r"><code>265252859812191058636308480000000</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)</code></td><td class="r"><code>1</code></td></tr>
 </table></div>
-<p>A body of several steps is a block; <code>._leave(2, 0)</code> leaves the loop and the block with 0.</p>
+<p>A body of several steps is a block; <code>leave(2, 0)</code> leaves the loop and the block with 0.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d &lt;= n, if(0 == n % d, ._leave(2, False)); d+= 1);
+    while(d * d &lt;= n, if(0 == n % d, leave(2, False)); d+= 1);
     n &gt; 1
   }
 );
@@ -352,21 +352,21 @@ for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k</code></td><td class="r"><code>111</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234); until(n &gt; 1000, n*= 2); n</code></td><td class="r"><code>2468</code></td></tr>
 </table></div>
-<p><strong><code>leave</code>.</strong> <code>._leave(, v)</code> ends the loop with the value <code>v</code>; <code>._leave(2, v)</code> ends two levels.</p>
+<p><strong><code>leave</code>.</strong> <code>leave(, v)</code> ends the loop with the value <code>v</code>; <code>leave(2, v)</code> ends two levels.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(first(L, p)= for(x &lt;- L, if(p(x), ._leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)</code></td><td class="r"><code>12</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, ._leave())); k</code></td><td class="r"><code>8</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(L)= { for(x &lt;- L, if(x &gt; 1, ._leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]</code></td><td class="r"><code>[2,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(first(L, p)= for(x &lt;- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)</code></td><td class="r"><code>12</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, leave())); k</code></td><td class="r"><code>8</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(L)= { for(x &lt;- L, if(x &gt; 1, leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]</code></td><td class="r"><code>[2,0]</code></td></tr>
 </table></div>
-<p><strong><code>next</code>.</strong> <code>._next()</code> goes to the next round of its loop, <code>._next(2)</code> to the next round of the loop one level up.</p>
+<p><strong><code>next</code>.</strong> <code>next()</code> goes to the next round of its loop, <code>next(2)</code> to the next round of the loop one level up.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, ._next()); s+= i); s</code></td><td class="r"><code>25</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(x &lt;- [1, 2], for(y &lt;- [10, 20], if(20 == y, ._next(2)); s+= x + y)); s</code></td><td class="r"><code>23</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, next()); s+= i); s</code></td><td class="r"><code>25</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(x &lt;- [1, 2], for(y &lt;- [10, 20], if(20 == y, next(2)); s+= x + y)); s</code></td><td class="r"><code>23</code></td></tr>
 </table></div>
 <h2 id="strings-and-unicode">Strings and Unicode</h2>
 <p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.to_characters</code> splits it
 into its characters, each a <code>str</code> of one: <code>str.to_characters("e\u{301}")</code> is <code>["é"]</code>, one character of
-two code points. A function of the family is also called on the value, with <code>._</code>: <code>&quot;hello&quot;._substr(-3)</code> is <code>str.substr(&quot;hello&quot;, -3)</code>.</p>
+two code points. A function of the family is also called on the value, with <code>._</code>: <code>"hello"._substr(-3)</code> is <code>str.substr("hello", -3)</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.to_characters(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
@@ -435,8 +435,8 @@ at the end of input are not defined (the second line: run with an empty standard
 first. <code>exit(n, msg)</code> ends the program with status <code>n</code>; the message of a status other than 0
 goes to standard error, and what was deferred still runs.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ ._defer(say(&quot;d1&quot;));
-  ._defer(say(&quot;d2&quot;));
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer(say(&quot;d1&quot;));
+  defer(say(&quot;d2&quot;));
   say(&quot;working&quot;);
   exit(2, &quot;giving up&quot;)
 }</code></td><td class="r"></td></tr>
@@ -854,7 +854,7 @@ my
     , my(k= count(o.n), op= str(o.op));
       if
       ( &quot;R&quot; == op, c= (c + k) % (len - #hand)
-      , &quot;L&quot; == op, c= (c - k) % (len - #hand)
+      , &quot;L&quot; == op, c= (sint(c) - k) % (len - #hand)
       , &quot;-&quot; == op
       , if
         ( c + k &lt;= len

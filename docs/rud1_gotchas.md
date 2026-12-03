@@ -333,10 +333,10 @@ backslash form exists only inside a quote or a set.
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
-    `my.mut(a= 1); { ._defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
+    `my.mut(a= 1); { defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
     `defer 2` (ACO, the user 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
-    is read at the exit: `._defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
-    belongs in a block: `._defer(say(exit_status()))` is a compile error that says so.
+    is read at the exit: `defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
+    belongs in a block: `defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
     bytes `:`, `a`, `l`, `p`, `h`: its normalized form is `%[\: alpha\:]`,
     `unpack(t{%[[:alpha:]]+}, b"alpha:")` is `[b"alpha:"]`, and `xyz` is refused, with the
@@ -370,8 +370,8 @@ manual's.
     whether its write worked, so `my(f(n)= (say(n); n^2)); f(3)` needs no mark (it writes
     `3` and shows `9`); `guard(say(n), alt)` does need it. The lines are written later,
     before any read.
-65. **Perl's END block is no `defer` at the top level.** `._defer(say("end")); 5` is
-    `1:1 error 'defer' outside a block`; `{ ._defer(say("end")); 5 }` writes `end` and
+65. **Perl's END block is no `defer` at the top level.** `defer(say("end")); 5` is
+    `1:1 error 'defer' outside a block`; `{ defer(say("end")); 5 }` writes `end` and
     shows `5`. For the end of the program there is `END{ … }` (and `BEGIN{ … }`, `INIT{ … }`
     for what comes first): the last `END` met runs first.
 

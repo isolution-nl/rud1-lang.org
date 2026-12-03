@@ -316,18 +316,18 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 > 111
 ```
 
-`._leave()` ends the innermost loop or block, `._leave(, v)` ends it with the value `v`,
-`._leave(2)` ends two; `._next()` goes to the next round.
+`leave()` ends the innermost loop or block, `leave(, v)` ends it with the value `v`,
+`leave(2)` ends two; `next()` goes to the next round.
 
 ```text
-? my.mut(r= []); for(i= 1, 9, if(3 == i, ._next()); if(6 == i, ._leave()); r~= [i]); r
+? my.mut(r= []); for(i= 1, 9, if(3 == i, next()); if(6 == i, leave()); r~= [i]); r
 > [1,2,4,5]
 ```
 
 `r` gets its value, and so its kind, at its declaration: a compound assignment such as
 `r~= […]` to a `mut` that has no value yet is a compile error.
 
-A loop has a value: that of its last round, or what `._leave(, v)` gives it, and `undef` when
+A loop has a value: that of its last round, or what `leave(, v)` gives it, and `undef` when
 no round ran. A script that ends in a `while`, or in an `if` without "else", can so end without
 a value, which is a failure ("Errors are states"); one that ends in a `for` whose body gives a
 value in each round drops those values (a body that writes, `say(…)`, gives none to keep). The

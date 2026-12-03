@@ -11,6 +11,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **bare_004**: [`bare_004`](#bare_004)
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
@@ -404,6 +405,23 @@ f with the elements of L as its arguments, f(@L)
 ```
 ? call(max, [2, 9])
 > 9
+```
+
+<a id="ccy"></a>
+### `ccy` (ccy)
+
+currencies of ISO 4217, each a type of decimals of its own (AGM; the user, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
+
+A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %.\*d). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS.read("0.125") + ccy\_XTS(1))   \> "1.125"
+
+<a id="ccy.codes"></a>
+### `ccy.codes()` (ccy)
+
+the alphabetic codes of the module's currencies, in the order of the table
+
+```
+? use("ccy"); ccy.codes()
+> ["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"]
 ```
 
 <a id="ceil"></a>
@@ -1224,7 +1242,7 @@ a DEBUG line (A17)
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)`
 
-v, of a type with the presentation %.dd (A20.9): its denominator divides 10\^d; of a list each element
+v, of a type with the presentation %.dd (A20.9): its denominator divides 10\^d, of %.\*d (d -1) any decimal form (item 195); of a list each element
 
 Calls: [`__CORE__.slot`](#__CORE__.slot)
 

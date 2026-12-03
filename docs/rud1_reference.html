@@ -222,6 +222,8 @@ href="#bitset"><code>bitset</code></a>, <a
 href="#bittest"><code>bittest</code></a>, <a
 href="#bitxor"><code>bitxor</code></a>, <a
 href="#shift"><code>shift</code></a></li>
+<li><strong>ccy</strong>: <a href="#ccy"><code>ccy</code></a>, <a
+href="#ccy.codes"><code>ccy.codes</code></a></li>
 <li><strong>csv</strong>: <a href="#csv"><code>csv</code></a>, <a
 href="#csv.columns"><code>csv.columns</code></a>, <a
 href="#csv.csv_check"><code>csv.csv_check</code></a>, <a
@@ -708,6 +710,35 @@ href="#binnot"><code>binnot</code></a></p>
 <p>f with the elements of L as its arguments, f(@L)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>call(max, [2, 9])</code></td><td class="r"><code>9</code></td></tr>
+</table></div>
+<p><a id="ccy"></a></p>
+<h3 id="ccy-ccy"><code>ccy</code> (ccy)</h3>
+<p>currencies of ISO 4217, each a type of decimals of its own (AGM; the
+user, 2026-12-02: "we could start with a minimal implementation: CNY,
+EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of
+decimals than 0 or 2.")</p>
+<p>A module: use("ccy") gives the types ccy_CNY, ccy_EUR, ccy_GBP,
+ccy_USD (2 decimals), ccy_JPY (0), ccy_KWD (3), ccy_CLF (4), ccy_XTS
+(the code for tests) and ccy_XXX (no currency), these two without a
+minor unit: exact, any number of decimals. Each is a type of the using
+block, read and written by its presentation (A05):
+ccy_EUR.read("12.34"), str(ccy_JPY(1500)) is "1500"; its parts are .code
+("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two
+currencies never mix (A05): ccy_EUR(1) + ccy_USD(1) is an error; a
+program converts by the number and its own rate, ccy_EUR(srat(x) *
+rate). The table below is written as a generator from SIX's list-one.xml
+(ISO 4217, the current codes) would write it: one line a currency, its
+alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as
+%.*d). The generator and its check per release come later. ? use("ccy");
+[ccy_EUR.read("12.34"), str(ccy_JPY(1500)), ccy_EUR.code,
+ccy_EUR.numeric, ccy_KWD.decimals] &gt; [12.34,"1500","EUR",978,3] ?
+use("ccy"); str(ccy_XTS.read("0.125") + ccy_XTS(1)) &gt; "1.125"</p>
+<p><a id="ccy.codes"></a></p>
+<h3 id="ccycodes-ccy"><code>ccy.codes()</code> (ccy)</h3>
+<p>the alphabetic codes of the module's currencies, in the order of the
+table</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;ccy&quot;); ccy.codes()</code></td><td class="r"><code>[&quot;CNY&quot;,&quot;EUR&quot;,&quot;GBP&quot;,&quot;JPY&quot;,&quot;KWD&quot;,&quot;CLF&quot;,&quot;USD&quot;,&quot;XTS&quot;,&quot;XXX&quot;]</code></td></tr>
 </table></div>
 <p><a id="ceil"></a></p>
 <h3 id="ceilx-step1-numbers"><code>ceil(x, @step[...1])</code>
@@ -1455,7 +1486,8 @@ href="#__CORE__.children_end"><code>__CORE__.children_end</code></a></p>
 <h3
 id="__core__decimalsty-x-v-d"><code>__CORE__.decimals(ty, x, v, d)</code></h3>
 <p>v, of a type with the presentation %.dd (A20.9): its denominator
-divides 10^d; of a list each element</p>
+divides 10^d, of %.*d (d -1) any decimal form (item 195); of a list each
+element</p>
 <p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a></p>
 <p><a id="__CORE__.elements"></a></p>
 <h3 id="__core__elementsv"><code>__CORE__.elements(v)</code></h3>

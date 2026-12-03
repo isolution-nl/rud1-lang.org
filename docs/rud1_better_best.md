@@ -440,13 +440,13 @@ accepted with a warning that names the order).
 
 ## 19. `defer`
 
-`._defer(s)` runs `s` when the enclosing block ends, however it ends, also by an `error`. A
+`defer(s)` runs `s` when the enclosing block ends, however it ends, also by an `error`. A
 block is a `{…}` or a loop; a `defer` in a loop body runs at the end of each round. Several
 run newest first.
 
 ```text
 [rud1]
-{ ._defer(say("closed")); say("work"); 5 }
+{ defer(say("closed")); say("work"); 5 }
 ```
 
 Output:
@@ -461,8 +461,8 @@ A deferred function is called with the block's result, however the block ended; 
 `exit` it gets `undef`.
 
 ```text
-[rud1] my(log(r)= say("result ", r)); { ._defer(log); 5 }  \\> result 5, then 5
-[rud1] { ._defer((r) -> say("got ", is_defined(r))); exit(3) }  \\> got 0
+[rud1] my(log(r)= say("result ", r)); { defer(log); 5 }  \\> result 5, then 5
+[rud1] { defer((r) -> say("got ", is_defined(r))); exit(3) }  \\> got 0
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are

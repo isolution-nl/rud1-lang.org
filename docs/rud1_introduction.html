@@ -508,14 +508,14 @@ list. The counter is immutable in the body; a loop that changes its counter is a
   );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>k</code></td><td class="r"><code>111</code></td></tr>
 </table></div>
-<p><code>._leave()</code> ends the innermost loop or block, <code>._leave(, v)</code> ends it with the value <code>v</code>,
-<code>._leave(2)</code> ends two; <code>._next()</code> goes to the next round.</p>
+<p><code>leave()</code> ends the innermost loop or block, <code>leave(, v)</code> ends it with the value <code>v</code>,
+<code>leave(2)</code> ends two; <code>next()</code> goes to the next round.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(r= []); for(i= 1, 9, if(3 == i, ._next()); if(6 == i, ._leave()); r~= [i]); r</code></td><td class="r"><code>[1,2,4,5]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(r= []); for(i= 1, 9, if(3 == i, next()); if(6 == i, leave()); r~= [i]); r</code></td><td class="r"><code>[1,2,4,5]</code></td></tr>
 </table></div>
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
-<p>A loop has a value: that of its last round, or what <code>._leave(, v)</code> gives it, and <code>undef</code> when
+<p>A loop has a value: that of its last round, or what <code>leave(, v)</code> gives it, and <code>undef</code> when
 no round ran. A script that ends in a <code>while</code>, or in an <code>if</code> without "else", can so end without
 a value, which is a failure ("Errors are states"); one that ends in a <code>for</code> whose body gives a
 value in each round drops those values (a body that writes, <code>say(…)</code>, gives none to keep). The
