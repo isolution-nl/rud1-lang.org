@@ -69,7 +69,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `is_assigned(x)` | `x._is_assigned()` (x a variable) |
 | `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
 | `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
-| `leave(v)` | `._leave(v)` |
+| `leave(v)` | `._leave(, v)` (the innermost block left with v; leave() with none) |
 | `next()` | `._next()` |
 
 ## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")

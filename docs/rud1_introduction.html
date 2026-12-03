@@ -508,14 +508,16 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
 <p>A loop has a value: that of its last round, or what <code>._leave(, v)</code> gives it, and <code>undef</code> when
-no round ran. A script that ends in a loop, or in an <code>if</code> without "else", can so end without
-a value, which is a failure ("Errors are states"). The compiler warns on every run:</p>
+no round ran. A script that ends in a <code>while</code>, or in an <code>if</code> without "else", can so end without
+a value, which is a failure ("Errors are states"); one that ends in a <code>for</code> whose body gives a
+value in each round drops those values (a body that writes, <code>say(…)</code>, gives none to keep). The
+compiler warns on every run:</p>
 <pre class="text"><code>[rud1]
-for(i= 1, 99, if(i^2 &gt; 200, ._leave(, i)))</code></pre>
+for(i &lt;- [1, 2, 3], i^2)</code></pre>
 <p>Output:</p>
-<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39;, which can be undef (exit status 1): end it with &#39;0;&#39; [W0c95f2]
-15</code></pre>
-<p>End such a script with <code>0;</code>.</p>
+<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with &#39;0;&#39; [W047f38]
+9</code></pre>
+<p>End such a script with <code>0;</code>, or write the values: <code>for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
 <h2 id="lists">Lists</h2>
 <p>A list is written <code>[a, b, c]</code> and can hold anything. <code>#v</code> is its length, <code>~</code> joins two
 lists, <code>~*</code> repeats one. <code>[a..b]</code> is the range from <code>a</code> to <code>b</code>, both included, and it is

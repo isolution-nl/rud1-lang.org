@@ -328,22 +328,24 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 `r~= […]` to a `mut` that has no value yet is a compile error.
 
 A loop has a value: that of its last round, or what `._leave(, v)` gives it, and `undef` when
-no round ran. A script that ends in a loop, or in an `if` without "else", can so end without
-a value, which is a failure ("Errors are states"). The compiler warns on every run:
+no round ran. A script that ends in a `while`, or in an `if` without "else", can so end without
+a value, which is a failure ("Errors are states"); one that ends in a `for` whose body gives a
+value in each round drops those values (a body that writes, `say(…)`, gives none to keep). The
+compiler warns on every run:
 
 ```text
 [rud1]
-for(i= 1, 99, if(i^2 > 200, ._leave(, i)))
+for(i <- [1, 2, 3], i^2)
 ```
 
 Output:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for', which can be undef (exit status 1): end it with '0;' [W0c95f2]
-15
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with '0;' [W047f38]
+9
 ```
 
-End such a script with `0;`.
+End such a script with `0;`, or write the values: `for(i <- [1, 2, 3], say(i^2))`.
 
 ## Lists
 

@@ -43,7 +43,7 @@ How to read the tables:
 |---|---|---|---|---|
 | `0x1F` | — | `1:1 error malformed number '0x1F': a number in a base is \x{1F}` (stays an error, spec §1) | `\x{1F} \\ 31` | in |
 | `my(_<+>_ : _+_ = (a, b) -> a + b); 1 <+> 2` | decided | `1:5 error expected ')', got op '<'` | `my(plus(a, b)= a + b); plus(1, 2) \\ 3` | in |
-| `my(x= 5); f"x = {x}"` | proposed | `1:11 error not in the core yet: prefixed literal 'f"…"'` | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` | in |
+| `my(x= 5); f"x = {x}"` | proposed | `1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E0f3966]` (the rud1 form named, 2026-12-02) | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` | in |
 
 The other hyper operators (`>>*`, `*<<`, `>>[`) give the same message with their own
 token. A number in a base can be read by a template today (`$bin`, `$oct`, `$dec`, `$hex`).
@@ -100,7 +100,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below | in |
 | `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42` | in |
 | `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` | in |
-| `2^0.5` | open | `we exited <error("2 ^ 0.500000000000000: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — | in |
+| `2^0.5` | open | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — | in |
 | `-0.0` | decided | `0.00000000000000` (no negative zero: a bug of the prototype's float) | — | in |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — | in |
 | `#[x \| x <- [1..oo]]` | open | `out of steps`, at `-s 100000` (the walk takes a step a cell; only a range without an end has the length `+oo`; a list made from it, a range of floats, a list of steps are walked) | `#[1..oo] > 1000 \\ True` | in |

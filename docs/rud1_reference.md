@@ -116,7 +116,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - is\_assigned(x) → x.\_is\_assigned() -- x a variable
 - is\_missing(p) → p.\_is\_missing() -- p a parameter with a default
 - defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the user, 2026-12-02), the core's
-- leave(v) → .\_leave(v)
+- leave(v) → .\_leave(, v) -- the innermost block left with v; leave() with none
 - next() → .\_next()
 
 <a id="bare_003"></a>
@@ -499,7 +499,7 @@ Calls: [`csv.field`](#csv.field)
 <a id="csv.number"></a>
 ### `csv.number(s)` (csv)
 
-the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact (1.5 is 3/2), never a float
+the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact, a rational (1.5 is 3/2)
 
 ```
 ? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
@@ -656,7 +656,7 @@ the code of an unsigned conversion, or undef
 <a id="format.fmt_exact"></a>
 ### `format.fmt_exact(x)` (format)
 
-a float with a decimal text as the exact rational it is (A21.6); another number, a
+a real with a decimal text as the exact rational it is (A21.6); another number, a
 
 surd among them, as is (item 176, 2026-12-02)
 
@@ -1356,6 +1356,23 @@ a line of the level lv (A59.6) on standard error: the time, the level, the place
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
+<a id="__CORE__.lines_close"></a>
+### `__CORE__.lines_close(h)`
+
+the handle h of lines() closed when its file ends (item 189); standard input stays open
+
+<a id="__CORE__.lines_files"></a>
+### `__CORE__.lines_files()`
+
+the input files of lines() without an argument (item 189, AGF C, as Perl's \<\>): the program's arguments, in order; "-" is standard input
+
+<a id="__CORE__.lines_first"></a>
+### `__CORE__.lines_first(fs)`
+
+the first handle of lines() (item 189): standard input without input files, else the first file's
+
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.lines_open`](#__CORE__.lines_open)
+
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)`
 
@@ -1367,6 +1384,18 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.has_name`](#__CORE__.has_na
 ### `__CORE__.lines_next(h)`
 
 the next line of the handle h for a round of for(line \<- lines(h), …): h.\_read\_line() (queue 159)
+
+<a id="__CORE__.lines_next_chomp"></a>
+### `__CORE__.lines_next_chomp(h)`
+
+the next line of the handle h without its line end, for a round of the loop of -e1 (item 189, as Perl's -nl); a state as it comes
+
+<a id="__CORE__.lines_open"></a>
+### `__CORE__.lines_open(fs)`
+
+the handle of the first of the files fs for lines() (item 189): standard input for "-", else open(fs\[0\]); its error as it comes
+
+Calls: [`__CORE__.handle`](#__CORE__.handle)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)`
@@ -1603,7 +1632,7 @@ Calls: [`__CORE__.handle`](#__CORE__.handle)
 <a id="__CORE__.stepped"></a>
 ### `__CORE__.stepped(name, g, x, s)`
 
-g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a float a float (a whole x with a step that is not whole gives a rational)
+g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a real a real (a whole x with a step that is not whole gives a rational)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
 
