@@ -13,8 +13,10 @@
 ## Running a program
 
 - `rud1 FILE ARG...` runs a file, `rud1 -e 'SOURCE'` a program given as text; `rud1` alone is the
-  REPL (`? ` the prompt). `-c` only compiles: every compile error, nothing run. `-e` writes the
-  program's value when it does not end with `;`.
+  REPL (`? ` the prompt). `-c` only compiles: every compile error, nothing run. `-e` writes no
+  value of the program; `-ep` (`-e2`) writes it when it does not end with `;`. `-el` (`-e1`) runs
+  SOURCE for each line of the input files in turn (the arguments; standard input without one), the
+  line without its line end `_1`; `-elp` (`-e3`, `-epl`) writes each line's value as well.
 - A file may start with `#!/usr/bin/env rud1` (or `trud1`) and be run as an executable.
 - The three run modes. A dry run is the default: reads, the clock and the waits are real; each
   effect that changes the outside (writing, removing or renaming a file, an open for writing,
@@ -120,7 +122,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(f(!a, b= 1)= is_missing(b)); f(1)` is `True`
 - `defer(e)` (the core's `._defer(e)`): runs e when the block ends; for now written ._defer(e) (the bare spelling is refused, [say.bare])
   e.g. `my(f()= { ._defer(say("bye")); say("hi"); 1 }); f()` is `1`
-- `leave(v)` (the core's `._leave(v)`): leaves the loop, its value v; for now written ._leave(), ._leave(, v) (the bare spelling is refused, [say.bare])
+- `leave(v)` (the core's `._leave(, v)`): leaves the loop, its value v; for now written ._leave(), ._leave(, v) (the bare spelling is refused, [say.bare])
   e.g. `for(x <- [1, 2, 3, 4], if(x > 2, ._leave(, x)))` is `3`
 - `next()` (the core's `._next()`): goes on with the loop's next round; for now written ._next() (the bare spelling is refused, [say.bare])
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, ._next()); s+= x }); s` is `8`
@@ -338,6 +340,14 @@ ONE
 TWO
 ```
 
+The same as a one-liner: `-elp` runs the text for each line, `_1` the line, and writes its value:
+
+```sh
+$ printf 'one\ntwo\n' | rud1 -elp 'str.to_uppercase(_1)'
+ONE
+TWO
+```
+
 Split a string, by a separator or into words:
 
 ```sh
@@ -456,29 +466,28 @@ $ rud1 -e 'my(L= [1, 2]); say(L[5]);'
 1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0a6fe6]
 ```
 
-A condition known when compiled is refused (the branch never runs); a jump is a method:
+A condition known when compiled is refused (the branch never runs); a jump is written bare, `next()`, `leave(v)`, `defer(e)`, or as the method `._next()`:
 
 ```sh
 $ rud1 -e 'say(if(2 > 1, "yes", "no"));'
 1:22 error this branch never runs: the condition is always True
-$ rud1 -e 'for(x <- [1, 2, 3], if(x == 2, next())); 0;'
-1:32 error 'next(…)' is a method: write ._next(…) [say.bare]
+$ rud1 -e 'for(x <- [1, 2, 3], if(x == 2, next()); say(x)); 0;'
+1
+3
 ```
 
 There is no `return`: a function's value is its body's last value (`._return(v)` leaves early):
 
 ```sh
 $ rud1 -e 'my(f(x)= { return x + 1 }); say(f(1));'
-1:19 error expected ';', got ident 'x'
+1:19 error 'return' is a statement of most languages; rud1 writes the value last, or ._return(v) to leave early [E0e2370]
 ```
 
-A script that ends in a `for` (whose value may be undef) is warned; end it with `0;`:
+A script that ends in a `for` whose body gives a value (dropped in each round) is warned; write the values, or end it with `0;`:
 
 ```sh
-$ rud1 -e 'for(x <- [1, 2], say(x));'
-1:1 warning: the script ends in a 'for', which can be undef (exit status 1): end it with '0;' [W0c95f2]
-1
-2
+$ rud1 -e 'for(x <- [1, 2], x * 2);'
+1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with '0;' [W047f38]
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
