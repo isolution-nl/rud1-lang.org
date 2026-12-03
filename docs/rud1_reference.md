@@ -4,6 +4,7 @@ Every function of the library with a doc comment, made from the doc comments the
 
 ## By area
 
+- **_perlish**: [`_perlish`](#_perlish)
 - **bare_000**: [`bare_000`](#bare_000)
 - **bare_001**: [`bare_001`](#bare_001)
 - **bare_002**: [`bare_002`](#bare_002)
@@ -24,6 +25,26 @@ Every function of the library with a doc comment, made from the doc comments the
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`subst`](#subst)
 
 ## Entries
+
+<a id="_perlish"></a>
+### `_perlish` (_perlish)
+
+Perl's case names as aliases of rud1's (AHB A, AHE; the user, 2026-12-03: "A, as (almost user-level) aliases. So `._to_titlecase_first` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
+
+`use("_perlish")`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
+
+- uc → str.to\_uppercase
+- lc → str.to\_lowercase
+- ucfirst → str.to\_titlecase\_first -- Perl's ucfirst maps to titlecase too: "ǆemal" gives "ǅemal"
+- lcfirst → str.to\_lowercase\_first
+- fc → str.to\_casefold
+
+```
+? use("_perlish"); ["a red fox"._splitw.ucfirst.join(" "), str.uc("ß"), "ABC"._lcfirst()]
+> ["A Red Fox","SS","aBC"]
+? use("_perlish"); [["Ab", "cD"]._lc(), str.fc("Straße")]
+> [["ab","cd"],"strasse"]
+```
 
 <a id="apply"></a>
 ### `apply(f, L)` (lists)
@@ -117,7 +138,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - is\_assigned(x) → x.\_is\_assigned() -- x a variable
 - is\_missing(p) → p.\_is\_missing() -- p a parameter with a default
 - defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the user, 2026-12-02), the core's
-- leave(v) → .\_leave(, v) -- the innermost block left with v; leave() with none
+- leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
 - next() → .\_next()
 
 <a id="bare_003"></a>
@@ -224,7 +245,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 
 lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
-The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.words(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
 `lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
@@ -1718,24 +1739,24 @@ str.index: the position of the first t in s, counted in characters as str.substr
 
 Calls: [`__CORE__.str_args`](#__CORE__.str_args)
 
+<a id="__CORE__.str_splitw"></a>
+### `__CORE__.str_splitw(s)`
+
+str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+
+```
+? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
+> [["one","two","three"],["1","2"]]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space)
+
 <a id="__CORE__.str_substr"></a>
 ### `__CORE__.str_substr(s, i, @n[...1])`
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
-
-<a id="__CORE__.str_words"></a>
-### `__CORE__.str_words(s)`
-
-str.words: the parts of s between spaces and tabs, none empty; a line end stays in its part (str.chomp takes it off)
-
-```
-? str.words("  one\ttwo  three ")
-> ["one","two","three"]
-```
-
-Calls: [`__CORE__.str_args`](#__CORE__.str_args)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)`
@@ -1851,6 +1872,11 @@ why x cannot replace the slice a..b of v, or ""
 ### `__CORE__.wait_time(what, t)`
 
 the timeout t of a wait or a read as the host takes it (A72.6, decision 715): oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
+
+<a id="__CORE__.white_space"></a>
+### `__CORE__.white_space(ch)`
+
+whether every code point of the character ch is White\_Space (Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
 
 <a id="__REPL__.chomp"></a>
 ### `__REPL__.chomp(s)`

@@ -69,7 +69,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `is_assigned(x)` | `x._is_assigned()` (x a variable) |
 | `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
 | `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
-| `leave(v)` | `._leave(, v)` (the innermost block left with v; leave() with none) |
+| `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
 | `next()` | `._next()` |
 
 ## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
@@ -172,7 +172,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 
 ## `bare_004`: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
-The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.words(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
 `lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 

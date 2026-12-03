@@ -196,6 +196,8 @@ comments themselves (the REPL shows the same: <code>?NAME</code>,
 checked.</p>
 <h2 id="by-area">By area</h2>
 <ul>
+<li><strong>_perlish</strong>: <a
+href="#_perlish"><code>_perlish</code></a></li>
 <li><strong>bare_000</strong>: <a
 href="#bare_000"><code>bare_000</code></a></li>
 <li><strong>bare_001</strong>: <a
@@ -295,6 +297,31 @@ href="#regex"><code>regex</code></a>, <a
 href="#subst"><code>subst</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
+<p><a id="_perlish"></a></p>
+<h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
+<p>Perl's case names as aliases of rud1's (AHB A, AHE; the user,
+2026-12-03: "A, as (almost user-level) aliases. So
+<code>._to_titlecase_first</code> remains the canonical name.
+use("perlish")", then "Maybe make it <code>use("_perlish")</code>
+?")</p>
+<p><code>use("_perlish")</code>, a statement, gives to the end of its
+block each alias as a dot-underscore name, <code>s._ucfirst()</code> and
+<code>.ucfirst</code> in a <code>._</code> chain, and in the name space
+<code>str</code>, <code>str.ucfirst(s)</code>; the canonical names stay,
+and the normalized form shows them. Each takes a str or a list of str,
+as its canonical name does.</p>
+<ul>
+<li>uc → str.to_uppercase</li>
+<li>lc → str.to_lowercase</li>
+<li>ucfirst → str.to_titlecase_first -- Perl's ucfirst maps to titlecase
+too: "ǆemal" gives "ǅemal"</li>
+<li>lcfirst → str.to_lowercase_first</li>
+<li>fc → str.to_casefold</li>
+</ul>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [&quot;a red fox&quot;._splitw.ucfirst.join(&quot; &quot;), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
+</table></div>
 <p><a id="apply"></a></p>
 <h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
 <p>f of each element of L, lazily (gp's apply; generation 68, ZN)</p>
@@ -444,8 +471,9 @@ guard (the user, 2026-11-28)</li>
 <li>is_missing(p) → p._is_missing() -- p a parameter with a default</li>
 <li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
 the user, 2026-12-02), the core's</li>
-<li>leave(v) → ._leave(, v) -- the innermost block left with v; leave()
-with none</li>
+<li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
+count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave()
+the innermost, leave(2) two, leave(, v) with v</li>
 <li>next() → ._next()</li>
 </ul>
 <p><a id="bare_003"></a></p>
@@ -567,7 +595,7 @@ and <code>opts(args, spec)</code>; this module gives their bare
 spellings, each another way of writing its core name, as
 <code>bare_003</code> does. Beside them the startup module has
 <code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
-<code>str.words(s)</code> and <code>str.chomp(s)</code>, in the name
+<code>str.splitw(s)</code> and <code>str.chomp(s)</code>, in the name
 space <code>str</code>, which no bare module gives.</p>
 <p><code>lines(h)</code> reads the handle <code>h</code> to the end of
 its input when it is called, each line with its line end, as
@@ -1938,6 +1966,19 @@ rules: no position stands for none)</p>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
+<p><a id="__CORE__.str_splitw"></a></p>
+<h3 id="__core__str_splitws"><code>__CORE__.str_splitw(s)</code></h3>
+<p>str.splitw: the parts of s between White_Space characters (a line end
+one of them), none empty; a common helper beside str.split(s), the
+characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename
+<code>words</code> to <code>splitw</code>, and see it as no more than a
+common helper.")</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;],[&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
+</table></div>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
+href="#__CORE__.white_space"><code>__CORE__.white_space</code></a></p>
 <p><a id="__CORE__.str_substr"></a></p>
 <h3
 id="__core__str_substrs-i-n1"><code class="long">__CORE__.str_substr(s, i, @n[...1])</code></h3>
@@ -1945,15 +1986,6 @@ id="__core__str_substrs-i-n1"><code class="long">__CORE__.str_substr(s, i, @n[..
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#max"><code>max</code></a>, <a
 href="#min"><code>min</code></a></p>
-<p><a id="__CORE__.str_words"></a></p>
-<h3 id="__core__str_wordss"><code>__CORE__.str_words(s)</code></h3>
-<p>str.words: the parts of s between spaces and tabs, none empty; a line
-end stays in its part (str.chomp takes it off)</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str.words(&quot;  one\ttwo  three &quot;)</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;]</code></td></tr>
-</table></div>
-<p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code></h3>
@@ -2085,6 +2117,13 @@ id="__core__wait_timewhat-t"><code>__CORE__.wait_time(what, t)</code></h3>
 decision 715): oo, for ever, is the host's own -1 (oo is a state and no
 argument of a host call); a program's -1 is refused as every number
 below 0 is</p>
+<p><a id="__CORE__.white_space"></a></p>
+<h3
+id="__core__white_spacech"><code>__CORE__.white_space(ch)</code></h3>
+<p>whether every code point of the character ch is White_Space
+(Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to
+U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue
+207)</p>
 <p><a id="__REPL__.chomp"></a></p>
 <h3 id="__repl__chomps"><code>__REPL__.chomp(s)</code></h3>
 <p>a line without its line feed</p>

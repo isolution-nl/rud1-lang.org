@@ -122,7 +122,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(f(!a, b= 1)= is_missing(b)); f(1)` is `True`
 - `defer(e)` (the core's `._defer(e)`): runs e when the block ends
   e.g. `my(f()= { defer(say("bye")); say("hi"); 1 }); f()` is `1`
-- `leave(v)` (the core's `._leave(, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
+- `leave(n, v)` (the core's `._leave(n, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
   e.g. `for(x <- [1, 2, 3, 4], if(x > 2, leave(, x)))` is `3`
 - `next()` (the core's `._next()`): goes on with the loop's next round
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, next()); s+= x }); s` is `8`
@@ -351,7 +351,7 @@ TWO
 Split a string, by a separator or into words:
 
 ```sh
-$ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.words("  two  words "));'
+$ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.splitw("  two  words "));'
 ["a","b","","c"]
 ["two","words"]
 ```

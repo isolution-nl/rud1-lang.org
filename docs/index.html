@@ -299,7 +299,7 @@ the command line; <code>-ep</code> also writes its value,
 (<code>_1</code> is the line), and <code>-elp</code> writes each
 value.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.words(_1)[1]&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.splitw(_1)[1]&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
 </table></div>
 <p><strong>Spellings from other languages.</strong> A form that another
 language has, and rud1 writes otherwise, is an error that names rud1's
