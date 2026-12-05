@@ -260,7 +260,7 @@ see each other, in any order, and call each other by name (<code>ev</code> and <
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d &lt;= n, if(0 == n % d, leave(2, False)); d+= 1);
+    while(d * d &lt;= n, if(0 == n % d, return(False)); d+= 1);
     n &gt; 1
   }
 );
@@ -356,7 +356,7 @@ for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(first(L, p)= for(x &lt;- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)</code></td><td class="r"><code>12</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, leave())); k</code></td><td class="r"><code>8</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(L)= { for(x &lt;- L, if(x &gt; 1, leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]</code></td><td class="r"><code>[2,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(L)= { for(x &lt;- L, if(x &gt; 1, return(x))); 0 }); [f([1, 2, 3]), f([1, 1])]</code></td><td class="r"><code>[2,0]</code></td></tr>
 </table></div>
 <p><strong><code>next</code>.</strong> <code>next()</code> goes to the next round of its loop, <code>next(2)</code> to the next round of the loop one level up.</p>
 <div class="ex"><table class="ex">

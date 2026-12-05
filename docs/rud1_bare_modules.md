@@ -70,7 +70,11 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
 | `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
 | `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
-| `next()` | `._next()` |
+| `next(n)` | `._next(n)` (the n-th loop out goes to its next round) |
+| `leave.loop(n, v)` | `._leave.loop(n, v)` (loops only, a { … } not counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to ignore a block")) |
+| `leave.for(n, v)` | `._leave.for(n, v)` (for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")) |
+| `next.for(n)` | `._next.for(n)` (for loops only; next.while, next.until the same) |
+| `return(v)` | `._return(v)` (the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)) |
 
 ## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
 

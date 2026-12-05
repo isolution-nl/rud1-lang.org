@@ -78,9 +78,9 @@ every run loads; each row is a form and the core's form it is another way of wri
 ### bare_001: the bare I/O on the standard handles (A105)
 
 - `say(a, b)` (the core's `._stdout._say(a, b)`): writes its arguments' texts and a line end to standard output; its value is its last argument
-  e.g. `say("a", "b")` is `"b"`
+  e.g. `my(r= say("a", "b")); r` is `"b"`
 - `print(a, b)` (the core's `._stdout._print(a, b)`): writes its arguments' texts to standard output, no line end; its value is its last argument
-  e.g. `print("a", "b")` is `"b"`
+  e.g. `my(r= print("a", "b")); r` is `"b"`
 - `write(s)` (the core's `._stdout._write(s)`): writes the str s as it is to standard output; its value is the count of bytes
   e.g. `write("no line end")` is `11`
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str
@@ -88,7 +88,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `read_line()` (the core's `._stdin._read_line()`): the next line of standard input, its line end kept; undef at the end
   (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
-  e.g. `stderr._say("to standard error")` is `"to standard error"`
+  e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`
 
 ### bare_002: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 
@@ -124,8 +124,16 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(f()= { defer(say("bye")); say("hi"); 1 }); f()` is `1`
 - `leave(n, v)` (the core's `._leave(n, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
   e.g. `for(x <- [1, 2, 3, 4], if(x > 2, leave(, x)))` is `3`
-- `next()` (the core's `._next()`): goes on with the loop's next round
+- `next(n)` (the core's `._next(n)`): goes on with the loop's next round; n loops out when given: next(2)
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3, 4], { if(x == 2, next()); s+= x }); s` is `8`
+- `leave.loop(n, v)` (the core's `._leave.loop(n, v)`): leaves the n-th loop out with v, a { … } block not counted
+  e.g. `my(r= for(x <- [1, 2, 3], while(True, { if(x == 2, leave.loop(2, x)); leave.loop() }))); r` is `2`
+- `leave.for(n, v)` (the core's `._leave.for(n, v)`): leaves the n-th for loop out with v; leave.while, leave.until the same
+  e.g. `my(r= for(x <- [1, 2, 3], while(True, leave.for(, x * 10)))); r` is `10`
+- `next.for(n)` (the core's `._next.for(n)`): goes on with the next round of the n-th for loop out; next.while, next.until the same
+  e.g. `my.mut(s= 0); for(x <- [1, 2, 3], while(True, { if(x == 2, next.for()); s+= x; leave.loop() })); s` is `4`
+- `return(v)` (the core's `._return(v)`): ends the function with v; a leave never crosses a function boundary
+  e.g. `my(f(L)= { for(x <- L, if(x > 2, return(x))); 0 }); f([1, 5, 9])` is `5`
 
 ### bare_003: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
@@ -443,13 +451,15 @@ $ rud1 -e 'my(x= 1); x+= 1; say(x);'
 1:11 error assignment to immutable 'x'
 ```
 
-Strings join with `~`, never `+`; values of two kinds are not compared with `==`:
+Strings join with `~`, never `+`; a str compared with a number is read as a number literal, so one that is no number is an error:
 
 ```sh
 $ rud1 -e 'say("n = " + 1);'
 1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0a6fe6]
 $ rud1 -e 'say(1 == "1");'
-1:5 error '1 == "1"': a uint and a str are not compared ('===' tells whether two values are the same)
+True
+$ rud1 -e 'say("a" < 1);'
+1:5 error '"a" < 1': 'a' is no number: a str compared with a number is read as a number literal
 ```
 
 A number from text is `uint.read(s)` (or `sint.read`, `csv.number`); `int(s)` is the cast, the

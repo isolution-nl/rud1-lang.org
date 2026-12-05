@@ -333,14 +333,15 @@ a join by row position, types beyond number and text, <code>csvlook</code>, <cod
 <p><code>rud1 'code'</code> runs a one-liner, <code>rud1 file.rud</code> a file; source files end in <code>.rud</code>.</p>
 <p>A program is a sequence of expressions separated by <code>;</code>. Its value is the value of the last
 one, and that value is shown after the program's output, unless the source ends in <code>;</code>.
-<code>say</code> writes its arguments and a newline, and its value is its last argument:</p>
+<code>say</code> writes its arguments and a newline, and its value is its last argument. A program that
+ends in a write such as <code>say</code> shows no value after it (2026-12-03): what it wrote is all there
+is:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;hello&quot;)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>hello
-&quot;hello&quot;</code></pre>
-<p>With a final <code>;</code>, the usual form of a script, only the output is left.</p>
+<pre class="text"><code>hello</code></pre>
+<p>With a final <code>;</code>, the usual form of a script, no value is shown either.</p>
 <p>Most examples below are sessions, as the REPL will show them (decided): an entry follows the
 prompt <code>? </code>, a longer one goes on in lines indented by two, and its value follows <code>&gt; </code>. An
 entry that ends in <code>;</code> shows no value. The REPL numbers each value as well (<code>%1&gt; …</code>,

@@ -63,7 +63,9 @@ a join by row position, types beyond number and text, `csvlook`, `csvstack`,
 
 A program is a sequence of expressions separated by `;`. Its value is the value of the last
 one, and that value is shown after the program's output, unless the source ends in `;`.
-`say` writes its arguments and a newline, and its value is its last argument:
+`say` writes its arguments and a newline, and its value is its last argument. A program that
+ends in a write such as `say` shows no value after it (2026-12-03): what it wrote is all there
+is:
 
 ```text
 [rud1]
@@ -74,10 +76,9 @@ Output:
 
 ```text
 hello
-"hello"
 ```
 
-With a final `;`, the usual form of a script, only the output is left.
+With a final `;`, the usual form of a script, no value is shown either.
 
 Most examples below are sessions, as the REPL will show them (decided): an entry follows the
 prompt `? `, a longer one goes on in lines indented by two, and its value follows `> `. An

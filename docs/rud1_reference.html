@@ -496,7 +496,16 @@ the user, 2026-12-02), the core's</li>
 <li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
 count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave()
 the innermost, leave(2) two, leave(, v) with v</li>
-<li>next() → ._next()</li>
+<li>next(n) → ._next(n) -- the n-th loop out goes to its next round</li>
+<li>leave.loop(n, v) → ._leave.loop(n, v) -- loops only, a { … } not
+counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to
+ignore a block")</li>
+<li>leave.for(n, v) → ._leave.for(n, v) -- for loops only; leave.while,
+leave.until the same (AHF: "mentions the (type of) loop")</li>
+<li>next.for(n) → ._next.for(n) -- for loops only; next.while,
+next.until the same</li>
+<li>return(v) → ._return(v) -- the function's end with v (AID,
+2026-12-04): a leave never crosses a function boundary (AIB)</li>
 </ul>
 <p><a id="bare_003"></a></p>
 <h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
@@ -1299,8 +1308,9 @@ href="#sum"><code>sum</code></a></p>
 <p><a id="print"></a></p>
 <h3 id="printv-io"><code>print(@v)</code> (io)</h3>
 <p>print(…), standard output's print (A80.10)</p>
+<p>x = 3</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>print(&quot;x = &quot;, 3)</code></td><td class="r"><code>3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>print(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
@@ -1353,8 +1363,9 @@ href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
 <p>say(…), standard output's say (A80.10)</p>
+<p>x = 3</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;x = &quot;, 3)</code></td><td class="r"><code>3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
@@ -2247,7 +2258,8 @@ U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue
 <h3
 id="__repl__linetree-env-values"><code class="long">__REPL__.line(tree, env, values)</code></h3>
 <p>the tree compiled after the startup module and the bindings env, run
-with the REPL's values: [value, env2]</p>
+with the REPL's values: [value, env2, void], void True for a line ending
+in a void form (say(x))</p>
 <p><a id="__REPL__.mark"></a></p>
 <h3
 id="__repl__markmark-k-on"><code>__REPL__.mark(mark, k, on)</code></h3>

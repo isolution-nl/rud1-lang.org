@@ -259,12 +259,14 @@ type may allow more. Status: built.
 
 `==` promotes numbers as arithmetic does and ignores the names of a list's fields. `===`
 is identity: numbers by value whatever their kind, names included. Values of
-different families are an `error` under `==` and plainly not identical under `===`.
+different families are an `error` under `==` and plainly not identical under `===`; a
+`str` with a number is read as a number literal first (numification, 2026-12-03: "A str compared with a
+str is (by default) a text comparison."; "`< 0` sets numerical context"), so `"1" == 1` holds.
 
 ```text
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
-[rud1] "1" == 1  \\> 027.rud:1:1 error '"1" == 1': a str and a uint are not compared ('===' tells whether two values are the same)
+[rud1] "1" == 1  \\> True
 [rud1] "1" === 1  \\> False
 ```
 

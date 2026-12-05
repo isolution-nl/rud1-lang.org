@@ -665,11 +665,13 @@ type may allow more. Status: built.</p>
 <h2 id="10--compares-values--asks-for-the-same-kind-too">10. <code>==</code> compares values, <code>===</code> asks whether they are the same</h2>
 <p><code>==</code> promotes numbers as arithmetic does and ignores the names of a list's fields. <code>===</code>
 is identity: numbers by value whatever their kind, names included. Values of
-different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>.</p>
+different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>; a
+<code>str</code> with a number is read as a number literal first (numification, 2026-12-03: "A str compared with a
+str is (by default) a text comparison."; "<code>&lt; 0</code> sets numerical context"), so <code>"1" == 1</code> holds.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]</code></td><td class="r"><code>[True,True,True,True]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; == 1</code></td><td class="r"><code>027.rud:1:1 error &#39;&quot;1&quot; == 1&#39;: a str and a uint are not compared (&#39;===&#39; tells whether two values are the same)</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; == 1</code></td><td class="r"><code>True</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; === 1</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and

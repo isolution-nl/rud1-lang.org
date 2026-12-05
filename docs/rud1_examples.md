@@ -92,7 +92,7 @@ A body of several steps is a block; `leave(2, 0)` leaves the loop and the block 
 my
 ( is_prime(n)=
   { my.mut(d= 2);
-    while(d * d <= n, if(0 == n % d, leave(2, False)); d+= 1);
+    while(d * d <= n, if(0 == n % d, return(False)); d+= 1);
     n > 1
   }
 );
@@ -223,7 +223,7 @@ Output:
 ```text
 [rud1] my(first(L, p)= for(x <- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
 [rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, leave())); k  \\> 8
-[rud1] my(f(L)= { for(x <- L, if(x > 1, leave(2, x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
+[rud1] my(f(L)= { for(x <- L, if(x > 1, return(x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
 **`next`.** `next()` goes to the next round of its loop, `next(2)` to the next round of the loop one level up.

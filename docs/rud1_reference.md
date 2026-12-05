@@ -153,7 +153,11 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - is\_missing(p) → p.\_is\_missing() -- p a parameter with a default
 - defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the user, 2026-12-02), the core's
 - leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
-- next() → .\_next()
+- next(n) → .\_next(n) -- the n-th loop out goes to its next round
+- leave.loop(n, v) → .\_leave.loop(n, v) -- loops only, a { … } not counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to ignore a block")
+- leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")
+- next.for(n) → .\_next.for(n) -- for loops only; next.while, next.until the same
+- return(v) → .\_return(v) -- the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)
 
 <a id="bare_003"></a>
 ### `bare_003` (bare_003)
@@ -1038,9 +1042,10 @@ Calls: [`apply`](#apply), [`sum`](#sum)
 
 print(…), standard output's print (A80.10)
 
+x = 3
+
 ```
 ? print("x = ", 3)
-> 3
 ```
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
@@ -1109,9 +1114,10 @@ Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CO
 
 say(…), standard output's say (A80.10)
 
+x = 3
+
 ```
 ? say("x = ", 3)
-> 3
 ```
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
@@ -2028,7 +2034,7 @@ the tree with % and %` … numbered: n values so far (A52.4)
 <a id="__REPL__.line"></a>
 ### `__REPL__.line(tree, env, values)`
 
-the tree compiled after the startup module and the bindings env, run with the REPL's values: \[value, env2\]
+the tree compiled after the startup module and the bindings env, run with the REPL's values: \[value, env2, void\], void True for a line ending in a void form (say(x))
 
 <a id="__REPL__.mark"></a>
 ### `__REPL__.mark(mark, k, on)`
