@@ -100,18 +100,18 @@ named arguments, lazy lists.
 [rud1] [x^2 | x <- [1..10], 0 == x % 3]  \\ [9,36,81]
 ```
 
-**Dry by default.** A run changes nothing outside until it is told to: without `-w` an effect
-such as writing a file is held and reported, and `-w0` makes every held effect an error.
+**Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect
+such as writing a file is held and reported, and `-p.dry_run.held=error` makes every held effect an error.
 
 ```
 [rud1] fs.write("o.txt", "hi")  \\ didn't execute fs.write("o.txt", 2 bytes) at 1:1 [dry_run.held], then its value 2
 ```
 
-**One-liners.** `-e` runs a program given on the command line; `-ep` also writes its value,
-`-el` runs it once for each line of the input (`_1` is the line), and `-elp` writes each value.
+**One-liners.** `-e` runs a program given on the command line and writes its value (a final `;` keeps it
+quiet); `-n` runs it once for each line of the input, `_1` the line with its line end.
 
 ```
-$ printf 'a b\nc d\n' | rud1 -elp 'str.splitw(_1)[1]'  \\ b, then d
+$ printf 'a b\nc d\n' | rud1 -n 'say(str.splitw(_1)[1])'  \\ b, then d
 ```
 
 **Spellings from other languages.** A form that another language has, and rud1 writes
