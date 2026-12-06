@@ -287,19 +287,18 @@ lists.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
 </table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
-it is told to: without <code>-w</code> an effect such as writing a file
-is held and reported, and <code>-w0</code> makes every held effect an
-error.</p>
+it is told to: without <code>-w=1</code> an effect such as writing a
+file is held and reported, and <code>-p.dry_run.held=error</code> makes
+every held effect an error.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fs.write(&quot;o.txt&quot;, &quot;hi&quot;)</code></td><td class="r"><code>didn&#39;t execute fs.write(&quot;o.txt&quot;, 2 bytes) at 1:1 [dry_run.held], then its value 2</code></td></tr>
 </table></div>
 <p><strong>One-liners.</strong> <code>-e</code> runs a program given on
-the command line; <code>-ep</code> also writes its value,
-<code>-el</code> runs it once for each line of the input
-(<code>_1</code> is the line), and <code>-elp</code> writes each
-value.</p>
+the command line and writes its value (a final <code>;</code> keeps it
+quiet); <code>-n</code> runs it once for each line of the input,
+<code>_1</code> the line with its line end.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -elp &#39;str.splitw(_1)[1]&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n &#39;say(str.splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
 </table></div>
 <p><strong>Spellings from other languages.</strong> A form that another
 language has, and rud1 writes otherwise, is an error that names rud1's

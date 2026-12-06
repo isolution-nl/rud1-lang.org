@@ -321,7 +321,7 @@ at the end of input are not defined (the second line: run with an empty standard
 
 ```text
 [rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,False]
-[rud1] is_defined(read_line())  \\> False
+[rud1] is_defined(stdin._line())  \\> False
 ```
 
 **`defer` and `exit`.** What a block defers runs when the block ends, the last deferred
@@ -355,7 +355,7 @@ defined at the end of input. Run as `rud1_run FILE < input`.
 
 ```text
 [rud1]
-my(name= str.split(read_line(), "\n")[0]);
+my(name= str.split(stdin._line(), "\n")[0]);
 say("Hello, ", name, ".");
 ```
 
@@ -377,7 +377,7 @@ Every line, to the end of input:
 [rud1]
 my.mut(n= 0, total= 0);
 while
-( is_defined(my(line= read_line()))
+( is_defined(my(line= stdin._line()))
 , n+= 1;
   total+= sum([sint.read(w) | w <- str.split(str.split(line, "\n")[0], " "), "" != w])
 );
@@ -1048,7 +1048,7 @@ Its standard input is `rosetta/in/A+B.in`.
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-say(sum(numbers(read_line())));
+say(sum(numbers(stdin._line())));
 ```
 
 Input:

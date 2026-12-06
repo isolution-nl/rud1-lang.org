@@ -650,12 +650,12 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 digits(91)</code></td><td class="r"><code>[1,0,1,1,0,1,1]</code></td></tr>
 </table></div>
 <h2 id="input-and-output-spec-5a-5c">Input and output (spec §5a, §5c)</h2>
-<p>Built: <code>read_line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
+<p>Built: <code>stdin._line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
 <code>exit(n, msg)</code> (the message goes to standard error); <code>unpack(t)</code> on standard input (spec §5d);
 <code>mark(v)</code>, a line (node, process id, value) on the file descriptor that <code>rud1_run -p.marks.fd=N</code>
 names, none without it. <code class="long">printf 'AB' | rud1_run -e 'unpack(t{C x*})'</code> gives <code>[65,b"B"]</code>.</p>
 <div class="tw"><table>
-<colgroup><col style="width:19.1%"><col style="width:4.2%"><col style="width:58.8%"><col style="width:14.2%"><col style="width:3.6%"></colgroup>
+<colgroup><col style="width:18.8%"><col style="width:4.0%"><col style="width:60.5%"><col style="width:13.3%"><col style="width:3.4%"></colgroup>
 
 <thead>
 <tr>
@@ -677,14 +677,14 @@ names, none without it. <code class="long">printf 'AB' | rud1_run -e 'unpack(t{C
 <tr>
 <td style="text-align: left;"><code class="long">my(f= open("data.txt")); read(f)</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("read(timeout: […; 10 elements]): the seconds are a number, 0 or more, or oo")&gt; at 1:26</code><br /><code> in 1:26</code> (the bare <code>read</code> is standard input's, A105)</td>
 <td style="text-align: left;"><code>f._read()</code>, or the shell: <code class="long">rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>read_line(1, 2)</code></td>
+<td style="text-align: left;"><code>stdin._line("\n", 1, 2)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code class="long">1:1 error call of 'read_line': too many arguments</code> (the other read verbs and the layers: their names are open; a read's <code>timeout:</code> is built, A72.6)</td>
+<td style="text-align: left;"><code class="long">1:1 error call of 'stdin._line': too many arguments</code> (<code>h._line(p, timeout)</code> takes a separator and a timeout, AJD; the other read verbs and the layers: their names are open; a read's <code>timeout:</code> is built, A72.6)</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: left;">in</td>
 </tr>
@@ -700,11 +700,11 @@ names, none without it. <code class="long">printf 'AB' | rud1_run -e 'unpack(t{C
 <p>(a) Every line of standard input, here the three lines <code>3</code>, <code>4</code>, <code>5</code>:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(total= 0);
-my.mut(line= read_line());
+my.mut(line= stdin._line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, &quot;\n&quot;)[0]);
-  line= read_line()
+  line= stdin._line()
 );
 total</code></td><td class="r"><code>12</code></td></tr>
 </table></div>
@@ -1092,9 +1092,9 @@ over more than 64 such lists computes them again.<br />
 <code class="long">[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x &lt;- L, s+= x); s \\ 2001000</code><br />
 On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
 second 0.02 s; with <code>N= 4000</code> the first took 0.09 s (22 s before the memo).</li>
-<li><code>read_line()</code> in a loop is quadratic in the number of lines. On 4000 lines
+<li><code>stdin._line()</code> in a loop is quadratic in the number of lines. On 4000 lines
 <code>abcdefghij</code> (<code>yes abcdefghij | head -4000</code>):<br />
-<code class="long">[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000</code><br />
+<code class="long">[rud1] my.mut(n= 0, l= stdin._line()); while(is_defined(l), n+= 1; l= stdin._line()); n \\ 4000</code><br />
 That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.</li>
 <li>Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
 <code>b"…"</code> literal of 240000 bytes. From the Handover: <code>rud1_run</code> writes its output after
@@ -1116,7 +1116,7 @@ compiler does not see that yet: a starter's handle named in a task's function co
 it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
 start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>._defaults</code>;
 the settings <code>task.NAME</code> tune from outside.<br />
-<code class="long">[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
+<code class="long">[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>
 </body>
 </html>

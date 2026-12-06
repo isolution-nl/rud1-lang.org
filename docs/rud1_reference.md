@@ -16,7 +16,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
 - **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
-- **io**: [`lines`](#lines), [`print`](#print), [`read_line`](#read_line), [`say`](#say)
+- **io**: [`print`](#print), [`say`](#say)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
 - **numbers**: [`Mod`](#Mod), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`logint`](#logint), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -113,7 +113,7 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 
 the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._read_line()`, and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
@@ -125,7 +125,6 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 - print(a, b) → .\_stdout.\_print(a, b)
 - write(s) → .\_stdout.\_write(s)
 - read() → .\_stdin.\_read()
-- read\_line() → .\_stdin.\_read\_line()
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
 
 <a id="bare_002"></a>
@@ -271,15 +270,14 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 <a id="bare_004"></a>
 ### `bare_004` (bare_004)
 
-lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
-The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opts(.\_sys.args, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
-Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
+Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
-- lines(h) → .\_lines(h)
 - reverse(L) → .\_reverse(L)
 - opts(a, s, o) → .\_opts(a, s, o)
 - opts.usage(s, o) → .\_opts.usage(s, o) -- opts' name space (queue 175)
@@ -916,13 +914,6 @@ the residue of the Mod m, in \[0, n); a whole number as it is; of a list each el
 > 6
 ```
 
-<a id="lines"></a>
-### `lines(h)` (io)
-
-a generator, no list (AFT A, the user, 2026-12-01: "AFT: A"): for(line \<- lines(h), …) reads one line of the handle h per round, as h.\_read\_line() gives it, with its line end, and stops reading when the loop stops (the end of the input, a .\_leave(), an error); the compiler refuses lines(h) anywhere else (\#lines(h), lines(h)\[0\], my(L= lines(h))), so this function is reached only through a value the compiler did not see (spec §5c: no list that reads when an element is forced)
-
-Calls: [`__CORE__.call`](#__CORE__.call)
-
 <a id="logint"></a>
 ### `logint(x, b)` (numbers)
 
@@ -1063,13 +1054,6 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 ```
 
 Calls: [`__CORE__.total`](#__CORE__.total)
-
-<a id="read_line"></a>
-### `read_line(timeout= oo)` (io)
-
-read\_line(), standard input's: up to and including the next LF, else undef (A80.10); timeout: as a handle's (A72.6, EZ)
-
-Calls: [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="regex"></a>
 ### `regex(s)` (text)
@@ -1431,6 +1415,13 @@ Calls: [`__CORE__.slot`](#__CORE__.slot)
 
 f over the elements of v, the startup module's own f known to be pure
 
+<a id="__CORE__.h_line"></a>
+### `__CORE__.h_line(id, sep, timeout)`
+
+h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator, or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); no chomp (AHU)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time)
+
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end)`
 
@@ -1438,12 +1429,19 @@ a handle's say and print: one write; value: the last of v, or what failed; a lis
 
 Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced)
 
+<a id="__CORE__.h_separator"></a>
+### `__CORE__.h_separator(id, sep)`
+
+h.\_separator(sep) (AJD, 2026-12-06): the handle's separator set to sep, the one before given; h.\_separator() reads it
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked)
+
 <a id="__CORE__.handle"></a>
 ### `__CORE__.handle(id)`
 
 a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3
 
-Calls: [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.wait_time`](#__CORE__.wait_time)
+Calls: [`__CORE__.h_line`](#__CORE__.h_line), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_separator`](#__CORE__.h_separator), [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="__CORE__.has_name"></a>
 ### `__CORE__.has_name(r, s)`
@@ -1533,46 +1531,17 @@ a line of the level lv (A59.6) on standard error: the time, the level, the place
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
-<a id="__CORE__.lines_close"></a>
-### `__CORE__.lines_close(h)`
-
-the handle h of lines() closed when its file ends (item 189); standard input stays open
-
-<a id="__CORE__.lines_files"></a>
-### `__CORE__.lines_files()`
-
-the input files of lines() without an argument (item 189, AGF C, as Perl's \<\>): the program's arguments, in order; "-" is standard input
-
-<a id="__CORE__.lines_first"></a>
-### `__CORE__.lines_first(fs)`
-
-the first handle of lines() (item 189): standard input without input files, else the first file's
-
-Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.lines_open`](#__CORE__.lines_open)
-
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)`
 
-the handle h of for(line \<- lines(h), …), checked (queue 159)
+the handle h a loop walks, for(x \<- h, …) or while(h, …) (AHU, 2026-12-03), checked
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.has_name`](#__CORE__.has_name)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name)
 
 <a id="__CORE__.lines_next"></a>
 ### `__CORE__.lines_next(h)`
 
-the next line of the handle h for a round of for(line \<- lines(h), …): h.\_read\_line() (queue 159)
-
-<a id="__CORE__.lines_next_chomp"></a>
-### `__CORE__.lines_next_chomp(h)`
-
-the next line of the handle h without its line end, for a round of the loop of -e1 (item 189, as Perl's -nl); a state as it comes
-
-<a id="__CORE__.lines_open"></a>
-### `__CORE__.lines_open(fs)`
-
-the handle of the first of the files fs for lines() (item 189): standard input for "-", else open(fs\[0\]); its error as it comes
-
-Calls: [`__CORE__.handle`](#__CORE__.handle)
+the next line of the handle h for a round of a loop over it, for(x \<- h, …) or while(h, …): h.\_line() (AHU, AJD)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)`
@@ -1751,6 +1720,13 @@ Calls: [`floor`](#floor)
 round.half\_random, a stand-in until the random stream (WW): a tie goes the other way from the previous tie, the first up, one count per process; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.sep_checked"></a>
+### `__CORE__.sep_checked(what, p)`
+
+p as a handle's separator (AJD, 2026-12-06): a str that is not empty; a regex is not built yet
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
 
 <a id="__CORE__.seq"></a>
 ### `__CORE__.seq(x)`

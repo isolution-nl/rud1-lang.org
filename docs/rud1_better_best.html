@@ -234,7 +234,7 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
-<td style="text-align: left;"><code>a= 1</code>, leading commas, the constant first; <code>rud1 -n</code></td>
+<td style="text-align: left;"><code>a= 1</code>, leading commas, the constant first; <code>rud1 -w</code></td>
 <td style="text-align: left;">gofmt, rustfmt</td>
 <td style="text-align: left;">a free layout</td>
 <td style="text-align: left;">built</td>
@@ -548,7 +548,7 @@ width * height</code></td><td class="r"><code>12</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(n= 2); if(1 = n, &quot;one&quot;, &quot;other&quot;)</code></td><td class="r"><code>1:16 error invalid assignment target</code></td></tr>
 </table></div>
 <p>Reason: the missing space sets assignment apart, "as <code>:=</code> does elsewhere". Status: built;
-the formatter <code>rud1 -n</code> writes the normalized form in this style (generation 62), as gofmt and
+the formatter <code>rud1 -w</code> writes the normalized form in this style (generation 62), as gofmt and
 rustfmt do for theirs.</p>
 <h2 id="3-immutable-by-default">3. Immutable by default</h2>
 <p>A name declared with <code>my(…)</code> can't be assigned again; <code>my.mut(…)</code> makes it changeable.
@@ -894,10 +894,10 @@ which a <code>t{…}</code> literal needs (section 25). <code>"\012"</code> woul
 byte elsewhere, so it is refused. Status: built.</p>
 <h2 id="24-reading-changes-nothing">24. Reading changes nothing</h2>
 <p>A read gives what came: no line end taken off, no CR dropped, no signature removed, nothing
-substituted. <code>read_line()</code> gives the text up to and including the next LF, <code>undef</code> at the
+substituted. <code>stdin._line()</code> gives the text up to and including the next LF, <code>undef</code> at the
 end of input, and an <code>error</code> for a piece that is not well-formed UTF-8.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]</code></td><td class="r"></td></tr>
 </table></div>
 <p>Run as <code class="long">printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
 <pre class="text"><code class="long">[&quot;quit\x{0d}\x{0a}&quot;,&quot;last&quot;,False]</code></pre>
@@ -905,7 +905,7 @@ end of input, and an <code>error</code> for a piece that is not well-formed UTF-
 <code class="long">python3.12 -c '.print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
 <p>Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
-CRLF and NEL alike on input. Status: the principle is decided; <code>read_line()</code> on standard
+CRLF and NEL alike on input. Status: the principle is decided; <code>stdin._line()</code> on standard
 input is built; the reader in sends cut by time, the other verbs and files are not.</p>
 <h2 id="25-a-template-is-a-checked-literal">25. A template is a checked literal</h2>
 <p><code>unpack</code> reads bytes by a template: Perl's <code>pack</code> codes, extended with sets, repeats,

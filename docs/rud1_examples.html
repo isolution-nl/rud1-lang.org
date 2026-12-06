@@ -429,7 +429,7 @@ we exited &lt;error(&quot;odd: 7 [E0f5eea]&quot;)&gt; at 091.rud:1:28
 at the end of input are not defined (the second line: run with an empty standard input).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); [is_defined(r), is_defined(1), is_defined(max([]))]</code></td><td class="r"><code>[False,True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>is_defined(read_line())</code></td><td class="r"><code>False</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>is_defined(stdin._line())</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p><strong><code>defer</code> and <code>exit</code>.</strong> What a block defers runs when the block ends, the last deferred
 first. <code>exit(n, msg)</code> ends the program with status <code>n</code>; the message of a status other than 0
@@ -451,7 +451,7 @@ d1</code></pre>
 <p><code>read_line()</code> gives the input up to and including the next line feed, unchanged, and is not
 defined at the end of input. Run as <code>rud1_run FILE &lt; input</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.split(read_line(), &quot;\n&quot;)[0]);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.split(stdin._line(), &quot;\n&quot;)[0]);
 say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Input:</p>
@@ -462,7 +462,7 @@ say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></td><td class="r"></td></t
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 0, total= 0);
 while
-( is_defined(my(line= read_line()))
+( is_defined(my(line= stdin._line()))
 , n+= 1;
   total+= sum([sint.read(w) | w &lt;- str.split(str.split(line, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w])
 );
@@ -1089,7 +1089,7 @@ esøøm</code></pre>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-say(sum(numbers(read_line())));</code></td><td class="r"></td></tr>
+say(sum(numbers(stdin._line())));</code></td><td class="r"></td></tr>
 </table></div>
 <p>Input:</p>
 <pre class="text"><code> 2  -3 </code></pre>

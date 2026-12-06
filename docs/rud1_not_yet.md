@@ -140,7 +140,7 @@ digits(91)  \\> [1,0,1,1,0,1,1]
 
 ## Input and output (spec §5a, §5c)
 
-Built: `read_line()` on standard input, `say` and `print` on standard output, `exit(n)` and
+Built: `stdin._line()` on standard input, `say` and `print` on standard output, `exit(n)` and
 `exit(n, msg)` (the message goes to standard error); `unpack(t)` on standard input (spec §5d);
 `mark(v)`, a line (node, process id, value) on the file descriptor that `rud1_run -p.marks.fd=N`
 names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65,b"B"]`.
@@ -148,8 +148,8 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 | Form | Status | Today | Meanwhile | Trudi |
 |---|---|---|---|---|
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` | in |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 9 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
-| `read_line(1, 2)` | open | `1:1 error call of 'read_line': too many arguments` (the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 10 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below | in |
+| `stdin._line("\n", 1, 2)` | open | `1:1 error call of 'stdin._line': too many arguments` (`h._line(p, timeout)` takes a separator and a timeout, AJD; the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — | in |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — | in |
 
 \(a\) Every line of standard input, here the three lines `3`, `4`, `5`:
@@ -157,11 +157,11 @@ names, none without it. `printf 'AB' | rud1_run -e 'unpack(t{C x*})'` gives `[65
 ```text
 [rud1]
 my.mut(total= 0);
-my.mut(line= read_line());
+my.mut(line= stdin._line());
 while
 ( is_defined(line)
 , total+= sint.read(str.split(line, "\n")[0]);
-  line= read_line()
+  line= stdin._line()
 );
 total  \\> 12
 ```
@@ -351,9 +351,9 @@ each with what it prints now:
   `[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x <- L, s+= x); s \\ 2001000`\
   On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
   second 0.02 s; with `N= 4000` the first took 0.09 s (22 s before the memo).
-- `read_line()` in a loop is quadratic in the number of lines. On 4000 lines
+- `stdin._line()` in a loop is quadratic in the number of lines. On 4000 lines
   `abcdefghij` (`yes abcdefghij | head -4000`):\
-  `[rud1] my.mut(n= 0, l= read_line()); while(is_defined(l), n+= 1; l= read_line()); n \\ 4000`\
+  `[rud1] my.mut(n= 0, l= stdin._line()); while(is_defined(l), n+= 1; l= stdin._line()); n \\ 4000`\
   That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.
 - Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
   `b"…"` literal of 240000 bytes. From the Handover: `rud1_run` writes its output after
@@ -375,4 +375,4 @@ each with what it prints now:
   it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
   start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `._defaults`;
   the settings `task.NAME` tune from outside.\
-  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h._read_line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`
+  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h._line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`

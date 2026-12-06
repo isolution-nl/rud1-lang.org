@@ -27,7 +27,7 @@ means C++, Rust, Java, Perl, Python and gp.
 | § | rud1 | Alike | Unlike | Status |
 |---|---|---|---|---|
 | 1 | the last value is shown unless the text ends in `;` | gp | the rest | built |
-| 2 | `a= 1`, leading commas, the constant first; `rud1 -n` | gofmt, rustfmt | a free layout | built |
+| 2 | `a= 1`, leading commas, the constant first; `rud1 -w` | gofmt, rustfmt | a free layout | built |
 | 3 | immutable by default, `my.mut(…)` | Rust, Haskell | C++, Java, Perl, Python, gp | built |
 | 4 | undeclared names, call counts and argument names are compile errors | C++, Rust, Java; Perl's `strict` for names | Python, gp | built |
 | 5 | whole numbers of any size, exact rationals; no float that rounds | gp, Haskell, Raku; Python for whole numbers; Julia for rationals | C++, Rust, Java, Perl, Julia (`Int` wraps) | built |
@@ -105,7 +105,7 @@ width * height  \\> 12
 ```
 
 Reason: the missing space sets assignment apart, "as `:=` does elsewhere". Status: built;
-the formatter `rud1 -n` writes the normalized form in this style (generation 62), as gofmt and
+the formatter `rud1 -w` writes the normalized form in this style (generation 62), as gofmt and
 rustfmt do for theirs.
 
 ## 3. Immutable by default
@@ -564,12 +564,12 @@ byte elsewhere, so it is refused. Status: built.
 ## 24. Reading changes nothing
 
 A read gives what came: no line end taken off, no CR dropped, no signature removed, nothing
-substituted. `read_line()` gives the text up to and including the next LF, `undef` at the
+substituted. `stdin._line()` gives the text up to and including the next LF, `undef` at the
 end of input, and an `error` for a piece that is not well-formed UTF-8.
 
 ```text
 [rud1]
-my(a= read_line(), b= read_line(), c= read_line()); [a, b, is_defined(c)]
+my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]
 ```
 
 Run as `printf 'quit\r\nlast' | rud1 file.rud`. Output:
@@ -583,7 +583,7 @@ With the bytes `quit` CR LF in a file `f.txt`,
 
 Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
-CRLF and NEL alike on input. Status: the principle is decided; `read_line()` on standard
+CRLF and NEL alike on input. Status: the principle is decided; `stdin._line()` on standard
 input is built; the reader in sends cut by time, the other verbs and files are not.
 
 ## 25. A template is a checked literal

@@ -342,7 +342,7 @@ for(i <- [1, 2, 3], i^2)
 Output:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with '0;' [W047f38]
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W047f38]
 9
 ```
 
@@ -507,7 +507,7 @@ function of the `str` family, is decided.
 Every result has a state. A value is a result in the state `def`. The states met first:
 
 - `undef`: there is no value. An `if` without "else" whose condition was false, a loop
-  without a round, `max([])`, `read_line()` at the end of the input.
+  without a round, `max([])`, `stdin._line()` at the end of the input.
 - `underflow`: a `uint` that would go below 0, or a read that runs short at the end of
   the input.
 - `error`: something went wrong. `1/0`, a position outside a list, a text
@@ -574,18 +574,18 @@ an overview of which object can carry which state and how each spreads.
 
 ## Reading
 
-`read_line()` gives the next line of standard input as a `str`, its line feed included, and
+`stdin._line()` gives the next line of standard input as a `str`, its line feed included, and
 `undef` when the input has ended. A program takes the line feed off and converts the text
 itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 
 ```text
 [rud1]
 my(numbers(s)= [sint.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-my.mut(line= read_line());
+my.mut(line= stdin._line());
 while
 ( is_defined(line)
 , say(numbers(line), " sum ", sum(numbers(line)));
-  line= read_line()
+  line= stdin._line()
 );
 0;
 ```

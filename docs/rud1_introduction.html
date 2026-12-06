@@ -525,7 +525,7 @@ compiler warns on every run:</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>for(i &lt;- [1, 2, 3], i^2)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with &#39;0;&#39; [W047f38]
+<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W047f38]
 9</code></pre>
 <p>End such a script with <code>0;</code>, or write the values: <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
 <h2 id="lists">Lists</h2>
@@ -638,7 +638,7 @@ function of the <code>str</code> family, is decided.</p>
 <p>Every result has a state. A value is a result in the state <code>def</code>. The states met first:</p>
 <ul>
 <li><code>undef</code>: there is no value. An <code>if</code> without "else" whose condition was false, a loop
-without a round, <code>max([])</code>, <code>read_line()</code> at the end of the input.</li>
+without a round, <code>max([])</code>, <code>stdin._line()</code> at the end of the input.</li>
 <li><code>underflow</code>: a <code>uint</code> that would go below 0, or a read that runs short at the end of
 the input.</li>
 <li><code>error</code>: something went wrong. <code>1/0</code>, a position outside a list, a text
@@ -684,16 +684,16 @@ status 2:</p>
 <p>The spec's section 8 has every state (also <code>missing</code>, <code>inf</code>, <code>overflow</code> and <code>pending</code>), and
 an overview of which object can carry which state and how each spreads.</p>
 <h2 id="reading">Reading</h2>
-<p><code>read_line()</code> gives the next line of standard input as a <code>str</code>, its line feed included, and
+<p><code>stdin._line()</code> gives the next line of standard input as a <code>str</code>, its line feed included, and
 <code>undef</code> when the input has ended. A program takes the line feed off and converts the text
 itself. With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(numbers(s)= [sint.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
-my.mut(line= read_line());
+my.mut(line= stdin._line());
 while
 ( is_defined(line)
 , say(numbers(line), &quot; sum &quot;, sum(numbers(line)));
-  line= read_line()
+  line= stdin._line()
 );
 0;</code></td><td class="r"></td></tr>
 </table></div>

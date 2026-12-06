@@ -29,7 +29,7 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._read_line()`, and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
@@ -43,7 +43,6 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `print(a, b)` | `._stdout._print(a, b)` |
 | `write(s)` | `._stdout._write(s)` |
 | `read()` | `._stdin._read()` |
-| `read_line()` | `._stdin._read_line()` |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
 
 ## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
@@ -184,17 +183,16 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
 
-## `bare_004`: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+## `bare_004`: reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
-The startup module has `lines(h)`, `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-`lines(h)` reads the handle `h` to the end of its input when it is called, each line with its line end, as `h._read_line()` gives it: `for(line <- lines(stdin), …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
-Skipped, `lines(stdin)` gives "undeclared 'lines'"; `._lines(stdin)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
+Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
 | With `bare_004` | Without |
 |---|---|
-| `lines(h)` | `._lines(h)` |
 | `reverse(L)` | `._reverse(L)` |
 | `opts(a, s, o)` | `._opts(a, s, o)` |
 | `opts.usage(s, o)` | `._opts.usage(s, o)` (opts' name space (queue 175)) |

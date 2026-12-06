@@ -13,26 +13,27 @@
 ## Running a program
 
 - `rud1 FILE ARG...` runs a file, `rud1 -e 'SOURCE'` a program given as text; `rud1` alone is the
-  REPL (`? ` the prompt). `-c` only compiles: every compile error, nothing run. `-e` writes no
-  value of the program; `-ep` (`-e2`) writes it when it does not end with `;`. `-el` (`-e1`) runs
-  SOURCE for each line of the input files in turn (the arguments; standard input without one), the
-  line without its line end `_1`; `-elp` (`-e3`, `-epl`) writes each line's value as well.
+  REPL (`? ` the prompt). `-w=0` only compiles: every compile error, nothing run. `-e` writes the
+  program's final value as `print` writes it (no line end added), nothing when SOURCE ends in `;`
+  or the value is void (`say`'s). `-n 'SOURCE'` is `while(stdin, SOURCE)`: SOURCE runs for each
+  line of standard input, the line `_1` with its line end (no chomp), each round's value written
+  as with `-e`. `-w` writes the program's normalized form to `FILE.n.rud`.
 - A file may start with `#!/usr/bin/env rud1` (or `trud1`) and be run as an executable.
 - The three run modes. A dry run is the default: reads, the clock and the waits are real; each
   effect that changes the outside (writing, removing or renaming a file, an open for writing,
   starting a child-process, the network) is not done but reported on standard error as
-  `didn't execute … [dry_run.held]`, and gives what it would have given. `-w0` is a real run that
-  changes nothing outside: such an effect is a compile error where the compiler sees it, else a
-  run error; a harness may allow `-w0` without asking, since such a run only reads. `-w` (`-w1`)
-  carries the effects out.
+  `didn't execute … [dry_run.held]`, and gives what it would have given.
+  `-p.dry_run.held=error` is a real run that changes nothing outside: such an effect is a compile
+  error where the compiler sees it, else a run error; a harness may allow it without asking,
+  since such a run only reads. `-w=1` carries the effects out.
 
 ```sh
 $ rud1 -e 'fs.write("o.txt", "hi\n");'; ls
 didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry_run.held]
-$ rud1 -w0 -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
-1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -w0 is a read-only run, -w allows it
+$ rud1 -p.dry_run.held=error -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
+1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -p.dry_run.held=error refuses it, -w=1 allows it
 status 1
-$ rud1 -w -e 'fs.write("o.txt", "hi\n");'; cat o.txt
+$ rud1 -w=1 -e 'fs.write("o.txt", "hi\n");'; cat o.txt
 hi
 ```
 
@@ -84,8 +85,6 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `write(s)` (the core's `._stdout._write(s)`): writes the str s as it is to standard output; its value is the count of bytes
   e.g. `write("no line end")` is `11`
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str
-  (it reads standard input: see the idioms)
-- `read_line()` (the core's `._stdin._read_line()`): the next line of standard input, its line end kept; undef at the end
   (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
   e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`
@@ -336,10 +335,8 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `process.start_time()` (the core's `._process.start_time()`): when the run started
   e.g. `is_defined(process.start_time())` is `True`
 
-### bare_004: lines, reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+### bare_004: reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
-- `lines(h)` (the core's `._lines(h)`): the lines of the handle h, one per round of a for, read as the loop goes
-  (only in a for: see the idioms)
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba",[]]`
 - `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
@@ -363,15 +360,15 @@ every run loads; each row is a form and the core's form it is another way of wri
 Read standard input line by line (each line keeps its line end; `str.chomp(l)` drops it):
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -e 'for(line <- lines(stdin), write(str.to_uppercase(line))); 0;'
+$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.to_uppercase(line))); 0;'
 ONE
 TWO
 ```
 
-The same as a one-liner: `-elp` runs the text for each line, `_1` the line, and writes its value:
+The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -elp 'str.to_uppercase(_1)'
+$ printf 'one\ntwo\n' | rud1 -n 'str.to_uppercase(_1)'
 ONE
 TWO
 ```
@@ -397,7 +394,7 @@ CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list 
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12\n' > stock.csv
-$ rud1 -w0 -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
+$ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
 ["pen","3"]
 ```
 
@@ -406,15 +403,15 @@ number; `uint.read("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
-$ rud1 -w0 -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+$ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
 15.5
 ```
 
 A child-process: its program by its full path, no shell; `out: "pipe"` to read its output,
-`._await()` its exit status (it needs `-w`; a dry run holds it and says what it assumed):
+`._await()` its exit status (it needs `-w=1`; a dry run holds it and says what it assumed):
 
 ```sh
-$ rud1 -w -e 'my(c= task([system: ["/bin/echo", "hi"], out: "pipe"])._run()); write(c.stdout._read()); say(c._await());'
+$ rud1 -w=1 -e 'my(c= task([system: ["/bin/echo", "hi"], out: "pipe"])._run()); write(c.stdout._read()); say(c._await());'
 hi
 0
 $ rud1 -e 'say(task([system: ["/bin/echo", "hi"]])._run()._await());'
@@ -517,7 +514,7 @@ A script that ends in a `for` whose body gives a value (dropped in each round) i
 
 ```sh
 $ rud1 -e 'for(x <- [1, 2], x * 2);'
-1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), with p in a one-liner (-elp), or end the script with '0;' [W047f38]
+1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W047f38]
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
