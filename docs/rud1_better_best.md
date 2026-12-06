@@ -1,5 +1,7 @@
 # Good, better, best
 
+<small>(v0.1.76)</small>
+
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
 

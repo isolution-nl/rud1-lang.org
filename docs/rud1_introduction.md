@@ -1,5 +1,7 @@
 # Introduction to rud1
 
+<small>(v0.1.76)</small>
+
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we

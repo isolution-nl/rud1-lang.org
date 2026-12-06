@@ -191,19 +191,23 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
+<p class="version"><small>(v0.1.76)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is the document "Not yet".</em></p>
 <p>A cookbook for rud1 (on the site <code>rud1-lang.org</code>): programs, each with the output it gives.</p>
-<p>Running: <code>rud1 'code'</code> or <code>rud1 file.rud</code>; source files end in <code>.rud</code>. The value of the last expression is shown, unless the source ends
-in <code>;</code>. A one-liner is given as <code>[rud1] code \\&gt; result</code>: <code>\\</code> starts a comment, so the line
+<p>Running: <code>rud1 -e 'code'</code> or <code>rud1 file.rud</code>; source files end in <code>.rud</code>. The value of the last expression is shown, unless the source ends
+in <code>;</code>. A run changes nothing outside until it is asked to: without an option it is a dry run, which reports each
+write it holds; <code>rud1 -w=1 file.rud</code> carries the writes out, <code>rud1 -w=0 file.rud</code> only compiles, and
+<code>rud1 -w=n file.rud</code> writes the program's normalized form to <code>file.n.rud</code>. A one-liner is given as <code>[rud1] code \\&gt; result</code>: <code>\\</code> starts a comment, so the line
 without its <code>[rud1]</code> is valid code; the <code>&gt;</code> marks the value, as in the REPL. On the site the <code>[rud1]</code> is the mark <span class="m m-rud1" role="img" aria-label="rud1"></span>, which a copy leaves out. A longer program is a block that starts with <code>[rud1]</code>,
 with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 <h2 id="one-liners">One-liners</h2>
-<p><strong>Arithmetic.</strong> <code>/</code> is exact, <code>//</code> and <code>%</code> are the Euclidean quotient and its remainder, which is never negative.</p>
+<p><strong>Arithmetic.</strong> <code>/</code> is exact, <code>//</code> and <code>%</code> are the Euclidean quotient and its remainder, which is never negative.
+A value is kept exact; it is written as a short decimal where it has one (<code>7 / 2</code> is <code>3.5</code>), else as a fraction.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1 + 2 * 3</code></td><td class="r"><code>7</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>[7/2,3,1,-4,1]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]</code></td><td class="r"><code>[3.5,3,1,-4,1]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[2^10, -3^2, 2^3^2]</code></td><td class="r"><code>[1024,-9,512]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 &lt; 2 &lt;= 3, 7 &lt;=&gt; 3, abs(-5)]</code></td><td class="r"><code>[True,1,5]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1.5 + 0.25, 3.0 / 4]</code></td><td class="r"><code>[1.75,0.75]</code></td></tr>
@@ -214,8 +218,8 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 </table></div>
 <p><strong>Rationals.</strong></p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1/3 + 1/6<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>1/2</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[(2/3)^3, 2^-3, (1/2)^-2]<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>[8/27,1/8,4]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>1/3 + 1/6</code></td><td class="r"><code>0.5</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[(2/3)^3, 2^-3, (1/2)^-2]</code></td><td class="r"><code>[8/27,0.125,4]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sum([1/k | k &lt;- [1..10]])</code></td><td class="r"><code>7381/2520</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1/4 + 0.5, 0.5 == 1/2]</code></td><td class="r"><code>[0.75,True]</code></td></tr>
 </table></div>
@@ -226,9 +230,11 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1, (5..7), 9]</code></td><td class="r"><code>[1,5,6,7,9]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..oo]); L[0..4]</code></td><td class="r"><code>[1,2,3,4,5]</code></td></tr>
 </table></div>
-<p><strong>Comprehensions.</strong> Filters follow the generator; several generators stand in a bracket.</p>
+<p><strong>Comprehensions.</strong> Filters follow the generator; several generators stand in a bracket.
+A generator without a name gives its element as <code>_1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_1^2 | [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x | x &lt;- [1..30], 0 == x % 7]</code></td><td class="r"><code>[7,14,21,28]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[a, b] | [a &lt;- [1..3], b &lt;- [a..3]]]</code></td><td class="r"><code>[[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[i * j | j &lt;- [1..4]] | i &lt;- [1..3]]</code></td><td class="r"><code>[[1,2,3,4],[2,4,6,8],[3,6,9,12]]</code></td></tr>
@@ -248,6 +254,12 @@ with its result after <code>\\&gt;</code> or in a block headed "Output:".</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)</code></td><td class="r"><code>&quot;a-b-c&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;x = &quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
 </table></div>
+<p><strong>Formatting.</strong> <code>str._printf(format, …)</code> makes a <code>str</code> by a C format, exactly; <code>say</code> writes
+it with a line end.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); str._printf(&quot;%.3f&quot;, x)</code></td><td class="r"><code>&quot;0.833&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); say(str._printf(&quot;%.3f&quot;, x));</code></td><td class="r"><code>0.833</code></td></tr>
+</table></div>
 <h2 id="functions">Functions</h2>
 <p><strong>Recursion.</strong> A function calls itself as <code>._self(…)</code>; the functions of one <code>my(…)</code>
 see each other, in any order, and call each other by name (<code>ev</code> and <code>od</code> below).</p>
@@ -255,16 +267,21 @@ see each other, in any order, and call each other by name (<code>ev</code> and <
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(fact(n)= if(n &lt; 2, 1, n * ._self(n - 1))); fact(30)</code></td><td class="r"><code>265252859812191058636308480000000</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)</code></td><td class="r"><code>1</code></td></tr>
 </table></div>
-<p>A body of several steps is a block; <code>leave(2, 0)</code> leaves the loop and the block with 0.</p>
+<p>A body of several steps is a block <code>{ … }</code>; <code>return(v)</code> ends the function with the value <code>v</code>,
+from inside a loop too.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( is_prime(n)=
-  { my.mut(d= 2);
-    while(d * d &lt;= n, if(0 == n % d, return(False)); d+= 1);
-    n &gt; 1
+  { for
+    ( d &lt;- [2..n]
+    , if(d * d &gt; n, return(True));
+      if(0 == n % d, return(False))
+    );
+    False
   }
 );
-[n | n &lt;- [1..40], is_prime(n)]</code></td><td class="r"><code>[2,3,5,7,11,13,17,19,23,29,31,37]</code></td></tr>
+my(N= [1..40]);
+[n | n &lt;- N, is_prime(n)]</code></td><td class="r"><code>[2,3,5,7,11,13,17,19,23,29,31,37]</code></td></tr>
 </table></div>
 <p><strong>Lambdas.</strong></p>
 <div class="ex"><table class="ex">
@@ -334,8 +351,8 @@ second element, the reverse.</p>
 <p>A script that ends in a loop is ended with <code>0;</code>: a loop that ran no round has no value.</p>
 <p><strong><code>for</code>.</strong></p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(i= 1, 100, s+= i); s</code></td><td class="r"><code>5050</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for([a, b] &lt;- [[1, 2], [3, 4]], s+= a * b); s</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..100]); my.mut(s= 0); for(x &lt;- L, s+= x); s</code></td><td class="r"><code>5050</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(P= [[1, 2], [3, 4]]); my.mut(s= 0); for([a, b] &lt;- P, s+= a * b); s</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(N= 3);
@@ -346,23 +363,45 @@ for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 <pre class="text"><code>1 2 3
 2 4 6
 3 6 9</code></pre>
-<p><strong><code>while</code> and <code>until</code>.</strong> <code>until</code> tests after the body, so its body runs at least once.</p>
+<p><strong><code>while</code> and <code>until</code>.</strong> <code>while(guard, body)</code> runs its body as long as its guard holds,
+the guarded loop of Edsger Dijkstra's guarded commands (1975). <code>until</code> tests after the body, so its body runs at least once.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(i= 0, s= 0); while(i &lt; 5, i+= 1; s+= i); [i, s]</code></td><td class="r"><code>[5,15]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k</code></td><td class="r"><code>111</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234, s= 0); while(n &gt; 0, s+= n % 10; n//= 10); s</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 27, k= 0);
+while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
+k</code></td><td class="r"><code>111</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234); until(n &gt; 1000, n*= 2); n</code></td><td class="r"><code>2468</code></td></tr>
 </table></div>
-<p><strong><code>leave</code>.</strong> <code>leave(, v)</code> ends the loop with the value <code>v</code>; <code>leave(2, v)</code> ends two levels.</p>
+<p><strong><code>leave</code>.</strong> <code>leave(, v)</code> ends the loop with the value <code>v</code>; <code>leave(2, v)</code> ends two levels. In a
+function, <code>return(v)</code> ends the function: a <code>leave</code> never leaves one. A jump only ends or restarts a
+loop or block around it, counted outward or named by its kind (<code>leave.for</code>, <code>next.while</code>); there is no
+jump to a label, after Dijkstra's case for structured programming ("Go To Statement Considered Harmful", 1968).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(first(L, p)= for(x &lt;- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 &gt; 10)</code></td><td class="r"><code>12</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 0); while(True, k+= 1; if(k^2 &gt; 50, leave())); k</code></td><td class="r"><code>8</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(first(L, p)= for(x &lt;- L, if(p(x), leave(, x))));
+my(L= [3, 8, 12, 5]);
+first(L, _1 &gt; 10)</code></td><td class="r"><code>12</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(p= 1); while(True, p*= 2; if(p &gt; 1000, leave())); p</code></td><td class="r"><code>1024</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 14], [15, 6]]);
+my(big= for(r &lt;- M, for(x &lt;- r, if(x &gt; 10, leave(2, x)))));
+big</code></td><td class="r"><code>14</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(L)= { for(x &lt;- L, if(x &gt; 1, return(x))); 0 }); [f([1, 2, 3]), f([1, 1])]</code></td><td class="r"><code>[2,0]</code></td></tr>
 </table></div>
-<p><strong><code>next</code>.</strong> <code>next()</code> goes to the next round of its loop, <code>next(2)</code> to the next round of the loop one level up.</p>
+<p><strong><code>next</code>.</strong> <code>next()</code> goes to the next round of its loop, <code>next(2)</code> to the next round of the
+loop one level up: below, a negative number ends its row.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, next()); s+= i); s</code></td><td class="r"><code>25</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(s= 0); for(x &lt;- [1, 2], for(y &lt;- [10, 20], if(20 == y, next(2)); s+= x + y)); s</code></td><td class="r"><code>23</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..10]); my.mut(s= 0); for(x &lt;- L, if(0 == x % 2, next()); s+= x); s</code></td><td class="r"><code>25</code></td></tr>
 </table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
+for(r &lt;- rows, for(x &lt;- r, if(x &lt; 0, next(2)); say(x)));
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<p>Output:</p>
+<pre class="text"><code>1
+2
+5
+8
+9</code></pre>
 <h2 id="strings-and-unicode">Strings and Unicode</h2>
 <p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.to_characters</code> splits it
 into its characters, each a <code>str</code> of one: <code>str.to_characters("e\u{301}")</code> is <code>["é"]</code>, one character of
@@ -398,8 +437,7 @@ two code points. A function of the family is also called on the value, with <cod
 (<code>sum(b)</code>, <code>int.sum(b)</code> for the bytes as <code>sint</code>); <code>bytes(L)</code> makes one of numbers from 0 to 255.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;, str(b&quot;h\x{c3}\x{a9}&quot;)]</code></td><td class="r"><code>[2,3,&quot;hé&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;abc&quot;[0], uint(b&quot;abc&quot;), b&quot;abc&quot;[0..1], b&quot;abc&quot;[0, 2]]  \\&gt; [\x{61},[97,98,99],b&quot;ab&quot;,b&quot;ac&quot;]
-</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;abc&quot;[0], uint(b&quot;abc&quot;), b&quot;abc&quot;[0..1], b&quot;abc&quot;[0, 2]]</code></td><td class="r"><code>[\x{61},[97,98,99],b&quot;ab&quot;,b&quot;ac&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>b&quot;\x{89}PNG&quot; ~ b&quot;\r\n&quot;</code></td><td class="r"><code>b&quot;\x{89}PNG\x{0d}\x{0a}&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;ab&quot; == b&quot;ab&quot;, b&quot;ab&quot; &lt; b&quot;b&quot;, guard(str(b&quot;\x{ff}&quot;), &quot;not UTF-8&quot;)]</code></td><td class="r"><code>[True,True,&quot;not UTF-8&quot;]</code></td></tr>
 </table></div>
@@ -425,7 +463,7 @@ say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
 we exited &lt;error(&quot;odd: 7 [E0f5eea]&quot;)&gt; at 091.rud:1:28
   in (half at 091.rud:3:5, say at 091.rud:3:1)</code></pre>
 <p>Exit status: 1.</p>
-<p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>read_line()</code>
+<p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>stdin._line()</code>
 at the end of input are not defined (the second line: run with an empty standard input).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); [is_defined(r), is_defined(1), is_defined(max([]))]</code></td><td class="r"><code>[False,True,False]</code></td></tr>
@@ -448,23 +486,24 @@ d2
 d1</code></pre>
 <p>Exit status: 2.</p>
 <h2 id="reading-standard-input">Reading standard input</h2>
-<p><code>read_line()</code> gives the input up to and including the next line feed, unchanged, and is not
-defined at the end of input. Run as <code>rud1_run FILE &lt; input</code>.</p>
+<p><code>stdin._line()</code> gives the input up to and including the next line feed, unchanged, and is not
+defined at the end of input; <code>str.chomp</code> takes the line feed off. Run as <code>rud1 FILE &lt; input</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.split(stdin._line(), &quot;\n&quot;)[0]);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(stdin._line()));
 say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Input:</p>
 <pre class="text"><code>Ada</code></pre>
 <p>Output:</p>
 <pre class="text"><code>Hello, Ada.</code></pre>
-<p>Every line, to the end of input:</p>
+<p>Every line, to the end of input: <code>while(stdin, body)</code> reads one line a round, the line <code>_1</code>
+in the body, with its line feed; <code>str.splitw</code> gives its words.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 0, total= 0);
 while
-( is_defined(my(line= stdin._line()))
+( stdin
 , n+= 1;
-  total+= sum([sint.read(w) | w &lt;- str.split(str.split(line, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w])
+  total+= sum([sint.read(w) | w &lt;- str.splitw(_1)])
 );
 say(n, &quot; lines, total &quot;, total);</code></td><td class="r"></td></tr>
 </table></div>
@@ -486,109 +525,94 @@ the value it shows; an entry that ends in <code>;</code> shows nothing.</p>
 little-endian; <code>c s l</code> are signed, little-endian; <code>a4</code> is four bytes of text.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_byte_be16_le16= t{C n v}
-  , tpl_signed_8_16_32= t{c s l}
-  , tpl_riff_head=      t{magic:a4 size:V}
-  , tpl_byte_be16=      t{C n}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_byte_be16_le16, b&quot;\x{ff}\x{01}\x{02}\x{03}\x{00}&quot;)
-</code></td><td class="r"><code>[255,258,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_signed_8_16_32, b&quot;\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}&quot;)
-</code></td><td class="r"><code>[-1,-2,-3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_riff_head, b&quot;RIFF\x{24}\x{00}\x{00}\x{00}&quot;)
-</code></td><td class="r"><code>[magic:b&quot;RIFF&quot;,size:36]</code></td></tr>
+( tpl_byte_be16_le16= t{C n v}
+, tpl_signed_8_16_32= t{c s l}
+, tpl_riff_head=      t{magic:a4 size:V}
+, tpl_byte_be16=      t{C n}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_byte_be16_le16, b&quot;\x{ff}\x{01}\x{02}\x{03}\x{00}&quot;)</code></td><td class="r"><code>[255,258,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_signed_8_16_32, b&quot;\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}&quot;)</code></td><td class="r"><code>[-1,-2,-3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_riff_head, b&quot;RIFF\x{24}\x{00}\x{00}\x{00}&quot;)</code></td><td class="r"><code>[magic:b&quot;RIFF&quot;,size:36]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>guard(unpack(tpl_byte_be16, b&quot;\x{01}&quot;), &quot;too short&quot;)</code></td><td class="r"><code>&quot;too short&quot;</code></td></tr>
 </table></div>
 <p><strong>Counts.</strong> A number after a number code gives a list, <code>*</code> runs to the end, <code>x*</code> takes the rest as
 skipped bytes.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_three_bytes_be16s= t{C3 n*}
-  , tpl_two_pairs_rest=    t{(n C)2 x*}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_three_bytes_be16s, b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;)
-</code></td><td class="r"><code>[[1,2,3],[4,5]]</code></td></tr>
+( tpl_three_bytes_be16s= t{C3 n*}
+, tpl_two_pairs_rest=    t{(n C)2 x*}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_three_bytes_be16s, b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;)</code></td><td class="r"><code>[[1,2,3],[4,5]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_pairs_rest, b&quot;\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz&quot;)</code></td><td class="r"><code>[[[1,2],[3,4]],b&quot;zz&quot;]</code></td></tr>
 </table></div>
 <p><strong>A length-prefixed text.</strong> <code>C/a</code> is a count byte and that many bytes; the count is an item
 of the result too. The other two end a text at a mark.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_name_age=       t{name:C/a age:C}
-  , tpl_cstring_byte=   t{name:a* &quot;\x{0}&quot; n:C}
-  , tpl_two_lines_rest= t{a[&quot;\n&quot;] a[&quot;\n&quot;] a*}
-  );</code></td><td class="r"></td></tr>
+( tpl_name_age=       t{name:C/a age:C}
+, tpl_cstring_byte=   t{name:a* &quot;\x{0}&quot; n:C}
+, tpl_two_lines_rest= t{a[&quot;\n&quot;] a[&quot;\n&quot;] a*}
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(tpl_name_age, b&quot;\x{03}Ada\x{24}&quot;));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r
-</code></td><td class="r"><code>[3,name:b&quot;Ada&quot;,age:36]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(r.name), r.age]
-</code></td><td class="r"><code>[&quot;Ada&quot;,36]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_cstring_byte, b&quot;abc\x{00}\x{07}&quot;)
-</code></td><td class="r"><code>[name:b&quot;abc&quot;,b&quot;\x{00}&quot;,n:7]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[3,name:b&quot;Ada&quot;,age:36]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(r.name), r.age]</code></td><td class="r"><code>[&quot;Ada&quot;,36]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_cstring_byte, b&quot;abc\x{00}\x{07}&quot;)</code></td><td class="r"><code>[name:b&quot;abc&quot;,b&quot;\x{00}&quot;,n:7]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_lines_rest, b&quot;one\ntwo\nlast&quot;)</code></td><td class="r"><code>[b&quot;one\x{0a}&quot;,b&quot;two\x{0a}&quot;,b&quot;last&quot;]</code></td></tr>
 </table></div>
 <p><strong>A repeated group.</strong> <code>=n:C</code> names a count, <code>[=n]</code> uses it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(tpl_pk_files= t{&quot;PK&quot; =n:C files:(name:C/a size:v)[=n]});</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(f= unpack(tpl_pk_files, b&quot;PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}&quot;));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.n
-</code></td><td class="r"><code>2</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(e.name) | e &lt;- f.files]
-</code></td><td class="r"><code>[&quot;a&quot;,&quot;bc&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(bytes_pk= b&quot;PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}&quot;);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(f= unpack(tpl_pk_files, bytes_pk));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.n</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(e.name) | e &lt;- f.files]</code></td><td class="r"><code>[&quot;a&quot;,&quot;bc&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.files[1]</code></td><td class="r"><code>[2,name:b&quot;bc&quot;,size:7]</code></td></tr>
 </table></div>
 <p><strong>A struct with names.</strong> A struct <code>{…}</code> names every member and reports them in the order of
 the names.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_struct_id_flags= t{{id:n flags:C}}
-  , tpl_head_rest=       t{head:{id:n flags:C} x*}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_struct_id_flags, b&quot;\x{00}\x{07}\x{01}&quot;)
-</code></td><td class="r"><code>[[flags:1,id:7]]</code></td></tr>
+( tpl_struct_id_flags= t{{id:n flags:C}}
+, tpl_head_rest=       t{head:{id:n flags:C} x*}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_struct_id_flags, b&quot;\x{00}\x{07}\x{01}&quot;)</code></td><td class="r"><code>[[flags:1,id:7]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_head_rest, b&quot;\x{00}\x{07}\x{01}abc&quot;).head.id</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
 <p><strong>Bit fields.</strong> <code>B4</code> takes the high bits of a byte first, <code>b4</code> the low bits; bit fields in a
 row share bytes.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_ip_version_ihl= t{version:B4 ihl:B4}
-  , tpl_nibbles=        t{low:b4 high:b4}
-  , tpl_dos_date=       t{day:b5 month:b4 year:b7}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_ip_version_ihl, b&quot;\x{45}&quot;)
-</code></td><td class="r"><code>[version:4,ihl:5]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_nibbles, b&quot;\x{45}&quot;)
-</code></td><td class="r"><code>[low:5,high:4]</code></td></tr>
+( tpl_ip_version_ihl= t{version:B4 ihl:B4}
+, tpl_nibbles=        t{low:b4 high:b4}
+, tpl_dos_date=       t{day:b5 month:b4 year:b7}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_ip_version_ihl, b&quot;\x{45}&quot;)</code></td><td class="r"><code>[version:4,ihl:5]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_nibbles, b&quot;\x{45}&quot;)</code></td><td class="r"><code>[low:5,high:4]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_dos_date, b&quot;\x{4c}\x{5d}&quot;)</code></td><td class="r"><code>[day:12,month:10,year:46]</code></td></tr>
 </table></div>
 <p><strong>A search or jump.</strong> <code>@"PK"</code> searches forward; <code>.</code> marks the start, <code>@[=at]</code> jumps to that
 many bytes after it. A jump leaves the count of bytes passed.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_find_pk= t{@&quot;PK&quot; sig:a2 x*}
-  , tpl_jump_at= t{. =at:C @[=at] v:C @*}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_find_pk, b&quot;xxPKab&quot;)
-</code></td><td class="r"><code>[2,sig:b&quot;PK&quot;,b&quot;ab&quot;]</code></td></tr>
+( tpl_find_pk= t{@&quot;PK&quot; sig:a2 x*}
+, tpl_jump_at= t{. =at:C @[=at] v:C @*}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_find_pk, b&quot;xxPKab&quot;)</code></td><td class="r"><code>[2,sig:b&quot;PK&quot;,b&quot;ab&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_jump_at, b&quot;\x{03}\x{00}\x{00}\x{09}\x{08}&quot;)</code></td><td class="r"><code>[at:3,2,v:9,1]</code></td></tr>
 </table></div>
 <p><strong>A text pattern with a set.</strong> <code>%[a-z]</code> is one byte of the set, with <code>+</code> or <code>*</code> a run; <code>$dec</code>
 and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white space byte, <code>&amp;w</code> a word byte.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_key_digits=      t{key:%[a-z]+ &quot;=&quot; value:%[0-9]+}
-  , tpl_rgb_hex=         t{&quot;#&quot; r:$hex[2] g:$hex[2] b:$hex[2]}
-  , tpl_host_header=     t{(?i: &quot;host:&quot;) &amp;s* name:&amp;w+}
-  , tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ &quot;=&quot; value:$dec+ &quot;;&quot;)*}
-  );</code></td><td class="r"></td></tr>
+( tpl_key_digits=      t{key:%[a-z]+ &quot;=&quot; value:%[0-9]+}
+, tpl_rgb_hex=         t{&quot;#&quot; r:$hex[2] g:$hex[2] b:$hex[2]}
+, tpl_host_header=     t{(?i: &quot;host:&quot;) &amp;s* name:&amp;w+}
+, tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ &quot;=&quot; value:$dec+ &quot;;&quot;)*}
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(kv= unpack(tpl_key_value_pairs, b&quot;max_w=640;h=480;&quot;));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_key_digits, b&quot;width=640&quot;)
-</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_rgb_hex, b&quot;#ff8000&quot;)
-</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_host_header, b&quot;HOST: example&quot;)
-</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_key_digits, b&quot;width=640&quot;)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_rgb_hex, b&quot;#ff8000&quot;)</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_host_header, b&quot;HOST: example&quot;)</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p.key), p.value] | p &lt;- kv.pairs]</code></td><td class="r"><code>[[&quot;max_w&quot;,640],[&quot;h&quot;,480]]</code></td></tr>
 </table></div>
 <p><strong>Alternatives.</strong> <code>|</code> reads the variant that fits; <code>||</code> is "or else"; a test <code>??[…]</code> at the head
@@ -596,17 +620,14 @@ of a variant chooses by a count read before. A pattern <code>&amp;name ::= … ;
 used by its name.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_gif_head=       t{kind:(&quot;GIF87a&quot; | &quot;GIF89a&quot;) w:v}
-  , tpl_number_or_word= t{(num:$dec+ || word:&amp;w+)}
-  , tpl_tagged_value=   t{=tag:C ( ??[=tag == 1] num:n | ??[=tag == 2] text:C/a )}
-  , tpl_typed_values=   t{&amp;val ::= int:(&quot;I&quot; n:C) | str:(&quot;S&quot; s:C/a) ; &amp;val*}
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_gif_head, b&quot;GIF89a\x{10}\x{00}&quot;)
-</code></td><td class="r"><code>[kind:[b&quot;GIF89a&quot;],w:16]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_number_or_word, b&quot;abc&quot;)
-</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)
-</code></td><td class="r"><code>[tag:2,[2,text:b&quot;hi&quot;]]</code></td></tr>
+( tpl_gif_head=       t{kind:(&quot;GIF87a&quot; | &quot;GIF89a&quot;) w:v}
+, tpl_number_or_word= t{(num:$dec+ || word:&amp;w+)}
+, tpl_tagged_value=   t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}
+, tpl_typed_values=   t{&amp;val ::= int:(&quot;I&quot; n:C) | str:(&quot;S&quot; s:C/a) ; &amp;val*}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_gif_head, b&quot;GIF89a\x{10}\x{00}&quot;)</code></td><td class="r"><code>[kind:[b&quot;GIF89a&quot;],w:16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_number_or_word, b&quot;abc&quot;)</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)</code></td><td class="r"><code>[tag:2,[2,text:b&quot;hi&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_typed_values, b&quot;I\x{05}S\x{02}hi&quot;)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]],[str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
 </table></div>
 <h3 id="a-png-signature-and-chunks">A PNG: signature and chunks</h3>
@@ -614,28 +635,29 @@ used by its name.</p>
 may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>#</code> with a blank after it works too).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( PNG=
-      b&quot;\x{89}PNG\x{0d}\x{0a}\x{1a}\x{0a}\x{00}\x{00}\x{00}\x{0d}IHDR\x{00}\x{00}\x{00}&quot;
-    ~ b&quot;\x{02}\x{00}\x{00}\x{00}\x{01}\x{08}\x{00}\x{00}\x{00}\x{00}\x{d1}I V\x{00}\x{00}&quot;
-    ~ b&quot;\x{00}\x{10}tEXtTitle\x{00}two pixelsD!.&#39;\x{00}\x{00}\x{00}\x{0b}IDATx\x{9c}c`\x{f8}&quot;
-    ~ b&quot;\x{0f}\x{00}\x{01}\x{02}\x{01}\x{00}B\x{be}\x{bc}h\x{00}\x{00}\x{00}\x{00}IEND\x{ae}&quot;
-    ~ b&quot;B`\x{82}&quot;
-  , tpl_png= t{ &quot;\x{89}PNG\r\n\x{1a}\n&quot;                            \\ the signature
-                =len:N &quot;IHDR&quot;
-                ihdr:([=len] width:N height:N depth:C color:C x*)  \\ a group of len bytes
-                crc:N
-                chunks:(=len:N type:a4 data:a[=len] crc:N)*
-              }
-  , r= unpack(tpl_png, PNG)
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.ihdr.width, r.ihdr.height, r.ihdr.depth]
-</code></td><td class="r"><code>[2,1,8]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(c.type) | c &lt;- r.chunks]
-</code></td><td class="r"><code>[&quot;tEXt&quot;,&quot;IDAT&quot;,&quot;IEND&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.len | c &lt;- r.chunks]
-</code></td><td class="r"><code>[16,11,0]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.crc | c &lt;- r.chunks]
-</code></td><td class="r"><code>[1143025191,1119796328,2923585666]</code></td></tr>
+( PNG=
+    b&quot;\x{89}PNG\x{0d}\x{0a}\x{1a}\x{0a}&quot;
+  ~ b&quot;\x{00}\x{00}\x{00}\x{0d}IHDR&quot;
+  ~ b&quot;\x{00}\x{00}\x{00}\x{02}\x{00}\x{00}\x{00}\x{01}&quot;
+  ~ b&quot;\x{08}\x{00}\x{00}\x{00}\x{00}\x{d1}I V&quot;
+  ~ b&quot;\x{00}\x{00}\x{00}\x{10}tEXtTitle\x{00}two pixelsD!.&#39;&quot;
+  ~ b&quot;\x{00}\x{00}\x{00}\x{0b}IDATx\x{9c}c`\x{f8}\x{0f}\x{00}\x{01}&quot;
+  ~ b&quot;\x{02}\x{01}\x{00}B\x{be}\x{bc}h&quot;
+  ~ b&quot;\x{00}\x{00}\x{00}\x{00}IEND\x{ae}B`\x{82}&quot;
+, tpl_png=
+    t{ &quot;\x{89}PNG\r\n\x{1a}\n&quot;   \\ the signature
+       =len:N &quot;IHDR&quot;
+       \\ a group of len bytes
+       ihdr:([=len] width:N height:N depth:C color:C x*)
+       crc:N
+       chunks:(=len:N type:a4 data:a[=len] crc:N)*
+     }
+, r= unpack(tpl_png, PNG)
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.ihdr.width, r.ihdr.height, r.ihdr.depth]</code></td><td class="r"><code>[2,1,8]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(c.type) | c &lt;- r.chunks]</code></td><td class="r"><code>[&quot;tEXt&quot;,&quot;IDAT&quot;,&quot;IEND&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.len | c &lt;- r.chunks]</code></td><td class="r"><code>[16,11,0]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.crc | c &lt;- r.chunks]</code></td><td class="r"><code>[1143025191,1119796328,2923585666]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r.chunks[0].data</code></td><td class="r"><code>b&quot;Title\x{00}two pixels&quot;</code></td></tr>
 </table></div>
 <h3 id="a-gzip-member">A gzip member</h3>
@@ -644,27 +666,27 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 <code>data:a*</code> leaves the last eight bytes to <code>crc</code> and <code>isize</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( GZ=
-      b&quot;\x{1f}\x{8b}\x{08}\x{08}\x{01}\x{00}\x{00}\x{00}\x{02}\x{ff}hi.txt\x{00}\x{cb}H&quot;
-    ~ b&quot;\x{cd}\x{c9}\x{c9}W\x{c8}@\x{90}\x{5c}\x{00};|\x{8a}\x{df}\x{12}\x{00}\x{00}\x{00}&quot;
-  , tpl_gzip_member=
-      t{ &quot;\x{1f}\x{8b}&quot; method:C
-         text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1 =rsv:b3 ??[=rsv == 0]
-         mtime:V xfl:C os:C
-         extra:(v/a)[=fextra]
-         name:(a* &quot;\x{0}&quot;)[=fname]
-         comment:(a* &quot;\x{0}&quot;)[=fcomment]
-         hcrc:(v)[=fhcrc]
-         data:a* crc:V isize:V
-       }
-  , r= unpack(tpl_gzip_member, GZ)
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.method, r.mtime, r.os]
-</code></td><td class="r"><code>[8,1,255]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name[0][0])
-</code></td><td class="r"><code>&quot;hi.txt&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#r.data
-</code></td><td class="r"><code>11</code></td></tr>
+( GZ=
+    b&quot;\x{1f}\x{8b}\x{08}\x{08}\x{01}\x{00}\x{00}\x{00}\x{02}\x{ff}&quot;
+  ~ b&quot;hi.txt\x{00}&quot;
+  ~ b&quot;\x{cb}H\x{cd}\x{c9}\x{c9}W\x{c8}@\x{90}\x{5c}\x{00}&quot;
+  ~ b&quot;;|\x{8a}\x{df}\x{12}\x{00}\x{00}\x{00}&quot;
+, tpl_gzip_member=
+    t{ &quot;\x{1f}\x{8b}&quot; method:C
+       text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1
+       =rsv:b3 ??[=rsv == 0]
+       mtime:V xfl:C os:C
+       extra:(v/a)[=fextra]
+       name:(a* &quot;\x{0}&quot;)[=fname]
+       comment:(a* &quot;\x{0}&quot;)[=fcomment]
+       hcrc:(v)[=fhcrc]
+       data:a* crc:V isize:V
+     }
+, r= unpack(tpl_gzip_member, GZ)
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.method, r.mtime, r.os]</code></td><td class="r"><code>[8,1,255]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name[0][0])</code></td><td class="r"><code>&quot;hi.txt&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#r.data</code></td><td class="r"><code>11</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[crc: r.crc, isize: r.isize]</code></td><td class="r"><code>[crc:3750394939,isize:18]</code></td></tr>
 </table></div>
 <h3 id="the-templates-of-this-section">The templates of this section</h3>
@@ -769,7 +791,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_tagged_value</code></td>
-<td style="text-align: left;"><code class="long">t{=tag:C ( ??[=tag == 1] num:n | ??[=tag == 2] text:C/a )}</code><br />Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it.</td>
+<td style="text-align: left;"><code class="long">t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}</code><br />Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_three_bytes_be16s</code></td>
@@ -801,12 +823,11 @@ to the name.</p>
 pieces in the order of the target. A text of bytes is written <code>b"…"</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( tpl_read=  t{p0:a p1:a p2:a p3:a4 p7:a p8:a p9:a p10:a p11:a p12:a p13:a}
-  , tpl_write= t{p10:a p13:a p0:a p11:a p1:a p7:a p3:a4 p8:a p2:a p9:a p12:a}
-  , anagram(b)= str(pack(tpl_write, unpack(tpl_read, b)))
-  );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>anagram(b&quot;piet mondrian &quot;)
-</code></td><td class="r"><code>&quot;i paint modern&quot;</code></td></tr>
+( tpl_read=  t{p0:a p1:a p2:a p3:a4 p7:a p8:a p9:a p10:a p11:a p12:a p13:a}
+, tpl_write= t{p10:a p13:a p0:a p11:a p1:a p7:a p3:a4 p8:a p2:a p9:a p12:a}
+, anagram(b)= str(pack(tpl_write, unpack(tpl_read, b)))
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>anagram(b&quot;piet mondrian &quot;)</code></td><td class="r"><code>&quot;i paint modern&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>anagram(b&quot;abcdefghijklmn&quot;)</code></td><td class="r"><code>&quot;knalbhdefgicjm&quot;</code></td></tr>
 </table></div>
 <h3 id="five-swaps">Five swaps</h3>
@@ -815,13 +836,13 @@ traded, which may differ in length. Here the swaps work on the list of character
 <code>str.join</code> makes a text of them again; a <code>str</code> takes the same swaps by character. A search found no way with four swaps.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( c= &quot;piet mondrian &quot;._to_characters()
-    ._swap([0..0], [1..1])
-    ._swap([1..12], [13..13])
-    ._swap([3..3], [4..9])
-    ._swap([3..6], [7..7])
-    ._swap([3..10], [12..12])
-  );</code></td><td class="r"></td></tr>
+( c= &quot;piet mondrian &quot;._to_characters()
+  ._swap([0..0], [1..1])
+  ._swap([1..12], [13..13])
+  ._swap([3..3], [4..9])
+  ._swap([3..6], [7..7])
+  ._swap([3..10], [12..12])
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str.join(c)</code></td><td class="r"><code>&quot;i paint modern&quot;</code></td></tr>
 </table></div>
 <h3 id="a-pick-and-drop-language">A pick-and-drop language</h3>
@@ -941,19 +962,18 @@ my(ways=
 , v -&gt; 1 == v - 2 * (v &gt;&gt; 1)            /* the bit a shift by 1 drops */
 , v -&gt; v != (v &gt;&gt; 1) &lt;&lt; 1
 , v -&gt; v != v // 2 * 2
-, v -&gt; 1 == uint1(pack(t{C}, [v]))[0]   /* the first bit of its byte, v below 256 */
+, v -&gt; 1 == uint1(pack(t{C}, [v]))[0]   /* bit 0 of its byte, v &lt; 256 */
 , v -&gt; -1 == (-1)^v                     /* the sign of a power */
 , v -&gt; odd(v)                           /* by recursion, with even */
 , v -&gt; !even(v)
 ]);
 say(#ways);
-say([f(6) | f &lt;- ways]);
-say([f(7) | f &lt;- ways]);</code></td><td class="r"></td></tr>
+my(V= [6, 7]);
+say([#[f | f &lt;- ways, f(v)] | v &lt;- V]);</code></td><td class="r"></td></tr>
 </table></div>
-<p>Output (the number of ways, then each way of 6, False, and of 7, True):</p>
+<p>Output (the number of ways, then how many of them call 6 odd, and how many 7):</p>
 <pre class="text"><code>16
-[False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False]
-[True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True]</code></pre>
+[0,16]</code></pre>
 <h2 id="bit-vector-sieve">A bit vector: the sieve</h2>
 <p>A whole number holds a bit vector: <code>bitset</code>, <code>bitclear</code>, <code>bitflip</code> give it with one bit changed, <code>bittest</code> reads one. It has no highest bit to keep, as a sentinel, so the last bit clears like any other.</p>
 <div class="ex"><table class="ex">
@@ -963,7 +983,10 @@ say([f(7) | f &lt;- ways]);</code></td><td class="r"></td></tr>
     V= bitclear(bitclear(V, 0), 1);
     for
     ( p &lt;- [2 .. N]
-    , if(and(p * p &lt;= N, bittest(V, p)), for(j &lt;- [2 * p .. N; p], V= bitclear(V, j)))
+    , if
+      ( and(p * p &lt;= N, bittest(V, p))
+      , for(j &lt;- [2 * p .. N; p], V= bitclear(V, j))
+      )
     );
     [j | j &lt;- [0 .. N], bittest(V, j)]
   }
@@ -1056,16 +1079,8 @@ say(fib(100));</code></td><td class="r"></td></tr>
 my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
-, hlen(n)=
-  { my.mut(m= n, k= 1);
-    while(1 != m, m= step(m); k+= 1);
-    k
-  }
 , longest(N)=           /* [n, length] of the longest sequence with n &lt;= N */
-  { my.mut(best= [1, 1]);
-    for(n= 1, N, my(k= hlen(n)); if(k &gt; best[1], best= [n, k]));
-    best
-  }
+    fold((a, b) -&gt; if(b[1] &gt; a[1], b, a), [[n, #hailstone(n)] | n &lt;- [1..N]])
 , h= hailstone(27)
 );
 say(#h, &quot; elements: &quot;, h[0..3], &quot; ... &quot;, h[-4 .. -1]);
@@ -1088,7 +1103,7 @@ esøøm</code></pre>
 <p>Its standard input is <code>rosetta/in/A+B.in</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
-my(numbers(s)= [int.read(w) | w &lt;- str.split(str.split(s, &quot;\n&quot;)[0], &quot; &quot;), &quot;&quot; != w]);
+my(numbers(s)= [int.read(w) | w &lt;- str.splitw(s)]);
 say(sum(numbers(stdin._line())));</code></td><td class="r"></td></tr>
 </table></div>
 <p>Input:</p>

@@ -1,5 +1,7 @@
 # rud1 gotchas
 
+<small>(v0.1.76)</small>
+
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".*

@@ -191,6 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html" class="here">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
+<p class="version"><small>(v0.1.76)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -347,8 +348,7 @@ prompt <code>? </code>, a longer one goes on in lines indented by two, and its v
 entry that ends in <code>;</code> shows no value. The REPL numbers each value as well (<code>%1&gt; …</code>,
 after gp; built, with plain lines); the sessions here leave the numbers out.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>2 + 3 * 4
-</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>2 + 3 * 4</code></td><td class="r"><code>14</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;hello&quot;);</code></td><td class="r"></td></tr>
 </table></div>
 <p><code>\\</code> starts a comment that runs to the end of the line; the main form of a comment is
@@ -360,10 +360,8 @@ and <code>urat</code>. <code>/</code> is exact and gives a fraction when the div
 <code>//</code> is the whole quotient and <code>%</code> the remainder, which is never negative. <code>^</code> is the
 power.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]
-</code></td><td class="r"><code>[3.5,3,1,3,0.5]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[-7 // 2, -7 % 2, 7 // -2, 7 % -2]
-</code></td><td class="r"><code>[-4,1,-3,1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]</code></td><td class="r"><code>[3.5,3,1,3,0.5]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[-7 // 2, -7 % 2, 7 // -2, 7 % -2]</code></td><td class="r"><code>[-4,1,-3,1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[2^100, 2^-3, -3^2]</code></td><td class="r"><code>[1267650600228229401496703205376,0.125,-9]</code></td></tr>
 </table></div>
 <p>Sound all over: a value is what it says, or there is none. A <code>uint</code> minus a larger <code>uint</code>
@@ -371,8 +369,7 @@ does not silently become a negative number, which protects an index; the result 
 <code>underflow</code> ("Errors are states"). A sum with a negative number, a prefix <code>+</code>, or the cast
 <code>sint(…)</code> gives the <code>sint</code>, and so do literals alone, folded when compiled:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[3 + -5, sint(3) - 5, +3 - 5, 3 - 5]
-</code></td><td class="r"><code>[-2,-2,-2,-2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[3 + -5, sint(3) - 5, +3 - 5, 3 - 5]</code></td><td class="r"><code>[-2,-2,-2,-2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(n= 3);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>guard(n - 5, &quot;below 0&quot;)</code></td><td class="r"><code>&quot;below 0&quot;</code></td></tr>
 </table></div>
@@ -384,8 +381,7 @@ not end), and a whole result is an integer (<code>1.5 * 2</code> is 3). Without 
 <code>2e-3</code> the rational 1/500. A concession is made only at the interface of a library from outside,
 and tightened there as far as it goes.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1.5 + 1, 7 / 2.0, 1.0e3, 1e3, 2e-3]
-</code></td><td class="r"><code>[2.5,3.5,1000,1000,0.002]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1.5 + 1, 7 / 2.0, 1.0e3, 1e3, 2e-3]</code></td><td class="r"><code>[2.5,3.5,1000,1000,0.002]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[0.25 + 0.5 == 0.75, 1/10 + 2/10 == 3/10]</code></td><td class="r"><code>[True,True]</code></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
@@ -413,8 +409,7 @@ cluster of more is an <code>error</code>; <code>str.to_codepoints(s)</code> give
 assignment to an immutable name is refused when the program is compiled. The initializers
 run in order, so a later one sees the earlier names.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(a= 3, b= a + 1); a * b
-</code></td><td class="r"><code>12</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(a= 3, b= a + 1); a * b</code></td><td class="r"><code>12</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(x= 3); x+= 4; x*= 2; x</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
@@ -429,8 +424,7 @@ before the <code>=</code> and one after, is the style of the language, not a rul
 <code>{ … }</code> is a block: a sequence with its own names, whose value is that of its last
 expression.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]
-</code></td><td class="r"><code>[2,1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]</code></td><td class="r"><code>[2,1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>{ my(a= 2); a * 3 } + 1</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
 <h2 id="functions">Functions</h2>
@@ -439,8 +433,7 @@ expression.</p>
 of one <code>my(…)</code> call each other by name.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(sq(x)= x^2, cube= x -&gt; x^3, add= (a, b) -&gt; a + b);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sq(5), cube(2), add(1, 2)]
-</code></td><td class="r"><code>[25,8,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sq(5), cube(2), add(1, 2)]</code></td><td class="r"><code>[25,8,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(fact(n)= if(n &lt; 2, 1, n * ._self(n - 1)));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>fact(30)</code></td><td class="r"><code>265252859812191058636308480000000</code></td></tr>
 </table></div>
@@ -455,9 +448,9 @@ spreads a list over the arguments. A longer <code>my(…)</code> is laid out wit
 item per line.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( count(first, @v)= [first, #v, v]
-  , L= [3, 4]
-  );</code></td><td class="r"></td></tr>
+( count(first, @v)= [first, #v, v]
+, L= [3, 4]
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[count(1), count(1, 2, @L)]</code></td><td class="r"><code>[[1,0,[]],[1,3,[2,3,4]]]</code></td></tr>
 </table></div>
 <p>A function that takes a function is called with a lambda, with a placeholder (<code>_1</code> is the
@@ -467,10 +460,8 @@ only (<code>max(apply(f, v))</code> for a function). A lambda takes the value
 a name has when the lambda is made, and it cannot assign a <code>mut</code> of the code around it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [3, 1, 2]);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fold(_*_, v), fold((a, b) -&gt; a + b, v), scan(_+_, v)]
-</code></td><td class="r"><code>[6,6,[3,4,6]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sum(v), sum(v, _1^2), sum(v, x -&gt; 2 * x), max(v)]
-</code></td><td class="r"><code>[6,14,12,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fold(_*_, v), fold((a, b) -&gt; a + b, v), scan(_+_, v)]</code></td><td class="r"><code>[6,6,[3,4,6]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sum(v), sum(v, _1^2), sum(v, x -&gt; 2 * x), max(v)]</code></td><td class="r"><code>[6,14,12,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 1); my(f= () -&gt; n); n= 2; [f(), n]</code></td><td class="r"><code>[1,2]</code></td></tr>
 </table></div>
 <p>Functions are pure unless they have an effect (decided, not built): a pure function gives the
@@ -485,13 +476,13 @@ it is a chain: condition, value, condition, value, and an odd last argument is t
 Each part can be a sequence with <code>;</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-  ( fizzbuzz(n)= if
-    ( 0 == n % 15, &quot;FizzBuzz&quot;
-    , 0 == n %  5, &quot;Buzz&quot;
-    , 0 == n %  3, &quot;Fizz&quot;
-    , n
-    )
-  );</code></td><td class="r"></td></tr>
+( fizzbuzz(n)= if
+  ( 0 == n % 15, &quot;FizzBuzz&quot;
+  , 0 == n %  5, &quot;Buzz&quot;
+  , 0 == n %  3, &quot;Fizz&quot;
+  , n
+  )
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fizzbuzz(i) | i &lt;- [9..15]]</code></td><td class="r"><code>[&quot;Fizz&quot;,&quot;Buzz&quot;,11,&quot;Fizz&quot;,13,14,&quot;FizzBuzz&quot;]</code></td></tr>
 </table></div>
 <p>An <code>if</code> without an "else" whose condition is false has no value: its result is <code>undef</code>
@@ -503,10 +494,10 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 27, k= 0);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>while
-  ( 1 != n
-  , n= step(n);
-    k+= 1
-  );</code></td><td class="r"></td></tr>
+( 1 != n
+, n= step(n);
+  k+= 1
+);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>k</code></td><td class="r"><code>111</code></td></tr>
 </table></div>
 <p><code>leave()</code> ends the innermost loop or block, <code>leave(, v)</code> ends it with the value <code>v</code>,
@@ -534,18 +525,15 @@ lists, <code>~*</code> repeats one. <code>[a..b]</code> is the range from <code>
 empty when <code>b</code> is below <code>a</code>. A step follows a <code>;</code>: <code>[a..b;s]</code>. A range written backwards
 without a step, <code>[5..1]</code>, is a warning: it is empty, and a step of <code>-1</code> may have been meant.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1..5], [1..10;3], [10..1;-3], [5..1;1]]
-</code></td><td class="r"><code>[[1,2,3,4,5],[1,4,7,10],[10,7,4,1],[]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1..5], [1..10;3], [10..1;-3], [5..1;1]]</code></td><td class="r"><code>[[1,2,3,4,5],[1,4,7,10],[10,7,4,1],[]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]</code></td><td class="r"><code>[3,[1,2,3],[0,0,0]]</code></td></tr>
 </table></div>
 <p>A comprehension builds a list from another: <code class="long">[expression | name &lt;- list, condition]</code>.
 Several generators stand in an inner pair of brackets. A list is lazy, so a range may run
 to <code>oo</code> when only a part of it is used.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 2]
-</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[i, j] | [i &lt;- [1..3], j &lt;- [i..3]]]
-</code></td><td class="r"><code>[[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 2]</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[i, j] | [i &lt;- [1..3], j &lt;- [i..3]]]</code></td><td class="r"><code>[[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(squares= [n^2 | n &lt;- [1..oo]]); squares[0..4]</code></td><td class="r"><code>[1,4,9,16,25]</code></td></tr>
 </table></div>
 <p>Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is <code>v[#__ - 1]</code>,
@@ -565,10 +553,8 @@ A list is a value: a copy does not change with the original.</p>
 and assigned as <code>p.name</code>, and is still reached by its position. A matrix is a list of rows,
 written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], names(p)]
-</code></td><td class="r"><code>[&quot;Ada&quot;,1815,[&quot;name&quot;,&quot;born&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q
-</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], names(p)]</code></td><td class="r"><code>[&quot;Ada&quot;,1815,[&quot;name&quot;,&quot;born&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6,[4,5,6],[1,4]]</code></td></tr>
 </table></div>
 <h2 id="strings-and-bytes">Strings and bytes</h2>
@@ -578,23 +564,17 @@ length in characters as Unicode counts them (extended grapheme clusters: a flag 
 <code>é</code> with a combining accent is one), <code>s[i]</code> is one of them, and the comparisons follow Unicode's canonical equivalence: an
 <code>é</code> written as one code point or as <code>e</code> and a combining accent is equal under <code>==</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;héllo&quot;); [#s, s ~ &quot; world&quot;, &quot;&quot; != s]
-</code></td><td class="r"><code>[5,&quot;héllo world&quot;,True]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;héllo&quot;); [#s, s ~ &quot; world&quot;, &quot;&quot; != s]</code></td><td class="r"><code>[5,&quot;héllo world&quot;,True]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;ab&quot; ~* 3, &quot;abc&quot; &lt; &quot;abd&quot;]</code></td><td class="r"><code>[&quot;ababab&quot;,True]</code></td></tr>
 </table></div>
 <p>A string has no index. The functions on strings carry the type's name in front, the <code>str.</code>
 family:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.split(&quot;a,b,c&quot;, &quot;,&quot;), str.join([&quot;a&quot;, &quot;b&quot;], &quot;-&quot;)]
-</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;a-b&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.substr(&quot;héllo&quot;, 1, 3), str.substr(&quot;héllo&quot;, -2)]
-</code></td><td class="r"><code>[&quot;éll&quot;,&quot;lo&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_characters(&quot;hé&quot;), str.to_codepoints(&quot;hé&quot;)]
-</code></td><td class="r"><code>[[&quot;h&quot;,&quot;é&quot;],[\x{68},\x{e9}]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, str.length_codepoints(s), str.length_codepoints(s, &quot;NFC&quot;), str.length_bytes(s)]
-</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.from_codepoints([104, 233]), str.to_titlecase_first(&quot;ada&quot;)]
-</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.split(&quot;a,b,c&quot;, &quot;,&quot;), str.join([&quot;a&quot;, &quot;b&quot;], &quot;-&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;a-b&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.substr(&quot;héllo&quot;, 1, 3), str.substr(&quot;héllo&quot;, -2)]</code></td><td class="r"><code>[&quot;éll&quot;,&quot;lo&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_characters(&quot;hé&quot;), str.to_codepoints(&quot;hé&quot;)]</code></td><td class="r"><code>[[&quot;h&quot;,&quot;é&quot;],[\x{68},\x{e9}]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, str.length_codepoints(s), str.length_codepoints(s, &quot;NFC&quot;), str.length_bytes(s)]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.from_codepoints([104, 233]), str.to_titlecase_first(&quot;ada&quot;)]</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ABC&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;abc&quot;]</code></td></tr>
 </table></div>
 <p>The family, in full: <code>str.eq_canonical_caseless</code>, <code>str.eq_caseless</code>,
@@ -611,9 +591,7 @@ UTF-8 (an <code>error</code> when they are not). A <code>str</code> and a <code>
 comparison.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(b= b&quot;\x{c3}\x{a9}t&quot;);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[b, #b, b[0], uint(b)]
-
-</code></td><td class="r"><code>[b&quot;\x{c3}\x{a9}t&quot;,3,\x{c3},[195,169,116]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[b, #b, b[0], uint(b)]</code></td><td class="r"><code>[b&quot;\x{c3}\x{a9}t&quot;,3,\x{c3},[195,169,116]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(b), #str(b), b ~ b&quot;!&quot;]</code></td><td class="r"><code>[&quot;ét&quot;,2,b&quot;\x{c3}\x{a9}t!&quot;]</code></td></tr>
 </table></div>
 <h2 id="printing">Printing</h2>
@@ -651,10 +629,8 @@ are no exceptions, and no <code>return</code>: <code>guard(x, fallback)</code> i
 <code>fallback</code>, which is not evaluated before it is needed. <code>is_defined(x)</code> tells whether a result
 is there, for the states below <code>error</code>; an <code>error</code> passes through it.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]
-</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint.read(&quot;12x&quot;), 0)]
-</code></td><td class="r"><code>[-1,0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint.read(&quot;12x&quot;), 0)]</code></td><td class="r"><code>[-1,0,0]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[is_defined(max([])), guard(is_defined(1/0), &quot;an error&quot;)]</code></td><td class="r"><code>[False,&quot;an error&quot;]</code></td></tr>
 </table></div>
 <p>A program whose last value is not defined ends with the dying message on standard error,
@@ -719,8 +695,7 @@ text; the count is part of the result. A quoted text has to be there as it is wr
 <code>x*</code> skips what is left. A text field is <code>bytes</code>, to be cast when it is text.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(t{&quot;ID&quot; name:C/a age:C x*}, b&quot;ID\x{03}Ada\x{24}rest&quot;));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r
-</code></td><td class="r"><code>[b&quot;ID&quot;,3,name:b&quot;Ada&quot;,age:36,b&quot;rest&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[b&quot;ID&quot;,3,name:b&quot;Ada&quot;,age:36,b&quot;rest&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name) ~ &quot; is &quot; ~ str(r.age)</code></td><td class="r"><code>&quot;Ada is 36&quot;</code></td></tr>
 </table></div>
 <p><code>unpack</code> has to cover its data, and the data has to cover the template: bytes left over,

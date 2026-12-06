@@ -1,5 +1,7 @@
 # rud1: not yet implemented
 
+<small>(v0.1.76)</small>
+
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.

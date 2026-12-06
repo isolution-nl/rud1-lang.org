@@ -1,23 +1,28 @@
 # rud1 examples
 
+<small>(v0.1.76)</small>
+
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. A program that today's prototype does not run yet carries the mark 🚧 after its first
 line; every other program runs on it as shown. What is not built yet is the document "Not yet".*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
 
-Running: `rud1 'code'` or `rud1 file.rud`; source files end in `.rud`. The value of the last expression is shown, unless the source ends
-in `;`. A one-liner is given as `[rud1] code \\> result`: `\\` starts a comment, so the line
+Running: `rud1 -e 'code'` or `rud1 file.rud`; source files end in `.rud`. The value of the last expression is shown, unless the source ends
+in `;`. A run changes nothing outside until it is asked to: without an option it is a dry run, which reports each
+write it holds; `rud1 -w=1 file.rud` carries the writes out, `rud1 -w=0 file.rud` only compiles, and
+`rud1 -w=n file.rud` writes the program's normalized form to `file.n.rud`. A one-liner is given as `[rud1] code \\> result`: `\\` starts a comment, so the line
 without its `[rud1]` is valid code; the `>` marks the value, as in the REPL. On the site the `[rud1]` is the mark 🦧, which a copy leaves out. A longer program is a block that starts with `[rud1]`,
 with its result after `\\>` or in a block headed "Output:".
 
 ## One-liners
 
 **Arithmetic.** `/` is exact, `//` and `%` are the Euclidean quotient and its remainder, which is never negative.
+A value is kept exact; it is written as a short decimal where it has one (`7 / 2` is `3.5`), else as a fraction.
 
 ```text
 [rud1] 1 + 2 * 3  \\> 7
-[rud1] [7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]  \\> [7/2,3,1,-4,1]
+[rud1] [7 / 2, 7 // 2, 7 % 2, -7 // 2, -7 % 2]  \\> [3.5,3,1,-4,1]
 [rud1] [2^10, -3^2, 2^3^2]  \\> [1024,-9,512]
 [rud1] [1 < 2 <= 3, 7 <=> 3, abs(-5)]  \\> [True,1,5]
 [rud1] [1.5 + 0.25, 3.0 / 4]  \\> [1.75,0.75]
@@ -32,8 +37,8 @@ with its result after `\\>` or in a block headed "Output:".
 **Rationals.**
 
 ```text
-[rud1] 1/3 + 1/6  \\> 1/2
-[rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\> [8/27,1/8,4]
+[rud1] 1/3 + 1/6  \\> 0.5
+[rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\> [8/27,0.125,4]
 [rud1] sum([1/k | k <- [1..10]])  \\> 7381/2520
 [rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.75,True]
 ```
@@ -48,9 +53,11 @@ with its result after `\\>` or in a block headed "Output:".
 ```
 
 **Comprehensions.** Filters follow the generator; several generators stand in a bracket.
+A generator without a name gives its element as `_1`.
 
 ```text
 [rud1] [x^2 | x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
+[rud1] [_1^2 | [1..8]]  \\> [1,4,9,16,25,36,49,64]
 [rud1] [x | x <- [1..30], 0 == x % 7]  \\> [7,14,21,28]
 [rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
 [rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4],[2,4,6,8],[3,6,9,12]]
@@ -75,6 +82,14 @@ with its result after `\\>` or in a block headed "Output:".
 [rud1] say("x = ", 5);  \\> x = 5
 ```
 
+**Formatting.** `str._printf(format, …)` makes a `str` by a C format, exactly; `say` writes
+it with a line end.
+
+```text
+[rud1] my(x= 5/6); str._printf("%.3f", x)  \\> "0.833"
+[rud1] my(x= 5/6); say(str._printf("%.3f", x));  \\> 0.833
+```
+
 ## Functions
 
 **Recursion.** A function calls itself as `._self(…)`; the functions of one `my(…)`
@@ -85,18 +100,23 @@ see each other, in any order, and call each other by name (`ev` and `od` below).
 [rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\> 1
 ```
 
-A body of several steps is a block; `leave(2, 0)` leaves the loop and the block with 0.
+A body of several steps is a block `{ … }`; `return(v)` ends the function with the value `v`,
+from inside a loop too.
 
 ```text
 [rud1]
 my
 ( is_prime(n)=
-  { my.mut(d= 2);
-    while(d * d <= n, if(0 == n % d, return(False)); d+= 1);
-    n > 1
+  { for
+    ( d <- [2..n]
+    , if(d * d > n, return(True));
+      if(0 == n % d, return(False))
+    );
+    False
   }
 );
-[n | n <- [1..40], is_prime(n)]  \\> [2,3,5,7,11,13,17,19,23,29,31,37]
+my(N= [1..40]);
+[n | n <- N, is_prime(n)]  \\> [2,3,5,7,11,13,17,19,23,29,31,37]
 ```
 
 **Lambdas.**
@@ -191,8 +211,8 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 **`for`.**
 
 ```text
-[rud1] my.mut(s= 0); for(i= 1, 100, s+= i); s  \\> 5050
-[rud1] my.mut(s= 0); for([a, b] <- [[1, 2], [3, 4]], s+= a * b); s  \\> 14
+[rud1] my(L= [1..100]); my.mut(s= 0); for(x <- L, s+= x); s  \\> 5050
+[rud1] my(P= [[1, 2], [3, 4]]); my.mut(s= 0); for([a, b] <- P, s+= a * b); s  \\> 14
 ```
 
 ```text
@@ -210,27 +230,55 @@ Output:
 3 6 9
 ```
 
-**`while` and `until`.** `until` tests after the body, so its body runs at least once.
+**`while` and `until`.** `while(guard, body)` runs its body as long as its guard holds,
+the guarded loop of Edsger Dijkstra's guarded commands (1975). `until` tests after the body, so its body runs at least once.
 
 ```text
-[rud1] my.mut(i= 0, s= 0); while(i < 5, i+= 1; s+= i); [i, s]  \\> [5,15]
-[rud1] my.mut(n= 27, k= 0); while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1); k  \\> 111
+[rud1] my.mut(n= 1234, s= 0); while(n > 0, s+= n % 10; n//= 10); s  \\> 10
+[rud1] my.mut(n= 27, k= 0);
+while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
+k  \\> 111
 [rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
 ```
 
-**`leave`.** `leave(, v)` ends the loop with the value `v`; `leave(2, v)` ends two levels.
+**`leave`.** `leave(, v)` ends the loop with the value `v`; `leave(2, v)` ends two levels. In a
+function, `return(v)` ends the function: a `leave` never leaves one. A jump only ends or restarts a
+loop or block around it, counted outward or named by its kind (`leave.for`, `next.while`); there is no
+jump to a label, after Dijkstra's case for structured programming ("Go To Statement Considered Harmful", 1968).
 
 ```text
-[rud1] my(first(L, p)= for(x <- L, if(p(x), leave(, x)))); first([3, 8, 12, 5], _1 > 10)  \\> 12
-[rud1] my.mut(k= 0); while(True, k+= 1; if(k^2 > 50, leave())); k  \\> 8
+[rud1] my(first(L, p)= for(x <- L, if(p(x), leave(, x))));
+my(L= [3, 8, 12, 5]);
+first(L, _1 > 10)  \\> 12
+[rud1] my.mut(p= 1); while(True, p*= 2; if(p > 1000, leave())); p  \\> 1024
+[rud1] my(M= [[1, 2], [3, 14], [15, 6]]);
+my(big= for(r <- M, for(x <- r, if(x > 10, leave(2, x)))));
+big  \\> 14
 [rud1] my(f(L)= { for(x <- L, if(x > 1, return(x))); 0 }); [f([1, 2, 3]), f([1, 1])]  \\> [2,0]
 ```
 
-**`next`.** `next()` goes to the next round of its loop, `next(2)` to the next round of the loop one level up.
+**`next`.** `next()` goes to the next round of its loop, `next(2)` to the next round of the
+loop one level up: below, a negative number ends its row.
 
 ```text
-[rud1] my.mut(s= 0); for(i= 1, 10, if(0 == i % 2, next()); s+= i); s  \\> 25
-[rud1] my.mut(s= 0); for(x <- [1, 2], for(y <- [10, 20], if(20 == y, next(2)); s+= x + y)); s  \\> 23
+[rud1] my(L= [1..10]); my.mut(s= 0); for(x <- L, if(0 == x % 2, next()); s+= x); s  \\> 25
+```
+
+```text
+[rud1]
+my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
+for(r <- rows, for(x <- r, if(x < 0, next(2)); say(x)));
+0;
+```
+
+Output:
+
+```text
+1
+2
+5
+8
+9
 ```
 
 ## Strings and Unicode
@@ -277,7 +325,6 @@ two code points. A function of the family is also called on the value, with `._`
 ```text
 [rud1] [#"hé", #b"h\x{c3}\x{a9}", str(b"h\x{c3}\x{a9}")]  \\> [2,3,"hé"]
 [rud1] [b"abc"[0], uint(b"abc"), b"abc"[0..1], b"abc"[0, 2]]  \\> [\x{61},[97,98,99],b"ab",b"ac"]
-
 [rud1] b"\x{89}PNG" ~ b"\r\n"  \\> b"\x{89}PNG\x{0d}\x{0a}"
 [rud1] [b"ab" == b"ab", b"ab" < b"b", guard(str(b"\x{ff}"), "not UTF-8")]  \\> [True,True,"not UTF-8"]
 ```
@@ -316,7 +363,7 @@ we exited <error("odd: 7 [E0f5eea]")> at 091.rud:1:28
 
 Exit status: 1.
 
-**`is_defined`.** A name declared without a value, `max` of an empty list and `read_line()`
+**`is_defined`.** A name declared without a value, `max` of an empty list and `stdin._line()`
 at the end of input are not defined (the second line: run with an empty standard input).
 
 ```text
@@ -350,12 +397,12 @@ Exit status: 2.
 
 ## Reading standard input
 
-`read_line()` gives the input up to and including the next line feed, unchanged, and is not
-defined at the end of input. Run as `rud1_run FILE < input`.
+`stdin._line()` gives the input up to and including the next line feed, unchanged, and is not
+defined at the end of input; `str.chomp` takes the line feed off. Run as `rud1 FILE < input`.
 
 ```text
 [rud1]
-my(name= str.split(stdin._line(), "\n")[0]);
+my(name= str.chomp(stdin._line()));
 say("Hello, ", name, ".");
 ```
 
@@ -371,15 +418,16 @@ Output:
 Hello, Ada.
 ```
 
-Every line, to the end of input:
+Every line, to the end of input: `while(stdin, body)` reads one line a round, the line `_1`
+in the body, with its line feed; `str.splitw` gives its words.
 
 ```text
 [rud1]
 my.mut(n= 0, total= 0);
 while
-( is_defined(my(line= stdin._line()))
+( stdin
 , n+= 1;
-  total+= sum([sint.read(w) | w <- str.split(str.split(line, "\n")[0], " "), "" != w])
+  total+= sum([sint.read(w) | w <- str.splitw(_1)])
 );
 say(n, " lines, total ", total);
 ```
@@ -473,7 +521,8 @@ of the result too. The other two end a text at a mark.
 
 ```text
 ? my(tpl_pk_files= t{"PK" =n:C files:(name:C/a size:v)[=n]});
-? my(f= unpack(tpl_pk_files, b"PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}"));
+? my(bytes_pk= b"PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}");
+? my(f= unpack(tpl_pk_files, bytes_pk));
 ? f.n
 > 2
 
@@ -565,7 +614,7 @@ used by its name.
 ? my
   ( tpl_gif_head=       t{kind:("GIF87a" | "GIF89a") w:v}
   , tpl_number_or_word= t{(num:$dec+ || word:&w+)}
-  , tpl_tagged_value=   t{=tag:C ( ??[=tag == 1] num:n | ??[=tag == 2] text:C/a )}
+  , tpl_tagged_value=   t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}
   , tpl_typed_values=   t{&val ::= int:("I" n:C) | str:("S" s:C/a) ; &val*}
   );
 ? unpack(tpl_gif_head, b"GIF89a\x{10}\x{00}")
@@ -589,17 +638,22 @@ may span lines and hold comments, `\\` as in rud1 code (Perl's `#` with a blank 
 ```text
 ? my
   ( PNG=
-      b"\x{89}PNG\x{0d}\x{0a}\x{1a}\x{0a}\x{00}\x{00}\x{00}\x{0d}IHDR\x{00}\x{00}\x{00}"
-    ~ b"\x{02}\x{00}\x{00}\x{00}\x{01}\x{08}\x{00}\x{00}\x{00}\x{00}\x{d1}I V\x{00}\x{00}"
-    ~ b"\x{00}\x{10}tEXtTitle\x{00}two pixelsD!.'\x{00}\x{00}\x{00}\x{0b}IDATx\x{9c}c`\x{f8}"
-    ~ b"\x{0f}\x{00}\x{01}\x{02}\x{01}\x{00}B\x{be}\x{bc}h\x{00}\x{00}\x{00}\x{00}IEND\x{ae}"
-    ~ b"B`\x{82}"
-  , tpl_png= t{ "\x{89}PNG\r\n\x{1a}\n"                            \\ the signature
-                =len:N "IHDR"
-                ihdr:([=len] width:N height:N depth:C color:C x*)  \\ a group of len bytes
-                crc:N
-                chunks:(=len:N type:a4 data:a[=len] crc:N)*
-              }
+      b"\x{89}PNG\x{0d}\x{0a}\x{1a}\x{0a}"
+    ~ b"\x{00}\x{00}\x{00}\x{0d}IHDR"
+    ~ b"\x{00}\x{00}\x{00}\x{02}\x{00}\x{00}\x{00}\x{01}"
+    ~ b"\x{08}\x{00}\x{00}\x{00}\x{00}\x{d1}I V"
+    ~ b"\x{00}\x{00}\x{00}\x{10}tEXtTitle\x{00}two pixelsD!.'"
+    ~ b"\x{00}\x{00}\x{00}\x{0b}IDATx\x{9c}c`\x{f8}\x{0f}\x{00}\x{01}"
+    ~ b"\x{02}\x{01}\x{00}B\x{be}\x{bc}h"
+    ~ b"\x{00}\x{00}\x{00}\x{00}IEND\x{ae}B`\x{82}"
+  , tpl_png=
+      t{ "\x{89}PNG\r\n\x{1a}\n"   \\ the signature
+         =len:N "IHDR"
+         \\ a group of len bytes
+         ihdr:([=len] width:N height:N depth:C color:C x*)
+         crc:N
+         chunks:(=len:N type:a4 data:a[=len] crc:N)*
+       }
   , r= unpack(tpl_png, PNG)
   );
 ? [r.ihdr.width, r.ihdr.height, r.ihdr.depth]
@@ -627,11 +681,14 @@ The bytes are `hello hello hello` and a line feed, 18 bytes, compressed with pyt
 ```text
 ? my
   ( GZ=
-      b"\x{1f}\x{8b}\x{08}\x{08}\x{01}\x{00}\x{00}\x{00}\x{02}\x{ff}hi.txt\x{00}\x{cb}H"
-    ~ b"\x{cd}\x{c9}\x{c9}W\x{c8}@\x{90}\x{5c}\x{00};|\x{8a}\x{df}\x{12}\x{00}\x{00}\x{00}"
+      b"\x{1f}\x{8b}\x{08}\x{08}\x{01}\x{00}\x{00}\x{00}\x{02}\x{ff}"
+    ~ b"hi.txt\x{00}"
+    ~ b"\x{cb}H\x{cd}\x{c9}\x{c9}W\x{c8}@\x{90}\x{5c}\x{00}"
+    ~ b";|\x{8a}\x{df}\x{12}\x{00}\x{00}\x{00}"
   , tpl_gzip_member=
       t{ "\x{1f}\x{8b}" method:C
-         text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1 =rsv:b3 ??[=rsv == 0]
+         text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1
+         =rsv:b3 ??[=rsv == 0]
          mtime:V xfl:C os:C
          extra:(v/a)[=fextra]
          name:(a* "\x{0}")[=fname]
@@ -682,7 +739,7 @@ Every template above, by name, with what it reads.
 | `tpl_riff_head` | `t{magic:a4 size:V}`<br>Reads four bytes of text (the magic), then a size (32 bits, little-endian). |
 | `tpl_signed_8_16_32` | `t{c s l}`<br>Reads three signed numbers, little-endian, of 8, 16 and 32 bits. |
 | `tpl_struct_id_flags` | `t{{id:n flags:C}}`<br>Reads a struct of an id (16 bits) and a flags byte, and gives them by name. |
-| `tpl_tagged_value` | `t{=tag:C ( ??[=tag == 1] num:n \| ??[=tag == 2] text:C/a )}`<br>Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it. |
+| `tpl_tagged_value` | `t{=tag:C (??[=tag == 1] num:n \| ??[=tag == 2] text:C/a)}`<br>Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it. |
 | `tpl_three_bytes_be16s` | `t{C3 n*}`<br>Reads three bytes, then 16-bit numbers up to the end. |
 | `tpl_two_lines_rest` | `t{a["\n"] a["\n"] a*}`<br>Reads two lines, each with its line feed, then the rest. |
 | `tpl_two_pairs_rest` | `t{(n C)2 x*}`<br>Reads two pairs of a 16-bit number and a byte, then skips the rest. |
@@ -840,22 +897,21 @@ my(ways=
 , v -> 1 == v - 2 * (v >> 1)            /* the bit a shift by 1 drops */
 , v -> v != (v >> 1) << 1
 , v -> v != v // 2 * 2
-, v -> 1 == uint1(pack(t{C}, [v]))[0]   /* the first bit of its byte, v below 256 */
+, v -> 1 == uint1(pack(t{C}, [v]))[0]   /* bit 0 of its byte, v < 256 */
 , v -> -1 == (-1)^v                     /* the sign of a power */
 , v -> odd(v)                           /* by recursion, with even */
 , v -> !even(v)
 ]);
 say(#ways);
-say([f(6) | f <- ways]);
-say([f(7) | f <- ways]);
+my(V= [6, 7]);
+say([#[f | f <- ways, f(v)] | v <- V]);
 ```
 
-Output (the number of ways, then each way of 6, False, and of 7, True):
+Output (the number of ways, then how many of them call 6 odd, and how many 7):
 
 ```text
 16
-[False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False]
-[True,True,True,True,True,True,True,True,True,True,True,True,True,True,True,True]
+[0,16]
 ```
 
 ## A bit vector: the sieve
@@ -870,7 +926,10 @@ my
     V= bitclear(bitclear(V, 0), 1);
     for
     ( p <- [2 .. N]
-    , if(and(p * p <= N, bittest(V, p)), for(j <- [2 * p .. N; p], V= bitclear(V, j)))
+    , if
+      ( and(p * p <= N, bittest(V, p))
+      , for(j <- [2 * p .. N; p], V= bitclear(V, j))
+      )
     );
     [j | j <- [0 .. N], bittest(V, j)]
   }
@@ -1000,16 +1059,8 @@ Output:
 my
 ( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
-, hlen(n)=
-  { my.mut(m= n, k= 1);
-    while(1 != m, m= step(m); k+= 1);
-    k
-  }
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-  { my.mut(best= [1, 1]);
-    for(n= 1, N, my(k= hlen(n)); if(k > best[1], best= [n, k]));
-    best
-  }
+    fold((a, b) -> if(b[1] > a[1], b, a), [[n, #hailstone(n)] | n <- [1..N]])
 , h= hailstone(27)
 );
 say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
@@ -1047,7 +1098,7 @@ Its standard input is `rosetta/in/A+B.in`.
 ```text
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int.read(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
+my(numbers(s)= [int.read(w) | w <- str.splitw(s)]);
 say(sum(numbers(stdin._line())));
 ```
 
