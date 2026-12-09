@@ -230,8 +230,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `call(max, [2, 9])` is `9`
 - `ceil(x)` (the core's `._ceil(x)`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
   e.g. `ceil(-1/2)` is `0`
-- `cmp(x)` (the core's `._cmp(x)`): -1, 0 or 1 by the universal order, 0 exactly when a === b (A103)
-  e.g. `cmp(1, "a")` is `-1`
+- `cmp(x)` (the core's `._cmp(x)`): -1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
+  e.g. `cmp(1, 2)` is `-1`
 - `col(x)` (the core's `._col(x)`): the column of v: a list of one-element rows (spec §7)
   e.g. `my(v= [1, 2]); col(v)` is `[[1],[2]]`
 - `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
@@ -273,7 +273,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily (gp's select; ZN)
   e.g. `my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)` is `[2,4]`
 - `set(x)` (the core's `._set(x)`): L sorted by cmp, each element once
-  e.g. `set([2, 1, 2, "a"])` is `set([1,2,"a"])`
+  e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
 - `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order
@@ -448,18 +448,18 @@ $ rud1 -e 'my(x= 1); x+= 1; say(x);'
 1:11 error assignment to immutable 'x'
 ```
 
-Strings join with `~`, never `+`; a str compared with a number is read as a number literal, so one that is no number is an error:
+Strings join with `~`, never `+`; a str and a number are not compared (an order is of comparable items), the read is written, `num.read(s)`:
 
 ```sh
 $ rud1 -e 'say("n = " + 1);'
 1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0a6fe6]
 $ rud1 -e 'say(1 == "1");'
+1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num.read("1")
+$ rud1 -e 'say(1 == num.read("1"));'
 True
-$ rud1 -e 'say("a" < 1);'
-1:5 error '"a" < 1': 'a' is no number: a str compared with a number is read as a number literal
 ```
 
-A number from text is `uint.read(s)` (or `sint.read`, `csv.number`); `int(s)` is the cast, the
+A number from text is `num.read(s)`, `uint.read(s)` (or `sint.read`, `csv.number`); `int(s)` is the cast, the
 codes of the characters:
 
 ```sh
