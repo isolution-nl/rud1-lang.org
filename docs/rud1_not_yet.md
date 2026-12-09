@@ -340,10 +340,10 @@ each with what it prints now:
   calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
   the budget up, and what was written before is lost with it.\
   `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel`
-- `rud1_run -f N` sets the depth, `rud1_run -s N` the steps. The same program with `-f 1000000`:\
+- `-p.fuel=N` sets the depth, only lower (a setting from outside only tightens, 2026-12-09), `-p.steps=N` the steps;
+  a deeper limit is written in the code (proposed: `._defaults.fuel= N`, not built). The same program with `-p.fuel=1000000`:\
   `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)`\
-  `\\ start`\
-  `\\ 20000`
+  `\\ rud1_run: -p.fuel=1000000: a setting from outside only tightens: in force is fuel=100000 …`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps
   the cells and the elements it reached from the first ask on, each element computed once (a memo of the 64 lists used
   most recently, $`2^{22}`$ cells in all), so a loop over the indices is linear, as a walk is; a loop that takes turns

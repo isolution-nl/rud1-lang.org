@@ -259,8 +259,8 @@ item per line.
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
 first argument, `_2` the second) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
-only (`max(apply(f, v))` for a function). A lambda takes the value
-a name has when the lambda is made, and it cannot assign a `mut` of the code around it.
+only (`max(apply(f, v))` for a function). A lambda neither reads
+nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.
 
 ```text
 ? my(v= [3, 1, 2]);
@@ -270,8 +270,8 @@ a name has when the lambda is made, and it cannot assign a `mut` of the code aro
 ? [sum(v), sum(v, _1^2), sum(v, x -> 2 * x), max(v)]
 > [6,14,12,3]
 
-? my.mut(n= 1); my(f= () -> n); n= 2; [f(), n]
-> [1,2]
+? my.mut(n= 1); my(f= (m) -> m + 1); n= 2; [f(n), n]
+> [3,2]
 ```
 
 Functions are pure unless they have an effect (decided, not built): a pure function gives the

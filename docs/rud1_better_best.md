@@ -116,13 +116,13 @@ A name declared with `my(…)` can't be assigned again; `my.mut(…)` makes it c
 Values are immutable unless their type says otherwise: if `w` is a (dynamic or fixed length)
 array, then by default `w[0]= 9` builds a new list and rebinds `w`; in-place change comes
 with the `{mut}` type attribute (decided, with the type pass). A function
-captures the values of the names it uses, not the names.
+reads no `mut` of the code around it (2026-12-09, a compile error naming the fix): the value comes in as an argument.
 
 ```text
 [rud1] my(a= 1); a= 2  \\> 1:11 error assignment to immutable 'a'
 [rud1] my.mut(a= 1); a= 2; a  \\> 2
 [rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \\> [[1,2,3],[9,2,3]]
-[rud1] my.mut(k= 1); my(f(x)= x + k); k= 10; f(1)  \\> 2
+[rud1] my.mut(k= 1); my(f(x, d)= x + d); k= 10; f(1, k)  \\> 11
 ```
 
 Status: built.
@@ -262,13 +262,13 @@ type may allow more. Status: built.
 `==` promotes numbers as arithmetic does and ignores the names of a list's fields. `===`
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an `error` under `==` and plainly not identical under `===`; a
-`str` with a number is read as a number literal first (numification, 2026-12-03: "A str compared with a
-str is (by default) a text comparison."; "`< 0` sets numerical context"), so `"1" == 1` holds.
+`str` and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
+comparable items): `"1" == 1` is a compile error naming the read, `num.read("1") == 1`.
 
 ```text
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
-[rud1] "1" == 1  \\> True
+[rud1] num.read("1") == 1  \\> True
 [rud1] "1" === 1  \\> False
 ```
 

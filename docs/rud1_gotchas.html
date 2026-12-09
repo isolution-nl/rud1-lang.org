@@ -667,5 +667,19 @@ gives <code>[1, 4, 13]</code>, the user's run of gp). In rud1 a <code>\</code> a
 (A94.8), so <code>v\2</code> is the compile error <code class="long">'\' after a value is the transpose; the quotient is '//': a // b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
 quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 </ol>
+<h2 id="the-language-order-captures-and-conditions">The language: order, captures and conditions</h2>
+<ol start="69">
+<li><strong>A str that holds a number is no number.</strong> An order is of comparable items, and an operator never
+converts (2026-12-09): <code>my(s= "8"); s &lt; 9</code> is the compile error <code class="long">'s &lt; 9': a str and a uint are not compared: an operator never converts; write the read, num.read(s) &lt; 9</code>, and <code>sort</code>, <code>min</code>, <code>max</code>, <code>cmp</code> and
+<code>set</code> refuse a <code>str</code> among numbers the same way. The read is written: <code>my(s= "8"); num.read(s) &lt; 9</code> is <code>True</code>.
+A line read from input ends in its line end, which is no part of a number: <code class="long">num.read(stdin._line()._chomp())</code>.</li>
+<li><strong>A function reads no <code>mut</code> around it.</strong> It would hold the value the name has where the function
+is written, never a later one, so <code class="long">my.mut(c= 0); my(f()= c); c= 2; f()</code> is the compile error <code class="long">a function reads the mut 'c' of an enclosing block: … pass it as an argument</code> (2026-12-09); the value comes in as an argument, <code class="long">my.mut(c= 0); my(f(k)= k); c= 2; f(c)</code> is 2.
+A block written in place (<code>if</code>, <code>while</code>, <code>until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs
+where it is written and reads it as it is then.</li>
+<li><strong>A condition takes any value, by default.</strong> <code>lax_bool</code> is in force (2026-12-09): <code>[!5, !0, if("", 1, 2)]</code> is
+<code>[False,True,2]</code>, <code>0</code>, <code>""</code> and <code>[]</code> false, the rest true. <code>-p.bool.lax=1</code> blocks it, and a
+condition takes a <code>bool</code> only (decision 521): the same code is then <code class="long">a condition takes a bool, not a uint: write True</code>.</li>
+</ol>
 </body>
 </html>

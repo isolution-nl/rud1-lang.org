@@ -512,11 +512,13 @@ the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of
 <a id="cmp"></a>
 ### `cmp(a, b)` (lists)
 
--1, 0 or 1 by the universal order, 0 exactly when a === b (A103)
+-1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
 
 ```
-? cmp(1, "a")
+? cmp(1, 2)
 > -1
+? cmp("b", "a")
+> 1
 ```
 
 <a id="col"></a>
@@ -1133,11 +1135,11 @@ the elements of L for which f holds, lazily (gp's select; ZN)
 <a id="set"></a>
 ### `set(L)` (lists)
 
-L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103)
+L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103); its elements comparable (AKP)
 
 ```
-? set([2, 1, 2, "a"])
-> set([1,2,"a"])
+? set([2, 1, 2])
+> set([1,2])
 ```
 
 Calls: [`__CORE__.seq`](#__CORE__.seq)

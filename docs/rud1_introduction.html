@@ -456,13 +456,13 @@ item per line.</p>
 <p>A function that takes a function is called with a lambda, with a placeholder (<code>_1</code> is the
 first argument, <code>_2</code> the second) or with an operator's name (<code>_+_</code>, <code>_*_</code>). The startup
 functions <code>fold</code>, <code>prod</code>, <code>scan</code> and <code>sum</code> work so; <code>max</code> and <code>min</code> take the elements
-only (<code>max(apply(f, v))</code> for a function). A lambda takes the value
-a name has when the lambda is made, and it cannot assign a <code>mut</code> of the code around it.</p>
+only (<code>max(apply(f, v))</code> for a function). A lambda neither reads
+nor assigns a <code>mut</code> of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [3, 1, 2]);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fold(_*_, v), fold((a, b) -&gt; a + b, v), scan(_+_, v)]</code></td><td class="r"><code>[6,6,[3,4,6]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sum(v), sum(v, _1^2), sum(v, x -&gt; 2 * x), max(v)]</code></td><td class="r"><code>[6,14,12,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 1); my(f= () -&gt; n); n= 2; [f(), n]</code></td><td class="r"><code>[1,2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 1); my(f= (m) -&gt; m + 1); n= 2; [f(n), n]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
 <p>Functions are pure unless they have an effect (decided, not built): a pure function gives the
 same result for the same arguments, and cannot call an <code>impure</code> one; reading the clock or

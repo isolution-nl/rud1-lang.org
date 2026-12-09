@@ -834,9 +834,12 @@ it is; of a list each element (gp's centerlift; AHP)</p>
 </table></div>
 <p><a id="cmp"></a></p>
 <h3 id="cmpa-b-lists"><code>cmp(a, b)</code> (lists)</h3>
-<p>-1, 0 or 1 by the universal order, 0 exactly when a === b (A103)</p>
+<p>-1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0
+exactly when a === b (A103); two kinds, or two numbers not told apart,
+are an error</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>cmp(1, &quot;a&quot;)</code></td><td class="r"><code>-1</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>cmp(1, 2)</code></td><td class="r"><code>-1</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>cmp(&quot;b&quot;, &quot;a&quot;)</code></td><td class="r"><code>1</code></td></tr>
 </table></div>
 <p><a id="col"></a></p>
 <h3 id="colv-lists"><code>col(v)</code> (lists)</h3>
@@ -1364,9 +1367,9 @@ one per element of L</p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
-the widest kind of === ones (A103)</p>
+the widest kind of === ones (A103); its elements comparable (AKP)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([2, 1, 2, &quot;a&quot;])</code></td><td class="r"><code>set([1,2,&quot;a&quot;])</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([2, 1, 2])</code></td><td class="r"><code>set([1,2])</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
 <p><a id="shift"></a></p>

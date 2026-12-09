@@ -556,12 +556,12 @@ rustfmt do for theirs.</p>
 Values are immutable unless their type says otherwise: if <code>w</code> is a (dynamic or fixed length)
 array, then by default <code>w[0]= 9</code> builds a new list and rebinds <code>w</code>; in-place change comes
 with the <code>{mut}</code> type attribute (decided, with the type pass). A function
-captures the values of the names it uses, not the names.</p>
+reads no <code>mut</code> of the code around it (2026-12-09, a compile error naming the fix): the value comes in as an argument.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); a= 2</code></td><td class="r"><code>1:11 error assignment to immutable &#39;a&#39;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(a= 1); a= 2; a</code></td><td class="r"><code>2</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]</code></td><td class="r"><code>[[1,2,3],[9,2,3]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 1); my(f(x)= x + k); k= 10; f(1)</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 1); my(f(x, d)= x + d); k= 10; f(1, k)</code></td><td class="r"><code>11</code></td></tr>
 </table></div>
 <p>Status: built.</p>
 <h2 id="4-static-checks-before-the-program-runs">4. Static checks before the program runs</h2>
@@ -667,12 +667,12 @@ type may allow more. Status: built.</p>
 <p><code>==</code> promotes numbers as arithmetic does and ignores the names of a list's fields. <code>===</code>
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>; a
-<code>str</code> with a number is read as a number literal first (numification, 2026-12-03: "A str compared with a
-str is (by default) a text comparison."; "<code>&lt; 0</code> sets numerical context"), so <code>"1" == 1</code> holds.</p>
+<code>str</code> and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
+comparable items): <code>"1" == 1</code> is a compile error naming the read, <code>num.read("1") == 1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]</code></td><td class="r"><code>[True,True,True,True]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; == 1</code></td><td class="r"><code>True</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>num.read(&quot;1&quot;) == 1</code></td><td class="r"><code>True</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; === 1</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and

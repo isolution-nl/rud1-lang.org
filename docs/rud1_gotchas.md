@@ -395,3 +395,17 @@ manual's.
     gives `[1, 4, 13]`, the user's run of gp). In rud1 a `\` after a value is the transpose
     (A94.8), so `v\2` is the compile error `'\' after a value is the transpose; the quotient is '//': a // b`; but `v\-2` and `v\+2` compile, as `v` transposed minus 2: no
     quotient. The quotient is `//`: `[3,9,27] // 2`.
+
+## The language: order, captures and conditions
+
+69. **A str that holds a number is no number.** An order is of comparable items, and an operator never
+    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num.read(s) < 9`, and `sort`, `min`, `max`, `cmp` and
+    `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num.read(s) < 9` is `True`.
+    A line read from input ends in its line end, which is no part of a number: `num.read(stdin._line()._chomp())`.
+70. **A function reads no `mut` around it.** It would hold the value the name has where the function
+    is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
+    A block written in place (`if`, `while`, `until`, `for`, `._defer`, a comprehension) runs
+    where it is written and reads it as it is then.
+71. **A condition takes any value, by default.** `lax_bool` is in force (2026-12-09): `[!5, !0, if("", 1, 2)]` is
+    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool.lax=1` blocks it, and a
+    condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.
