@@ -553,7 +553,7 @@ Output:
 ```text
 6
 we exited <error("no such item: milk [E04cd7e]")> at 030.rud:2:37
-  in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)
+  in (price at 030.rud:3:53, total at 030.rud:6:5)
 ```
 
 The exit status of that run is 1. `exit(n)` ends the program at once with status `n` (0 to
