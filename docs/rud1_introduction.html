@@ -601,8 +601,8 @@ as it is shown. Both give their last argument as their value.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(total= 3, parts= [1, 1/2, &quot;x&quot;]);
 print(&quot;total: &quot;);
-say(total, &quot; items, &quot;, parts);
-say(&quot;half: &quot;, total / 2, &quot;, as a float: &quot;, total / 2.0);</code></td><td class="r"></td></tr>
+sayf(&quot;%s items, %s&quot;, total, parts);
+sayf(&quot;half: %s, as a float: %s&quot;, total / 2, total / 2.0);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
 <pre class="text"><code>total: 3 items, [1,0.5,&quot;x&quot;]

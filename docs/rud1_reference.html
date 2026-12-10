@@ -433,9 +433,13 @@ u8, u16, u32, u64, u128 (queue 177)</li>
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
 <code>._stdin._line()</code> (one item, AJD), and
 <code>._stdout._flush()</code>, <code>._stdout._buffer(m)</code>; this
-module gives the bare spellings, each another way of writing its method.
-Inside a DEBUG block <code>say</code> and <code>print</code> are the
-debug handle's (A76.2).</p>
+module gives the bare spellings, each another way of writing its method;
+<code>sayf</code> and <code>printf</code> too, for
+<code>._stdout._sayf(f, …)</code> and
+<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
+our bare say exists, our bare sayf should always also exist."). Inside a
+DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
+<code>printf</code> are the debug handle's (A76.2).</p>
 <p>A leading <code>._</code> names the language's own (2026-11-26):
 <code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
 <code>._now</code>, …, and the core's and this module's top names,
@@ -454,6 +458,8 @@ bind one of the names itself:
 <ul>
 <li>say(a, b) → ._stdout._say(a, b)</li>
 <li>print(a, b) → ._stdout._print(a, b)</li>
+<li>sayf(f, a) → ._stdout._sayf(f, a)</li>
+<li>printf(f, a) → ._stdout._printf(f, a)</li>
 <li>write(s) → ._stdout._write(s)</li>
 <li>read() → ._stdin._read()</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
@@ -1165,13 +1171,15 @@ lax_ modules.")</p>
 <p>With use("lax_bool") in a scope, a condition there (of if, while, !,
 and, or, a guard) takes a value of any type by that type's bool_r_w:
 False for the type's zero or empty (0, "", [], an empty record, set or
-bytes value), True for everything else ("0", [0], [[]] are True).
-Without it a condition takes a bool only (decision 521). The normalized
-code shows each such condition as its comparison (n != 0, s != "", #L !=
-0), or as lax_bool.bool_r_w(x) where the type is not seen in the
-code.</p>
+bytes value), True for everything else ("0", [0], [[]] are True). It is
+in force by default (AKQ); under -p.condition=strict or after
+no("lax_bool") a condition takes a bool only (decision 521, ALD). The
+normalized code shows each such condition as its comparison (n != 0, #L
+!= 0), or as lax_bool.bool_r_w(x) where the type is not seen in the
+code; a text or bytes literal as written. A literal condition is fixed
+when compiled, the compile error "this branch never runs" (ALU).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); if(1, &quot;y&quot;, &quot;n&quot;)</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); my(L= [0]); if(L, &quot;y&quot;, &quot;n&quot;)</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
 <p><a id="lcm"></a></p>
 <h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
@@ -1613,9 +1621,9 @@ href="#__CORE__.children_end"><code>__CORE__.children_end</code></a></p>
 id="__core__decimalsty-x-v-d"><code>__CORE__.decimals(ty, x, v, d)</code></h3>
 <p>v, of a type with the presentation %.dd: any value, the places are
 writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy,
-and any rounding must be explicit."); of %.*d (d -1) one with a decimal
-form (item 195); of a list each element</p>
-<p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a></p>
+and any rounding must be explicit."); of %.*d (d -1) the same, any exact
+value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite
+decimal only); of a list each element</p>
 <p><a id="__CORE__.elements"></a></p>
 <h3 id="__core__elementsv"><code>__CORE__.elements(v)</code></h3>
 <p>the arguments, or the elements of a single list, str or bytes

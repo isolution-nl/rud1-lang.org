@@ -82,6 +82,10 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(r= say("a", "b")); r` is `"b"`
 - `print(a, b)` (the core's `._stdout._print(a, b)`): writes its arguments' texts to standard output, no line end; its value is its last argument
   e.g. `my(r= print("a", "b")); r` is `"b"`
+- `sayf(f, a)` (the core's `._stdout._sayf(f, a)`): writes the format f with the values in its places (%s their texts) and a line end to standard output; its value is the text without the line end
+  e.g. `my(r= sayf("%s-%s", 1, 2)); r` is `"1-2"`
+- `printf(f, a)` (the core's `._stdout._printf(f, a)`): writes the format f with the values in its places to standard output, no line end; its value is that text
+  e.g. `my(r= printf("%s-%s", 1, 2)); r` is `"1-2"`
 - `write(s)` (the core's `._stdout._write(s)`): writes the str s as it is to standard output; its value is the count of bytes
   e.g. `write("no line end")` is `11`
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str

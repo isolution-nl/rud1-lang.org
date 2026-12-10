@@ -79,7 +79,7 @@ A generator without a name gives its element as `_1`.
 [rud1] [str(42) ~ "!", sint.read("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
 [rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
-[rud1] say("x = ", 5);  \\> x = 5
+[rud1] sayf("x = %s", 5);  \\> x = 5
 ```
 
 **Formatting.** `str._printf(format, …)` makes a `str` by a C format, exactly; `say` writes
@@ -403,7 +403,7 @@ defined at the end of input; `str.chomp` takes the line feed off. Run as `rud1 F
 ```text
 [rud1]
 my(name= str.chomp(stdin._line()));
-say("Hello, ", name, ".");
+sayf("Hello, %s.", name);
 ```
 
 Input:

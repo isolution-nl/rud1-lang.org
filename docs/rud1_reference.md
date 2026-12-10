@@ -115,7 +115,7 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 
 the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method. Inside a DEBUG block `say` and `print` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), and `._stdout._flush()`, `._stdout._buffer(m)`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the user: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
@@ -125,6 +125,8 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 
 - say(a, b) → .\_stdout.\_say(a, b)
 - print(a, b) → .\_stdout.\_print(a, b)
+- sayf(f, a) → .\_stdout.\_sayf(f, a)
+- printf(f, a) → .\_stdout.\_printf(f, a)
 - write(s) → .\_stdout.\_write(s)
 - read() → .\_stdin.\_read()
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
@@ -887,10 +889,10 @@ Calls: [`__CORE__.fold`](#__CORE__.fold)
 
 conditions that take any value (the user: "We can suply some cast\_ or lax\_ modules.")
 
-With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). Without it a condition takes a bool only (decision 521). The normalized code shows each such condition as its comparison (n != 0, s != "", \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code.
+With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU).
 
 ```
-? use("lax_bool"); if(1, "y", "n")
+? use("lax_bool"); my(L= [0]); if(L, "y", "n")
 > "y"
 ```
 
@@ -1389,9 +1391,7 @@ a DEBUG line (A17)
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)`
 
-v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %.\*d (d -1) one with a decimal form (item 195); of a list each element
-
-Calls: [`__CORE__.slot`](#__CORE__.slot)
+v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %.\*d (d -1) the same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite decimal only); of a list each element
 
 <a id="__CORE__.elements"></a>
 ### `__CORE__.elements(v)`

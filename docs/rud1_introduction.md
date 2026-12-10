@@ -487,8 +487,8 @@ as it is shown. Both give their last argument as their value.
 [rud1]
 my(total= 3, parts= [1, 1/2, "x"]);
 print("total: ");
-say(total, " items, ", parts);
-say("half: ", total / 2, ", as a float: ", total / 2.0);
+sayf("%s items, %s", total, parts);
+sayf("half: %s, as a float: %s", total / 2, total / 2.0);
 ```
 
 Output:

@@ -319,9 +319,13 @@ the bare I/O on the standard handles (A105)</h2>
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
 <code>._stdin._line()</code> (one item, AJD), and
 <code>._stdout._flush()</code>, <code>._stdout._buffer(m)</code>; this
-module gives the bare spellings, each another way of writing its method.
-Inside a DEBUG block <code>say</code> and <code>print</code> are the
-debug handle's (A76.2).</p>
+module gives the bare spellings, each another way of writing its method;
+<code>sayf</code> and <code>printf</code> too, for
+<code>._stdout._sayf(f, …)</code> and
+<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
+our bare say exists, our bare sayf should always also exist."). Inside a
+DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
+<code>printf</code> are the debug handle's (A76.2).</p>
 <p>A leading <code>._</code> names the language's own (2026-11-26):
 <code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
 <code>._now</code>, …, and the core's and this module's top names,
@@ -338,7 +342,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table>
-<colgroup><col style="width:27.9%"><col style="width:72.1%"></colgroup>
+<colgroup><col style="width:30.4%"><col style="width:69.6%"></colgroup>
 
 <thead>
 <tr>
@@ -354,6 +358,14 @@ bind one of the names itself:
 <tr>
 <td><code>print(a, b)</code></td>
 <td><code>._stdout._print(a, b)</code></td>
+</tr>
+<tr>
+<td><code>sayf(f, a)</code></td>
+<td><code>._stdout._sayf(f, a)</code></td>
+</tr>
+<tr>
+<td><code>printf(f, a)</code></td>
+<td><code>._stdout._printf(f, a)</code></td>
 </tr>
 <tr>
 <td><code>write(s)</code></td>

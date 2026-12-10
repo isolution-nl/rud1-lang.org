@@ -252,7 +252,7 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str(42) ~ &quot;!&quot;, sint.read(&quot;42&quot;) + 1]</code></td><td class="r"><code>[&quot;42!&quot;,43]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.split(&quot;a,b,c&quot;, &quot;,&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)</code></td><td class="r"><code>&quot;a-b-c&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;x = &quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;x = %s&quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
 </table></div>
 <p><strong>Formatting.</strong> <code>str._printf(format, …)</code> makes a <code>str</code> by a C format, exactly; <code>say</code> writes
 it with a line end.</p>
@@ -490,7 +490,7 @@ d1</code></pre>
 defined at the end of input; <code>str.chomp</code> takes the line feed off. Run as <code>rud1 FILE &lt; input</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(stdin._line()));
-say(&quot;Hello, &quot;, name, &quot;.&quot;);</code></td><td class="r"></td></tr>
+sayf(&quot;Hello, %s.&quot;, name);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Input:</p>
 <pre class="text"><code>Ada</code></pre>

@@ -55,7 +55,7 @@ backslash form exists only inside a quote or a set.
     hex. Write `||` where one variant is meant to win (`&hex || &dec` reads `15` as
     `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler, and only the code asks for it
     (2026-12-01): `template(t{…}, ranking: 2)` takes the `|`. From outside a setting
-    only goes down: `rud1_template -p.ranking=2` is an error that names that form, and a
+    only goes toward strict: `-p.ranking=lax` is an error that names that form, `-p.ranking=strict` binds the code (`template(t, ranking: 2)` then a compile error), and a
     template's header can't ask for it ("policy.ranking comes from outside a template").
 2.  **`|` takes the longest variant; Perl's takes the first listed.** `"foo" | "foot"` on
     `foot` reads `foot`: `unpack(t{"foo" | "foot"}, b"foot")` is `[b"foot"]`. Perl's
@@ -73,7 +73,7 @@ backslash form exists only inside a quote or a set.
     (`%[^\(\)]`) or stands in an inner bracket (`%[^[()]]`), and the normalized form writes
     the backslash: `%[^\,]`, not `%[^,]`. The setting is `policy.punctuation.bare`: a
     template asks for lax with the header `(*policy.punctuation.bare: 2)` at its top,
-    `rud1_template -p.punctuation.bare=N` gives the value from outside (only down: 0 or 1), and a `t{…}` in a
+    `-p.punctuation.bare=S` gives the value from outside (only toward strict: `dflt` or `strict`; ALM, 2026-12-09; `strict` binds the code, so a header asking `lax` is then a compile error), and a `t{…}` in a
     program is strict unless its header asks.
 7.  **`(?i: … )` does not reach into a pattern used inside it.** `(?i: &kw)` with
     `&kw ::= "select" ;` refuses `SELECT`; the definition carries its own group:
@@ -335,9 +335,9 @@ backslash form exists only inside a quote or a set.
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
-    `my.mut(a= 1); { defer(say("defer ", a)); a= 2; say("body ", a) };` writes `body 2`, then
+    `my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };` writes `body 2`, then
     `defer 2` (ACO, the user 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
-    is read at the exit: `defer({ say("defer ", a) })` writes `defer 2`. So `exit_status()`
+    is read at the exit: `defer({ sayf("defer %s", a) })` writes `defer 2`. So `exit_status()`
     belongs in a block: `defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
     bytes `:`, `a`, `l`, `p`, `h`: its normalized form is `%[\: alpha\:]`,
@@ -406,6 +406,6 @@ manual's.
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `until`, `for`, `._defer`, a comprehension) runs
     where it is written and reads it as it is then.
-71. **A condition takes any value, by default.** `lax_bool` is in force (2026-12-09): `[!5, !0, if("", 1, 2)]` is
-    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool.lax=1` blocks it, and a
+71. **A condition takes any value, by default.** `lax_bool` is in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
+    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.condition=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("lax_bool")` refused; in the code `no("lax_bool")` asks it to the block's end), and a
     condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.

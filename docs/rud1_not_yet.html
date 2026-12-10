@@ -533,7 +533,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 §8.1 of the spec gives rules for <code>inf</code>; its §11 lists the <code>inf</code> algebra as open.</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:16.6%"><col style="width:6.3%"><col style="width:45.4%"><col style="width:26.9%"><col style="width:4.8%"></colgroup>
+<colgroup><col style="width:16.3%"><col style="width:6.2%"><col style="width:46.2%"><col style="width:26.5%"><col style="width:4.7%"></colgroup>
 
 <thead>
 <tr>
@@ -590,9 +590,9 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>printf("%d\n", 42)</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:1 error undeclared 'printf'</code> (also <code>sayf</code>)</td>
+<td style="text-align: left;"><code>42</code> (built 2026-12-09, ALS: bare <code>printf</code> and <code>sayf</code> wherever bare <code>print</code> and <code>say</code> are)</td>
 <td style="text-align: left;"><code>say(42); \\ 42</code></td>
-<td style="text-align: left;">later</td>
+<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str.pretty([1, 2])</code></td>
@@ -813,7 +813,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
 <code>say</code>, …) is the only module, and it is always there.</p>
 <div class="tw"><table>
-<colgroup><col style="width:15.8%"><col style="width:9.1%"><col style="width:51.6%"><col style="width:17.0%"><col style="width:6.5%"></colgroup>
+<colgroup><col style="width:15.8%"><col style="width:9.1%"><col style="width:51.4%"><col style="width:17.3%"><col style="width:6.4%"></colgroup>
 
 <thead>
 <tr>
@@ -857,7 +857,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>CORE.exit_status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code class="long">{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code class="long">{ defer({ sayf("status %s", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 <td style="text-align: left;">in</td>
 </tr>
 <tr>
@@ -1037,7 +1037,7 @@ destructuring assignment is a compile error (spec §2):<br />
 <code class="long">[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>
 <p>Repaired in generation 32: <code>defer</code> evaluates the strict arguments of its call when the
 <code>defer</code> is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a <code>mut</code> is read when the defer runs.<br />
-<code class="long">[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0</code><br />
+<code class="long">[rud1] my(f(x)= sayf("f %s", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0</code><br />
 <code>\\ body</code><br />
 <code>\\ f 2</code><br />
 <code>\\ 0</code></p>
@@ -1081,7 +1081,7 @@ calls take no depth; a recursion that is not a tail call does, and about 15000 l
 the budget up, and what was written before is lost with it.<br />
 <code class="long">[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel</code></li>
 <li><code>-p.fuel=N</code> sets the depth, only lower (a setting from outside only tightens, 2026-12-09), <code>-p.steps=N</code> the steps;
-a deeper limit is written in the code (proposed: <code>._defaults.fuel= N</code>, not built). The same program with <code>-p.fuel=1000000</code>:<br />
+a deeper limit is written in the code, <code>._defaults.fuel= N</code>, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with <code>-p.fuel=1000000</code>:<br />
 <code class="long">[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)</code><br />
 <code class="long">\\ rud1_run: -p.fuel=1000000: a setting from outside only tightens: in force is fuel=100000 …</code></li>
 <li>Indexing a list is linear in the index. A list made by a range or a comprehension keeps

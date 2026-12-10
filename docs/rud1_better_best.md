@@ -465,8 +465,8 @@ A deferred function is called with the block's result, however the block ended; 
 `exit` it gets `undef`.
 
 ```text
-[rud1] my(log(r)= say("result ", r)); { defer(log); 5 }  \\> result 5, then 5
-[rud1] { defer((r) -> say("got ", is_defined(r))); exit(3) }  \\> got 0
+[rud1] my(log(r)= sayf("result %s", r)); { defer(log); 5 }  \\> result 5, then 5
+[rud1] { defer((r) -> sayf("got %s", is_defined(r))); exit(3) }  \\> got False
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are

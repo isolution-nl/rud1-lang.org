@@ -123,7 +123,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — | in |
 | `str.to_graphemes("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `str.to_characters("x") \\ ["x"]` (the same since YK) | in |
 | `str._printf("%5d", 42)` | decided | `" 42"` (built in stage 3: `format.sprintf`, found without a `use`) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) | in |
-| `printf("%d\n", 42)` | decided | `1:1 error undeclared 'printf'` (also `sayf`) | `say(42); \\ 42` | later |
+| `printf("%d\n", 42)` | decided | `42` (built 2026-12-09, ALS: bare `printf` and `sayf` wherever bare `print` and `say` are) | `say(42); \\ 42` | in |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str._print([1, 2]) \\ "[1,2]"` | in |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` | in |
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` | in |
@@ -212,7 +212,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` | in |
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — | in |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` | in |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ say("status ", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
+| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ sayf("status %s", exit_status()) }); exit(3) } \\ status 3` (exit status 3) | in |
 | `exit.max` | decided | `we exited <error("<function exit>.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — | in |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — | in |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — | in |
@@ -296,7 +296,7 @@ destructuring assignment is a compile error (spec §2):\
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
 `defer` is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a `mut` is read when the defer runs.\
-`[rud1] my(f(x)= say("f ", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0`\
+`[rud1] my(f(x)= sayf("f %s", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 2`\
 `\\ 0`
@@ -341,7 +341,7 @@ each with what it prints now:
   the budget up, and what was written before is lost with it.\
   `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel`
 - `-p.fuel=N` sets the depth, only lower (a setting from outside only tightens, 2026-12-09), `-p.steps=N` the steps;
-  a deeper limit is written in the code (proposed: `._defaults.fuel= N`, not built). The same program with `-p.fuel=1000000`:\
+  a deeper limit is written in the code, `._defaults.fuel= N`, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with `-p.fuel=1000000`:\
   `[rud1] say("start"); my(f(n)= if(0 == n, 0, 1 + ._self(n - 1))); f(20000)`\
   `\\ rud1_run: -p.fuel=1000000: a setting from outside only tightens: in force is fuel=100000 …`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps
