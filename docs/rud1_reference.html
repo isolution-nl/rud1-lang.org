@@ -244,15 +244,20 @@ href="#currency_text"><code>currency_text</code></a></li>
 <a href="#format.fmt_conv"><code>format.fmt_conv</code></a>, <a
 href="#format.fmt_count"><code>format.fmt_count</code></a>, <a
 href="#format.fmt_digits"><code>format.fmt_digits</code></a>, <a
+href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
 href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
 href="#format.fmt_exp10"><code>format.fmt_exp10</code></a>, <a
 href="#format.fmt_frac"><code>format.fmt_frac</code></a>, <a
+href="#format.fmt_fraction"><code>format.fmt_fraction</code></a>, <a
 href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>, <a
+href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_none_of"><code>format.fmt_none_of</code></a>, <a
 href="#format.fmt_percent"><code>format.fmt_percent</code></a>, <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
 href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
 href="#format.fmt_prefix"><code>format.fmt_prefix</code></a>, <a
+href="#format.fmt_rational"><code>format.fmt_rational</code></a>, <a
+href="#format.fmt_repeating"><code>format.fmt_repeating</code></a>, <a
 href="#format.fmt_round"><code>format.fmt_round</code></a>, <a
 href="#format.fmt_signed"><code>format.fmt_signed</code></a>, <a
 href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
@@ -811,8 +816,8 @@ currencies never mix (A05): ccy_EUR(1) + ccy_USD(1) is an error; a
 program converts by the number and its own rate, ccy_EUR(srat(x) *
 rate). The table below is written as a generator from SIX's list-one.xml
 (ISO 4217, the current codes) would write it: one line a currency, its
-alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as
-%.*d). The generator and its check per release come later. ? use("ccy");
+alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s).
+The generator and its check per release come later. ? use("ccy");
 [ccy_EUR.read("12.34"), str(ccy_JPY(1500)), ccy_EUR.code,
 ccy_EUR.numeric, ccy_KWD.decimals] &gt; [12.34,"1500","EUR",978,3] ?
 use("ccy"); str(ccy_XTS.read("0.125") + ccy_XTS(1)) &gt; "1.125"</p>
@@ -1028,8 +1033,10 @@ error that names it ("not yet").</p>
 <h3 id="formatfmt_convcv-format"><code>format.fmt_conv(cv)</code>
 (format)</h3>
 <p>[the template's text, the value as the tree takes it]</p>
-<p>Calls: <a href="#format.fmt_plain"><code>format.fmt_plain</code></a>,
-<a href="#format.fmt_signed"><code>format.fmt_signed</code></a>, <a
+<p>Calls: <a href="#format.fmt_mark"><code>format.fmt_mark</code></a>,
+<a href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
+href="#format.fmt_signed"><code>format.fmt_signed</code></a>, <a
+href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
 href="#format.fmt_vector"><code>format.fmt_vector</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="format.fmt_count"></a></p>
@@ -1041,6 +1048,11 @@ id="formatfmt_countcode-n-format"><code>format.fmt_count(code, n)</code>
 <h3 id="formatfmt_digitsc-format"><code>format.fmt_digits(c)</code>
 (format)</h3>
 <p>the code of an unsigned conversion, or undef</p>
+<p><a id="format.fmt_digits_of"></a></p>
+<h3
+id="formatfmt_digits_ofn-j-format"><code>format.fmt_digits_of(n, j)</code>
+(format)</h3>
+<p>the whole number n &gt;= 0 in j digits, zeros before it</p>
 <p><a id="format.fmt_exact"></a></p>
 <h3 id="formatfmt_exactx-format"><code>format.fmt_exact(x)</code>
 (format)</h3>
@@ -1057,12 +1069,24 @@ id="formatfmt_fracm-k-keep-format"><code>format.fmt_frac(m, k, keep)</code>
 (format)</h3>
 <p>%g's fraction: m in k digits, its zeros at the end gone unless
 keep</p>
+<p><a id="format.fmt_fraction"></a></p>
+<h3 id="formatfmt_fractionx-format"><code>format.fmt_fraction(x)</code>
+(format)</h3>
+<p>%#/s, the fraction form of a rational (ALA): numerator / denominator,
+a whole</p>
+<p>number as its digits ? [str._printf("%#/s", 0.25),
+str._printf("%#/s", -1/7), str._printf("%#/s", 5)] &gt;
+["1/4","-1/7","5"]</p>
 <p><a id="format.fmt_is_number"></a></p>
 <h3
 id="formatfmt_is_numberx-format"><code>format.fmt_is_number(x)</code>
 (format)</h3>
 <p>until the type pass</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a></p>
+<p><a id="format.fmt_mark"></a></p>
+<h3 id="formatfmt_markcv-format"><code>format.fmt_mark(cv)</code>
+(format)</h3>
+<p>the mark of a form between # and s, "()" or "/" (ALA), or ""</p>
 <p><a id="format.fmt_none_of"></a></p>
 <h3
 id="formatfmt_none_ofcode-format"><code>format.fmt_none_of(code)</code>
@@ -1078,7 +1102,8 @@ id="formatfmt_none_ofcode-format"><code>format.fmt_none_of(code)</code>
 (format)</h3>
 <p>the parts and, for each, how the tree takes its value (none: [])</p>
 <p>Calls: <a href="#format.fmt_conv"><code>format.fmt_conv</code></a>,
-<a href="#format.fmt_percent"><code>format.fmt_percent</code></a></p>
+<a href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
+href="#format.fmt_percent"><code>format.fmt_percent</code></a></p>
 <p><a id="format.fmt_plain"></a></p>
 <h3
 id="formatfmt_plaincv-f-c-prec-left-sharp-format"><code class="long">format.fmt_plain(cv, f, c, prec, left, sharp)</code>
@@ -1087,13 +1112,36 @@ id="formatfmt_plaincv-f-c-prec-left-sharp-format"><code class="long">format.fmt_
 <p>Calls: <a href="#format.fmt_count"><code>format.fmt_count</code></a>,
 <a href="#format.fmt_digits"><code>format.fmt_digits</code></a>, <a
 href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
+href="#format.fmt_fraction"><code>format.fmt_fraction</code></a>, <a
+href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_none_of"><code>format.fmt_none_of</code></a>, <a
 href="#format.fmt_prefix"><code>format.fmt_prefix</code></a>, <a
+href="#format.fmt_repeating"><code>format.fmt_repeating</code></a>, <a
 href="#max"><code>max</code></a></p>
 <p><a id="format.fmt_prefix"></a></p>
 <h3 id="formatfmt_prefixc-format"><code>format.fmt_prefix(c)</code>
 (format)</h3>
 <p>what the # flag puts before a value that is not 0</p>
+<p><a id="format.fmt_rational"></a></p>
+<h3 id="formatfmt_rationalx-format"><code>format.fmt_rational(x)</code>
+(format)</h3>
+<p>whether the number x is rational, by the text the writer gives it
+(digits, a</p>
+<p>sign, a point, a fraction, a power); a real that is none (sqrt(2))
+has a name in it</p>
+<p><a id="format.fmt_repeating"></a></p>
+<h3
+id="formatfmt_repeatingx-format"><code>format.fmt_repeating(x)</code>
+(format)</h3>
+<p>%#()s, the repeating decimal form of a rational (ALA, AHX): the exact
+decimal</p>
+<p>where one exists, else the digits that repeat in parentheses ?
+[str._printf("%#()s", 5/6), str._printf("%#()s", 1/4),
+str._printf("%#()s", -1/7)] &gt; ["0.8(3)","0.25","-0.(142857)"]</p>
+<p>Calls: <a
+href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
+href="#max"><code>max</code></a>, <a
+href="#valuation"><code>valuation</code></a></p>
 <p><a id="format.fmt_round"></a></p>
 <h3 id="formatfmt_roundq-format"><code>format.fmt_round(q)</code>
 (format)</h3>
@@ -1113,6 +1161,8 @@ href="#max"><code>max</code></a></p>
 <h3 id="formatfmt_textcv-format"><code>format.fmt_text(cv)</code>
 (format)</h3>
 <p>the conversion as written, without its size</p>
+<p>Calls: <a
+href="#format.fmt_mark"><code>format.fmt_mark</code></a></p>
 <p><a id="format.fmt_unstar"></a></p>
 <h3 id="formatfmt_unstars-v-format"><code>format.fmt_unstar(s, v)</code>
 (format)</h3>
@@ -1157,6 +1207,7 @@ yet").</p>
 <p>Calls: <a href="#format.fmt_exact"><code>format.fmt_exact</code></a>,
 <a href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>,
 <a href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
+href="#format.fmt_rational"><code>format.fmt_rational</code></a>, <a
 href="#format.fmt_unstar"><code>format.fmt_unstar</code></a></p>
 <p><a id="gcd"></a></p>
 <h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
@@ -1628,9 +1679,9 @@ href="#__CORE__.children_end"><code>__CORE__.children_end</code></a></p>
 id="__core__decimalsty-x-v-d"><code>__CORE__.decimals(ty, x, v, d)</code></h3>
 <p>v, of a type with the presentation %.dd: any value, the places are
 writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy,
-and any rounding must be explicit."); of %.*d (d -1) the same, any exact
-value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite
-decimal only); of a list each element</p>
+and any rounding must be explicit."); of %s (d -1; %.*d before ALA) the
+same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was
+item 195's finite decimal only); of a list each element</p>
 <p><a id="__CORE__.elements"></a></p>
 <h3 id="__core__elementsv"><code>__CORE__.elements(v)</code></h3>
 <p>the arguments, or the elements of a single list, str or bytes

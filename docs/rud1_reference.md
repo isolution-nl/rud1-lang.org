@@ -17,7 +17,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
-- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
+- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_digits_of`](#format.fmt_digits_of), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_repeating`](#format.fmt_repeating), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **io**: [`print`](#print), [`say`](#say)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
@@ -477,7 +477,7 @@ f with the elements of L as its arguments, f(@L)
 
 currencies of ISO 4217, each a type of decimals of its own (AGM; the user, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
 
-A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %.\*d). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS.read("0.125") + ccy\_XTS(1))   \> "1.125"
+A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR.read("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS.read("0.125") + ccy\_XTS(1))   \> "1.125"
 
 <a id="ccy.codes"></a>
 ### `ccy.codes()` (ccy)
@@ -736,7 +736,7 @@ format(s) is the template of parts that writes what Perl's sprintf(s, ...) write
 
 \[the template's text, the value as the tree takes it\]
 
-Calls: [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_vector`](#format.fmt_vector), [`sum`](#sum)
+Calls: [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`sum`](#sum)
 
 <a id="format.fmt_count"></a>
 ### `format.fmt_count(code, n)` (format)
@@ -747,6 +747,11 @@ code with at least n digits
 ### `format.fmt_digits(c)` (format)
 
 the code of an unsigned conversion, or undef
+
+<a id="format.fmt_digits_of"></a>
+### `format.fmt_digits_of(n, j)` (format)
+
+the whole number n \>= 0 in j digits, zeros before it
 
 <a id="format.fmt_exact"></a>
 ### `format.fmt_exact(x)` (format)
@@ -765,12 +770,24 @@ e with 10\^e \<= a \< 10\^(e + 1), a \> 0
 
 %g's fraction: m in k digits, its zeros at the end gone unless keep
 
+<a id="format.fmt_fraction"></a>
+### `format.fmt_fraction(x)` (format)
+
+%\#/s, the fraction form of a rational (ALA): numerator / denominator, a whole
+
+number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
+
 <a id="format.fmt_is_number"></a>
 ### `format.fmt_is_number(x)` (format)
 
 until the type pass
 
 Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="format.fmt_mark"></a>
+### `format.fmt_mark(cv)` (format)
+
+the mark of a form between \# and s, "()" or "/" (ALA), or ""
 
 <a id="format.fmt_none_of"></a>
 ### `format.fmt_none_of(code)` (format)
@@ -789,19 +806,35 @@ Calls: [`max`](#max)
 
 the parts and, for each, how the tree takes its value (none: \[\])
 
-Calls: [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_percent`](#format.fmt_percent)
+Calls: [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_percent`](#format.fmt_percent)
 
 <a id="format.fmt_plain"></a>
 ### `format.fmt_plain(cv, f, c, prec, left, sharp)` (format)
 
 %s %c %u %x %X %o %b %B: \[text, value\]
 
-Calls: [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`max`](#max)
+Calls: [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_repeating`](#format.fmt_repeating), [`max`](#max)
 
 <a id="format.fmt_prefix"></a>
 ### `format.fmt_prefix(c)` (format)
 
 what the \# flag puts before a value that is not 0
+
+<a id="format.fmt_rational"></a>
+### `format.fmt_rational(x)` (format)
+
+whether the number x is rational, by the text the writer gives it (digits, a
+
+sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a name in it
+
+<a id="format.fmt_repeating"></a>
+### `format.fmt_repeating(x)` (format)
+
+%\#()s, the repeating decimal form of a rational (ALA, AHX): the exact decimal
+
+where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
+
+Calls: [`format.fmt_digits_of`](#format.fmt_digits_of), [`max`](#max), [`valuation`](#valuation)
 
 <a id="format.fmt_round"></a>
 ### `format.fmt_round(q)` (format)
@@ -819,6 +852,8 @@ Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt
 ### `format.fmt_text(cv)` (format)
 
 the conversion as written, without its size
+
+Calls: [`format.fmt_mark`](#format.fmt_mark)
 
 <a id="format.fmt_unstar"></a>
 ### `format.fmt_unstar(s, v)` (format)
@@ -870,7 +905,7 @@ A conversion not translated yet is an error that names it ("not yet").
 > "0.667 ff 1.234500e+04"
 ```
 
-Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_unstar`](#format.fmt_unstar)
+Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unstar`](#format.fmt_unstar)
 
 <a id="gcd"></a>
 ### `gcd(x, @y[...1])` (numbers)
@@ -1393,7 +1428,7 @@ a DEBUG line (A17)
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)`
 
-v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %.\*d (d -1) the same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite decimal only); of a list each element
+v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %s (d -1; %.\*d before ALA) the same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite decimal only); of a list each element
 
 <a id="__CORE__.elements"></a>
 ### `__CORE__.elements(v)`

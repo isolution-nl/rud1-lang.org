@@ -255,10 +255,12 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;x = %s&quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
 </table></div>
 <p><strong>Formatting.</strong> <code>str._printf(format, …)</code> makes a <code>str</code> by a C format, exactly; <code>say</code> writes
-it with a line end.</p>
+it with a line end. <code>%s</code> writes a number in its normalized form; a mark between <code>#</code> and <code>s</code> chooses another form: <code>%#()s</code> the repeating decimal form, <code>%#/s</code> the fraction.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); str._printf(&quot;%.3f&quot;, x)</code></td><td class="r"><code>&quot;0.833&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); say(str._printf(&quot;%.3f&quot;, x));</code></td><td class="r"><code>0.833</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [5/6, 1/4, -1/7]); [str._printf(&quot;%#()s&quot;, x) | x &lt;- L]</code></td><td class="r"><code>[&quot;0.8(3)&quot;,&quot;0.25&quot;,&quot;-0.(142857)&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); say(str._printf(&quot;%#()s&quot;, x));</code></td><td class="r"><code>0.8(3)</code></td></tr>
 </table></div>
 <h2 id="functions">Functions</h2>
 <p><strong>Recursion.</strong> A function calls itself as <code>._self(…)</code>; the functions of one <code>my(…)</code>

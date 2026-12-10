@@ -83,11 +83,13 @@ A generator without a name gives its element as `_1`.
 ```
 
 **Formatting.** `str._printf(format, …)` makes a `str` by a C format, exactly; `say` writes
-it with a line end.
+it with a line end. `%s` writes a number in its normalized form; a mark between `#` and `s` chooses another form: `%#()s` the repeating decimal form, `%#/s` the fraction.
 
 ```text
 [rud1] my(x= 5/6); str._printf("%.3f", x)  \\> "0.833"
 [rud1] my(x= 5/6); say(str._printf("%.3f", x));  \\> 0.833
+[rud1] my(L= [5/6, 1/4, -1/7]); [str._printf("%#()s", x) | x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
+[rud1] my(x= 5/6); say(str._printf("%#()s", x));  \\> 0.8(3)
 ```
 
 ## Functions
