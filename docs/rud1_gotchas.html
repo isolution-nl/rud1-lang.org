@@ -601,7 +601,7 @@ the state: the compiler refuses it and names the language's call on the state's 
 <code>my(a= 1/2); a - 3/2</code> is an <code>underflow</code>. Of literals alone it is folded when compiled, to a
 signed result: <code>(4/2) - 3</code> is the <code>sint</code> -1, <code>1/2 - 3/2</code> too, <code>-1/2 - 3/2</code> is -2.</li>
 <li><strong>A <code>bool</code> and a number are not ordered, also inside the startup functions.</strong>
-<code>True &lt; 1</code> is an <code>error</code>, and so is <code>max(True, 0)</code>; under <code>==</code> a <code>bool</code> is 0 or 1 (<code>1 == True</code> is <code>True</code>). For <code>max</code> the comparison is
+<code>True &lt; 1</code> is an <code>error</code>, and so is <code>max(True, 0)</code>; nor is a <code>bool</code> compared with a number under <code>==</code> (<code>1 == True</code> is a compile error, Audit 04, 2026-12-10). For <code>max</code> the comparison is
 in the startup module, the message points at the call of <code>max</code>. Nor is a <code>bool</code> a number
 in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, <code>uint(True) + 1</code>, and
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,

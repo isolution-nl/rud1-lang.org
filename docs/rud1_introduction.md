@@ -21,38 +21,34 @@ Three words are used with one meaning each, and every feature below carries one 
 
 A feature without a word is built. Every example was run on the prototype as it is written
 here, and the output shown is what came out. The prototype is written in Lean, which also
-holds the proofs about the language's rules; its executable is named `rud1_run`, and
-`rud1` below stands for it.
+holds the proofs about the language's rules; the release is the executable `rud1`, built from the
+C++ runtime that gives the same answers on the whole test corpus.
 
 ## The first release
 
-| Part | Status | Trudi |
-|---|---|---|
-| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built as `rud1_run` (the REPL with plain lines), and in Trudi | in |
-| C++ as the host language, whole numbers by GMP | built in Trudi (`trud1`), its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) | in |
-| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built (plain lines), in Trudi too | in |
-| the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built | in |
-| results with a state (`error`, `undef`, `underflow`, …) instead of exceptions | built | in |
-| no silent rounding: a float that would round is an error | built | in |
-| a float of infinite precision as the default float | decided | in |
-| templates: `unpack` and `pack` for binary data and text formats | built | later |
-| a template refused when compiled when reading by it would take time that grows faster than the data | built, the rule proposed | later |
-| functions pure unless the compiler finds an effect | decided | in |
-| status words on declarations: `deprecated_( … )_deprecated` | built | in |
-| regions with conditions and taint: `SOx_( … )_SOx` | proposed, designed in part | in |
-| messages with an id and an explanation: `rud1 --explain` | built | in |
-| policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack`, in Trudi too | in |
-| `sprintf` with Perl's formats, written in rud1 with templates | built, as a library file | later |
-| `use` and modules | built (`use("format")`, the bare modules); Trudi the bare modules only | in |
-| files and handles | not designed yet | in |
-| filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | built, in `doc/examples/filters/` | in |
-| a binding to libpari, as a module | decided: the separate package `pari.rud`, for Trudi alone (`use("pari")`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use("pari")` | PARI |
+| Part | Status |
+|---|---|
+| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built (the REPL with plain lines) |
+| C++ as the host language, whole numbers by GMP | built, its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) |
+| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built (plain lines) |
+| the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built |
+| results with a state (`error`, `undef`, `underflow`, …) instead of exceptions | built |
+| no silent rounding: a float that would round is an error | built |
+| a float of infinite precision as the default float | decided |
+| templates: `unpack` and `pack` for binary data and text formats | built |
+| a template refused when compiled when reading by it would take time that grows faster than the data | built, the rule proposed |
+| functions pure unless the compiler finds an effect | decided |
+| status words on declarations: `deprecated_( … )_deprecated` | built |
+| regions with conditions and taint: `SOx_( … )_SOx` | proposed, designed in part |
+| messages with an id and an explanation: `rud1 --explain` | built |
+| policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack` |
+| `sprintf` with Perl's formats, written in rud1 with templates | built, as a library file |
+| `use` and modules | built (`use("format")`, the bare modules) |
+| files and handles | not designed yet |
+| filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | built, in `doc/examples/filters/` |
+| a binding to libpari, as a module | decided: the separate package `pari.rud`, for the C++ runtime alone (`use("pari")`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use("pari")` |
 
-Trudi (`trud1`) is a tiny rud1 in C++ for boot scripts, a rescue shell
-and the bootstrap: it may refuse where rud1 answers, never answer otherwise. Its column says
-where a part goes: **in** the first Trudi, **later** a plugin left out of the first one,
-**out** `rud1`'s alone, **PARI** through the separate package `pari.rud`,
-whose libpari binding is Trudi's alone (the user: "trud1 only'').
+The binding to libpari is the C++ runtime's alone (the user: "trud1 only'').
 
 The filters are a start (the user, 2026-12-01: "A, an then ask the community-to-be, to deliver
 more.''): more filters, and what the CSV ones leave out (other separators and quote characters,
@@ -61,7 +57,7 @@ a join by row position, types beyond number and text, `csvlook`, `csvstack`,
 
 ## Running code
 
-`rud1 'code'` runs a one-liner, `rud1 file.rud` a file; source files end in `.rud`.
+`rud1 -e 'code'` runs a one-liner, `rud1 file.rud` a file; source files end in `.rud`.
 
 A program is a sequence of expressions separated by `;`. Its value is the value of the last
 one, and that value is shown after the program's output, unless the source ends in `;`.
@@ -169,13 +165,12 @@ takes a `bool`: `if(0, 1, 2)` is a compile error, `if(0 != n, 1, 2)` the form.
 ```
 
 A number never becomes text by itself, nor text a number: `str(x)` writes a number,
-`uint.read(s)` and `sint.read(s)` read one, the whole text. A cast such as `uint(s)` goes
-element by element: over a `str` by cluster, each the number of its one code point (a
-cluster of more is an `error`; `str.to_codepoints(s)` gives every code point).
+`uint.read(s)` and `sint.read(s)` read one, the whole text. A cast takes no `str`: `uint("42")` is the compile error naming `uint.read("42")` (Audit 04, 2026-12-10), and
+`str.to_codepoints(s)` gives the code points.
 
 ```text
-? [str(42), uint.read("42"), sint.read("-7"), "n = " ~ str(5), uint("42")]
-> ["42",42,-7,"n = 5",[52,50]]
+? [str(42), uint.read("42"), sint.read("-7"), "n = " ~ str(5), str.to_codepoints("42")]
+> ["42",42,-7,"n = 5",[\x{34},\x{32}]]
 ```
 
 ## Names

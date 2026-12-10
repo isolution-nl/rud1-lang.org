@@ -266,7 +266,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(L= [1, 2, 3]); parselect((x) -> x > 1, L)` is `[2,3]`
 - `parsum(x)` (the core's `._parsum(x)`): the sum, the terms forced in parallel
   e.g. `my(L= [1, 2, 3]); parsum(L)` is `6`
-- `parvector(x)` (the core's `._parvector(x)`): [f(1), .., f(n)], forced in parallel
+- `parvector(x)` (the core's `._parvector(x)`): [f(1), .., f(n)], forced in parallel; n a count, never below 0 (Audit 04 q14)
   e.g. `parvector(3, (i) -> i^2)` is `[1,4,9]`
 - `prod(x)` (the core's `._prod(x)`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
@@ -463,12 +463,12 @@ $ rud1 -e 'say(1 == num.read("1"));'
 True
 ```
 
-A number from text is `num.read(s)`, `uint.read(s)` (or `sint.read`, `csv.number`); `int(s)` is the cast, the
-codes of the characters:
+A number from text is `num.read(s)`, `uint.read(s)` (or `sint.read`, `csv.number`); a cast takes no str (`int("12")` is a compile error naming `sint.read`), and the codes of the
+characters are `str.to_codepoints(s)`:
 
 ```sh
-$ rud1 -e 'say(int("12")); say(uint.read("12") + 1);'
-[49,50]
+$ rud1 -e 'say(str.to_codepoints("12")); say(uint.read("12") + 1);'
+[\x{31},\x{32}]
 13
 ```
 

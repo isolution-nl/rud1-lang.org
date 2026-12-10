@@ -210,128 +210,104 @@ deeply loves it already."</p>
 </ul>
 <p>A feature without a word is built. Every example was run on the prototype as it is written
 here, and the output shown is what came out. The prototype is written in Lean, which also
-holds the proofs about the language's rules; its executable is named <code>rud1_run</code>, and
-<code>rud1</code> below stands for it.</p>
+holds the proofs about the language's rules; the release is the executable <code>rud1</code>, built from the
+C++ runtime that gives the same answers on the whole test corpus.</p>
 <h2 id="the-first-release">The first release</h2>
 <div class="tw"><table>
-<colgroup><col style="width:58.5%"><col style="width:34.5%"><col style="width:6.9%"></colgroup>
+<colgroup><col style="width:65.9%"><col style="width:34.1%"></colgroup>
 
 <thead>
 <tr>
 <th style="text-align: left;">Part</th>
 <th style="text-align: left;">Status</th>
-<th style="text-align: left;">Trudi</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;">one executable, <code>rud1</code>: a one-liner, a file, standard input, and the REPL</td>
-<td style="text-align: left;">built as <code>rud1_run</code> (the REPL with plain lines), and in Trudi</td>
-<td style="text-align: left;">in</td>
+<td style="text-align: left;">built (the REPL with plain lines)</td>
 </tr>
 <tr>
 <td style="text-align: left;">C++ as the host language, whole numbers by GMP</td>
-<td style="text-align: left;">built in Trudi (<code>trud1</code>), its whole numbers by Boost's <code>cpp_int</code>, by GMP as a build option (<code>TRUD1_GMP</code>)</td>
-<td style="text-align: left;">in</td>
+<td style="text-align: left;">built, its whole numbers by Boost's <code>cpp_int</code>, by GMP as a build option (<code>TRUD1_GMP</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;">the REPL, after gp's: the prompt <code>? </code>, every value numbered (<code>%1</code>, <code>%</code>)</td>
-<td style="text-align: left;">built (plain lines), in Trudi too</td>
-<td style="text-align: left;">in</td>
+<td style="text-align: left;">built (plain lines)</td>
 </tr>
 <tr>
 <td style="text-align: left;">the language of the sections below: numbers, names, functions, loops, lists, strings, bytes</td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">results with a state (<code>error</code>, <code>undef</code>, <code>underflow</code>, …) instead of exceptions</td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">no silent rounding: a float that would round is an error</td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">a float of infinite precision as the default float</td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">templates: <code>unpack</code> and <code>pack</code> for binary data and text formats</td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">later</td>
 </tr>
 <tr>
 <td style="text-align: left;">a template refused when compiled when reading by it would take time that grows faster than the data</td>
 <td style="text-align: left;">built, the rule proposed</td>
-<td style="text-align: left;">later</td>
 </tr>
 <tr>
 <td style="text-align: left;">functions pure unless the compiler finds an effect</td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">status words on declarations: <code>deprecated_( … )_deprecated</code></td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">regions with conditions and taint: <code>SOx_( … )_SOx</code></td>
 <td style="text-align: left;">proposed, designed in part</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">messages with an id and an explanation: <code>rud1 --explain</code></td>
 <td style="text-align: left;">built</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">policies on the command line: <code>-p.NAME=N</code></td>
-<td style="text-align: left;">built for warnings, <code>underflow</code>, <code>unpack</code>, in Trudi too</td>
-<td style="text-align: left;">in</td>
+<td style="text-align: left;">built for warnings, <code>underflow</code>, <code>unpack</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>sprintf</code> with Perl's formats, written in rud1 with templates</td>
 <td style="text-align: left;">built, as a library file</td>
-<td style="text-align: left;">later</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>use</code> and modules</td>
-<td style="text-align: left;">built (<code>use("format")</code>, the bare modules); Trudi the bare modules only</td>
-<td style="text-align: left;">in</td>
+<td style="text-align: left;">built (<code>use("format")</code>, the bare modules)</td>
 </tr>
 <tr>
 <td style="text-align: left;">files and handles</td>
 <td style="text-align: left;">not designed yet</td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">filters as executable scripts (<code>#!/usr/bin/env trud1</code>): <code>cat</code>, <code>grep</code>, <code>sed</code>, <code>sort</code>, <code>cut</code>, <code>diff</code> and more, and the CSV ones, <code>csvcut</code>, <code>csvgrep</code>, <code>csvsort</code>, <code>csvjoin</code>, <code>csvstat</code>, by the module <code>csv</code> (RFC 4180)</td>
 <td style="text-align: left;">built, in <code>doc/examples/filters/</code></td>
-<td style="text-align: left;">in</td>
 </tr>
 <tr>
 <td style="text-align: left;">a binding to libpari, as a module</td>
-<td style="text-align: left;">decided: the separate package <code>pari.rud</code>, for Trudi alone (<code>use("pari")</code>, <code>pari.factorint(n)</code>, values of the type <code>GEN_</code>); the Lean prototype refuses <code>use("pari")</code></td>
-<td style="text-align: left;">PARI</td>
+<td style="text-align: left;">decided: the separate package <code>pari.rud</code>, for the C++ runtime alone (<code>use("pari")</code>, <code>pari.factorint(n)</code>, values of the type <code>GEN_</code>); the Lean prototype refuses <code>use("pari")</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Trudi (<code>trud1</code>) is a tiny rud1 in C++ for boot scripts, a rescue shell
-and the bootstrap: it may refuse where rud1 answers, never answer otherwise. Its column says
-where a part goes: <strong>in</strong> the first Trudi, <strong>later</strong> a plugin left out of the first one,
-<strong>out</strong> <code>rud1</code>'s alone, <strong>PARI</strong> through the separate package <code>pari.rud</code>,
-whose libpari binding is Trudi's alone (the user: “trud1 only'').</p>
+<p>The binding to libpari is the C++ runtime's alone (the user: “trud1 only'').</p>
 <p>The filters are a start (the user, 2026-12-01: “A, an then ask the community-to-be, to deliver
 more.''): more filters, and what the CSV ones leave out (other separators and quote characters,
 a join by row position, types beyond number and text, <code>csvlook</code>, <code>csvstack</code>,
 <code>in2csv</code> and their kin), are welcome from the community, each a script with its cases.</p>
 <h2 id="running-code">Running code</h2>
-<p><code>rud1 'code'</code> runs a one-liner, <code>rud1 file.rud</code> a file; source files end in <code>.rud</code>.</p>
+<p><code>rud1 -e 'code'</code> runs a one-liner, <code>rud1 file.rud</code> a file; source files end in <code>.rud</code>.</p>
 <p>A program is a sequence of expressions separated by <code>;</code>. Its value is the value of the last
 one, and that value is shown after the program's output, unless the source ends in <code>;</code>.
 <code>say</code> writes its arguments and a newline, and its value is its last argument. A program that
@@ -398,11 +374,10 @@ takes a <code>bool</code>: <code>if(0, 1, 2)</code> is a compile error, <code>if
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1 == 1.0, 1 === &quot;1&quot;, 1 &lt; 2 &lt;= 2, 1 &lt;=&gt; 2, and(True, False), or(False, True), !False]</code></td><td class="r"><code>[True,False,True,-1,False,True,True]</code></td></tr>
 </table></div>
 <p>A number never becomes text by itself, nor text a number: <code>str(x)</code> writes a number,
-<code>uint.read(s)</code> and <code>sint.read(s)</code> read one, the whole text. A cast such as <code>uint(s)</code> goes
-element by element: over a <code>str</code> by cluster, each the number of its one code point (a
-cluster of more is an <code>error</code>; <code>str.to_codepoints(s)</code> gives every code point).</p>
+<code>uint.read(s)</code> and <code>sint.read(s)</code> read one, the whole text. A cast takes no <code>str</code>: <code>uint("42")</code> is the compile error naming <code>uint.read("42")</code> (Audit 04, 2026-12-10), and
+<code>str.to_codepoints(s)</code> gives the code points.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(42), uint.read(&quot;42&quot;), sint.read(&quot;-7&quot;), &quot;n = &quot; ~ str(5), uint(&quot;42&quot;)]</code></td><td class="r"><code>[&quot;42&quot;,42,-7,&quot;n = 5&quot;,[52,50]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(42), uint.read(&quot;42&quot;), sint.read(&quot;-7&quot;), &quot;n = &quot; ~ str(5), str.to_codepoints(&quot;42&quot;)]</code></td><td class="r"><code>[&quot;42&quot;,42,-7,&quot;n = 5&quot;,[\x{34},\x{32}]]</code></td></tr>
 </table></div>
 <h2 id="names">Names</h2>
 <p><code>my(…)</code> declares names. A name is immutable unless it is declared with <code>my.mut(…)</code>; an

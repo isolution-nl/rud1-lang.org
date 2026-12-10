@@ -329,7 +329,7 @@ backslash form exists only inside a quote or a set.
     `my(a= 1/2); a - 3/2` is an `underflow`. Of literals alone it is folded when compiled, to a
     signed result: `(4/2) - 3` is the `sint` -1, `1/2 - 3/2` too, `-1/2 - 3/2` is -2.
 57. **A `bool` and a number are not ordered, also inside the startup functions.**
-    `True < 1` is an `error`, and so is `max(True, 0)`; under `==` a `bool` is 0 or 1 (`1 == True` is `True`). For `max` the comparison is
+    `True < 1` is an `error`, and so is `max(True, 0)`; nor is a `bool` compared with a number under `==` (`1 == True` is a compile error, Audit 04, 2026-12-10). For `max` the comparison is
     in the startup module, the message points at the call of `max`. Nor is a `bool` a number
     in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(True) + 1`, and
     `sum([True, True])` an `error` that names the count of the trues,

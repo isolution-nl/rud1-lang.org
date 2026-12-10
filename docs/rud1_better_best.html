@@ -202,8 +202,7 @@ the price, so that the reader can judge what “better'' is. Each section gives 
 that was run, the reason as the spec or the project's history gives it (none where none is
 written), and the status: <strong>built</strong> (the prototype does it today), <strong>decided</strong> (designed,
 waits for a build) or <strong>proposed</strong> (not confirmed by the author).</p>
-<p>Examples run as <code>rud1 'code'</code> or <code>rud1 file.rud</code>, a shell function around the executable,
-which is named <code>rud1_run</code>; files end in <code>.rud</code>. <code>\\</code> starts a comment, so
+<p>Examples run as <code>rud1 -e 'code'</code> or <code>rud1 file.rud</code>; files end in <code>.rud</code>. <code>\\</code> starts a comment, so
 <code>[rud1] code \\&gt; result</code> is a program and what it printed. Positions in messages are
 <code>line:column</code>. Contrasts were run with Perl 5.38.2, Python 3.12.3 and gp 2.15.4, and again in generation 54
 with Perl 5.44.0, Python 3.15.0 and gp 2.19.0: no result differed. In generation 63 the others were run:
@@ -651,7 +650,7 @@ grep-ability."). Status: built.</p>
 <p><code>True</code> and <code>False</code> are values of a type of their own, shown as <code>1</code> and <code>0</code>. A <code>bool</code> is no
 number: arithmetic on it is an <code>error</code>, <code>uint(b)</code> is 0 or 1, and a count of the elements that
 pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0 or 1 under <code>==</code> and
-<code>!=</code> (<code>True == 1</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
+<code>!=</code> (<code>0.1 === 1/10</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
 <code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(True, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
 are not false (decision 521).</p>
 <div class="ex"><table class="ex">
@@ -758,7 +757,7 @@ list may be endless (<code>oo</code> as a bound).</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
 </table></div>
 <p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; <code class="long">my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1_run -p.marks.fd=2</code>
+then kept; <code class="long">my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.marks.fd=2</code>
 writes one mark line.</p>
 <h2 id="16-an-operator-is-a-function-with-a-name">16. An operator is a function with a name</h2>
 <p>A binary operator has the name <code>_op_</code>, one token without spaces, and the name is its
@@ -974,7 +973,7 @@ a policy names a warning by its id or its dotted name.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>t{[t{=n:C}, t{=n:C}]}</code></td><td class="r"><code>1:1 error a template of parts: both parts name n [E038b37]</code></td></tr>
 </table></div>
-<p><code>rud1_run --explain E038b37</code> starts with <code class="long">E038b37 template.parts.same_name</code> and lists the ways
+<p><code>rud1 --explain E038b37</code> starts with <code class="long">E038b37 template.parts.same_name</code> and lists the ways
 out. Rust has the same idea (<code>rustc --explain E0308</code>), its ids from a counter.
 Reason (spec, principles): ids come from their origin, “predictable, good for parallelization,
 lock-free'' (the author). Status: built.</p>

@@ -358,6 +358,9 @@ L._await(), L._await("first_ok")</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= task(() -&gt; 1 + 2)._run()); r._await()</code></td><td class="r"><code>3</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [task(() -&gt; 1 + 2)._run(), task(() -&gt; 2 * 3)._run()]); L._await()</code></td><td class="r"><code>[3,6]</code></td></tr>
 </table></div>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.named_last"><code>__CORE__.named_last</code></a></p>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
 <p>the declaration, the program's end, use and embed, the types (A98.1;
@@ -1295,9 +1298,10 @@ href="#__CORE__.opts_word"><code>__CORE__.opts_word</code></a></p>
 <p>Calls: <a href="#apply"><code>apply</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="parvector"></a></p>
-<h3 id="parvectorn-f-parallel"><code>parvector(n, f)</code>
+<h3 id="parvectoruint-n-f-parallel"><code>parvector(uint n, f)</code>
 (parallel)</h3>
-<p>[f(1), .., f(n)], forced in parallel</p>
+<p>[f(1), .., f(n)], forced in parallel; n a count, never below 0 (Audit
+04 q14)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>parvector(3, (i) -&gt; i^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 </table></div>
@@ -1379,7 +1383,9 @@ the widest kind of === ones (A103); its elements comparable (AKP)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([2, 1, 2])</code></td><td class="r"><code>set([1,2])</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
+<p>Calls: <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
+href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
 <p><a id="shift"></a></p>
 <h3 id="shiftx-n-bits"><code>shift(x, n)</code> (bits)</h3>
 <p>x times 2^n, as in gp; of a whole x a negative n cuts towards 0</p>
@@ -1395,6 +1401,7 @@ the widest kind of === ones (A103); its elements comparable (AKP)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
@@ -1639,6 +1646,7 @@ another)</p>
 href="#__CORE__.elements"><code>__CORE__.elements</code></a>, <a
 href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
 href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.others"><code>__CORE__.others</code></a></p>
 <p><a id="__CORE__.fits"></a></p>
 <h3
@@ -1801,6 +1809,11 @@ failed comparison instead</p>
 <h3
 id="__core__named_lastr-s-d"><code>__CORE__.named_last(r, s, d)</code></h3>
 <p>the last part of r named s; d when none</p>
+<p><a id="__CORE__.never_ends"></a></p>
+<h3
+id="__core__never_endsname-l"><code>__CORE__.never_ends(name, L)</code></h3>
+<p>the error of a whole-list function on a list made endless whose
+length is oo (Audit 04 q49), at once, never the endless walk</p>
 <p><a id="__CORE__.no_number"></a></p>
 <h3
 id="__core__no_numberop-x"><code>__CORE__.no_number(op, x)</code></h3>
@@ -2045,10 +2058,11 @@ True</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a></p>
 <p><a id="__CORE__.str_chomp"></a></p>
 <h3 id="__core__str_chomps"><code>__CORE__.str_chomp(s)</code></h3>
-<p>str.chomp: s without the LF it ends in, if any; nothing else taken
-off (a CR before it stays: only LF ends a line, spec §5c)</p>
+<p>str.chomp: s without the line end it ends in, if any: an LF, or a CR
+LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme
+cut in two); nothing else taken off</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three\x{0d}&quot;,&quot;\x{0a}&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\x{0a}&quot;]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
@@ -2204,6 +2218,7 @@ id="__core__totalname-g-a-l-f"><code class="long">__CORE__.total(name, g, a, L, 
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
 href="#__CORE__.mapped"><code>__CORE__.mapped</code></a>, <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>

@@ -12,8 +12,7 @@ that was run, the reason as the spec or the project's history gives it (none whe
 written), and the status: **built** (the prototype does it today), **decided** (designed,
 waits for a build) or **proposed** (not confirmed by the author).
 
-Examples run as `rud1 'code'` or `rud1 file.rud`, a shell function around the executable,
-which is named `rud1_run`; files end in `.rud`. `\\` starts a comment, so
+Examples run as `rud1 -e 'code'` or `rud1 file.rud`; files end in `.rud`. `\\` starts a comment, so
 `[rud1] code \\> result` is a program and what it printed. Positions in messages are
 `line:column`. Contrasts were run with Perl 5.38.2, Python 3.12.3 and gp 2.15.4, and again in generation 54
 with Perl 5.44.0, Python 3.15.0 and gp 2.19.0: no result differed. In generation 63 the others were run:
@@ -241,7 +240,7 @@ grep-ability."). Status: built.
 `True` and `False` are values of a type of their own, shown as `1` and `0`. A `bool` is no
 number: arithmetic on it is an `error`, `uint(b)` is 0 or 1, and a count of the elements that
 pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==` and
-`!=` (`True == 1`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes a `bool` and nothing else: gp's
+`!=` (`0.1 === 1/10`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes a `bool` and nothing else: gp's
 `if(n%2, …)` is `if(0 != n % 2, …)`, `while(1, …)` is `while(True, …)`; `0`, `""` and `[]`
 are not false (decision 521).
 
@@ -383,7 +382,7 @@ list may be endless (`oo` as a bound).
 ```
 
 gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; `my(L= [mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1_run -p.marks.fd=2`
+then kept; `my(L= [mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.marks.fd=2`
 writes one mark line.
 
 ## 16. An operator is a function with a name
@@ -684,7 +683,7 @@ a policy names a warning by its id or its dotted name.
 [rud1] t{[t{=n:C}, t{=n:C}]}  \\> 1:1 error a template of parts: both parts name n [E038b37]
 ```
 
-`rud1_run --explain E038b37` starts with `E038b37 template.parts.same_name` and lists the ways
+`rud1 --explain E038b37` starts with `E038b37 template.parts.same_name` and lists the ways
 out. Rust has the same idea (`rustc --explain E0308`), its ids from a counter.
 Reason (spec, principles): ids come from their origin, "predictable, good for parallelization,
 lock-free'' (the author). Status: built.

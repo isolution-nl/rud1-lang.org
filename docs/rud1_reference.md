@@ -84,6 +84,8 @@ a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.\_await(), L.
 > [3,6]
 ```
 
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last)
+
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
@@ -1025,9 +1027,9 @@ the sum, the terms forced in parallel
 Calls: [`apply`](#apply), [`sum`](#sum)
 
 <a id="parvector"></a>
-### `parvector(n, f)` (parallel)
+### `parvector(uint n, f)` (parallel)
 
-\[f(1), .., f(n)\], forced in parallel
+\[f(1), .., f(n)\], forced in parallel; n a count, never below 0 (Audit 04 q14)
 
 ```
 ? parvector(3, (i) -> i^2)
@@ -1144,7 +1146,7 @@ L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103)
 > set([1,2])
 ```
 
-Calls: [`__CORE__.seq`](#__CORE__.seq)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.seq`](#__CORE__.seq)
 
 <a id="shift"></a>
 ### `shift(x, n)` (bits)
@@ -1168,7 +1170,7 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 > [1,2,3]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
 
 <a id="sqrtint"></a>
 ### `sqrtint(x)` (numbers)
@@ -1405,7 +1407,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq)
 
 max and min: g over the elements, all of one kind (one compared with another)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.others`](#__CORE__.others)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others)
 
 <a id="__CORE__.fits"></a>
 ### `__CORE__.fits(ty, x, v, c)`
@@ -1573,6 +1575,11 @@ the elements of a and b in order, those of a first among equals; a failed compar
 ### `__CORE__.named_last(r, s, d)`
 
 the last part of r named s; d when none
+
+<a id="__CORE__.never_ends"></a>
+### `__CORE__.never_ends(name, L)`
+
+the error of a whole-list function on a list made endless whose length is oo (Audit 04 q49), at once, never the endless walk
 
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)`
@@ -1822,11 +1829,11 @@ Calls: [`__CORE__.call`](#__CORE__.call)
 <a id="__CORE__.str_chomp"></a>
 ### `__CORE__.str_chomp(s)`
 
-str.chomp: s without the LF it ends in, if any; nothing else taken off (a CR before it stays: only LF ends a line, spec §5c)
+str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
 
 ```
 ? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
-> ["one","two","three\x{0d}","\x{0a}"]
+> ["one","two","three","\x{0a}"]
 ```
 
 Calls: [`__CORE__.str_args`](#__CORE__.str_args)
@@ -1972,7 +1979,7 @@ str.to\_substrings(s, sep) where the compiler does not know sep to be a str or a
 
 sum and prod: g over the elements of L (f\[0\] of each), from a
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq)
 
 <a id="__CORE__.transpose"></a>
 ### `__CORE__.transpose(M)`
