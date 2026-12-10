@@ -1013,8 +1013,6 @@ message (under <code>{underflow: keep}</code>, not built, the <code>sint</code> 
 <code class="long">[rud1] my(a= 3); a - 5 \\ we exited &lt;underflow&gt; at 1:11</code></li>
 <li>Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.<br />
 <code class="long">[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited &lt;error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")&gt; at 1:26</code></li>
-<li>A column counts bytes, not characters: this <code>zz</code> is the eleventh character.<br />
-<code class="long">[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'</code></li>
 <li>Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
 end, else as a continued fraction (<code>1.0 / 3</code> is <code>0.[3]</code>); there is no negative zero; a function shows as its
 name or as a core term (rows above).</li>

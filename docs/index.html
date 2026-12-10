@@ -298,7 +298,7 @@ the command line and writes its value (a final <code>;</code> keeps it
 quiet); <code>-n</code> runs it once for each line of the input,
 <code>_1</code> the line with its line end.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n &#39;say(str.splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n -e &#39;say(str.splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
 </table></div>
 <p><strong>Spellings from other languages.</strong> A form that another
 language has, and rud1 writes otherwise, is an error that names rud1's

@@ -361,8 +361,6 @@ each with what it prints now:
   `[rud1] my(a= 3); a - 5 \\ we exited <underflow> at 1:11`
 - Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.\
   `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at 1:26`
-- A column counts bytes, not characters: this `zz` is the eleventh character.\
-  `[rud1] say("é"); zz \\ 1:12 error undeclared 'zz'`
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
   end, else as a continued fraction (`1.0 / 3` is `0.[3]`); there is no negative zero; a function shows as its
   name or as a core term (rows above).
