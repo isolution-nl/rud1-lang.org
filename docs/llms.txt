@@ -15,7 +15,7 @@
 - `rud1 FILE ARG...` runs a file, `rud1 -e 'SOURCE'` a program given as text; `rud1` alone is the
   REPL (`? ` the prompt). `-w=0` only compiles: every compile error, nothing run. `-e` writes the
   program's final value as `print` writes it (no line end added), nothing when SOURCE ends in `;`
-  or the value is void (`say`'s). `-n 'SOURCE'` is `while(stdin, SOURCE)`: SOURCE runs for each
+  or the value is void (`say`'s). `-n -e 'SOURCE'` (or `-n FILE`) is `while(stdin, SOURCE)`: SOURCE runs for each
   line of standard input, the line `_1` with its line end (no chomp), each round's value written
   as with `-e`. `-w` writes the program's normalized form to `FILE.n.rud`.
 - A file may start with `#!/usr/bin/env rud1` (or `trud1`) and be run as an executable.
@@ -372,7 +372,7 @@ TWO
 The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -n 'str.to_uppercase(_1)'
+$ printf 'one\ntwo\n' | rud1 -n -e 'str.to_uppercase(_1)'
 ONE
 TWO
 ```

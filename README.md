@@ -111,7 +111,7 @@ such as writing a file is held and reported, and `-p.dry_run.held=error` makes e
 quiet); `-n` runs it once for each line of the input, `_1` the line with its line end.
 
 ```
-$ printf 'a b\nc d\n' | rud1 -n 'say(str.splitw(_1)[1])'  \\ b, then d
+$ printf 'a b\nc d\n' | rud1 -n -e 'say(str.splitw(_1)[1])'  \\ b, then d
 ```
 
 **Spellings from other languages.** A form that another language has, and rud1 writes
