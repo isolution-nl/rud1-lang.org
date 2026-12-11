@@ -143,6 +143,22 @@ otherwise, is an error that names rud1's form.
   systems it passes (databases, requests, streams), with near-real-time analysis that flags
   anomalies and violations, such as guarded data that crosses to where it may not go.
 
+## Install
+
+A release (from 0.2.0 on) holds an archive per system, `rud1-VERSION-OS-ARCH.tar.gz`, the file
+`SHA256SUMS` with their sums, and `SHA256SUMS.minisig2`, its signature. The public key is
+[`minisign.pub`](minisign.pub) of this repository (SLH-DSA, key ID `967FFCB00A00A9D2`); checking
+with it needs [minisign](https://jedisct1.github.io/minisign/) 2.0 or later (0.x knows only
+Ed25519 keys). In the folder with the downloads:
+
+```sh
+minisign -V -p minisign.pub -m SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing
+```
+
+The first checks the signature (it reads `SHA256SUMS.minisig2`), the second the archives you
+downloaded against the sums. With Homebrew the formula's sha256 is the check.
+
 ## Documents
 
 | Document | Content |
