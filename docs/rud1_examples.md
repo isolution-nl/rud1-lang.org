@@ -4,7 +4,7 @@
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. A program that today's prototype does not run yet carries the mark 🚧 after its first
-line; every other program runs on it as shown. What is not built yet is the document "Not yet".*
+line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
 
@@ -204,6 +204,37 @@ second element, the reverse.
 [rud1] my([a, b]= [1, 2]); a + b  \\> 3
 [rud1] my(divmod(a, b)= [a // b, a % b], [q, r]= divmod(17, 5)); [q, r]  \\> [3,2]
 [rud1] my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]  \\> [2,1]
+```
+
+**Comprehensions over lists without a name.** The first part after `|` with no
+`<-` is the list walked; the element need not use it. In brackets it is one list, a
+list of one element; a part after it is a condition; `~` joins two lists into one.
+
+```text
+[rud1] my(L= [1, 2]); [0 | L]  \\> [0,0]
+[rud1] my(L= [1, 2]); [0 | [L]]  \\> [0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | L, M]  \\> [0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L, M]]  \\> [0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | L ~ M]  \\> [0,0,0,0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L ~ M]]  \\> [0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [_ <- L, _ <- M]]  \\> [0,0,0,0,0,0]
+```
+
+`_1` is the element of a list without a name; over a group of `_` generators
+`_k` is the element of the $`k`$-th of them, as names would be (2026-12-10).
+
+```text
+[rud1] my(L= [1, 2]); [_1 | L]  \\> [1,2]
+[rud1] my(L= [1, 2]); [_1 | [L]]  \\> [[1,2]]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | [_ <- L, _ <- M]]  \\> [11,21,31,12,22,32]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [x + y | [x <- L, y <- M]]  \\> [11,21,31,12,22,32]
+```
+
+Over one list without a name only `_1` names the element; a higher number is a compile
+error that shows both ways.
+
+```text
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]  \\> 141.rud:1:33 error '_2' in a comprehension over one list without a name: only _1 names its element; over several, a group: [_1 + _2 | [_ <- L, _ <- M]], or names: [x + y | [x <- L, y <- M]]
 ```
 
 ## Loops

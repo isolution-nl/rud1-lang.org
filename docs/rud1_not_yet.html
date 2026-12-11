@@ -413,7 +413,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <p>The names of the binary operators are built: <code>[rud1] _+_(1, 2) \\ 3</code>.</p>
 <h2 id="lists-and-numbers-spec-5-7-81">Lists and numbers (spec §5, §7, §8.1)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:13.0%"><col style="width:6.7%"><col style="width:67.2%"><col style="width:13.2%"></colgroup>
+<colgroup><col style="width:12.2%"><col style="width:8.3%"><col style="width:67.1%"><col style="width:12.4%"></colgroup>
 
 <thead>
 <tr>
@@ -474,8 +474,8 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </tr>
 <tr>
 <td style="text-align: left;"><code>#[x | x &lt;- [1..oo]]</code></td>
-<td style="text-align: left;">open</td>
-<td style="text-align: left;"><code>out of steps</code>, at <code>-s 100000</code> (the walk takes a step a cell; only a range without an end has the length <code>+oo</code>; a list made from it, a range of floats, a list of steps are walked)</td>
+<td style="text-align: left;">built (queue 294 (2), 2026-12-10)</td>
+<td style="text-align: left;"><code>oo</code>, at <code>-s 100000</code> too: a comprehension that only maps a range without an end has its length, <code>+oo</code>, without a walk; with a condition it is still walked (open: it walks without an end, never a hang wanted, P3); a range of floats, a list of steps are walked</td>
 <td style="text-align: left;"><code>#[1..oo] &gt; 1000 \\ True</code></td>
 </tr>
 <tr>

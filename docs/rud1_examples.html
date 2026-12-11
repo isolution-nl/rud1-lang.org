@@ -194,7 +194,7 @@
 <p class="version"><small>(v0.1.76)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
-line; every other program runs on it as shown. What is not built yet is the document "Not yet".</em></p>
+line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
 <p>A cookbook for rud1 (on the site <code>rud1-lang.org</code>): programs, each with the output it gives.</p>
 <p>Running: <code>rud1 -e 'code'</code> or <code>rud1 file.rud</code>; source files end in <code>.rud</code>. The value of the last expression is shown, unless the source ends
 in <code>;</code>. A run changes nothing outside until it is asked to: without an option it is a dry run, which reports each
@@ -348,6 +348,31 @@ second element, the reverse.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([a, b]= [1, 2]); a + b</code></td><td class="r"><code>3</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(divmod(a, b)= [a // b, a % b], [q, r]= divmod(17, 5)); [q, r]</code></td><td class="r"><code>[3,2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(a= 1, b= 2); [a, b]= [b, a]; [a, b]</code></td><td class="r"><code>[2,1]</code></td></tr>
+</table></div>
+<p><strong>Comprehensions over lists without a name.</strong> The first part after <code>|</code> with no
+<code>&lt;-</code> is the list walked; the element need not use it. In brackets it is one list, a
+list of one element; a part after it is a condition; <code>~</code> joins two lists into one.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [0 | L]</code></td><td class="r"><code>[0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [0 | [L]]</code></td><td class="r"><code>[0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | L, M]</code></td><td class="r"><code>[0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [L, M]]</code></td><td class="r"><code>[0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | L ~ M]</code></td><td class="r"><code>[0,0,0,0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [L ~ M]]</code></td><td class="r"><code>[0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [_ &lt;- L, _ &lt;- M]]</code></td><td class="r"><code>[0,0,0,0,0,0]</code></td></tr>
+</table></div>
+<p><code>_1</code> is the element of a list without a name; over a group of <code>_</code> generators
+<code>_k</code> is the element of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th of them, as names would be (2026-12-10).</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | L]</code></td><td class="r"><code>[1,2]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | [L]]</code></td><td class="r"><code>[[1,2]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | [_ &lt;- L, _ &lt;- M]]</code></td><td class="r"><code>[11,21,31,12,22,32]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [x + y | [x &lt;- L, y &lt;- M]]</code></td><td class="r"><code>[11,21,31,12,22,32]</code></td></tr>
+</table></div>
+<p>Over one list without a name only <code>_1</code> names the element; a higher number is a compile
+error that shows both ways.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]</code></td><td class="r"><code>141.rud:1:33 error &#39;_2&#39; in a comprehension over one list without a name: only _1 names its element; over several, a group: [_1 + _2 | [_ &lt;- L, _ &lt;- M]], or names: [x + y | [x &lt;- L, y &lt;- M]]</code></td></tr>
 </table></div>
 <h2 id="loops">Loops</h2>
 <p>A script that ends in a loop is ended with <code>0;</code>: a loop that ran no round has no value.</p>

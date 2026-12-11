@@ -1857,7 +1857,7 @@ Calls: [`__CORE__.texts`](#__CORE__.texts)
 <a id="__CORE__.str_args"></a>
 ### `__CORE__.str_args(name, L)`
 
-the error of a call of str.NAME whose arguments are not all str, else True
+the error of a call of str.NAME whose arguments are not all str, else True; a state among them named as what came (queue 294, 2026-12-10: stdin.\_line().\_chomp() at the end of input is "str.chomp(…): a str was asked, the end of input came (`eod` from 1:1)"), an error spread as it is
 
 Calls: [`__CORE__.call`](#__CORE__.call)
 
