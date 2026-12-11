@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -343,7 +343,7 @@ for(i <- [1, 2, 3], i^2)
 Output:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W047f38]
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
 9
 ```
 
@@ -551,7 +551,7 @@ Output:
 
 ```text
 6
-we exited <error("no such item: milk [E04cd7e]")> at 030.rud:2:37
+we exited <error("no such item: milk [E08184d]")> at 030.rud:2:37
   in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)
 ```
 
@@ -680,7 +680,7 @@ my(deprecated_( old(x)= x + 1 )_deprecated); old(2)
 Output:
 
 ```text
-037.rud:1:46 warning: 'old' is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W00ceb1]
+037.rud:1:46 warning: 'old' is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
 3
 ```
 
@@ -698,7 +698,7 @@ Another region the author names: `requires_fresh_currency_exchange_rates_( … )
 Every message that has more than one way out carries an id, and `rud1 --explain ID` explains
 it:
 
-`rud1 --explain W00ceb1` says what `deprecated` means, with an example and the ways out,
+`rud1 --explain W0cd2c8` says what `deprecated` means, with an example and the ways out,
 among them the policy that moves the warning out of sight.
 
 A policy is set on the command line as `-p.NAME=N` (`--policy.NAME=N`): the level of a

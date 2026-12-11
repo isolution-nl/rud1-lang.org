@@ -159,9 +159,9 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `dbg(x)` (the core's `._dbg(x)`): reports x at the level dbg (shown when debugging is asked); its value x
   e.g. `dbg(42)` is `42`
 - `error(x)` (the core's `._error(x)`): an error with the message x, which a guard catches
-  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0aa3b3]"`
+  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
 - `errorf(x)` (the core's `._errorf(x)`): an error with a message by a format, as str._printf
-  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0176ad]"`
+  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
 - `len(x)` (the core's `._len(x)`): the length, as #x: a str's in grapheme clusters
   e.g. `len("née")` is `3`
 - `names(x)` (the core's `._names(x)`): the names of a record's fields
@@ -456,7 +456,7 @@ Strings join with `~`, never `+`; a str and a number are not compared (an order 
 
 ```sh
 $ rud1 -e 'say("n = " + 1);'
-1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0a6fe6]
+1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0dc916]
 $ rud1 -e 'say(1 == "1");'
 1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num.read("1")
 $ rud1 -e 'say(1 == num.read("1"));'
@@ -494,7 +494,7 @@ A slice takes both its bounds; an index outside the list is an error, not undef:
 $ rud1 -e 'my(L= [1, 2, 3]); say(L[1 ..]);'
 1:25 error a slice takes both its bounds (AAU): write L[1 .. -1]
 $ rud1 -e 'my(L= [1, 2]); say(L[5]);'
-1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0a6fe6]
+1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0dc916]
 ```
 
 A condition known when compiled is refused (the branch never runs); a jump is written bare: `next()`, `leave(, v)`, `defer(e)`:
@@ -511,14 +511,14 @@ There is no `return`: a function's value is its body's last value (`._return(v)`
 
 ```sh
 $ rud1 -e 'my(f(x)= { return x + 1 }); say(f(1));'
-1:19 error 'return' is a statement of most languages; rud1 writes the value last, or ._return(v) to leave early [E0e2370]
+1:19 error 'return' is a statement of most languages; rud1 writes the value last, or ._return(v) to leave early [E025cb9]
 ```
 
 A script that ends in a `for` whose body gives a value (dropped in each round) is warned; write the values, or end it with `0;`:
 
 ```sh
 $ rud1 -e 'for(x <- [1, 2], x * 2);'
-1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W047f38]
+1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters

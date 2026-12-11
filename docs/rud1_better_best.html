@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html" class="here">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.1.76)</small></p>
+<p class="version"><small>(v0.2.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -714,7 +714,7 @@ say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
 <p>Output:</p>
 <pre class="text"><code>-1
 False
-we exited &lt;error(&quot;odd [E0d6b77]&quot;)&gt; at 2:35
+we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
   in (half at 3:22, twice_half at 8:4)</code></pre>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
@@ -731,7 +731,7 @@ end of the list as in Python; several indices gather. A position
 out of range is an <code>error</code>, reading as well as storing.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]</code></td><td class="r"><code>[10,40,[10,40]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20, 30][3]</code></td><td class="r"><code>1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20, 30][3]</code></td><td class="r"><code>1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0dc916]</code></td></tr>
 </table></div>
 <p>It departs from gp: <code>echo '[10, 20, 30][1]' | gp -q</code> gives <code>10</code>. Status: built. A 1-based
 list type for translated gp code, <code>vector</code>, is proposed.</p>
@@ -781,7 +781,7 @@ argument is seldom meant so. Scala's <code>List(1, 2, 3).map(_ * 10)</code> give
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sum([1..10], _1^2), fold(_1 + 2 * _2, [1, 2, 3])]</code></td><td class="r"><code>[385,11]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\&gt; [2,2]
-1:29 warning: &#39;_1&#39; alone makes the argument of &#39;h&#39; the function x -&gt; x: for a function of the whole, write &#39;x -&gt; …&#39; around the call [W03d207]</code></td><td class="r"></td></tr>
+1:29 warning: &#39;_1&#39; alone makes the argument of &#39;h&#39; the function x -&gt; x: for a function of the whole, write &#39;x -&gt; …&#39; around the call [W0e88ef]</code></td><td class="r"></td></tr>
 </table></div>
 <p>Where it matters, the arrow form names the variable: <code>d -&gt; h(d) + 1</code>. The handler of
 <code>guard</code> is the exception: <code>_1</code> there is the failed result itself (<code>guard(v[i], str(_1))</code>).</p>
@@ -849,7 +849,7 @@ itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</co
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;]</code></td><td class="r"><code>[2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_codepoints(&quot;hé&quot;), str.to_characters(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]</code></td><td class="r"><code>[&quot;é&quot;,&quot;él&quot;,\x{62}]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;abc&quot; + &quot;def&quot;</code></td><td class="r"><code>1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0a6fe6]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;abc&quot; + &quot;def&quot;</code></td><td class="r"><code>1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0dc916]</code></td></tr>
 </table></div>
 <p><code>perl -e 'print length("hé")'</code> and <code>echo '#"hé"' | gp -q</code> give <code>3</code>;
 <code class="long">python3.12 -c '.print(len("hé"))'</code> gives <code>2</code>. Rust's <code>"hé".len()</code> is <code>3</code>, its
@@ -971,9 +971,9 @@ of a seed and its dotted name (a warning: <code>W0</code>, by a seed of its own)
 <code>rud1 --explain ID</code> prints the explanation, written beside the code that raises the message;
 a policy names a warning by its id or its dotted name.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>t{[t{=n:C}, t{=n:C}]}</code></td><td class="r"><code>1:1 error a template of parts: both parts name n [E038b37]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>t{[t{=n:C}, t{=n:C}]}</code></td><td class="r"><code>1:1 error a template of parts: both parts name n [E05ff5c]</code></td></tr>
 </table></div>
-<p><code>rud1 --explain E038b37</code> starts with <code class="long">E038b37 template.parts.same_name</code> and lists the ways
+<p><code>rud1 --explain E05ff5c</code> starts with <code class="long">E05ff5c template.parts.same_name</code> and lists the ways
 out. Rust has the same idea (<code>rustc --explain E0308</code>), its ids from a counter.
 Reason (spec, principles): ids come from their origin, “predictable, good for parallelization,
 lock-free'' (the author). Status: built.</p>

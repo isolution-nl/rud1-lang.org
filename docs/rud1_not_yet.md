@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -17,7 +17,7 @@ lists the question as open, or two of its lines disagree). A rule that the spec 
 without a mark counts as decided here. A dash in Status: the spec has no plan for the form
 as written; the note in Today says more.
 
-The prototype is the one written in Lean, rud1 version 0.1.76; a second runtime, trud1 (in C++), gives the same answers on the whole test corpus.
+The prototype is the one written in Lean, rud1 version 0.2.0; a second runtime, trud1 (in C++), gives the same answers on the whole test corpus.
 The release is the executable `rud1`, from the C++ runtime; files end in `.rud`, and
 `rud1 -e 'code'` and `rud1 file.rud` below run them.
 
@@ -41,7 +41,7 @@ How to read the tables:
 |---|---|---|---|
 | `0x1F` | — | `1:1 error malformed number '0x1F': a number in a base is \x{1F}` (stays an error, spec §1) | `\x{1F} \\ 31` |
 | `my(_<+>_ : _+_ = (a, b) -> a + b); 1 <+> 2` | decided | `1:10 error expected ')', got punct ':'` (the borrowed level `: _+_` not built; `my(_<+>_(a, b)= a + b)` is, 2026-12-03) | `my(plus(a, b)= a + b); plus(1, 2) \\ 3` |
-| `my(x= 5); f"x = {x}"` | proposed | `1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E0f3966]` (the rud1 form named, 2026-12-02) | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` |
+| `my(x= 5); f"x = {x}"` | proposed | `1:11 error 'f"…"' is Python's formatted text; rud1 writes "…" ~ str(x), or say(x) for print(f"{x}") [E010940]` (the rud1 form named, 2026-12-02) | `my(x= 5); "x = " ~ str(x) \\ "x = 5"` |
 
 The other hyper operators (`>>*`, `*<<`, `>>[`) give the same message with their own
 token. A number in a base can be read by a template today (`$bin`, `$oct`, `$dec`, `$hex`).
@@ -67,7 +67,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 The check that `my(uint x= -1)` does not make, written out:
 
 ```text
-[rud1] my(x= uint(-1)); x  \\> 1:12 error uint(-1): -1 is negative, known when compiled [E074800]
+[rud1] my(x= uint(-1)); x  \\> 1:12 error uint(-1): -1 is negative, known when compiled [E0a1966]
 ```
 
 ## Functions (spec §4a, §8)

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html" class="here">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.1.76)</small></p>
+<p class="version"><small>(v0.2.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -507,7 +507,7 @@ compiler warns on every run:</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>for(i &lt;- [1, 2, 3], i^2)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W047f38]
+<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]
 9</code></pre>
 <p>End such a script with <code>0;</code>, or write the values: <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
 <h2 id="lists">Lists</h2>
@@ -638,7 +638,7 @@ say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
 <pre class="text"><code>6
-we exited &lt;error(&quot;no such item: milk [E04cd7e]&quot;)&gt; at 030.rud:2:37
+we exited &lt;error(&quot;no such item: milk [E08184d]&quot;)&gt; at 030.rud:2:37
   in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)</code></pre>
 <p>The exit status of that run is 1. <code>exit(n)</code> ends the program at once with status <code>n</code> (0 to
 255), and <code>exit(n, message)</code> writes the message to standard error first. This one ends with
@@ -719,7 +719,7 @@ a memo of each place and item.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(deprecated_( old(x)= x + 1 )_deprecated); old(2)</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output:</p>
-<pre class="text"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W00ceb1]
+<pre class="text"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
 3</code></pre>
 <p>A region marks a piece of code that may run only under conditions (proposed, designed in
 part): <code>SOx_( … )_SOx</code> around the code that has to comply.
@@ -732,7 +732,7 @@ Another region the author names: <code class="long">requires_fresh_currency_exch
 <h2 id="messages-and-policies">Messages and policies</h2>
 <p>Every message that has more than one way out carries an id, and <code>rud1 --explain ID</code> explains
 it:</p>
-<p><code>rud1 --explain W00ceb1</code> says what <code>deprecated</code> means, with an example and the ways out,
+<p><code>rud1 --explain W0cd2c8</code> says what <code>deprecated</code> means, with an example and the ways out,
 among them the policy that moves the warning out of sight.</p>
 <p>A policy is set on the command line as <code>-p.NAME=N</code> (<code>--policy.NAME=N</code>): the level of a
 warning, the warnings shown (<code>-p.warnings=0</code> shows none), a trace of each <code>uint</code> that went

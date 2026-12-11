@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 

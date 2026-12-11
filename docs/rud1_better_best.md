@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -323,7 +323,7 @@ Output:
 ```text
 -1
 False
-we exited <error("odd [E0d6b77]")> at 2:35
+we exited <error("odd [E065208]")> at 2:35
   in (half at 3:22, twice_half at 8:4)
 ```
 
@@ -346,7 +346,7 @@ out of range is an `error`, reading as well as storing.
 
 ```text
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\> [10,40,[10,40]]
-[rud1] [10, 20, 30][3]  \\> 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0a6fe6]
+[rud1] [10, 20, 30][3]  \\> 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0dc916]
 ```
 
 It departs from gp: `echo '[10, 20, 30][1]' | gp -q` gives `10`. Status: built. A 1-based
@@ -413,7 +413,7 @@ argument is seldom meant so. Scala's `List(1, 2, 3).map(_ * 10)` gives
 ```text
 [rud1] [sum([1..10], _1^2), fold(_1 + 2 * _2, [1, 2, 3])]  \\> [385,11]
 [rud1] my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\> [2,2]
-1:29 warning: '_1' alone makes the argument of 'h' the function x -> x: for a function of the whole, write 'x -> …' around the call [W03d207]
+1:29 warning: '_1' alone makes the argument of 'h' the function x -> x: for a function of the whole, write 'x -> …' around the call [W0e88ef]
 ```
 
 Where it matters, the arrow form names the variable: `d -> h(d) + 1`. The handler of
@@ -507,7 +507,7 @@ itself (`uint.read("42")`, `str(42)`; `uint("42")` is the code points `[52,50]`)
 [rud1] [str.to_codepoints("hé"), str.to_characters("hé")]  \\> [[\x{68},\x{e9}],["h","é"]]
 [rud1] ["héllo"[1], "héllo"[1..2], b"abc"[1]]  \\> ["é","él",\x{62}]
 
-[rud1] "abc" + "def"  \\> 1:1 error "abc" + "def": no '+' for a str and a str, known when compiled [E0a6fe6]
+[rud1] "abc" + "def"  \\> 1:1 error "abc" + "def": no '+' for a str and a str, known when compiled [E0dc916]
 ```
 
 `perl -e 'print length("hé")'` and `echo '#"hé"' | gp -q` give `3`;
@@ -680,10 +680,10 @@ of a seed and its dotted name (a warning: `W0`, by a seed of its own), so a chan
 a policy names a warning by its id or its dotted name.
 
 ```text
-[rud1] t{[t{=n:C}, t{=n:C}]}  \\> 1:1 error a template of parts: both parts name n [E038b37]
+[rud1] t{[t{=n:C}, t{=n:C}]}  \\> 1:1 error a template of parts: both parts name n [E05ff5c]
 ```
 
-`rud1 --explain E038b37` starts with `E038b37 template.parts.same_name` and lists the ways
+`rud1 --explain E05ff5c` starts with `E05ff5c template.parts.same_name` and lists the ways
 out. Rust has the same idea (`rustc --explain E0308`), its ids from a counter.
 Reason (spec, principles): ids come from their origin, "predictable, good for parallelization,
 lock-free'' (the author). Status: built.

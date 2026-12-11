@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -390,7 +390,7 @@ Output:
 
 ```text
 4
-we exited <error("odd: 7 [E0f5eea]")> at 091.rud:1:28
+we exited <error("odd: 7 [E00eb94]")> at 091.rud:1:28
   in (half at 091.rud:3:5, say at 091.rud:3:1)
 ```
 

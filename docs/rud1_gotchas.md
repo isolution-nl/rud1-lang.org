@@ -1,6 +1,6 @@
 # rud1 gotchas
 
-<small>(v0.1.76)</small>
+<small>(v0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -321,7 +321,7 @@ backslash form exists only inside a quote or a set.
     the `_1` is the failed result itself, not a function, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
     `?1._state()` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1._text()))` writes
-    `x [E0bf88a]`.
+    `x [E08a3db]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as
     `[10, 20, 30][2]` is. So `my(a= 4); a/2 - 3` is an `underflow` (a `uint` less a
@@ -377,7 +377,7 @@ manual's.
 
 66. **`%d` does not make a number whole: you do.** Perl's `sprintf("%d", -3.75)` gives
     `-3` (towards zero, Perl 5.44, run), gp's `printf("%d", -3.75)` gives `-4` (floored, gp
-    2.19.0, run). In rud1 `sprintf("%d", -3.75)` is an `error`, `%d takes a whole number, not -3.75 [E02b613]`: the coder picks the rounding, on the value. `-3.75 // 1` is
+    2.19.0, run). In rud1 `sprintf("%d", -3.75)` is an `error`, `%d takes a whole number, not -3.75 [E07dbd0]`: the coder picks the rounding, on the value. `-3.75 // 1` is
     `-4` (floor, as gp; `[3.75 // 1, -3.75 // 1]` is `[3,-4]`); `truncate(-3.75)` is `-3`
     (towards zero, as Perl's `int`); `%s` writes the number as it is.
 

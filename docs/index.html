@@ -257,7 +257,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.1.76)</small></p>
+<p><small>(v0.2.0)</small></p>
 <p><strong>Exact numbers, errors as states of a value, and one checked
 template language that reads and writes binary and text
 formats.</strong></p>
@@ -369,8 +369,8 @@ quiet); <code>-n</code> runs it once for each line of the input,
 language has, and rud1 writes otherwise, is an error that names rud1's
 form.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E0dded3]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, b= 0); a &amp;&amp; b</code></td><td class="r"><code>1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E04dedd]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E067632]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, b= 0); a &amp;&amp; b</code></td><td class="r"><code>1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E03cd7e]</code></td></tr>
 </table></div>
 <h2 id="what-is-to-come-decided-or-planned">What is to come (decided or
 planned)</h2>
@@ -402,6 +402,13 @@ violations, such as guarded data that crosses to where it may not
 go.</li>
 </ul>
 <h2 id="install">Install</h2>
+<p>With Homebrew (macOS arm64, Linux aarch64 and x86_64):</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install isolution-nl/rud1/rud1</span></code></pre></div>
+<p>Or download the archive for your system from the release, check it
+(below), unpack it and put its <code>bin/</code> on your PATH:
+<code>rud1</code> reads its library from <code>share/rud1/lib/</code>
+beside it, <code>trud1</code> has the library built in.</p>
 <p>A release (from 0.2.0 on) holds an archive per system,
 <code>rud1-VERSION-OS-ARCH.tar.gz</code>, the file
 <code>SHA256SUMS</code> with their sums, and
@@ -410,9 +417,9 @@ href="minisign.pub"><code>minisign.pub</code></a> of this repository
 (SLH-DSA, key ID <code>967FFCB00A00A9D2</code>); checking with it needs
 <a href="https://jedisct1.github.io/minisign/">minisign</a> 2.0 or later
 (0.x knows only Ed25519 keys). In the folder with the downloads:</p>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minisign</span> <span class="at">-V</span> <span class="at">-p</span> minisign.pub <span class="at">-m</span> SHA256SUMS</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minisign</span> <span class="at">-V</span> <span class="at">-p</span> minisign.pub <span class="at">-m</span> SHA256SUMS</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
 <p>The first checks the signature (it reads
 <code>SHA256SUMS.minisig2</code>), the second the archives you
 downloaded against the sums. With Homebrew the formula's sha256 is the

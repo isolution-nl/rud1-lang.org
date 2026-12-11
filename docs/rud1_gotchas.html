@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html" class="here">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-gotchas">rud1 gotchas</h1>
-<p class="version"><small>(v0.1.76)</small></p>
+<p class="version"><small>(v0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -593,7 +593,7 @@ warning. The handler of <code>guard</code> is the exception: in <code class="lon
 the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
 the state: the compiler refuses it and names the language's call on the state's container,
 <code>?1._state()</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1._text()))</code> writes
-<code>x [E0bf88a]</code>.</li>
+<code>x [E08a3db]</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
 <code>4/2</code> is a <code>t_INT</code>: <code>4/2 === 2</code> is <code>True</code>, and <code>[10, 20, 30][4/2]</code> is 30, as
 <code>[10, 20, 30][2]</code> is. So <code>my(a= 4); a/2 - 3</code> is an <code>underflow</code> (a <code>uint</code> less a
@@ -648,7 +648,7 @@ for what comes first): the last <code>END</code> met runs first.</li>
 <ol start="66">
 <li><strong><code>%d</code> does not make a number whole: you do.</strong> Perl's <code>sprintf("%d", -3.75)</code> gives
 <code>-3</code> (towards zero, Perl 5.44, run), gp's <code>printf("%d", -3.75)</code> gives <code>-4</code> (floored, gp
-2.19.0, run). In rud1 <code>sprintf("%d", -3.75)</code> is an <code>error</code>, <code class="long">%d takes a whole number, not -3.75 [E02b613]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
+2.19.0, run). In rud1 <code>sprintf("%d", -3.75)</code> is an <code>error</code>, <code class="long">%d takes a whole number, not -3.75 [E07dbd0]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
 <code>-4</code> (floor, as gp; <code>[3.75 // 1, -3.75 // 1]</code> is <code>[3,-4]</code>); <code>truncate(-3.75)</code> is <code>-3</code>
 (towards zero, as Perl's <code>int</code>); <code>%s</code> writes the number as it is.</li>
 </ol>
