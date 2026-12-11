@@ -353,9 +353,6 @@ backslash form exists only inside a quote or a set.
     `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the user, 2026-11-28: "What the compiler can catch, it should.'').
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
-62. **Positions in messages count characters, not bytes** (2026-12-07, the user: "Whenever codepoint was said, likely EGC was meant."): a column is the extended grapheme cluster, as `#s` counts. `say("é"); zz` and `say("e"); zz` both give `1:11 error undeclared 'zz'`,
-    though the `é` is two bytes of UTF-8. Inside a template too:
-    `unpack(t{"é" C}, b"\x{c3}\x{a9}")` reports its `C` at `template 1:5`, as with `"e"`.
 
 The gp side at large (0-based lists, `my(r)` without a value, `quit`) is the `pari2rud1`
 manual's.

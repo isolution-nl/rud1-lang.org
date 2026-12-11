@@ -1205,7 +1205,7 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 > [1,2,3]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted`](#__CORE__.sorted), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp)
 
 <a id="sqrtint"></a>
 ### `sqrtint(x)` (numbers)
@@ -1825,6 +1825,13 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_
 merge sort; the halves and the merge are built by \~=, so that an index into them is not computed again
 
 Calls: [`__CORE__.merged`](#__CORE__.merged)
+
+<a id="__CORE__.sorted_cmp"></a>
+### `__CORE__.sorted_cmp(L, le)`
+
+L sorted by cmp at once (\_\_CORE\_\_.sort\_cmp, batch 55); where a comparison fails, by le one pair at a time, which gives what the first failed comparison gives
+
+Calls: [`__CORE__.sorted`](#__CORE__.sorted)
 
 <a id="__CORE__.std_handle"></a>
 ### `__CORE__.std_handle(id, r)`

@@ -214,7 +214,7 @@ holds the proofs about the language's rules; the release is the executable <code
 C++ runtime that gives the same answers on the whole test corpus.</p>
 <h2 id="the-first-release">The first release</h2>
 <div class="tw"><table>
-<colgroup><col style="width:65.9%"><col style="width:34.1%"></colgroup>
+<colgroup><col style="width:56.6%"><col style="width:43.4%"></colgroup>
 
 <thead>
 <tr>
@@ -225,7 +225,7 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 <tbody>
 <tr>
 <td style="text-align: left;">one executable, <code>rud1</code>: a one-liner, a file, standard input, and the REPL</td>
-<td style="text-align: left;">built (the REPL with plain lines)</td>
+<td style="text-align: left;">built</td>
 </tr>
 <tr>
 <td style="text-align: left;">C++ as the host language, whole numbers by GMP</td>
@@ -233,7 +233,7 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 </tr>
 <tr>
 <td style="text-align: left;">the REPL, after gp's: the prompt <code>? </code>, every value numbered (<code>%1</code>, <code>%</code>)</td>
-<td style="text-align: left;">built (plain lines)</td>
+<td style="text-align: left;">built, its lines edited by libedit on a terminal; a history file only when asked (<code>-p.repl.histfile=PATH</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;">the language of the sections below: numbers, names, functions, loops, lists, strings, bytes</td>
@@ -249,7 +249,7 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 </tr>
 <tr>
 <td style="text-align: left;">a float of infinite precision as the default float</td>
-<td style="text-align: left;">decided</td>
+<td style="text-align: left;">built: a real is kept exact (<code>0.1 + 0.2 == 0.3</code> is <code>True</code>, <code>sqrt(2)^2</code> is 2); <code>f64</code> by declaration</td>
 </tr>
 <tr>
 <td style="text-align: left;">templates: <code>unpack</code> and <code>pack</code> for binary data and text formats</td>
@@ -277,11 +277,11 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 </tr>
 <tr>
 <td style="text-align: left;">policies on the command line: <code>-p.NAME=N</code></td>
-<td style="text-align: left;">built for warnings, <code>underflow</code>, <code>unpack</code></td>
+<td style="text-align: left;">built for warnings, <code>underflow</code>, <code>unpack</code>, the dry run, the REPL's settings; <code>-p.main.impure=strict</code> refused, not built</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>sprintf</code> with Perl's formats, written in rud1 with templates</td>
-<td style="text-align: left;">built, as a library file</td>
+<td style="text-align: left;"><code>printf</code> and <code>sprintf</code> with Perl's formats</td>
+<td style="text-align: left;">built: <code>printf</code> in the core, <code>format.sprintf</code> a library file (<code>use("format")</code>) written in rud1 with templates</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>use</code> and modules</td>
@@ -289,7 +289,7 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 </tr>
 <tr>
 <td style="text-align: left;">files and handles</td>
-<td style="text-align: left;">not designed yet</td>
+<td style="text-align: left;">built: <code>fs.read</code>, <code>fs.write</code>, <code>fs.remove</code>, <code>fs.rename</code>, <code>fs.mkdir</code>, <code>fs.list</code>, <code>fs.stat</code>, <code>fs.exists</code>, the standard handles; a change outside only with <code>-w=1</code> (a dry run by default)</td>
 </tr>
 <tr>
 <td style="text-align: left;">filters as executable scripts (<code>#!/usr/bin/env trud1</code>): <code>cat</code>, <code>grep</code>, <code>sed</code>, <code>sort</code>, <code>cut</code>, <code>diff</code> and more, and the CSV ones, <code>csvcut</code>, <code>csvgrep</code>, <code>csvsort</code>, <code>csvjoin</code>, <code>csvstat</code>, by the module <code>csv</code> (RFC 4180)</td>
@@ -298,6 +298,22 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 <tr>
 <td style="text-align: left;">a binding to libpari, as a module</td>
 <td style="text-align: left;">decided: the separate package <code>pari.rud</code>, for the C++ runtime alone (<code>use("pari")</code>, <code>pari.factorint(n)</code>, values of the type <code>GEN_</code>); the Lean prototype refuses <code>use("pari")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">the version: <code>rud1 --version</code>, the commit and the library's hash</td>
+<td style="text-align: left;">built</td>
+</tr>
+<tr>
+<td style="text-align: left;">the normalized form, <code>rud1 -w=n</code> (<code>-w=layout</code> the layout alone)</td>
+<td style="text-align: left;">built</td>
+</tr>
+<tr>
+<td style="text-align: left;">the library shown, <code>rud1 --lib</code></td>
+<td style="text-align: left;">built</td>
+</tr>
+<tr>
+<td style="text-align: left;">the release archive <code>rud1-VERSION-OS-ARCH.tar.gz</code> by <code>tools/release.sh</code>: macOS arm64, Linux arm64 and x86-64 (static, musl)</td>
+<td style="text-align: left;">built; the Linux build checked 2026-12-11</td>
 </tr>
 </tbody>
 </table></div>

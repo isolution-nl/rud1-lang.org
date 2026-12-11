@@ -1456,7 +1456,8 @@ href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
-href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
+href="#__CORE__.sorted"><code>__CORE__.sorted</code></a>, <a
+href="#__CORE__.sorted_cmp"><code>__CORE__.sorted_cmp</code></a></p>
 <p><a id="sqrtint"></a></p>
 <h3 id="sqrtintx-numbers"><code>sqrtint(x)</code> (numbers)</h3>
 <p>the greatest whole number whose square is not above x, x not below 0
@@ -2072,6 +2073,14 @@ href="#__CORE__.not_number"><code>__CORE__.not_number</code></a></p>
 index into them is not computed again</p>
 <p>Calls: <a
 href="#__CORE__.merged"><code>__CORE__.merged</code></a></p>
+<p><a id="__CORE__.sorted_cmp"></a></p>
+<h3
+id="__core__sorted_cmpl-le"><code>__CORE__.sorted_cmp(L, le)</code></h3>
+<p>L sorted by cmp at once (__CORE__.sort_cmp, batch 55); where a
+comparison fails, by le one pair at a time, which gives what the first
+failed comparison gives</p>
+<p>Calls: <a
+href="#__CORE__.sorted"><code>__CORE__.sorted</code></a></p>
 <p><a id="__CORE__.std_handle"></a></p>
 <h3
 id="__core__std_handleid-r"><code>__CORE__.std_handle(id, r)</code></h3>

@@ -28,25 +28,29 @@ C++ runtime that gives the same answers on the whole test corpus.
 
 | Part | Status |
 |---|---|
-| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built (the REPL with plain lines) |
+| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built |
 | C++ as the host language, whole numbers by GMP | built, its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) |
-| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built (plain lines) |
+| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built, its lines edited by libedit on a terminal; a history file only when asked (`-p.repl.histfile=PATH`) |
 | the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built |
 | results with a state (`error`, `undef`, `underflow`, …) instead of exceptions | built |
 | no silent rounding: a float that would round is an error | built |
-| a float of infinite precision as the default float | decided |
+| a float of infinite precision as the default float | built: a real is kept exact (`0.1 + 0.2 == 0.3` is `True`, `sqrt(2)^2` is 2); `f64` by declaration |
 | templates: `unpack` and `pack` for binary data and text formats | built |
 | a template refused when compiled when reading by it would take time that grows faster than the data | built, the rule proposed |
 | functions pure unless the compiler finds an effect | decided |
 | status words on declarations: `deprecated_( … )_deprecated` | built |
 | regions with conditions and taint: `SOx_( … )_SOx` | proposed, designed in part |
 | messages with an id and an explanation: `rud1 --explain` | built |
-| policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack` |
-| `sprintf` with Perl's formats, written in rud1 with templates | built, as a library file |
+| policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` refused, not built |
+| `printf` and `sprintf` with Perl's formats | built: `printf` in the core, `format.sprintf` a library file (`use("format")`) written in rud1 with templates |
 | `use` and modules | built (`use("format")`, the bare modules) |
-| files and handles | not designed yet |
+| files and handles | built: `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
 | filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | built, in `doc/examples/filters/` |
 | a binding to libpari, as a module | decided: the separate package `pari.rud`, for the C++ runtime alone (`use("pari")`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use("pari")` |
+| the version: `rud1 --version`, the commit and the library's hash | built |
+| the normalized form, `rud1 -w=n` (`-w=layout` the layout alone) | built |
+| the library shown, `rud1 --lib` | built |
+| the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.sh`: macOS arm64, Linux arm64 and x86-64 (static, musl) | built; the Linux build checked 2026-12-11 |
 
 The binding to libpari is the C++ runtime's alone (the user: "trud1 only'').
 

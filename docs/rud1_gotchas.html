@@ -625,9 +625,6 @@ is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <code class="long">we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
-<li><strong>Positions in messages count characters, not bytes</strong> (2026-12-07, the user: "Whenever codepoint was said, likely EGC was meant."): a column is the extended grapheme cluster, as <code>#s</code> counts. <code>say("é"); zz</code> and <code>say("e"); zz</code> both give <code>1:11 error undeclared 'zz'</code>,
-though the <code>é</code> is two bytes of UTF-8. Inside a template too:
-<code class="long">unpack(t{"é" C}, b"\x{c3}\x{a9}")</code> reports its <code>C</code> at <code>template 1:5</code>, as with <code>"e"</code>.</li>
 </ol>
 <p>The gp side at large (0-based lists, <code>my(r)</code> without a value, <code>quit</code>) is the <code>pari2rud1</code>
 manual's.</p>
