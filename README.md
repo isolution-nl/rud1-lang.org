@@ -145,6 +145,16 @@ otherwise, is an error that names rud1's form.
 
 ## Install
 
+With Homebrew (macOS arm64, Linux aarch64 and x86_64):
+
+```sh
+brew install isolution-nl/rud1/rud1
+```
+
+Or download the archive for your system from the release, check it (below), unpack it and put
+its `bin/` on your PATH: `rud1` reads its library from `share/rud1/lib/` beside it, `trud1` has
+the library built in.
+
 A release (from 0.2.0 on) holds an archive per system, `rud1-VERSION-OS-ARCH.tar.gz`, the file
 `SHA256SUMS` with their sums, and `SHA256SUMS.minisig2`, its signature. The public key is
 [`minisign.pub`](minisign.pub) of this repository (SLH-DSA, key ID `967FFCB00A00A9D2`); checking
