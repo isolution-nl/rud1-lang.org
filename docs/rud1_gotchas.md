@@ -1,6 +1,6 @@
 # rud1 gotchas
 
-<small>(v0.2.0)</small>
+<small>(v0.3.77; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release. Its examples run on today's prototype too; what the prototype does not do yet is the

@@ -257,7 +257,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.2.0)</small></p>
+<p><small>(v0.3.77; released: 0.2.0)</small></p>
 <p><strong>Exact numbers, errors as states of a value, and one checked
 template language that reads and writes binary and text
 formats.</strong></p>
@@ -402,28 +402,34 @@ violations, such as guarded data that crosses to where it may not
 go.</li>
 </ul>
 <h2 id="install">Install</h2>
-<p>With Homebrew (macOS arm64, Linux aarch64 and x86_64):</p>
+<p><strong>macOS</strong> (Apple silicon) and <strong>Linux</strong>
+(aarch64, x86_64), with Homebrew:</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install isolution-nl/rud1/rud1</span></code></pre></div>
-<p>Or download the archive for your system from the release, check it
-(below), unpack it and put its <code>bin/</code> on your PATH:
-<code>rud1</code> reads its library from <code>share/rud1/lib/</code>
-beside it, <code>trud1</code> has the library built in.</p>
-<p>A release (from 0.2.0 on) holds an archive per system,
-<code>rud1-VERSION-OS-ARCH.tar.gz</code>, the file
-<code>SHA256SUMS</code> with their sums, and
-<code>SHA256SUMS.minisig2</code>, its signature. The public key is <a
-href="minisign.pub"><code>minisign.pub</code></a> of this repository
-(SLH-DSA, key ID <code>967FFCB00A00A9D2</code>); checking with it needs
-<a href="https://jedisct1.github.io/minisign/">minisign</a> 2.0 or later
-(0.x knows only Ed25519 keys). In the folder with the downloads:</p>
+<p><strong>Linux</strong> without Homebrew (the binaries are static: any
+distribution):</p>
 <div class="sourceCode" id="cb13"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minisign</span> <span class="at">-V</span> <span class="at">-p</span> minisign.pub <span class="at">-m</span> SHA256SUMS</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
-<p>The first checks the signature (it reads
-<code>SHA256SUMS.minisig2</code>), the second the archives you
-downloaded against the sums. With Homebrew the formula's sha256 is the
-check.</p>
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">V</span><span class="op">=</span>0.2.0 <span class="va">A</span><span class="op">=</span><span class="va">$(</span><span class="fu">uname</span> <span class="at">-m</span> <span class="kw">|</span> <span class="fu">sed</span> s/aarch64/arm64/<span class="va">)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LO</span> https://github.com/isolution-nl/rud1-lang.org/releases/download/v<span class="va">$V</span>/rud1-<span class="va">$V</span>-linux-<span class="va">$A</span>.tar.gz</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> rud1-<span class="va">$V</span>-linux-<span class="va">$A</span>.tar.gz <span class="kw">&amp;&amp;</span> <span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/rud1-</span><span class="va">$V</span><span class="st">-linux-</span><span class="va">$A</span><span class="st">/bin:</span><span class="va">$PATH</span><span class="st">&quot;</span></span></code></pre></div>
+<p><strong>macOS</strong> without Homebrew: the same with
+<code>rud1-$V-darwin-arm64.tar.gz</code>.</p>
+<p><strong>Windows</strong>: not yet.</p>
+<p>Then <code>rud1 --version</code>; <code>rud1</code> alone starts the
+REPL. <code>rud1</code> reads its library from
+<code>share/rud1/lib/</code> beside its <code>bin/</code>;
+<code>trud1</code> has the library built in.</p>
+<p><strong>Check a download</strong> (optional): a release holds
+<code>SHA256SUMS</code> and its signature
+<code>SHA256SUMS.minisig2</code>; the key is <a
+href="minisign.pub"><code>minisign.pub</code></a> (SLH-DSA, key ID
+<code>967FFCB00A00A9D2</code>), checked with <a
+href="https://jedisct1.github.io/minisign/">minisign</a> 2.0 or later.
+In the folder with the downloads:</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minisign</span> <span class="at">-V</span> <span class="at">-p</span> minisign.pub <span class="at">-m</span> SHA256SUMS</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
+<p>Homebrew checks the formula's sha256 itself.</p>
 <h2 id="documents">Documents</h2>
 <div class="tw"><table>
 <colgroup><col style="width:14.6%"><col style="width:85.4%"></colgroup>

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.2.0)</small>
+<small>(v0.3.77; released: 0.2.0)</small>
 
 Every function of the library with a doc comment, made from the doc comments themselves (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
