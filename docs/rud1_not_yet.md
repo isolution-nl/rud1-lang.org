@@ -176,7 +176,7 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 |---|---|---|---|
 | the uncondensed tree (every item with position and length) | decided; how it is asked for: open | no form to try | — |
 | `unpack(t{"\N{DIGIT ONE}"}, b"1")` | decided | `1:8 error template 1:1: \N{name} is not built yet (it waits for the table of names)` | `unpack(t{"\x{31}"}, b"1") \\ [b"1"]` |
-| `unpack(t{&X}, b"e\x{cc}\x{81}")` | decided | `1:8 error template 1:1: the built-in pattern &X is not built yet` | `unpack(t{(?u: a2)}, b"e\x{cc}\x{81}") \\ ["é"]` (code points, counted by hand) |
+| `unpack(t{&X}, b"e\x{cc}\x{81}")` | built (2026-12-12) | `["é"]` | `unpack(t{(?u: a)}, b"e\x{cc}\x{81}") \\ ["é"]` (`(?u: … )` counts grapheme clusters too; `(?uc: … )` code points) |
 | `unpack(b"C n", b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` (a template in a `bytes` value) | `unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]` |
 | `unpack(q{C n}, b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` | `unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]` |
 | `my(hex= t{%[0-9a-f]}); unpack(t{&hex}, b"a")` | proposed | `1:31 error template 1:1: the pattern &hex is not defined` | `unpack(t{&hex ::= %[0-9a-f] ; &hex}, b"a") \\ [b"a"]` |

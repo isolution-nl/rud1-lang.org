@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=907394ae" />
+<link rel="stylesheet" href="site.css?v=79bb1803" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html" class="here">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -469,7 +469,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>oo // 2</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("not in the core yet: '//' with oo")&gt; at 1:1</code> (also <code>%</code>, <code>^</code>, <code>sqrt</code>; the other operations on <code>oo</code> built in generation 55, spec §8.1)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("not in the core yet: '/<wbr>/<wbr>' with oo")&gt; at 1:1</code> (also <code>%</code>, <code>^</code>, <code>sqrt</code>; the other operations on <code>oo</code> built in generation 55, spec §8.1)</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
@@ -656,7 +656,7 @@ the template parser reads, and the <code>template</code> value (<code>t{…}</co
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).
 Sentences of the spec that still say "<code>unpack</code> is not built" are older than that build.</p>
 <div class="tw"><table>
-<colgroup><col style="width:21.2%"><col style="width:8.1%"><col style="width:51.2%"><col style="width:19.5%"></colgroup>
+<colgroup><col style="width:21.3%"><col style="width:8.8%"><col style="width:48.7%"><col style="width:21.2%"></colgroup>
 
 <thead>
 <tr>
@@ -681,9 +681,9 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 </tr>
 <tr>
 <td style="text-align: left;"><code class="long">unpack(t{&amp;X}, b"e\x{cc}\x{81}")</code></td>
-<td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:8 error template 1:1: the built-in pattern &amp;X is not built yet</code></td>
-<td style="text-align: left;"><code class="long">unpack(t{(?u: a2)}, b"e\x{cc}\x{81}") \\ ["é"]</code> (code points, counted by hand)</td>
+<td style="text-align: left;">built (2026-12-12)</td>
+<td style="text-align: left;"><code>["é"]</code></td>
+<td style="text-align: left;"><code class="long">unpack(t{(?u: a)}, b"e\x{cc}\x{81}") \\ ["é"]</code> (<code>(?u: … )</code> counts grapheme clusters too; <code>(?uc: … )</code> code points)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code class="long">unpack(b"C n", b"A\x{00}\x{01}")</code></td>
@@ -939,7 +939,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <h2 id="built-but-different-from-the-spec-today">Built, but different from the spec today</h2>
 <p>None of the confirmed bugs of the audit of generation 30 is left.</p>
 <p>Repaired in generation 37: output lost on a full disk is told (spec §5a).
-<code class="long">rud1 -e '.say("hi"); 5' &gt; /dev/full</code> gave status 0 and nothing on <code>stderr</code>; now
+<code class="long">rud1 -e '.say("hi"); 5' &gt; /<wbr>dev/<wbr>full</code> gave status 0 and nothing on <code>stderr</code>; now
 <code class="long">rud1: cannot write standard output: resource exhausted (error code: 28, no space left on device)</code> and status 1 (an <code>exit(n)</code> with n not 0 keeps its status). A name twice in a
 destructuring assignment is a compile error (spec §2):<br />
 <code class="long">[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment</code></p>

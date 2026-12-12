@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=907394ae" />
+<link rel="stylesheet" href="site.css?v=79bb1803" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -746,7 +746,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_gzip_member</code></td>
-<td style="text-align: left;"><code class="long">t{"\x{1f}\x{8b}" method:C text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1 =rsv:b3 ??[=rsv == 0] mtime:V xfl:C os:C extra:(v/a)[=fextra] name:(a* "\x{0}")[=fname] comment:(a* "\x{0}")[=fcomment] hcrc:(v)[=fhcrc] data:a* crc:V isize:V}</code><br />Reads a gzip member: the header, whose flag bits say which optional parts follow, then the compressed data, its CRC and its size.</td>
+<td style="text-align: left;"><code class="long">t{"\x{1f}\x{8b}" method:C text:b1 =fhcrc:b1 =fextra:b1 =fname:b1 =fcomment:b1 =rsv:b3 ??[=rsv == 0] mtime:V xfl:C os:C extra:(v/<wbr>a)[=fextra] name:(a* "\x{0}")[=fname] comment:(a* "\x{0}")[=fcomment] hcrc:(v)[=fhcrc] data:a* crc:V isize:V}</code><br />Reads a gzip member: the header, whose flag bits say which optional parts follow, then the compressed data, its CRC and its size.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_head_rest</code></td>
@@ -786,7 +786,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_pk_files</code></td>
-<td style="text-align: left;"><code class="long">t{"PK" =n:C files:(name:C/a size:v)[=n]}</code><br />Reads "PK" and a count, then that many files, each a name with its length and a size (16 bits, little-endian).</td>
+<td style="text-align: left;"><code class="long">t{"PK" =n:C files:(name:C/<wbr>a size:v)[=n]}</code><br />Reads "PK" and a count, then that many files, each a name with its length and a size (16 bits, little-endian).</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_png</code></td>
@@ -810,7 +810,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_tagged_value</code></td>
-<td style="text-align: left;"><code class="long">t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}</code><br />Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it.</td>
+<td style="text-align: left;"><code class="long">t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/<wbr>a)}</code><br />Reads a tag byte: tag 1 is followed by a 16-bit number, tag 2 by a text with its length before it.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_three_bytes_be16s</code></td>
@@ -826,7 +826,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_typed_values</code></td>
-<td style="text-align: left;"><code class="long">t{&amp;val ::= int:("I" n:C) | str:("S" s:C/a) ; &amp;val*}</code><br />Reads values up to the end, each "I" with a byte, or "S" with a text that has its length before it.</td>
+<td style="text-align: left;"><code class="long">t{&amp;val ::= int:("I" n:C) | str:("S" s:C/<wbr>a) ; &amp;val*}</code><br />Reads values up to the end, each "I" with a byte, or "S" with a text that has its length before it.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1045,7 +1045,7 @@ Fizz
 13
 14
 FizzBuzz</code></pre>
-<h3 id="sieve-of-eratosthenes-rosettabasicsieve_of_eratosthenesrud">Sieve of Eratosthenes (<code class="long">rosetta/basic/Sieve_of_Eratosthenes.rud</code>)</h3>
+<h3 id="sieve-of-eratosthenes-rosettabasicsieve_of_eratosthenesrud">Sieve of Eratosthenes (<code class="long">rosetta/<wbr>basic/<wbr>Sieve_of_Eratosthenes.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Sieve of Eratosthenes */
 my
@@ -1062,14 +1062,14 @@ my
 say(primes(100));</code></td><td class="r"></td></tr>
 <tr><td class="o"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></td></tr>
 </table></div>
-<h3 id="greatest-common-divisor-rosettabasicgreatest_common_divisorrud">Greatest common divisor (<code class="long">rosetta/basic/Greatest_common_divisor.rud</code>)</h3>
+<h3 id="greatest-common-divisor-rosettabasicgreatest_common_divisorrud">Greatest common divisor (<code class="long">rosetta/<wbr>basic/<wbr>Greatest_common_divisor.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Greatest common divisor */
 my(gcd(a, b)= if(0 == b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></td><td class="r"></td></tr>
 <tr><td class="o"><code>[21,21,17,0,1099511627776]</code></td></tr>
 </table></div>
-<h3 id="fibonacci-sequence-rosettaseasonedfibonacci_sequencerud">Fibonacci sequence (<code class="long">rosetta/seasoned/Fibonacci_sequence.rud</code>)</h3>
+<h3 id="fibonacci-sequence-rosettaseasonedfibonacci_sequencerud">Fibonacci sequence (<code class="long">rosetta/<wbr>seasoned/<wbr>Fibonacci_sequence.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Fibonacci sequence (fast doubling: about log2(n) steps) */
 my
@@ -1087,7 +1087,7 @@ say(fib(100));</code></td><td class="r"></td></tr>
 <tr><td class="o"><code>[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765]
 354224848179261915075</code></td></tr>
 </table></div>
-<h3 id="hailstone-sequence-rosettaseasonedhailstone_sequencerud">Hailstone sequence (<code class="long">rosetta/seasoned/Hailstone_sequence.rud</code>)</h3>
+<h3 id="hailstone-sequence-rosettaseasonedhailstone_sequencerud">Hailstone sequence (<code class="long">rosetta/<wbr>seasoned/<wbr>Hailstone_sequence.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Hailstone sequence */
 my
@@ -1102,7 +1102,7 @@ say(longest(703));</code></td><td class="r"></td></tr>
 <tr><td class="o"><code>112 elements: [27,82,41,124] ... [8,4,2,1]
 [703,171]</code></td></tr>
 </table></div>
-<h3 id="reverse-a-string-rosettaseasonedreverse_a_stringrud">Reverse a string (<code class="long">rosetta/seasoned/Reverse_a_string.rud</code>)</h3>
+<h3 id="reverse-a-string-rosettaseasonedreverse_a_stringrud">Reverse a string (<code class="long">rosetta/<wbr>seasoned/<wbr>Reverse_a_string.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Reverse a string (by characters) */
 my(reverse(s)= fold((r, c) -&gt; c ~ r, &quot;&quot;, str.to_characters(s)));

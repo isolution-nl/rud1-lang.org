@@ -33,7 +33,7 @@ small{color:var(--muted);font-size:.85rem}
 strong{font-weight:650}
 code{font-family:var(--mono);font-size:.88em;background:var(--code-bg);padding:.1em .3em;
   border-radius:3px;border:1px solid var(--code-box);-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap;hyphens:none;overflow-wrap:normal}
-code.long{white-space:normal}
+code.long{white-space:normal;overflow-wrap:anywhere}
 pre{font-family:var(--mono);font-size:.86rem;line-height:1.55;background:var(--code-bg);
   border:1px solid var(--line);padding:.85rem 1rem;margin-top:0;margin-bottom:1.4rem;
   overflow-x:auto;white-space:pre}

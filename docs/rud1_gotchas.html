@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=907394ae" />
+<link rel="stylesheet" href="site.css?v=79bb1803" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html" class="here">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -543,7 +543,7 @@ patterns of both pieces are pooled (one defined in both, differently, is an <cod
 are the headers. Each piece has to be a template by itself: a count can't be named in one
 piece and used in the next (<code>t{ a[=n]}</code> alone is a compile error). A join that is no
 template is an <code>error</code> at run time, a compile error when every part is a literal.</li>
-<li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/a}, b"\x{02}hi")</code> is
+<li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/<wbr>a}, b"\x{02}hi")</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
 <code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
 (<code>h</code>, <code>H</code>) are a <code>str</code>.</li>
@@ -622,7 +622,7 @@ a zero byte and takes it: <code class="long">unpack(t{a["\x{0}"] x*}, b"ab\x{00}
 <code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(t{a["\x{0}"]}, b"abc")</code>
 is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <li><strong>A run-time error of an operator says what and why.</strong> <code>my(inv(z)= 1/z); inv(0)</code> ends the program with
-<code class="long">we exited &lt;error("1 / 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
+<code class="long">we exited &lt;error("1 /<wbr> 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
 </ol>
@@ -660,7 +660,7 @@ is one token, the arrow of a generator (<code>[x | x &lt;- L]</code>), so <code>
 error <code class="long">a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
 <li><strong><code>v\2</code> is not gp's quotient.</strong> In gp <code>\</code> is the Euclidean quotient (<code>[3,9,27]\2</code>
 gives <code>[1, 4, 13]</code>, the user's run of gp). In rud1 a <code>\</code> after a value is the transpose
-(A94.8), so <code>v\2</code> is the compile error <code class="long">'\' after a value is the transpose; the quotient is '//': a // b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
+(A94.8), so <code>v\2</code> is the compile error <code class="long">'\' after a value is the transpose; the quotient is '/<wbr>/<wbr>': a /<wbr>/<wbr> b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
 quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 </ol>
 <h2 id="the-language-order-captures-and-conditions">The language: order, captures and conditions</h2>
