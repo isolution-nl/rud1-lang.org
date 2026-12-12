@@ -4,6 +4,11 @@
 
 <small>(v0.3.77; released: 0.2.0)</small>
 
+rud1 is meant for more than coders. Auditors, companies and AI tools are expected to
+welcome it too, because it caters for their needs wherever feasible: no silent limits and no
+silent ambiguity, checks before a program runs, errors that say where, and data formats
+described once for reading and writing. We aim for love.
+
 **Exact numbers, errors as states of a value, and one checked template language that reads
 and writes binary and text formats.**
 
@@ -17,11 +22,6 @@ test corpus.
 rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number of the type specimen of
 *Rudapithecus hungaricus*, a jaw found at Rudabánya in 1965
 ([RUD 1 (Rudi)](https://hu.wikipedia.org/wiki/RUD_1_%28Rudi%29), Hungarian Wikipedia).
-
-rud1 is meant for more than coders. Auditors, companies and AI tools are expected to
-welcome it too, because it caters for their needs wherever feasible: no silent limits and no
-silent ambiguity, checks before a program runs, errors that say where, and data formats
-described once for reading and writing. We aim for love.
 
 Every example below was run on the prototype; `\\` starts a comment, and what follows is what
 came out.
