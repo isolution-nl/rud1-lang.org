@@ -2,7 +2,7 @@
 
 <small>(v0.3.77; released: 0.2.0)</small>
 
-Every function of the library with a doc comment, made from the doc comments themselves (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
+Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
 ## By area
 
@@ -15,18 +15,428 @@ Every function of the library with a doc comment, made from the doc comments the
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
-- **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
-- **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
-- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_digits_of`](#format.fmt_digits_of), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_repeating`](#format.fmt_repeating), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
-- **io**: [`print`](#print), [`say`](#say)
+- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`mut`](#mut), [`my`](#my), [`next`](#next), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`until`](#until), [`while`](#while), [`xor`](#xor)
+- **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
+- **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
+- **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
+- **io**: [`.buffer`](#.buffer), [`.close`](#.close), [`.flush`](#.flush), [`.line`](#.line), [`.print`](#.print), [`.read`](#.read), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
-- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
-- **numbers**: [`Mod`](#Mod), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`logint`](#logint), [`max`](#max), [`min`](#min), [`prod`](#prod), [`round`](#round), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
+- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **numbers**: [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
+- **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
-- **program**: [`exit`](#exit), [`exit_status`](#exit_status), [`opts`](#opts)
-- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`subst`](#subst)
+- **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`signal`](#signal), [`spawn`](#spawn), [`task`](#task)
+- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str._print`](#str._print), [`str._say`](#str._say), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`bool`](#bool), [`bool.read`](#bool.read), [`bool.write`](#bool.write), [`bytes`](#bytes), [`bytes.from_sint`](#bytes.from_sint), [`decimal`](#decimal), [`decimal.read`](#decimal.read), [`f64`](#f64), [`int`](#int), [`int.read`](#int.read), [`int.write`](#int.write), [`list`](#list), [`nat`](#nat), [`nat.read`](#nat.read), [`nat.write`](#nat.write), [`num`](#num), [`num.read`](#num.read), [`rat`](#rat), [`rat.read`](#rat.read), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`sint.read`](#sint.read), [`sint.write`](#sint.write), [`srat`](#srat), [`srat.read`](#srat.read), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint), [`uint.read`](#uint.read), [`uint.write`](#uint.write), [`urat`](#urat), [`urat.read`](#urat.read), [`urat.write`](#urat.write)
 
 ## Entries
+
+<a id="op-21"></a>
+### `!e` (operators)
+
+not(e), the negation of the bool e; before another prefix too, !\#v; a signed operand takes parentheses, !(-x)
+
+<a id="op-21-3d"></a>
+### `a != b` (operators)
+
+whether a and b differ, the negation of ==; it does not chain
+
+<a id="op-21-3d-3d"></a>
+### `a !== b` (operators)
+
+whether a and b are not identical, the negation of ===; it does not chain
+
+<a id="op-23"></a>
+### `#v` (operators)
+
+the length of v, len(v): the elements of a list (oo for an endless one), the characters (grapheme clusters) of a str, the bytes of a bytes value
+
+<a id="op-25"></a>
+### `a % b` (operators)
+
+the Euclidean remainder of whole numbers, from 0 to below \|b\|, as gp's %: -7 % 3 is 2; in the REPL %N, % and %` name its values
+
+<a id="op-25-3d"></a>
+### `x%= e` (operators)
+
+x= x % e: x a mut name or a place, evaluated once
+
+<a id="op-2a"></a>
+### `a * b` (operators)
+
+the product of a and b; a list and a number each element times the number, two matrices (lists of rows) the matrix product
+
+<a id="op-2a-3d"></a>
+### `x*= e` (operators)
+
+x= x \* e: x a mut name or a place, evaluated once
+
+<a id="op-2b"></a>
+### `a + b` (operators)
+
+the sum of the numbers a and b, exact; +a, the prefix, the number a as it is; a str is joined by \~, never by +
+
+<a id="op-2b-3d"></a>
+### `x+= e` (operators)
+
+x= x + e: x a mut name or a place, evaluated once
+
+<a id="op-2d"></a>
+### `a - b` (operators)
+
+the difference of the numbers a and b; -a, the prefix, the negation of a (below \^: -x\^2 is -(x\^2))
+
+<a id="op-2d-3d"></a>
+### `x-= e` (operators)
+
+x= x - e: x a mut name or a place, evaluated once
+
+<a id="op-2d-3e"></a>
+### `(x) -> e` (operators)
+
+a lambda, a function without a name: ((x) -\> x \* 2)(3) is 6
+
+<a id=".."></a>
+### `[a .. b]` (operators)
+
+the whole numbers from a to b, as an element of a list or an index only: \[1 .. 4\] is \[1,2,3,4\]; \[a .. b; s\] by steps s, \[1 .. oo\] endless
+
+<a id=".alarm"></a>
+### `._alarm(s)` (tasks)
+
+a SIGTERM to the process itself s seconds on; a later one replaces it
+
+<a id=".alive"></a>
+### `t._alive()` (tasks)
+
+whether the task t still runs
+
+<a id=".await"></a>
+### `t._await()` (tasks)
+
+waits for the task t to end: of a do: task its value, of a child-process its exit value, the error \[child.signal\] when a signal ended it
+
+<a id=".buffer"></a>
+### `h._buffer(mode)` (io)
+
+the buffering of the handle h, "none", "line" or "block"; gives the mode before
+
+<a id=".close"></a>
+### `h._close()` (io)
+
+closes the handle h; L.\_close() each handle of the list L; .\_close() with no handle is refused
+
+<a id=".count"></a>
+### `T._count()` (types)
+
+the number of values of the type T, as T.count()
+
+<a id=".data"></a>
+### `e._data()` (states)
+
+the payload of the state e, the values given with it
+
+<a id=".deadline"></a>
+### `._deadline` (tasks)
+
+the time of the nearest deadline, oo with none
+
+<a id=".defaults"></a>
+### `._defaults` (program)
+
+the record of the defaults of the three kinds, .\_defaults.task.timeout and the rest
+
+<a id=".env"></a>
+### `._env` (program)
+
+the process's environment variables, a record of str; read by the top task
+
+<a id=".flush"></a>
+### `h._flush()` (io)
+
+writes out what the handle h holds back; .\_flush() standard output's
+
+<a id=".heritage"></a>
+### `._heritage` (tasks)
+
+the head of the task id a detached child cut off
+
+<a id=".id"></a>
+### `e._id()` (states)
+
+the message id of the state e, as an error shows it, \[E08aec0\]
+
+<a id=".id2msg"></a>
+### `._id2msg(id)` (program)
+
+the text of the message id id
+
+<a id=".job"></a>
+### `t._job(rec)` (tasks)
+
+gives the task t new work: its job-record replaced whole, its HUP bit set, so its .\_signals.hup() finds .\_task.job new
+
+<a id=".left"></a>
+### `._left` (tasks)
+
+the seconds before the nearest deadline, oo with none
+
+<a id=".line"></a>
+### `h._line(sep, timeout)` (io)
+
+one item of the handle h, up to and including the next match of its separator ("\\n" until set) or of sep for this call; eod at the end; no chomp; undef when nothing came within timeout seconds
+
+<a id=".misses"></a>
+### `t._misses()` (tasks)
+
+the heartbeats the child-process t has missed
+
+<a id=".now"></a>
+### `._now` (tasks)
+
+a reading of the nearest ticker, which moves it (-p.ticker=count: the same on every machine)
+
+<a id=".origin"></a>
+### `e._origin()` (states)
+
+where the state e arose, its place
+
+<a id=".pipe"></a>
+### `._pipe()` (tasks)
+
+a new pipe for the ends of child-processes, as .\_pipe.new()
+
+<a id=".print"></a>
+### `h._print(@v)` (io)
+
+the texts of v to the handle h, no newline; .\_print(…) standard output's
+
+<a id=".read"></a>
+### `h._read(timeout)` (io)
+
+the rest of the handle h, read to its end; .\_read() standard input's; undef when nothing came within timeout seconds
+
+<a id=".report"></a>
+### `._report(v)` (tasks)
+
+a report v in the queue of the task's starter
+
+<a id=".reports"></a>
+### `._reports()` (tasks)
+
+whether a report of a task this one started waits; .\_reports.take() the oldest one
+
+<a id=".run"></a>
+### `t._run()` (tasks)
+
+starts the task t (task(\[do: f\]), task(\[system: …\])); its value t
+
+<a id=".say"></a>
+### `h._say(@v)` (io)
+
+the texts of v and a newline to the handle h; .\_say(…) standard output's (inside DEBUG the debug handle's)
+
+<a id=".self"></a>
+### `._self` (control)
+
+the function (or the lambda) that runs, for a recursion without a name
+
+<a id=".separator"></a>
+### `h._separator(sep)` (io)
+
+the separator of the items of the handle h, "\\n" until set: sets it and gives the one before; without an argument reads it
+
+<a id=".signal"></a>
+### `t._signal(n)` (tasks)
+
+sends the signal n (signal.term, signal.hup, …) to the task or child-process t
+
+<a id=".signals"></a>
+### `._signals` (tasks)
+
+the signals word of the task that runs: .\_signals.hup() the bit tested and cleared, .\_signals.wait(signal.term) a wait for it
+
+<a id=".src"></a>
+### `x._src()` (types)
+
+the text of the expression x as written, known when compiled
+
+<a id=".state"></a>
+### `e._state()` (states)
+
+the name of the state e (in a guard's handler, the state taken): "error", "undef", "inf", …
+
+<a id=".sys"></a>
+### `._sys` (program)
+
+what the system gives, read only: \[exit, signals, args, program\]; .\_sys.args the program's arguments
+
+<a id=".task"></a>
+### `._task` (tasks)
+
+the record of the task that runs, its job among its parts
+
+<a id=".text"></a>
+### `e._text()` (states)
+
+the message of the state e
+
+<a id=".ticker"></a>
+### `._ticker(e)` (tasks)
+
+e under a child ticker that starts at its parent's value; .\_ticker("wall", e) with the other mode
+
+<a id=".tid"></a>
+### `t._tid()` (tasks)
+
+the id of the task t, a list of ints; .\_tid, the noun, the id of the task that runs
+
+<a id=".timeout"></a>
+### `._timeout(s, e)` (tasks)
+
+e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own
+
+<a id=".tries"></a>
+### `t._tries()` (tasks)
+
+the tries of the child-process t so far, its retries counted
+
+<a id=".type"></a>
+### `x._type()` (types)
+
+the declared type of the name x, else the kind of the expression x, known when compiled: today().\_type() is str()
+
+<a id=".types"></a>
+### `._types` (types)
+
+the language's types, .\_types.str, .\_types.uint, whatever the program binds: .\_types.bool() the type, .\_types.bool(x) the cast
+
+<a id=".write"></a>
+### `h._write(x)` (io)
+
+the bytes (or the text) x to the handle h as they are; .\_write(x) standard output's
+
+<a id="op-2f"></a>
+### `a / b` (operators)
+
+the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an error
+
+<a id="op-2f-2f"></a>
+### `a // b` (operators)
+
+the Euclidean quotient of whole numbers, as gp's \\: a = b \* (a // b) + a % b, a % b from 0 to below \|b\|: -7 // 2 is -4, 7 // -2 is -3
+
+<a id="op-2f-2f-3d"></a>
+### `x//= e` (operators)
+
+x= x // e: x a mut name or a place, evaluated once
+
+<a id="op-2f-3d"></a>
+### `x/= e` (operators)
+
+x= x / e: x a mut name or a place, evaluated once
+
+<a id="op-3c"></a>
+### `a < b` (operators)
+
+whether a is less than b, comparable items only (a str and a number never: an operator never converts); it chains, 1 \< x \< 9
+
+<a id="op-3c-2d"></a>
+### `x <- L` (operators)
+
+a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; x\<-1 lexes as one, x \< -1 is the comparison
+
+<a id="op-3c-3c"></a>
+### `x << n` (operators)
+
+x shifted left by n bits, x \* 2\^n as gp's shift(x, n); \<\< ends a hyper operator too, \>\>+\<\<
+
+<a id="op-3c-3c-3d"></a>
+### `x<<= e` (operators)
+
+x= x \<\< e: x a mut name or a place, evaluated once
+
+<a id="op-3c-3d"></a>
+### `a <= b` (operators)
+
+whether a is less than or equal to b, comparable items only; it chains, as \<
+
+<a id="op-3c-3d-3e"></a>
+### `a <=> b` (operators)
+
+-1, 0 or 1 as a is below, equal to or above b, as cmp(a, b); it does not chain
+
+<a id="op-3d"></a>
+### `x= e` (operators)
+
+binds or assigns: inside my(…) a declaration, my(x= 1), f(x)= …; elsewhere an assignment to a mut name or a place, v\[i\]= e
+
+<a id="op-3d-3d"></a>
+### `a == b` (operators)
+
+whether a and b are equal, comparable items only (1 == 1.0 is True, a str and a number are refused); it chains, 1 == x == y
+
+<a id="op-3d-3d-3d"></a>
+### `a === b` (operators)
+
+whether a and b are identical, as a set keeps one of them: of different kinds never, and never an error (spec §8); it chains
+
+<a id="op-3e"></a>
+### `a > b` (operators)
+
+whether a is greater than b, comparable items only; it chains, as \<
+
+<a id="op-3e-3d"></a>
+### `a >= b` (operators)
+
+whether a is greater than or equal to b, comparable items only; it chains, as \<
+
+<a id="op-3e-3e"></a>
+### `x >> n` (operators)
+
+x shifted right by n bits, towards 0 as gp's shift(x, -n): -5 \>\> 1 is -2; \>\> starts a hyper operator too, \>\>+\<\<
+
+<a id="op-3e-3e-3d"></a>
+### `x>>= e` (operators)
+
+x= x \>\> e: x a mut name or a place, evaluated once
+
+<a id="op-3e-3e-5b-6a-5d"></a>
+### `M >>[j]` (operators)
+
+the element j of each row of the matrix M, \[r\[j\] \| r \<- M\]: \[\[1,2\],\[3,4\]\] \>\>\[1\] is \[2,4\]; j an index as v\[j\] takes, a range too
+
+<a id="op-3e-3e-6f-70"></a>
+### `a >>op s` (operators)
+
+op of each element of the list a and s, recursive on nested lists: \[1,2\] \>\>\* 2 is \[2,4\]
+
+<a id="op-3e-3e-6f-70-3c-3c"></a>
+### `a >>op<< b` (operators)
+
+op place by place on the lists a and b, of one length, recursive on nested lists: \[1,2\] \>\>+\<\< \[3,4\] is \[4,6\]; op one of + - \* / // % \^ \~ \~\* and the comparisons
+
+<a id="BEGIN"></a>
+### `BEGIN{…}` (control)
+
+runs first, before the program and the INITs (phase "START"); sees the startup's names only; stands for its value, my(sep= BEGIN{ … })
+
+<a id="END"></a>
+### `END{…}` (control)
+
+at the top level, a defer of the program: runs when the program ends (its last part, an error, exit) if the program got to it, the last met first
+
+<a id="Euler"></a>
+### `Euler` (numbers)
+
+Euler's constant γ (gp's Euler), exact; e is exp(1)
+
+<a id="INIT"></a>
+### `INIT{…}` (control)
+
+runs before the program, after the BEGINs, each in the order met; sees the startup's names only; stands for its value
 
 <a id="Mod"></a>
 ### `Mod(a, n)` (numbers)
@@ -41,6 +451,31 @@ a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ sta
 ? (Mod(1, 6) + Mod(1, 4)) == Mod(0, 2)
 > True
 ```
+
+<a id="Pi"></a>
+### `Pi` (numbers)
+
+the number π, exact: a symbolic form, shown as Pi, its digits on demand
+
+<a id="op-5b-5d"></a>
+### `v[i]` (operators)
+
+the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; a str by characters; its value form \_\[\_\], (v, i) -\> v\[i\]
+
+<a id="op-5c"></a>
+### `M\` (operators)
+
+the transpose of the matrix M (a list of rows), as transpose(M): \[1,2,3\]\\ is \[\[1\],\[2\],\[3\]\]; its value form \_\\
+
+<a id="op-5e"></a>
+### `a ^ b` (operators)
+
+a to the power b, exact, right-associative: 2\^3\^2 is 2\^9; its right operand binds the prefix -: 2\^-3/8 is (2\^-3)/8
+
+<a id="op-5e-3d"></a>
+### `x^= e` (operators)
+
+x= x \^ e: x a mut name or a place, evaluated once
 
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
@@ -61,6 +496,31 @@ Perl's case names as aliases of rud1's (AHB A, AHE; the user, 2026-12-03: "A, as
 ? use("_perlish"); [["Ab", "cD"]._lc(), str.fc("Straße")]
 > [["ab","cd"],"strasse"]
 ```
+
+<a id="abort"></a>
+### `abort(@v)` (program)
+
+writes the line of the level abort to standard error, then ends the run, status 1, the defers running
+
+<a id="abs"></a>
+### `abs(x)` (numbers)
+
+the absolute value of the number x, exact
+
+<a id="alert"></a>
+### `alert(@v)` (program)
+
+writes the line of the level alert to standard error: the time, the level, the place, the text; its value the last argument
+
+<a id="alias"></a>
+### `alias` (control)
+
+a word of a declaration: my(.alias a= b), a is another name of b (gp's alias(a, b))
+
+<a id="and"></a>
+### `and(a, b)` (control)
+
+True when both bools are, b evaluated only when a is True
 
 <a id="apply"></a>
 ### `apply(f, L)` (lists)
@@ -84,7 +544,7 @@ a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.\_await(), L.
 > [3,6]
 ```
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`error`](#error), [`if`](#if), [`str`](#str)
 
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
@@ -400,7 +860,7 @@ every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 > 10
 ```
 
-Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot)
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot), [`if`](#if), [`or`](#or)
 
 <a id="bitnegimply"></a>
 ### `bitnegimply(x, y)` (bits)
@@ -462,6 +922,31 @@ the same as [`binxor`](#binxor) (gp's name)
 
 Calls: [`binxor`](#binxor)
 
+<a id="bool"></a>
+### `bool(x)` (types)
+
+x as a bool: bool() the type, bool(1) True; the name space of bool.read and bool.write
+
+<a id="bool.read"></a>
+### `bool.read(s)` (types)
+
+the bool the str s writes: "True" or "False"
+
+<a id="bool.write"></a>
+### `bool.write(b)` (types)
+
+the str of the bool b: "True" or "False"
+
+<a id="bytes"></a>
+### `bytes(x)` (types)
+
+x as a bytes value: of a str its UTF-8, of a list its numbers from 0 to 255; bytes() the type
+
+<a id="bytes.from_sint"></a>
+### `bytes.from_sint(L)` (types)
+
+a bytes value of numbers from -128 to 127 (spec §7a.1, VR)
+
 <a id="call"></a>
 ### `call(f, L)` (lists)
 
@@ -501,7 +986,7 @@ the least whole number not below x; with a step, the least multiple of it (UF, V
 > 4
 ```
 
-Calls: [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
 
 <a id="centerlift"></a>
 ### `centerlift(m)` (numbers)
@@ -535,6 +1020,16 @@ the column of v: a list of one-element rows (spec §7)
 > [[1],[2]]
 ```
 
+<a id="contfrac"></a>
+### `contfrac(x)` (numbers)
+
+the regular continued fraction of x: contfrac(1/3) is \[0,3\]
+
+<a id="contfrac.nearest"></a>
+### `contfrac.nearest(x)` (numbers)
+
+the continued fraction of the nearest of x's convergents: contfrac.nearest(1/3) is \[0,3\]
+
 <a id="convert"></a>
 ### `convert(p, x)` (data)
 
@@ -545,12 +1040,14 @@ x through the pair p= \[r, w\]: read by r, written by w, its named fields passed
 > b"31/2026"
 ```
 
+Calls: [`bytes`](#bytes), [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
+
 <a id="csv"></a>
 ### `csv` (csv)
 
 CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
 
-A module: use("csv"); csv.rows(s, ",") reads the str s as rows, each a list of its fields (str); csv.table(s, ",") the same rows, checked against the first, the header; csv.records(s, ",") each row after the header as a dict by it; csv.columns(h, "2,name") the columns a list names in the header h; csv.line(fs, ",") writes a row back. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
+A module: use("csv"); [`csv.rows`](#csv.rows)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.records`](#csv.records)(s, ",") each row after the header as a dict by it; [`csv.columns`](#csv.columns)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
 <a id="csv.columns"></a>
 ### `csv.columns(h, cols)` (csv)
@@ -562,10 +1059,7 @@ the columns that the str cols names in the header h, as indexes from 0 in the or
 > [2,0,1,1]
 ```
 
-<a id="csv.csv_check"></a>
-### `csv.csv_check(op, sep)` (csv)
-
-the separator sep checked for the function op: one character, not ", CR or LF
+Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="csv.field"></a>
 ### `csv.field(f, sep)` (csv)
@@ -577,7 +1071,7 @@ the field f (a str) as a CSV or TSV line writes it with the separator sep: in qu
 > ["a","\"a,b\"","\"say \"\"hi\"\"\""]
 ```
 
-Calls: [`csv.csv_check`](#csv.csv_check)
+Calls: [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`if`](#if), [`or`](#or)
 
 <a id="csv.line"></a>
 ### `csv.line(fs, sep)` (csv)
@@ -601,6 +1095,8 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 > [[-1.25],[7],[],[]]
 ```
 
+Calls: [`and`](#and), [`if`](#if), [`or`](#or)
+
 <a id="csv.records"></a>
 ### `csv.records(s, sep)` (csv)
 
@@ -611,7 +1107,7 @@ the rows of the CSV or TSV text s after its first, the header: each a dict of it
 > [[name:"ab",n:"1"],[name:"cd",n:"2"]]
 ```
 
-Calls: [`csv.table`](#csv.table)
+Calls: [`csv.table`](#csv.table), [`for`](#for), [`if`](#if)
 
 <a id="csv.rows"></a>
 ### `csv.rows(s, sep)` (csv)
@@ -623,7 +1119,7 @@ the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list
 > [["a","b,c"],["say \"hi\"","2"]]
 ```
 
-Calls: [`csv.csv_check`](#csv.csv_check)
+Calls: [`and`](#and), [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
 
 <a id="csv.table"></a>
 ### `csv.table(s, sep)` (csv)
@@ -635,7 +1131,7 @@ the rows of the CSV or TSV text s, as rows gives them, its first the header: ref
 > [["name","n"],["ab","1"]]
 ```
 
-Calls: [`csv.rows`](#csv.rows)
+Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="currency"></a>
 ### `currency(amount, decimals)` (data)
@@ -664,6 +1160,28 @@ the text of a [`currency`](#currency) value: its amount with its decimals
 > "12.50"
 ```
 
+Calls: [`decimal`](#decimal)
+
+<a id="dbg"></a>
+### `dbg(@v)` (program)
+
+writes the line of the level dbg to standard error in a debug build only; its value the last argument
+
+<a id="decimal"></a>
+### `decimal(x, @n)` (types)
+
+x as a decimal, exact: decimal(1/4) is 0.25; decimal(1/3, 2) is an error (no exact decimal)
+
+<a id="decimal.read"></a>
+### `decimal.read(s)` (types)
+
+the decimal the str s writes, exact: decimal.read("0.25")
+
+<a id="defer"></a>
+### `defer(e)` (control)
+
+e runs when the block ends, however it ends (an error, a leave, an exit too), the last deferred first; its arguments evaluated where it stands
+
 <a id="dict"></a>
 ### `dict(m)` (lists)
 
@@ -684,17 +1202,74 @@ the sum of the products of the elements of v and w at each place
 > 32
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`sum`](#sum)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`sum`](#sum)
+
+<a id="embed"></a>
+### `embed("path")` (program)
+
+the bytes of the file at path, read when the program is compiled, so the run needs no file
+
+<a id="embed.dir"></a>
+### `embed.dir("path")` (program)
+
+the files of the folder at path, read when compiled: a list of \[name, bytes\]
+
+<a id="env"></a>
+### `env` (program)
+
+the name space of the process's environment: env.get(name), env.names(); .\_env the whole record
+
+<a id="env.get"></a>
+### `env.get(name)` (program)
+
+the value of the environment variable name, a str; undef where it is not set
+
+<a id="env.names"></a>
+### `env.names()` (program)
+
+the names of the process's environment variables, sorted
+
+<a id="err"></a>
+### `err(@v)` (program)
+
+writes the line of the level err to standard error: the time, the level, the place, the text; its value the last argument
+
+<a id="error"></a>
+### `error(msg, @v)` (program)
+
+the error state with the message msg: the run ends with it unless a guard takes it
+
+<a id="errorf"></a>
+### `errorf(fmt, @v)` (program)
+
+the error state with the message fmt filled in by v, as sayf: errorf("bad %d", 3)
 
 <a id="exit"></a>
 ### `exit(n, @msg[...1])` (program)
 
 a message that is not defined: the host writes its dying message
 
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="exit_status"></a>
 ### `exit_status()` (program)
 
 the status of the exit under way; undef while none
+
+<a id="exp"></a>
+### `exp(x)` (numbers)
+
+e to the power x, exact: exp(0) is 1, exp(1) is e
+
+<a id="f64"></a>
+### `f64(x)` (types)
+
+the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
+
+<a id="field"></a>
+### `field(v, "f")` (lists)
+
+the element or part of v named f: field(\[a: 1\], "a") is 1; field(v, "\_f")(…) a part of the language's
 
 <a id="floor"></a>
 ### `floor(x, @step[...1])` (numbers)
@@ -724,161 +1299,17 @@ fold(f, L) of an empty list: undef
 
 Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure)
 
+<a id="for"></a>
+### `for(x <- L, e)` (control)
+
+e for each element x of the list (or the items of the handle) L, in order
+
 <a id="format"></a>
 ### `format` (format)
 
 printf formats as templates of parts (Handover 0c; decisions 323 to 328)
 
-format(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; sprintf(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.py). A conversion that is not translated yet is an error that names it ("not yet").
-
-<a id="format.fmt_conv"></a>
-### `format.fmt_conv(cv)` (format)
-
-\[the template's text, the value as the tree takes it\]
-
-Calls: [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`sum`](#sum)
-
-<a id="format.fmt_count"></a>
-### `format.fmt_count(code, n)` (format)
-
-code with at least n digits
-
-<a id="format.fmt_den"></a>
-### `format.fmt_den(q)` (format)
-
-the denominator of the rational q, the last of its convergents' denominators, by floor
-
-alone, so that the core runs it (batch 58)
-
-Calls: [`floor`](#floor)
-
-<a id="format.fmt_digits"></a>
-### `format.fmt_digits(c)` (format)
-
-the code of an unsigned conversion, or undef
-
-<a id="format.fmt_digits_of"></a>
-### `format.fmt_digits_of(n, j)` (format)
-
-the whole number n \>= 0 in j digits, zeros before it
-
-<a id="format.fmt_exact"></a>
-### `format.fmt_exact(x)` (format)
-
-a real with a decimal text as the exact rational it is (A21.6); another number, a
-
-surd among them, as is (item 176, 2026-12-02)
-
-<a id="format.fmt_exp10"></a>
-### `format.fmt_exp10(a)` (format)
-
-e with 10\^e \<= a \< 10\^(e + 1), a \> 0
-
-<a id="format.fmt_frac"></a>
-### `format.fmt_frac(m, k, keep)` (format)
-
-%g's fraction: m in k digits, its zeros at the end gone unless keep
-
-<a id="format.fmt_fraction"></a>
-### `format.fmt_fraction(x)` (format)
-
-%\#/s, the fraction form of a rational (ALA): numerator / denominator, a whole
-
-number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
-
-Calls: [`format.fmt_den`](#format.fmt_den)
-
-<a id="format.fmt_is_number"></a>
-### `format.fmt_is_number(x)` (format)
-
-until the type pass
-
-Calls: [`__CORE__.kind`](#__CORE__.kind)
-
-<a id="format.fmt_mark"></a>
-### `format.fmt_mark(cv)` (format)
-
-the mark of a form between \# and s, "()" or "/" (ALA), or ""
-
-<a id="format.fmt_none_of"></a>
-### `format.fmt_none_of(code)` (format)
-
-digits that write no digit for 0 (a precision of 0, as C)
-
-<a id="format.fmt_percent"></a>
-### `format.fmt_percent(cv)` (format)
-
-%3%: a % in its width, a literal; it takes no value
-
-Calls: [`max`](#max)
-
-<a id="format.fmt_pieces"></a>
-### `format.fmt_pieces(s)` (format)
-
-the parts and, for each, how the tree takes its value (none: \[\])
-
-Calls: [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_percent`](#format.fmt_percent)
-
-<a id="format.fmt_plain"></a>
-### `format.fmt_plain(cv, f, c, prec, left, sharp)` (format)
-
-%s %c %u %x %X %o %b %B: \[text, value\]
-
-Calls: [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_repeating`](#format.fmt_repeating), [`max`](#max)
-
-<a id="format.fmt_prefix"></a>
-### `format.fmt_prefix(c)` (format)
-
-what the \# flag puts before a value that is not 0
-
-<a id="format.fmt_rational"></a>
-### `format.fmt_rational(x)` (format)
-
-whether the number x is rational, by the text the writer gives it (digits, a
-
-sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a name in it
-
-<a id="format.fmt_repeating"></a>
-### `format.fmt_repeating(x)` (format)
-
-%\#()s, the repeating decimal form of a rational (ALA, AHX): the exact decimal
-
-where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
-
-Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`max`](#max)
-
-<a id="format.fmt_round"></a>
-### `format.fmt_round(q)` (format)
-
-the nearest whole number of q \>= 0, ties to even (C's printf)
-
-<a id="format.fmt_signed"></a>
-### `format.fmt_signed(cv, f, c, prec, left, sharp)` (format)
-
-%d %i %f %F %e %E %g %G: \[text, value\]
-
-Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_round`](#format.fmt_round), [`max`](#max)
-
-<a id="format.fmt_text"></a>
-### `format.fmt_text(cv)` (format)
-
-the conversion as written, its size letters too
-
-Calls: [`format.fmt_mark`](#format.fmt_mark)
-
-<a id="format.fmt_unstar"></a>
-### `format.fmt_unstar(s, v)` (format)
-
-the format with each \* replaced by its value, and the other values
-
-Calls: [`sum`](#sum)
-
-<a id="format.fmt_vector"></a>
-### `format.fmt_vector(cv, c)` (format)
-
-%vd and its kin: the ordinals of the characters, joined by "."
-
-Calls: [`format.fmt_digits`](#format.fmt_digits)
+[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.py). A conversion that is not translated yet is an error that names it ("not yet").
 
 <a id="format.format"></a>
 ### `format.format(s)` (format)
@@ -916,7 +1347,67 @@ A conversion not translated yet is an error that names it ("not yet").
 > "0.667 ff 1.234500e+04"
 ```
 
-Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unstar`](#format.fmt_unstar)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str)
+
+<a id="fs"></a>
+### `fs` (io)
+
+the name space of the file system: fs.read, fs.write, fs.list, fs.stat, fs.exists, …
+
+<a id="fs.can_read"></a>
+### `fs.can_read(path)` (io)
+
+whether this process may read path, access(2)
+
+<a id="fs.can_write"></a>
+### `fs.can_write(path)` (io)
+
+whether this process may write path, access(2)
+
+<a id="fs.cwd"></a>
+### `fs.cwd()` (io)
+
+the path of the folder the process works in
+
+<a id="fs.exists"></a>
+### `fs.exists(path)` (io)
+
+whether there is something at path
+
+<a id="fs.list"></a>
+### `fs.list(path)` (io)
+
+the names in the folder at path, sorted, without . and ..
+
+<a id="fs.mkdir"></a>
+### `fs.mkdir(path)` (io)
+
+makes the folder path
+
+<a id="fs.read"></a>
+### `fs.read(path)` (io)
+
+the bytes of the file at path, read whole
+
+<a id="fs.remove"></a>
+### `fs.remove(path)` (io)
+
+removes the file (or the empty folder) at path
+
+<a id="fs.rename"></a>
+### `fs.rename(from, to)` (io)
+
+renames from to to, rename(2)
+
+<a id="fs.stat"></a>
+### `fs.stat(path)` (io)
+
+what stat(2) tells of path: \[kind: "file" or "dir" or …, size:, modified: seconds since 1970, mode:\]
+
+<a id="fs.write"></a>
+### `fs.write(path, b)` (io)
+
+writes the bytes (or the str) b to the file at path, whole, replacing what was there
 
 <a id="gcd"></a>
 ### `gcd(x, @y[...1])` (numbers)
@@ -930,7 +1421,77 @@ the greatest common divisor of whole numbers, of two or of a list's elements, ne
 > 2
 ```
 
-Calls: [`__CORE__.fold`](#__CORE__.fold)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
+
+<a id="guard"></a>
+### `guard(e, h)` (control)
+
+the value of e, or, where e is an error (or another state), h applied to it: guard(1/x, e -\> 0)
+
+<a id="if"></a>
+### `if(c, a, b)` (control)
+
+a when the bool c is True, else b, only the arm taken evaluated; if(c1, a1, c2, a2, …, else) for more; c.if(a, b) the same
+
+<a id="info"></a>
+### `info(@v)` (program)
+
+writes the line of the level info to standard error: the time, the level, the place, the text; its value the last argument
+
+<a id="int"></a>
+### `int(x)` (types)
+
+an alias of sint (spec §7a): int(x) is sint(x)
+
+<a id="int.max"></a>
+### `int.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to int, max(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="int.min"></a>
+### `int.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to int, min(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="int.prod"></a>
+### `int.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to int, prod(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="int.read"></a>
+### `int.read(s)` (types)
+
+an alias of sint.read (spec §7a): the whole number with a sign the str s writes: sint.read("-12") is -12
+
+<a id="int.sort"></a>
+### `int.sort(L, @f[...1])` (lists)
+
+the list L cast to int, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="int.sum"></a>
+### `int.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="int.write"></a>
+### `int.write(n)` (types)
+
+an alias of sint.write (spec §7a): the str of the whole number n, its sign written
+
+<a id="is_assigned"></a>
+### `is_assigned(x)` (states)
+
+whether the name x has been assigned, unset otherwise
+
+<a id="is_defined"></a>
+### `is_defined(x)` (states)
+
+whether x holds a value, no state (undef, unset, inf): a bool, the error passed on (is\_defined(1/0) is the error)
+
+<a id="is_missing"></a>
+### `is_missing(p)` (states)
+
+whether the optional parameter p was left out of the call
 
 <a id="lax_bool"></a>
 ### `lax_bool` (lax_bool)
@@ -956,7 +1517,17 @@ the least common multiple of whole numbers, of two or of a list's elements, neve
 > 12
 ```
 
-Calls: [`__CORE__.fold`](#__CORE__.fold)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
+
+<a id="leave"></a>
+### `leave(v)` (control)
+
+ends the nearest loop (leave.for, leave.while, … a loop of that kind), its value v
+
+<a id="len"></a>
+### `len(v)` (lists)
+
+the length of v, as \#v: the elements of a list, the characters (grapheme clusters) of a str, the bytes of a bytes value
 
 <a id="lift"></a>
 ### `lift(m)` (numbers)
@@ -967,6 +1538,16 @@ the residue of the Mod m, in \[0, n); a whole number as it is; of a list each el
 ? lift(Mod(-1, 7))
 > 6
 ```
+
+<a id="list"></a>
+### `list(…)` (types)
+
+the type of lists, list(); the cast list(x) is not built yet
+
+<a id="log"></a>
+### `log(x)` (numbers)
+
+the natural logarithm of x, exact: log(1) is 0, log(8) stays log(8)
 
 <a id="logint"></a>
 ### `logint(x, b)` (numbers)
@@ -979,6 +1560,21 @@ the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact 
 ? logint(999, 10)
 > 2
 ```
+
+<a id="mark"></a>
+### `mark(v)` (program)
+
+a fire-and-forget line with v to the marks' write-handle (-p.marks.fd=N), allowed in pure code; its value v
+
+<a id="mark_once"></a>
+### `mark_once("key", @v)` (program)
+
+the first call at this place writes its mark and sets its flag, the later ones nothing: it flags the unexpected without stopping
+
+<a id="mark_once_if"></a>
+### `mark_once_if(c, "key", @v)` (program)
+
+mark\_once when the bool c is True; once the flag is set c is not evaluated
 
 <a id="match"></a>
 ### `match(r, s)` (text)
@@ -1010,7 +1606,7 @@ the greatest of the arguments, or of the elements of a single list, all of one k
 > 7
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="min"></a>
 ### `min(@v[1...])` (numbers)
@@ -1022,7 +1618,127 @@ the least of the arguments, or of the elements of a single list, all of one kind
 > 3
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="mut"></a>
+### `mut` (control)
+
+a word of a declaration: my.mut(i= 0) or my(.mut i= 0), a name that may be assigned again
+
+<a id="my"></a>
+### `my(x= e, …)` (control)
+
+declares names for the rest of the block: my(x= 1), my(f(x)= x + 1), my.mut(i= 0) a name that changes; the words mut, once, alias
+
+<a id="named"></a>
+### `named(p)` (lists)
+
+the named elements of the list p only: named(\[1, b: 2\]) is \[b:2\]
+
+<a id="names"></a>
+### `names(p)` (lists)
+
+the names of the elements of the list p, "" for an unnamed one: names(\[a: 1, 2\]) is \["a",""\]
+
+<a id="nat"></a>
+### `nat(x)` (types)
+
+an alias of uint (spec §7a): nat(x) is uint(x)
+
+<a id="nat.max"></a>
+### `nat.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to nat, max(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="nat.min"></a>
+### `nat.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to nat, min(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="nat.prod"></a>
+### `nat.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to nat, prod(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="nat.read"></a>
+### `nat.read(s)` (types)
+
+an alias of uint.read (spec §7a): the whole number the str s writes, from 0: uint.read("12") is 12
+
+<a id="nat.sort"></a>
+### `nat.sort(L, @f[...1])` (lists)
+
+the list L cast to nat, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="nat.sum"></a>
+### `nat.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="nat.write"></a>
+### `nat.write(n)` (types)
+
+an alias of uint.write (spec §7a): the str of the whole number n
+
+<a id="near"></a>
+### `near(x, y, e)` (numbers)
+
+whether the numbers x and y differ by at most e
+
+<a id="next"></a>
+### `next()` (control)
+
+ends the round of the nearest loop and starts its next (next.for, next.while, … a loop of that kind)
+
+<a id="not"></a>
+### `not(a)` (control)
+
+the negation of the bool a, as !a
+
+<a id="notice"></a>
+### `notice(@v)` (program)
+
+writes the line of the level notice to standard error: the time, the level, the place, the text; its value the last argument
+
+<a id="now"></a>
+### `now()` (program)
+
+the time in UTC, a str, 2026-12-12T18:52:57Z
+
+<a id="null"></a>
+### `null` (states)
+
+the state undef, no value
+
+<a id="num"></a>
+### `num` (types)
+
+the name space of the numbers of any kind: num.read(s)
+
+<a id="num.read"></a>
+### `num.read(s)` (types)
+
+the number the str s writes, of the kind it writes: num.read("1/3") a rational, num.read("7") a whole number
+
+<a id="once"></a>
+### `once` (control)
+
+a word of a declaration: my.mut(.once f= 0), a flag that only mark\_once sets (its flag: f), 0 or 1, a count in a debug build
+
+<a id="oo"></a>
+### `oo` (numbers)
+
+the state inf, the size of what has no end: \#\[1 .. oo\] is oo; a bound of a range
+
+<a id="op-6f-70-3c-3c"></a>
+### `op<< a` (operators)
+
+op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op\<\< a, op of s and each element: 2 \*\<\< \[1,2\] is \[2,4\]; recursive on nested lists
+
+<a id="open"></a>
+### `open(path, @mode)` (io)
+
+a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it
 
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
@@ -1036,7 +1752,32 @@ the options in args by spec, a record of options by their long names, each \[sho
 > [l:True,w:True,args:["a","b"]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or), [`while`](#while)
+
+<a id="opts.usage"></a>
+### `opts.usage(spec, @operands[...1])` (program)
+
+the usage line opts writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
+
+```
+? opts.usage([n: [short: "n", type: uint(), default: 10], v: [short: "v", type: bool()]], ["FILE..."])
+> "usage: -e [-n uint] [-v] [FILE...]"
+```
+
+<a id="or"></a>
+### `or(a, b)` (control)
+
+True when either bool is, b evaluated only when a is False
+
+<a id="pack"></a>
+### `pack(t, v)` (data)
+
+the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\])
+
+<a id="panic"></a>
+### `panic(@v)` (program)
+
+writes the line of the level panic to standard error (time, level, place, text), then ends the run, status 70, the defers running
 
 <a id="parapply"></a>
 ### `parapply(f, L)` (parallel)
@@ -1070,7 +1811,7 @@ the sum, the terms forced in parallel
 > 6
 ```
 
-Calls: [`apply`](#apply), [`sum`](#sum)
+Calls: [`apply`](#apply), [`if`](#if), [`sum`](#sum)
 
 <a id="parvector"></a>
 ### `parvector(uint n, f)` (parallel)
@@ -1095,6 +1836,21 @@ x = 3
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 
+<a id="printf"></a>
+### `printf(fmt, @v)` (io)
+
+the text of fmt filled in by v to standard output, no newline, as Perl's printf
+
+<a id="process"></a>
+### `process` (program)
+
+the name space of the process: process.start\_time()
+
+<a id="process.start_time"></a>
+### `process.start_time()` (program)
+
+the time the process started, seconds since 1970-01-01 UTC, a real
+
 <a id="prod"></a>
 ### `prod(L, @f[...1])` (numbers)
 
@@ -1109,6 +1865,51 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 
 Calls: [`__CORE__.total`](#__CORE__.total)
 
+<a id="rat"></a>
+### `rat(x)` (types)
+
+an alias of urat (spec §7a): rat(x) is urat(x)
+
+<a id="rat.max"></a>
+### `rat.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to rat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="rat.min"></a>
+### `rat.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to rat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="rat.prod"></a>
+### `rat.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="rat.read"></a>
+### `rat.read(s)` (types)
+
+an alias of urat.read (spec §7a): the rational from 0 the str s writes, exact: urat.read("1/2"), urat.read("0.5")
+
+<a id="rat.sort"></a>
+### `rat.sort(L, @f[...1])` (lists)
+
+the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="rat.sum"></a>
+### `rat.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="rat.write"></a>
+### `rat.write(q)` (types)
+
+an alias of urat.write (spec §7a): the str of the rational q, its normalized form: 0.5, 0.8(3)
+
+<a id="read"></a>
+### `read()` (io)
+
+the rest of standard input, stdin.\_read()
+
 <a id="regex"></a>
 ### `regex(s)` (text)
 
@@ -1118,6 +1919,16 @@ the str s as a regular expression, compiled at run time, an invalid one an error
 ? regex("[0-9]+")
 > re"[0-9]+"
 ```
+
+<a id="repeat"></a>
+### `repeat(s, n)` (lists)
+
+s repeated n times, a str, a list or a bytes value, as s \~\* n
+
+<a id="return"></a>
+### `return(v)` (control)
+
+ends the function that runs, its value v
 
 <a id="reverse"></a>
 ### `reverse(L)` (lists)
@@ -1129,7 +1940,7 @@ the elements of the list L last first, or the characters of the str L
 > [[3,2,1],"cba",[]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`names`](#names)
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -1147,6 +1958,66 @@ to the nearest whole number, a half to the even one; with a step, to the nearest
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
+<a id="round.half_random"></a>
+### `round.half_random(x, @step[...1])` (numbers)
+
+a stand-in until the random stream (WW): a tie goes the other way from the previous tie, the first up, one count per process; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+
+<a id="round.half_to_away"></a>
+### `round.half_to_away(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half away from 0
+
+<a id="round.half_to_even"></a>
+### `round.half_to_even(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half to the even one
+
+<a id="round.half_to_minus_oo"></a>
+### `round.half_to_minus_oo(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
+
+<a id="round.half_to_odd"></a>
+### `round.half_to_odd(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half to the odd one
+
+<a id="round.half_to_oo"></a>
+### `round.half_to_oo(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half up, towards oo
+
+<a id="round.half_to_zero"></a>
+### `round.half_to_zero(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half towards 0
+
+<a id="s128"></a>
+### `s128(x)` (types)
+
+the native type of whole numbers from -2\^127 to 2\^127 - 1 (queue 177): s128(x) x checked into it
+
+<a id="s16"></a>
+### `s16(x)` (types)
+
+the native type of whole numbers from -2\^15 to 2\^15 - 1 (queue 177): s16(x) x checked into it
+
+<a id="s32"></a>
+### `s32(x)` (types)
+
+the native type of whole numbers from -2\^31 to 2\^31 - 1 (queue 177): s32(x) x checked into it
+
+<a id="s64"></a>
+### `s64(x)` (types)
+
+the native type of whole numbers from -2\^63 to 2\^63 - 1 (queue 177): s64(x) x checked into it
+
+<a id="s8"></a>
+### `s8(x)` (types)
+
+the native type of whole numbers from -2\^7 to 2\^7 - 1 (queue 177): s8(x) x checked into it
+
 <a id="say"></a>
 ### `say(@v)` (io)
 
@@ -1160,6 +2031,11 @@ x = 3
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 
+<a id="sayf"></a>
+### `sayf(fmt, @v)` (io)
+
+the text of fmt filled in by v and a newline to standard output, as Perl's printf with \\n: sayf("%d items", n)
+
 <a id="scan"></a>
 ### `scan(f, @a[...1], L)` (lists)
 
@@ -1170,7 +2046,7 @@ the values a [`fold`](#fold) passes through, one per element of L
 > [1,3,6]
 ```
 
-Calls: [`__CORE__.pure`](#__CORE__.pure)
+Calls: [`__CORE__.pure`](#__CORE__.pure), [`and`](#and), [`for`](#for), [`if`](#if)
 
 <a id="select"></a>
 ### `select(f, L)` (lists)
@@ -1206,6 +2082,51 @@ x times 2\^n, as in gp; of a whole x a negative n cuts towards 0
 > -2
 ```
 
+<a id="signal"></a>
+### `signal()` (tasks)
+
+the name of the signal that cancelled the run ("TERM", "INT", "HUP"), undef before; read in a defer
+
+<a id="sint"></a>
+### `sint(x)` (types)
+
+x as a whole number with a sign; sint() the type; int its alias
+
+<a id="sint.max"></a>
+### `sint.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to sint, max(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="sint.min"></a>
+### `sint.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to sint, min(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="sint.prod"></a>
+### `sint.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to sint, prod(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="sint.read"></a>
+### `sint.read(s)` (types)
+
+the whole number with a sign the str s writes: sint.read("-12") is -12
+
+<a id="sint.sort"></a>
+### `sint.sort(L, @f[...1])` (lists)
+
+the list L cast to sint, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="sint.sum"></a>
+### `sint.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to sint, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="sint.write"></a>
+### `sint.write(n)` (types)
+
+the str of the whole number n, its sign written
+
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
@@ -1216,7 +2137,17 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 > [1,2,3]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="spawn"></a>
+### `spawn(cmd, args, env, mode)` (tasks)
+
+gone (decision 730): a child-process is started by task(\[system: …\]) or task(\[clone: …\]); a call of it names the task to write
+
+<a id="sqrt"></a>
+### `sqrt(x)` (numbers)
+
+the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its digits on demand
 
 <a id="sqrtint"></a>
 ### `sqrtint(x)` (numbers)
@@ -1242,6 +2173,261 @@ the whole k-th root of x, the greatest whole number whose k-th power is not abov
 > 1023
 ```
 
+<a id="srat"></a>
+### `srat(x)` (types)
+
+x as a rational with a sign, exact; srat() the type
+
+<a id="srat.max"></a>
+### `srat.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to srat, max(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="srat.min"></a>
+### `srat.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to srat, min(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="srat.prod"></a>
+### `srat.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to srat, prod(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="srat.read"></a>
+### `srat.read(s)` (types)
+
+the rational with a sign the str s writes, exact: srat.read("-1/2") is -0.5
+
+<a id="srat.sort"></a>
+### `srat.sort(L, @f[...1])` (lists)
+
+the list L cast to srat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="srat.sum"></a>
+### `srat.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to srat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="srat.write"></a>
+### `srat.write(q)` (types)
+
+the str of the rational q with its sign, its normalized form
+
+<a id="stderr"></a>
+### `stderr` (io)
+
+the handle of standard error: stderr.\_say(…)
+
+<a id="stdin"></a>
+### `stdin` (io)
+
+the handle of standard input: stdin.\_read(), stdin.\_line(), for(line \<- stdin, …)
+
+<a id="stdout"></a>
+### `stdout` (io)
+
+the handle of standard output: stdout.\_say(…), stdout.\_flush()
+
+<a id="str"></a>
+### `str(x)` (types)
+
+the text of x, as say writes it: str(12) is "12"; str() the type; the name space of the text functions, str.NAME(s)
+
+<a id="str._print"></a>
+### `str._print(@v)` (text)
+
+the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
+
+<a id="str._say"></a>
+### `str._say(@v)` (text)
+
+the memory handle's say (ZE): the texts of v joined and a newline, what say writes
+
+<a id="str.chomp"></a>
+### `str.chomp(s)` (text)
+
+s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
+
+```
+? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
+> ["one","two","three","\x{0a}"]
+```
+
+<a id="str.contains"></a>
+### `str.contains(s, t)` (text)
+
+whether s holds t, as str.index finds it
+
+```
+? [str.contains("banana", "nan"), str.contains("banana", "nab")]
+> [True,False]
+```
+
+<a id="str.eq_canonical_caseless"></a>
+### `str.eq_canonical_caseless(a, b)` (text)
+
+whether a and b are the same but for case and canonical equivalence
+
+<a id="str.eq_caseless"></a>
+### `str.eq_caseless(a, b)` (text)
+
+a and b the same but for case
+
+<a id="str.from_codepoints"></a>
+### `str.from_codepoints(L)` (text)
+
+the str of the code points L: str.from\_codepoints(\[65\]) is "A"
+
+<a id="str.index"></a>
+### `str.index(s, t)` (text)
+
+the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); undef when s has none (2026-12-01, by the rules: no position stands for none)
+
+```
+? [str.index("banana", "na"), str.index("banana", ""), is_defined(str.index("banana", "x"))]
+> [2,0,False]
+```
+
+<a id="str.is_cased"></a>
+### `str.is_cased(s)` (text)
+
+whether case mapping changes s: it is not both its own lower and its own upper case
+
+<a id="str.is_casefolded"></a>
+### `str.is_casefolded(s)` (text)
+
+whether s is its own case fold
+
+<a id="str.is_lowercase"></a>
+### `str.is_lowercase(s)` (text)
+
+whether s is its own lower case, str.to\_lowercase(s)
+
+<a id="str.is_titlecase"></a>
+### `str.is_titlecase(s)` (text)
+
+whether s is its own title case
+
+<a id="str.is_uppercase"></a>
+### `str.is_uppercase(s)` (text)
+
+whether s is its own upper case, str.to\_uppercase(s)
+
+<a id="str.join"></a>
+### `str.join(L, sep)` (text)
+
+the str of the list L of str, sep between each two: str.join(\["a", "b"\], "-") is "a-b"
+
+<a id="str.length_bytes"></a>
+### `str.length_bytes(s)` (text)
+
+the number of bytes of s in UTF-8: str.length\_bytes("é") is 2
+
+<a id="str.length_codepoints"></a>
+### `str.length_codepoints(s)` (text)
+
+the number of code points of s (\#s counts characters, grapheme clusters)
+
+<a id="str.split"></a>
+### `str.split(…)` (text)
+
+an alias (spec §7a), by the number of arguments: with 1 argument str.to\_characters, with 2 arguments str.to\_substrings
+
+<a id="str.splitw"></a>
+### `str.splitw(s)` (text)
+
+the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+
+```
+? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
+> [["one","two","three"],["1","2"]]
+```
+
+<a id="str.substr"></a>
+### `str.substr(s, i, @n[...1])` (text)
+
+Perl's rules: i \< 0 from the end; n clamped
+
+<a id="str.to_NFC"></a>
+### `str.to_NFC(s)` (text)
+
+s in Unicode normalization form C, composed
+
+<a id="str.to_NFD"></a>
+### `str.to_NFD(s)` (text)
+
+s in Unicode normalization form D, decomposed
+
+<a id="str.to_NFKC"></a>
+### `str.to_NFKC(s)` (text)
+
+s in Unicode normalization form KC, compatibility composed
+
+<a id="str.to_NFKD"></a>
+### `str.to_NFKD(s)` (text)
+
+s in Unicode normalization form KD, compatibility decomposed
+
+<a id="str.to_casefold"></a>
+### `str.to_casefold(s)` (text)
+
+s case-folded, for comparing without case: "Straße" gives "strasse"
+
+<a id="str.to_characters"></a>
+### `str.to_characters(s)` (text)
+
+the characters of s, each a grapheme cluster, a list of str; str.split(s) the same
+
+<a id="str.to_cluster_codepoints"></a>
+### `str.to_cluster_codepoints(s)` (text)
+
+the code points of each character (grapheme cluster) of s, a list per character
+
+<a id="str.to_codepoints"></a>
+### `str.to_codepoints(s)` (text)
+
+the code points of s, in order
+
+<a id="str.to_graphemes"></a>
+### `str.to_graphemes(s)` (text)
+
+the grapheme clusters of s, a list of str
+
+<a id="str.to_lowercase"></a>
+### `str.to_lowercase(s)` (text)
+
+s in lower case, by Unicode's full case mapping
+
+<a id="str.to_lowercase_first"></a>
+### `str.to_lowercase_first(s)` (text)
+
+s with its first character in lower case, Perl's lcfirst
+
+<a id="str.to_substrings"></a>
+### `str.to_substrings(s, sep)` (text)
+
+the parts of s between the matches of sep: str.to\_substrings("a,b", ",") is \["a","b"\]; str.split(s, sep) the same
+
+<a id="str.to_titlecase"></a>
+### `str.to_titlecase(s)` (text)
+
+s with each word in title case; waits for the word boundaries of UAX \#29, not built yet
+
+<a id="str.to_titlecase_first"></a>
+### `str.to_titlecase_first(s)` (text)
+
+s with its first character in title case, Perl's ucfirst
+
+<a id="str.to_uppercase"></a>
+### `str.to_uppercase(s)` (text)
+
+s in upper case, by Unicode's full case mapping: "ß" gives "SS"
+
+<a id="str.unicode_version"></a>
+### `str.unicode_version()` (text)
+
+the version of Unicode the text functions follow, \[major, minor, update\]
+
 <a id="subst"></a>
 ### `subst(r, s, t, count= oo)` (text)
 
@@ -1251,6 +2437,8 @@ s with each match of the regex r (the first count of them) replaced by the rewri
 ? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
 > "[ann] [bob]"
 ```
+
+Calls: [`error`](#error), [`if`](#if)
 
 <a id="sum"></a>
 ### `sum(L, @f[...1])` (numbers)
@@ -1278,7 +2466,7 @@ v with the blocks at the ranges r1 and r2 traded (spec §5)
 > [4,5,3,1,2]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if)
 
 <a id="t"></a>
 ### `t(M)` (lists)
@@ -1291,6 +2479,26 @@ M.\_t() is M\\, as [`transpose`](#transpose) (A94.8)
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
+
+<a id="task"></a>
+### `task(r)` (tasks)
+
+starts a task by the record r: \[do: f\] the code of a task of this process, \[system: cmd\] or \[clone: …\] a child-process; t.\_await() waits for it
+
+<a id="template"></a>
+### `template(s)` (data)
+
+the template of parts written in the str s, as the literal t{…} writes it: template("C\*") is t{C\*}
+
+<a id="time"></a>
+### `time()` (program)
+
+the seconds since 1970-01-01 UTC, a real
+
+<a id="today"></a>
+### `today()` (program)
+
+today's date in UTC, a str, 2026-12-12
 
 <a id="transpose"></a>
 ### `transpose(M)` (lists)
@@ -1316,7 +2524,132 @@ x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF
 > -600
 ```
 
-Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor), [`if`](#if)
+
+<a id="u128"></a>
+### `u128(x)` (types)
+
+the native type of whole numbers from 0 to 2\^128 - 1 (queue 177): u128(x) x checked into it
+
+<a id="u16"></a>
+### `u16(x)` (types)
+
+the native type of whole numbers from 0 to 2\^16 - 1 (queue 177): u16(x) x checked into it
+
+<a id="u32"></a>
+### `u32(x)` (types)
+
+the native type of whole numbers from 0 to 2\^32 - 1 (queue 177): u32(x) x checked into it
+
+<a id="u64"></a>
+### `u64(x)` (types)
+
+the native type of whole numbers from 0 to 2\^64 - 1 (queue 177): u64(x) x checked into it
+
+<a id="u8"></a>
+### `u8(x)` (types)
+
+the native type of whole numbers from 0 to 255 (queue 177): u8(300) is an error
+
+<a id="uint"></a>
+### `uint(x)` (types)
+
+x as a whole number from 0: uint(-1) an error; uint() the type; nat its alias
+
+<a id="uint.max"></a>
+### `uint.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to uint, max(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="uint.min"></a>
+### `uint.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to uint, min(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="uint.prod"></a>
+### `uint.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to uint, prod(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="uint.read"></a>
+### `uint.read(s)` (types)
+
+the whole number the str s writes, from 0: uint.read("12") is 12
+
+<a id="uint.sort"></a>
+### `uint.sort(L, @f[...1])` (lists)
+
+the list L cast to uint, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="uint.sum"></a>
+### `uint.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="uint.write"></a>
+### `uint.write(n)` (types)
+
+the str of the whole number n
+
+<a id="unpack"></a>
+### `unpack(t, b)` (data)
+
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]
+
+<a id="unset"></a>
+### `unset()` (states)
+
+the state unset, of a name not assigned yet: is\_assigned tells it
+
+<a id="until"></a>
+### `until(c, e)` (control)
+
+e again and again until the bool c is True, tested before each round
+
+<a id="urat"></a>
+### `urat(x)` (types)
+
+x as a rational from 0, exact; urat() the type; rat its alias
+
+<a id="urat.max"></a>
+### `urat.max(@v[1...])` (lists)
+
+the greatest of v (or of the one list v) cast to urat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="urat.min"></a>
+### `urat.min(@v[1...])` (lists)
+
+the least of v (or of the one list v) cast to urat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="urat.prod"></a>
+### `urat.prod(L, @f[...1])` (lists)
+
+the product of the list L cast to urat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="urat.read"></a>
+### `urat.read(s)` (types)
+
+the rational from 0 the str s writes, exact: urat.read("1/2"), urat.read("0.5")
+
+<a id="urat.sort"></a>
+### `urat.sort(L, @f[...1])` (lists)
+
+the list L cast to urat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="urat.sum"></a>
+### `urat.sum(L, @f[...1])` (lists)
+
+the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="urat.write"></a>
+### `urat.write(q)` (types)
+
+the str of the rational q, its normalized form: 0.5, 0.8(3)
+
+<a id="use"></a>
+### `use("MODULE")` (program)
+
+loads the library's module MODULE (csv, format, ccy, \_perlish, …) for the rest of the block; its names as MODULE.NAME
 
 <a id="valuation"></a>
 ### `valuation(x, p)` (numbers)
@@ -1330,360 +2663,514 @@ the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the
 > -2
 ```
 
+<a id="violation"></a>
+### `violation(name, @v)` (program)
+
+ends the run at once, status 70: nothing of the run is written, no guard or defer sees it; the report names name and the place
+
+<a id="warn"></a>
+### `warn(@v)` (program)
+
+writes the line of the level warn to standard error: 2026-11-11T10:20:00Z warn prog.rud:12:3: disk at 90%; its value the last argument
+
+<a id="while"></a>
+### `while(c, e)` (control)
+
+e again and again as long as the bool c is True, tested before each round; while(h, e) reads the handle h until its end
+
+<a id="write"></a>
+### `write(@v)` (io)
+
+the texts of v to standard output, no newline after them, stdout.\_write(…)
+
+<a id="xor"></a>
+### `xor(a, b)` (control)
+
+True when exactly one of the bools a and b is True
+
+<a id="op-7e"></a>
+### `a ~ b` (operators)
+
+the concatenation of a and b: two str, two lists or two bytes values
+
+<a id="op-7e-2a"></a>
+### `s ~* n` (operators)
+
+s repeated n times, a str, a list or a bytes value: "ab" \~\* 3 is "ababab", as repeat(s, n)
+
+<a id="op-7e-2a-3d"></a>
+### `x~*= e` (operators)
+
+x= x \~\* e: x a mut name or a place, evaluated once
+
+<a id="op-7e-3d"></a>
+### `x~= e` (operators)
+
+x= x \~ e: x a mut name or a place, evaluated once
+
 ## Internal
 
-The startup module's own functions and the REPL's, which a program does not call.
+The core's functions (`__CORE__`), the REPL's and the modules' internal ones, which a program does not call.
+
+<a id="__CORE__"></a>
+### `__CORE__` (__CORE__)
+
+the language's core: the functions the compiler builds the language on, each the core of a user form a program writes (str.chomp(s) of \_\_CORE\_\_.str\_chomp, M \>\>\[j\] of \_\_CORE\_\_.hyper\_index); ?NAME of one names its user form
 
 <a id="__CORE__.as_part"></a>
-### `__CORE__.as_part(v, x)`
+### `__CORE__.as_part(v, x)` (__CORE__)
 
 x as a part of v: of an aspect, an aspect of its type (spec §7a.1, WF)
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.as_record"></a>
-### `__CORE__.as_record(x)`
+### `__CORE__.as_record(x)` (__CORE__)
 
 x when a list, else \[\] (a hook's value that is no record changes nothing)
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.bit"></a>
-### `__CORE__.bit(op, n)`
+### `__CORE__.bit(op, n)` (__CORE__)
 
 2\^n, n a bit number
 
+Calls: [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.bytes_from_sint"></a>
-### `__CORE__.bytes_from_sint(L)`
+### `__CORE__.bytes_from_sint(L)` (__CORE__)
 
-a bytes value of numbers from -128 to 127 (spec §7a.1, VR)
+bytes.from\_sint: a bytes value of numbers from -128 to 127 (spec §7a.1, VR)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`bytes`](#bytes), [`error`](#error), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.call"></a>
-### `__CORE__.call(name, L)`
+### `__CORE__.call(name, L)` (__CORE__)
 
 a call as a message shows it: str.substr("abc", 5, 1)
 
 <a id="__CORE__.child_after"></a>
-### `__CORE__.child_after(h, id, k, o)`
+### `__CORE__.child_after(h, id, k, o)` (__CORE__)
 
 a hooked child's hooks after its kth try (A121), o its outcome \[ok, status or message, auto, moment, max\]: a retry made due (after\_result's retry: too, AF), else its end
 
-Calls: [`__CORE__.task_after`](#__CORE__.task_after)
+Calls: [`__CORE__.task_after`](#__CORE__.task_after), [`if`](#if)
 
 <a id="__CORE__.child_await"></a>
-### `__CORE__.child_await(hs, id)`
+### `__CORE__.child_await(hs, id)` (__CORE__)
 
 t.\_await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
 
-Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_event"></a>
-### `__CORE__.child_event(h, id, e)`
+### `__CORE__.child_event(h, id, e)` (__CORE__)
 
 an event of a hooked child given to its hooks (A121): a run due started, before\_stop observed (AK), a run's end to after\_result or after\_fail
 
-Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook)
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook), [`field`](#field), [`if`](#if)
 
 <a id="__CORE__.child_handle"></a>
-### `__CORE__.child_handle(aw, hs, r)`
+### `__CORE__.child_handle(aw, hs, r)` (__CORE__)
 
 the handle of a clone: or system: task (decision 733), one handle for the three modes: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .\_tid with the pid of its run, alive() whether it runs
 
-Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle)
+Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_task"></a>
-### `__CORE__.child_task(aw, h, code, r, rec)`
+### `__CORE__.child_task(aw, h, code, r, rec)` (__CORE__)
 
 a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
 
-Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check)
+Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_try"></a>
-### `__CORE__.child_try(h, id)`
+### `__CORE__.child_try(h, id)` (__CORE__)
 
 a hooked child's next try (A121): its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
 
-Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before)
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before), [`field`](#field), [`if`](#if)
 
 <a id="__CORE__.child_wait"></a>
-### `__CORE__.child_wait(h, id, t)`
+### `__CORE__.child_wait(h, id, t)` (__CORE__)
 
 a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, undef or an error
 
-Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name)
+Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name), [`field`](#field), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.children_end"></a>
-### `__CORE__.children_end()`
+### `__CORE__.children_end()` (__CORE__)
 
 the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.children.unmanaged=error the program fails
 
-Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook)
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook), [`error`](#error), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.children_harvest"></a>
-### `__CORE__.children_harvest()`
+### `__CORE__.children_harvest()` (__CORE__)
 
 before a look at the queue of reports (decision 735): each started clone: or system: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
 
-Calls: [`__CORE__.child_wait`](#__CORE__.child_wait)
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`for`](#for)
 
 <a id="__CORE__.clone_run"></a>
-### `__CORE__.clone_run(f, t)`
+### `__CORE__.clone_run(f, t)` (__CORE__)
 
 the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end; the Linux gate, 2026-12-01: a cancelled clone left them running), whose failure (-p.children.unmanaged=error) is the clone's when its code did not fail
 
-Calls: [`__CORE__.children_end`](#__CORE__.children_end)
+Calls: [`__CORE__.children_end`](#__CORE__.children_end), [`and`](#and), [`if`](#if)
 
 <a id="__CORE__.debug"></a>
-### `__CORE__.debug(id, v)`
+### `__CORE__.debug(id, v)` (__CORE__)
 
 a DEBUG line (A17)
 
 <a id="__CORE__.decimals"></a>
-### `__CORE__.decimals(ty, x, v, d)`
+### `__CORE__.decimals(ty, x, v, d)` (__CORE__)
 
 v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %s (d -1; %.\*d before ALA) the same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite decimal only); of a list each element
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.elements"></a>
-### `__CORE__.elements(v)`
+### `__CORE__.elements(v)` (__CORE__)
 
 the arguments, or the elements of a single list, str or bytes argument
 
-Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.extreme"></a>
-### `__CORE__.extreme(name, g, v)`
+### `__CORE__.extreme(name, g, v)` (__CORE__)
 
 max and min: g over the elements, all of one kind (one compared with another)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.fits"></a>
-### `__CORE__.fits(ty, x, v, c)`
+### `__CORE__.fits(ty, x, v, c)` (__CORE__)
 
 c = \[t, L\]: of a bytes value its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot)
+Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
 
 <a id="__CORE__.fold"></a>
-### `__CORE__.fold(f, v)`
+### `__CORE__.fold(f, v)` (__CORE__)
 
 f over the elements of v, the startup module's own f known to be pure
 
+Calls: [`for`](#for), [`if`](#if)
+
 <a id="__CORE__.h_line"></a>
-### `__CORE__.h_line(id, sep, timeout)`
+### `__CORE__.h_line(id, sep, timeout)` (__CORE__)
 
 h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator, or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); no chomp (AHU)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if)
 
 <a id="__CORE__.h_output"></a>
-### `__CORE__.h_output(id, v, end)`
+### `__CORE__.h_output(id, v, end)` (__CORE__)
 
 a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
-Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced)
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_separator"></a>
-### `__CORE__.h_separator(id, sep)`
+### `__CORE__.h_separator(id, sep)` (__CORE__)
 
 h.\_separator(sep) (AJD, 2026-12-06): the handle's separator set to sep, the one before given; h.\_separator() reads it
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`if`](#if)
 
 <a id="__CORE__.handle"></a>
-### `__CORE__.handle(id)`
+### `__CORE__.handle(id)` (__CORE__)
 
 a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3
 
 Calls: [`__CORE__.h_line`](#__CORE__.h_line), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_separator`](#__CORE__.h_separator), [`__CORE__.wait_time`](#__CORE__.wait_time)
 
 <a id="__CORE__.has_name"></a>
-### `__CORE__.has_name(r, s)`
+### `__CORE__.has_name(r, s)` (__CORE__)
 
 whether the list r has a part named s
 
+Calls: [`and`](#and), [`names`](#names)
+
 <a id="__CORE__.heartbeat_in"></a>
-### `__CORE__.heartbeat_in(h)`
+### `__CORE__.heartbeat_in(h)` (__CORE__)
 
 a heartbeat: value as the host takes it (decision 715): oo none, as 0; a record whose misses: is oo ends by no number of misses (\[True, …\], \_\_CORE\_\_.oo\_parts)
 
-Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts)
+Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts), [`if`](#if)
 
 <a id="__CORE__.hook_default"></a>
-### `__CORE__.hook_default(st)`
+### `__CORE__.hook_default(st)` (__CORE__)
 
 after\_hook's default (A121): the record st is the decision, its parts retry:, pause:, stop:, start:, exit: the ones the machinery knows; a hook\_error: stops the task; the final call decides nothing
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 
 <a id="__CORE__.hook_names"></a>
-### `__CORE__.hook_names()`
+### `__CORE__.hook_names()` (__CORE__)
 
 the hook points of a task (A121)
 
 <a id="__CORE__.hooks_check"></a>
-### `__CORE__.hooks_check(h)`
+### `__CORE__.hooks_check(h)` (__CORE__)
 
 h, a hooks: record whose parts are named by hook points (A121); else an error naming the first other
 
-Calls: [`__CORE__.hook_names`](#__CORE__.hook_names)
+Calls: [`__CORE__.hook_names`](#__CORE__.hook_names), [`error`](#error), [`if`](#if), [`names`](#names)
 
 <a id="__CORE__.hyper"></a>
-### `__CORE__.hyper(op, f, a, b, side)`
+### `__CORE__.hyper(op, f, a, b, side)` (__CORE__)
 
 the hyper operators (spec §7): a \>\>op\<\< b by place ("both"), a \>\>op s ("left"), s op\<\< a ("right"); recursive on nested lists
 
-Calls: [`__CORE__.hyper_at`](#__CORE__.hyper_at), [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+Calls: [`__CORE__.hyper_at`](#__CORE__.hyper_at), [`__CORE__.hyper_what`](#__CORE__.hyper_what), [`error`](#error), [`if`](#if), [`str`](#str)
 
 <a id="__CORE__.hyper1"></a>
-### `__CORE__.hyper1(op, f, a)`
+### `__CORE__.hyper1(op, f, a)` (__CORE__)
 
 op\<\< a (spec §7): op on each element, recursive on nested lists
 
-Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.hyper_at"></a>
-### `__CORE__.hyper_at(op, f, x, y, side)`
+### `__CORE__.hyper_at(op, f, x, y, side)` (__CORE__)
 
 one place of a hyper operator: a nested list goes down, else f
 
-Calls: [`__CORE__.hyper`](#__CORE__.hyper)
+Calls: [`__CORE__.hyper`](#__CORE__.hyper), [`and`](#and), [`if`](#if)
 
 <a id="__CORE__.hyper_index"></a>
-### `__CORE__.hyper_index(f, M)`
+### `__CORE__.hyper_index(f, M)` (__CORE__)
 
 M \>\>\[j\] (spec §7): the index of each row
 
-Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what)
+Calls: [`__CORE__.hyper_what`](#__CORE__.hyper_what), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.hyper_what"></a>
-### `__CORE__.hyper_what(x)`
+### `__CORE__.hyper_what(x)` (__CORE__)
 
 a wrong operand as a message names it
 
 Calls: [`__CORE__.kind`](#__CORE__.kind)
 
 <a id="__CORE__.id2msg"></a>
-### `__CORE__.id2msg(id)`
+### `__CORE__.id2msg(id)` (__CORE__)
 
 .\_id2msg(id) (decision 736), the text of a message id; built small: its input
 
+<a id="__CORE__.int_max"></a>
+### `__CORE__.int_max(@v[1...])` (__CORE__)
+
+int.max: the greatest of v (or of the one list v) cast to int, max(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`sint`](#sint)
+
+<a id="__CORE__.int_min"></a>
+### `__CORE__.int_min(@v[1...])` (__CORE__)
+
+int.min: the least of v (or of the one list v) cast to int, min(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`sint`](#sint)
+
+<a id="__CORE__.int_prod"></a>
+### `__CORE__.int_prod(L, @f[...1])` (__CORE__)
+
+int.prod: the product of the list L cast to int, prod(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`sint`](#sint)
+
+<a id="__CORE__.int_sort"></a>
+### `__CORE__.int_sort(L, @f[...1])` (__CORE__)
+
+int.sort: the list L cast to int, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sint`](#sint), [`sort`](#sort)
+
+<a id="__CORE__.int_sum"></a>
+### `__CORE__.int_sum(L, @f[...1])` (__CORE__)
+
+int.sum: the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sint`](#sint), [`sum`](#sum)
+
 <a id="__CORE__.kind"></a>
-### `__CORE__.kind(x)`
+### `__CORE__.kind(x)` (__CORE__)
 
 the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number" (oo and -oo too, decision 717); "" if not defined
 
+Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+
 <a id="__CORE__.lax_bool"></a>
-### `__CORE__.lax_bool(x)`
+### `__CORE__.lax_bool(x)` (__CORE__)
 
 x where a bool is expected, under use("lax\_bool"): its type's bool\_r\_w, False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
 
+Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+
 <a id="__CORE__.level"></a>
-### `__CORE__.level(lv, place, on, v)`
+### `__CORE__.level(lv, place, on, v)` (__CORE__)
 
 a line of the level lv (A59.6) on standard error: the time, the level, the place, the text; panic and abort then end the run (status 70 and 1)
 
-Calls: [`__CORE__.texts`](#__CORE__.texts)
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`if`](#if), [`is_defined`](#is_defined), [`now`](#now)
 
 <a id="__CORE__.lines_handle"></a>
-### `__CORE__.lines_handle(h)`
+### `__CORE__.lines_handle(h)` (__CORE__)
 
 the handle h a loop walks, for(x \<- h, …) or while(h, …) (AHU, 2026-12-03), checked
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.lines_next"></a>
-### `__CORE__.lines_next(h)`
+### `__CORE__.lines_next(h)` (__CORE__)
 
 the next line of the handle h for a round of a loop over it, for(x \<- h, …) or while(h, …): h.\_line() (AHU, AJD)
 
 <a id="__CORE__.main"></a>
-### `__CORE__.main(r)`
+### `__CORE__.main(r)` (__CORE__)
 
 \_\_MAIN\_\_, the program's process (A75.38): the descriptors of 0, 1, 2 found closed at start (\[\] as a rule; each got /dev/null), its standard handles
 
 Calls: [`__CORE__.std_handle`](#__CORE__.std_handle)
 
 <a id="__CORE__.mapped"></a>
-### `__CORE__.mapped(L, f)`
+### `__CORE__.mapped(L, f)` (__CORE__)
 
 L, or f\[0\] of each element when f holds a function
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.mark_once"></a>
-### `__CORE__.mark_once(id, f)`
+### `__CORE__.mark_once(id, f)` (__CORE__)
 
 mark\_once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
 
+Calls: [`mark`](#mark)
+
 <a id="__CORE__.merged"></a>
-### `__CORE__.merged(a, b, le)`
+### `__CORE__.merged(a, b, le)` (__CORE__)
 
 the elements of a and b in order, those of a first among equals; a failed comparison instead
 
+Calls: [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
+
 <a id="__CORE__.named_last"></a>
-### `__CORE__.named_last(r, s, d)`
+### `__CORE__.named_last(r, s, d)` (__CORE__)
 
 the last part of r named s; d when none
 
+Calls: [`for`](#for), [`if`](#if), [`names`](#names)
+
+<a id="__CORE__.nat_max"></a>
+### `__CORE__.nat_max(@v[1...])` (__CORE__)
+
+nat.max: the greatest of v (or of the one list v) cast to nat, max(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`uint`](#uint)
+
+<a id="__CORE__.nat_min"></a>
+### `__CORE__.nat_min(@v[1...])` (__CORE__)
+
+nat.min: the least of v (or of the one list v) cast to nat, min(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`uint`](#uint)
+
+<a id="__CORE__.nat_prod"></a>
+### `__CORE__.nat_prod(L, @f[...1])` (__CORE__)
+
+nat.prod: the product of the list L cast to nat, prod(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`uint`](#uint)
+
+<a id="__CORE__.nat_sort"></a>
+### `__CORE__.nat_sort(L, @f[...1])` (__CORE__)
+
+nat.sort: the list L cast to nat, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sort`](#sort), [`uint`](#uint)
+
+<a id="__CORE__.nat_sum"></a>
+### `__CORE__.nat_sum(L, @f[...1])` (__CORE__)
+
+nat.sum: the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sum`](#sum), [`uint`](#uint)
+
 <a id="__CORE__.never_ends"></a>
-### `__CORE__.never_ends(name, L)`
+### `__CORE__.never_ends(name, L)` (__CORE__)
 
 the error of a whole-list function on a list made endless whose length is oo (Audit 04 q49), at once, never the endless walk
 
+Calls: [`and`](#and), [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.no_number"></a>
-### `__CORE__.no_number(op, x)`
+### `__CORE__.no_number(op, x)` (__CORE__)
 
 why x, an argument of the call op, is no number
 
-Calls: [`__CORE__.not_number`](#__CORE__.not_number)
+Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`if`](#if)
 
 <a id="__CORE__.not_number"></a>
-### `__CORE__.not_number(x)`
+### `__CORE__.not_number(x)` (__CORE__)
 
 "" for a number or a value not defined, else what x is
 
-Calls: [`__CORE__.kind`](#__CORE__.kind)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if)
 
 <a id="__CORE__.number"></a>
-### `__CORE__.number(name, x)`
+### `__CORE__.number(name, x)` (__CORE__)
 
 x, if a number; else an error that names the call name(x)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.oo_parts"></a>
-### `__CORE__.oo_parts(r, name, place)`
+### `__CORE__.oo_parts(r, name, place)` (__CORE__)
 
 a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
+Calls: [`and`](#and), [`if`](#if), [`names`](#names), [`or`](#or)
+
 <a id="__CORE__.opts_native"></a>
-### `__CORE__.opts_native(t, z)`
+### `__CORE__.opts_native(t, z)` (__CORE__)
 
 the whole number z as the native type named t (s8 to s128, u8 to u128), a state where it is outside its range
 
+Calls: [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8)
+
 <a id="__CORE__.opts_operand"></a>
-### `__CORE__.opts_operand(op, w)`
+### `__CORE__.opts_operand(op, w)` (__CORE__)
 
 an operand's name of opts's spec as \[name, kind\]: 0 one (NAME), 1 one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue 166)
 
+Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
+
 <a id="__CORE__.opts_option"></a>
-### `__CORE__.opts_option(op, n, o)`
+### `__CORE__.opts_option(op, n, o)` (__CORE__)
 
 the option n of opts's spec, its record o checked: \[name, short or "", type, not required, default\]
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
 
 <a id="__CORE__.opts_prog"></a>
-### `__CORE__.opts_prog()`
+### `__CORE__.opts_prog()` (__CORE__)
 
 the program's name as opts writes it, the last part of its path; -e for -e (read only when needed: a core without .\_sys.program reads the rest)
 
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.opts_spec"></a>
-### `__CORE__.opts_spec(op, spec, operands)`
+### `__CORE__.opts_spec(op, spec, operands)` (__CORE__)
 
 opts's spec and operands checked: \[the options, each as opts\_option gives it, the operands, each as opts\_operand gives it\]
 
-Calls: [`__CORE__.opts_operand`](#__CORE__.opts_operand), [`__CORE__.opts_option`](#__CORE__.opts_option)
+Calls: [`__CORE__.opts_operand`](#__CORE__.opts_operand), [`__CORE__.opts_option`](#__CORE__.opts_option), [`and`](#and), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or)
 
 <a id="__CORE__.opts_usage"></a>
-### `__CORE__.opts_usage(spec, @operands[...1])`
+### `__CORE__.opts_usage(spec, @operands[...1])` (__CORE__)
 
 opts.usage: the usage line opts writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
 
@@ -1695,192 +3182,353 @@ opts.usage: the usage line opts writes for spec and operands, for a program's ow
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line)
 
 <a id="__CORE__.opts_usage_line"></a>
-### `__CORE__.opts_usage_line(prog, os, ps)`
+### `__CORE__.opts_usage_line(prog, os, ps)` (__CORE__)
 
 the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands (\[NAME\] one that may be left out, \[NAME...\] any number, NAME... one or more)
 
-Calls: [`__CORE__.opts_word`](#__CORE__.opts_word)
+Calls: [`__CORE__.opts_word`](#__CORE__.opts_word), [`if`](#if)
 
 <a id="__CORE__.opts_value"></a>
-### `__CORE__.opts_value(o, v)`
+### `__CORE__.opts_value(o, v)` (__CORE__)
 
 the text v of the option o read by its type: \[\[value\]\], or \[\[\], what is wrong\]
 
-Calls: [`__CORE__.opts_native`](#__CORE__.opts_native), [`__CORE__.opts_word`](#__CORE__.opts_word)
+Calls: [`__CORE__.opts_native`](#__CORE__.opts_native), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.opts_word"></a>
-### `__CORE__.opts_word(o)`
+### `__CORE__.opts_word(o)` (__CORE__)
 
 an option as the usage line and a message write it: -n, else --name
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.others"></a>
-### `__CORE__.others(k)`
+### `__CORE__.others(k)` (__CORE__)
 
 the kinds of k that differ from the first
 
 <a id="__CORE__.output"></a>
-### `__CORE__.output(v, end)`
+### `__CORE__.output(v, end)` (__CORE__)
 
 one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
-Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced)
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.part"></a>
-### `__CORE__.part(v, i, n)`
+### `__CORE__.part(v, i, n)` (__CORE__)
 
 the n elements of v from i on, a bytes value of a bytes value, a str of a str
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.pure"></a>
-### `__CORE__.pure(f, a, b)`
+### `__CORE__.pure(f, a, b)` (__CORE__)
 
 f of a and b, as a lazy element: an effect there is an error (YO.3)
 
 <a id="__CORE__.range_chars"></a>
-### `__CORE__.range_chars(a, c)`
+### `__CORE__.range_chars(a, c)` (__CORE__)
 
 a range a .. c (spec §5): 1 of characters (both ends a str of one code point), 0 not, 2 a str end that is neither
 
+Calls: [`and`](#and), [`if`](#if), [`or`](#or)
+
 <a id="__CORE__.range_ends"></a>
-### `__CORE__.range_ends(op, r)`
+### `__CORE__.range_ends(op, r)` (__CORE__)
 
 the first and last element of r, a range of consecutive integers
 
+Calls: [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or)
+
 <a id="__CORE__.range_of_chars"></a>
-### `__CORE__.range_of_chars(L)`
+### `__CORE__.range_of_chars(L)` (__CORE__)
 
 the characters of a range of code points, the surrogates left out (spec §5)
 
+Calls: [`or`](#or)
+
+<a id="__CORE__.rat_max"></a>
+### `__CORE__.rat_max(@v[1...])` (__CORE__)
+
+rat.max: the greatest of v (or of the one list v) cast to rat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`urat`](#urat)
+
+<a id="__CORE__.rat_min"></a>
+### `__CORE__.rat_min(@v[1...])` (__CORE__)
+
+rat.min: the least of v (or of the one list v) cast to rat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`urat`](#urat)
+
+<a id="__CORE__.rat_prod"></a>
+### `__CORE__.rat_prod(L, @f[...1])` (__CORE__)
+
+rat.prod: the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`urat`](#urat)
+
+<a id="__CORE__.rat_sort"></a>
+### `__CORE__.rat_sort(L, @f[...1])` (__CORE__)
+
+rat.sort: the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sort`](#sort), [`urat`](#urat)
+
+<a id="__CORE__.rat_sum"></a>
+### `__CORE__.rat_sum(L, @f[...1])` (__CORE__)
+
+rat.sum: the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sum`](#sum), [`urat`](#urat)
+
 <a id="__CORE__.refine"></a>
-### `__CORE__.refine(ty, x, v, R)`
+### `__CORE__.refine(ty, x, v, R)` (__CORE__)
 
 v, a number of the type ty (spec §6.3): inside one of the ranges R; of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot)
+Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
 
 <a id="__CORE__.retries_in"></a>
-### `__CORE__.retries_in(r)`
+### `__CORE__.retries_in(r)` (__CORE__)
 
 a retries: value as the host takes it (decision 715): oo, and a record whose max: is oo, retries without end (\[True, …\], \_\_CORE\_\_.oo\_parts); any other state, null too, goes as it is
 
-Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts)
+Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.round_half"></a>
-### `__CORE__.round_half(x, up)`
+### `__CORE__.round_half(x, up)` (__CORE__)
 
 the nearest whole number to x; a half goes up when up(f) for f the one below; through floor, so the result keeps the sign of x's type
 
-Calls: [`floor`](#floor)
+Calls: [`floor`](#floor), [`if`](#if)
 
 <a id="__CORE__.round_half_random"></a>
-### `__CORE__.round_half_random(x, @step[...1])`
+### `__CORE__.round_half_random(x, @step[...1])` (__CORE__)
 
 round.half\_random, a stand-in until the random stream (WW): a tie goes the other way from the previous tie, the first up, one count per process; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_to_oo`](#__CORE__.round_half_to_oo), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
+
+<a id="__CORE__.round_half_to_away"></a>
+### `__CORE__.round_half_to_away(x, @step[...1])` (__CORE__)
+
+round.half\_to\_away: x rounded to the nearest whole number (or multiple of step), a half away from 0
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_to_even"></a>
+### `__CORE__.round_half_to_even(x, @step[...1])` (__CORE__)
+
+round.half\_to\_even: x rounded to the nearest whole number (or multiple of step), a half to the even one
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_to_minus_oo"></a>
+### `__CORE__.round_half_to_minus_oo(x, @step[...1])` (__CORE__)
+
+round.half\_to\_minus\_oo: x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_to_odd"></a>
+### `__CORE__.round_half_to_odd(x, @step[...1])` (__CORE__)
+
+round.half\_to\_odd: x rounded to the nearest whole number (or multiple of step), a half to the odd one
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_to_oo"></a>
+### `__CORE__.round_half_to_oo(x, @step[...1])` (__CORE__)
+
+round.half\_to\_oo: x rounded to the nearest whole number (or multiple of step), a half up, towards oo
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_to_zero"></a>
+### `__CORE__.round_half_to_zero(x, @step[...1])` (__CORE__)
+
+round.half\_to\_zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.sep_checked"></a>
-### `__CORE__.sep_checked(what, p)`
+### `__CORE__.sep_checked(what, p)` (__CORE__)
 
 p as a handle's separator (AJD, 2026-12-06): a str that is not empty; a regex is not built yet
 
-Calls: [`__CORE__.kind`](#__CORE__.kind)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.seq"></a>
-### `__CORE__.seq(x)`
+### `__CORE__.seq(x)` (__CORE__)
 
 the elements of a str or a bytes value as a list (spec §7a.1, VQ), else x
 
-Calls: [`__CORE__.kind`](#__CORE__.kind)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
+
+<a id="__CORE__.sint_max"></a>
+### `__CORE__.sint_max(@v[1...])` (__CORE__)
+
+sint.max: the greatest of v (or of the one list v) cast to sint, max(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`sint`](#sint)
+
+<a id="__CORE__.sint_min"></a>
+### `__CORE__.sint_min(@v[1...])` (__CORE__)
+
+sint.min: the least of v (or of the one list v) cast to sint, min(sint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`sint`](#sint)
+
+<a id="__CORE__.sint_prod"></a>
+### `__CORE__.sint_prod(L, @f[...1])` (__CORE__)
+
+sint.prod: the product of the list L cast to sint, prod(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`sint`](#sint)
+
+<a id="__CORE__.sint_sort"></a>
+### `__CORE__.sint_sort(L, @f[...1])` (__CORE__)
+
+sint.sort: the list L cast to sint, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sint`](#sint), [`sort`](#sort)
+
+<a id="__CORE__.sint_sum"></a>
+### `__CORE__.sint_sum(L, @f[...1])` (__CORE__)
+
+sint.sum: the sum of the list L cast to sint, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sint`](#sint), [`sum`](#sum)
 
 <a id="__CORE__.slice"></a>
-### `__CORE__.slice(op, v, a, b, x)`
+### `__CORE__.slice(op, v, a, b, x)` (__CORE__)
 
 v with v\[a..b\] replaced by x, a list or a bytes value as v is (spec §5)
 
-Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slice_why`](#__CORE__.slice_why), [`__CORE__.value_why`](#__CORE__.value_why)
+Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slice_why`](#__CORE__.slice_why), [`__CORE__.value_why`](#__CORE__.value_why), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.slice_why"></a>
-### `__CORE__.slice_why(op, v, a, b)`
+### `__CORE__.slice_why(op, v, a, b)` (__CORE__)
 
 why v\[a..b\] is no slice of v, or ""
 
+Calls: [`if`](#if), [`or`](#or), [`str`](#str)
+
 <a id="__CORE__.slices"></a>
-### `__CORE__.slices(op, v, a, b, c, d, x, y)`
+### `__CORE__.slices(op, v, a, b, c, d, x, y)` (__CORE__)
 
 v with v\[a..b\] and v\[c..d\] replaced by x and y, both on v as it is
 
-Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slices_why`](#__CORE__.slices_why), [`__CORE__.value_why`](#__CORE__.value_why)
+Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slices_why`](#__CORE__.slices_why), [`__CORE__.value_why`](#__CORE__.value_why), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.slices_why"></a>
-### `__CORE__.slices_why(op, v, a, b, c, d)`
+### `__CORE__.slices_why(op, v, a, b, c, d)` (__CORE__)
 
 why v\[a..b\] and v\[c..d\] are no two slices of v, or ""
 
-Calls: [`__CORE__.slice_why`](#__CORE__.slice_why)
+Calls: [`__CORE__.slice_why`](#__CORE__.slice_why), [`and`](#and), [`if`](#if), [`str`](#str)
 
 <a id="__CORE__.slot"></a>
-### `__CORE__.slot(ty, x, v)`
+### `__CORE__.slot(ty, x, v)` (__CORE__)
 
 a slot of the type ty as a message names it: Pct(150), Pct p= 150
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.sort_le"></a>
-### `__CORE__.sort_le(op, a, b, r)`
+### `__CORE__.sort_le(op, a, b, r)` (__CORE__)
 
 whether a goes before b, by r, what the comparison of a and b gave
 
-Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.sorted"></a>
-### `__CORE__.sorted(L, le)`
+### `__CORE__.sorted(L, le)` (__CORE__)
 
 merge sort; the halves and the merge are built by \~=, so that an index into them is not computed again
 
-Calls: [`__CORE__.merged`](#__CORE__.merged)
+Calls: [`__CORE__.merged`](#__CORE__.merged), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.sorted_cmp"></a>
-### `__CORE__.sorted_cmp(L, le, @f[...1])`
+### `__CORE__.sorted_cmp(L, le, @f[...1])` (__CORE__)
 
 L sorted at once (\_\_CORE\_\_.sort\_cmp), by cmp (batch 55) or by f\[0\], called once per comparison (batch 56); where a comparison fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
 
-Calls: [`__CORE__.sorted`](#__CORE__.sorted)
+Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.srat_max"></a>
+### `__CORE__.srat_max(@v[1...])` (__CORE__)
+
+srat.max: the greatest of v (or of the one list v) cast to srat, max(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`srat`](#srat)
+
+<a id="__CORE__.srat_min"></a>
+### `__CORE__.srat_min(@v[1...])` (__CORE__)
+
+srat.min: the least of v (or of the one list v) cast to srat, min(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`srat`](#srat)
+
+<a id="__CORE__.srat_prod"></a>
+### `__CORE__.srat_prod(L, @f[...1])` (__CORE__)
+
+srat.prod: the product of the list L cast to srat, prod(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`srat`](#srat)
+
+<a id="__CORE__.srat_sort"></a>
+### `__CORE__.srat_sort(L, @f[...1])` (__CORE__)
+
+srat.sort: the list L cast to srat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sort`](#sort), [`srat`](#srat)
+
+<a id="__CORE__.srat_sum"></a>
+### `__CORE__.srat_sum(L, @f[...1])` (__CORE__)
+
+srat.sum: the sum of the list L cast to srat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`srat`](#srat), [`sum`](#sum)
 
 <a id="__CORE__.std_handle"></a>
-### `__CORE__.std_handle(id, r)`
+### `__CORE__.std_handle(id, r)` (__CORE__)
 
 a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\])
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
 
 <a id="__CORE__.stepped"></a>
-### `__CORE__.stepped(name, g, x, s)`
+### `__CORE__.stepped(name, g, x, s)` (__CORE__)
 
 g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a real a real (a whole x with a step that is not whole gives a rational)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`error`](#error), [`if`](#if), [`srat`](#srat), [`urat`](#urat)
 
 <a id="__CORE__.str__print"></a>
-### `__CORE__.str__print(@v)`
+### `__CORE__.str__print(@v)` (__CORE__)
 
 str.\_print, the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.str__say"></a>
-### `__CORE__.str__say(@v)`
+### `__CORE__.str__say(@v)` (__CORE__)
 
 str.\_say, the memory handle's say (ZE): the texts of v joined and a newline, what say writes
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.str_args"></a>
-### `__CORE__.str_args(name, L)`
+### `__CORE__.str_args(name, L)` (__CORE__)
 
 the error of a call of str.NAME whose arguments are not all str, else True; a state among them named as what came (queue 294, 2026-12-10: stdin.\_line().\_chomp() at the end of input is "str.chomp(…): a str was asked, the end of input came (`eod` from 1:1)"), an error spread as it is
 
-Calls: [`__CORE__.call`](#__CORE__.call)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_chomp"></a>
-### `__CORE__.str_chomp(s)`
+### `__CORE__.str_chomp(s)` (__CORE__)
 
 str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
 
@@ -1889,10 +3537,10 @@ str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which i
 > ["one","two","three","\x{0a}"]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if)
 
 <a id="__CORE__.str_contains"></a>
-### `__CORE__.str_contains(s, t)`
+### `__CORE__.str_contains(s, t)` (__CORE__)
 
 str.contains: whether s holds t, as str.index finds it
 
@@ -1901,17 +3549,17 @@ str.contains: whether s holds t, as str.index finds it
 > [True,False]
 ```
 
-Calls: [`__CORE__.str_index`](#__CORE__.str_index)
+Calls: [`__CORE__.str_index`](#__CORE__.str_index), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_eq_caseless"></a>
-### `__CORE__.str_eq_caseless(a, b)`
+### `__CORE__.str_eq_caseless(a, b)` (__CORE__)
 
 str.eq\_caseless: a and b the same but for case
 
-Calls: [`__CORE__.call`](#__CORE__.call)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.str_index"></a>
-### `__CORE__.str_index(s, t)`
+### `__CORE__.str_index(s, t)` (__CORE__)
 
 str.index: the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); undef when s has none (2026-12-01, by the rules: no position stands for none)
 
@@ -1920,10 +3568,27 @@ str.index: the position of the first t in s, counted in characters as str.substr
 > [2,0,False]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`while`](#while)
+
+<a id="__CORE__.str_is_cased"></a>
+### `__CORE__.str_is_cased(s)` (__CORE__)
+
+str.is\_cased: whether case mapping changes s: it is not both its own lower and its own upper case
+
+Calls: [`and`](#and)
+
+<a id="__CORE__.str_is_lowercase"></a>
+### `__CORE__.str_is_lowercase(s)` (__CORE__)
+
+str.is\_lowercase: whether s is its own lower case, str.to\_lowercase(s)
+
+<a id="__CORE__.str_is_uppercase"></a>
+### `__CORE__.str_is_uppercase(s)` (__CORE__)
+
+str.is\_uppercase: whether s is its own upper case, str.to\_uppercase(s)
 
 <a id="__CORE__.str_splitw"></a>
-### `__CORE__.str_splitw(s)`
+### `__CORE__.str_splitw(s)` (__CORE__)
 
 str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
 
@@ -1932,93 +3597,99 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 > [["one","two","three"],["1","2"]]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.str_substr"></a>
-### `__CORE__.str_substr(s, i, @n[...1])`
+### `__CORE__.str_substr(s, i, @n[...1])` (__CORE__)
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`max`](#max), [`min`](#min)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`max`](#max), [`min`](#min), [`nat`](#nat), [`str`](#str)
 
 <a id="__CORE__.task_after"></a>
-### `__CORE__.task_after(h, k, o, rv, mx)`
+### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)
 
 a task's hooks after its kth try (A121), o: \[ok, value or message, again by retries: alone\]: after\_result or after\_fail, before\_retry when it goes again, after\_end when not; whether it goes again, or a hook's error
 
-Calls: [`__CORE__.task_again`](#__CORE__.task_again), [`__CORE__.task_hook`](#__CORE__.task_hook)
+Calls: [`__CORE__.task_again`](#__CORE__.task_again), [`__CORE__.task_hook`](#__CORE__.task_hook), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.task_again"></a>
-### `__CORE__.task_again(d, auto, k, rv, mx)`
+### `__CORE__.task_again(d, auto, k, rv, mx)` (__CORE__)
 
 whether a task goes again after its kth try (A121): no after a stop: or a refused retry:, a retry: asked within retries: (else the setting retries.max, HR), else auto, what retries: alone says
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.task_before"></a>
-### `__CORE__.task_before(h, k)`
+### `__CORE__.task_before(h, k)` (__CORE__)
 
 a task's hooks before its kth try (A121): before\_start, asked before each try (AI); then after\_start, and after\_retry from the second; True to run it, False when the start is refused (\[start: False\]: that try's soft failure, \[task.refused\]), or a hook's error
 
-Calls: [`__CORE__.task_hook`](#__CORE__.task_hook)
+Calls: [`__CORE__.task_hook`](#__CORE__.task_hook), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.task_fd"></a>
-### `__CORE__.task_fd(k)`
+### `__CORE__.task_fd(k)` (__CORE__)
 
 a descriptor of a task's fd: list as a value (A72.6, decision 710): null for nothing (k 0), else the handle of the host's number k - 1
 
-Calls: [`__CORE__.handle`](#__CORE__.handle)
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`if`](#if), [`unset`](#unset)
 
 <a id="__CORE__.task_fds"></a>
-### `__CORE__.task_fds(L)`
+### `__CORE__.task_fds(L)` (__CORE__)
 
 a task's fd: list as the host takes it (A72.6, decision 710): 0 where it is null, each other element as it is (an error stays one); what is no list as it is, which the host refuses
 
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.task_given"></a>
-### `__CORE__.task_given(ids)`
+### `__CORE__.task_given(ids)` (__CORE__)
 
 what a task's function receives (A72.6, decision 710): fd, its descriptors by number (ids: \[the starter's ends, the task's, the task's token and 0, 1, 2\]); the empty record without one
 
-Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
+Calls: [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if)
 
 <a id="__CORE__.task_hook"></a>
-### `__CORE__.task_hook(h, name, k, w)`
+### `__CORE__.task_hook(h, name, k, w)` (__CORE__)
 
 a hook point of a task (A121): h's hook name, when given, called with the moment \[hook:, try:, value: or message:\]; its record (or \[hook\_error: message\]) goes on the stack, which after\_hook (h's, given the default as its second argument, or the default) works through one record at a time, then once more with \[final: True\] (a record it gives then is the next round's); exit: carried out here; value: the decision \[start, retry, stop\], retry 0 not asked, 1 asked, 2 refused; a hook\_error: left in it the error that ends the task
 
-Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`exit`](#exit)
+Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`error`](#error), [`exit`](#exit), [`field`](#field), [`if`](#if), [`while`](#while)
 
 <a id="__CORE__.task_record"></a>
-### `__CORE__.task_record(t, ids)`
+### `__CORE__.task_record(t, ids)` (__CORE__)
 
 a task with pipes made at its start (A72.6, decision 710): the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made (its parts names, so the record is made whole and await sees the task in it); t itself without a pipe
 
-Calls: [`__CORE__.task_fd`](#__CORE__.task_fd)
+Calls: [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if)
 
 <a id="__CORE__.task_refused"></a>
-### `__CORE__.task_refused()`
+### `__CORE__.task_refused()` (__CORE__)
 
 a try whose start its before\_start hook refused (A121, \[start: False\]): a soft failure
 
+Calls: [`error`](#error)
+
 <a id="__CORE__.task_vals"></a>
-### `__CORE__.task_vals(l)`
+### `__CORE__.task_vals(l)` (__CORE__)
 
 the parts of a task-record as .\_task gives them (decision 725): each part is kept as a function of no parameter, called where the part is read
 
 <a id="__CORE__.texts"></a>
-### `__CORE__.texts(v)`
+### `__CORE__.texts(v)` (__CORE__)
 
 the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
 
-Calls: [`__CORE__.fold`](#__CORE__.fold)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 
 <a id="__CORE__.texts_faced"></a>
-### `__CORE__.texts_faced(v)`
+### `__CORE__.texts_faced(v)` (__CORE__)
 
 \_\_CORE\_\_.texts with an element in a bad state of a list in v written as its state in place (R3 \[U\])
 
-Calls: [`__CORE__.fold`](#__CORE__.fold)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 
 <a id="__CORE__.to_substrings"></a>
-### `__CORE__.to_substrings(s, sep)`
+### `__CORE__.to_substrings(s, sep)` (__CORE__)
 
 str.to\_substrings(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a regex, the pieces between its matches and each match's groups between them, a group that took no part missing; an empty match at the start or at the end gives no empty piece there (Go's rule)
 
@@ -2027,68 +3698,333 @@ str.to\_substrings(s, sep) where the compiler does not know sep to be a str or a
 > ["a","1","b","22","c"]
 ```
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.total"></a>
-### `__CORE__.total(name, g, a, L, f)`
+### `__CORE__.total(name, g, a, L, f)` (__CORE__)
 
 sum and prod: g over the elements of L (f\[0\] of each), from a
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.transpose"></a>
-### `__CORE__.transpose(M)`
+### `__CORE__.transpose(M)` (__CORE__)
 
 M\\ (A94.8)
 
 Calls: [`__CORE__.transposed`](#__CORE__.transposed)
 
 <a id="__CORE__.transposed"></a>
-### `__CORE__.transposed(op, M)`
+### `__CORE__.transposed(op, M)` (__CORE__)
 
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
+Calls: [`error`](#error), [`if`](#if)
+
+<a id="__CORE__.uint_max"></a>
+### `__CORE__.uint_max(@v[1...])` (__CORE__)
+
+uint.max: the greatest of v (or of the one list v) cast to uint, max(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`uint`](#uint)
+
+<a id="__CORE__.uint_min"></a>
+### `__CORE__.uint_min(@v[1...])` (__CORE__)
+
+uint.min: the least of v (or of the one list v) cast to uint, min(uint(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`uint`](#uint)
+
+<a id="__CORE__.uint_prod"></a>
+### `__CORE__.uint_prod(L, @f[...1])` (__CORE__)
+
+uint.prod: the product of the list L cast to uint, prod(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`uint`](#uint)
+
+<a id="__CORE__.uint_sort"></a>
+### `__CORE__.uint_sort(L, @f[...1])` (__CORE__)
+
+uint.sort: the list L cast to uint, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sort`](#sort), [`uint`](#uint)
+
+<a id="__CORE__.uint_sum"></a>
+### `__CORE__.uint_sum(L, @f[...1])` (__CORE__)
+
+uint.sum: the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sum`](#sum), [`uint`](#uint)
+
+<a id="__CORE__.urat_max"></a>
+### `__CORE__.urat_max(@v[1...])` (__CORE__)
+
+urat.max: the greatest of v (or of the one list v) cast to urat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`max`](#max), [`urat`](#urat)
+
+<a id="__CORE__.urat_min"></a>
+### `__CORE__.urat_min(@v[1...])` (__CORE__)
+
+urat.min: the least of v (or of the one list v) cast to urat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`if`](#if), [`min`](#min), [`urat`](#urat)
+
+<a id="__CORE__.urat_prod"></a>
+### `__CORE__.urat_prod(L, @f[...1])` (__CORE__)
+
+urat.prod: the product of the list L cast to urat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`prod`](#prod), [`urat`](#urat)
+
+<a id="__CORE__.urat_sort"></a>
+### `__CORE__.urat_sort(L, @f[...1])` (__CORE__)
+
+urat.sort: the list L cast to urat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sort`](#sort), [`urat`](#urat)
+
+<a id="__CORE__.urat_sum"></a>
+### `__CORE__.urat_sum(L, @f[...1])` (__CORE__)
+
+urat.sum: the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+Calls: [`sum`](#sum), [`urat`](#urat)
+
 <a id="__CORE__.value_why"></a>
-### `__CORE__.value_why(op, v, a, b, x)`
+### `__CORE__.value_why(op, v, a, b, x)` (__CORE__)
 
 why x cannot replace the slice a..b of v, or ""
 
+Calls: [`if`](#if), [`str`](#str)
+
 <a id="__CORE__.wait_time"></a>
-### `__CORE__.wait_time(what, t)`
+### `__CORE__.wait_time(what, t)` (__CORE__)
 
 the timeout t of a wait or a read as the host takes it (A72.6, decision 715): oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
 
+Calls: [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.white_space"></a>
-### `__CORE__.white_space(ch)`
+### `__CORE__.white_space(ch)` (__CORE__)
 
 whether every code point of the character ch is White\_Space (Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
 
+Calls: [`and`](#and), [`or`](#or)
+
+<a id="__REPL__"></a>
+### `__REPL__` (__REPL__)
+
+the REPL's own functions, which read, run and show a line; a program does not call them
+
 <a id="__REPL__.chomp"></a>
-### `__REPL__.chomp(s)`
+### `__REPL__.chomp(s)` (__REPL__)
 
 a line without its line feed
 
 <a id="__REPL__.fix"></a>
-### `__REPL__.fix(t, n)`
+### `__REPL__.fix(t, n)` (__REPL__)
 
 the tree with % and %` … numbered: n values so far (A52.4)
 
+Calls: [`and`](#and), [`if`](#if)
+
 <a id="__REPL__.line"></a>
-### `__REPL__.line(tree, env, values)`
+### `__REPL__.line(tree, env, values)` (__REPL__)
 
 the tree compiled after the startup module and the bindings env, run with the REPL's values: \[value, env2, void\], void True for a line ending in a void form (say(x))
 
 <a id="__REPL__.mark"></a>
-### `__REPL__.mark(mark, k, on)`
+### `__REPL__.mark(mark, k, on)` (__REPL__)
 
 the mark of value k: %N the number (none with the numbers off), %% a %
 
+Calls: [`if`](#if), [`str`](#str)
+
 <a id="__REPL__.run"></a>
-### `__REPL__.run(prompt, mark, cont, indent)`
+### `__REPL__.run(prompt, mark, cont, indent)` (__REPL__)
 
 the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark
 
-Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent)
+Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 
 <a id="__REPL__.silent"></a>
-### `__REPL__.silent(s)`
+### `__REPL__.silent(s)` (__REPL__)
 
 an entry ending in ';' shows no value
+
+Calls: [`and`](#and), [`or`](#or), [`while`](#while)
+
+<a id="csv.csv_check"></a>
+### `csv.csv_check(op, sep)` (csv)
+
+the separator sep checked for the function op: one character, not ", CR or LF
+
+Calls: [`error`](#error), [`if`](#if), [`or`](#or)
+
+<a id="format.fmt_conv"></a>
+### `format.fmt_conv(cv)` (format)
+
+\[the template's text, the value as the tree takes it\]
+
+Calls: [`and`](#and), [`error`](#error), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`if`](#if), [`or`](#or), [`str`](#str), [`sum`](#sum)
+
+<a id="format.fmt_count"></a>
+### `format.fmt_count(code, n)` (format)
+
+code with at least n digits
+
+Calls: [`if`](#if), [`str`](#str)
+
+<a id="format.fmt_den"></a>
+### `format.fmt_den(q)` (format)
+
+the denominator of the rational q, the last of its convergents' denominators, by floor
+
+alone, so that the core runs it (batch 58)
+
+Calls: [`floor`](#floor), [`if`](#if), [`while`](#while)
+
+<a id="format.fmt_digits"></a>
+### `format.fmt_digits(c)` (format)
+
+the code of an unsigned conversion, or undef
+
+Calls: [`if`](#if)
+
+<a id="format.fmt_digits_of"></a>
+### `format.fmt_digits_of(n, j)` (format)
+
+the whole number n \>= 0 in j digits, zeros before it
+
+Calls: [`if`](#if), [`str`](#str)
+
+<a id="format.fmt_exact"></a>
+### `format.fmt_exact(x)` (format)
+
+a real with a decimal text as the exact rational it is (A21.6); another number, a
+
+surd among them, as is (item 176, 2026-12-02)
+
+Calls: [`if`](#if), [`srat`](#srat)
+
+<a id="format.fmt_exp10"></a>
+### `format.fmt_exp10(a)` (format)
+
+e with 10\^e \<= a \< 10\^(e + 1), a \> 0
+
+Calls: [`while`](#while)
+
+<a id="format.fmt_frac"></a>
+### `format.fmt_frac(m, k, keep)` (format)
+
+%g's fraction: m in k digits, its zeros at the end gone unless keep
+
+Calls: [`and`](#and), [`if`](#if), [`pack`](#pack), [`str`](#str), [`while`](#while)
+
+<a id="format.fmt_fraction"></a>
+### `format.fmt_fraction(x)` (format)
+
+%\#/s, the fraction form of a rational (ALA): numerator / denominator, a whole
+
+number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
+
+Calls: [`format.fmt_den`](#format.fmt_den), [`if`](#if), [`srat`](#srat), [`str`](#str)
+
+<a id="format.fmt_is_number"></a>
+### `format.fmt_is_number(x)` (format)
+
+until the type pass
+
+Calls: [`__CORE__.kind`](#__CORE__.kind)
+
+<a id="format.fmt_mark"></a>
+### `format.fmt_mark(cv)` (format)
+
+the mark of a form between \# and s, "()" or "/" (ALA), or ""
+
+Calls: [`str`](#str)
+
+<a id="format.fmt_none_of"></a>
+### `format.fmt_none_of(code)` (format)
+
+digits that write no digit for 0 (a precision of 0, as C)
+
+<a id="format.fmt_percent"></a>
+### `format.fmt_percent(cv)` (format)
+
+%3%: a % in its width, a literal; it takes no value
+
+Calls: [`if`](#if), [`max`](#max), [`pack`](#pack), [`str`](#str)
+
+<a id="format.fmt_pieces"></a>
+### `format.fmt_pieces(s)` (format)
+
+the parts and, for each, how the tree takes its value (none: \[\])
+
+Calls: [`for`](#for), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_percent`](#format.fmt_percent), [`if`](#if), [`names`](#names), [`pack`](#pack), [`str`](#str), [`template`](#template), [`unpack`](#unpack)
+
+<a id="format.fmt_plain"></a>
+### `format.fmt_plain(cv, f, c, prec, left, sharp)` (format)
+
+%s %c %u %x %X %o %b %B: \[text, value\]
+
+Calls: [`and`](#and), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_repeating`](#format.fmt_repeating), [`if`](#if), [`is_defined`](#is_defined), [`max`](#max), [`or`](#or), [`str`](#str)
+
+<a id="format.fmt_prefix"></a>
+### `format.fmt_prefix(c)` (format)
+
+what the \# flag puts before a value that is not 0
+
+Calls: [`if`](#if)
+
+<a id="format.fmt_rational"></a>
+### `format.fmt_rational(x)` (format)
+
+whether the number x is rational, by the text the writer gives it (digits, a
+
+sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a name in it
+
+<a id="format.fmt_repeating"></a>
+### `format.fmt_repeating(x)` (format)
+
+%\#()s, the repeating decimal form of a rational (ALA, AHX): the exact decimal
+
+where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
+
+Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`if`](#if), [`max`](#max), [`srat`](#srat), [`str`](#str), [`while`](#while)
+
+<a id="format.fmt_round"></a>
+### `format.fmt_round(q)` (format)
+
+the nearest whole number of q \>= 0, ties to even (C's printf)
+
+Calls: [`and`](#and), [`if`](#if), [`or`](#or)
+
+<a id="format.fmt_signed"></a>
+### `format.fmt_signed(cv, f, c, prec, left, sharp)` (format)
+
+%d %i %f %F %e %E %g %G: \[text, value\]
+
+Calls: [`and`](#and), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_round`](#format.fmt_round), [`if`](#if), [`is_defined`](#is_defined), [`max`](#max), [`or`](#or), [`pack`](#pack), [`sint`](#sint), [`str`](#str)
+
+<a id="format.fmt_text"></a>
+### `format.fmt_text(cv)` (format)
+
+the conversion as written, its size letters too
+
+Calls: [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
+
+<a id="format.fmt_unstar"></a>
+### `format.fmt_unstar(s, v)` (format)
+
+the format with each \* replaced by its value, and the other values
+
+Calls: [`and`](#and), [`for`](#for), [`if`](#if), [`names`](#names), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+
+<a id="format.fmt_vector"></a>
+### `format.fmt_vector(cv, c)` (format)
+
+%vd and its kin: the ordinals of the characters, joined by "."
+
+Calls: [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
