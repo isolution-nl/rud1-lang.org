@@ -185,7 +185,7 @@
         page-break-after: avoid;
       }
     }  </style>
-<link rel="stylesheet" href="site.css" />
+<link rel="stylesheet" href="site.css?v=06dcd362" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -243,6 +243,7 @@ href="#currency_text"><code>currency_text</code></a></li>
 <li><strong>format</strong>: <a href="#format"><code>format</code></a>,
 <a href="#format.fmt_conv"><code>format.fmt_conv</code></a>, <a
 href="#format.fmt_count"><code>format.fmt_count</code></a>, <a
+href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#format.fmt_digits"><code>format.fmt_digits</code></a>, <a
 href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
 href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
@@ -1044,6 +1045,13 @@ href="#sum"><code>sum</code></a></p>
 id="formatfmt_countcode-n-format"><code>format.fmt_count(code, n)</code>
 (format)</h3>
 <p>code with at least n digits</p>
+<p><a id="format.fmt_den"></a></p>
+<h3 id="formatfmt_denq-format"><code>format.fmt_den(q)</code>
+(format)</h3>
+<p>the denominator of the rational q, the last of its convergents'
+denominators, by floor</p>
+<p>alone, so that the core runs it (batch 58)</p>
+<p>Calls: <a href="#floor"><code>floor</code></a></p>
 <p><a id="format.fmt_digits"></a></p>
 <h3 id="formatfmt_digitsc-format"><code>format.fmt_digits(c)</code>
 (format)</h3>
@@ -1077,6 +1085,7 @@ a whole</p>
 <p>number as its digits ? [str._printf("%#/s", 0.25),
 str._printf("%#/s", -1/7), str._printf("%#/s", 5)] &gt;
 ["1/4","-1/7","5"]</p>
+<p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a></p>
 <p><a id="format.fmt_is_number"></a></p>
 <h3
 id="formatfmt_is_numberx-format"><code>format.fmt_is_number(x)</code>
@@ -1138,10 +1147,9 @@ decimal</p>
 <p>where one exists, else the digits that repeat in parentheses ?
 [str._printf("%#()s", 5/6), str._printf("%#()s", 1/4),
 str._printf("%#()s", -1/7)] &gt; ["0.8(3)","0.25","-0.(142857)"]</p>
-<p>Calls: <a
+<p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
-href="#max"><code>max</code></a>, <a
-href="#valuation"><code>valuation</code></a></p>
+href="#max"><code>max</code></a></p>
 <p><a id="format.fmt_round"></a></p>
 <h3 id="formatfmt_roundq-format"><code>format.fmt_round(q)</code>
 (format)</h3>
@@ -1160,7 +1168,7 @@ href="#max"><code>max</code></a></p>
 <p><a id="format.fmt_text"></a></p>
 <h3 id="formatfmt_textcv-format"><code>format.fmt_text(cv)</code>
 (format)</h3>
-<p>the conversion as written, without its size</p>
+<p>the conversion as written, its size letters too</p>
 <p>Calls: <a
 href="#format.fmt_mark"><code>format.fmt_mark</code></a></p>
 <p><a id="format.fmt_unstar"></a></p>

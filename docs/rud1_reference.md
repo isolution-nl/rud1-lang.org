@@ -17,7 +17,7 @@ Every function of the library with a doc comment, made from the doc comments the
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.csv_check`](#csv.csv_check), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text)
-- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_digits_of`](#format.fmt_digits_of), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_repeating`](#format.fmt_repeating), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
+- **format**: [`format`](#format), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_count`](#format.fmt_count), [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_digits_of`](#format.fmt_digits_of), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_percent`](#format.fmt_percent), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_repeating`](#format.fmt_repeating), [`format.fmt_round`](#format.fmt_round), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_unstar`](#format.fmt_unstar), [`format.fmt_vector`](#format.fmt_vector), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **io**: [`print`](#print), [`say`](#say)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sort`](#sort), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose)
@@ -743,6 +743,15 @@ Calls: [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_p
 
 code with at least n digits
 
+<a id="format.fmt_den"></a>
+### `format.fmt_den(q)` (format)
+
+the denominator of the rational q, the last of its convergents' denominators, by floor
+
+alone, so that the core runs it (batch 58)
+
+Calls: [`floor`](#floor)
+
 <a id="format.fmt_digits"></a>
 ### `format.fmt_digits(c)` (format)
 
@@ -776,6 +785,8 @@ e with 10\^e \<= a \< 10\^(e + 1), a \> 0
 %\#/s, the fraction form of a rational (ALA): numerator / denominator, a whole
 
 number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
+
+Calls: [`format.fmt_den`](#format.fmt_den)
 
 <a id="format.fmt_is_number"></a>
 ### `format.fmt_is_number(x)` (format)
@@ -834,7 +845,7 @@ sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a name in
 
 where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
 
-Calls: [`format.fmt_digits_of`](#format.fmt_digits_of), [`max`](#max), [`valuation`](#valuation)
+Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`max`](#max)
 
 <a id="format.fmt_round"></a>
 ### `format.fmt_round(q)` (format)
@@ -851,7 +862,7 @@ Calls: [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt
 <a id="format.fmt_text"></a>
 ### `format.fmt_text(cv)` (format)
 
-the conversion as written, without its size
+the conversion as written, its size letters too
 
 Calls: [`format.fmt_mark`](#format.fmt_mark)
 
