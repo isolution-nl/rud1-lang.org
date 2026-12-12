@@ -145,13 +145,12 @@ otherwise, is an error that names rud1's form.
 
 ## Install
 
-**macOS** (Apple silicon) and **Linux** (aarch64, x86_64), with Homebrew:
-
-```sh
-brew install isolution-nl/rud1/rud1
+```
+macOS and Linux: brew install isolution-nl/rud1/rud1
+Windows:         not yet
 ```
 
-**Linux** without Homebrew (the binaries are static: any distribution):
+**Linux without Homebrew** (aarch64, x86_64; the binaries are static: any distribution):
 
 ```sh
 V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
@@ -159,9 +158,10 @@ curl -LO https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V/rud
 tar -xzf rud1-$V-linux-$A.tar.gz && export PATH="$PWD/rud1-$V-linux-$A/bin:$PATH"
 ```
 
-**macOS** without Homebrew: the same with `rud1-$V-darwin-arm64.tar.gz`.
-
-**Windows**: not yet.
+The release also holds a macOS archive (`darwin-arm64`), not notarized: macOS refuses a copy
+downloaded by a browser until its quarantine mark goes, by
+`xattr -dr com.apple.quarantine rud1-*-darwin-arm64` or, after the first refusal, by "Open
+Anyway" in System Settings › Privacy & Security.
 
 Then `rud1 --version`; `rud1` alone starts the REPL. `rud1` reads its library from
 `share/rud1/lib/` beside its `bin/`; `trud1` has the library built in.
