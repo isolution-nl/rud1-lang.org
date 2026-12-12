@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html" class="here">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -741,7 +741,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <h2 id="modules-spec-9a-9b">Modules (spec §9a, §9b)</h2>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
 <code>say</code>, …) is the only module, and it is always there.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:16.9%"><col style="width:9.7%"><col style="width:54.9%"><col style="width:18.5%"></colgroup>
 
 <thead>
@@ -831,7 +831,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]</code></td><td class="r"><code>[[2,3],[2,3],6]</code></td></tr>
 </table></div>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:26.4%"><col style="width:9.4%"><col style="width:28.1%"><col style="width:36.1%"></colgroup>
 
 <thead>
@@ -853,7 +853,7 @@ be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</cod
 </table></div>
 <h2 id="the-symbolic-layer-spec-9">The symbolic layer (spec §9)</h2>
 <p>§9 states it; §11 lists the quoting as open ("tentative").</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:13.2%"><col style="width:7.1%"><col style="width:60.0%"><col style="width:19.7%"></colgroup>
 
 <thead>

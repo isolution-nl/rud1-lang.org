@@ -154,8 +154,10 @@ Windows:         not yet
 
 ```sh
 V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
-curl -LO https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V/rud1-$V-linux-$A.tar.gz
-tar -xzf rud1-$V-linux-$A.tar.gz && export PATH="$PWD/rud1-$V-linux-$A/bin:$PATH"
+N=rud1-$V-linux-$A
+U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
+curl -LO $U/$N.tar.gz
+tar -xzf $N.tar.gz && export PATH="$PWD/$N/bin:$PATH"
 ```
 
 The release also holds a macOS archive (`darwin-arm64`), not notarized: macOS refuses a copy
@@ -165,6 +167,9 @@ Anyway" in System Settings › Privacy & Security.
 
 Then `rud1 --version`; `rud1` alone starts the REPL. `rud1` reads its library from
 `share/rud1/lib/` beside its `bin/`; `trud1` has the library built in.
+
+`man rud1` (or `man trud1`) and `man 7 rud1intro` work after the install; section 7 has a page
+per document below.
 
 **Check a download** (optional): a release holds `SHA256SUMS` and its signature
 `SHA256SUMS.minisig2`; the key is [`minisign.pub`](minisign.pub) (SLH-DSA, key ID

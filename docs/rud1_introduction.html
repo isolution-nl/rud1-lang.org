@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html" class="here">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -331,9 +331,8 @@ ends in a write such as <code>say</code> shows no value after it (2026-12-03): w
 is:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;hello&quot;)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>hello</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>hello</code></pre>
 <p>With a final <code>;</code>, the usual form of a script, no value is shown either.</p>
 <p>Most examples below are sessions, as the REPL will show them (decided): an entry follows the
 prompt <code>? </code>, a longer one goes on in lines indented by two, and its value follows <code>&gt; </code>. An
@@ -378,9 +377,8 @@ and tightened there as far as it goes.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0.1 + 0.2</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>0.3</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>0.3</code></pre>
 <p>A comparison gives a <code>bool</code>, shown as <code>1</code> or <code>0</code>. <code>==</code> compares values across the kinds of
 number and refuses two values it cannot compare (a number and a <code>str</code>); <code>===</code> asks whether two
 values are the same, and gives <code>0</code> there. Comparisons chain. There is no <code>&amp;&amp;</code> and no
@@ -405,9 +403,8 @@ run in order, so a later one sees the earlier names.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 3); x= 4</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>010.rud:1:11 error assignment to immutable &#39;x&#39;</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">010.rud:1:11 error assignment to immutable &#39;x&#39;</code></pre>
 <p>The assignment forms are <code>=</code>, the compound ones (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>^=</code>,
 <code>~=</code>, <code>~*=</code>), an element (<code>v[i]= e</code>), a field (<code>p.x= e</code>) and a list of names. An assignment
 is an expression, with the assigned value as its value. The layout used here, no space
@@ -505,10 +502,9 @@ value in each round drops those values (a body that writes, <code>say(…)</code
 compiler warns on every run:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>for(i &lt;- [1, 2, 3], i^2)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]
+9</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]
-9</code></pre>
 <p>End such a script with <code>0;</code>, or write the values: <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
 <h2 id="lists">Lists</h2>
 <p>A list is written <code>[a, b, c]</code> and can hold anything. <code>#v</code> is its length, <code>~</code> joins two
@@ -594,10 +590,9 @@ as it is shown. Both give their last argument as their value.</p>
 print(&quot;total: &quot;);
 sayf(&quot;%s items, %s&quot;, total, parts);
 sayf(&quot;half: %s, as a float: %s&quot;, total / 2, total / 2.0);</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>total: 3 items, [1,0.5,&quot;x&quot;]
+half: 1.5, as a float: 1.5</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>total: 3 items, [1,0.5,&quot;x&quot;]
-half: 1.5, as a float: 1.5</code></pre>
 <p><code>sprintf(format, values)</code> writes Perl's formats (<code>%d</code>, <code>%-5s</code>, <code>%#6x</code>, <code>%.3f</code>, …). It is
 written in rud1 itself: it takes the format apart with a template and writes the values with
 another, and it is checked against Perl's own <code>sprintf</code>. Today it is a library file that a
@@ -635,19 +630,17 @@ Nothing is shown as a result. Otherwise the status is 0.</p>
 say(total([&quot;tea&quot;, &quot;tea&quot;]));
 say(total([&quot;tea&quot;, &quot;milk&quot;]));
 say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>6
+<tr><td class="o"><code>6
 we exited &lt;error(&quot;no such item: milk [E08184d]&quot;)&gt; at 030.rud:2:37
-  in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)</code></pre>
+  in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)</code></td></tr>
+</table></div>
 <p>The exit status of that run is 1. <code>exit(n)</code> ends the program at once with status <code>n</code> (0 to
 255), and <code>exit(n, message)</code> writes the message to standard error first. This one ends with
 status 2:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(n= guard(uint.read(&quot;12x&quot;), -1)); if(n &lt; 0, exit(2, &quot;not a number&quot;)); n</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>not a number</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>not a number</code></pre>
 <p>The spec's section 8 has every state (also <code>missing</code>, <code>inf</code>, <code>overflow</code> and <code>pending</code>), and
 an overview of which object can carry which state and how each spreads.</p>
 <h2 id="reading">Reading</h2>
@@ -663,10 +656,9 @@ while
   line= stdin._line()
 );
 0;</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>[12,30] sum 42
+[7,-8,1] sum 0</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>[12,30] sum 42
-[7,-8,1] sum 0</code></pre>
 <p><code>unpack(t)</code> reads standard input by a template (next section). Files and handles are not
 designed yet: standard input is all a program reads.</p>
 <h2 id="templates-and-unpack">Templates and <code>unpack</code></h2>
@@ -702,9 +694,8 @@ the rule proposed): a repeat whose rounds each leave a trial
 under way that reads on beyond the round would take time that grows faster than the data.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{(&quot;a&quot;* &quot;b&quot; || &quot;a&quot;)* &quot;!&quot;}, b&quot;aaa!&quot;)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></pre>
 <p>Written so that each round needs its own first byte, the same template passes:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(t{(&quot;x&quot; (&quot;a&quot;* &quot;b&quot; || &quot;a&quot;))* &quot;!&quot;}, b&quot;xaxab!&quot;)</code></td><td class="r"><code>[[[b&quot;x&quot;,[b&quot;a&quot;]],[b&quot;x&quot;,[[b&quot;a&quot;],b&quot;b&quot;]]],b&quot;!&quot;]</code></td></tr>
@@ -717,10 +708,9 @@ a memo of each place and item.</p>
 <code>deprecated</code> item is a warning at each place of use, when compiled:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(deprecated_( old(x)= x + 1 )_deprecated); old(2)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
+3</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
-3</code></pre>
 <p>A region marks a piece of code that may run only under conditions (proposed, designed in
 part): <code>SOx_( … )_SOx</code> around the code that has to comply.
 When a condition does not hold, the program exits. A value made in the region carries a
@@ -745,7 +735,7 @@ order, so that floats come out the same. Two things are not fixed, by design (de
 <code>random()</code> without a seed, and the order of the lines that pure code running in parallel
 writes.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:27.8%"><col style="width:72.2%"></colgroup>
 
 <thead>
@@ -756,19 +746,19 @@ writes.</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>rud1_better_best.md</code></td>
+<td style="text-align: left;"><a href="rud1_better_best.html"><code>rud1_better_best.md</code></a></td>
 <td style="text-align: left;">good, better, best: rud1's choices beside other languages</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>rud1_examples.md</code></td>
+<td style="text-align: left;"><a href="rud1_examples.html"><code>rud1_examples.md</code></a></td>
 <td style="text-align: left;">longer programs</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>rud1_gotchas.md</code></td>
+<td style="text-align: left;"><a href="rud1_gotchas.html"><code>rud1_gotchas.md</code></a></td>
 <td style="text-align: left;">what might surprise a coder who comes from Perl or gp</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>rud1_not_yet.md</code></td>
+<td style="text-align: left;"><a href="rud1_not_yet.html"><code>rud1_not_yet.md</code></a></td>
 <td style="text-align: left;">what is decided or proposed and not yet built</td>
 </tr>
 <tr>

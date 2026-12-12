@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -385,11 +385,10 @@ error that shows both ways.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(N= 3);
 for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 0;</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>1 2 3
+<tr><td class="o"><code>1 2 3
 2 4 6
-3 6 9</code></pre>
+3 6 9</code></td></tr>
+</table></div>
 <p><strong><code>while</code> and <code>until</code>.</strong> <code>while(guard, body)</code> runs its body as long as its guard holds,
 the guarded loop of Edsger Dijkstra's guarded commands (1975). <code>until</code> tests after the body, so its body runs at least once.</p>
 <div class="ex"><table class="ex">
@@ -422,13 +421,12 @@ loop one level up: below, a negative number ends its row.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
 for(r &lt;- rows, for(x &lt;- r, if(x &lt; 0, next(2)); say(x)));
 0;</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>1
+<tr><td class="o"><code>1
 2
 5
 8
-9</code></pre>
+9</code></td></tr>
+</table></div>
 <h2 id="strings-and-unicode">Strings and Unicode</h2>
 <p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.to_characters</code> splits it
 into its characters, each a <code>str</code> of one: <code>str.to_characters("e\u{301}")</code> is <code>["é"]</code>, one character of
@@ -484,11 +482,10 @@ two code points. A function of the family is also called on the value, with <cod
 say(half(8));
 say(half(7));
 say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>4
+<tr><td class="o"><code>4
 we exited &lt;error(&quot;odd: 7 [E00eb94]&quot;)&gt; at 091.rud:1:28
-  in (half at 091.rud:3:5, say at 091.rud:3:1)</code></pre>
+  in (half at 091.rud:3:5, say at 091.rud:3:1)</code></td></tr>
+</table></div>
 <p>Exit status: 1.</p>
 <p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>stdin._line()</code>
 at the end of input are not defined (the second line: run with an empty standard input).</p>
@@ -505,12 +502,11 @@ goes to standard error, and what was deferred still runs.</p>
   say(&quot;working&quot;);
   exit(2, &quot;giving up&quot;)
 }</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>working
+<tr><td class="o"><code>working
 giving up
 d2
-d1</code></pre>
+d1</code></td></tr>
+</table></div>
 <p>Exit status: 2.</p>
 <h2 id="reading-standard-input">Reading standard input</h2>
 <p><code>stdin._line()</code> gives the input up to and including the next line feed, unchanged, and is not
@@ -518,11 +514,9 @@ defined at the end of input; <code>str.chomp</code> takes the line feed off. Run
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(stdin._line()));
 sayf(&quot;Hello, %s.&quot;, name);</code></td><td class="r"></td></tr>
+<tr><td class="i"><code>Ada</code></td></tr>
+<tr><td class="o"><code>Hello, Ada.</code></td></tr>
 </table></div>
-<p>Input:</p>
-<pre class="text"><code>Ada</code></pre>
-<p>Output:</p>
-<pre class="text"><code>Hello, Ada.</code></pre>
 <p>Every line, to the end of input: <code>while(stdin, body)</code> reads one line a round, the line <code>_1</code>
 in the body, with its line feed; <code>str.splitw</code> gives its words.</p>
 <div class="ex"><table class="ex">
@@ -533,14 +527,12 @@ while
   total+= sum([sint.read(w) | w &lt;- str.splitw(_1)])
 );
 say(n, &quot; lines, total &quot;, total);</code></td><td class="r"></td></tr>
-</table></div>
-<p>Input:</p>
-<pre class="text"><code>1 2 3
+<tr><td class="i"><code>1 2 3
 40
 
-5 -1</code></pre>
-<p>Output:</p>
-<pre class="text"><code>4 lines, total 50</code></pre>
+5 -1</code></td></tr>
+<tr><td class="o"><code>4 lines, total 50</code></td></tr>
+</table></div>
 <h2 id="templates-and-unpack">Templates and <code>unpack</code></h2>
 <p><code>unpack(t, b)</code> reads a <code>bytes</code> value by a template <code>t{…}</code> and gives a list, with names where
 the template has them. It has to cover the data; a text field is <code>bytes</code>. Every template is
@@ -718,7 +710,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </table></div>
 <h3 id="the-templates-of-this-section">The templates of this section</h3>
 <p>Every template above, by name, with what it reads.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:14.8%"><col style="width:85.2%"></colgroup>
 
 <thead>
@@ -931,13 +923,12 @@ for
 , say(str(prog), &quot;  &quot;, run(prog, b&quot;piet mondrian &quot;))
 );
 say(run(b&quot;R10-R+-L+3L9-L+6-L+2&quot;, b&quot;abcdefghijklmn&quot;));</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>R10-R+-L+3L9-L+6-L+2  i paint modern
+<tr><td class="o"><code>R10-R+-L+3L9-L+6-L+2  i paint modern
 R10-R+-L+2L7-R+4-R+3  i paint modern
-knalbhdefgicjm</code></pre>
+knalbhdefgicjm</code></td></tr>
+</table></div>
 <h3 id="the-templates-of-this-exercise">The templates of this section</h3>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:8.6%"><col style="width:91.4%"></colgroup>
 
 <thead>
@@ -1019,9 +1010,8 @@ say([#[f | f &lt;- ways, f(v)] | v &lt;- V]);</code></td><td class="r"></td></tr
   }
 );
 say(sieve(100));</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></pre>
 <h2 id="classic-programs">Classic programs</h2>
 <p>From the <code>rosetta</code> directory of the rud1 tree, unchanged: <code>basic</code> is written as a coder new to the
 language writes, <code>seasoned</code> as one who knows it.</p>
@@ -1070,17 +1060,15 @@ my
   }
 );
 say(primes(100));</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></pre>
 <h3 id="greatest-common-divisor-rosettabasicgreatest_common_divisorrud">Greatest common divisor (<code class="long">rosetta/basic/Greatest_common_divisor.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Greatest common divisor */
 my(gcd(a, b)= if(0 == b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>[21,21,17,0,1099511627776]</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>[21,21,17,0,1099511627776]</code></pre>
 <h3 id="fibonacci-sequence-rosettaseasonedfibonacci_sequencerud">Fibonacci sequence (<code class="long">rosetta/seasoned/Fibonacci_sequence.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Fibonacci sequence (fast doubling: about log2(n) steps) */
@@ -1096,10 +1084,9 @@ my
 );
 say([fib(n) | n &lt;- [0..20]]);
 say(fib(100));</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765]
+354224848179261915075</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>[0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765]
-354224848179261915075</code></pre>
 <h3 id="hailstone-sequence-rosettaseasonedhailstone_sequencerud">Hailstone sequence (<code class="long">rosetta/seasoned/Hailstone_sequence.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Hailstone sequence */
@@ -1112,30 +1099,26 @@ my
 );
 say(#h, &quot; elements: &quot;, h[0..3], &quot; ... &quot;, h[-4 .. -1]);
 say(longest(703));</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>112 elements: [27,82,41,124] ... [8,4,2,1]
+[703,171]</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>112 elements: [27,82,41,124] ... [8,4,2,1]
-[703,171]</code></pre>
 <h3 id="reverse-a-string-rosettaseasonedreverse_a_stringrud">Reverse a string (<code class="long">rosetta/seasoned/Reverse_a_string.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Reverse a string (by characters) */
 my(reverse(s)= fold((r, c) -&gt; c ~ r, &quot;&quot;, str.to_characters(s)));
 say(reverse(&quot;asdf&quot;));
 say(reverse(&quot;møøse&quot;));</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>fdsa
+esøøm</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code>fdsa
-esøøm</code></pre>
 <h3 id="ab-rosettaseasonedabrud">A+B (<code>rosetta/seasoned/A+B.rud</code>)</h3>
 <p>Its standard input is <code>rosetta/in/A+B.in</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w &lt;- str.splitw(s)]);
 say(sum(numbers(stdin._line())));</code></td><td class="r"></td></tr>
+<tr><td class="i"><code> 2  -3 </code></td></tr>
+<tr><td class="o"><code>-1</code></td></tr>
 </table></div>
-<p>Input:</p>
-<pre class="text"><code> 2  -3 </code></pre>
-<p>Output:</p>
-<pre class="text"><code>-1</code></pre>
 </body>
 </html>

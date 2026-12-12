@@ -185,7 +185,7 @@
         page-break-after: avoid;
       }
     }  </style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -341,7 +341,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 <code>._stdout._say(1)</code> names it for sure, and a program may still
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:30.4%"><col style="width:69.6%"></colgroup>
 
 <thead>
@@ -393,7 +393,7 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
 <code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:21.0%"><col style="width:79.0%"></colgroup>
 
 <thead>
@@ -515,7 +515,7 @@ arguments are evaluated before the call, as the core's are.</p>
 bind one of the names itself:
 <code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:37.7%"><col style="width:62.3%"></colgroup>
 
 <thead>
@@ -952,7 +952,7 @@ program with status 2.</p>
 <p>Skipped, <code>reverse(L)</code> gives "undeclared 'reverse'";
 <code>._reverse(L)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:36.2%"><col style="width:63.8%"></colgroup>
 
 <thead>
@@ -993,7 +993,7 @@ them.</p>
 <p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
 <code>._match(re"a", "a")</code> names it for sure, and a program may
 still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:46.7%"><col style="width:53.3%"></colgroup>
 
 <thead>

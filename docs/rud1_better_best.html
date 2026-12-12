@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html" class="here">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -212,7 +212,7 @@ A language not run is not named.</p>
 <h1 id="at-a-glance">At a glance</h1>
 <p>One row a section: what rud1 chose, where others choose alike, and where they don't. "The rest"
 means C++, Rust, Java, Perl, Python and gp.</p>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:3.3%"><col style="width:44.2%"><col style="width:18.8%"><col style="width:24.8%"><col style="width:8.9%"></colgroup>
 
 <thead>
@@ -710,12 +710,11 @@ my(r= max([]));
 say(is_defined(r));
 _= twice_half(7);
 say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>-1
+<tr><td class="o"><code>-1
 False
 we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
-  in (half at 3:22, twice_half at 8:4)</code></pre>
+  in (half at 3:22, twice_half at 8:4)</code></td></tr>
+</table></div>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
 full disk as the case (<code>write(f, d); say("saved")</code> must not say "saved"). "It is exception
@@ -807,11 +806,10 @@ block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body run
 run newest first.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>
-</table></div>
-<p>Output:</p>
-<pre class="text"><code>work
+<tr><td class="o"><code>work
 closed
-5</code></pre>
+5</code></td></tr>
+</table></div>
 <p>A deferred function is called with the block's result, however the block ended; at an
 <code>exit</code> it gets <code>undef</code>.</p>
 <div class="ex"><table class="ex">
@@ -918,9 +916,8 @@ refused, with the shortest such text in the message; <code>||</code> ("or else")
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b&quot;15&quot;)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></pre>
 <p>Reason (history): a template in a cooked <code>"…"</code> was unreadable (<code>a["\n"]</code> became
 <code>"a[\"\\n\"]"</code>), hence the raw literal; the check on variants has to hold for every input,
 as a search over short texts "would leave a silent hole". Status: built: the literal, the
@@ -937,9 +934,8 @@ the data: bytes left over are an <code>error</code>, unless it ends in <code>x*<
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[a-z]* &quot;z&quot;}, b&quot;abz&quot;)</code></td><td class="r"></td></tr>
+<tr><td class="o"><code>we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></td></tr>
 </table></div>
-<p>Output:</p>
-<pre class="text"><code class="long">we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></pre>
 <p>In Perl: <code class="long">perl -e '"foot" =~ /foo|foot/; print $&amp;'</code> gives <code>foo</code>;
 <code class="long">perl -e 'print unpack("C", "AB")'</code> gives <code>65</code>, the <code>B</code> ignored;
 <code class="long">perl -e 'print "abz" =~ /^[a-z]*z$/ ? "match" : "no match"'</code> gives <code>match</code>.</p>

@@ -185,7 +185,7 @@
         page-break-after: avoid;
       }
     }  </style>
-<link rel="stylesheet" href="site.css?v=06dcd362" />
+<link rel="stylesheet" href="site.css?v=907394ae" />
 </head>
 <body>
 <nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -342,8 +342,10 @@ Windows:         not yet</code></pre>
 <p><strong>Linux without Homebrew</strong> (aarch64, x86_64; the
 binaries are static: any distribution):</p>
 <pre class="sh"><code>V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
-curl -LO https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V/rud1-$V-linux-$A.tar.gz
-tar -xzf rud1-$V-linux-$A.tar.gz &amp;&amp; export PATH=&quot;$PWD/rud1-$V-linux-$A/bin:$PATH&quot;</code></pre>
+N=rud1-$V-linux-$A
+U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
+curl -LO $U/$N.tar.gz
+tar -xzf $N.tar.gz &amp;&amp; export PATH=&quot;$PWD/$N/bin:$PATH&quot;</code></pre>
 <p>The release also holds a macOS archive (<code>darwin-arm64</code>),
 not notarized: macOS refuses a copy downloaded by a browser until its
 quarantine mark goes, by
@@ -354,6 +356,9 @@ after the first refusal, by "Open Anyway" in System Settings › Privacy
 REPL. <code>rud1</code> reads its library from
 <code>share/rud1/lib/</code> beside its <code>bin/</code>;
 <code>trud1</code> has the library built in.</p>
+<p><code>man rud1</code> (or <code>man trud1</code>) and
+<code>man 7 rud1intro</code> work after the install; section 7 has a
+page per document below.</p>
 <p><strong>Check a download</strong> (optional): a release holds
 <code>SHA256SUMS</code> and its signature
 <code>SHA256SUMS.minisig2</code>; the key is <a
@@ -365,7 +370,7 @@ In the folder with the downloads:</p>
 shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
 <p>Homebrew checks the formula's sha256 itself.</p>
 <h2 id="documents">Documents</h2>
-<div class="tw"><table>
+<div class="tw"><table class="key">
 <colgroup><col style="width:14.6%"><col style="width:85.4%"></colgroup>
 
 <thead>
