@@ -1132,7 +1132,7 @@ Its standard input is `rosetta/in/A+B.in`.
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int.read(w) | w <- str.splitw(s)]);
-say(sum(numbers(stdin._line())));
+say(numbers(read()).sum());
 ```
 
 Input:
