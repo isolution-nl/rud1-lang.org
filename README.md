@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.2.0)</small>
+<small>(v0.3.77; released: 0.2.0)</small>
 
 **Exact numbers, errors as states of a value, and one checked template language that reads
 and writes binary and text formats.**
@@ -145,29 +145,38 @@ otherwise, is an error that names rud1's form.
 
 ## Install
 
-With Homebrew (macOS arm64, Linux aarch64 and x86_64):
+**macOS** (Apple silicon) and **Linux** (aarch64, x86_64), with Homebrew:
 
 ```sh
 brew install isolution-nl/rud1/rud1
 ```
 
-Or download the archive for your system from the release, check it (below), unpack it and put
-its `bin/` on your PATH: `rud1` reads its library from `share/rud1/lib/` beside it, `trud1` has
-the library built in.
+**Linux** without Homebrew (the binaries are static: any distribution):
 
-A release (from 0.2.0 on) holds an archive per system, `rud1-VERSION-OS-ARCH.tar.gz`, the file
-`SHA256SUMS` with their sums, and `SHA256SUMS.minisig2`, its signature. The public key is
-[`minisign.pub`](minisign.pub) of this repository (SLH-DSA, key ID `967FFCB00A00A9D2`); checking
-with it needs [minisign](https://jedisct1.github.io/minisign/) 2.0 or later (0.x knows only
-Ed25519 keys). In the folder with the downloads:
+```sh
+V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
+curl -LO https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V/rud1-$V-linux-$A.tar.gz
+tar -xzf rud1-$V-linux-$A.tar.gz && export PATH="$PWD/rud1-$V-linux-$A/bin:$PATH"
+```
+
+**macOS** without Homebrew: the same with `rud1-$V-darwin-arm64.tar.gz`.
+
+**Windows**: not yet.
+
+Then `rud1 --version`; `rud1` alone starts the REPL. `rud1` reads its library from
+`share/rud1/lib/` beside its `bin/`; `trud1` has the library built in.
+
+**Check a download** (optional): a release holds `SHA256SUMS` and its signature
+`SHA256SUMS.minisig2`; the key is [`minisign.pub`](minisign.pub) (SLH-DSA, key ID
+`967FFCB00A00A9D2`), checked with [minisign](https://jedisct1.github.io/minisign/) 2.0 or later.
+In the folder with the downloads:
 
 ```sh
 minisign -V -p minisign.pub -m SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
-The first checks the signature (it reads `SHA256SUMS.minisig2`), the second the archives you
-downloaded against the sums. With Homebrew the formula's sha256 is the check.
+Homebrew checks the formula's sha256 itself.
 
 ## Documents
 
