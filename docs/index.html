@@ -164,71 +164,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      {   }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
-    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
-    code span.at { color: #7d9029; } /* Attribute */
-    code span.bn { color: #40a070; } /* BaseN */
-    code span.bu { color: #008000; } /* BuiltIn */
-    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #4070a0; } /* Char */
-    code span.cn { color: #880000; } /* Constant */
-    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
-    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
-    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
-    code span.dt { color: #902000; } /* DataType */
-    code span.dv { color: #40a070; } /* DecVal */
-    code span.er { color: #ff0000; font-weight: bold; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #40a070; } /* Float */
-    code span.fu { color: #06287e; } /* Function */
-    code span.im { color: #008000; font-weight: bold; } /* Import */
-    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
-    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
-    code span.op { color: #666666; } /* Operator */
-    code span.ot { color: #007020; } /* Other */
-    code span.pp { color: #bc7a00; } /* Preprocessor */
-    code span.sc { color: #4070a0; } /* SpecialChar */
-    code span.ss { color: #bb6688; } /* SpecialString */
-    code span.st { color: #4070a0; } /* String */
-    code span.va { color: #19177c; } /* Variable */
-    code span.vs { color: #4070a0; } /* VerbatimString */
-    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
     @media print {
       html {
         color-scheme: light only;
@@ -253,7 +188,7 @@
 <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
@@ -402,19 +337,19 @@ violations, such as guarded data that crosses to where it may not
 go.</li>
 </ul>
 <h2 id="install">Install</h2>
-<p><strong>macOS</strong> (Apple silicon) and <strong>Linux</strong>
-(aarch64, x86_64), with Homebrew:</p>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install isolution-nl/rud1/rud1</span></code></pre></div>
-<p><strong>Linux</strong> without Homebrew (the binaries are static: any
-distribution):</p>
-<div class="sourceCode" id="cb13"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="va">V</span><span class="op">=</span>0.2.0 <span class="va">A</span><span class="op">=</span><span class="va">$(</span><span class="fu">uname</span> <span class="at">-m</span> <span class="kw">|</span> <span class="fu">sed</span> s/aarch64/arm64/<span class="va">)</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LO</span> https://github.com/isolution-nl/rud1-lang.org/releases/download/v<span class="va">$V</span>/rud1-<span class="va">$V</span>-linux-<span class="va">$A</span>.tar.gz</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> rud1-<span class="va">$V</span>-linux-<span class="va">$A</span>.tar.gz <span class="kw">&amp;&amp;</span> <span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/rud1-</span><span class="va">$V</span><span class="st">-linux-</span><span class="va">$A</span><span class="st">/bin:</span><span class="va">$PATH</span><span class="st">&quot;</span></span></code></pre></div>
-<p><strong>macOS</strong> without Homebrew: the same with
-<code>rud1-$V-darwin-arm64.tar.gz</code>.</p>
-<p><strong>Windows</strong>: not yet.</p>
+<pre><code>macOS and Linux: brew install isolution-nl/rud1/rud1
+Windows:         not yet</code></pre>
+<p><strong>Linux without Homebrew</strong> (aarch64, x86_64; the
+binaries are static: any distribution):</p>
+<pre class="sh"><code>V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
+curl -LO https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V/rud1-$V-linux-$A.tar.gz
+tar -xzf rud1-$V-linux-$A.tar.gz &amp;&amp; export PATH=&quot;$PWD/rud1-$V-linux-$A/bin:$PATH&quot;</code></pre>
+<p>The release also holds a macOS archive (<code>darwin-arm64</code>),
+not notarized: macOS refuses a copy downloaded by a browser until its
+quarantine mark goes, by
+<code class="long">xattr -dr com.apple.quarantine rud1-*-darwin-arm64</code> or,
+after the first refusal, by "Open Anyway" in System Settings › Privacy
+&amp; Security.</p>
 <p>Then <code>rud1 --version</code>; <code>rud1</code> alone starts the
 REPL. <code>rud1</code> reads its library from
 <code>share/rud1/lib/</code> beside its <code>bin/</code>;
@@ -426,9 +361,8 @@ href="minisign.pub"><code>minisign.pub</code></a> (SLH-DSA, key ID
 <code>967FFCB00A00A9D2</code>), checked with <a
 href="https://jedisct1.github.io/minisign/">minisign</a> 2.0 or later.
 In the folder with the downloads:</p>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">minisign</span> <span class="at">-V</span> <span class="at">-p</span> minisign.pub <span class="at">-m</span> SHA256SUMS</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
+<pre class="sh"><code>minisign -V -p minisign.pub -m SHA256SUMS
+shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
 <p>Homebrew checks the formula's sha256 itself.</p>
 <h2 id="documents">Documents</h2>
 <div class="tw"><table>

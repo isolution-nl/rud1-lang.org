@@ -70,6 +70,7 @@ table.ex td.c:has(+td.r:empty){border-bottom:1px solid var(--ex-line)}
 blockquote{margin-top:0;margin-bottom:1rem;padding:.2rem 1rem;border-left:3px solid var(--line);color:var(--muted)}
 hr{border:0;border-top:1px solid var(--line);margin:2rem auto}
 img{max-width:100%;height:auto}
+h2[id]{scroll-margin-top:8rem}
 body>p:first-of-type img{width:160px}
 @media (max-width:600px){body{font-size:1rem;padding:0 1rem 3rem}
   nav.site{position:static;grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem}
