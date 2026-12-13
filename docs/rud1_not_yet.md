@@ -146,7 +146,7 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: […; 10 elements]): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
+| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: <handle data.txt>): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
 | `stdin._line("\n", 1, 2)` | open | `1:1 error call of 'stdin._line': too many arguments` (`h._line(p, timeout)` takes a separator and a timeout, AJD; the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
@@ -209,7 +209,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` |
 | `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ sayf("status %s", exit_status()) }); exit(3) } \\ status 3` (exit status 3) |
-| `exit.max` | decided | `we exited <error("<function exit>.max: a function has no named parts: only a list has")> at 1:1` (the largest exit status, a constant of the host) | — |
+| `exit.max` | decided | `<function:exit>.<function:max>` (the largest exit status, a constant of the host) | — |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — |
 

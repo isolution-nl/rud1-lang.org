@@ -51,16 +51,17 @@ The examples are checked.
 \f[B]format\f[R]: \f[CR]format\f[R], \f[CR]format.format\f[R],
 \f[CR]format.sprintf\f[R]
 .IP \(bu 2
-\f[B]io\f[R]: \f[CR].buffer\f[R], \f[CR].close\f[R], \f[CR].flush\f[R],
-\f[CR].line\f[R], \f[CR].print\f[R], \f[CR].read\f[R], \f[CR].say\f[R],
+\f[B]io\f[R]: \f[CR].buffer\f[R], \f[CR].chomp\f[R], \f[CR].close\f[R],
+\f[CR].default\f[R], \f[CR].flush\f[R], \f[CR].line\f[R],
+\f[CR].lines\f[R], \f[CR].print\f[R], \f[CR].read\f[R], \f[CR].say\f[R],
 \f[CR].separator\f[R], \f[CR].write\f[R], \f[CR]fs\f[R],
 \f[CR]fs.can_read\f[R], \f[CR]fs.can_write\f[R], \f[CR]fs.cwd\f[R],
 \f[CR]fs.exists\f[R], \f[CR]fs.list\f[R], \f[CR]fs.mkdir\f[R],
 \f[CR]fs.read\f[R], \f[CR]fs.remove\f[R], \f[CR]fs.rename\f[R],
-\f[CR]fs.stat\f[R], \f[CR]fs.write\f[R], \f[CR]open\f[R],
-\f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R], \f[CR]say\f[R],
-\f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
-\f[CR]write\f[R]
+\f[CR]fs.stat\f[R], \f[CR]fs.write\f[R], \f[CR]line\f[R],
+\f[CR]lines\f[R], \f[CR]open\f[R], \f[CR]print\f[R], \f[CR]printf\f[R],
+\f[CR]read\f[R], \f[CR]say\f[R], \f[CR]sayf\f[R], \f[CR]stderr\f[R],
+\f[CR]stdin\f[R], \f[CR]stdout\f[R], \f[CR]write\f[R]
 .IP \(bu 2
 \f[B]lax_bool\f[R]: \f[CR]lax_bool\f[R]
 .IP \(bu 2
@@ -222,6 +223,10 @@ ended it
 .SS \f[CR]h._buffer(mode)\f[R] (io)
 the buffering of the handle h, \(dqnone\(dq, \(dqline\(dq or
 \(dqblock\(dq; gives the mode before
+.SS \f[CR]h._chomp(on)\f[R] (io)
+whether the items of the handle h come without their separator, False
+until set: sets it and gives the one before; without an argument reads
+it; as a link of a ._ chain a new handle with it, h unchanged
 .SS \f[CR]h._close()\f[R] (io)
 closes the handle h; L._close() each handle of the list L; ._close()
 with no handle is refused
@@ -231,6 +236,9 @@ the number of values of the type T, as T.count()
 the payload of the state e, the values given with it
 .SS \f[CR]._deadline\f[R] (tasks)
 the time of the nearest deadline, oo with none
+.SS \f[CR]h._default\f[R] (io)
+a handle on the same stream as h with the default settings (separator
+\(dq\(rsn\(dq, no chomp): what one reads, the others never see again
 .SS \f[CR]._defaults\f[R] (program)
 the record of the defaults of the three kinds, ._defaults.task.timeout
 and the rest
@@ -252,8 +260,13 @@ set, so its ._signals.hup() finds ._task.job new
 the seconds before the nearest deadline, oo with none
 .SS \f[CR]h._line(sep, timeout)\f[R] (io)
 one item of the handle h, up to and including the next match of its
-separator (\(dq\(rsn\(dq until set) or of sep for this call; eod at the
-end; no chomp; undef when nothing came within timeout seconds
+separator (\(dq\(rsn\(dq until set) or of sep for this call, without it
+when h._chomp() is True; eod at the end; undef when nothing came within
+timeout seconds; line() standard input\(aqs
+.SS \f[CR]h._lines(timeout)\f[R] (io)
+the rest of the handle h read to its end, the list of its items as
+h._line() gives them, each with its separator (without it when
+h._chomp() is True), the last as it is; lines() standard input\(aqs
 .SS \f[CR]t._misses()\f[R] (tasks)
 the heartbeats the child\-process t has missed
 .SS \f[CR]._now\f[R] (tasks)
@@ -282,8 +295,11 @@ standard output\(aqs (inside DEBUG the debug handle\(aqs)
 .SS \f[CR]._self\f[R] (control)
 the function (or the lambda) that runs, for a recursion without a name
 .SS \f[CR]h._separator(sep)\f[R] (io)
-the separator of the items of the handle h, \(dq\(rsn\(dq until set:
-sets it and gives the one before; without an argument reads it
+the separator of the items of the handle h, \(dq\(rsn\(dq until set, a
+str or a regex (one that matches empty too: re\(dq(?m)\(ha\(dq; no item
+is empty): sets it and gives the one before; without an argument reads
+it; as a link of a ._ chain a new handle with it, h unchanged:
+stdin._default.separator(re\(dq(?m)\(ha\(dq)
 .SS \f[CR]t._signal(n)\f[R] (tasks)
 sends the signal n (signal.term, signal.hup, \&...)
 to the task or child\-process t
@@ -575,11 +591,11 @@ the bare I/O on the standard handles (A105)
 The core has the standard handles\(aq methods only:
 \f[CR]._stdout._say(\&...)\f[R], \f[CR]._stdout._print(\&...)\f[R],
 \f[CR]._stdout._write(s)\f[R], \f[CR]._stdin._read()\f[R],
-\f[CR]._stdin._line()\f[R] (one item, AJD), and
-\f[CR]._stdout._flush()\f[R], \f[CR]._stdout._buffer(m)\f[R]; this
-module gives the bare spellings, each another way of writing its method;
-\f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
-\f[CR]._stdout._sayf(f, \&...)\f[R] and
+\f[CR]._stdin._line()\f[R] (one item, AJD), \f[CR]._stdin._lines()\f[R]
+(the items to the end, ANS), and \f[CR]._stdout._flush()\f[R],
+\f[CR]._stdout._buffer(m)\f[R]; this module gives the bare spellings,
+each another way of writing its method; \f[CR]sayf\f[R] and
+\f[CR]printf\f[R] too, for \f[CR]._stdout._sayf(f, \&...)\f[R] and
 \f[CR]._stdout._printf(f, \&...)\f[R] (ALS, 2026\-12\-09, the user:
 \(dqWhere our bare say exists, our bare sayf should always also
 exist.\(dq).
@@ -615,6 +631,11 @@ printf(f, a) \(-> ._stdout._printf(f, a)
 write(s) \(-> ._stdout._write(s)
 .IP \(bu 2
 read() \(-> ._stdin._read()
+.IP \(bu 2
+line() \(-> ._stdin._line() \-\- one item, its separator kept unless
+chomp is set (ANS, batch 65)
+.IP \(bu 2
+lines() \(-> ._stdin._lines() \-\- the items to the end, a list
 .IP \(bu 2
 stdout \(-> ._stdout \-\- the standard handles, as stdin, stderr
 .SS \f[CR]bare_002\f[R] (bare_002)
@@ -1595,6 +1616,12 @@ each element (gp\(aqs lift; AHP)
 ? lift(Mod(\-1, 7))
 > 6
 .EE
+.SS \f[CR]line()\f[R] (io)
+the next item of standard input, stdin._line(): one line with its
+\(dq\(rsn\(dq until the separator or chomp is set
+.SS \f[CR]lines()\f[R] (io)
+the rest of standard input as the list of its items, stdin._lines():
+each line with its \(dq\(rsn\(dq until the separator or chomp is set
 .SS \f[CR]list(\&...)\f[R] (types)
 the type of lists, list(); the cast list(x) is not built yet
 .SS \f[CR]log(x)\f[R] (numbers)
@@ -2077,8 +2104,9 @@ the str of the rational q with its sign, its normalized form
 .SS \f[CR]stderr\f[R] (io)
 the handle of standard error: stderr._say(\&...)
 .SS \f[CR]stdin\f[R] (io)
-the handle of standard input: stdin._read(), stdin._line(), for(line <\-
-stdin, \&...)
+the handle of standard input: stdin._read(), stdin._line(),
+stdin._lines(), for(line <\- stdin, \&...); where a str is wanted its
+next item, str.splitw(stdin)
 .SS \f[CR]stdout\f[R] (io)
 the handle of standard output: stdout._say(\&...), stdout._flush()
 .SS \f[CR]str(x)\f[R] (types)
@@ -2505,6 +2533,12 @@ sure\(dq; it was item 195\(aqs finite decimal only); of a list each
 element
 .PP
 Calls: \f[CR]if\f[R]
+.SS \f[CR]__CORE__.default_of(x)\f[R] (\f[B]CORE\f[R])
+x._default read as a value (ANV.5, batch 65): a handle\(aqs
+x._default(), the part of another record as it is
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.elements(v)\f[R] (\f[B]CORE\f[R])
 the arguments, or the elements of a single list, str or bytes argument
 .PP
@@ -2529,14 +2563,29 @@ Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 f over the elements of v, the startup module\(aqs own f known to be pure
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R]
-.SS \f[CR]__CORE__.h_line(id, sep, timeout)\f[R] (\f[B]CORE\f[R])
+.SS \f[CR]__CORE__.h_chomping(id, k, name, on, fresh)\f[R] (\f[B]CORE\f[R])
+h._chomp(on) (ANS addition 4, batch 65): whether the items of the key k
+come without their separator set to on, the one before given; h._chomp()
+reads it; fresh as for __CORE__.h_separator
+.PP
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
+\f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CR]__CORE__.h_line(id, k, sep, timeout)\f[R] (\f[B]CORE\f[R])
 h._line(sep, timeout) (AJD, 2026\-12\-06): one item of the handle id, up
-to and including the next match of its separator, or of sep for this
-call (h._line(\(dq\(rsn\(dq) reads a #!
-line whatever the separator is); no chomp (AHU)
+to and including the next match of its separator (the one of the key k),
+or of sep for this call (h._line(\(dq\(rsn\(dq) reads a #!
+line whatever the separator is); without it when the chomp of k is set
+(ANS addition 4, batch 65)
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.sep_checked\f[R],
 \f[CR]__CORE__.wait_time\f[R], \f[CR]if\f[R]
+.SS \f[CR]__CORE__.h_lines(id, k, timeout)\f[R] (\f[B]CORE\f[R])
+h._lines(timeout) (ANS, batch 65): the rest of the handle id read to its
+end, as h._read gives it, then cut into its items by the separator of
+the key k, each as h._line() gives it
+.PP
+Calls: \f[CR]__CORE__.wait_time\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.h_output(id, v, end)\f[R] (\f[B]CORE\f[R])
 a handle\(aqs say and print: one write; value: the last of v, or what
 failed; a list with an element in a bad state (R3 [U], the user:
@@ -2545,17 +2594,24 @@ in place, and its value is that state
 .PP
 Calls: \f[CR]__CORE__.texts\f[R], \f[CR]__CORE__.texts_faced\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CR]__CORE__.h_separator(id, sep)\f[R] (\f[B]CORE\f[R])
-h._separator(sep) (AJD, 2026\-12\-06): the handle\(aqs separator set to
-sep, the one before given; h._separator() reads it
+.SS \f[CR]__CORE__.h_separator(id, k, name, sep, fresh)\f[R] (\f[B]CORE\f[R])
+h._separator(sep) (AJD, 2026\-12\-06): the separator of the key k set to
+sep, the one before given; h._separator() reads it; fresh (a link of a
+\&._ chain, ANV.5, batch 65): a new handle on the stream id with the
+settings of k and that separator, k as it was
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.sep_checked\f[R],
-\f[CR]if\f[R]
-.SS \f[CR]__CORE__.handle(id)\f[R] (\f[B]CORE\f[R])
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
+\f[CR]__CORE__.sep_checked\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CR]__CORE__.handle(id, name= \(dq\(dq, k= id)\f[R] (\f[B]CORE\f[R])
 a handle (A59.4): a record of functions over the host\(aqs number id: 0
-stdin, 1 stdout, 2 stderr, an open file from 3
+stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as,
+<handle stdin> (ANS addition 1, batch 65); k the key of its settings,
+its separator and chomp: id itself, or one __CORE__.h_view gave for a
+handle made from another on the same stream (ANV.5): one fd, one buffer,
+one position for all of them
 .PP
-Calls: \f[CR]__CORE__.h_line\f[R], \f[CR]__CORE__.h_output\f[R],
+Calls: \f[CR]__CORE__.h_chomping\f[R], \f[CR]__CORE__.h_line\f[R],
+\f[CR]__CORE__.h_lines\f[R], \f[CR]__CORE__.h_output\f[R],
 \f[CR]__CORE__.h_separator\f[R], \f[CR]__CORE__.wait_time\f[R]
 .SS \f[CR]__CORE__.has_name(r, s)\f[R] (\f[B]CORE\f[R])
 whether the list r has a part named s
@@ -2921,9 +2977,12 @@ of step), a half towards 0
 Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
 .SS \f[CR]__CORE__.sep_checked(what, p)\f[R] (\f[B]CORE\f[R])
 p as a handle\(aqs separator (AJD, 2026\-12\-06): a str that is not
-empty; a regex is not built yet
+empty, or a regex (ANV.4, batch 65), which may match empty
+(re\(dq(?m)\(ha\(dq): no item is ever empty, a match where an item
+starts is not taken
 .PP
-Calls: \f[CR]__CORE__.kind\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]if\f[R]
 .SS \f[CR]__CORE__.seq(x)\f[R] (\f[B]CORE\f[R])
 the elements of a str or a bytes value as a list (spec \(sc7a.1, VQ),
 else x
@@ -3080,6 +3139,12 @@ Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]is_defined\f[R]
 str.eq_caseless: a and b the same but for case
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CR]__CORE__.str_in(x)\f[R] (\f[B]CORE\f[R])
+x where a str is wanted (ANS addition 1, batch 65): a handle gives its
+next item, x._line(); any other value as it is
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.str_index(s, t)\f[R] (\f[B]CORE\f[R])
 str.index: the position of the first t in s, counted in characters as
 str.substr counts them, a match being whole characters each == its own

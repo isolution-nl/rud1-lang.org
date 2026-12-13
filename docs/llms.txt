@@ -90,6 +90,10 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `write("no line end")` is `11`
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str
   (it reads standard input: see the idioms)
+- `line()` (the core's `._stdin._line()`): the next line of standard input, with its LF; <eod> at the end
+  (it reads standard input: see the idioms)
+- `lines()` (the core's `._stdin._lines()`): the rest of standard input as a list of lines, each with its LF
+  (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
   e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`
 
