@@ -178,8 +178,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `pack(t{n:$uint "," m:$uint}, [n: 12, m: 34])` is `b"12,34"`
 - `open(x)` (the core's `._open(x)`): a file opened for reading (a handle); an error when it is not there
   e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
-- `spawn(x)` (the core's `._spawn(x)`): the core's ._spawn; a child-process is started by task([system: [path, arg, …]])
-  (not shown here: see the idioms)
 - `signal(x)` (the core's `._signal(x)`): the signals by name, as numbers
   e.g. `signal.term` is `15`
 - `near(x)` (the core's `._near(x)`): whether abs(x - y) < eps, as near(x, y, eps)
@@ -488,8 +486,10 @@ $ rud1 -e 'my(L= [3, 1, 2]); L._sort(); say(L);'
 A lambda does not assign an outer variable; a `for` loop does:
 
 ```sh
-$ rud1 -e 'my.mut(n= 0); [1, 2].apply((x) -> n+= x); say(n);'
-1:35 error closure assigns captured 'n'
+$ rud1 -e 'my.mut(n= 0); _= [1, 2].apply((x) -> n+= x); say(n);'
+1:38 error closure assigns captured 'n'
+$ rud1 -e 'my.mut(n= 0); for(x <- [1, 2], n+= x); say(n);'
+3
 ```
 
 A slice takes both its bounds; an index outside the list is an error, not undef:

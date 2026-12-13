@@ -36,9 +36,11 @@ The examples are checked.
 \f[B]control\f[R]: \f[CR].self\f[R], \f[CR]BEGIN\f[R], \f[CR]END\f[R],
 \f[CR]INIT\f[R], \f[CR]alias\f[R], \f[CR]and\f[R], \f[CR]defer\f[R],
 \f[CR]for\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]leave\f[R],
-\f[CR]mut\f[R], \f[CR]my\f[R], \f[CR]next\f[R], \f[CR]not\f[R],
-\f[CR]once\f[R], \f[CR]or\f[R], \f[CR]return\f[R], \f[CR]until\f[R],
-\f[CR]while\f[R], \f[CR]xor\f[R]
+\f[CR]leave.for\f[R], \f[CR]leave.loop\f[R], \f[CR]leave.until\f[R],
+\f[CR]leave.while\f[R], \f[CR]mut\f[R], \f[CR]my\f[R], \f[CR]next\f[R],
+\f[CR]next.for\f[R], \f[CR]next.until\f[R], \f[CR]next.while\f[R],
+\f[CR]not\f[R], \f[CR]once\f[R], \f[CR]or\f[R], \f[CR]return\f[R],
+\f[CR]until\f[R], \f[CR]while\f[R], \f[CR]xor\f[R]
 .IP \(bu 2
 \f[B]csv\f[R]: \f[CR]csv\f[R], \f[CR]csv.columns\f[R],
 \f[CR]csv.field\f[R], \f[CR]csv.line\f[R], \f[CR]csv.number\f[R],
@@ -63,7 +65,7 @@ The examples are checked.
 \f[CR]fs.write\f[R], \f[CR]line\f[R], \f[CR]lines\f[R], \f[CR]open\f[R],
 \f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R], \f[CR]say\f[R],
 \f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
-\f[CR]write\f[R]
+\f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]write\f[R]
 .IP \(bu 2
 \f[B]lax_bool\f[R]: \f[CR]lax_bool\f[R]
 .IP \(bu 2
@@ -136,18 +138,21 @@ The examples are checked.
 \f[CR].job\f[R], \f[CR].left\f[R], \f[CR].misses\f[R], \f[CR].now\f[R],
 \f[CR].pipe\f[R], \f[CR].report\f[R], \f[CR].reports\f[R],
 \f[CR].run\f[R], \f[CR].signal\f[R], \f[CR].signals\f[R],
-\f[CR].task\f[R], \f[CR].ticker\f[R], \f[CR].tid\f[R],
-\f[CR].timeout\f[R], \f[CR].tries\f[R], \f[CR]signal\f[R],
-\f[CR]spawn\f[R], \f[CR]task\f[R]
+\f[CR].signals.clear\f[R], \f[CR].signals.hup\f[R],
+\f[CR].signals.int\f[R], \f[CR].signals.term\f[R],
+\f[CR].signals.usr1\f[R], \f[CR].signals.usr2\f[R],
+\f[CR].signals.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
+\f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
+\f[CR]signal\f[R], \f[CR]task\f[R]
 .IP \(bu 2
 \f[B]text\f[R]: \f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
-\f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]str.chomp\f[R],
-\f[CR]str.contains\f[R], \f[CR]str.eq_canonical_caseless\f[R],
-\f[CR]str.eq_caseless\f[R], \f[CR]str.from_codepoints\f[R],
-\f[CR]str.index\f[R], \f[CR]str.is_cased\f[R],
-\f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
-\f[CR]str.is_titlecase\f[R], \f[CR]str.is_uppercase\f[R],
-\f[CR]str.join\f[R], \f[CR]str.length_bytes\f[R],
+\f[CR]str.chomp\f[R], \f[CR]str.contains\f[R],
+\f[CR]str.eq_canonical_caseless\f[R], \f[CR]str.eq_caseless\f[R],
+\f[CR]str.fc\f[R], \f[CR]str.from_codepoints\f[R], \f[CR]str.index\f[R],
+\f[CR]str.is_cased\f[R], \f[CR]str.is_casefolded\f[R],
+\f[CR]str.is_lowercase\f[R], \f[CR]str.is_titlecase\f[R],
+\f[CR]str.is_uppercase\f[R], \f[CR]str.join\f[R], \f[CR]str.lc\f[R],
+\f[CR]str.lcfirst\f[R], \f[CR]str.length_bytes\f[R],
 \f[CR]str.length_codepoints\f[R], \f[CR]str.split\f[R],
 \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R], \f[CR]str.to_NFC\f[R],
 \f[CR]str.to_NFD\f[R], \f[CR]str.to_NFKC\f[R], \f[CR]str.to_NFKD\f[R],
@@ -156,24 +161,39 @@ The examples are checked.
 \f[CR]str.to_graphemes\f[R], \f[CR]str.to_lowercase\f[R],
 \f[CR]str.to_lowercase_first\f[R], \f[CR]str.to_substrings\f[R],
 \f[CR]str.to_titlecase\f[R], \f[CR]str.to_titlecase_first\f[R],
-\f[CR]str.to_uppercase\f[R], \f[CR]str.unicode_version\f[R],
-\f[CR]subst\f[R]
+\f[CR]str.to_uppercase\f[R], \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
+\f[CR]str.unicode_version\f[R], \f[CR]subst\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR].type\f[R],
-\f[CR].types\f[R], \f[CR]bool\f[R], \f[CR]bool.read\f[R],
-\f[CR]bool.write\f[R], \f[CR]bytes\f[R], \f[CR]bytes.from_sint\f[R],
-\f[CR]decimal\f[R], \f[CR]decimal.read\f[R], \f[CR]f64\f[R],
-\f[CR]int\f[R], \f[CR]int.read\f[R], \f[CR]int.write\f[R],
-\f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]nat.read\f[R],
-\f[CR]nat.write\f[R], \f[CR]num\f[R], \f[CR]num.read\f[R],
-\f[CR]rat\f[R], \f[CR]rat.read\f[R], \f[CR]rat.write\f[R],
-\f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s32\f[R], \f[CR]s64\f[R],
-\f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]sint.read\f[R],
-\f[CR]sint.write\f[R], \f[CR]srat\f[R], \f[CR]srat.read\f[R],
+\f[CR].types\f[R], \f[CR]UTF_16\f[R], \f[CR]UTF_16BE\f[R],
+\f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R], \f[CR]UTF_32BE\f[R],
+\f[CR]UTF_32LE\f[R], \f[CR]UTF_8\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R],
+\f[CR]bool.read\f[R], \f[CR]bool.write\f[R], \f[CR]bytes\f[R],
+\f[CR]bytes.from_sint\f[R], \f[CR]decimal\f[R], \f[CR]decimal.read\f[R],
+\f[CR]f64\f[R], \f[CR]int\f[R], \f[CR]int.read\f[R],
+\f[CR]int.write\f[R], \f[CR]int16\f[R], \f[CR]int16be\f[R],
+\f[CR]int16le\f[R], \f[CR]int32\f[R], \f[CR]int32be\f[R],
+\f[CR]int32le\f[R], \f[CR]int64\f[R], \f[CR]int64be\f[R],
+\f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]list\f[R], \f[CR]nat\f[R],
+\f[CR]nat.read\f[R], \f[CR]nat.write\f[R], \f[CR]num\f[R],
+\f[CR]num.read\f[R], \f[CR]rat\f[R], \f[CR]rat.read\f[R],
+\f[CR]rat.write\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
+\f[CR]s16le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R],
+\f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R],
+\f[CR]sint\f[R], \f[CR]sint.read\f[R], \f[CR]sint.write\f[R],
+\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]srat.read\f[R],
 \f[CR]srat.write\f[R], \f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
-\f[CR]u32\f[R], \f[CR]u64\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R],
-\f[CR]uint.read\f[R], \f[CR]uint.write\f[R], \f[CR]urat\f[R],
-\f[CR]urat.read\f[R], \f[CR]urat.write\f[R]
+\f[CR]u16be\f[R], \f[CR]u16le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R],
+\f[CR]u32le\f[R], \f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R],
+\f[CR]u8\f[R], \f[CR]uint\f[R], \f[CR]uint.read\f[R],
+\f[CR]uint.write\f[R], \f[CR]uint1\f[R], \f[CR]uint16\f[R],
+\f[CR]uint16be\f[R], \f[CR]uint16le\f[R], \f[CR]uint2\f[R],
+\f[CR]uint32\f[R], \f[CR]uint32be\f[R], \f[CR]uint32le\f[R],
+\f[CR]uint4\f[R], \f[CR]uint64\f[R], \f[CR]uint64be\f[R],
+\f[CR]uint64le\f[R], \f[CR]uint8\f[R], \f[CR]uleb128\f[R],
+\f[CR]urat\f[R], \f[CR]urat.read\f[R], \f[CR]urat.write\f[R],
+\f[CR]utf16\f[R], \f[CR]utf16be\f[R], \f[CR]utf16le\f[R],
+\f[CR]utf32\f[R], \f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .SH Entries
 .SS \f[CR]!e\f[R] (operators)
 not(e), the negation of the bool e; before another prefix too, !#v; a
@@ -261,7 +281,8 @@ task
 .SS \f[CR]h._flush()\f[R] (io)
 writes out what the handle h holds back; ._flush() standard output\(aqs
 .SS \f[CR]._heritage\f[R] (tasks)
-the head of the task id a detached child cut off
+the head of the task id a detached child cut off, [] where nothing was
+cut; reading it is an effect
 .SS \f[CR]e._id()\f[R] (states)
 the message id of the state e, as an error shows it, [E08aec0]
 .SS \f[CR]._id2msg(id)\f[R] (program)
@@ -327,6 +348,28 @@ to the task or child\-process t
 .SS \f[CR]._signals\f[R] (tasks)
 the signals word of the task that runs: ._signals.hup() the bit tested
 and cleared, ._signals.wait(signal.term) a wait for it
+.SS \f[CR]._signals.clear(n)\f[R] (tasks)
+clears the bit n of the task\(aqs signals word
+.SS \f[CR]._signals.hup()\f[R] (tasks)
+whether the task\(aqs HUP bit is set, the bit cleared by the look; an
+effect, refused in a task claimed pure
+.SS \f[CR]._signals.int()\f[R] (tasks)
+whether the INT bit of the process (the top task, a clone) is set, the
+bit cleared by the look; inside a do: task the runtime\(aqs, a compile
+error [signals.process]
+.SS \f[CR]._signals.term()\f[R] (tasks)
+whether the TERM bit of the process (the top task, a clone) is set, the
+bit cleared by the look; inside a do: task the runtime\(aqs, a compile
+error [signals.process]
+.SS \f[CR]._signals.usr1()\f[R] (tasks)
+whether the task\(aqs USR1 bit is set, the bit cleared by the look
+.SS \f[CR]._signals.usr2()\f[R] (tasks)
+whether the task\(aqs USR2 bit is set, the bit cleared by the look
+.SS \f[CR]._signals.wait(n)\f[R] (tasks)
+sleeps until the signal n comes, n named where it is written
+(signal.hup, signal.int, signal.usr1, signal.usr2, signal.term):
+\&._signals.wait(signal.term); the process\(aqs alone, not inside a do:
+task
 .SS \f[CR]x._src()\f[R] (types)
 the text of the expression x as written, known when compiled
 .SS \f[CR]e._state()\f[R] (states)
@@ -447,6 +490,23 @@ answered, else an error names why
 .SS \f[CR]Pi\f[R] (numbers)
 the number \(*p, exact: a symbolic form, shown as Pi, its digits on
 demand
+.SS \f[CR]UTF_16\f[R] (types)
+an alias of the aspect UTF_16LE (spec \(sc7a.1)
+.SS \f[CR]UTF_16BE\f[R] (types)
+the aspect of bytes as the code points of UTF\-16, big\-endian, strict
+.SS \f[CR]UTF_16LE\f[R] (types)
+the aspect of bytes as the code points of UTF\-16, little\-endian,
+strict
+.SS \f[CR]UTF_32\f[R] (types)
+an alias of the aspect UTF_32LE (spec \(sc7a.1)
+.SS \f[CR]UTF_32BE\f[R] (types)
+the aspect of bytes as the code points of UTF\-32, big\-endian, strict
+.SS \f[CR]UTF_32LE\f[R] (types)
+the aspect of bytes as the code points of UTF\-32, little\-endian,
+strict
+.SS \f[CR]UTF_8\f[R] (types)
+the aspect of bytes as the code points of UTF\-8, strict: a byte
+sequence that is no scalar value refused
 .SS \f[CR]v[i]\f[R] (operators)
 the element i of v, from 0, a negative i from the end: [1,2,3][\-1] is
 3; v[i ..
@@ -775,8 +835,6 @@ pack(x) \(-> ._pack(x)
 .IP \(bu 2
 open(x) \(-> ._open(x)
 .IP \(bu 2
-spawn(x) \(-> ._spawn(x)
-.IP \(bu 2
 signal(x) \(-> ._signal(x)
 .IP \(bu 2
 near(x) \(-> ._near(x)
@@ -1005,6 +1063,9 @@ match(r, s) \(-> ._match(r, s)
 matchall(r, s) \(-> ._matchall(r, s)
 .IP \(bu 2
 subst(r, s, t) \(-> ._subst(r, s, t)
+.SS \f[CR]ber\f[R] (types)
+the aspect of bytes as ASN.1\(aqs BER compressed integers (Perl\(aqs w),
+the high group first
 .SS \f[CR]binand(a, b)\f[R] (bits)
 the bits of a and b both set; a negative number as in two\(aqs
 complement
@@ -1583,6 +1644,32 @@ T.f(x) is f(T(x)))
 .SS \f[CR]int.write(n)\f[R] (types)
 an alias of sint.write (spec \(sc7a): the str of the whole number n, its
 sign written
+.SS \f[CR]int16\f[R] (types)
+an alias of the aspect int16le (spec \(sc7a.1)
+.SS \f[CR]int16be\f[R] (types)
+the aspect of bytes as 16\-bit two\(aqs complement whole numbers,
+big\-endian
+.SS \f[CR]int16le\f[R] (types)
+the aspect of bytes as 16\-bit two\(aqs complement whole numbers,
+little\-endian
+.SS \f[CR]int32\f[R] (types)
+an alias of the aspect int32le (spec \(sc7a.1)
+.SS \f[CR]int32be\f[R] (types)
+the aspect of bytes as 32\-bit two\(aqs complement whole numbers,
+big\-endian
+.SS \f[CR]int32le\f[R] (types)
+the aspect of bytes as 32\-bit two\(aqs complement whole numbers,
+little\-endian
+.SS \f[CR]int64\f[R] (types)
+an alias of the aspect int64le (spec \(sc7a.1)
+.SS \f[CR]int64be\f[R] (types)
+the aspect of bytes as 64\-bit two\(aqs complement whole numbers,
+big\-endian
+.SS \f[CR]int64le\f[R] (types)
+the aspect of bytes as 64\-bit two\(aqs complement whole numbers,
+little\-endian
+.SS \f[CR]int8\f[R] (types)
+the aspect of bytes as signed bytes, \-128 to 127
 .SS \f[CR]is_assigned(x)\f[R] (states)
 whether the name x has been assigned, unset otherwise
 .SS \f[CR]is_defined(x)\f[R] (states)
@@ -1626,6 +1713,19 @@ Calls: \f[CR]__CORE__.fold\f[R], \f[CR]if\f[R]
 .SS \f[CR]leave(v)\f[R] (control)
 ends the nearest loop (leave.for, leave.while, \&...
 a loop of that kind), its value v
+.SS \f[CR]leave.for(n, v)\f[R] (control)
+leave counting for loops only: leave.for() ends the nearest for,
+leave.for(, v) with the value v; no for around it is a compile error
+.SS \f[CR]leave.loop(n, v)\f[R] (control)
+leave counting loops only, past every { \&...
+} block: leave.loop() the nearest loop, leave.loop(2, v) two, with the
+value v
+.SS \f[CR]leave.until(n, v)\f[R] (control)
+leave counting until loops only: leave.until() ends the nearest until,
+leave.until(, v) with the value v; no until around it is a compile error
+.SS \f[CR]leave.while(n, v)\f[R] (control)
+leave counting while loops only: leave.while() ends the nearest while,
+leave.while(, v) with the value v; no while around it is a compile error
 .SS \f[CR]len(v)\f[R] (lists)
 the length of v, as #v: the elements of a list, the characters (grapheme
 clusters) of a str, the bytes of a bytes value
@@ -1744,6 +1844,15 @@ whether the numbers x and y differ by at most e
 ends the round of the nearest loop and starts its next (next.for,
 next.while, \&...
 a loop of that kind)
+.SS \f[CR]next.for(n)\f[R] (control)
+next counting for loops only: next.for() starts the next round of the
+nearest for; no for around it is a compile error
+.SS \f[CR]next.until(n)\f[R] (control)
+next counting until loops only: next.until() starts the next round of
+the nearest until; no until around it is a compile error
+.SS \f[CR]next.while(n)\f[R] (control)
+next counting while loops only: next.while() starts the next round of
+the nearest while; no while around it is a compile error
 .SS \f[CR]not(a)\f[R] (control)
 the negation of the bool a, as !a
 .SS \f[CR]notice(\(atv)\f[R] (program)
@@ -1979,12 +2088,24 @@ the native type of whole numbers from \-2\(ha127 to 2\(ha127 \- 1 (queue
 .SS \f[CR]s16(x)\f[R] (types)
 the native type of whole numbers from \-2\(ha15 to 2\(ha15 \- 1 (queue
 177): s16(x) x checked into it
+.SS \f[CR]s16be\f[R] (types)
+an alias of the aspect int16be (spec \(sc7a.1)
+.SS \f[CR]s16le\f[R] (types)
+an alias of the aspect int16le (spec \(sc7a.1)
 .SS \f[CR]s32(x)\f[R] (types)
 the native type of whole numbers from \-2\(ha31 to 2\(ha31 \- 1 (queue
 177): s32(x) x checked into it
+.SS \f[CR]s32be\f[R] (types)
+an alias of the aspect int32be (spec \(sc7a.1)
+.SS \f[CR]s32le\f[R] (types)
+an alias of the aspect int32le (spec \(sc7a.1)
 .SS \f[CR]s64(x)\f[R] (types)
 the native type of whole numbers from \-2\(ha63 to 2\(ha63 \- 1 (queue
 177): s64(x) x checked into it
+.SS \f[CR]s64be\f[R] (types)
+an alias of the aspect int64be (spec \(sc7a.1)
+.SS \f[CR]s64le\f[R] (types)
+an alias of the aspect int64le (spec \(sc7a.1)
 .SS \f[CR]s8(x)\f[R] (types)
 the native type of whole numbers from \-2\(ha7 to 2\(ha7 \- 1 (queue
 177): s8(x) x checked into it
@@ -2062,6 +2183,9 @@ the sum of the list L cast to sint, sum(sint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
 .SS \f[CR]sint.write(n)\f[R] (types)
 the str of the whole number n, its sign written
+.SS \f[CR]sleb128\f[R] (types)
+the aspect of bytes as the signed LEB128, two\(aqs complement, the low
+group first
 .SS \f[CR]sort(L, \(atf[...1])\f[R] (lists)
 L in order by f[0], else by \f[CR]cmp\f[R] (A103); stable: equal
 elements keep their order
@@ -2075,9 +2199,6 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.seq\f[R],
 \f[CR]__CORE__.sort_le\f[R], \f[CR]__CORE__.sorted_cmp\f[R],
 \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CR]spawn(cmd, args, env, mode)\f[R] (tasks)
-gone (decision 730): a child\-process is started by task([system:
-\&...]) or task([clone: \&...]); a call of it names the task to write
 .SS \f[CR]sqrt(x)\f[R] (numbers)
 the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
 digits on demand
@@ -2134,10 +2255,10 @@ the handle of standard output: stdout._say(\&...), stdout._flush()
 .SS \f[CR]str(x)\f[R] (types)
 the text of x, as say writes it: str(12) is \(dq12\(dq; str() the type;
 the name space of the text functions, str.NAME(s)
-.SS \f[CR]str._print(\(atv)\f[R] (text)
+.SS \f[CR]str._print(\(atv)\f[R] (io)
 the memory handle\(aqs print (ZE, the user, 2026\-11\-28): the texts of
 v joined, what print writes (spec \(sc7a.1)
-.SS \f[CR]str._say(\(atv)\f[R] (text)
+.SS \f[CR]str._say(\(atv)\f[R] (io)
 the memory handle\(aqs say (ZE): the texts of v joined and a newline,
 what say writes
 .SS \f[CR]str.chomp(s)\f[R] (text)
@@ -2160,6 +2281,8 @@ whether s holds t, as str.index finds it
 whether a and b are the same but for case and canonical equivalence
 .SS \f[CR]str.eq_caseless(a, b)\f[R] (text)
 a and b the same but for case
+.SS \f[CR]str.fc\f[R] (text)
+after use(\(dq_perlish\(dq): an alias of str.to_casefold (spec \(sc7a)
 .SS \f[CR]str.from_codepoints(L)\f[R] (text)
 the str of the code points L: str.from_codepoints([65]) is \(dqA\(dq
 .SS \f[CR]str.index(s, t)\f[R] (text)
@@ -2186,6 +2309,11 @@ whether s is its own upper case, str.to_uppercase(s)
 .SS \f[CR]str.join(L, sep)\f[R] (text)
 the str of the list L of str, sep between each two: str.join([\(dqa\(dq,
 \(dqb\(dq], \(dq\-\(dq) is \(dqa\-b\(dq
+.SS \f[CR]str.lc\f[R] (text)
+after use(\(dq_perlish\(dq): an alias of str.to_lowercase (spec \(sc7a)
+.SS \f[CR]str.lcfirst\f[R] (text)
+after use(\(dq_perlish\(dq): an alias of str.to_lowercase_first (spec
+\(sc7a)
 .SS \f[CR]str.length_bytes(s)\f[R] (text)
 the number of bytes of s in UTF\-8: str.length_bytes(\(dq\('e\(dq) is 2
 .SS \f[CR]str.length_codepoints(s)\f[R] (text)
@@ -2243,6 +2371,11 @@ s with its first character in title case, Perl\(aqs ucfirst
 .SS \f[CR]str.to_uppercase(s)\f[R] (text)
 s in upper case, by Unicode\(aqs full case mapping: \(dq\(ss\(dq gives
 \(dqSS\(dq
+.SS \f[CR]str.uc\f[R] (text)
+after use(\(dq_perlish\(dq): an alias of str.to_uppercase (spec \(sc7a)
+.SS \f[CR]str.ucfirst\f[R] (text)
+after use(\(dq_perlish\(dq): an alias of str.to_titlecase_first (spec
+\(sc7a)
 .SS \f[CR]str.unicode_version()\f[R] (text)
 the version of Unicode the text functions follow, [major, minor, update]
 .SS \f[CR]subst(r, s, t, count= oo)\f[R] (text)
@@ -2329,12 +2462,24 @@ u128(x) x checked into it
 .SS \f[CR]u16(x)\f[R] (types)
 the native type of whole numbers from 0 to 2\(ha16 \- 1 (queue 177):
 u16(x) x checked into it
+.SS \f[CR]u16be\f[R] (types)
+an alias of the aspect uint16be (spec \(sc7a.1)
+.SS \f[CR]u16le\f[R] (types)
+an alias of the aspect uint16le (spec \(sc7a.1)
 .SS \f[CR]u32(x)\f[R] (types)
 the native type of whole numbers from 0 to 2\(ha32 \- 1 (queue 177):
 u32(x) x checked into it
+.SS \f[CR]u32be\f[R] (types)
+an alias of the aspect uint32be (spec \(sc7a.1)
+.SS \f[CR]u32le\f[R] (types)
+an alias of the aspect uint32le (spec \(sc7a.1)
 .SS \f[CR]u64(x)\f[R] (types)
 the native type of whole numbers from 0 to 2\(ha64 \- 1 (queue 177):
 u64(x) x checked into it
+.SS \f[CR]u64be\f[R] (types)
+an alias of the aspect uint64be (spec \(sc7a.1)
+.SS \f[CR]u64le\f[R] (types)
+an alias of the aspect uint64le (spec \(sc7a.1)
 .SS \f[CR]u8(x)\f[R] (types)
 the native type of whole numbers from 0 to 255 (queue 177): u8(300) is
 an error
@@ -2360,6 +2505,41 @@ the sum of the list L cast to uint, sum(uint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
 .SS \f[CR]uint.write(n)\f[R] (types)
 the str of the whole number n
+.SS \f[CR]uint1\f[R] (types)
+the aspect of bytes as bits, the low bit of a byte first
+.SS \f[CR]uint16\f[R] (types)
+an alias of the aspect uint16le (spec \(sc7a.1)
+.SS \f[CR]uint16be\f[R] (types)
+the aspect of bytes as 16\-bit unsigned whole numbers, big\-endian:
+uint16be(b) the numbers of the bytes b
+.SS \f[CR]uint16le\f[R] (types)
+the aspect of bytes as 16\-bit unsigned whole numbers, little\-endian:
+uint16le(b) the numbers of the bytes b
+.SS \f[CR]uint2\f[R] (types)
+the aspect of bytes as 2\-bit fields, the low bits of a byte first
+.SS \f[CR]uint32\f[R] (types)
+an alias of the aspect uint32le (spec \(sc7a.1)
+.SS \f[CR]uint32be\f[R] (types)
+the aspect of bytes as 32\-bit unsigned whole numbers, big\-endian:
+uint32be(b) the numbers of the bytes b
+.SS \f[CR]uint32le\f[R] (types)
+the aspect of bytes as 32\-bit unsigned whole numbers, little\-endian:
+uint32le(b) the numbers of the bytes b
+.SS \f[CR]uint4\f[R] (types)
+the aspect of bytes as 4\-bit fields, the low bits of a byte first
+.SS \f[CR]uint64\f[R] (types)
+an alias of the aspect uint64le (spec \(sc7a.1)
+.SS \f[CR]uint64be\f[R] (types)
+the aspect of bytes as 64\-bit unsigned whole numbers, big\-endian:
+uint64be(b) the numbers of the bytes b
+.SS \f[CR]uint64le\f[R] (types)
+the aspect of bytes as 64\-bit unsigned whole numbers, little\-endian:
+uint64le(b) the numbers of the bytes b
+.SS \f[CR]uint8\f[R] (types)
+the aspect of bytes as bytes\(aq values 0 to 255: uint8(b\(dqab\(dq)
+.SS \f[CR]uleb128\f[R] (types)
+the aspect of bytes as DWARF\(aqs and WebAssembly\(aqs unsigned LEB128,
+the low group first
 .SS \f[CR]unpack(t, b)\f[R] (data)
 the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b\(dqA\(dq) is [65]
@@ -2392,6 +2572,17 @@ the str of the rational q, its normalized form: 0.5, 0.8(3)
 .SS \f[CR]use(\(dqMODULE\(dq)\f[R] (program)
 loads the library\(aqs module MODULE (csv, format, ccy, _perlish, \&...)
 for the rest of the block; its names as MODULE.NAME
+.SS \f[CR]utf16\f[R] (types)
+an alias of the aspect utf16le (spec \(sc7a.1)
+.SS \f[CR]utf16be\f[R] (types)
+the lax sibling of UTF_16BE
+.SS \f[CR]utf16le\f[R] (types)
+the lax sibling of UTF_16LE
+.SS \f[CR]utf32\f[R] (types)
+an alias of the aspect uint32le (spec \(sc7a.1)
+.SS \f[CR]utf8\f[R] (types)
+the lax sibling of UTF_8: what is no scalar value as
+policy.utf.nonscalar says
 .SS \f[CR]valuation(x, p)\f[R] (numbers)
 the p\-adic valuation of x, the exponent of p in it, p a whole number
 from 2 (the 2\-adic valuation(x, 2) the common case), negative for a
@@ -2403,6 +2594,9 @@ rational\(aqs denominator, oo of 0 (gp\(aqs valuation; AHO)
 ? valuation(5/72, 3)
 > \-2
 .EE
+.SS \f[CR]varint\f[R] (types)
+the aspect of bytes as unsigned varints, the low group first (as
+uleb128)
 .SS \f[CR]violation(name, \(atv)\f[R] (program)
 ends the run at once, status 70: nothing of the run is written, no guard
 or defer sees it; the report names name and the place
@@ -2418,6 +2612,8 @@ the texts of v to standard output, no newline after them,
 stdout._write(\&...)
 .SS \f[CR]xor(a, b)\f[R] (control)
 True when exactly one of the bools a and b is True
+.SS \f[CR]zigzag\f[R] (types)
+the aspect of bytes as protobuf\(aqs zigzag varints
 .SS \f[CR]a \(ti b\f[R] (operators)
 the concatenation of a and b: two str, two lists or two bytes values
 .SS \f[CR]s \(ti* n\f[R] (operators)
@@ -2598,7 +2794,8 @@ h._line(sep, timeout) (AJD, 2026\-12\-06): one item of the handle id, up
 to and including the next match of its separator (the one of the key k),
 or of sep for this call (h._line(\(dq\(rsn\(dq) reads a #!
 line whatever the separator is); without it when the does_chomp of k is
-set (ANS addition 4, batch 65)
+set (ANS addition 4, batch 65); one read of the system asks for at most
+the _buffer.size() of k (356, batch 68)
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.sep_checked\f[R],
 \f[CR]__CORE__.wait_time\f[R], \f[CR]if\f[R]
@@ -2624,9 +2821,13 @@ host\(aqs rule) again after it
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CR]__CORE__.h_read_all(id, k, name, what, timeout)\f[R] (\f[B]CORE\f[R])
-h._read(timeout) and the read of h._lines() (ANS additions 5, 6, batch
-66): the rest of the handle id to its end; past the most bytes of the
-key k (h._read.max()) an error, never a cut
+h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
+batches 66, 68): the rest of the handle id to its end; past the most
+bytes of the key k (h._read.max()) an error, never a cut, checked by the
+read as it goes: what it read stays for a later read; a source that
+knows its size (a file) tells it before reading (the host gives the
+size, a nat), another (a pipe, a terminal) is read to one byte past the
+maximum at most (the host gives \-1)
 .PP
 Calls: \f[CR]__CORE__.wait_time\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
@@ -2639,10 +2840,12 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
 \f[CR]__CORE__.sep_checked\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.h_setting(id, k, name, n, x)\f[R] (\f[B]CORE\f[R])
 a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none
-0, line 1, block 2), 3 its buffer size in bytes, 4 the most bytes a read
-to the end takes (ANS addition 6, 4 MiB by default); x oo reads it, else
-a new handle on the stream id with it, k as it was; the buffering is set
-on stdout and stderr only
+0, line 1, block 2), 3 its buffer size in bytes (a block written, or the
+most bytes one read of the system asks for: 356, batch 68), 4 the most
+bytes a read to the end takes (ANS addition 6, 4 MiB by default); x oo
+reads it, else a new handle on the stream id with it, k as it was; the
+buffer mode is set on stdout and stderr only, the size on any handle
+(input has a buffer too)
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]

@@ -106,7 +106,6 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `now(x)` | `._now(x)` |
 | `pack(x)` | `._pack(x)` |
 | `open(x)` | `._open(x)` |
-| `spawn(x)` | `._spawn(x)` |
 | `signal(x)` | `._signal(x)` |
 | `near(x)` | `._near(x)` |
 | `repeat(x)` | `._repeat(x)` |

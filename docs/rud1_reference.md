@@ -15,11 +15,11 @@ Every function of the library with a doc comment and every operator, method and 
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
-- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`mut`](#mut), [`my`](#my), [`next`](#next), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`until`](#until), [`while`](#while), [`xor`](#xor)
+- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`until`](#until), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`write`](#write)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -27,9 +27,9 @@ Every function of the library with a doc comment and every operator, method and 
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`signal`](#signal), [`spawn`](#spawn), [`task`](#task)
-- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str._print`](#str._print), [`str._say`](#str._say), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`bool`](#bool), [`bool.read`](#bool.read), [`bool.write`](#bool.write), [`bytes`](#bytes), [`bytes.from_sint`](#bytes.from_sint), [`decimal`](#decimal), [`decimal.read`](#decimal.read), [`f64`](#f64), [`int`](#int), [`int.read`](#int.read), [`int.write`](#int.write), [`list`](#list), [`nat`](#nat), [`nat.read`](#nat.read), [`nat.write`](#nat.write), [`num`](#num), [`num.read`](#num.read), [`rat`](#rat), [`rat.read`](#rat.read), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`sint.read`](#sint.read), [`sint.write`](#sint.write), [`srat`](#srat), [`srat.read`](#srat.read), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint), [`uint.read`](#uint.read), [`uint.write`](#uint.write), [`urat`](#urat), [`urat.read`](#urat.read), [`urat.write`](#urat.write)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`signal`](#signal), [`task`](#task)
+- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.read`](#bool.read), [`bool.write`](#bool.write), [`bytes`](#bytes), [`bytes.from_sint`](#bytes.from_sint), [`decimal`](#decimal), [`decimal.read`](#decimal.read), [`f64`](#f64), [`int`](#int), [`int.read`](#int.read), [`int.write`](#int.write), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.read`](#nat.read), [`nat.write`](#nat.write), [`num`](#num), [`num.read`](#num.read), [`rat`](#rat), [`rat.read`](#rat.read), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.read`](#sint.read), [`sint.write`](#sint.write), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.read`](#srat.read), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.read`](#uint.read), [`uint.write`](#uint.write), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.read`](#urat.read), [`urat.write`](#urat.write), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
 
@@ -181,7 +181,7 @@ writes out what the handle h holds back; .\_flush() standard output's
 <a id=".heritage"></a>
 ### `._heritage` (tasks)
 
-the head of the task id a detached child cut off
+the head of the task id a detached child cut off, \[\] where nothing was cut; reading it is an effect
 
 <a id=".id"></a>
 ### `e._id()` (states)
@@ -287,6 +287,41 @@ sends the signal n (signal.term, signal.hup, …) to the task or child-process t
 ### `._signals` (tasks)
 
 the signals word of the task that runs: .\_signals.hup() the bit tested and cleared, .\_signals.wait(signal.term) a wait for it
+
+<a id=".signals.clear"></a>
+### `._signals.clear(n)` (tasks)
+
+clears the bit n of the task's signals word
+
+<a id=".signals.hup"></a>
+### `._signals.hup()` (tasks)
+
+whether the task's HUP bit is set, the bit cleared by the look; an effect, refused in a task claimed pure
+
+<a id=".signals.int"></a>
+### `._signals.int()` (tasks)
+
+whether the INT bit of the process (the top task, a clone) is set, the bit cleared by the look; inside a do: task the runtime's, a compile error \[signals.process\]
+
+<a id=".signals.term"></a>
+### `._signals.term()` (tasks)
+
+whether the TERM bit of the process (the top task, a clone) is set, the bit cleared by the look; inside a do: task the runtime's, a compile error \[signals.process\]
+
+<a id=".signals.usr1"></a>
+### `._signals.usr1()` (tasks)
+
+whether the task's USR1 bit is set, the bit cleared by the look
+
+<a id=".signals.usr2"></a>
+### `._signals.usr2()` (tasks)
+
+whether the task's USR2 bit is set, the bit cleared by the look
+
+<a id=".signals.wait"></a>
+### `._signals.wait(n)` (tasks)
+
+sleeps until the signal n comes, n named where it is written (signal.hup, signal.int, signal.usr1, signal.usr2, signal.term): .\_signals.wait(signal.term); the process's alone, not inside a do: task
 
 <a id=".src"></a>
 ### `x._src()` (types)
@@ -487,6 +522,41 @@ a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ sta
 
 the number π, exact: a symbolic form, shown as Pi, its digits on demand
 
+<a id="UTF_16"></a>
+### `UTF_16` (types)
+
+an alias of the aspect UTF\_16LE (spec §7a.1)
+
+<a id="UTF_16BE"></a>
+### `UTF_16BE` (types)
+
+the aspect of bytes as the code points of UTF-16, big-endian, strict
+
+<a id="UTF_16LE"></a>
+### `UTF_16LE` (types)
+
+the aspect of bytes as the code points of UTF-16, little-endian, strict
+
+<a id="UTF_32"></a>
+### `UTF_32` (types)
+
+an alias of the aspect UTF\_32LE (spec §7a.1)
+
+<a id="UTF_32BE"></a>
+### `UTF_32BE` (types)
+
+the aspect of bytes as the code points of UTF-32, big-endian, strict
+
+<a id="UTF_32LE"></a>
+### `UTF_32LE` (types)
+
+the aspect of bytes as the code points of UTF-32, little-endian, strict
+
+<a id="UTF_8"></a>
+### `UTF_8` (types)
+
+the aspect of bytes as the code points of UTF-8, strict: a byte sequence that is no scalar value refused
+
 <a id="op-5b-5d"></a>
 ### `v[i]` (operators)
 
@@ -682,7 +752,6 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - now(x) → .\_now(x)
 - pack(x) → .\_pack(x)
 - open(x) → .\_open(x)
-- spawn(x) → .\_spawn(x)
 - signal(x) → .\_signal(x)
 - near(x) → .\_near(x)
 - repeat(x) → .\_repeat(x)
@@ -793,6 +862,11 @@ Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` n
 - match(r, s) → .\_match(r, s)
 - matchall(r, s) → .\_matchall(r, s)
 - subst(r, s, t) → .\_subst(r, s, t)
+
+<a id="ber"></a>
+### `ber` (types)
+
+the aspect of bytes as ASN.1's BER compressed integers (Perl's w), the high group first
 
 <a id="binand"></a>
 ### `binand(a, b)` (bits)
@@ -1510,6 +1584,56 @@ the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(
 
 an alias of sint.write (spec §7a): the str of the whole number n, its sign written
 
+<a id="int16"></a>
+### `int16` (types)
+
+an alias of the aspect int16le (spec §7a.1)
+
+<a id="int16be"></a>
+### `int16be` (types)
+
+the aspect of bytes as 16-bit two's complement whole numbers, big-endian
+
+<a id="int16le"></a>
+### `int16le` (types)
+
+the aspect of bytes as 16-bit two's complement whole numbers, little-endian
+
+<a id="int32"></a>
+### `int32` (types)
+
+an alias of the aspect int32le (spec §7a.1)
+
+<a id="int32be"></a>
+### `int32be` (types)
+
+the aspect of bytes as 32-bit two's complement whole numbers, big-endian
+
+<a id="int32le"></a>
+### `int32le` (types)
+
+the aspect of bytes as 32-bit two's complement whole numbers, little-endian
+
+<a id="int64"></a>
+### `int64` (types)
+
+an alias of the aspect int64le (spec §7a.1)
+
+<a id="int64be"></a>
+### `int64be` (types)
+
+the aspect of bytes as 64-bit two's complement whole numbers, big-endian
+
+<a id="int64le"></a>
+### `int64le` (types)
+
+the aspect of bytes as 64-bit two's complement whole numbers, little-endian
+
+<a id="int8"></a>
+### `int8` (types)
+
+the aspect of bytes as signed bytes, -128 to 127
+
 <a id="is_assigned"></a>
 ### `is_assigned(x)` (states)
 
@@ -1555,6 +1679,26 @@ Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 ### `leave(v)` (control)
 
 ends the nearest loop (leave.for, leave.while, … a loop of that kind), its value v
+
+<a id="leave.for"></a>
+### `leave.for(n, v)` (control)
+
+leave counting for loops only: leave.for() ends the nearest for, leave.for(, v) with the value v; no for around it is a compile error
+
+<a id="leave.loop"></a>
+### `leave.loop(n, v)` (control)
+
+leave counting loops only, past every { … } block: leave.loop() the nearest loop, leave.loop(2, v) two, with the value v
+
+<a id="leave.until"></a>
+### `leave.until(n, v)` (control)
+
+leave counting until loops only: leave.until() ends the nearest until, leave.until(, v) with the value v; no until around it is a compile error
+
+<a id="leave.while"></a>
+### `leave.while(n, v)` (control)
+
+leave counting while loops only: leave.while() ends the nearest while, leave.while(, v) with the value v; no while around it is a compile error
 
 <a id="len"></a>
 ### `len(v)` (lists)
@@ -1731,6 +1875,21 @@ whether the numbers x and y differ by at most e
 ### `next()` (control)
 
 ends the round of the nearest loop and starts its next (next.for, next.while, … a loop of that kind)
+
+<a id="next.for"></a>
+### `next.for(n)` (control)
+
+next counting for loops only: next.for() starts the next round of the nearest for; no for around it is a compile error
+
+<a id="next.until"></a>
+### `next.until(n)` (control)
+
+next counting until loops only: next.until() starts the next round of the nearest until; no until around it is a compile error
+
+<a id="next.while"></a>
+### `next.while(n)` (control)
+
+next counting while loops only: next.while() starts the next round of the nearest while; no while around it is a compile error
 
 <a id="not"></a>
 ### `not(a)` (control)
@@ -2045,15 +2204,45 @@ the native type of whole numbers from -2\^127 to 2\^127 - 1 (queue 177): s128(x)
 
 the native type of whole numbers from -2\^15 to 2\^15 - 1 (queue 177): s16(x) x checked into it
 
+<a id="s16be"></a>
+### `s16be` (types)
+
+an alias of the aspect int16be (spec §7a.1)
+
+<a id="s16le"></a>
+### `s16le` (types)
+
+an alias of the aspect int16le (spec §7a.1)
+
 <a id="s32"></a>
 ### `s32(x)` (types)
 
 the native type of whole numbers from -2\^31 to 2\^31 - 1 (queue 177): s32(x) x checked into it
 
+<a id="s32be"></a>
+### `s32be` (types)
+
+an alias of the aspect int32be (spec §7a.1)
+
+<a id="s32le"></a>
+### `s32le` (types)
+
+an alias of the aspect int32le (spec §7a.1)
+
 <a id="s64"></a>
 ### `s64(x)` (types)
 
 the native type of whole numbers from -2\^63 to 2\^63 - 1 (queue 177): s64(x) x checked into it
+
+<a id="s64be"></a>
+### `s64be` (types)
+
+an alias of the aspect int64be (spec §7a.1)
+
+<a id="s64le"></a>
+### `s64le` (types)
+
+an alias of the aspect int64le (spec §7a.1)
 
 <a id="s8"></a>
 ### `s8(x)` (types)
@@ -2169,6 +2358,11 @@ the sum of the list L cast to sint, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T
 
 the str of the whole number n, its sign written
 
+<a id="sleb128"></a>
+### `sleb128` (types)
+
+the aspect of bytes as the signed LEB128, two's complement, the low group first
+
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
@@ -2180,11 +2374,6 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
-
-<a id="spawn"></a>
-### `spawn(cmd, args, env, mode)` (tasks)
-
-gone (decision 730): a child-process is started by task(\[system: …\]) or task(\[clone: …\]); a call of it names the task to write
 
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
@@ -2276,12 +2465,12 @@ the handle of standard output: stdout.\_say(…), stdout.\_flush()
 the text of x, as say writes it: str(12) is "12"; str() the type; the name space of the text functions, str.NAME(s)
 
 <a id="str._print"></a>
-### `str._print(@v)` (text)
+### `str._print(@v)` (io)
 
 the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
 
 <a id="str._say"></a>
-### `str._say(@v)` (text)
+### `str._say(@v)` (io)
 
 the memory handle's say (ZE): the texts of v joined and a newline, what say writes
 
@@ -2314,6 +2503,11 @@ whether a and b are the same but for case and canonical equivalence
 ### `str.eq_caseless(a, b)` (text)
 
 a and b the same but for case
+
+<a id="str.fc"></a>
+### `str.fc` (text)
+
+after use("\_perlish"): an alias of str.to\_casefold (spec §7a)
 
 <a id="str.from_codepoints"></a>
 ### `str.from_codepoints(L)` (text)
@@ -2359,6 +2553,16 @@ whether s is its own upper case, str.to\_uppercase(s)
 ### `str.join(L, sep)` (text)
 
 the str of the list L of str, sep between each two: str.join(\["a", "b"\], "-") is "a-b"
+
+<a id="str.lc"></a>
+### `str.lc` (text)
+
+after use("\_perlish"): an alias of str.to\_lowercase (spec §7a)
+
+<a id="str.lcfirst"></a>
+### `str.lcfirst` (text)
+
+after use("\_perlish"): an alias of str.to\_lowercase\_first (spec §7a)
 
 <a id="str.length_bytes"></a>
 ### `str.length_bytes(s)` (text)
@@ -2464,6 +2668,16 @@ s with its first character in title case, Perl's ucfirst
 ### `str.to_uppercase(s)` (text)
 
 s in upper case, by Unicode's full case mapping: "ß" gives "SS"
+
+<a id="str.uc"></a>
+### `str.uc` (text)
+
+after use("\_perlish"): an alias of str.to\_uppercase (spec §7a)
+
+<a id="str.ucfirst"></a>
+### `str.ucfirst` (text)
+
+after use("\_perlish"): an alias of str.to\_titlecase\_first (spec §7a)
 
 <a id="str.unicode_version"></a>
 ### `str.unicode_version()` (text)
@@ -2578,15 +2792,45 @@ the native type of whole numbers from 0 to 2\^128 - 1 (queue 177): u128(x) x che
 
 the native type of whole numbers from 0 to 2\^16 - 1 (queue 177): u16(x) x checked into it
 
+<a id="u16be"></a>
+### `u16be` (types)
+
+an alias of the aspect uint16be (spec §7a.1)
+
+<a id="u16le"></a>
+### `u16le` (types)
+
+an alias of the aspect uint16le (spec §7a.1)
+
 <a id="u32"></a>
 ### `u32(x)` (types)
 
 the native type of whole numbers from 0 to 2\^32 - 1 (queue 177): u32(x) x checked into it
 
+<a id="u32be"></a>
+### `u32be` (types)
+
+an alias of the aspect uint32be (spec §7a.1)
+
+<a id="u32le"></a>
+### `u32le` (types)
+
+an alias of the aspect uint32le (spec §7a.1)
+
 <a id="u64"></a>
 ### `u64(x)` (types)
 
 the native type of whole numbers from 0 to 2\^64 - 1 (queue 177): u64(x) x checked into it
+
+<a id="u64be"></a>
+### `u64be` (types)
+
+an alias of the aspect uint64be (spec §7a.1)
+
+<a id="u64le"></a>
+### `u64le` (types)
+
+an alias of the aspect uint64le (spec §7a.1)
 
 <a id="u8"></a>
 ### `u8(x)` (types)
@@ -2632,6 +2876,76 @@ the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T
 ### `uint.write(n)` (types)
 
 the str of the whole number n
+
+<a id="uint1"></a>
+### `uint1` (types)
+
+the aspect of bytes as bits, the low bit of a byte first
+
+<a id="uint16"></a>
+### `uint16` (types)
+
+an alias of the aspect uint16le (spec §7a.1)
+
+<a id="uint16be"></a>
+### `uint16be` (types)
+
+the aspect of bytes as 16-bit unsigned whole numbers, big-endian: uint16be(b) the numbers of the bytes b
+
+<a id="uint16le"></a>
+### `uint16le` (types)
+
+the aspect of bytes as 16-bit unsigned whole numbers, little-endian: uint16le(b) the numbers of the bytes b
+
+<a id="uint2"></a>
+### `uint2` (types)
+
+the aspect of bytes as 2-bit fields, the low bits of a byte first
+
+<a id="uint32"></a>
+### `uint32` (types)
+
+an alias of the aspect uint32le (spec §7a.1)
+
+<a id="uint32be"></a>
+### `uint32be` (types)
+
+the aspect of bytes as 32-bit unsigned whole numbers, big-endian: uint32be(b) the numbers of the bytes b
+
+<a id="uint32le"></a>
+### `uint32le` (types)
+
+the aspect of bytes as 32-bit unsigned whole numbers, little-endian: uint32le(b) the numbers of the bytes b
+
+<a id="uint4"></a>
+### `uint4` (types)
+
+the aspect of bytes as 4-bit fields, the low bits of a byte first
+
+<a id="uint64"></a>
+### `uint64` (types)
+
+an alias of the aspect uint64le (spec §7a.1)
+
+<a id="uint64be"></a>
+### `uint64be` (types)
+
+the aspect of bytes as 64-bit unsigned whole numbers, big-endian: uint64be(b) the numbers of the bytes b
+
+<a id="uint64le"></a>
+### `uint64le` (types)
+
+the aspect of bytes as 64-bit unsigned whole numbers, little-endian: uint64le(b) the numbers of the bytes b
+
+<a id="uint8"></a>
+### `uint8` (types)
+
+the aspect of bytes as bytes' values 0 to 255: uint8(b"ab")
+
+<a id="uleb128"></a>
+### `uleb128` (types)
+
+the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the low group first
 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
@@ -2693,6 +3007,31 @@ the str of the rational q, its normalized form: 0.5, 0.8(3)
 
 loads the library's module MODULE (csv, format, ccy, \_perlish, …) for the rest of the block; its names as MODULE.NAME
 
+<a id="utf16"></a>
+### `utf16` (types)
+
+an alias of the aspect utf16le (spec §7a.1)
+
+<a id="utf16be"></a>
+### `utf16be` (types)
+
+the lax sibling of UTF\_16BE
+
+<a id="utf16le"></a>
+### `utf16le` (types)
+
+the lax sibling of UTF\_16LE
+
+<a id="utf32"></a>
+### `utf32` (types)
+
+an alias of the aspect uint32le (spec §7a.1)
+
+<a id="utf8"></a>
+### `utf8` (types)
+
+the lax sibling of UTF\_8: what is no scalar value as policy.utf.nonscalar says
+
 <a id="valuation"></a>
 ### `valuation(x, p)` (numbers)
 
@@ -2704,6 +3043,11 @@ the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the
 ? valuation(5/72, 3)
 > -2
 ```
+
+<a id="varint"></a>
+### `varint` (types)
+
+the aspect of bytes as unsigned varints, the low group first (as uleb128)
 
 <a id="violation"></a>
 ### `violation(name, @v)` (program)
@@ -2729,6 +3073,11 @@ the texts of v to standard output, no newline after them, stdout.\_write(…)
 ### `xor(a, b)` (control)
 
 True when exactly one of the bools a and b is True
+
+<a id="zigzag"></a>
+### `zigzag` (types)
+
+the aspect of bytes as protobuf's zigzag varints
 
 <a id="op-7e"></a>
 ### `a ~ b` (operators)
@@ -2919,7 +3268,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 <a id="__CORE__.h_line"></a>
 ### `__CORE__.h_line(id, k, sep, timeout)` (__CORE__)
 
-h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator (the one of the key k), or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); without it when the does\_chomp of k is set (ANS addition 4, batch 65)
+h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator (the one of the key k), or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); without it when the does\_chomp of k is set (ANS addition 4, batch 65); one read of the system asks for at most the \_buffer.size() of k (356, batch 68)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if)
 
@@ -2947,7 +3296,7 @@ Calls: [`if`](#if)
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout)` (__CORE__)
 
-h.\_read(timeout) and the read of h.\_lines() (ANS additions 5, 6, batch 66): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.max()) an error, never a cut
+h.\_read(timeout) and the read of h.\_lines() (ANS additions 5 to 8, batches 66, 68): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
 Calls: [`__CORE__.wait_time`](#__CORE__.wait_time), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -2961,7 +3310,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 <a id="__CORE__.h_setting"></a>
 ### `__CORE__.h_setting(id, k, name, n, x)` (__CORE__)
 
-a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none 0, line 1, block 2), 3 its buffer size in bytes, 4 the most bytes a read to the end takes (ANS addition 6, 4 MiB by default); x oo reads it, else a new handle on the stream id with it, k as it was; the buffering is set on stdout and stderr only
+a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none 0, line 1, block 2), 3 its buffer size in bytes (a block written, or the most bytes one read of the system asks for: 356, batch 68), 4 the most bytes a read to the end takes (ANS addition 6, 4 MiB by default); x oo reads it, else a new handle on the stream id with it, k as it was; the buffer mode is set on stdout and stderr only, the size on any handle (input has a buffer too)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 

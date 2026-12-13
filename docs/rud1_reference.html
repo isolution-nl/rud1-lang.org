@@ -237,10 +237,17 @@ href="#defer"><code>defer</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#leave"><code>leave</code></a>, <a
+href="#leave.for"><code>leave.for</code></a>, <a
+href="#leave.loop"><code>leave.loop</code></a>, <a
+href="#leave.until"><code>leave.until</code></a>, <a
+href="#leave.while"><code>leave.while</code></a>, <a
 href="#mut"><code>mut</code></a>, <a href="#my"><code>my</code></a>, <a
-href="#next"><code>next</code></a>, <a href="#not"><code>not</code></a>,
-<a href="#once"><code>once</code></a>, <a
-href="#or"><code>or</code></a>, <a
+href="#next"><code>next</code></a>, <a
+href="#next.for"><code>next.for</code></a>, <a
+href="#next.until"><code>next.until</code></a>, <a
+href="#next.while"><code>next.while</code></a>, <a
+href="#not"><code>not</code></a>, <a href="#once"><code>once</code></a>,
+<a href="#or"><code>or</code></a>, <a
 href="#return"><code>return</code></a>, <a
 href="#until"><code>until</code></a>, <a
 href="#while"><code>while</code></a>, <a
@@ -301,6 +308,8 @@ href="#read"><code>read</code></a>, <a href="#say"><code>say</code></a>,
 href="#stderr"><code>stderr</code></a>, <a
 href="#stdin"><code>stdin</code></a>, <a
 href="#stdout"><code>stdout</code></a>, <a
+href="#str._print"><code>str._print</code></a>, <a
+href="#str._say"><code>str._say</code></a>, <a
 href="#write"><code>write</code></a></li>
 <li><strong>lax_bool</strong>: <a
 href="#lax_bool"><code>lax_bool</code></a></li>
@@ -490,23 +499,28 @@ href="#.reports"><code>.reports</code></a>, <a
 href="#.run"><code>.run</code></a>, <a
 href="#.signal"><code>.signal</code></a>, <a
 href="#.signals"><code>.signals</code></a>, <a
+href="#.signals.clear"><code>.signals.clear</code></a>, <a
+href="#.signals.hup"><code>.signals.hup</code></a>, <a
+href="#.signals.int"><code>.signals.int</code></a>, <a
+href="#.signals.term"><code>.signals.term</code></a>, <a
+href="#.signals.usr1"><code>.signals.usr1</code></a>, <a
+href="#.signals.usr2"><code>.signals.usr2</code></a>, <a
+href="#.signals.wait"><code>.signals.wait</code></a>, <a
 href="#.task"><code>.task</code></a>, <a
 href="#.ticker"><code>.ticker</code></a>, <a
 href="#.tid"><code>.tid</code></a>, <a
 href="#.timeout"><code>.timeout</code></a>, <a
 href="#.tries"><code>.tries</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
-href="#spawn"><code>spawn</code></a>, <a
 href="#task"><code>task</code></a></li>
 <li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
 href="#matchall"><code>matchall</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
-href="#str._print"><code>str._print</code></a>, <a
-href="#str._say"><code>str._say</code></a>, <a
 href="#str.chomp"><code>str.chomp</code></a>, <a
 href="#str.contains"><code>str.contains</code></a>, <a
 href="#str.eq_canonical_caseless"><code>str.eq_canonical_caseless</code></a>,
 <a href="#str.eq_caseless"><code>str.eq_caseless</code></a>, <a
+href="#str.fc"><code>str.fc</code></a>, <a
 href="#str.from_codepoints"><code>str.from_codepoints</code></a>, <a
 href="#str.index"><code>str.index</code></a>, <a
 href="#str.is_cased"><code>str.is_cased</code></a>, <a
@@ -515,6 +529,8 @@ href="#str.is_lowercase"><code>str.is_lowercase</code></a>, <a
 href="#str.is_titlecase"><code>str.is_titlecase</code></a>, <a
 href="#str.is_uppercase"><code>str.is_uppercase</code></a>, <a
 href="#str.join"><code>str.join</code></a>, <a
+href="#str.lc"><code>str.lc</code></a>, <a
+href="#str.lcfirst"><code>str.lcfirst</code></a>, <a
 href="#str.length_bytes"><code>str.length_bytes</code></a>, <a
 href="#str.length_codepoints"><code>str.length_codepoints</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
@@ -535,14 +551,23 @@ href="#str.to_lowercase_first"><code>str.to_lowercase_first</code></a>,
 href="#str.to_titlecase"><code>str.to_titlecase</code></a>, <a
 href="#str.to_titlecase_first"><code>str.to_titlecase_first</code></a>,
 <a href="#str.to_uppercase"><code>str.to_uppercase</code></a>, <a
+href="#str.uc"><code>str.uc</code></a>, <a
+href="#str.ucfirst"><code>str.ucfirst</code></a>, <a
 href="#str.unicode_version"><code>str.unicode_version</code></a>, <a
 href="#subst"><code>subst</code></a></li>
 <li><strong>types</strong>: <a href="#.count"><code>.count</code></a>,
 <a href="#.src"><code>.src</code></a>, <a
 href="#.type"><code>.type</code></a>, <a
 href="#.types"><code>.types</code></a>, <a
-href="#bool"><code>bool</code></a>, <a
-href="#bool.read"><code>bool.read</code></a>, <a
+href="#UTF_16"><code>UTF_16</code></a>, <a
+href="#UTF_16BE"><code>UTF_16BE</code></a>, <a
+href="#UTF_16LE"><code>UTF_16LE</code></a>, <a
+href="#UTF_32"><code>UTF_32</code></a>, <a
+href="#UTF_32BE"><code>UTF_32BE</code></a>, <a
+href="#UTF_32LE"><code>UTF_32LE</code></a>, <a
+href="#UTF_8"><code>UTF_8</code></a>, <a
+href="#ber"><code>ber</code></a>, <a href="#bool"><code>bool</code></a>,
+<a href="#bool.read"><code>bool.read</code></a>, <a
 href="#bool.write"><code>bool.write</code></a>, <a
 href="#bytes"><code>bytes</code></a>, <a
 href="#bytes.from_sint"><code>bytes.from_sint</code></a>, <a
@@ -551,6 +576,16 @@ href="#decimal.read"><code>decimal.read</code></a>, <a
 href="#f64"><code>f64</code></a>, <a href="#int"><code>int</code></a>,
 <a href="#int.read"><code>int.read</code></a>, <a
 href="#int.write"><code>int.write</code></a>, <a
+href="#int16"><code>int16</code></a>, <a
+href="#int16be"><code>int16be</code></a>, <a
+href="#int16le"><code>int16le</code></a>, <a
+href="#int32"><code>int32</code></a>, <a
+href="#int32be"><code>int32be</code></a>, <a
+href="#int32le"><code>int32le</code></a>, <a
+href="#int64"><code>int64</code></a>, <a
+href="#int64be"><code>int64be</code></a>, <a
+href="#int64le"><code>int64le</code></a>, <a
+href="#int8"><code>int8</code></a>, <a
 href="#list"><code>list</code></a>, <a href="#nat"><code>nat</code></a>,
 <a href="#nat.read"><code>nat.read</code></a>, <a
 href="#nat.write"><code>nat.write</code></a>, <a
@@ -560,24 +595,58 @@ href="#rat"><code>rat</code></a>, <a
 href="#rat.read"><code>rat.read</code></a>, <a
 href="#rat.write"><code>rat.write</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
-<a href="#s32"><code>s32</code></a>, <a
-href="#s64"><code>s64</code></a>, <a href="#s8"><code>s8</code></a>, <a
-href="#sint"><code>sint</code></a>, <a
+<a href="#s16be"><code>s16be</code></a>, <a
+href="#s16le"><code>s16le</code></a>, <a
+href="#s32"><code>s32</code></a>, <a
+href="#s32be"><code>s32be</code></a>, <a
+href="#s32le"><code>s32le</code></a>, <a
+href="#s64"><code>s64</code></a>, <a
+href="#s64be"><code>s64be</code></a>, <a
+href="#s64le"><code>s64le</code></a>, <a href="#s8"><code>s8</code></a>,
+<a href="#sint"><code>sint</code></a>, <a
 href="#sint.read"><code>sint.read</code></a>, <a
 href="#sint.write"><code>sint.write</code></a>, <a
+href="#sleb128"><code>sleb128</code></a>, <a
 href="#srat"><code>srat</code></a>, <a
 href="#srat.read"><code>srat.read</code></a>, <a
 href="#srat.write"><code>srat.write</code></a>, <a
 href="#str"><code>str</code></a>, <a href="#u128"><code>u128</code></a>,
 <a href="#u16"><code>u16</code></a>, <a
-href="#u32"><code>u32</code></a>, <a href="#u64"><code>u64</code></a>,
-<a href="#u8"><code>u8</code></a>, <a
-href="#uint"><code>uint</code></a>, <a
+href="#u16be"><code>u16be</code></a>, <a
+href="#u16le"><code>u16le</code></a>, <a
+href="#u32"><code>u32</code></a>, <a
+href="#u32be"><code>u32be</code></a>, <a
+href="#u32le"><code>u32le</code></a>, <a
+href="#u64"><code>u64</code></a>, <a
+href="#u64be"><code>u64be</code></a>, <a
+href="#u64le"><code>u64le</code></a>, <a href="#u8"><code>u8</code></a>,
+<a href="#uint"><code>uint</code></a>, <a
 href="#uint.read"><code>uint.read</code></a>, <a
 href="#uint.write"><code>uint.write</code></a>, <a
+href="#uint1"><code>uint1</code></a>, <a
+href="#uint16"><code>uint16</code></a>, <a
+href="#uint16be"><code>uint16be</code></a>, <a
+href="#uint16le"><code>uint16le</code></a>, <a
+href="#uint2"><code>uint2</code></a>, <a
+href="#uint32"><code>uint32</code></a>, <a
+href="#uint32be"><code>uint32be</code></a>, <a
+href="#uint32le"><code>uint32le</code></a>, <a
+href="#uint4"><code>uint4</code></a>, <a
+href="#uint64"><code>uint64</code></a>, <a
+href="#uint64be"><code>uint64be</code></a>, <a
+href="#uint64le"><code>uint64le</code></a>, <a
+href="#uint8"><code>uint8</code></a>, <a
+href="#uleb128"><code>uleb128</code></a>, <a
 href="#urat"><code>urat</code></a>, <a
 href="#urat.read"><code>urat.read</code></a>, <a
-href="#urat.write"><code>urat.write</code></a></li>
+href="#urat.write"><code>urat.write</code></a>, <a
+href="#utf16"><code>utf16</code></a>, <a
+href="#utf16be"><code>utf16be</code></a>, <a
+href="#utf16le"><code>utf16le</code></a>, <a
+href="#utf32"><code>utf32</code></a>, <a
+href="#utf8"><code>utf8</code></a>, <a
+href="#varint"><code>varint</code></a>, <a
+href="#zigzag"><code>zigzag</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
 <p><a id="op-21"></a></p>
@@ -698,7 +767,8 @@ task</p>
 output's</p>
 <p><a id=".heritage"></a></p>
 <h3 id="_heritage-tasks"><code>._heritage</code> (tasks)</h3>
-<p>the head of the task id a detached child cut off</p>
+<p>the head of the task id a detached child cut off, [] where nothing
+was cut; reading it is an effect</p>
 <p><a id=".id"></a></p>
 <h3 id="e_id-states"><code>e._id()</code> (states)</h3>
 <p>the message id of the state e, as an error shows it, [E08aec0]</p>
@@ -786,6 +856,36 @@ child-process t</p>
 <h3 id="_signals-tasks"><code>._signals</code> (tasks)</h3>
 <p>the signals word of the task that runs: ._signals.hup() the bit
 tested and cleared, ._signals.wait(signal.term) a wait for it</p>
+<p><a id=".signals.clear"></a></p>
+<h3 id="_signalsclearn-tasks"><code>._signals.clear(n)</code>
+(tasks)</h3>
+<p>clears the bit n of the task's signals word</p>
+<p><a id=".signals.hup"></a></p>
+<h3 id="_signalshup-tasks"><code>._signals.hup()</code> (tasks)</h3>
+<p>whether the task's HUP bit is set, the bit cleared by the look; an
+effect, refused in a task claimed pure</p>
+<p><a id=".signals.int"></a></p>
+<h3 id="_signalsint-tasks"><code>._signals.int()</code> (tasks)</h3>
+<p>whether the INT bit of the process (the top task, a clone) is set,
+the bit cleared by the look; inside a do: task the runtime's, a compile
+error [signals.process]</p>
+<p><a id=".signals.term"></a></p>
+<h3 id="_signalsterm-tasks"><code>._signals.term()</code> (tasks)</h3>
+<p>whether the TERM bit of the process (the top task, a clone) is set,
+the bit cleared by the look; inside a do: task the runtime's, a compile
+error [signals.process]</p>
+<p><a id=".signals.usr1"></a></p>
+<h3 id="_signalsusr1-tasks"><code>._signals.usr1()</code> (tasks)</h3>
+<p>whether the task's USR1 bit is set, the bit cleared by the look</p>
+<p><a id=".signals.usr2"></a></p>
+<h3 id="_signalsusr2-tasks"><code>._signals.usr2()</code> (tasks)</h3>
+<p>whether the task's USR2 bit is set, the bit cleared by the look</p>
+<p><a id=".signals.wait"></a></p>
+<h3 id="_signalswaitn-tasks"><code>._signals.wait(n)</code> (tasks)</h3>
+<p>sleeps until the signal n comes, n named where it is written
+(signal.hup, signal.int, signal.usr1, signal.usr2, signal.term):
+._signals.wait(signal.term); the process's alone, not inside a do:
+task</p>
 <p><a id=".src"></a></p>
 <h3 id="x_src-types"><code>x._src()</code> (types)</h3>
 <p>the text of the expression x as written, known when compiled</p>
@@ -944,6 +1044,32 @@ else an error names why</p>
 <h3 id="pi-numbers"><code>Pi</code> (numbers)</h3>
 <p>the number π, exact: a symbolic form, shown as Pi, its digits on
 demand</p>
+<p><a id="UTF_16"></a></p>
+<h3 id="utf_16-types"><code>UTF_16</code> (types)</h3>
+<p>an alias of the aspect UTF_16LE (spec §7a.1)</p>
+<p><a id="UTF_16BE"></a></p>
+<h3 id="utf_16be-types"><code>UTF_16BE</code> (types)</h3>
+<p>the aspect of bytes as the code points of UTF-16, big-endian,
+strict</p>
+<p><a id="UTF_16LE"></a></p>
+<h3 id="utf_16le-types"><code>UTF_16LE</code> (types)</h3>
+<p>the aspect of bytes as the code points of UTF-16, little-endian,
+strict</p>
+<p><a id="UTF_32"></a></p>
+<h3 id="utf_32-types"><code>UTF_32</code> (types)</h3>
+<p>an alias of the aspect UTF_32LE (spec §7a.1)</p>
+<p><a id="UTF_32BE"></a></p>
+<h3 id="utf_32be-types"><code>UTF_32BE</code> (types)</h3>
+<p>the aspect of bytes as the code points of UTF-32, big-endian,
+strict</p>
+<p><a id="UTF_32LE"></a></p>
+<h3 id="utf_32le-types"><code>UTF_32LE</code> (types)</h3>
+<p>the aspect of bytes as the code points of UTF-32, little-endian,
+strict</p>
+<p><a id="UTF_8"></a></p>
+<h3 id="utf_8-types"><code>UTF_8</code> (types)</h3>
+<p>the aspect of bytes as the code points of UTF-8, strict: a byte
+sequence that is no scalar value refused</p>
 <p><a id="op-5b-5d"></a></p>
 <h3 id="vi-operators"><code>v[i]</code> (operators)</h3>
 <p>the element i of v, from 0, a negative i from the end: [1,2,3][-1] is
@@ -1211,7 +1337,6 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>now(x) → ._now(x)</li>
 <li>pack(x) → ._pack(x)</li>
 <li>open(x) → ._open(x)</li>
-<li>spawn(x) → ._spawn(x)</li>
 <li>signal(x) → ._signal(x)</li>
 <li>near(x) → ._near(x)</li>
 <li>repeat(x) → ._repeat(x)</li>
@@ -1352,6 +1477,10 @@ still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
 <li>matchall(r, s) → ._matchall(r, s)</li>
 <li>subst(r, s, t) → ._subst(r, s, t)</li>
 </ul>
+<p><a id="ber"></a></p>
+<h3 id="ber-types"><code>ber</code> (types)</h3>
+<p>the aspect of bytes as ASN.1's BER compressed integers (Perl's w),
+the high group first</p>
 <p><a id="binand"></a></p>
 <h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
 <p>the bits of a and b both set; a negative number as in two's
@@ -1944,6 +2073,42 @@ T.f(x) is f(T(x)))</p>
 <h3 id="intwriten-types"><code>int.write(n)</code> (types)</h3>
 <p>an alias of sint.write (spec §7a): the str of the whole number n, its
 sign written</p>
+<p><a id="int16"></a></p>
+<h3 id="int16-types"><code>int16</code> (types)</h3>
+<p>an alias of the aspect int16le (spec §7a.1)</p>
+<p><a id="int16be"></a></p>
+<h3 id="int16be-types"><code>int16be</code> (types)</h3>
+<p>the aspect of bytes as 16-bit two's complement whole numbers,
+big-endian</p>
+<p><a id="int16le"></a></p>
+<h3 id="int16le-types"><code>int16le</code> (types)</h3>
+<p>the aspect of bytes as 16-bit two's complement whole numbers,
+little-endian</p>
+<p><a id="int32"></a></p>
+<h3 id="int32-types"><code>int32</code> (types)</h3>
+<p>an alias of the aspect int32le (spec §7a.1)</p>
+<p><a id="int32be"></a></p>
+<h3 id="int32be-types"><code>int32be</code> (types)</h3>
+<p>the aspect of bytes as 32-bit two's complement whole numbers,
+big-endian</p>
+<p><a id="int32le"></a></p>
+<h3 id="int32le-types"><code>int32le</code> (types)</h3>
+<p>the aspect of bytes as 32-bit two's complement whole numbers,
+little-endian</p>
+<p><a id="int64"></a></p>
+<h3 id="int64-types"><code>int64</code> (types)</h3>
+<p>an alias of the aspect int64le (spec §7a.1)</p>
+<p><a id="int64be"></a></p>
+<h3 id="int64be-types"><code>int64be</code> (types)</h3>
+<p>the aspect of bytes as 64-bit two's complement whole numbers,
+big-endian</p>
+<p><a id="int64le"></a></p>
+<h3 id="int64le-types"><code>int64le</code> (types)</h3>
+<p>the aspect of bytes as 64-bit two's complement whole numbers,
+little-endian</p>
+<p><a id="int8"></a></p>
+<h3 id="int8-types"><code>int8</code> (types)</h3>
+<p>the aspect of bytes as signed bytes, -128 to 127</p>
 <p><a id="is_assigned"></a></p>
 <h3 id="is_assignedx-states"><code>is_assigned(x)</code> (states)</h3>
 <p>whether the name x has been assigned, unset otherwise</p>
@@ -1985,6 +2150,27 @@ href="#if"><code>if</code></a></p>
 <h3 id="leavev-control"><code>leave(v)</code> (control)</h3>
 <p>ends the nearest loop (leave.for, leave.while, … a loop of that
 kind), its value v</p>
+<p><a id="leave.for"></a></p>
+<h3 id="leaveforn-v-control"><code>leave.for(n, v)</code> (control)</h3>
+<p>leave counting for loops only: leave.for() ends the nearest for,
+leave.for(, v) with the value v; no for around it is a compile error</p>
+<p><a id="leave.loop"></a></p>
+<h3 id="leaveloopn-v-control"><code>leave.loop(n, v)</code>
+(control)</h3>
+<p>leave counting loops only, past every { … } block: leave.loop() the
+nearest loop, leave.loop(2, v) two, with the value v</p>
+<p><a id="leave.until"></a></p>
+<h3 id="leaveuntiln-v-control"><code>leave.until(n, v)</code>
+(control)</h3>
+<p>leave counting until loops only: leave.until() ends the nearest
+until, leave.until(, v) with the value v; no until around it is a
+compile error</p>
+<p><a id="leave.while"></a></p>
+<h3 id="leavewhilen-v-control"><code>leave.while(n, v)</code>
+(control)</h3>
+<p>leave counting while loops only: leave.while() ends the nearest
+while, leave.while(, v) with the value v; no while around it is a
+compile error</p>
 <p><a id="len"></a></p>
 <h3 id="lenv-lists"><code>len(v)</code> (lists)</h3>
 <p>the length of v, as #v: the elements of a list, the characters
@@ -2125,6 +2311,18 @@ T.f(x) is f(T(x)))</p>
 <h3 id="next-control"><code>next()</code> (control)</h3>
 <p>ends the round of the nearest loop and starts its next (next.for,
 next.while, … a loop of that kind)</p>
+<p><a id="next.for"></a></p>
+<h3 id="nextforn-control"><code>next.for(n)</code> (control)</h3>
+<p>next counting for loops only: next.for() starts the next round of the
+nearest for; no for around it is a compile error</p>
+<p><a id="next.until"></a></p>
+<h3 id="nextuntiln-control"><code>next.until(n)</code> (control)</h3>
+<p>next counting until loops only: next.until() starts the next round of
+the nearest until; no until around it is a compile error</p>
+<p><a id="next.while"></a></p>
+<h3 id="nextwhilen-control"><code>next.while(n)</code> (control)</h3>
+<p>next counting while loops only: next.while() starts the next round of
+the nearest while; no while around it is a compile error</p>
 <p><a id="not"></a></p>
 <h3 id="nota-control"><code>not(a)</code> (control)</h3>
 <p>the negation of the bool a, as !a</p>
@@ -2407,14 +2605,32 @@ towards 0</p>
 <h3 id="s16x-types"><code>s16(x)</code> (types)</h3>
 <p>the native type of whole numbers from -2^15 to 2^15 - 1 (queue 177):
 s16(x) x checked into it</p>
+<p><a id="s16be"></a></p>
+<h3 id="s16be-types"><code>s16be</code> (types)</h3>
+<p>an alias of the aspect int16be (spec §7a.1)</p>
+<p><a id="s16le"></a></p>
+<h3 id="s16le-types"><code>s16le</code> (types)</h3>
+<p>an alias of the aspect int16le (spec §7a.1)</p>
 <p><a id="s32"></a></p>
 <h3 id="s32x-types"><code>s32(x)</code> (types)</h3>
 <p>the native type of whole numbers from -2^31 to 2^31 - 1 (queue 177):
 s32(x) x checked into it</p>
+<p><a id="s32be"></a></p>
+<h3 id="s32be-types"><code>s32be</code> (types)</h3>
+<p>an alias of the aspect int32be (spec §7a.1)</p>
+<p><a id="s32le"></a></p>
+<h3 id="s32le-types"><code>s32le</code> (types)</h3>
+<p>an alias of the aspect int32le (spec §7a.1)</p>
 <p><a id="s64"></a></p>
 <h3 id="s64x-types"><code>s64(x)</code> (types)</h3>
 <p>the native type of whole numbers from -2^63 to 2^63 - 1 (queue 177):
 s64(x) x checked into it</p>
+<p><a id="s64be"></a></p>
+<h3 id="s64be-types"><code>s64be</code> (types)</h3>
+<p>an alias of the aspect int64be (spec §7a.1)</p>
+<p><a id="s64le"></a></p>
+<h3 id="s64le-types"><code>s64le</code> (types)</h3>
+<p>an alias of the aspect int64le (spec §7a.1)</p>
 <p><a id="s8"></a></p>
 <h3 id="s8x-types"><code>s8(x)</code> (types)</h3>
 <p>the native type of whole numbers from -2^7 to 2^7 - 1 (queue 177):
@@ -2502,6 +2718,10 @@ T.f(x) is f(T(x)))</p>
 <p><a id="sint.write"></a></p>
 <h3 id="sintwriten-types"><code>sint.write(n)</code> (types)</h3>
 <p>the str of the whole number n, its sign written</p>
+<p><a id="sleb128"></a></p>
+<h3 id="sleb128-types"><code>sleb128</code> (types)</h3>
+<p>the aspect of bytes as the signed LEB128, two's complement, the low
+group first</p>
 <p><a id="sort"></a></p>
 <h3 id="sortl-f1-lists"><code>sort(L, @f[...1])</code> (lists)</h3>
 <p>L in order by f[0], else by <a href="#cmp"><code>cmp</code></a>
@@ -2517,12 +2737,6 @@ href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
 href="#__CORE__.sorted_cmp"><code>__CORE__.sorted_cmp</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="spawn"></a></p>
-<h3
-id="spawncmd-args-env-mode-tasks"><code>spawn(cmd, args, env, mode)</code>
-(tasks)</h3>
-<p>gone (decision 730): a child-process is started by task([system: …])
-or task([clone: …]); a call of it names the task to write</p>
 <p><a id="sqrt"></a></p>
 <h3 id="sqrtx-numbers"><code>sqrt(x)</code> (numbers)</h3>
 <p>the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
@@ -2592,11 +2806,11 @@ item, str.splitw(stdin)</p>
 <p>the text of x, as say writes it: str(12) is "12"; str() the type; the
 name space of the text functions, str.NAME(s)</p>
 <p><a id="str._print"></a></p>
-<h3 id="str_printv-text"><code>str._print(@v)</code> (text)</h3>
+<h3 id="str_printv-io"><code>str._print(@v)</code> (io)</h3>
 <p>the memory handle's print (ZE, the user, 2026-11-28): the texts of v
 joined, what print writes (spec §7a.1)</p>
 <p><a id="str._say"></a></p>
-<h3 id="str_sayv-text"><code>str._say(@v)</code> (text)</h3>
+<h3 id="str_sayv-io"><code>str._say(@v)</code> (io)</h3>
 <p>the memory handle's say (ZE): the texts of v joined and a newline,
 what say writes</p>
 <p><a id="str.chomp"></a></p>
@@ -2623,6 +2837,9 @@ equivalence</p>
 <h3 id="streq_caselessa-b-text"><code>str.eq_caseless(a, b)</code>
 (text)</h3>
 <p>a and b the same but for case</p>
+<p><a id="str.fc"></a></p>
+<h3 id="strfc-text"><code>str.fc</code> (text)</h3>
+<p>after use("_perlish"): an alias of str.to_casefold (spec §7a)</p>
 <p><a id="str.from_codepoints"></a></p>
 <h3 id="strfrom_codepointsl-text"><code>str.from_codepoints(L)</code>
 (text)</h3>
@@ -2660,6 +2877,13 @@ own upper case</p>
 <h3 id="strjoinl-sep-text"><code>str.join(L, sep)</code> (text)</h3>
 <p>the str of the list L of str, sep between each two: str.join(["a",
 "b"], "-") is "a-b"</p>
+<p><a id="str.lc"></a></p>
+<h3 id="strlc-text"><code>str.lc</code> (text)</h3>
+<p>after use("_perlish"): an alias of str.to_lowercase (spec §7a)</p>
+<p><a id="str.lcfirst"></a></p>
+<h3 id="strlcfirst-text"><code>str.lcfirst</code> (text)</h3>
+<p>after use("_perlish"): an alias of str.to_lowercase_first (spec
+§7a)</p>
 <p><a id="str.length_bytes"></a></p>
 <h3 id="strlength_bytess-text"><code>str.length_bytes(s)</code>
 (text)</h3>
@@ -2753,6 +2977,13 @@ id="strto_titlecase_firsts-text"><code>str.to_titlecase_first(s)</code>
 <h3 id="strto_uppercases-text"><code>str.to_uppercase(s)</code>
 (text)</h3>
 <p>s in upper case, by Unicode's full case mapping: "ß" gives "SS"</p>
+<p><a id="str.uc"></a></p>
+<h3 id="struc-text"><code>str.uc</code> (text)</h3>
+<p>after use("_perlish"): an alias of str.to_uppercase (spec §7a)</p>
+<p><a id="str.ucfirst"></a></p>
+<h3 id="strucfirst-text"><code>str.ucfirst</code> (text)</h3>
+<p>after use("_perlish"): an alias of str.to_titlecase_first (spec
+§7a)</p>
 <p><a id="str.unicode_version"></a></p>
 <h3 id="strunicode_version-text"><code>str.unicode_version()</code>
 (text)</h3>
@@ -2844,14 +3075,32 @@ u128(x) x checked into it</p>
 <h3 id="u16x-types"><code>u16(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 2^16 - 1 (queue 177):
 u16(x) x checked into it</p>
+<p><a id="u16be"></a></p>
+<h3 id="u16be-types"><code>u16be</code> (types)</h3>
+<p>an alias of the aspect uint16be (spec §7a.1)</p>
+<p><a id="u16le"></a></p>
+<h3 id="u16le-types"><code>u16le</code> (types)</h3>
+<p>an alias of the aspect uint16le (spec §7a.1)</p>
 <p><a id="u32"></a></p>
 <h3 id="u32x-types"><code>u32(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 2^32 - 1 (queue 177):
 u32(x) x checked into it</p>
+<p><a id="u32be"></a></p>
+<h3 id="u32be-types"><code>u32be</code> (types)</h3>
+<p>an alias of the aspect uint32be (spec §7a.1)</p>
+<p><a id="u32le"></a></p>
+<h3 id="u32le-types"><code>u32le</code> (types)</h3>
+<p>an alias of the aspect uint32le (spec §7a.1)</p>
 <p><a id="u64"></a></p>
 <h3 id="u64x-types"><code>u64(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 2^64 - 1 (queue 177):
 u64(x) x checked into it</p>
+<p><a id="u64be"></a></p>
+<h3 id="u64be-types"><code>u64be</code> (types)</h3>
+<p>an alias of the aspect uint64be (spec §7a.1)</p>
+<p><a id="u64le"></a></p>
+<h3 id="u64le-types"><code>u64le</code> (types)</h3>
+<p>an alias of the aspect uint64le (spec §7a.1)</p>
 <p><a id="u8"></a></p>
 <h3 id="u8x-types"><code>u8(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 255 (queue 177): u8(300)
@@ -2889,6 +3138,55 @@ T.f(x) is f(T(x)))</p>
 <p><a id="uint.write"></a></p>
 <h3 id="uintwriten-types"><code>uint.write(n)</code> (types)</h3>
 <p>the str of the whole number n</p>
+<p><a id="uint1"></a></p>
+<h3 id="uint1-types"><code>uint1</code> (types)</h3>
+<p>the aspect of bytes as bits, the low bit of a byte first</p>
+<p><a id="uint16"></a></p>
+<h3 id="uint16-types"><code>uint16</code> (types)</h3>
+<p>an alias of the aspect uint16le (spec §7a.1)</p>
+<p><a id="uint16be"></a></p>
+<h3 id="uint16be-types"><code>uint16be</code> (types)</h3>
+<p>the aspect of bytes as 16-bit unsigned whole numbers, big-endian:
+uint16be(b) the numbers of the bytes b</p>
+<p><a id="uint16le"></a></p>
+<h3 id="uint16le-types"><code>uint16le</code> (types)</h3>
+<p>the aspect of bytes as 16-bit unsigned whole numbers, little-endian:
+uint16le(b) the numbers of the bytes b</p>
+<p><a id="uint2"></a></p>
+<h3 id="uint2-types"><code>uint2</code> (types)</h3>
+<p>the aspect of bytes as 2-bit fields, the low bits of a byte first</p>
+<p><a id="uint32"></a></p>
+<h3 id="uint32-types"><code>uint32</code> (types)</h3>
+<p>an alias of the aspect uint32le (spec §7a.1)</p>
+<p><a id="uint32be"></a></p>
+<h3 id="uint32be-types"><code>uint32be</code> (types)</h3>
+<p>the aspect of bytes as 32-bit unsigned whole numbers, big-endian:
+uint32be(b) the numbers of the bytes b</p>
+<p><a id="uint32le"></a></p>
+<h3 id="uint32le-types"><code>uint32le</code> (types)</h3>
+<p>the aspect of bytes as 32-bit unsigned whole numbers, little-endian:
+uint32le(b) the numbers of the bytes b</p>
+<p><a id="uint4"></a></p>
+<h3 id="uint4-types"><code>uint4</code> (types)</h3>
+<p>the aspect of bytes as 4-bit fields, the low bits of a byte first</p>
+<p><a id="uint64"></a></p>
+<h3 id="uint64-types"><code>uint64</code> (types)</h3>
+<p>an alias of the aspect uint64le (spec §7a.1)</p>
+<p><a id="uint64be"></a></p>
+<h3 id="uint64be-types"><code>uint64be</code> (types)</h3>
+<p>the aspect of bytes as 64-bit unsigned whole numbers, big-endian:
+uint64be(b) the numbers of the bytes b</p>
+<p><a id="uint64le"></a></p>
+<h3 id="uint64le-types"><code>uint64le</code> (types)</h3>
+<p>the aspect of bytes as 64-bit unsigned whole numbers, little-endian:
+uint64le(b) the numbers of the bytes b</p>
+<p><a id="uint8"></a></p>
+<h3 id="uint8-types"><code>uint8</code> (types)</h3>
+<p>the aspect of bytes as bytes' values 0 to 255: uint8(b"ab")</p>
+<p><a id="uleb128"></a></p>
+<h3 id="uleb128-types"><code>uleb128</code> (types)</h3>
+<p>the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the
+low group first</p>
 <p><a id="unpack"></a></p>
 <h3 id="unpackt-b-data"><code>unpack(t, b)</code> (data)</h3>
 <p>the value the template t reads from the bytes b, all it read kept:
@@ -2937,6 +3235,22 @@ T.f(x) is f(T(x)))</p>
 <h3 id="usemodule-program"><code>use("MODULE")</code> (program)</h3>
 <p>loads the library's module MODULE (csv, format, ccy, _perlish, …) for
 the rest of the block; its names as MODULE.NAME</p>
+<p><a id="utf16"></a></p>
+<h3 id="utf16-types"><code>utf16</code> (types)</h3>
+<p>an alias of the aspect utf16le (spec §7a.1)</p>
+<p><a id="utf16be"></a></p>
+<h3 id="utf16be-types"><code>utf16be</code> (types)</h3>
+<p>the lax sibling of UTF_16BE</p>
+<p><a id="utf16le"></a></p>
+<h3 id="utf16le-types"><code>utf16le</code> (types)</h3>
+<p>the lax sibling of UTF_16LE</p>
+<p><a id="utf32"></a></p>
+<h3 id="utf32-types"><code>utf32</code> (types)</h3>
+<p>an alias of the aspect uint32le (spec §7a.1)</p>
+<p><a id="utf8"></a></p>
+<h3 id="utf8-types"><code>utf8</code> (types)</h3>
+<p>the lax sibling of UTF_8: what is no scalar value as
+policy.utf.nonscalar says</p>
 <p><a id="valuation"></a></p>
 <h3 id="valuationx-p-numbers"><code>valuation(x, p)</code>
 (numbers)</h3>
@@ -2947,6 +3261,10 @@ rational's denominator, oo of 0 (gp's valuation; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>valuation(48, 2)</code></td><td class="r"><code>4</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>valuation(5/72, 3)</code></td><td class="r"><code>-2</code></td></tr>
 </table></div>
+<p><a id="varint"></a></p>
+<h3 id="varint-types"><code>varint</code> (types)</h3>
+<p>the aspect of bytes as unsigned varints, the low group first (as
+uleb128)</p>
 <p><a id="violation"></a></p>
 <h3 id="violationname-v-program"><code>violation(name, @v)</code>
 (program)</h3>
@@ -2968,6 +3286,9 @@ stdout._write(…)</p>
 <p><a id="xor"></a></p>
 <h3 id="xora-b-control"><code>xor(a, b)</code> (control)</h3>
 <p>True when exactly one of the bools a and b is True</p>
+<p><a id="zigzag"></a></p>
+<h3 id="zigzag-types"><code>zigzag</code> (types)</h3>
+<p>the aspect of bytes as protobuf's zigzag varints</p>
 <p><a id="op-7e"></a></p>
 <h3 id="a--b-operators-16"><code>a ~ b</code> (operators)</h3>
 <p>the concatenation of a and b: two str, two lists or two bytes
@@ -3249,7 +3570,8 @@ id="__core__h_lineid-k-sep-timeout-core"><code class="long">__CORE__.h_line(id, 
 up to and including the next match of its separator (the one of the key
 k), or of sep for this call (h._line("\n") reads a #! line whatever the
 separator is); without it when the does_chomp of k is set (ANS addition
-4, batch 65)</p>
+4, batch 65); one read of the system asks for at most the _buffer.size()
+of k (356, batch 68)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
@@ -3289,9 +3611,13 @@ batch 66): held as the buffer mode and size of k say, the stream's own
 <h3
 id="__core__h_read_allid-k-name-what-timeout-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._read(timeout) and the read of h._lines() (ANS additions 5, 6,
-batch 66): the rest of the handle id to its end; past the most bytes of
-the key k (h._read.max()) an error, never a cut</p>
+<p>h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
+batches 66, 68): the rest of the handle id to its end; past the most
+bytes of the key k (h._read.max()) an error, never a cut, checked by the
+read as it goes: what it read stays for a later read; a source that
+knows its size (a file) tells it before reading (the host gives the
+size, a nat), another (a pipe, a terminal) is read to one byte past the
+maximum at most (the host gives -1)</p>
 <p>Calls: <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
@@ -3313,10 +3639,12 @@ href="#is_defined"><code>is_defined</code></a></p>
 id="__core__h_settingid-k-name-n-x-core"><code class="long">__CORE__.h_setting(id, k, name, n, x)</code>
 (<strong>CORE</strong>)</h3>
 <p>a setting of the handle key k (AOB, batch 66): n 2 its buffer mode
-(none 0, line 1, block 2), 3 its buffer size in bytes, 4 the most bytes
-a read to the end takes (ANS addition 6, 4 MiB by default); x oo reads
-it, else a new handle on the stream id with it, k as it was; the
-buffering is set on stdout and stderr only</p>
+(none 0, line 1, block 2), 3 its buffer size in bytes (a block written,
+or the most bytes one read of the system asks for: 356, batch 68), 4 the
+most bytes a read to the end takes (ANS addition 6, 4 MiB by default); x
+oo reads it, else a new handle on the stream id with it, k as it was;
+the buffer mode is set on stdout and stderr only, the size on any handle
+(input has a buffer too)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#and"><code>and</code></a>, <a
