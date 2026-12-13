@@ -144,10 +144,10 @@ The core has the standard handles\(aq methods only:
 \f[CR]._stdout._say(\&...)\f[R], \f[CR]._stdout._print(\&...)\f[R],
 \f[CR]._stdout._write(s)\f[R], \f[CR]._stdin._read()\f[R],
 \f[CR]._stdin._line()\f[R] (one item, AJD), \f[CR]._stdin._lines()\f[R]
-(the items to the end, ANS), and \f[CR]._stdout._flush()\f[R],
-\f[CR]._stdout._buffer(m)\f[R]; this module gives the bare spellings,
-each another way of writing its method; \f[CR]sayf\f[R] and
-\f[CR]printf\f[R] too, for \f[CR]._stdout._sayf(f, \&...)\f[R] and
+(the items to the end, ANS), and \f[CR]._stdout._flush()\f[R]; this
+module gives the bare spellings, each another way of writing its method;
+\f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
+\f[CR]._stdout._sayf(f, \&...)\f[R] and
 \f[CR]._stdout._printf(f, \&...)\f[R] (ALS, 2026\-12\-09, the user:
 \(dqWhere our bare say exists, our bare sayf should always also
 exist.\(dq).
@@ -214,8 +214,8 @@ T}
 T{
 \f[CR]line()\f[R]
 T}@T{
-\f[CR]._stdin._line()\f[R] (one item, its separator kept unless chomp is
-set (ANS, batch 65))
+\f[CR]._stdin._line()\f[R] (one item, its separator kept unless
+does_chomp is set (ANS, batch 65))
 T}
 T{
 \f[CR]lines()\f[R]

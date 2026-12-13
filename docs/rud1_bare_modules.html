@@ -319,10 +319,9 @@ the bare I/O on the standard handles (A105)</h2>
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
 <code>._stdin._line()</code> (one item, AJD),
 <code>._stdin._lines()</code> (the items to the end, ANS), and
-<code>._stdout._flush()</code>, <code>._stdout._buffer(m)</code>; this
-module gives the bare spellings, each another way of writing its method;
-<code>sayf</code> and <code>printf</code> too, for
-<code>._stdout._sayf(f, …)</code> and
+<code>._stdout._flush()</code>; this module gives the bare spellings,
+each another way of writing its method; <code>sayf</code> and
+<code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
 <code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
@@ -343,7 +342,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:23.9%"><col style="width:76.1%"></colgroup>
+<colgroup><col style="width:23.6%"><col style="width:76.4%"></colgroup>
 
 <thead>
 <tr>
@@ -379,7 +378,7 @@ bind one of the names itself:
 <tr>
 <td><code>line()</code></td>
 <td><code>._stdin._line()</code> (one item, its separator kept unless
-chomp is set (ANS, batch 65))</td>
+does_chomp is set (ANS, batch 65))</td>
 </tr>
 <tr>
 <td><code>lines()</code></td>

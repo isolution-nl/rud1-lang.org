@@ -263,15 +263,19 @@ href="#unpack"><code>unpack</code></a></li>
 <li><strong>format</strong>: <a href="#format"><code>format</code></a>,
 <a href="#format.format"><code>format.format</code></a>, <a
 href="#format.sprintf"><code>format.sprintf</code></a></li>
-<li><strong>io</strong>: <a href="#.buffer"><code>.buffer</code></a>, <a
-href="#.chomp"><code>.chomp</code></a>, <a
+<li><strong>io</strong>: <a
+href="#.buffer.bytes"><code>.buffer.bytes</code></a>, <a
+href="#.buffer.mode"><code>.buffer.mode</code></a>, <a
+href="#.buffer.size"><code>.buffer.size</code></a>, <a
 href="#.close"><code>.close</code></a>, <a
 href="#.default"><code>.default</code></a>, <a
+href="#.does_chomp"><code>.does_chomp</code></a>, <a
 href="#.flush"><code>.flush</code></a>, <a
 href="#.line"><code>.line</code></a>, <a
 href="#.lines"><code>.lines</code></a>, <a
 href="#.print"><code>.print</code></a>, <a
 href="#.read"><code>.read</code></a>, <a
+href="#.read.max"><code>.read.max</code></a>, <a
 href="#.say"><code>.say</code></a>, <a
 href="#.separator"><code>.separator</code></a>, <a
 href="#.write"><code>.write</code></a>, <a
@@ -640,15 +644,23 @@ it</p>
 <p>waits for the task t to end: of a do: task its value, of a
 child-process its exit value, the error [child.signal] when a signal
 ended it</p>
-<p><a id=".buffer"></a></p>
-<h3 id="h_buffermode-io"><code>h._buffer(mode)</code> (io)</h3>
-<p>the buffering of the handle h, "none", "line" or "block"; gives the
-mode before</p>
-<p><a id=".chomp"></a></p>
-<h3 id="h_chompon-io"><code>h._chomp(on)</code> (io)</h3>
-<p>whether the items of the handle h come without their separator, False
-until set: sets it and gives the one before; without an argument reads
-it; as a link of a ._ chain a new handle with it, h unchanged</p>
+<p><a id=".buffer.bytes"></a></p>
+<h3 id="h_bufferbytes-io"><code>h._buffer.bytes()</code> (io)</h3>
+<p>the bytes the handle h holds now: read ahead and not yet read
+(stdin), written and not yet written out (stdout, stderr)</p>
+<p><a id=".buffer.mode"></a></p>
+<h3 id="h_buffermodem-io"><code>h._buffer.mode(m)</code> (io)</h3>
+<p>how the handle h holds what is written: none 0 (at once), line 1 (up
+to a line end), block 2 (until h._buffer.size() bytes); the host's rule
+by default (a terminal by line, a pipe or file by block, stderr none);
+without an argument reads it; with one a new handle on the same stream
+with it, h unchanged (stdout and stderr)</p>
+<p><a id=".buffer.size"></a></p>
+<h3 id="h_buffersizen-io"><code>h._buffer.size(n)</code> (io)</h3>
+<p>the bytes of a block of the handle h, 8192 for stdout and stderr, the
+read ahead (65536) for stdin; without an argument reads it; with one a
+new handle on the same stream with it, h unchanged (stdout and
+stderr)</p>
 <p><a id=".close"></a></p>
 <h3 id="h_close-io"><code>h._close()</code> (io)</h3>
 <p>closes the handle h; L._close() each handle of the list L; ._close()
@@ -665,11 +677,17 @@ with no handle is refused</p>
 <p><a id=".default"></a></p>
 <h3 id="h_default-io"><code>h._default</code> (io)</h3>
 <p>a handle on the same stream as h with the default settings (separator
-"\n", no chomp): what one reads, the others never see again</p>
+"\n", no chomp, the host's buffering, a read maximum of 4 MiB): what one
+reads, the others never see again</p>
 <p><a id=".defaults"></a></p>
 <h3 id="_defaults-program"><code>._defaults</code> (program)</h3>
 <p>the record of the defaults of the three kinds,
 ._defaults.task.timeout and the rest</p>
+<p><a id=".does_chomp"></a></p>
+<h3 id="h_does_chompon-io"><code>h._does_chomp(on)</code> (io)</h3>
+<p>whether the items of the handle h come without their separator, False
+by default; without an argument reads it; with one a new handle on the
+same stream with it, h unchanged</p>
 <p><a id=".env"></a></p>
 <h3 id="_env-program"><code>._env</code> (program)</h3>
 <p>the process's environment variables, a record of str; read by the top
@@ -698,14 +716,15 @@ set, so its ._signals.hup() finds ._task.job new</p>
 <h3 id="h_linesep-timeout-io"><code>h._line(sep, timeout)</code>
 (io)</h3>
 <p>one item of the handle h, up to and including the next match of its
-separator ("\n" until set) or of sep for this call, without it when
-h._chomp() is True; eod at the end; undef when nothing came within
+separator ("\n" by default) or of sep for this call, without it when
+h._does_chomp() is True; eod at the end; undef when nothing came within
 timeout seconds; line() standard input's</p>
 <p><a id=".lines"></a></p>
 <h3 id="h_linestimeout-io"><code>h._lines(timeout)</code> (io)</h3>
 <p>the rest of the handle h read to its end, the list of its items as
 h._line() gives them, each with its separator (without it when
-h._chomp() is True), the last as it is; lines() standard input's</p>
+h._does_chomp() is True), the last as it is; at most h._read.max()
+bytes; lines() standard input's</p>
 <p><a id=".misses"></a></p>
 <h3 id="t_misses-tasks"><code>t._misses()</code> (tasks)</h3>
 <p>the heartbeats the child-process t has missed</p>
@@ -725,8 +744,15 @@ same on every machine)</p>
 output's</p>
 <p><a id=".read"></a></p>
 <h3 id="h_readtimeout-io"><code>h._read(timeout)</code> (io)</h3>
-<p>the rest of the handle h, read to its end; ._read() standard input's;
-undef when nothing came within timeout seconds</p>
+<p>the rest of the handle h, read to its end, at most h._read.max()
+bytes (past it an error, never a cut); ._read() standard input's; undef
+when nothing came within timeout seconds</p>
+<p><a id=".read.max"></a></p>
+<h3 id="h_readmaxn-io"><code>h._read.max(n)</code> (io)</h3>
+<p>the most bytes h._read() and h._lines() take, 4 MiB (4194304) by
+default, past it an error naming the way out (read in parts, while(h, …)
+or h._line()); without an argument reads it; with one a new handle on
+the same stream with it, h unchanged</p>
 <p><a id=".report"></a></p>
 <h3 id="_reportv-tasks"><code>._report(v)</code> (tasks)</h3>
 <p>a report v in the queue of the task's starter</p>
@@ -747,11 +773,11 @@ output's (inside DEBUG the debug handle's)</p>
 name</p>
 <p><a id=".separator"></a></p>
 <h3 id="h_separatorsep-io"><code>h._separator(sep)</code> (io)</h3>
-<p>the separator of the items of the handle h, "\n" until set, a str or
-a regex (one that matches empty too: re"(?m)^"; no item is empty): sets
-it and gives the one before; without an argument reads it; as a link of
-a ._ chain a new handle with it, h unchanged:
-stdin._default.separator(re"(?m)^")</p>
+<p>the separator of the items of the handle h, "\n" by default, a str or
+a regex (one that matches empty too: re"(?m)^"; no item is empty);
+without an argument reads it; with one a new handle on the same stream
+with it, h unchanged, also for the same sep:
+stdin._separator(re"(?m)^")</p>
 <p><a id=".signal"></a></p>
 <h3 id="t_signaln-tasks"><code>t._signal(n)</code> (tasks)</h3>
 <p>sends the signal n (signal.term, signal.hup, …) to the task or
@@ -1073,10 +1099,9 @@ u8, u16, u32, u64, u128 (queue 177)</li>
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
 <code>._stdin._line()</code> (one item, AJD),
 <code>._stdin._lines()</code> (the items to the end, ANS), and
-<code>._stdout._flush()</code>, <code>._stdout._buffer(m)</code>; this
-module gives the bare spellings, each another way of writing its method;
-<code>sayf</code> and <code>printf</code> too, for
-<code>._stdout._sayf(f, …)</code> and
+<code>._stdout._flush()</code>; this module gives the bare spellings,
+each another way of writing its method; <code>sayf</code> and
+<code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
 <code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
@@ -1104,7 +1129,7 @@ bind one of the names itself:
 <li>write(s) → ._stdout._write(s)</li>
 <li>read() → ._stdin._read()</li>
 <li>line() → ._stdin._line() -- one item, its separator kept unless
-chomp is set (ANS, batch 65)</li>
+does_chomp is set (ANS, batch 65)</li>
 <li>lines() → ._stdin._lines() -- the items to the end, a list</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 </ul>
@@ -1974,11 +1999,12 @@ list each element (gp's lift; AHP)</p>
 <p><a id="line"></a></p>
 <h3 id="line-io"><code>line()</code> (io)</h3>
 <p>the next item of standard input, stdin._line(): one line with its
-"\n" until the separator or chomp is set</p>
+"\n" (stdin's settings are the defaults: stdin._separator(p)._line()
+reads by another)</p>
 <p><a id="lines"></a></p>
 <h3 id="lines-io"><code>lines()</code> (io)</h3>
 <p>the rest of standard input as the list of its items, stdin._lines():
-each line with its "\n" until the separator or chomp is set</p>
+each line with its "\n", at most stdin._read.max() bytes</p>
 <p><a id="list"></a></p>
 <h3 id="list-types"><code>list(…)</code> (types)</h3>
 <p>the type of lists, list(); the cast list(x) is not built yet</p>
@@ -3205,11 +3231,12 @@ pure</p>
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_chomping"></a></p>
 <h3
-id="__core__h_chompingid-k-name-on-fresh-core"><code class="long">__CORE__.h_chomping(id, k, name, on, fresh)</code>
+id="__core__h_chompingid-k-name-on-core"><code class="long">__CORE__.h_chomping(id, k, name, on)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._chomp(on) (ANS addition 4, batch 65): whether the items of the key
-k come without their separator set to on, the one before given;
-h._chomp() reads it; fresh as for __CORE__.h_separator</p>
+<p>h._does_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new
+handle on the stream id with the settings of the key k, its items
+without their separator when on is True, k as it was; h._does_chomp()
+reads it</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -3221,48 +3248,80 @@ id="__core__h_lineid-k-sep-timeout-core"><code class="long">__CORE__.h_line(id, 
 <p>h._line(sep, timeout) (AJD, 2026-12-06): one item of the handle id,
 up to and including the next match of its separator (the one of the key
 k), or of sep for this call (h._line("\n") reads a #! line whatever the
-separator is); without it when the chomp of k is set (ANS addition 4,
-batch 65)</p>
+separator is); without it when the does_chomp of k is set (ANS addition
+4, batch 65)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_lines"></a></p>
 <h3
-id="__core__h_linesid-k-timeout-core"><code class="long">__CORE__.h_lines(id, k, timeout)</code>
+id="__core__h_linesid-k-name-timeout-core"><code class="long">__CORE__.h_lines(id, k, name, timeout)</code>
 (<strong>CORE</strong>)</h3>
 <p>h._lines(timeout) (ANS, batch 65): the rest of the handle id read to
 its end, as h._read gives it, then cut into its items by the separator
 of the key k, each as h._line() gives it</p>
 <p>Calls: <a
-href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
-id="__core__h_outputid-v-end-core"><code>__CORE__.h_output(id, v, end)</code>
+id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
 (<strong>CORE</strong>)</h3>
 <p>a handle's say and print: one write; value: the last of v, or what
 failed; a list with an element in a bad state (R3 [U], the user: "mostly
 U, yes") is written with that element shown as its state in place, and
 its value is that state</p>
-<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
+<p>Calls: <a href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
+href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
 href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_put"></a></p>
+<h3 id="__core__h_putid-k-x-core"><code>__CORE__.h_put(id, k, x)</code>
+(<strong>CORE</strong>)</h3>
+<p>the write of x to the stream id by the handle of the key k (AOB,
+batch 66): held as the buffer mode and size of k say, the stream's own
+(the host's rule) again after it</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_read_all"></a></p>
+<h3
+id="__core__h_read_allid-k-name-what-timeout-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout)</code>
+(<strong>CORE</strong>)</h3>
+<p>h._read(timeout) and the read of h._lines() (ANS additions 5, 6,
+batch 66): the rest of the handle id to its end; past the most bytes of
+the key k (h._read.max()) an error, never a cut</p>
+<p>Calls: <a
+href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_separator"></a></p>
 <h3
-id="__core__h_separatorid-k-name-sep-fresh-core"><code class="long">__CORE__.h_separator(id, k, name, sep, fresh)</code>
+id="__core__h_separatorid-k-name-sep-core"><code class="long">__CORE__.h_separator(id, k, name, sep)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._separator(sep) (AJD, 2026-12-06): the separator of the key k set
-to sep, the one before given; h._separator() reads it; fresh (a link of
-a ._ chain, ANV.5, batch 65): a new handle on the stream id with the
-settings of k and that separator, k as it was</p>
+<p>h._separator(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on
+the stream id with the settings of the key k and the separator sep, k as
+it was, also for the same sep; h._separator() reads it</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_setting"></a></p>
+<h3
+id="__core__h_settingid-k-name-n-x-core"><code class="long">__CORE__.h_setting(id, k, name, n, x)</code>
+(<strong>CORE</strong>)</h3>
+<p>a setting of the handle key k (AOB, batch 66): n 2 its buffer mode
+(none 0, line 1, block 2), 3 its buffer size in bytes, 4 the most bytes
+a read to the end takes (ANS addition 6, 4 MiB by default); x oo reads
+it, else a new handle on the stream id with it, k as it was; the
+buffering is set on stdout and stderr only</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.handle"></a></p>
 <h3
 id="__core__handleid-name--k-id-core"><code class="long">__CORE__.handle(id, name= "", k= id)</code>
@@ -3270,16 +3329,19 @@ id="__core__handleid-name--k-id-core"><code class="long">__CORE__.handle(id, nam
 <p>a handle (A59.4): a record of functions over the host's number id: 0
 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as,
 &lt;handle stdin&gt; (ANS addition 1, batch 65); k the key of its
-settings, its separator and chomp: id itself, or one __CORE__.h_view
-gave for a handle made from another on the same stream (ANV.5): one fd,
-one buffer, one position for all of them</p>
+settings (its separator, does_chomp, buffer mode and size, read
+maximum): id itself, or one __CORE__.h_view gave for a handle made from
+another on the same stream (ANV.5): one fd, one buffer, one position for
+all of them; a setting given gives a new handle (AOB, batch 66)</p>
 <p>Calls: <a
 href="#__CORE__.h_chomping"><code>__CORE__.h_chomping</code></a>, <a
 href="#__CORE__.h_line"><code>__CORE__.h_line</code></a>, <a
 href="#__CORE__.h_lines"><code>__CORE__.h_lines</code></a>, <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
+href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
 href="#__CORE__.h_separator"><code>__CORE__.h_separator</code></a>, <a
-href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a></p>
+href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a></p>
 <p><a id="__CORE__.has_name"></a></p>
 <h3 id="__core__has_namer-s-core"><code>__CORE__.has_name(r, s)</code>
 (<strong>CORE</strong>)</h3>
@@ -3553,6 +3615,17 @@ href="#if"><code>if</code></a></p>
 <p>"" for a number or a value not defined, else what x is</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.num_in"></a></p>
+<h3 id="__core__num_inx-core"><code>__CORE__.num_in(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>x where a number reader wants its text (queue 352, batch 66): a
+handle gives its next item without its line end, a line end being no
+part of a number; any other value as it is</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.number"></a></p>
 <h3 id="__core__numbername-x-core"><code>__CORE__.number(name, x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4046,8 +4119,8 @@ href="#sum"><code>sum</code></a></p>
 id="__core__std_handleid-r-core"><code>__CORE__.std_handle(id, r)</code>
 (<strong>CORE</strong>)</h3>
 <p>a standard handle (A59.4, A75.38): __CORE__.handle(id) with what the
-host told at start (r: __CORE__.std_info's [missing, tty,
-buffering])</p>
+host told at start (r: __CORE__.std_info's [missing, tty, buffering]);
+the host's buffering is its ._buffer.mode() (AOB, batch 66)</p>
 <p>Calls: <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.stepped"></a></p>
@@ -4445,8 +4518,9 @@ id="__core__wait_timewhat-t-core"><code>__CORE__.wait_time(what, t)</code>
 decision 715): oo, for ever, is the host's own -1 (oo is a state and no
 argument of a host call); a program's -1 is refused as every number
 below 0 is</p>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a></p>
+<p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.white_space"></a></p>
 <h3
 id="__core__white_spacech-core"><code>__CORE__.white_space(ch)</code>

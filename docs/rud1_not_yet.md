@@ -146,7 +146,7 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` |
-| `my(f= open("data.txt")); read(f)` | — | `we exited <error("read(timeout: <handle data.txt>): the seconds are a number, 0 or more, or oo")> at 1:26`<br>` in 1:26` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
+| `my(f= open("data.txt")); read(f)` | — | `131.rud:1:26 error 'read(f)': the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
 | `stdin._line("\n", 1, 2)` | open | `1:1 error call of 'stdin._line': too many arguments` (`h._line(p, timeout)` takes a separator and a timeout, AJD; the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
