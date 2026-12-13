@@ -19,7 +19,9 @@ Every function of the library with a doc comment and every operator, method and 
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
+- **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -1510,6 +1512,61 @@ renames from to to, rename(2)
 
 what stat(2) tells of path: \[kind: "file" or "dir" or …, size:, modified: seconds since 1970, mode:\]
 
+<a id="fs.temp"></a>
+### `fs.temp()` (io)
+
+makes a new folder under the system's temporary folder (TMPDIR, else /tmp), its name unguessable, made exclusively, mkdtemp(3): its path
+
+<a id="fs.tree"></a>
+### `fs.tree` (fs.tree)
+
+folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67). The bare
+
+use("fs.tree", grant: \["fs"\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path; [`fs.tree.which`](#fs.tree.which)(name, path) the executable that the search path path (PATH's form) finds for name.
+
+<a id="fs.tree.copy"></a>
+### `fs.tree.copy(a, b)` (fs.tree)
+
+copies the file a, or the folder a with all below it, to b, a path not
+
+there yet (cp -R a b, without the modes): True
+
+Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`if`](#if)
+
+<a id="fs.tree.glob"></a>
+### `fs.tree.glob(p)` (fs.tree)
+
+the paths the pattern p names, sorted: in each part between / a \* any
+
+characters, ? one, \[…\] one of a set, \[!…\] one not in it, and a part \*\* any number of folders (none too), each path below there when it ends p; a name with a dot first only where the part has one (the shell's rule): fs.tree.glob("doc/fpov/\*.tex")
+
+Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`is_defined`](#is_defined), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set)
+
+<a id="fs.tree.remove"></a>
+### `fs.tree.remove(p)` (fs.tree)
+
+removes p and all below it, a link itself (rm -r p): True
+
+Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`if`](#if)
+
+<a id="fs.tree.walk"></a>
+### `fs.tree.walk(d)` (fs.tree)
+
+every path below the folder d, sorted (find d -mindepth 1, its order by
+
+bytes): fs.tree.walk("doc")
+
+Calls: [`fs.tree.tree_below`](#fs.tree.tree_below), [`sort`](#sort)
+
+<a id="fs.tree.which"></a>
+### `fs.tree.which(name, path)` (fs.tree)
+
+the first file in the folders of the search path path (PATH's
+
+form, split by ":", an empty one the folder the process works in) named name that may run, undef where none; a name with a / is itself: fs.tree.which("perl", env.get("PATH"))
+
+Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_runs`](#fs.tree.tree_runs), [`if`](#if)
+
 <a id="fs.write"></a>
 ### `fs.write(path, b)` (io)
 
@@ -1533,6 +1590,31 @@ Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 ### `guard(e, h)` (control)
 
 the value of e, or, where e is an error (or another state), h applied to it: guard(1/x, e -\> 0)
+
+<a id="hash"></a>
+### `hash` (hash)
+
+the hashes of a str or bytes (queue 328, batch 67), each the runtime's own behind a \_\_CORE\_\_
+
+function (ANP.2): use("hash"); hash.sha256\_hex("abc"). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, its 32 bytes; [`hash.sha256_hex`](#hash.sha256_hex)(x) the same as 64 lower-case hex digits, as sha256sum writes it.
+
+<a id="hash.sha256"></a>
+### `hash.sha256(x)` (hash)
+
+the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32
+
+bytes: \#hash.sha256("abc") is 32
+
+Calls: [`__CORE__.sha256`](#__CORE__.sha256)
+
+<a id="hash.sha256_hex"></a>
+### `hash.sha256_hex(x)` (hash)
+
+the SHA-256 of the str or bytes x as 64 lower-case hex digits, as sha256sum
+
+writes it: hash.sha256\_hex("abc") starts "ba7816bf"
+
+Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`hash.hash_hex2`](#hash.hash_hex2), [`uint`](#uint)
 
 <a id="if"></a>
 ### `if(c, a, b)` (control)
@@ -3806,6 +3888,11 @@ the elements of a str or a bytes value as a list (spec §7a.1, VQ), else x
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
+<a id="__CORE__.sha256"></a>
+### `__CORE__.sha256(x)` (__CORE__)
+
+hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32 bytes, the runtime's own (the module hash, use("hash"))
+
 <a id="__CORE__.sint_max"></a>
 ### `__CORE__.sint_max(@v[1...])` (__CORE__)
 
@@ -4475,3 +4562,50 @@ Calls: [`and`](#and), [`for`](#for), [`if`](#if), [`names`](#names), [`pack`](#p
 %vd and its kin: the ordinals of the characters, joined by "."
 
 Calls: [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
+
+<a id="fs.tree.tree_below"></a>
+### `fs.tree.tree_below(d)` (fs.tree)
+
+the paths below the folder d, a folder before what it holds
+
+Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`if`](#if)
+
+<a id="fs.tree.tree_join"></a>
+### `fs.tree.tree_join(d, x)` (fs.tree)
+
+the path of x in the folder d; "" is the folder the process works in
+
+Calls: [`if`](#if)
+
+<a id="fs.tree.tree_kind"></a>
+### `fs.tree.tree_kind(p)` (fs.tree)
+
+what p is, a link itself ("link"), not what it names
+
+<a id="fs.tree.tree_part_re"></a>
+### `fs.tree.tree_part_re(part)` (fs.tree)
+
+the regex of one part of a pattern, a name of a folder: \* any characters, ?
+
+one, \[…\] one of a set (\[!…\] one not in it), the rest as written
+
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`if`](#if), [`regex`](#regex)
+
+<a id="fs.tree.tree_runs"></a>
+### `fs.tree.tree_runs(p)` (fs.tree)
+
+whether p is a file someone may run (a bit x of its mode)
+
+Calls: [`and`](#and), [`or`](#or)
+
+<a id="fs.tree.tree_shown"></a>
+### `fs.tree.tree_shown(d)` (fs.tree)
+
+the paths below the folder d a \*\* names: none below a name with a dot first
+
+Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`if`](#if), [`not`](#not)
+
+<a id="hash.hash_hex2"></a>
+### `hash.hash_hex2(n)` (hash)
+
+the byte n (0 to 255) as two lower-case hex digits

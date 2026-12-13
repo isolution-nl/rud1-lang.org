@@ -53,6 +53,13 @@ The examples are checked.
 \f[B]format\f[R]: \f[CR]format\f[R], \f[CR]format.format\f[R],
 \f[CR]format.sprintf\f[R]
 .IP \(bu 2
+\f[B]fs.tree\f[R]: \f[CR]fs.tree\f[R], \f[CR]fs.tree.copy\f[R],
+\f[CR]fs.tree.glob\f[R], \f[CR]fs.tree.remove\f[R],
+\f[CR]fs.tree.walk\f[R], \f[CR]fs.tree.which\f[R]
+.IP \(bu 2
+\f[B]hash\f[R]: \f[CR]hash\f[R], \f[CR]hash.sha256\f[R],
+\f[CR]hash.sha256_hex\f[R]
+.IP \(bu 2
 \f[B]io\f[R]: \f[CR].buffer.bytes\f[R], \f[CR].buffer.mode\f[R],
 \f[CR].buffer.size\f[R], \f[CR].close\f[R], \f[CR].default\f[R],
 \f[CR].does_chomp\f[R], \f[CR].flush\f[R], \f[CR].line\f[R],
@@ -62,10 +69,11 @@ The examples are checked.
 \f[CR]fs.can_write\f[R], \f[CR]fs.cwd\f[R], \f[CR]fs.exists\f[R],
 \f[CR]fs.list\f[R], \f[CR]fs.mkdir\f[R], \f[CR]fs.read\f[R],
 \f[CR]fs.remove\f[R], \f[CR]fs.rename\f[R], \f[CR]fs.stat\f[R],
-\f[CR]fs.write\f[R], \f[CR]line\f[R], \f[CR]lines\f[R], \f[CR]open\f[R],
-\f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R], \f[CR]say\f[R],
-\f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
-\f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]write\f[R]
+\f[CR]fs.temp\f[R], \f[CR]fs.write\f[R], \f[CR]line\f[R],
+\f[CR]lines\f[R], \f[CR]open\f[R], \f[CR]print\f[R], \f[CR]printf\f[R],
+\f[CR]read\f[R], \f[CR]say\f[R], \f[CR]sayf\f[R], \f[CR]stderr\f[R],
+\f[CR]stdin\f[R], \f[CR]stdout\f[R], \f[CR]str._print\f[R],
+\f[CR]str._say\f[R], \f[CR]write\f[R]
 .IP \(bu 2
 \f[B]lax_bool\f[R]: \f[CR]lax_bool\f[R]
 .IP \(bu 2
@@ -1597,6 +1605,65 @@ renames from to to, rename(2)
 .SS \f[CR]fs.stat(path)\f[R] (io)
 what stat(2) tells of path: [kind: \(dqfile\(dq or \(dqdir\(dq or \&...,
 size:, modified: seconds since 1970, mode:]
+.SS \f[CR]fs.temp()\f[R] (io)
+makes a new folder under the system\(aqs temporary folder (TMPDIR, else
+/tmp), its name unguessable, made exclusively, mkdtemp(3): its path
+.SS \f[CR]fs.tree\f[R] (fs.tree)
+folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67).
+The bare
+.PP
+use(\(dqfs.tree\(dq, grant: [\(dqfs\(dq]) joins it to the language\(aqs
+name space fs, as fs.tree; fs.list and the rest stay the language\(aqs.
+A path is the names fs.list gives joined by \(dq/\(dq; a list of paths
+is sorted as fs.list sorts names (by their bytes).
+A link is not followed into: walk lists it, remove removes the link,
+copy copies what it names.
+\f[CR]fs.tree.walk\f[R](d) every path below the folder d;
+\f[CR]fs.tree.glob\f[R](p) the paths the pattern p names;
+\f[CR]fs.tree.remove\f[R](p) removes p and all below it;
+\f[CR]fs.tree.copy\f[R](a, b) copies the file or the tree a to b, a new
+path; \f[CR]fs.tree.which\f[R](name, path) the executable that the
+search path path (PATH\(aqs form) finds for name.
+.SS \f[CR]fs.tree.copy(a, b)\f[R] (fs.tree)
+copies the file a, or the folder a with all below it, to b, a path not
+.PP
+there yet (cp \-R a b, without the modes): True
+.PP
+Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R], \f[CR]if\f[R]
+.SS \f[CR]fs.tree.glob(p)\f[R] (fs.tree)
+the paths the pattern p names, sorted: in each part between / a * any
+.PP
+characters, ?
+one, [\&...]
+one of a set, [!\&...]
+one not in it, and a part ** any number of folders (none too), each path
+below there when it ends p; a name with a dot first only where the part
+has one (the shell\(aqs rule): fs.tree.glob(\(dqdoc/fpov/*.tex\(dq)
+.PP
+Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
+\f[CR]fs.tree.tree_kind\f[R], \f[CR]fs.tree.tree_part_re\f[R],
+\f[CR]fs.tree.tree_shown\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
+\f[CR]match\f[R], \f[CR]not\f[R], \f[CR]or\f[R], \f[CR]set\f[R]
+.SS \f[CR]fs.tree.remove(p)\f[R] (fs.tree)
+removes p and all below it, a link itself (rm \-r p): True
+.PP
+Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
+\f[CR]fs.tree.tree_kind\f[R], \f[CR]if\f[R]
+.SS \f[CR]fs.tree.walk(d)\f[R] (fs.tree)
+every path below the folder d, sorted (find d \-mindepth 1, its order by
+.PP
+bytes): fs.tree.walk(\(dqdoc\(dq)
+.PP
+Calls: \f[CR]fs.tree.tree_below\f[R], \f[CR]sort\f[R]
+.SS \f[CR]fs.tree.which(name, path)\f[R] (fs.tree)
+the first file in the folders of the search path path (PATH\(aqs
+.PP
+form, split by \(dq:\(dq, an empty one the folder the process works in)
+named name that may run, undef where none; a name with a / is itself:
+fs.tree.which(\(dqperl\(dq, env.get(\(dqPATH\(dq))
+.PP
+Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
+\f[CR]fs.tree.tree_runs\f[R], \f[CR]if\f[R]
 .SS \f[CR]fs.write(path, b)\f[R] (io)
 writes the bytes (or the str) b to the file at path, whole, replacing
 what was there
@@ -1615,6 +1682,29 @@ Calls: \f[CR]__CORE__.fold\f[R], \f[CR]if\f[R]
 .SS \f[CR]guard(e, h)\f[R] (control)
 the value of e, or, where e is an error (or another state), h applied to
 it: guard(1/x, e \-> 0)
+.SS \f[CR]hash\f[R] (hash)
+the hashes of a str or bytes (queue 328, batch 67), each the
+runtime\(aqs own behind a __CORE__
+.PP
+function (ANP.2): use(\(dqhash\(dq); hash.sha256_hex(\(dqabc\(dq).
+\f[CR]hash.sha256\f[R](x) the SHA\-256 of x, its 32 bytes;
+\f[CR]hash.sha256_hex\f[R](x) the same as 64 lower\-case hex digits, as
+sha256sum writes it.
+.SS \f[CR]hash.sha256(x)\f[R] (hash)
+the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes) or of the
+bytes x, its 32
+.PP
+bytes: #hash.sha256(\(dqabc\(dq) is 32
+.PP
+Calls: \f[CR]__CORE__.sha256\f[R]
+.SS \f[CR]hash.sha256_hex(x)\f[R] (hash)
+the SHA\-256 of the str or bytes x as 64 lower\-case hex digits, as
+sha256sum
+.PP
+writes it: hash.sha256_hex(\(dqabc\(dq) starts \(dqba7816bf\(dq
+.PP
+Calls: \f[CR]__CORE__.sha256\f[R], \f[CR]hash.hash_hex2\f[R],
+\f[CR]uint\f[R]
 .SS \f[CR]if(c, a, b)\f[R] (control)
 a when the bool c is True, else b, only the arm taken evaluated; if(c1,
 a1, c2, a2, \&..., else) for more; c.if(a, b) the same
@@ -3244,6 +3334,10 @@ the elements of a str or a bytes value as a list (spec \(sc7a.1, VQ),
 else x
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+.SS \f[CR]__CORE__.sha256(x)\f[R] (\f[B]CORE\f[R])
+hash.sha256: the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes)
+or of the bytes x, its 32 bytes, the runtime\(aqs own (the module hash,
+use(\(dqhash\(dq))
 .SS \f[CR]__CORE__.sint_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 sint.max: the greatest of v (or of the one list v) cast to sint,
 max(sint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3788,3 +3882,37 @@ Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]names\f[R],
 Calls: \f[CR]format.fmt_digits\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
 \f[CR]template\f[R]
+.SS \f[CR]fs.tree.tree_below(d)\f[R] (fs.tree)
+the paths below the folder d, a folder before what it holds
+.PP
+Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
+\f[CR]fs.tree.tree_kind\f[R], \f[CR]if\f[R]
+.SS \f[CR]fs.tree.tree_join(d, x)\f[R] (fs.tree)
+the path of x in the folder d; \(dq\(dq is the folder the process works
+in
+.PP
+Calls: \f[CR]if\f[R]
+.SS \f[CR]fs.tree.tree_kind(p)\f[R] (fs.tree)
+what p is, a link itself (\(dqlink\(dq), not what it names
+.SS \f[CR]fs.tree.tree_part_re(part)\f[R] (fs.tree)
+the regex of one part of a pattern, a name of a folder: * any
+characters, ?
+.PP
+one, [\&...]
+one of a set ([!\&...]
+one not in it), the rest as written
+.PP
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
+\f[CR]regex\f[R]
+.SS \f[CR]fs.tree.tree_runs(p)\f[R] (fs.tree)
+whether p is a file someone may run (a bit x of its mode)
+.PP
+Calls: \f[CR]and\f[R], \f[CR]or\f[R]
+.SS \f[CR]fs.tree.tree_shown(d)\f[R] (fs.tree)
+the paths below the folder d a ** names: none below a name with a dot
+first
+.PP
+Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
+\f[CR]fs.tree.tree_kind\f[R], \f[CR]if\f[R], \f[CR]not\f[R]
+.SS \f[CR]hash.hash_hex2(n)\f[R] (hash)
+the byte n (0 to 255) as two lower\-case hex digits

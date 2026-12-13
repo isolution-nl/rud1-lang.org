@@ -270,6 +270,16 @@ href="#unpack"><code>unpack</code></a></li>
 <li><strong>format</strong>: <a href="#format"><code>format</code></a>,
 <a href="#format.format"><code>format.format</code></a>, <a
 href="#format.sprintf"><code>format.sprintf</code></a></li>
+<li><strong>fs.tree</strong>: <a
+href="#fs.tree"><code>fs.tree</code></a>, <a
+href="#fs.tree.copy"><code>fs.tree.copy</code></a>, <a
+href="#fs.tree.glob"><code>fs.tree.glob</code></a>, <a
+href="#fs.tree.remove"><code>fs.tree.remove</code></a>, <a
+href="#fs.tree.walk"><code>fs.tree.walk</code></a>, <a
+href="#fs.tree.which"><code>fs.tree.which</code></a></li>
+<li><strong>hash</strong>: <a href="#hash"><code>hash</code></a>, <a
+href="#hash.sha256"><code>hash.sha256</code></a>, <a
+href="#hash.sha256_hex"><code>hash.sha256_hex</code></a></li>
 <li><strong>io</strong>: <a
 href="#.buffer.bytes"><code>.buffer.bytes</code></a>, <a
 href="#.buffer.mode"><code>.buffer.mode</code></a>, <a
@@ -297,6 +307,7 @@ href="#fs.read"><code>fs.read</code></a>, <a
 href="#fs.remove"><code>fs.remove</code></a>, <a
 href="#fs.rename"><code>fs.rename</code></a>, <a
 href="#fs.stat"><code>fs.stat</code></a>, <a
+href="#fs.temp"><code>fs.temp</code></a>, <a
 href="#fs.write"><code>fs.write</code></a>, <a
 href="#line"><code>line</code></a>, <a
 href="#lines"><code>lines</code></a>, <a
@@ -2014,6 +2025,84 @@ fs.stat, fs.exists, …</p>
 <h3 id="fsstatpath-io"><code>fs.stat(path)</code> (io)</h3>
 <p>what stat(2) tells of path: [kind: "file" or "dir" or …, size:,
 modified: seconds since 1970, mode:]</p>
+<p><a id="fs.temp"></a></p>
+<h3 id="fstemp-io"><code>fs.temp()</code> (io)</h3>
+<p>makes a new folder under the system's temporary folder (TMPDIR, else
+/tmp), its name unguessable, made exclusively, mkdtemp(3): its path</p>
+<p><a id="fs.tree"></a></p>
+<h3 id="fstree-fstree"><code>fs.tree</code> (fs.tree)</h3>
+<p>folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67).
+The bare</p>
+<p>use("fs.tree", grant: ["fs"]) joins it to the language's name space
+fs, as fs.tree; fs.list and the rest stay the language's. A path is the
+names fs.list gives joined by "/"; a list of paths is sorted as fs.list
+sorts names (by their bytes). A link is not followed into: walk lists
+it, remove removes the link, copy copies what it names. <a
+href="#fs.tree.walk"><code>fs.tree.walk</code></a>(d) every path below
+the folder d; <a href="#fs.tree.glob"><code>fs.tree.glob</code></a>(p)
+the paths the pattern p names; <a
+href="#fs.tree.remove"><code>fs.tree.remove</code></a>(p) removes p and
+all below it; <a href="#fs.tree.copy"><code>fs.tree.copy</code></a>(a,
+b) copies the file or the tree a to b, a new path; <a
+href="#fs.tree.which"><code>fs.tree.which</code></a>(name, path) the
+executable that the search path path (PATH's form) finds for name.</p>
+<p><a id="fs.tree.copy"></a></p>
+<h3 id="fstreecopya-b-fstree"><code>fs.tree.copy(a, b)</code>
+(fs.tree)</h3>
+<p>copies the file a, or the folder a with all below it, to b, a path
+not</p>
+<p>there yet (cp -R a b, without the modes): True</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="fs.tree.glob"></a></p>
+<h3 id="fstreeglobp-fstree"><code>fs.tree.glob(p)</code> (fs.tree)</h3>
+<p>the paths the pattern p names, sorted: in each part between / a *
+any</p>
+<p>characters, ? one, […] one of a set, [!…] one not in it, and a part
+** any number of folders (none too), each path below there when it ends
+p; a name with a dot first only where the part has one (the shell's
+rule): fs.tree.glob("doc/fpov/*.tex")</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
+href="#fs.tree.tree_part_re"><code>fs.tree.tree_part_re</code></a>, <a
+href="#fs.tree.tree_shown"><code>fs.tree.tree_shown</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#match"><code>match</code></a>, <a
+href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>, <a
+href="#set"><code>set</code></a></p>
+<p><a id="fs.tree.remove"></a></p>
+<h3 id="fstreeremovep-fstree"><code>fs.tree.remove(p)</code>
+(fs.tree)</h3>
+<p>removes p and all below it, a link itself (rm -r p): True</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="fs.tree.walk"></a></p>
+<h3 id="fstreewalkd-fstree"><code>fs.tree.walk(d)</code> (fs.tree)</h3>
+<p>every path below the folder d, sorted (find d -mindepth 1, its order
+by</p>
+<p>bytes): fs.tree.walk("doc")</p>
+<p>Calls: <a
+href="#fs.tree.tree_below"><code>fs.tree.tree_below</code></a>, <a
+href="#sort"><code>sort</code></a></p>
+<p><a id="fs.tree.which"></a></p>
+<h3
+id="fstreewhichname-path-fstree"><code>fs.tree.which(name, path)</code>
+(fs.tree)</h3>
+<p>the first file in the folders of the search path path (PATH's</p>
+<p>form, split by ":", an empty one the folder the process works in)
+named name that may run, undef where none; a name with a / is itself:
+fs.tree.which("perl", env.get("PATH"))</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#fs.tree.tree_runs"><code>fs.tree.tree_runs</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="fs.write"></a></p>
 <h3 id="fswritepath-b-io"><code>fs.write(path, b)</code> (io)</h3>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
@@ -2032,6 +2121,31 @@ href="#if"><code>if</code></a></p>
 <h3 id="guarde-h-control"><code>guard(e, h)</code> (control)</h3>
 <p>the value of e, or, where e is an error (or another state), h applied
 to it: guard(1/x, e -&gt; 0)</p>
+<p><a id="hash"></a></p>
+<h3 id="hash-hash"><code>hash</code> (hash)</h3>
+<p>the hashes of a str or bytes (queue 328, batch 67), each the
+runtime's own behind a __CORE__</p>
+<p>function (ANP.2): use("hash"); hash.sha256_hex("abc"). <a
+href="#hash.sha256"><code>hash.sha256</code></a>(x) the SHA-256 of x,
+its 32 bytes; <a
+href="#hash.sha256_hex"><code>hash.sha256_hex</code></a>(x) the same as
+64 lower-case hex digits, as sha256sum writes it.</p>
+<p><a id="hash.sha256"></a></p>
+<h3 id="hashsha256x-hash"><code>hash.sha256(x)</code> (hash)</h3>
+<p>the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the
+bytes x, its 32</p>
+<p>bytes: #hash.sha256("abc") is 32</p>
+<p>Calls: <a
+href="#__CORE__.sha256"><code>__CORE__.sha256</code></a></p>
+<p><a id="hash.sha256_hex"></a></p>
+<h3 id="hashsha256_hexx-hash"><code>hash.sha256_hex(x)</code>
+(hash)</h3>
+<p>the SHA-256 of the str or bytes x as 64 lower-case hex digits, as
+sha256sum</p>
+<p>writes it: hash.sha256_hex("abc") starts "ba7816bf"</p>
+<p>Calls: <a href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>,
+<a href="#hash.hash_hex2"><code>hash.hash_hex2</code></a>, <a
+href="#uint"><code>uint</code></a></p>
 <p><a id="if"></a></p>
 <h3 id="ifc-a-b-control"><code>if(c, a, b)</code> (control)</h3>
 <p>a when the bool c is True, else b, only the arm taken evaluated;
@@ -4284,6 +4398,12 @@ href="#if"><code>if</code></a></p>
 else x</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.sha256"></a></p>
+<h3 id="__core__sha256x-core"><code>__CORE__.sha256(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes)
+or of the bytes x, its 32 bytes, the runtime's own (the module hash,
+use("hash"))</p>
 <p><a id="__CORE__.sint_max"></a></p>
 <h3
 id="__core__sint_maxv1-core"><code>__CORE__.sint_max(@v[1...])</code>
@@ -5126,5 +5246,52 @@ href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a href="#pack"><code>pack</code></a>,
 <a href="#str"><code>str</code></a>, <a
 href="#template"><code>template</code></a></p>
+<p><a id="fs.tree.tree_below"></a></p>
+<h3 id="fstreetree_belowd-fstree"><code>fs.tree.tree_below(d)</code>
+(fs.tree)</h3>
+<p>the paths below the folder d, a folder before what it holds</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="fs.tree.tree_join"></a></p>
+<h3 id="fstreetree_joind-x-fstree"><code>fs.tree.tree_join(d, x)</code>
+(fs.tree)</h3>
+<p>the path of x in the folder d; "" is the folder the process works
+in</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="fs.tree.tree_kind"></a></p>
+<h3 id="fstreetree_kindp-fstree"><code>fs.tree.tree_kind(p)</code>
+(fs.tree)</h3>
+<p>what p is, a link itself ("link"), not what it names</p>
+<p><a id="fs.tree.tree_part_re"></a></p>
+<h3
+id="fstreetree_part_repart-fstree"><code>fs.tree.tree_part_re(part)</code>
+(fs.tree)</h3>
+<p>the regex of one part of a pattern, a name of a folder: * any
+characters, ?</p>
+<p>one, […] one of a set ([!…] one not in it), the rest as written</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#regex"><code>regex</code></a></p>
+<p><a id="fs.tree.tree_runs"></a></p>
+<h3 id="fstreetree_runsp-fstree"><code>fs.tree.tree_runs(p)</code>
+(fs.tree)</h3>
+<p>whether p is a file someone may run (a bit x of its mode)</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#or"><code>or</code></a></p>
+<p><a id="fs.tree.tree_shown"></a></p>
+<h3 id="fstreetree_shownd-fstree"><code>fs.tree.tree_shown(d)</code>
+(fs.tree)</h3>
+<p>the paths below the folder d a ** names: none below a name with a dot
+first</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
+href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
+<p><a id="hash.hash_hex2"></a></p>
+<h3 id="hashhash_hex2n-hash"><code>hash.hash_hex2(n)</code> (hash)</h3>
+<p>the byte n (0 to 255) as two lower-case hex digits</p>
 </body>
 </html>
