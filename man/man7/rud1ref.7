@@ -151,7 +151,7 @@ The examples are checked.
 \f[CR].signals.usr1\f[R], \f[CR].signals.usr2\f[R],
 \f[CR].signals.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
 \f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
-\f[CR]signal\f[R], \f[CR]task\f[R]
+\f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R]
 .IP \(bu 2
 \f[B]text\f[R]: \f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
 \f[CR]str.chomp\f[R], \f[CR]str.contains\f[R],
@@ -319,7 +319,8 @@ same on every machine)
 .SS \f[CR]e._origin()\f[R] (states)
 where the state e arose, its place
 .SS \f[CR]._pipe()\f[R] (tasks)
-a new pipe for the ends of child\-processes, as ._pipe.new()
+a new pipe for the ends of child\-processes, as ._pipe.new(); bare,
+pipe(): cmd._run(out: pipe())
 .SS \f[CR]h._print(\(atv)\f[R] (io)
 the texts of v to the handle h, no newline; ._print(\&...)
 standard output\(aqs
@@ -339,7 +340,9 @@ a report v in the queue of the task\(aqs starter
 whether a report of a task this one started waits; ._reports.take() the
 oldest one
 .SS \f[CR]t._run()\f[R] (tasks)
-starts the task t (task([do: f]), task([system: \&...])); its value t
+starts the task t (task([do: f]), task([clone: \&...])); its value t; on
+a list of str, cmd._run(out: pipe(), err: out), starts the program cmd,
+a child\-process, and gives its handle
 .SS \f[CR]h._say(\(atv)\f[R] (io)
 the texts of v and a newline to the handle h; ._say(\&...)
 standard output\(aqs (inside DEBUG the debug handle\(aqs)
@@ -702,7 +705,8 @@ where a program binds its own; skipped, \f[CR]._say(1)\f[R] gives
 The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 \f[CR]stderr\f[R], are this module\(aqs too (queue 175, the user,
 2026\-12\-02), the core\(aqs \f[CR]._stdin\f[R], \f[CR]._stdout\f[R],
-\f[CR]._stderr\f[R].
+\f[CR]._stderr\f[R]; and \f[CR]pipe()\f[R] (AOD addition 4, queue 363),
+the core\(aqs \f[CR]._pipe()\f[R].
 .PP
 Skipped, \f[CR]say(1)\f[R] gives \(dqundeclared \(aqsay\(aq\(dq,
 \f[CR]stdout._say(1)\f[R] \(dqundeclared \(aqstdout\(aq\(dq;
@@ -728,6 +732,10 @@ does_chomp is set (ANS, batch 65)
 lines() \(-> ._stdin._lines() \-\- the items to the end, a list
 .IP \(bu 2
 stdout \(-> ._stdout \-\- the standard handles, as stdin, stderr
+.IP \(bu 2
+pipe() \(-> ._pipe() \-\- a fresh anonymous pipe at a
+child\-process\(aqs start, cmd._run(out: pipe()) (AOD addition 4, queue
+363); in a task\(aqs fd: list a two\-way one
 .SS \f[CR]bare_002\f[R] (bare_002)
 the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
 A105)
@@ -2065,6 +2073,9 @@ q14)
 ? parvector(3, (i) \-> i\(ha2)
 > [1,4,9]
 .EE
+.SS \f[CR]pipe()\f[R] (tasks)
+a fresh anonymous pipe at a child\-process\(aqs start, its starter\(aqs
+end the handle\(aqs: my(c= cmd._run(out: pipe())); c.out._read()
 .SS \f[CR]print(\(atv)\f[R] (io)
 print(\&...), standard output\(aqs print (A80.10)
 .PP
@@ -2527,8 +2538,9 @@ M._t() is M\(rs, as \f[CR]transpose\f[R] (A94.8)
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.transposed\f[R]
 .SS \f[CR]task(r)\f[R] (tasks)
 starts a task by the record r: [do: f] the code of a task of this
-process, [system: cmd] or [clone: \&...]
-a child\-process; t._await() waits for it
+process, [clone: \&...]
+a child\-process going on with this program; t._await() waits for it; a
+program starts by cmd._run(\&...)
 .SS \f[CR]template(s)\f[R] (data)
 the template of parts written in the str s, as the literal t{\&...}
 writes it: template(\(dqC*\(dq) is t{C*}
@@ -2763,11 +2775,12 @@ status or message, auto, moment, max]: a retry made due
 .PP
 Calls: \f[CR]__CORE__.task_after\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.child_await(hs, id)\f[R] (\f[B]CORE\f[R])
-t._await() of a clone: or system: task (decision 733): waits for its
-end, which is met here and does not enter the queue (QD); its dressed
-ending when one came (2026\-11\-25): the value, or the state with its
-origin in the child; else its exit value, any value (RN), or the error
-of an end by a signal or of a start that failed
+t._await() of a child\-process, cmd._run(\&...), or a clone: task
+(decision 733): waits for its end, which is met here and does not enter
+the queue (QD); its dressed ending when one came (2026\-11\-25): the
+value, or the state with its origin in the child; else its exit value,
+any value (RN), or the error of an end by a signal or of a start that
+failed
 .PP
 Calls: \f[CR]__CORE__.child_wait\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
@@ -2778,23 +2791,29 @@ before_stop observed (AK), a run\(aqs end to after_result or after_fail
 Calls: \f[CR]__CORE__.child_after\f[R], \f[CR]__CORE__.child_try\f[R],
 \f[CR]__CORE__.task_hook\f[R], \f[CR]field\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.child_handle(aw, hs, r)\f[R] (\f[B]CORE\f[R])
-the handle of a clone: or system: task (decision 733), one handle for
-the three modes: run() starts it once and gives the handle (with await:
-True its exit value), await() its exit value when it has ended (an error
-when a signal ended it or it could not be started), signal(n) sends the
-system\(aqs signal (decision 734), tid() its starter\(aqs ._tid with the
-pid of its run, alive() whether it runs
+the handle of a child\-process, cmd._run(\&...), or a clone: task
+(decision 733), one handle for a child\-process, a clone and a do: task:
+run() starts it once and gives the handle (with await: True its exit
+value), await() its exit value when it has ended (an error when a signal
+ended it or it could not be started), signal(n) sends the system\(aqs
+signal (decision 734), tid() its starter\(aqs ._tid with the pid of its
+run, alive() whether it runs.
+Its ends given by name (in:, out:, err:), the starter\(aqs end of each
+pipe() is the part of that name; given by place beyond descriptor 2 (fd:
+[...]), they are the part fd:, by number, null where no pipe was made,
+as a task\(aqs (AOD addition 4, queue 363)
 .PP
 Calls: \f[CR]__CORE__.child_await\f[R], \f[CR]__CORE__.child_try\f[R],
 \f[CR]__CORE__.child_wait\f[R], \f[CR]__CORE__.handle\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]__CORE__.task_fd\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.child_task(aw, h, code, r, rec)\f[R] (\f[B]CORE\f[R])
-a clone: or system: task defined (decisions 730 to 733): aw whether its
-run awaits, h its hooks (False for none), code the clone\(aqs code
-(False for a program), r what the host gives: its number r[0], its ends
-asked for as \(dqpipe\(dq (r[2] to r[4], 0 for none), rec the clone\(aqs
-task\-record (._task in the clone: its parts each a function of no
-parameter; False for a program); the handle
+a child\-process, cmd._run(\&...), or a clone: task defined (decisions
+730 to 733): aw whether its run awaits, h its hooks (False for none),
+code the clone\(aqs code (False for a program), r what the host gives:
+its number r[0], the starter\(aqs ends of its pipes by descriptor (r[2]
+on, 0 for none), rec the clone\(aqs task\-record (._task in the clone:
+its parts each a function of no parameter; False for a program); the
+handle
 .PP
 Calls: \f[CR]__CORE__.child_handle\f[R],
 \f[CR]__CORE__.hooks_check\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
@@ -2824,9 +2843,9 @@ Calls: \f[CR]__CORE__.child_wait\f[R], \f[CR]__CORE__.task_hook\f[R],
 \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.children_harvest()\f[R] (\f[B]CORE\f[R])
 before a look at the queue of reports (decision 735): each started
-clone: or system: task of the task that runs gets a poll, its hooks
-given what it saw; one that ended enters the queue, [tid:, at:, state:,
-value:]
+child\-process (cmd._run(\&...)) or clone: task of the task that runs
+gets a poll, its hooks given what it saw; one that ended enters the
+queue, [tid:, at:, state:, value:]
 .PP
 Calls: \f[CR]__CORE__.child_wait\f[R], \f[CR]for\f[R]
 .SS \f[CR]__CORE__.clone_run(f, t)\f[R] (\f[B]CORE\f[R])

@@ -96,6 +96,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
   e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`
+- `pipe()` (the core's `._pipe()`): a fresh anonymous pipe at a child-process's start, the starter's end in its handle (c.out)
+  (it starts a child-process: see the idioms)
 
 ### bare_002: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 
@@ -200,7 +202,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `#str(today()) == 10` is `True`
 - `unpack(x)` (the core's `._unpack(x)`): the value a template t{…} reads of bytes
   e.g. `unpack(t{n:$uint "," s:$uint}, b"12,34")` is `[n:12,b",",s:34]`
-- `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a child-process [system: [path, arg, …]]
+- `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
 - `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily (gp's apply; generation 68, ZN)
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
@@ -413,17 +415,30 @@ $ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.c
 15.5
 ```
 
-A child-process: its program by its full path, no shell; `out: "pipe"` to read its output,
-`._await()` its exit status (it needs `-w=1`; a dry run holds it and says what it assumed):
+A child-process: a list of str, the program by its full path (no shell, no search of PATH), started
+by `cmd._run(…)`; `out: pipe()` to read its output (`c.out`), `._await()` its exit status (it needs
+`-w=1`; a dry run holds it and says what it assumed); an end not mentioned is nothing:
 
 ```sh
-$ rud1 -w=1 -e 'my(c= task([system: ["/bin/echo", "hi"], out: "pipe"])._run()); write(c.stdout._read()); say(c._await());'
+$ rud1 -w=1 -e 'my(c= ["/bin/echo", "hi"]._run(out: pipe())); write(c.out._read()); say(c._await());'
 hi
 0
-$ rud1 -e 'say(task([system: ["/bin/echo", "hi"]])._run()._await());'
-didn't execute task([system: ["/bin/echo", "hi"]]) at 1:5 [dry_run.held]
-didn't execute await(task([system: ["/bin/echo", "hi"]])): gave status 0, no output at 1:5 [dry_run.held]
+$ rud1 -e 'say(["/bin/echo", "hi"]._run()._await());'
+didn't execute ["/bin/echo", "hi"]._run() at 1:5 [dry_run.held]
+didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:5 [dry_run.held]
 0
+```
+
+The ends `in:`, `out:`, `err:` take a handle (`stdout` passes the program's own on), `pipe()`, or the
+child's own end of the same call: `err: out` puts its errors on its output's pipe, in the order it
+wrote them (`fd: [...]` gives the ends by place, any descriptor). A make, `/bin/sh` standing in for
+`["/usr/bin/make", "-C", "src"]`:
+
+```sh
+$ rud1 -w=1 -e 'my(cmd= ["/bin/sh", "-c", "echo cc -c main.c; echo main.c:3: warning: x unused >&2; exit 2"], make= cmd._run(out: pipe(), err: out)); for(line <- make.out, printf("make: %s", line)); sayf("make ended with %d", make._await());'
+make: cc -c main.c
+make: main.c:3: warning: x unused
+make ended with 2
 ```
 
 Exit statuses: `exit(n)` ends the program with status n; an error that nothing guards is

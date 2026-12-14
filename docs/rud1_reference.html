@@ -524,6 +524,7 @@ href="#.ticker"><code>.ticker</code></a>, <a
 href="#.tid"><code>.tid</code></a>, <a
 href="#.timeout"><code>.timeout</code></a>, <a
 href="#.tries"><code>.tries</code></a>, <a
+href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
 href="#task"><code>task</code></a></li>
 <li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
@@ -821,7 +822,8 @@ same on every machine)</p>
 <p>where the state e arose, its place</p>
 <p><a id=".pipe"></a></p>
 <h3 id="_pipe-tasks"><code>._pipe()</code> (tasks)</h3>
-<p>a new pipe for the ends of child-processes, as ._pipe.new()</p>
+<p>a new pipe for the ends of child-processes, as ._pipe.new(); bare,
+pipe(): cmd._run(out: pipe())</p>
 <p><a id=".print"></a></p>
 <h3 id="h_printv-io"><code>h._print(@v)</code> (io)</h3>
 <p>the texts of v to the handle h, no newline; ._print(…) standard
@@ -846,7 +848,9 @@ the same stream with it, h unchanged</p>
 the oldest one</p>
 <p><a id=".run"></a></p>
 <h3 id="t_run-tasks"><code>t._run()</code> (tasks)</h3>
-<p>starts the task t (task([do: f]), task([system: …])); its value t</p>
+<p>starts the task t (task([do: f]), task([clone: …])); its value t; on
+a list of str, cmd._run(out: pipe(), err: out), starts the program cmd,
+a child-process, and gives its handle</p>
 <p><a id=".say"></a></p>
 <h3 id="h_sayv-io"><code>h._say(@v)</code> (io)</h3>
 <p>the texts of v and a newline to the handle h; ._say(…) standard
@@ -1255,7 +1259,8 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too (queue
 175, the user, 2026-12-02), the core's <code>._stdin</code>,
-<code>._stdout</code>, <code>._stderr</code>.</p>
+<code>._stdout</code>, <code>._stderr</code>; and <code>pipe()</code>
+(AOD addition 4, queue 363), the core's <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
 <code>stdout._say(1)</code> "undeclared 'stdout'";
 <code>._stdout._say(1)</code> names it for sure, and a program may still
@@ -1272,6 +1277,9 @@ bind one of the names itself:
 does_chomp is set (ANS, batch 65)</li>
 <li>lines() → ._stdin._lines() -- the items to the end, a list</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
+<li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
+start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
+fd: list a two-way one</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -2576,6 +2584,10 @@ href="#if"><code>if</code></a>, <a href="#sum"><code>sum</code></a></p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>parvector(3, (i) -&gt; i^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 </table></div>
+<p><a id="pipe"></a></p>
+<h3 id="pipe-tasks"><code>pipe()</code> (tasks)</h3>
+<p>a fresh anonymous pipe at a child-process's start, its starter's end
+the handle's: my(c= cmd._run(out: pipe())); c.out._read()</p>
 <p><a id="print"></a></p>
 <h3 id="printv-io"><code>print(@v)</code> (io)</h3>
 <p>print(…), standard output's print (A80.10)</p>
@@ -3165,8 +3177,8 @@ href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="task"></a></p>
 <h3 id="taskr-tasks"><code>task(r)</code> (tasks)</h3>
 <p>starts a task by the record r: [do: f] the code of a task of this
-process, [system: cmd] or [clone: …] a child-process; t._await() waits
-for it</p>
+process, [clone: …] a child-process going on with this program;
+t._await() waits for it; a program starts by cmd._run(…)</p>
 <p><a id="template"></a></p>
 <h3 id="templates-data"><code>template(s)</code> (data)</h3>
 <p>the template of parts written in the str s, as the literal t{…}
@@ -3492,11 +3504,12 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__child_awaiths-id-core"><code>__CORE__.child_await(hs, id)</code>
 (<strong>CORE</strong>)</h3>
-<p>t._await() of a clone: or system: task (decision 733): waits for its
-end, which is met here and does not enter the queue (QD); its dressed
-ending when one came (2026-11-25): the value, or the state with its
-origin in the child; else its exit value, any value (RN), or the error
-of an end by a signal or of a start that failed</p>
+<p>t._await() of a child-process, cmd._run(…), or a clone: task
+(decision 733): waits for its end, which is met here and does not enter
+the queue (QD); its dressed ending when one came (2026-11-25): the
+value, or the state with its origin in the child; else its exit value,
+any value (RN), or the error of an end by a signal or of a start that
+failed</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
@@ -3518,29 +3531,34 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__child_handleaw-hs-r-core"><code class="long">__CORE__.child_handle(aw, hs, r)</code>
 (<strong>CORE</strong>)</h3>
-<p>the handle of a clone: or system: task (decision 733), one handle for
-the three modes: run() starts it once and gives the handle (with await:
-True its exit value), await() its exit value when it has ended (an error
-when a signal ended it or it could not be started), signal(n) sends the
-system's signal (decision 734), tid() its starter's ._tid with the pid
-of its run, alive() whether it runs</p>
+<p>the handle of a child-process, cmd._run(…), or a clone: task
+(decision 733), one handle for a child-process, a clone and a do: task:
+run() starts it once and gives the handle (with await: True its exit
+value), await() its exit value when it has ended (an error when a signal
+ended it or it could not be started), signal(n) sends the system's
+signal (decision 734), tid() its starter's ._tid with the pid of its
+run, alive() whether it runs. Its ends given by name (in:, out:, err:),
+the starter's end of each pipe() is the part of that name; given by
+place beyond descriptor 2 (fd: [...]), they are the part fd:, by number,
+null where no pipe was made, as a task's (AOD addition 4, queue 363)</p>
 <p>Calls: <a
 href="#__CORE__.child_await"><code>__CORE__.child_await</code></a>, <a
 href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
+href="#__CORE__.task_fd"><code>__CORE__.task_fd</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.child_task"></a></p>
 <h3
 id="__core__child_taskaw-h-code-r-rec-core"><code class="long">__CORE__.child_task(aw, h, code, r, rec)</code>
 (<strong>CORE</strong>)</h3>
-<p>a clone: or system: task defined (decisions 730 to 733): aw whether
-its run awaits, h its hooks (False for none), code the clone's code
-(False for a program), r what the host gives: its number r[0], its ends
-asked for as "pipe" (r[2] to r[4], 0 for none), rec the clone's
-task-record (._task in the clone: its parts each a function of no
-parameter; False for a program); the handle</p>
+<p>a child-process, cmd._run(…), or a clone: task defined (decisions 730
+to 733): aw whether its run awaits, h its hooks (False for none), code
+the clone's code (False for a program), r what the host gives: its
+number r[0], the starter's ends of its pipes by descriptor (r[2] on, 0
+for none), rec the clone's task-record (._task in the clone: its parts
+each a function of no parameter; False for a program); the handle</p>
 <p>Calls: <a
 href="#__CORE__.child_handle"><code>__CORE__.child_handle</code></a>, <a
 href="#__CORE__.hooks_check"><code>__CORE__.hooks_check</code></a>, <a
@@ -3592,9 +3610,9 @@ href="#is_defined"><code>is_defined</code></a></p>
 id="__core__children_harvest-core"><code>__CORE__.children_harvest()</code>
 (<strong>CORE</strong>)</h3>
 <p>before a look at the queue of reports (decision 735): each started
-clone: or system: task of the task that runs gets a poll, its hooks
-given what it saw; one that ended enters the queue, [tid:, at:, state:,
-value:]</p>
+child-process (cmd._run(…)) or clone: task of the task that runs gets a
+poll, its hooks given what it saw; one that ended enters the queue,
+[tid:, at:, state:, value:]</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#for"><code>for</code></a></p>

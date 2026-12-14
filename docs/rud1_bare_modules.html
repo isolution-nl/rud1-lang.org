@@ -335,14 +335,15 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too (queue
 175, the user, 2026-12-02), the core's <code>._stdin</code>,
-<code>._stdout</code>, <code>._stderr</code>.</p>
+<code>._stdout</code>, <code>._stderr</code>; and <code>pipe()</code>
+(AOD addition 4, queue 363), the core's <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
 <code>stdout._say(1)</code> "undeclared 'stdout'";
 <code>._stdout._say(1)</code> names it for sure, and a program may still
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:23.6%"><col style="width:76.4%"></colgroup>
+<colgroup><col style="width:19.0%"><col style="width:81.0%"></colgroup>
 
 <thead>
 <tr>
@@ -387,6 +388,12 @@ does_chomp is set (ANS, batch 65))</td>
 <tr>
 <td><code>stdout</code></td>
 <td><code>._stdout</code> (the standard handles, as stdin, stderr)</td>
+</tr>
+<tr>
+<td><code>pipe()</code></td>
+<td><code>._pipe()</code> (a fresh anonymous pipe at a child-process's
+start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
+fd: list a two-way one)</td>
 </tr>
 </tbody>
 </table></div>

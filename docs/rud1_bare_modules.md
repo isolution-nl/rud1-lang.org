@@ -35,7 +35,7 @@ The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
-The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
 
 Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
@@ -50,6 +50,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `line()` | `._stdin._line()` (one item, its separator kept unless does_chomp is set (ANS, batch 65)) |
 | `lines()` | `._stdin._lines()` (the items to the end, a list) |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
+| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one) |
 
 ## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 

@@ -29,7 +29,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`signal`](#signal), [`task`](#task)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task)
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NF1C`](#str.to_NF1C), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.read`](#bool.read), [`bool.write`](#bool.write), [`bytes`](#bytes), [`bytes.from_sint`](#bytes.from_sint), [`decimal`](#decimal), [`decimal.read`](#decimal.read), [`f64`](#f64), [`int`](#int), [`int.read`](#int.read), [`int.write`](#int.write), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.read`](#nat.read), [`nat.write`](#nat.write), [`num`](#num), [`num.read`](#num.read), [`rat`](#rat), [`rat.read`](#rat.read), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.read`](#sint.read), [`sint.write`](#sint.write), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.read`](#srat.read), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.read`](#uint.read), [`uint.write`](#uint.write), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.read`](#urat.read), [`urat.write`](#urat.write), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
@@ -233,7 +233,7 @@ where the state e arose, its place
 <a id=".pipe"></a>
 ### `._pipe()` (tasks)
 
-a new pipe for the ends of child-processes, as .\_pipe.new()
+a new pipe for the ends of child-processes, as .\_pipe.new(); bare, pipe(): cmd.\_run(out: pipe())
 
 <a id=".print"></a>
 ### `h._print(@v)` (io)
@@ -263,7 +263,7 @@ whether a report of a task this one started waits; .\_reports.take() the oldest 
 <a id=".run"></a>
 ### `t._run()` (tasks)
 
-starts the task t (task(\[do: f\]), task(\[system: …\])); its value t
+starts the task t (task(\[do: f\]), task(\[clone: …\])); its value t; on a list of str, cmd.\_run(out: pipe(), err: out), starts the program cmd, a child-process, and gives its handle
 
 <a id=".say"></a>
 ### `h._say(@v)` (io)
@@ -683,7 +683,7 @@ The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
-The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
 
 Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
@@ -696,6 +696,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 - line() → .\_stdin.\_line() -- one item, its separator kept unless does\_chomp is set (ANS, batch 65)
 - lines() → .\_stdin.\_lines() -- the items to the end, a list
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
+- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one
 
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
@@ -2116,6 +2117,11 @@ Calls: [`apply`](#apply), [`if`](#if), [`sum`](#sum)
 > [1,4,9]
 ```
 
+<a id="pipe"></a>
+### `pipe()` (tasks)
+
+a fresh anonymous pipe at a child-process's start, its starter's end the handle's: my(c= cmd.\_run(out: pipe())); c.out.\_read()
+
 <a id="print"></a>
 ### `print(@v)` (io)
 
@@ -2836,7 +2842,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.tran
 <a id="task"></a>
 ### `task(r)` (tasks)
 
-starts a task by the record r: \[do: f\] the code of a task of this process, \[system: cmd\] or \[clone: …\] a child-process; t.\_await() waits for it
+starts a task by the record r: \[do: f\] the code of a task of this process, \[clone: …\] a child-process going on with this program; t.\_await() waits for it; a program starts by cmd.\_run(…)
 
 <a id="template"></a>
 ### `template(s)` (data)
@@ -3248,7 +3254,7 @@ Calls: [`__CORE__.task_after`](#__CORE__.task_after), [`if`](#if)
 <a id="__CORE__.child_await"></a>
 ### `__CORE__.child_await(hs, id)` (__CORE__)
 
-t.\_await() of a clone: or system: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
+t.\_await() of a child-process, cmd.\_run(…), or a clone: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3262,14 +3268,14 @@ Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#
 <a id="__CORE__.child_handle"></a>
 ### `__CORE__.child_handle(aw, hs, r)` (__CORE__)
 
-the handle of a clone: or system: task (decision 733), one handle for the three modes: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .\_tid with the pid of its run, alive() whether it runs
+the handle of a child-process, cmd.\_run(…), or a clone: task (decision 733), one handle for a child-process, a clone and a do: task: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .\_tid with the pid of its run, alive() whether it runs. Its ends given by name (in:, out:, err:), the starter's end of each pipe() is the part of that name; given by place beyond descriptor 2 (fd: \[...\]), they are the part fd:, by number, null where no pipe was made, as a task's (AOD addition 4, queue 363)
 
-Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_task"></a>
 ### `__CORE__.child_task(aw, h, code, r, rec)` (__CORE__)
 
-a clone: or system: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], its ends asked for as "pipe" (r\[2\] to r\[4\], 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
+a child-process, cmd.\_run(…), or a clone: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], the starter's ends of its pipes by descriptor (r\[2\] on, 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
 
 Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3297,7 +3303,7 @@ Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__
 <a id="__CORE__.children_harvest"></a>
 ### `__CORE__.children_harvest()` (__CORE__)
 
-before a look at the queue of reports (decision 735): each started clone: or system: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
+before a look at the queue of reports (decision 735): each started child-process (cmd.\_run(…)) or clone: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`for`](#for)
 

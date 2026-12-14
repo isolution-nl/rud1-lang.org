@@ -164,7 +164,8 @@ where a program binds its own; skipped, \f[CR]._say(1)\f[R] gives
 The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 \f[CR]stderr\f[R], are this module\(aqs too (queue 175, the user,
 2026\-12\-02), the core\(aqs \f[CR]._stdin\f[R], \f[CR]._stdout\f[R],
-\f[CR]._stderr\f[R].
+\f[CR]._stderr\f[R]; and \f[CR]pipe()\f[R] (AOD addition 4, queue 363),
+the core\(aqs \f[CR]._pipe()\f[R].
 .PP
 Skipped, \f[CR]say(1)\f[R] gives \(dqundeclared \(aqsay\(aq\(dq,
 \f[CR]stdout._say(1)\f[R] \(dqundeclared \(aqstdout\(aq\(dq;
@@ -226,6 +227,13 @@ T{
 \f[CR]stdout\f[R]
 T}@T{
 \f[CR]._stdout\f[R] (the standard handles, as stdin, stderr)
+T}
+T{
+\f[CR]pipe()\f[R]
+T}@T{
+\f[CR]._pipe()\f[R] (a fresh anonymous pipe at a child\-process\(aqs
+start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task\(aqs
+fd: list a two\-way one)
 T}
 .TE
 .SH \f[CR]bare_002\f[R]: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
