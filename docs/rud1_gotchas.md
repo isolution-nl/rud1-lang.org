@@ -44,6 +44,25 @@ backslash form exists only inside a quote or a set.
 | `\A \z \Z \G`, look-behind, `x*?` | none | |
 | `/x` | always | white space and `#` comments are free outside quotes |
 
+## From Perl's regex to `re"…"`
+
+A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and matches as
+`==` does, in NFC. X: it matches; Perl 5.44.0 under `use v5.36`, run (queue 361, batch 69).
+
+| Pattern | Subject | Perl | rud1 | Mind |
+|---|---|---|---|---|
+| `^.$` | `"e\u{301}"` (é) | | X | clusters, never code points: `.` takes é whole (Perl's `\X`) |
+| `\w` | `"é"` | X | | `\w`, `\d`, a set take a cluster only when it is one ASCII character |
+| `\d` | `"\u{663}"` | X | | |
+| `[a-z]` | `"e\u{301}"` | X | | Perl takes the `e` alone |
+| `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | | a keycap is no digit |
+| `\w+` | `"cafe\u{301}s"` | X | X | Perl all 6 code points; rud1 `"caf"` |
+| `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
+| `é` | `"e\u{301}"` | | X | NFC, as `==` |
+| `A` | `"\u{FF21}"` | | | no compatibility: `str.to_NFKC(s)` first |
+| `2` | `"²"` | | | the same |
+| `Á` | `"\u{FF21}\u{301}"` | | | `str.to_NF1C(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
+
 ## Templates: reading
 
 1.  **Two variants of a `|` can read the same bytes.** With `&hex ::= %[0-9A-Fa-f]+ ;` and

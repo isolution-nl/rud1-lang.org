@@ -298,7 +298,9 @@ href="#.separator"><code>.separator</code></a>, <a
 href="#.write"><code>.write</code></a>, <a
 href="#fs"><code>fs</code></a>, <a
 href="#fs.can_read"><code>fs.can_read</code></a>, <a
+href="#fs.can_run"><code>fs.can_run</code></a>, <a
 href="#fs.can_write"><code>fs.can_write</code></a>, <a
+href="#fs.chmod"><code>fs.chmod</code></a>, <a
 href="#fs.cwd"><code>fs.cwd</code></a>, <a
 href="#fs.exists"><code>fs.exists</code></a>, <a
 href="#fs.list"><code>fs.list</code></a>, <a
@@ -547,6 +549,7 @@ href="#str.length_codepoints"><code>str.length_codepoints</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
 href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
+href="#str.to_NF1C"><code>str.to_NF1C</code></a>, <a
 href="#str.to_NFC"><code>str.to_NFC</code></a>, <a
 href="#str.to_NFD"><code>str.to_NFD</code></a>, <a
 href="#str.to_NFKC"><code>str.to_NFKC</code></a>, <a
@@ -1997,9 +2000,16 @@ fs.stat, fs.exists, …</p>
 <p><a id="fs.can_read"></a></p>
 <h3 id="fscan_readpath-io"><code>fs.can_read(path)</code> (io)</h3>
 <p>whether this process may read path, access(2)</p>
+<p><a id="fs.can_run"></a></p>
+<h3 id="fscan_runpath-io"><code>fs.can_run(path)</code> (io)</h3>
+<p>whether this process may run path (a folder: enter it), access(2)</p>
 <p><a id="fs.can_write"></a></p>
 <h3 id="fscan_writepath-io"><code>fs.can_write(path)</code> (io)</h3>
 <p>whether this process may write path, access(2)</p>
+<p><a id="fs.chmod"></a></p>
+<h3 id="fschmodpath-mode-io"><code>fs.chmod(path, mode)</code> (io)</h3>
+<p>sets the permission bits of path to mode (0 .. \o{7777}),
+chmod(2)</p>
 <p><a id="fs.cwd"></a></p>
 <h3 id="fscwd-io"><code>fs.cwd()</code> (io)</h3>
 <p>the path of the folder the process works in</p>
@@ -2043,15 +2053,18 @@ the folder d; <a href="#fs.tree.glob"><code>fs.tree.glob</code></a>(p)
 the paths the pattern p names; <a
 href="#fs.tree.remove"><code>fs.tree.remove</code></a>(p) removes p and
 all below it; <a href="#fs.tree.copy"><code>fs.tree.copy</code></a>(a,
-b) copies the file or the tree a to b, a new path; <a
+b) copies the file or the tree a to b, a new path, the modes kept; <a
 href="#fs.tree.which"><code>fs.tree.which</code></a>(name, path) the
-executable that the search path path (PATH's form) finds for name.</p>
+file this process may run that the search path path (PATH's form) finds
+for name.</p>
 <p><a id="fs.tree.copy"></a></p>
 <h3 id="fstreecopya-b-fstree"><code>fs.tree.copy(a, b)</code>
 (fs.tree)</h3>
 <p>copies the file a, or the folder a with all below it, to b, a path
 not</p>
-<p>there yet (cp -R a b, without the modes): True</p>
+<p>there yet, each with its mode (cp -Rp a b, the times not kept; a
+folder's mode set after what it holds is copied, so a folder without w
+copies too): True</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
 href="#if"><code>if</code></a></p>
@@ -2096,8 +2109,8 @@ id="fstreewhichname-path-fstree"><code>fs.tree.which(name, path)</code>
 (fs.tree)</h3>
 <p>the first file in the folders of the search path path (PATH's</p>
 <p>form, split by ":", an empty one the folder the process works in)
-named name that may run, undef where none; a name with a / is itself:
-fs.tree.which("perl", env.get("PATH"))</p>
+named name that this process may run, undef where none; a name with a /
+is itself: fs.tree.which("perl", env.get("PATH"))</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
@@ -3026,6 +3039,10 @@ common helper.")</p>
 <h3 id="strsubstrs-i-n1-text"><code>str.substr(s, i, @n[...1])</code>
 (text)</h3>
 <p>Perl's rules: i &lt; 0 from the end; n clamped</p>
+<p><a id="str.to_NF1C"></a></p>
+<h3 id="strto_nf1cs-text"><code>str.to_NF1C(s)</code> (text)</h3>
+<p>s in NF1C: each cluster in NFKC where that is shorter in code points
+and one cluster, else in NFC</p>
 <p><a id="str.to_NFC"></a></p>
 <h3 id="strto_nfcs-text"><code>str.to_NFC(s)</code> (text)</h3>
 <p>s in Unicode normalization form C, composed</p>
@@ -5278,9 +5295,10 @@ href="#regex"><code>regex</code></a></p>
 <p><a id="fs.tree.tree_runs"></a></p>
 <h3 id="fstreetree_runsp-fstree"><code>fs.tree.tree_runs(p)</code>
 (fs.tree)</h3>
-<p>whether p is a file someone may run (a bit x of its mode)</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#or"><code>or</code></a></p>
+<p>whether p is a file this process may run (access(2) with X_OK: its
+owner,</p>
+<p>its group and the rest as the system reads them)</p>
+<p>Calls: <a href="#and"><code>and</code></a></p>
 <p><a id="fs.tree.tree_shown"></a></p>
 <h3 id="fstreetree_shownd-fstree"><code>fs.tree.tree_shown(d)</code>
 (fs.tree)</h3>

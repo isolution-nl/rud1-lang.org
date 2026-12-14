@@ -21,7 +21,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_write`](#fs.can_write), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -30,7 +30,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`signal`](#signal), [`task`](#task)
-- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
+- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.from_codepoints`](#str.from_codepoints), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_NF1C`](#str.to_NF1C), [`str.to_NFC`](#str.to_NFC), [`str.to_NFD`](#str.to_NFD), [`str.to_NFKC`](#str.to_NFKC), [`str.to_NFKD`](#str.to_NFKD), [`str.to_casefold`](#str.to_casefold), [`str.to_characters`](#str.to_characters), [`str.to_cluster_codepoints`](#str.to_cluster_codepoints), [`str.to_codepoints`](#str.to_codepoints), [`str.to_graphemes`](#str.to_graphemes), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.read`](#bool.read), [`bool.write`](#bool.write), [`bytes`](#bytes), [`bytes.from_sint`](#bytes.from_sint), [`decimal`](#decimal), [`decimal.read`](#decimal.read), [`f64`](#f64), [`int`](#int), [`int.read`](#int.read), [`int.write`](#int.write), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.read`](#nat.read), [`nat.write`](#nat.write), [`num`](#num), [`num.read`](#num.read), [`rat`](#rat), [`rat.read`](#rat.read), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.read`](#sint.read), [`sint.write`](#sint.write), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.read`](#srat.read), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.read`](#uint.read), [`uint.write`](#uint.write), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.read`](#urat.read), [`urat.write`](#urat.write), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
@@ -1467,10 +1467,20 @@ the name space of the file system: fs.read, fs.write, fs.list, fs.stat, fs.exist
 
 whether this process may read path, access(2)
 
+<a id="fs.can_run"></a>
+### `fs.can_run(path)` (io)
+
+whether this process may run path (a folder: enter it), access(2)
+
 <a id="fs.can_write"></a>
 ### `fs.can_write(path)` (io)
 
 whether this process may write path, access(2)
+
+<a id="fs.chmod"></a>
+### `fs.chmod(path, mode)` (io)
+
+sets the permission bits of path to mode (0 .. \\o{7777}), chmod(2)
 
 <a id="fs.cwd"></a>
 ### `fs.cwd()` (io)
@@ -1522,14 +1532,14 @@ makes a new folder under the system's temporary folder (TMPDIR, else /tmp), its 
 
 folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67). The bare
 
-use("fs.tree", grant: \["fs"\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path; [`fs.tree.which`](#fs.tree.which)(name, path) the executable that the search path path (PATH's form) finds for name.
+use("fs.tree", grant: \["fs"\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
 
 <a id="fs.tree.copy"></a>
 ### `fs.tree.copy(a, b)` (fs.tree)
 
 copies the file a, or the folder a with all below it, to b, a path not
 
-there yet (cp -R a b, without the modes): True
+there yet, each with its mode (cp -Rp a b, the times not kept; a folder's mode set after what it holds is copied, so a folder without w copies too): True
 
 Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`if`](#if)
 
@@ -1563,7 +1573,7 @@ Calls: [`fs.tree.tree_below`](#fs.tree.tree_below), [`sort`](#sort)
 
 the first file in the folders of the search path path (PATH's
 
-form, split by ":", an empty one the folder the process works in) named name that may run, undef where none; a name with a / is itself: fs.tree.which("perl", env.get("PATH"))
+form, split by ":", an empty one the folder the process works in) named name that this process may run, undef where none; a name with a / is itself: fs.tree.which("perl", env.get("PATH"))
 
 Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_runs`](#fs.tree.tree_runs), [`if`](#if)
 
@@ -2675,6 +2685,11 @@ the parts of s between White\_Space characters (a line end one of them), none em
 ### `str.substr(s, i, @n[...1])` (text)
 
 Perl's rules: i \< 0 from the end; n clamped
+
+<a id="str.to_NF1C"></a>
+### `str.to_NF1C(s)` (text)
+
+s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
 
 <a id="str.to_NFC"></a>
 ### `str.to_NFC(s)` (text)
@@ -4594,9 +4609,11 @@ Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`if`](#if), [`regex`](#
 <a id="fs.tree.tree_runs"></a>
 ### `fs.tree.tree_runs(p)` (fs.tree)
 
-whether p is a file someone may run (a bit x of its mode)
+whether p is a file this process may run (access(2) with X\_OK: its owner,
 
-Calls: [`and`](#and), [`or`](#or)
+its group and the rest as the system reads them)
+
+Calls: [`and`](#and)
 
 <a id="fs.tree.tree_shown"></a>
 ### `fs.tree.tree_shown(d)` (fs.tree)

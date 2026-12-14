@@ -336,6 +336,106 @@ backslash form exists only inside a quote or a set.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="from-perls-regex-to-re">From Perl's regex to <code>re"…"</code></h2>
+<p>A <code>str</code> is clusters (spec §5): <code>re"…"</code> reads clusters, never code points, and matches as
+<code>==</code> does, in NFC. X: it matches; Perl 5.44.0 under <code>use v5.36</code>, run (queue 361, batch 69).</p>
+<table style="width:12%;">
+<colgroup>
+<col />
+<col />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Pattern</th>
+<th style="text-align: left;">Subject</th>
+<th style="text-align: left;">Perl</th>
+<th style="text-align: left;">rud1<span class="mark-rud1" aria-hidden="true"></span></th>
+<th style="text-align: left;">Mind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>^.$</code></td>
+<td style="text-align: left;"><code>"e\u{301}"</code> (é)</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">clusters, never code points: <code>.</code> takes é whole (Perl's <code>\X</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\w</code></td>
+<td style="text-align: left;"><code>"é"</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>\w</code>, <code>\d</code>, a set take a cluster only when it is one ASCII character</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\d</code></td>
+<td style="text-align: left;"><code>"\u{663}"</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[a-z]</code></td>
+<td style="text-align: left;"><code>"e\u{301}"</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Perl takes the <code>e</code> alone</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\d</code></td>
+<td style="text-align: left;"><code>"3\u{FE0F}\u{20E3}"</code> (keycap 3)</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">a keycap is no digit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\w+</code></td>
+<td style="text-align: left;"><code>"cafe\u{301}s"</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">Perl all 6 code points; rud1 <code>"caf"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>\p{L}+</code></td>
+<td style="text-align: left;">the same</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">Perl <code>"cafe"</code>; rud1 <code>"cafés"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>é</code></td>
+<td style="text-align: left;"><code>"e\u{301}"</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">NFC, as <code>==</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>A</code></td>
+<td style="text-align: left;"><code>"\u{FF21}"</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">no compatibility: <code>str.to_NFKC(s)</code> first</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>2</code></td>
+<td style="text-align: left;"><code>"²"</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">the same</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Á</code></td>
+<td style="text-align: left;"><code>"\u{FF21}\u{301}"</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><code>str.to_NF1C(s)</code> first (<code>"Á"</code>), which keeps <code>"\u{FF21}"</code> and <code>"²"</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="templates-reading">Templates: reading</h2>
 <ol>
 <li><strong>Two variants of a <code>|</code> can read the same bytes.</strong> With <code>&amp;hex ::= %[0-9A-Fa-f]+ ;</code> and
