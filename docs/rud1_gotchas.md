@@ -52,16 +52,43 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | Pattern | Subject | Perl | rud1 | Mind |
 |---|---|---|---|---|
 | `^.$` | `"e\u{301}"` (é) | | X | clusters, never code points: `.` takes é whole (Perl's `\X`) |
-| `\w` | `"é"` | X | | `\w`, `\d`, a set take a cluster only when it is one ASCII character |
-| `\d` | `"\u{663}"` | X | | |
-| `[a-z]` | `"e\u{301}"` | X | | Perl takes the `e` alone |
-| `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | | a keycap is no digit |
-| `\w+` | `"cafe\u{301}s"` | X | X | Perl all 6 code points; rud1 `"caf"` |
+| `\w` | `"é"` | X | X | `\d`, `\w`, `\s`, `\h`, `\v` and a set take a cluster by its base character, its first code point in NFC, any script (queue 370) |
+| `\d` | `"\u{663}"` | X | X | a decimal digit of any script (Nd) |
+| `[a-z]` | `"e\u{301}"` | X | | Perl takes the `e` alone; the cluster in NFC is `"é"`, its base U+E9 |
+| `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | X | by its base `3`; the whole keycap is the match |
+| `[[:digit:]]` | the same | X | | a POSIX class takes exactly one ASCII character |
+| `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `bytes` the classes are ASCII only |
+| `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
 | `é` | `"e\u{301}"` | | X | NFC, as `==` |
-| `A` | `"\u{FF21}"` | | | no compatibility: `str.to_NFKC(s)` first |
+| `A` | `"\u{FF21}"` | | | no compatibility: `str.NFKC_r_w(s)` first |
 | `2` | `"²"` | | | the same |
-| `Á` | `"\u{FF21}\u{301}"` | | | `str.to_NF1C(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
+| `Á` | `"\u{FF21}\u{301}"` | | | `str.NF1C_r_w(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
+
+The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, UCD 18.0.0):
+
+| Class | Code points |
+|---|---|
+| `\d` | 700+ (decimal digits, Nd) |
+| `[0-9]`, `[[:digit:]]` | 10 |
+| `\s` | 20+ (White_Space) |
+| `\h` | 10+ |
+| `\v` | 7 |
+| `\w` | 100k+ (letters, decimal digits, `_`) |
+| `[[:alpha:]]` | 52 (0x41..0x5a, 0x61..0x7a) |
+| `[[:alnum:]]` | 62 (0x30..0x39, 0x41..0x5a, 0x61..0x7a) |
+| `[[:ascii:]]` | 128 (0x00..0x7f) |
+| `[[:blank:]]` | 2 (0x09, 0x20) |
+| `[[:cntrl:]]` | 33 (0x00..0x1f, 0x7f) |
+| `[[:digit:]]` | 10 (0x30..0x39) |
+| `[[:graph:]]` | 94 (0x21..0x7e) |
+| `[[:lower:]]` | 26 (0x61..0x7a) |
+| `[[:print:]]` | 95 (0x20..0x7e) |
+| `[[:punct:]]` | 32 (0x21..0x2f, 0x3a..0x40, 0x5b..0x60, 0x7b..0x7e) |
+| `[[:space:]]` | 6 (0x09..0x0d, 0x20) |
+| `[[:upper:]]` | 26 (0x41..0x5a) |
+| `[[:word:]]` | 63 (0x30..0x39, 0x41..0x5a, 0x5f, 0x61..0x7a) |
+| `[[:xdigit:]]` | 22 (0x30..0x39, 0x41..0x46, 0x61..0x66) |
 
 ## Templates: reading
 
@@ -186,7 +213,7 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 31. **`0177` is an error, octal is `\o{177}`.** Perl reads `0177` as 127 in source and as 177
     from a string, gp as 177 (run). `0177` is
     `1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})`, and
-    `0_177` is an error too, also in `uint.read("0_177")` and a template's `$uint`. A number in a base
+    `0_177` is an error too, also in `uint.str_r_w("0_177")` and a template's `$uint`. A number in a base
     is spelled as a byte's escape: `\o{177}` is 127, so are `\x{7F}` and `\b{111_1111}`; one `_` between two
     digits is ignored (`1_000`), `1__2` and `1_` are errors.
 
@@ -414,9 +441,9 @@ manual's.
 ## The language: order, captures and conditions
 
 69. **A str that holds a number is no number.** An order is of comparable items, and an operator never
-    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num.read(s) < 9`, and `sort`, `min`, `max`, `cmp` and
-    `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num.read(s) < 9` is `True`.
-    A line read from input ends in its line end, which is no part of a number: `num.read(stdin._line()._chomp())`.
+    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num.str_r_w(s) < 9`, and `sort`, `min`, `max`, `cmp` and
+    `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num.str_r_w(s) < 9` is `True`.
+    A line read from input ends in its line end, which is no part of a number: `num.str_r_w(stdin._line()._chomp())`.
 70. **A function reads no `mut` around it.** It would hold the value the name has where the function
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `until`, `for`, `._defer`, a comprehension) runs

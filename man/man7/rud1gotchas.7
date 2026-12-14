@@ -246,9 +246,11 @@ T}@T{
 T}@T{
 X
 T}@T{
+X
 T}@T{
-\f[CR]\(rsw\f[R], \f[CR]\(rsd\f[R], a set take a cluster only when it is
-one ASCII character
+\f[CR]\(rsd\f[R], \f[CR]\(rsw\f[R], \f[CR]\(rss\f[R], \f[CR]\(rsh\f[R],
+\f[CR]\(rsv\f[R] and a set take a cluster by its base character, its
+first code point in NFC, any script (queue 370)
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -257,7 +259,9 @@ T}@T{
 T}@T{
 X
 T}@T{
+X
 T}@T{
+a decimal digit of any script (Nd)
 T}
 T{
 \f[CR][a\-z]\f[R]
@@ -267,7 +271,8 @@ T}@T{
 X
 T}@T{
 T}@T{
-Perl takes the \f[CR]e\f[R] alone
+Perl takes the \f[CR]e\f[R] alone; the cluster in NFC is
+\f[CR]\(dq\('e\(dq\f[R], its base U+E9
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -276,8 +281,31 @@ T}@T{
 T}@T{
 X
 T}@T{
+X
 T}@T{
-a keycap is no digit
+by its base \f[CR]3\f[R]; the whole keycap is the match
+T}
+T{
+\f[CR][[:digit:]]\f[R]
+T}@T{
+the same
+T}@T{
+X
+T}@T{
+T}@T{
+a POSIX class takes exactly one ASCII character
+T}
+T{
+\f[CR]\(rsh\f[R]
+T}@T{
+\f[CR]\(dq\(rsu{A0}\(dq\f[R]
+T}@T{
+X
+T}@T{
+X
+T}@T{
+\f[CR]\(rsh\f[R] and \f[CR]\(rsv\f[R] are classes, White_Space\(aqs two
+parts; on \f[CR]bytes\f[R] the classes are ASCII only
 T}
 T{
 \f[CR]\(rsw+\f[R]
@@ -288,7 +316,7 @@ X
 T}@T{
 X
 T}@T{
-Perl all 6 code points; rud1 \f[CR]\(dqcaf\(dq\f[R]
+the whole word: Perl its 6 code points, rud1 its 5 clusters
 T}
 T{
 \f[CR]\(rsp{L}+\f[R]
@@ -318,7 +346,7 @@ T}@T{
 T}@T{
 T}@T{
 T}@T{
-no compatibility: \f[CR]str.to_NFKC(s)\f[R] first
+no compatibility: \f[CR]str.NFKC_r_w(s)\f[R] first
 T}
 T{
 \f[CR]2\f[R]
@@ -336,8 +364,122 @@ T}@T{
 T}@T{
 T}@T{
 T}@T{
-\f[CR]str.to_NF1C(s)\f[R] first (\f[CR]\(dq\('A\(dq\f[R]), which keeps
+\f[CR]str.NF1C_r_w(s)\f[R] first (\f[CR]\(dq\('A\(dq\f[R]), which keeps
 \f[CR]\(dq\(rsu{FF21}\(dq\f[R] and \f[CR]\(dq\(S2\(dq\f[R]
+T}
+.TE
+.PP
+The code points each class takes on a \f[CR]str\f[R]
+(\f[CR]scripts/check_regex_classes.sh\f[R], UCD 18.0.0):
+.PP
+.TS
+tab(@);
+l l.
+T{
+Class
+T}@T{
+Code points
+T}
+_
+T{
+\f[CR]\(rsd\f[R]
+T}@T{
+700+ (decimal digits, Nd)
+T}
+T{
+\f[CR][0\-9]\f[R], \f[CR][[:digit:]]\f[R]
+T}@T{
+10
+T}
+T{
+\f[CR]\(rss\f[R]
+T}@T{
+20+ (White_Space)
+T}
+T{
+\f[CR]\(rsh\f[R]
+T}@T{
+10+
+T}
+T{
+\f[CR]\(rsv\f[R]
+T}@T{
+7
+T}
+T{
+\f[CR]\(rsw\f[R]
+T}@T{
+100k+ (letters, decimal digits, \f[CR]_\f[R])
+T}
+T{
+\f[CR][[:alpha:]]\f[R]
+T}@T{
+52 (0x41..0x5a, 0x61..0x7a)
+T}
+T{
+\f[CR][[:alnum:]]\f[R]
+T}@T{
+62 (0x30..0x39, 0x41..0x5a, 0x61..0x7a)
+T}
+T{
+\f[CR][[:ascii:]]\f[R]
+T}@T{
+128 (0x00..0x7f)
+T}
+T{
+\f[CR][[:blank:]]\f[R]
+T}@T{
+2 (0x09, 0x20)
+T}
+T{
+\f[CR][[:cntrl:]]\f[R]
+T}@T{
+33 (0x00..0x1f, 0x7f)
+T}
+T{
+\f[CR][[:digit:]]\f[R]
+T}@T{
+10 (0x30..0x39)
+T}
+T{
+\f[CR][[:graph:]]\f[R]
+T}@T{
+94 (0x21..0x7e)
+T}
+T{
+\f[CR][[:lower:]]\f[R]
+T}@T{
+26 (0x61..0x7a)
+T}
+T{
+\f[CR][[:print:]]\f[R]
+T}@T{
+95 (0x20..0x7e)
+T}
+T{
+\f[CR][[:punct:]]\f[R]
+T}@T{
+32 (0x21..0x2f, 0x3a..0x40, 0x5b..0x60, 0x7b..0x7e)
+T}
+T{
+\f[CR][[:space:]]\f[R]
+T}@T{
+6 (0x09..0x0d, 0x20)
+T}
+T{
+\f[CR][[:upper:]]\f[R]
+T}@T{
+26 (0x41..0x5a)
+T}
+T{
+\f[CR][[:word:]]\f[R]
+T}@T{
+63 (0x30..0x39, 0x41..0x5a, 0x5f, 0x61..0x7a)
+T}
+T{
+\f[CR][[:xdigit:]]\f[R]
+T}@T{
+22 (0x30..0x39, 0x41..0x46, 0x61..0x66)
 T}
 .TE
 .SH Templates: reading
@@ -598,7 +740,7 @@ as 177 (run).
 \f[CR]0177\f[R] is
 \f[CR]1:1 error malformed number \(aq0177\(aq: a 0 before a digit (an octal number is \(rso{177})\f[R],
 and \f[CR]0_177\f[R] is an error too, also in
-\f[CR]uint.read(\(dq0_177\(dq)\f[R] and a template\(aqs
+\f[CR]uint.str_r_w(\(dq0_177\(dq)\f[R] and a template\(aqs
 \f[CR]$uint\f[R].
 A number in a base is spelled as a byte\(aqs escape:
 \f[CR]\(rso{177}\f[R] is 127, so are \f[CR]\(rsx{7F}\f[R] and
@@ -999,13 +1141,13 @@ The quotient is \f[CR]//\f[R]: \f[CR][3,9,27] // 2\f[R].
 \f[B]A str that holds a number is no number.\f[R] An order is of
 comparable items, and an operator never converts (2026\-12\-09):
 \f[CR]my(s= \(dq8\(dq); s < 9\f[R] is the compile error
-\f[CR]\(aqs < 9\(aq: a str and a uint are not compared: an operator never converts; write the read, num.read(s) < 9\f[R],
+\f[CR]\(aqs < 9\(aq: a str and a uint are not compared: an operator never converts; write the read, num.str_r_w(s) < 9\f[R],
 and \f[CR]sort\f[R], \f[CR]min\f[R], \f[CR]max\f[R], \f[CR]cmp\f[R] and
 \f[CR]set\f[R] refuse a \f[CR]str\f[R] among numbers the same way.
-The read is written: \f[CR]my(s= \(dq8\(dq); num.read(s) < 9\f[R] is
+The read is written: \f[CR]my(s= \(dq8\(dq); num.str_r_w(s) < 9\f[R] is
 \f[CR]True\f[R].
 A line read from input ends in its line end, which is no part of a
-number: \f[CR]num.read(stdin._line()._chomp())\f[R].
+number: \f[CR]num.str_r_w(stdin._line()._chomp())\f[R].
 .IP "70." 4
 \f[B]A function reads no \f[CB]mut\f[B] around it.\f[R] It would hold
 the value the name has where the function is written, never a later one,

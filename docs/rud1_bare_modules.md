@@ -24,9 +24,9 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 | `embed("data.txt")` | `._embed("data.txt")` |
 | `embed.dir("data")` | `._embed.dir("data")` |
 | `str(x)` | `._types.str(x)` (the cast; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
-| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as uint.read(s), bytes.from_sint(L)) |
+| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as uint.str_r_w(s), sint.byte_r_w(L)) |
 | `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)) |
-| `decimal(x, d)` | `._decimal(x, d)` (as decimal.read(s, d)) |
+| `decimal(x, d)` | `._decimal(x, d)` (as decimal.str_r_w(s, d)) |
 | `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)

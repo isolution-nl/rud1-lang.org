@@ -390,7 +390,9 @@ $ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.splitw("  two  words "
 ```
 
 A regular expression (RE2: no backreferences, linear time); `match` gives undef when there is
-none:
+none. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
+decimal digit, `\w` any letter, digit or `_`, `\s` White_Space); the POSIX classes `[[:digit:]]` and so on
+take one ASCII character, and on bytes every class is ASCII:
 
 ```sh
 $ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1], " ", m[2]); say(subst(re"o+", "foo boo", "0"));'
@@ -407,7 +409,7 @@ $ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.c
 ```
 
 Sum a column (`csv.number` is the exact number of a field in a list, empty when the field is no
-number; `uint.read("12")` reads one whole number):
+number; `uint.str_r_w("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
@@ -435,7 +437,7 @@ wrote them (`fd: [...]` gives the ends by place, any descriptor). A make, `/bin/
 `["/usr/bin/make", "-C", "src"]`:
 
 ```sh
-$ rud1 -w=1 -e 'my(cmd= ["/bin/sh", "-c", "echo cc -c main.c; echo main.c:3: warning: x unused >&2; exit 2"], make= cmd._run(out: pipe(), err: out)); for(line <- make.out, printf("make: %s", line)); sayf("make ended with %d", make._await());'
+$ rud1 -w=1 -e 'my(cmd= ["/bin/sh", "-c", "echo cc -c main.c; echo main.c:3: warning: x unused >&2; exit 2"], make= cmd._run(out: pipe(), err: out)); [printf("make: %s", _1) | make.out]; sayf("make ended with %d", make._await());'
 make: cc -c main.c
 make: main.c:3: warning: x unused
 make ended with 2
@@ -448,11 +450,11 @@ message:
 ```sh
 $ rud1 -e 'exit(3);'; echo "status $?"
 status 3
-$ rud1 -e 'my(n= uint.read(._sys.args[0])); say(100 / n);' 0; echo "status $?"
-we exited <error("100 / 0: division by zero")> at 1:38
-  in say at 1:34
+$ rud1 -e 'my(n= uint.str_r_w(._sys.args[0])); say(100 / n);' 0; echo "status $?"
+we exited <error("100 / 0: division by zero")> at 1:41
+  in say at 1:37
 status 1
-$ rud1 -e 'say(guard(uint.read("x"), (!e) -> "not a number"));'
+$ rud1 -e 'say(guard(uint.str_r_w("x"), (!e) -> "not a number"));'
 not a number
 ```
 
@@ -469,24 +471,41 @@ $ rud1 -e 'my(x= 1); x+= 1; say(x);'
 1:11 error assignment to immutable 'x'
 ```
 
-Strings join with `~`, never `+`; a str and a number are not compared (an order is of comparable items), the read is written, `num.read(s)`:
+Strings join with `~`, never `+`; a str and a number are not compared (an order is of comparable items), the read is written, `num.str_r_w(s)`:
 
 ```sh
 $ rud1 -e 'say("n = " + 1);'
 1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0dc916]
 $ rud1 -e 'say(1 == "1");'
-1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num.read("1")
-$ rud1 -e 'say(1 == num.read("1"));'
+1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num.str_r_w("1")
+$ rud1 -e 'say(1 == num.str_r_w("1"));'
 True
 ```
 
-A number from text is `num.read(s)`, `uint.read(s)` (or `sint.read`, `csv.number`); a cast takes no str (`int("12")` is a compile error naming `sint.read`), and the codes of the
-characters are `str.to_codepoints(s)`:
+A number from text is `num.str_r_w(s)`, `uint.str_r_w(s)` (or `sint.str_r_w`, `csv.number`); a cast takes no str (`int("12")` is a compile error naming `sint.str_r_w`), and the codes of the
+characters are `str.codepoint_r_w(s)`. One `X.Y_r_w` name goes both ways, the argument's type telling which: a str is read, any other value written (`uint.str_r_w(12)` is `"12"`, `str.codepoint_r_w([49, 50])` is `"12"`, `str.grapheme_r_w(s)` the clusters):
 
 ```sh
-$ rud1 -e 'say(str.to_codepoints("12")); say(uint.read("12") + 1);'
+$ rud1 -e 'say(str.codepoint_r_w("12")); say(uint.str_r_w("12") + 1); say(str.codepoint_r_w([104, 105]));'
 [\x{31},\x{32}]
 13
+hi
+```
+
+What Unicode says of a code point is `uint.unicode_r_w(c)`, a record from UnicodeData.txt (name, category, decomposition one level deep, its tag); a name gives the code point back:
+
+```sh
+$ rud1 -e 'say([ uint.unicode_r_w(_1) | "ﬁ"._codepoint_r_w() ]); say(uint.unicode_r_w("GRINNING FACE"));'
+[[name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]]
+128512
+```
+
+Random values come from a handle,
+ `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
+
+```sh
+$ rud1 -e 'my(dice= random.stream(seed: 42, range: [1 .. 6])); say(dice._shift(10));'
+[2,4,6,1,6,1,2,5,3,4]
 ```
 
 Everything bound is read (`!x` marks one unread on purpose), and every value goes somewhere:

@@ -493,7 +493,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 §8.1 of the spec gives rules for <code>inf</code>; its §11 lists the <code>inf</code> algebra as open.</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:17.1%"><col style="width:6.5%"><col style="width:48.5%"><col style="width:27.8%"></colgroup>
+<colgroup><col style="width:17.1%"><col style="width:6.5%"><col style="width:48.6%"><col style="width:27.8%"></colgroup>
 
 <thead>
 <tr>
@@ -529,10 +529,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>str.to_graphemes("x")</code></td>
+<td style="text-align: left;"><code>str.grapheme_r_w("x")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>["x"]</code> (built in generation 67, YD, YG: <code>#s</code> and <code>s[i]</code> count these)</td>
-<td style="text-align: left;"><code class="long">str.to_characters("x") \\ ["x"]</code> (the same since YK)</td>
+<td style="text-align: left;"><code>str.grapheme_r_w("x") \\ ["x"]</code> (the same since YK)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str._printf("%5d", 42)</code></td>
@@ -577,10 +577,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code class="long">unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]</code> (a template)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>to_characters("ab")</code></td>
+<td style="text-align: left;"><code>grapheme_r_w("ab")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:1 error undeclared 'to_characters'</code> (dispatch on the type of the first argument; for the type pass)</td>
-<td style="text-align: left;"><code class="long">str.to_characters("ab") \\ ["a","b"]</code></td>
+<td style="text-align: left;"><code class="long">1:1 error undeclared 'grapheme_r_w'</code> (dispatch on the type of the first argument; for the type pass)</td>
+<td style="text-align: left;"><code class="long">str.grapheme_r_w("ab") \\ ["a","b"]</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>uint.split(91, base: 2)</code></td>
@@ -644,7 +644,7 @@ names, none without it. <code class="long">printf 'AB' | rud1 -e 'unpack(t{C x*}
 my.mut(line= stdin._line());
 while
 ( is_defined(line)
-, total+= sint.read(str.split(line, &quot;\n&quot;)[0]);
+, total+= sint.str\_r\_w(str.split(line, &quot;\n&quot;)[0]);
   line= stdin._line()
 );
 total</code></td><td class="r"><code>12</code></td></tr>

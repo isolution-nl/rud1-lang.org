@@ -72,11 +72,11 @@ A generator without a name gives its element as `_1`.
 [rud1] [max(3, 9, 4), min([5, 2, 8]), fold(max, [3, 9, 4])]  \\> [9,2,9]
 ```
 
-**Strings.** `~` joins, `~*` repeats, `#` counts characters (extended grapheme clusters); `str` gives the text of a number, `T.read` reads one.
+**Strings.** `~` joins, `~*` repeats, `#` counts characters (extended grapheme clusters); `str` gives the text of a number, `T.str_r_w` reads one.
 
 ```text
 [rud1] ["abc" ~ "def", "ab" ~* 3, #"héllo"]  \\> ["abcdef","ababab",5]
-[rud1] [str(42) ~ "!", sint.read("42") + 1]  \\> ["42!",43]
+[rud1] [str(42) ~ "!", sint.str_r_w("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
 [rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
 [rud1] sayf("x = %s", 5);  \\> x = 5
@@ -316,15 +316,15 @@ Output:
 
 ## Strings and Unicode
 
-**The `str.` family.** An index of a `str` gives a character (`"héllo"[1]` is `"é"`); `str.to_characters` splits it
-into its characters, each a `str` of one: `str.to_characters("e\u{301}")` is `["é"]`, one character of
+**The `str.` family.** An index of a `str` gives a character (`"héllo"[1]` is `"é"`); `str.grapheme_r_w` splits it
+into its characters, each a `str` of one: `str.grapheme_r_w("e\u{301}")` is `["é"]`, one character of
 two code points. A function of the family is also called on the value, with `._`: `"hello"._substr(-3)` is `str.substr("hello", -3)`.
 
 ```text
-[rud1] str.to_characters("héllo")  \\> ["h","é","l","l","o"]
+[rud1] str.grapheme_r_w("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"],["h","é","é"]]
-[rud1] my(c= str.to_characters("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
+[rud1] my(c= str.grapheme_r_w("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
 [rud1] str.join([str.to_titlecase_first(w) | w <- str.split("a red fox", " ")], " ")  \\> "A Red Fox"
 [rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
 [rud1] [._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
@@ -346,8 +346,8 @@ two code points. A function of the family is also called on the value, with `._`
 **Code points.**
 
 ```text
-[rud1] str.to_codepoints("hé")  \\> [\x{68},\x{e9}]
-[rud1] str.from_codepoints([c + 1 | c <- str.to_codepoints("HAL")])  \\> "IBM"
+[rud1] str.codepoint_r_w("hé")  \\> [\x{68},\x{e9}]
+[rud1] str.codepoint_r_w([c + 1 | c <- str.codepoint_r_w("HAL")])  \\> "IBM"
 [rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\x{09}b"]
 ```
 
@@ -460,7 +460,7 @@ my.mut(n= 0, total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint.read(w) | w <- str.splitw(_1)])
+  total+= sum([sint.str_r_w(w) | w <- str.splitw(_1)])
 );
 say(n, " lines, total ", total);
 ```
@@ -813,7 +813,7 @@ traded, which may differ in length. Here the swaps work on the list of character
 
 ```text
 ? my
-  ( c= "piet mondrian "._to_characters()
+  ( c= "piet mondrian "._grapheme_r_w()
     ._swap([0..0], [1..1])
     ._swap([1..12], [13..13])
     ._swap([3..3], [4..9])
@@ -847,7 +847,7 @@ my
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
-my(count(n)= if("" == str(n), 1, uint.read(str(n))));
+my(count(n)= if("" == str(n), 1, uint.str_r_w(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
@@ -1112,7 +1112,7 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
-my(reverse(s)= fold((r, c) -> c ~ r, "", str.to_characters(s)));
+my(reverse(s)= fold((r, c) -> c ~ r, "", str.grapheme_r_w(s)));
 say(reverse("asdf"));
 say(reverse("møøse"));
 ```
@@ -1131,7 +1131,7 @@ Its standard input is `rosetta/in/A+B.in`.
 ```text
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int.read(w) | w <- str.splitw(s)]);
+my(numbers(s)= [int.str_r_w(w) | w <- str.splitw(s)]);
 say(numbers(line()).sum());
 ```
 

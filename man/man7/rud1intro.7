@@ -337,15 +337,15 @@ error, \f[CR]if(0 != n, 1, 2)\f[R] the form.
 .EE
 .PP
 A number never becomes text by itself, nor text a number:
-\f[CR]str(x)\f[R] writes a number, \f[CR]uint.read(s)\f[R] and
-\f[CR]sint.read(s)\f[R] read one, the whole text.
+\f[CR]str(x)\f[R] writes a number, \f[CR]uint.str_r_w(s)\f[R] and
+\f[CR]sint.str_r_w(s)\f[R] read one, the whole text.
 A cast takes no \f[CR]str\f[R]: \f[CR]uint(\(dq42\(dq)\f[R] is the
-compile error naming \f[CR]uint.read(\(dq42\(dq)\f[R] (Audit 04,
-2026\-12\-10), and \f[CR]str.to_codepoints(s)\f[R] gives the code
+compile error naming \f[CR]uint.str_r_w(\(dq42\(dq)\f[R] (Audit 04,
+2026\-12\-10), and \f[CR]str.codepoint_r_w(s)\f[R] gives the code
 points.
 .IP
 .EX
-? [str(42), uint.read(\(dq42\(dq), sint.read(\(dq\-7\(dq), \(dqn = \(dq \(ti str(5), str.to_codepoints(\(dq42\(dq)]
+? [str(42), uint.str_r_w(\(dq42\(dq), sint.str_r_w(\(dq\-7\(dq), \(dqn = \(dq \(ti str(5), str.codepoint_r_w(\(dq42\(dq)]
 > [\(dq42\(dq,42,\-7,\(dqn = 5\(dq,[\(rsx{34},\(rsx{32}]]
 .EE
 .SH Names
@@ -647,13 +647,13 @@ The functions on strings carry the type\(aqs name in front, the
 ? [str.substr(\(dqh\('ello\(dq, 1, 3), str.substr(\(dqh\('ello\(dq, \-2)]
 > [\(dq\('ell\(dq,\(dqlo\(dq]
 
-? [str.to_characters(\(dqh\('e\(dq), str.to_codepoints(\(dqh\('e\(dq)]
+? [str.grapheme_r_w(\(dqh\('e\(dq), str.codepoint_r_w(\(dqh\('e\(dq)]
 > [[\(dqh\(dq,\(dq\('e\(dq],[\(rsx{68},\(rsx{e9}]]
 
 ? my(s= str([101, 769])); [#s, str.length_codepoints(s), str.length_codepoints(s, \(dqNFC\(dq), str.length_bytes(s)]
 > [1,2,1,3]
 
-? [str.from_codepoints([104, 233]), str.to_titlecase_first(\(dqada\(dq)]
+? [str.codepoint_r_w([104, 233]), str.to_titlecase_first(\(dqada\(dq)]
 > [\(dqh\('e\(dq,\(dqAda\(dq]
 
 ? [str.to_uppercase(\(dqstra\(sse\(dq), str.to_lowercase(\(dqABC\(dq)]
@@ -661,18 +661,18 @@ The functions on strings carry the type\(aqs name in front, the
 .EE
 .PP
 The family, in full: \f[CR]str.eq_canonical_caseless\f[R],
-\f[CR]str.eq_caseless\f[R], \f[CR]str.from_codepoints\f[R],
+\f[CR]str.eq_caseless\f[R], \f[CR]str.codepoint_r_w\f[R],
 \f[CR]str.is_cased\f[R], \f[CR]str.is_casefolded\f[R],
 \f[CR]str.is_lowercase\f[R], \f[CR]str.is_uppercase\f[R],
 \f[CR]str.join\f[R], \f[CR]str.length_bytes\f[R],
 \f[CR]str.length_codepoints\f[R], \f[CR]str.split\f[R],
 \f[CR]str.substr\f[R], \f[CR]str.to_casefold\f[R],
-\f[CR]str.to_characters\f[R], \f[CR]str.to_codepoints\f[R],
-\f[CR]str.to_graphemes\f[R], \f[CR]str.to_lowercase\f[R],
-\f[CR]str.to_lowercase_first\f[R], \f[CR]str.to_NFC\f[R],
-\f[CR]str.to_NFD\f[R], \f[CR]str.to_NFKC\f[R], \f[CR]str.to_NFKD\f[R],
-\f[CR]str.to_titlecase_first\f[R], \f[CR]str.to_uppercase\f[R],
-\f[CR]str.unicode_version\f[R].
+\f[CR]str.grapheme_r_w\f[R], \f[CR]str.codepoint_r_w\f[R],
+\f[CR]str.grapheme_r_w\f[R], \f[CR]str.to_lowercase\f[R],
+\f[CR]str.to_lowercase_first\f[R], \f[CR]str.NFC_r_w\f[R],
+\f[CR]str.NFD_r_w\f[R], \f[CR]str.NFKC_r_w\f[R],
+\f[CR]str.NFKD_r_w\f[R], \f[CR]str.to_titlecase_first\f[R],
+\f[CR]str.to_uppercase\f[R], \f[CR]str.unicode_version\f[R].
 Two more names exist and give an \f[CR]error\f[R] that says \(dqnot
 built yet\(dq: \f[CR]str.is_titlecase\f[R], \f[CR]str.to_titlecase\f[R].
 .PP
@@ -743,8 +743,8 @@ that runs short at the end of the input.
 .IP \(bu 2
 \f[CR]error\f[R]: something went wrong.
 \f[CR]1/0\f[R], a position outside a list, a text that is no number in
-\f[CR]uint.read(s)\f[R], and \f[CR]error(\(dqmessage\(dq)\f[R] in your
-own code.
+\f[CR]uint.str_r_w(s)\f[R], and \f[CR]error(\(dqmessage\(dq)\f[R] in
+your own code.
 .PP
 A state is no value: there is no literal for one and no \f[CR]==\f[R]
 against one.
@@ -762,7 +762,7 @@ below \f[CR]error\f[R]; an \f[CR]error\f[R] passes through it.
 ? my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), \(dqodd\(dq)]
 > [5,\(dqodd\(dq]
 
-? my(v= [1, 2, 3]); [guard(v[5], \-1), guard(1/0, 0), guard(uint.read(\(dq12x\(dq), 0)]
+? my(v= [1, 2, 3]); [guard(v[5], \-1), guard(1/0, 0), guard(uint.str_r_w(\(dq12x\(dq), 0)]
 > [\-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), \(dqan error\(dq)]
@@ -802,7 +802,7 @@ This one ends with status 2:
 .IP
 .EX
 [rud1]
-my(n= guard(uint.read(\(dq12x\(dq), \-1)); if(n < 0, exit(2, \(dqnot a number\(dq)); n
+my(n= guard(uint.str_r_w(\(dq12x\(dq), \-1)); if(n < 0, exit(2, \(dqnot a number\(dq)); n
 .EE
 .PP
 Output:
@@ -824,7 +824,7 @@ line feed:
 .IP
 .EX
 [rud1]
-my(numbers(s)= [sint.read(w) | w <\- str.split(str.split(s, \(dq\(rsn\(dq)[0], \(dq \(dq), \(dq\(dq != w]);
+my(numbers(s)= [sint.str_r_w(w) | w <\- str.split(str.split(s, \(dq\(rsn\(dq)[0], \(dq \(dq), \(dq\(dq != w]);
 my.mut(line= stdin._line());
 while
 ( is_defined(line)

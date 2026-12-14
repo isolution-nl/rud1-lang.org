@@ -631,13 +631,13 @@ gives <code>[-3, 1]</code>. Rust and Java give <code>-3 1</code> (truncation); R
 <h2 id="8-number-literals-0177-is-an-error">8. Number literals: <code>0177</code> is an error</h2>
 <p>Decided in generation 24, built in generation 40: a <code>0</code> followed by a digit is an error,
 and one <code>_</code> between two digits of a number is ignored
-(<code>1_000</code>; <code>1__2</code> and <code>1_</code> are errors). The same holds for <code>uint.read(s)</code> and
-<code>sint.read(s)</code> and for a template's <code>$uint</code> and <code>$sint</code>. Built in generation 66: a number
+(<code>1_000</code>; <code>1__2</code> and <code>1_</code> are errors). The same holds for <code>uint.str_r_w(s)</code> and
+<code>sint.str_r_w(s)</code> and for a template's <code>$uint</code> and <code>$sint</code>. Built in generation 66: a number
 in a base is spelled as the escape of a byte, <code>\x{7F}</code>, <code>\o{177}</code>, <code>\b{111_1111}</code>, a whole number
 of any size; <code>0_177</code>, octal up to then, is an error that names <code>\o{177}</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0177</code></td><td class="r"><code>1:1 error malformed number &#39;0177&#39;: a 0 before a digit (an octal number is \o{177})</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint.read(&quot;1_000&quot;)]</code></td><td class="r"><code>[127,3735928559,9,1000000,1000]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint.str\_r\_w(&quot;1_000&quot;)]</code></td><td class="r"><code>[127,3735928559,9,1000000,1000]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0x1F</code></td><td class="r"><code>1:1 error malformed number &#39;0x1F&#39;: a number in a base is \x{1F}</code></td></tr>
 </table></div>
 <p>Reason: the readings elsewhere
@@ -667,11 +667,11 @@ type may allow more. Status: built.</p>
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>; a
 <code>str</code> and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
-comparable items): <code>"1" == 1</code> is a compile error naming the read, <code>num.read("1") == 1</code>.</p>
+comparable items): <code>"1" == 1</code> is a compile error naming the read, <code>num.str_r_w("1") == 1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]</code></td><td class="r"><code>[True,True,True,True]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>num.read(&quot;1&quot;) == 1</code></td><td class="r"><code>True</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>num.str_r_w(&quot;1&quot;) == 1</code></td><td class="r"><code>True</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; === 1</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p>Reason: <code>===</code> is gp's identity; <code>==</code> promotes because otherwise <code>0.1 - 1/10 == 0</code> and
@@ -839,13 +839,13 @@ the last line, a dotted one too (<code class="long">my(.alias uc= to_uppercase);
 them, the extended grapheme clusters (UAX #29): <code>é</code> written as <code>e</code> and a combining accent, a flag,
 an emoji with its skin tone each count one. <code>bytes</code> is raw, with
 its own literal <code>b"…"</code>. <code>s[i]</code> is a character, a <code>str</code>, and a slice <code>s[a..b]</code> takes characters and is a <code>str</code>,
-to read and to assign; the code points are <code>str.to_codepoints(s)</code>; <code>b[i]</code> of a <code>bytes</code> value is one byte, a number, so a <code>str</code> and a
+to read and to assign; the code points are <code>str.codepoint_r_w(s)</code>; <code>b[i]</code> of a <code>bytes</code> value is one byte, a number, so a <code>str</code> and a
 <code>bytes</code> value act as lists of their elements, <code>max</code> and <code>sort</code> included (<code>sum</code> of the bytes).
 Text is joined with <code>~</code>; <code>+</code> is never defined for it, and no text turns into a number by
-itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</code> is the code points <code>[52,50]</code>). A <code>str</code> is never normalized unasked.</p>
+itself (<code>uint.str_r_w("42")</code>, <code>str(42)</code>; <code>uint("42")</code> is the code points <code>[52,50]</code>). A <code>str</code> is never normalized unasked.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;]</code></td><td class="r"><code>[2,3]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_codepoints(&quot;hé&quot;), str.to_characters(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.codepoint_r_w(&quot;hé&quot;), str.grapheme_r_w(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]</code></td><td class="r"><code>[&quot;é&quot;,&quot;él&quot;,\x{62}]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;abc&quot; + &quot;def&quot;</code></td><td class="r"><code>1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0dc916]</code></td></tr>
 </table></div>
@@ -856,7 +856,7 @@ itself (<code>uint.read("42")</code>, <code>str(42)</code>; <code>uint("42")</co
 units, 2 for one code point above FFFF.</p>
 <p>Reason: for <code>s[i]</code> the spec gives the rule only; for <code>+</code> it names the trap of one operator
 that adds and joins. Status: built: <code>str</code> and its <code>str.</code> family; of <code>bytes</code> the literal,
-<code>#</code>, the index, <code>~</code>, the comparisons and <code>str(b)</code>, the checked way to a <code>str</code>. <code>str.to_graphemes</code> and <code>bytes(s)</code> (<code>bytes("é")</code> is <code>b"\x{c3}\x{a9}"</code>) are built
+<code>#</code>, the index, <code>~</code>, the comparisons and <code>str(b)</code>, the checked way to a <code>str</code>. <code>str.grapheme_r_w</code> and <code>bytes(s)</code> (<code>bytes("é")</code> is <code>b"\x{c3}\x{a9}"</code>) are built
 as well. Not built: the compile error for a <code>str</code> joined with <code>bytes</code> (an <code>error</code> when run, today).</p>
 <h2 id="22-case-mapping-is-the-unicode-standards-full-one">22. Case mapping is the Unicode Standard's full one</h2>
 <p><code>str.to_uppercase</code>, <code>str.to_lowercase</code> and <code>str.to_casefold</code> use the full mappings of the

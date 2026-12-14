@@ -246,10 +246,10 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>scan(_+_, [1, 2, 3, 4])</code></td><td class="r"><code>[1,3,6,10]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[max(3, 9, 4), min([5, 2, 8]), fold(max, [3, 9, 4])]</code></td><td class="r"><code>[9,2,9]</code></td></tr>
 </table></div>
-<p><strong>Strings.</strong> <code>~</code> joins, <code>~*</code> repeats, <code>#</code> counts characters (extended grapheme clusters); <code>str</code> gives the text of a number, <code>T.read</code> reads one.</p>
+<p><strong>Strings.</strong> <code>~</code> joins, <code>~*</code> repeats, <code>#</code> counts characters (extended grapheme clusters); <code>str</code> gives the text of a number, <code>T.str_r_w</code> reads one.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;abc&quot; ~ &quot;def&quot;, &quot;ab&quot; ~* 3, #&quot;héllo&quot;]</code></td><td class="r"><code>[&quot;abcdef&quot;,&quot;ababab&quot;,5]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str(42) ~ &quot;!&quot;, sint.read(&quot;42&quot;) + 1]</code></td><td class="r"><code>[&quot;42!&quot;,43]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str(42) ~ &quot;!&quot;, sint.str_r_w(&quot;42&quot;) + 1]</code></td><td class="r"><code>[&quot;42!&quot;,43]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.split(&quot;a,b,c&quot;, &quot;,&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)</code></td><td class="r"><code>&quot;a-b-c&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;x = %s&quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
@@ -428,14 +428,14 @@ for(r &lt;- rows, for(x &lt;- r, if(x &lt; 0, next(2)); say(x)));
 9</code></td></tr>
 </table></div>
 <h2 id="strings-and-unicode">Strings and Unicode</h2>
-<p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.to_characters</code> splits it
-into its characters, each a <code>str</code> of one: <code>str.to_characters("e\u{301}")</code> is <code>["é"]</code>, one character of
+<p><strong>The <code>str.</code> family.</strong> An index of a <code>str</code> gives a character (<code>"héllo"[1]</code> is <code>"é"</code>); <code>str.grapheme_r_w</code> splits it
+into its characters, each a <code>str</code> of one: <code>str.grapheme_r_w("e\u{301}")</code> is <code>["é"]</code>, one character of
 two code points. A function of the family is also called on the value, with <code>._</code>: <code>"hello"._substr(-3)</code> is <code>str.substr("hello", -3)</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.to_characters(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.grapheme_r_w(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;],[&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= str.to_characters(&quot;hello&quot;)); str.join(c[#c - 1 .. 0; -1])</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= str.grapheme_r_w(&quot;hello&quot;)); str.join(c[#c - 1 .. 0; -1])</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join([str.to_titlecase_first(w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)], &quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_1._to_titlecase_first() | &quot;a red fox&quot;._splitw()]._join(&quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[._to_titlecase_first() | &quot;a red fox&quot;._splitw()]._join(&quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
@@ -453,8 +453,8 @@ two code points. A function of the family is also called on the value, with <cod
 </table></div>
 <p><strong>Code points.</strong></p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.to_codepoints(&quot;hé&quot;)</code></td><td class="r"><code>[\x{68},\x{e9}]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.from_codepoints([c + 1 | c &lt;- str.to_codepoints(&quot;HAL&quot;)])</code></td><td class="r"><code>&quot;IBM&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.codepoint_r_w(&quot;hé&quot;)</code></td><td class="r"><code>[\x{68},\x{e9}]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.codepoint_r_w([c + 1 | c &lt;- str.codepoint_r_w(&quot;HAL&quot;)])</code></td><td class="r"><code>&quot;IBM&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;\u{e9}&quot; == &quot;é&quot;, #&quot;e\u{301}&quot;, &quot;a\tb&quot;]</code></td><td class="r"><code>[True,1,&quot;a\x{09}b&quot;]</code></td></tr>
 </table></div>
 <p><strong><code>bytes</code>.</strong> Written <code>b"…"</code>; <code>str(b)</code> decodes it as UTF-8, or is an <code>error</code>. A slice of it is a <code>bytes</code> value, and a slice can be replaced
@@ -524,7 +524,7 @@ in the body, with its line feed; <code>str.splitw</code> gives its words.</p>
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint.read(w) | w &lt;- str.splitw(_1)])
+  total+= sum([sint.str_r_w(w) | w &lt;- str.splitw(_1)])
 );
 say(n, &quot; lines, total &quot;, total);</code></td><td class="r"></td></tr>
 <tr><td class="i"><code>1 2 3
@@ -855,7 +855,7 @@ traded, which may differ in length. Here the swaps work on the list of character
 <code>str.join</code> makes a text of them again; a <code>str</code> takes the same swaps by character. A search found no way with four swaps.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-( c= &quot;piet mondrian &quot;._to_characters()
+( c= &quot;piet mondrian &quot;._grapheme_r_w()
   ._swap([0..0], [1..1])
   ._swap([1..12], [13..13])
   ._swap([3..3], [4..9])
@@ -883,7 +883,7 @@ on the text of the first subsection, with the same result.</p>
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
-my(count(n)= if(&quot;&quot; == str(n), 1, uint.read(str(n))));
+my(count(n)= if(&quot;&quot; == str(n), 1, uint.str_r_w(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
@@ -1105,7 +1105,7 @@ say(longest(703));</code></td><td class="r"></td></tr>
 <h3 id="reverse-a-string-rosettaseasonedreverse_a_stringrud">Reverse a string (<code class="long">rosetta/<wbr>seasoned/<wbr>Reverse_a_string.rud</code>)</h3>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Reverse a string (by characters) */
-my(reverse(s)= fold((r, c) -&gt; c ~ r, &quot;&quot;, str.to_characters(s)));
+my(reverse(s)= fold((r, c) -&gt; c ~ r, &quot;&quot;, str.grapheme_r_w(s)));
 say(reverse(&quot;asdf&quot;));
 say(reverse(&quot;møøse&quot;));</code></td><td class="r"></td></tr>
 <tr><td class="o"><code>fdsa
@@ -1115,7 +1115,7 @@ esøøm</code></td></tr>
 <p>Its standard input is <code>rosetta/in/A+B.in</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
-my(numbers(s)= [int.read(w) | w &lt;- str.splitw(s)]);
+my(numbers(s)= [int.str_r_w(w) | w &lt;- str.splitw(s)]);
 say(numbers(line()).sum());</code></td><td class="r"></td></tr>
 <tr><td class="i"><code> 2  -3 </code></td></tr>
 <tr><td class="o"><code>-1</code></td></tr>

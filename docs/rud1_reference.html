@@ -345,6 +345,7 @@ href="#nat.min"><code>nat.min</code></a>, <a
 href="#nat.prod"><code>nat.prod</code></a>, <a
 href="#nat.sort"><code>nat.sort</code></a>, <a
 href="#nat.sum"><code>nat.sum</code></a>, <a
+href="#random.stream"><code>random.stream</code></a>, <a
 href="#rat.max"><code>rat.max</code></a>, <a
 href="#rat.min"><code>rat.min</code></a>, <a
 href="#rat.prod"><code>rat.prod</code></a>, <a
@@ -355,6 +356,7 @@ href="#reverse"><code>reverse</code></a>, <a
 href="#scan"><code>scan</code></a>, <a
 href="#select"><code>select</code></a>, <a
 href="#set"><code>set</code></a>, <a
+href="#sint.byte_r_w"><code>sint.byte_r_w</code></a>, <a
 href="#sint.max"><code>sint.max</code></a>, <a
 href="#sint.min"><code>sint.min</code></a>, <a
 href="#sint.prod"><code>sint.prod</code></a>, <a
@@ -373,14 +375,16 @@ href="#uint.min"><code>uint.min</code></a>, <a
 href="#uint.prod"><code>uint.prod</code></a>, <a
 href="#uint.sort"><code>uint.sort</code></a>, <a
 href="#uint.sum"><code>uint.sum</code></a>, <a
+href="#uint.unicode_r_w"><code>uint.unicode_r_w</code></a>, <a
 href="#urat.max"><code>urat.max</code></a>, <a
 href="#urat.min"><code>urat.min</code></a>, <a
 href="#urat.prod"><code>urat.prod</code></a>, <a
 href="#urat.sort"><code>urat.sort</code></a>, <a
 href="#urat.sum"><code>urat.sum</code></a></li>
-<li><strong>numbers</strong>: <a href="#Euler"><code>Euler</code></a>,
-<a href="#Mod"><code>Mod</code></a>, <a href="#Pi"><code>Pi</code></a>,
-<a href="#abs"><code>abs</code></a>, <a
+<li><strong>numbers</strong>: <a href="#.shift"><code>.shift</code></a>,
+<a href="#Euler"><code>Euler</code></a>, <a
+href="#Mod"><code>Mod</code></a>, <a href="#Pi"><code>Pi</code></a>, <a
+href="#abs"><code>abs</code></a>, <a
 href="#binomial"><code>binomial</code></a>, <a
 href="#ceil"><code>ceil</code></a>, <a
 href="#centerlift"><code>centerlift</code></a>, <a
@@ -395,7 +399,8 @@ href="#logint"><code>logint</code></a>, <a
 href="#max"><code>max</code></a>, <a href="#min"><code>min</code></a>,
 <a href="#near"><code>near</code></a>, <a
 href="#oo"><code>oo</code></a>, <a href="#prod"><code>prod</code></a>,
-<a href="#round"><code>round</code></a>, <a
+<a href="#random"><code>random</code></a>, <a
+href="#round"><code>round</code></a>, <a
 href="#round.half_random"><code>round.half_random</code></a>, <a
 href="#round.half_to_away"><code>round.half_to_away</code></a>, <a
 href="#round.half_to_even"><code>round.half_to_even</code></a>, <a
@@ -530,12 +535,18 @@ href="#task"><code>task</code></a></li>
 <li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
 href="#matchall"><code>matchall</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
+href="#str.NF1C_r_w"><code>str.NF1C_r_w</code></a>, <a
+href="#str.NFC_r_w"><code>str.NFC_r_w</code></a>, <a
+href="#str.NFD_r_w"><code>str.NFD_r_w</code></a>, <a
+href="#str.NFKC_r_w"><code>str.NFKC_r_w</code></a>, <a
+href="#str.NFKD_r_w"><code>str.NFKD_r_w</code></a>, <a
 href="#str.chomp"><code>str.chomp</code></a>, <a
+href="#str.codepoint_r_w"><code>str.codepoint_r_w</code></a>, <a
 href="#str.contains"><code>str.contains</code></a>, <a
 href="#str.eq_canonical_caseless"><code>str.eq_canonical_caseless</code></a>,
 <a href="#str.eq_caseless"><code>str.eq_caseless</code></a>, <a
 href="#str.fc"><code>str.fc</code></a>, <a
-href="#str.from_codepoints"><code>str.from_codepoints</code></a>, <a
+href="#str.grapheme_r_w"><code>str.grapheme_r_w</code></a>, <a
 href="#str.index"><code>str.index</code></a>, <a
 href="#str.is_cased"><code>str.is_cased</code></a>, <a
 href="#str.is_casefolded"><code>str.is_casefolded</code></a>, <a
@@ -550,16 +561,7 @@ href="#str.length_codepoints"><code>str.length_codepoints</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
 href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
-href="#str.to_NF1C"><code>str.to_NF1C</code></a>, <a
-href="#str.to_NFC"><code>str.to_NFC</code></a>, <a
-href="#str.to_NFD"><code>str.to_NFD</code></a>, <a
-href="#str.to_NFKC"><code>str.to_NFKC</code></a>, <a
-href="#str.to_NFKD"><code>str.to_NFKD</code></a>, <a
 href="#str.to_casefold"><code>str.to_casefold</code></a>, <a
-href="#str.to_characters"><code>str.to_characters</code></a>, <a
-href="#str.to_cluster_codepoints"><code>str.to_cluster_codepoints</code></a>,
-<a href="#str.to_codepoints"><code>str.to_codepoints</code></a>, <a
-href="#str.to_graphemes"><code>str.to_graphemes</code></a>, <a
 href="#str.to_lowercase"><code>str.to_lowercase</code></a>, <a
 href="#str.to_lowercase_first"><code>str.to_lowercase_first</code></a>,
 <a href="#str.to_substrings"><code>str.to_substrings</code></a>, <a
@@ -582,14 +584,13 @@ href="#UTF_32BE"><code>UTF_32BE</code></a>, <a
 href="#UTF_32LE"><code>UTF_32LE</code></a>, <a
 href="#UTF_8"><code>UTF_8</code></a>, <a
 href="#ber"><code>ber</code></a>, <a href="#bool"><code>bool</code></a>,
-<a href="#bool.read"><code>bool.read</code></a>, <a
+<a href="#bool.str_r_w"><code>bool.str_r_w</code></a>, <a
 href="#bool.write"><code>bool.write</code></a>, <a
 href="#bytes"><code>bytes</code></a>, <a
-href="#bytes.from_sint"><code>bytes.from_sint</code></a>, <a
 href="#decimal"><code>decimal</code></a>, <a
-href="#decimal.read"><code>decimal.read</code></a>, <a
+href="#decimal.str_r_w"><code>decimal.str_r_w</code></a>, <a
 href="#f64"><code>f64</code></a>, <a href="#int"><code>int</code></a>,
-<a href="#int.read"><code>int.read</code></a>, <a
+<a href="#int.str_r_w"><code>int.str_r_w</code></a>, <a
 href="#int.write"><code>int.write</code></a>, <a
 href="#int16"><code>int16</code></a>, <a
 href="#int16be"><code>int16be</code></a>, <a
@@ -602,12 +603,12 @@ href="#int64be"><code>int64be</code></a>, <a
 href="#int64le"><code>int64le</code></a>, <a
 href="#int8"><code>int8</code></a>, <a
 href="#list"><code>list</code></a>, <a href="#nat"><code>nat</code></a>,
-<a href="#nat.read"><code>nat.read</code></a>, <a
+<a href="#nat.str_r_w"><code>nat.str_r_w</code></a>, <a
 href="#nat.write"><code>nat.write</code></a>, <a
 href="#num"><code>num</code></a>, <a
-href="#num.read"><code>num.read</code></a>, <a
+href="#num.str_r_w"><code>num.str_r_w</code></a>, <a
 href="#rat"><code>rat</code></a>, <a
-href="#rat.read"><code>rat.read</code></a>, <a
+href="#rat.str_r_w"><code>rat.str_r_w</code></a>, <a
 href="#rat.write"><code>rat.write</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
 <a href="#s16be"><code>s16be</code></a>, <a
@@ -619,11 +620,11 @@ href="#s64"><code>s64</code></a>, <a
 href="#s64be"><code>s64be</code></a>, <a
 href="#s64le"><code>s64le</code></a>, <a href="#s8"><code>s8</code></a>,
 <a href="#sint"><code>sint</code></a>, <a
-href="#sint.read"><code>sint.read</code></a>, <a
+href="#sint.str_r_w"><code>sint.str_r_w</code></a>, <a
 href="#sint.write"><code>sint.write</code></a>, <a
 href="#sleb128"><code>sleb128</code></a>, <a
 href="#srat"><code>srat</code></a>, <a
-href="#srat.read"><code>srat.read</code></a>, <a
+href="#srat.str_r_w"><code>srat.str_r_w</code></a>, <a
 href="#srat.write"><code>srat.write</code></a>, <a
 href="#str"><code>str</code></a>, <a href="#u128"><code>u128</code></a>,
 <a href="#u16"><code>u16</code></a>, <a
@@ -636,7 +637,7 @@ href="#u64"><code>u64</code></a>, <a
 href="#u64be"><code>u64be</code></a>, <a
 href="#u64le"><code>u64le</code></a>, <a href="#u8"><code>u8</code></a>,
 <a href="#uint"><code>uint</code></a>, <a
-href="#uint.read"><code>uint.read</code></a>, <a
+href="#uint.str_r_w"><code>uint.str_r_w</code></a>, <a
 href="#uint.write"><code>uint.write</code></a>, <a
 href="#uint1"><code>uint1</code></a>, <a
 href="#uint16"><code>uint16</code></a>, <a
@@ -653,7 +654,7 @@ href="#uint64le"><code>uint64le</code></a>, <a
 href="#uint8"><code>uint8</code></a>, <a
 href="#uleb128"><code>uleb128</code></a>, <a
 href="#urat"><code>urat</code></a>, <a
-href="#urat.read"><code>urat.read</code></a>, <a
+href="#urat.str_r_w"><code>urat.str_r_w</code></a>, <a
 href="#urat.write"><code>urat.write</code></a>, <a
 href="#utf16"><code>utf16</code></a>, <a
 href="#utf16be"><code>utf16be</code></a>, <a
@@ -866,6 +867,11 @@ a regex (one that matches empty too: re"(?m)^"; no item is empty);
 without an argument reads it; with one a new handle on the same stream
 with it, h unchanged, also for the same sep:
 stdin._separator(re"(?m)^")</p>
+<p><a id=".shift"></a></p>
+<h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
+<p>the next n values of the random stream r, a list, each given once;
+r._shift() the next one (AOE, batch 71): random.stream(seed: 42, range:
+[1 .. 6])._shift(10)</p>
 <p><a id=".signal"></a></p>
 <h3 id="t_signaln-tasks"><code>t._signal(n)</code> (tasks)</h3>
 <p>sends the signal n (signal.term, signal.hup, …) to the task or
@@ -1229,10 +1235,10 @@ to a site's style check outside the compiler,
 <li>str(x) → ._types.str(x) -- the cast; str() the type, as bool, bytes,
 sint, uint, srat, urat, list, f64, int, nat, rat</li>
 <li>str.to_uppercase(s) → ._types.str.to_uppercase(s) -- a type's name
-space, as uint.read(s), bytes.from_sint(L)</li>
+space, as uint.str_r_w(s), sint.byte_r_w(L)</li>
 <li>s128() → ._types.s128() -- the native types s8, s16, s32, s64, s128,
 u8, u16, u32, u64, u128 (queue 177)</li>
-<li>decimal(x, d) → ._decimal(x, d) -- as decimal.read(s, d)</li>
+<li>decimal(x, d) → ._decimal(x, d) -- as decimal.str_r_w(s, d)</li>
 <li>contfrac(x) → ._contfrac(x) -- as contfrac.nearest(x)</li>
 </ul>
 <p><a id="bare_001"></a></p>
@@ -1609,10 +1615,11 @@ href="#binnot"><code>binnot</code></a></p>
 <p><a id="bool"></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; the name space of
-bool.read and bool.write</p>
-<p><a id="bool.read"></a></p>
-<h3 id="boolreads-types"><code>bool.read(s)</code> (types)</h3>
-<p>the bool the str s writes: "True" or "False"</p>
+bool.str_r_w and bool.write</p>
+<p><a id="bool.str_r_w"></a></p>
+<h3 id="boolstr_r_wx-types"><code>bool.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the bool the str x writes, "True" or
+"False"; the str of the bool x</p>
 <p><a id="bool.write"></a></p>
 <h3 id="boolwriteb-types"><code>bool.write(b)</code> (types)</h3>
 <p>the str of the bool b: "True" or "False"</p>
@@ -1620,10 +1627,6 @@ bool.read and bool.write</p>
 <h3 id="bytesx-types"><code>bytes(x)</code> (types)</h3>
 <p>x as a bytes value: of a str its UTF-8, of a list its numbers from 0
 to 255; bytes() the type</p>
-<p><a id="bytes.from_sint"></a></p>
-<h3 id="bytesfrom_sintl-types"><code>bytes.from_sint(L)</code>
-(types)</h3>
-<p>a bytes value of numbers from -128 to 127 (spec §7a.1, VR)</p>
 <p><a id="call"></a></p>
 <h3 id="callf-l-lists"><code>call(f, L)</code> (lists)</h3>
 <p>f with the elements of L as its arguments, f(@L)</p>
@@ -1641,17 +1644,17 @@ ccy_USD (2 decimals), ccy_JPY (0), ccy_KWD (3), ccy_CLF (4), ccy_XTS
 (the code for tests) and ccy_XXX (no currency), these two without a
 minor unit: exact, any number of decimals. Each is a type of the using
 block, read and written by its presentation (A05):
-ccy_EUR.read("12.34"), str(ccy_JPY(1500)) is "1500"; its parts are .code
-("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two
+ccy_EUR.str_r_w("12.34"), str(ccy_JPY(1500)) is "1500"; its parts are
+.code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two
 currencies never mix (A05): ccy_EUR(1) + ccy_USD(1) is an error; a
 program converts by the number and its own rate, ccy_EUR(srat(x) *
 rate). The table below is written as a generator from SIX's list-one.xml
 (ISO 4217, the current codes) would write it: one line a currency, its
 alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s).
 The generator and its check per release come later. ? use("ccy");
-[ccy_EUR.read("12.34"), str(ccy_JPY(1500)), ccy_EUR.code,
+[ccy_EUR.str_r_w("12.34"), str(ccy_JPY(1500)), ccy_EUR.code,
 ccy_EUR.numeric, ccy_KWD.decimals] &gt; [12.34,"1500","EUR",978,3] ?
-use("ccy"); str(ccy_XTS.read("0.125") + ccy_XTS(1)) &gt; "1.125"</p>
+use("ccy"); str(ccy_XTS.str_r_w("0.125") + ccy_XTS(1)) &gt; "1.125"</p>
 <p><a id="ccy.codes"></a></p>
 <h3 id="ccycodes-ccy"><code>ccy.codes()</code> (ccy)</h3>
 <p>the alphabetic codes of the module's currencies, in the order of the
@@ -1851,9 +1854,12 @@ only; its value the last argument</p>
 <h3 id="decimalx-n-types"><code>decimal(x, @n)</code> (types)</h3>
 <p>x as a decimal, exact: decimal(1/4) is 0.25; decimal(1/3, 2) is an
 error (no exact decimal)</p>
-<p><a id="decimal.read"></a></p>
-<h3 id="decimalreads-types"><code>decimal.read(s)</code> (types)</h3>
-<p>the decimal the str s writes, exact: decimal.read("0.25")</p>
+<p><a id="decimal.str_r_w"></a></p>
+<h3 id="decimalstr_r_wx-d-types"><code>decimal.str_r_w(x, @d)</code>
+(types)</h3>
+<p>both ways by the type of x: the decimal the str x writes, exact,
+decimal.str_r_w("0.25"); the str of x as a decimal, decimal.str_r_w(1/4)
+is "0.25"</p>
 <p><a id="defer"></a></p>
 <h3 id="defere-control"><code>defer(e)</code> (control)</h3>
 <p>e runs when the block ends, however it ends (an error, a leave, an
@@ -2191,15 +2197,16 @@ level, the place, the text; its value the last argument</p>
 (lists)</h3>
 <p>the product of the list L cast to int, prod(sint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="int.read"></a></p>
-<h3 id="intreads-types"><code>int.read(s)</code> (types)</h3>
-<p>an alias of sint.read (spec §7a): the whole number with a sign the
-str s writes: sint.read("-12") is -12</p>
 <p><a id="int.sort"></a></p>
 <h3 id="intsortl-f1-lists"><code>int.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to int, sorted as sort sorts, sort(sint(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="int.str_r_w"></a></p>
+<h3 id="intstr_r_wx-types"><code>int.str_r_w(x)</code> (types)</h3>
+<p>an alias of sint.str_r_w (spec §7a): both ways by the type of x: the
+whole number with a sign the str x writes, sint.str_r_w("-12") is -12;
+the str of the whole number x</p>
 <p><a id="int.sum"></a></p>
 <h3 id="intsuml-f1-lists"><code>int.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1:
@@ -2423,15 +2430,16 @@ names([a: 1, 2]) is ["a",""]</p>
 (lists)</h3>
 <p>the product of the list L cast to nat, prod(uint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="nat.read"></a></p>
-<h3 id="natreads-types"><code>nat.read(s)</code> (types)</h3>
-<p>an alias of uint.read (spec §7a): the whole number the str s writes,
-from 0: uint.read("12") is 12</p>
 <p><a id="nat.sort"></a></p>
 <h3 id="natsortl-f1-lists"><code>nat.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to nat, sorted as sort sorts, sort(uint(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="nat.str_r_w"></a></p>
+<h3 id="natstr_r_wx-types"><code>nat.str_r_w(x)</code> (types)</h3>
+<p>an alias of uint.str_r_w (spec §7a): both ways by the type of x: the
+whole number from 0 the str x writes, uint.str_r_w("12") is 12; the str
+of the whole number x, uint.str_r_w(12) is "12"</p>
 <p><a id="nat.sum"></a></p>
 <h3 id="natsuml-f1-lists"><code>nat.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1:
@@ -2473,11 +2481,12 @@ level, the place, the text; its value the last argument</p>
 <p>the state undef, no value</p>
 <p><a id="num"></a></p>
 <h3 id="num-types"><code>num</code> (types)</h3>
-<p>the name space of the numbers of any kind: num.read(s)</p>
-<p><a id="num.read"></a></p>
-<h3 id="numreads-types"><code>num.read(s)</code> (types)</h3>
-<p>the number the str s writes, of the kind it writes: num.read("1/3") a
-rational, num.read("7") a whole number</p>
+<p>the name space of the numbers of any kind: num.str_r_w(x)</p>
+<p><a id="num.str_r_w"></a></p>
+<h3 id="numstr_r_wx-types"><code>num.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the number the str x writes, of the kind
+it writes, num.str_r_w("1/3") a rational, num.str_r_w("7") a whole
+number; the str of the number x</p>
 <p><a id="once"></a></p>
 <h3 id="once-control"><code>once</code> (control)</h3>
 <p>a word of a declaration: my.mut(.once f= 0), a flag that only
@@ -2617,6 +2626,26 @@ real</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>prod([])</code></td><td class="r"><code>1</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
+<p><a id="random"></a></p>
+<h3 id="random-numbers"><code>random</code> (numbers)</h3>
+<p>the name space of random values: random.stream(seed: s, range: [a ..
+b]), a handle of them, each given once by r._shift(n)</p>
+<p><a id="random.stream"></a></p>
+<h3
+id="randomstreamseed-oo-range-oo-range_ends-oo-lists"><code class="long">random.stream(seed= oo, range= oo, range_ends= oo)</code>
+(lists)</h3>
+<p>a handle of random values, each given once (AOE, batch 71):
+r._shift(n) the next n, a list, r._shift() the next one; the same seed
+gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by
+the SHA-256 of str(s)); with range: whole numbers from a to b, each as
+likely (no modulo bias); without, a real in [0, 1) of unlimited
+precision, its bits drawn as a rendering or a comparison needs them;
+without seed: the system's entropy, never the same twice; a range
+written [a .. b] in the call goes by its ends (range_ends: [a, b]),
+never walked</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
+</table></div>
 <p><a id="rat"></a></p>
 <h3 id="ratx-types"><code>rat(x)</code> (types)</h3>
 <p>an alias of urat (spec §7a): rat(x) is urat(x)</p>
@@ -2633,15 +2662,16 @@ real</p>
 (lists)</h3>
 <p>the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="rat.read"></a></p>
-<h3 id="ratreads-types"><code>rat.read(s)</code> (types)</h3>
-<p>an alias of urat.read (spec §7a): the rational from 0 the str s
-writes, exact: urat.read("1/2"), urat.read("0.5")</p>
 <p><a id="rat.sort"></a></p>
 <h3 id="ratsortl-f1-lists"><code>rat.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="rat.str_r_w"></a></p>
+<h3 id="ratstr_r_wx-types"><code>rat.str_r_w(x)</code> (types)</h3>
+<p>an alias of urat.str_r_w (spec §7a): both ways by the type of x: the
+rational from 0 the str x writes, exact, urat.str_r_w("1/2"),
+urat.str_r_w("0.5"); the str of the rational x</p>
 <p><a id="rat.sum"></a></p>
 <h3 id="ratsuml-f1-lists"><code>rat.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1:
@@ -2696,10 +2726,11 @@ href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <h3
 id="roundhalf_randomx-step1-numbers"><code class="long">round.half_random(x, @step[...1])</code>
 (numbers)</h3>
-<p>a stand-in until the random stream (WW): a tie goes the other way
-from the previous tie, the first up, one count per process; other values
-as round; impure: a lazy context refuses it, a task claimed pure too
-[async.impure]</p>
+<p>x rounded to the nearest whole number (or multiple of step), a tie up
+or down as the process's random stream says (AOE, batch 71; WW's
+stand-in, each tie the other way, before), the stream keyed by the
+system's entropy; other values as round; impure: a lazy context refuses
+it, a task claimed pure too [async.impure]</p>
 <p><a id="round.half_to_away"></a></p>
 <h3
 id="roundhalf_to_awayx-step1-numbers"><code class="long">round.half_to_away(x, @step[...1])</code>
@@ -2827,6 +2858,11 @@ undef before; read in a defer</p>
 <p><a id="sint"></a></p>
 <h3 id="sintx-types"><code>sint(x)</code> (types)</h3>
 <p>x as a whole number with a sign; sint() the type; int its alias</p>
+<p><a id="sint.byte_r_w"></a></p>
+<h3 id="sintbyte_r_wl-lists"><code>sint.byte_r_w(L)</code> (lists)</h3>
+<p>both ways by the type of L (AOG, batch 71): a list of numbers from
+-128 to 127 as a bytes value; a bytes value as its bytes read as sint, a
+list of numbers from -128 to 127 (spec §7a.1, VR)</p>
 <p><a id="sint.max"></a></p>
 <h3 id="sintmaxv1-lists"><code>sint.max(@v[1...])</code> (lists)</h3>
 <p>the greatest of v (or of the one list v) cast to sint, max(sint(if(1
@@ -2840,15 +2876,15 @@ undef before; read in a defer</p>
 (lists)</h3>
 <p>the product of the list L cast to sint, prod(sint(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
-<p><a id="sint.read"></a></p>
-<h3 id="sintreads-types"><code>sint.read(s)</code> (types)</h3>
-<p>the whole number with a sign the str s writes: sint.read("-12") is
--12</p>
 <p><a id="sint.sort"></a></p>
 <h3 id="sintsortl-f1-lists"><code>sint.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to sint, sorted as sort sorts, sort(sint(L), @f)
 (spec §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="sint.str_r_w"></a></p>
+<h3 id="sintstr_r_wx-types"><code>sint.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the whole number with a sign the str x
+writes, sint.str_r_w("-12") is -12; the str of the whole number x</p>
 <p><a id="sint.sum"></a></p>
 <h3 id="sintsuml-f1-lists"><code>sint.sum(L, @f[...1])</code>
 (lists)</h3>
@@ -2912,15 +2948,16 @@ is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)</p>
 (lists)</h3>
 <p>the product of the list L cast to srat, prod(srat(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
-<p><a id="srat.read"></a></p>
-<h3 id="sratreads-types"><code>srat.read(s)</code> (types)</h3>
-<p>the rational with a sign the str s writes, exact: srat.read("-1/2")
-is -0.5</p>
 <p><a id="srat.sort"></a></p>
 <h3 id="sratsortl-f1-lists"><code>srat.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to srat, sorted as sort sorts, sort(srat(L), @f)
 (spec §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="srat.str_r_w"></a></p>
+<h3 id="sratstr_r_wx-types"><code>srat.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the rational with a sign the str x
+writes, exact, srat.str_r_w("-1/2") is -0.5; the str of the rational
+x</p>
 <p><a id="srat.sum"></a></p>
 <h3 id="sratsuml-f1-lists"><code>srat.sum(L, @f[...1])</code>
 (lists)</h3>
@@ -2944,6 +2981,22 @@ item, str.splitw(stdin)</p>
 <h3 id="strx-types"><code>str(x)</code> (types)</h3>
 <p>the text of x, as say writes it: str(12) is "12"; str() the type; the
 name space of the text functions, str.NAME(s)</p>
+<p><a id="str.NF1C_r_w"></a></p>
+<h3 id="strnf1c_r_ws-text"><code>str.NF1C_r_w(s)</code> (text)</h3>
+<p>s in NF1C: each cluster in NFKC where that is shorter in code points
+and one cluster, else in NFC</p>
+<p><a id="str.NFC_r_w"></a></p>
+<h3 id="strnfc_r_ws-text"><code>str.NFC_r_w(s)</code> (text)</h3>
+<p>s in Unicode normalization form C, composed</p>
+<p><a id="str.NFD_r_w"></a></p>
+<h3 id="strnfd_r_ws-text"><code>str.NFD_r_w(s)</code> (text)</h3>
+<p>s in Unicode normalization form D, decomposed</p>
+<p><a id="str.NFKC_r_w"></a></p>
+<h3 id="strnfkc_r_ws-text"><code>str.NFKC_r_w(s)</code> (text)</h3>
+<p>s in Unicode normalization form KC, compatibility composed</p>
+<p><a id="str.NFKD_r_w"></a></p>
+<h3 id="strnfkd_r_ws-text"><code>str.NFKD_r_w(s)</code> (text)</h3>
+<p>s in Unicode normalization form KD, compatibility decomposed</p>
 <p><a id="str._print"></a></p>
 <h3 id="str_printv-io"><code>str._print(@v)</code> (io)</h3>
 <p>the memory handle's print (ZE, the user, 2026-11-28): the texts of v
@@ -2960,6 +3013,12 @@ nothing else taken off</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\x{0a}&quot;]</code></td></tr>
 </table></div>
+<p><a id="str.codepoint_r_w"></a></p>
+<h3 id="strcodepoint_r_wx-text"><code>str.codepoint_r_w(x)</code>
+(text)</h3>
+<p>both ways by the type of x: the code points of the str x in order, a
+list of codepoint; the str of the code points x, str.codepoint_r_w([65])
+is "A"</p>
 <p><a id="str.contains"></a></p>
 <h3 id="strcontainss-t-text"><code>str.contains(s, t)</code> (text)</h3>
 <p>whether s holds t, as str.index finds it</p>
@@ -2979,10 +3038,12 @@ equivalence</p>
 <p><a id="str.fc"></a></p>
 <h3 id="strfc-text"><code>str.fc</code> (text)</h3>
 <p>after use("_perlish"): an alias of str.to_casefold (spec §7a)</p>
-<p><a id="str.from_codepoints"></a></p>
-<h3 id="strfrom_codepointsl-text"><code>str.from_codepoints(L)</code>
+<p><a id="str.grapheme_r_w"></a></p>
+<h3 id="strgrapheme_r_wx-text"><code>str.grapheme_r_w(x)</code>
 (text)</h3>
-<p>the str of the code points L: str.from_codepoints([65]) is "A"</p>
+<p>both ways by the type of x: the characters (grapheme clusters) of the
+str x, a list of str; the str of the list x of str joined; str.split(s)
+the same on a str</p>
 <p><a id="str.index"></a></p>
 <h3 id="strindexs-t-text"><code>str.index(s, t)</code> (text)</h3>
 <p>the position of the first t in s, counted in characters as str.substr
@@ -3036,7 +3097,7 @@ clusters)</p>
 <p><a id="str.split"></a></p>
 <h3 id="strsplit-text"><code>str.split(…)</code> (text)</h3>
 <p>an alias (spec §7a), by the number of arguments: with 1 argument
-str.to_characters, with 2 arguments str.to_substrings</p>
+str.grapheme_r_w, with 2 arguments str.to_substrings</p>
 <p><a id="str.splitw"></a></p>
 <h3 id="strsplitws-text"><code>str.splitw(s)</code> (text)</h3>
 <p>the parts of s between White_Space characters (a line end one of
@@ -3051,46 +3112,11 @@ common helper.")</p>
 <h3 id="strsubstrs-i-n1-text"><code>str.substr(s, i, @n[...1])</code>
 (text)</h3>
 <p>Perl's rules: i &lt; 0 from the end; n clamped</p>
-<p><a id="str.to_NF1C"></a></p>
-<h3 id="strto_nf1cs-text"><code>str.to_NF1C(s)</code> (text)</h3>
-<p>s in NF1C: each cluster in NFKC where that is shorter in code points
-and one cluster, else in NFC</p>
-<p><a id="str.to_NFC"></a></p>
-<h3 id="strto_nfcs-text"><code>str.to_NFC(s)</code> (text)</h3>
-<p>s in Unicode normalization form C, composed</p>
-<p><a id="str.to_NFD"></a></p>
-<h3 id="strto_nfds-text"><code>str.to_NFD(s)</code> (text)</h3>
-<p>s in Unicode normalization form D, decomposed</p>
-<p><a id="str.to_NFKC"></a></p>
-<h3 id="strto_nfkcs-text"><code>str.to_NFKC(s)</code> (text)</h3>
-<p>s in Unicode normalization form KC, compatibility composed</p>
-<p><a id="str.to_NFKD"></a></p>
-<h3 id="strto_nfkds-text"><code>str.to_NFKD(s)</code> (text)</h3>
-<p>s in Unicode normalization form KD, compatibility decomposed</p>
 <p><a id="str.to_casefold"></a></p>
 <h3 id="strto_casefolds-text"><code>str.to_casefold(s)</code>
 (text)</h3>
 <p>s case-folded, for comparing without case: "Straße" gives
 "strasse"</p>
-<p><a id="str.to_characters"></a></p>
-<h3 id="strto_characterss-text"><code>str.to_characters(s)</code>
-(text)</h3>
-<p>the characters of s, each a grapheme cluster, a list of str;
-str.split(s) the same</p>
-<p><a id="str.to_cluster_codepoints"></a></p>
-<h3
-id="strto_cluster_codepointss-text"><code>str.to_cluster_codepoints(s)</code>
-(text)</h3>
-<p>the code points of each character (grapheme cluster) of s, a list per
-character</p>
-<p><a id="str.to_codepoints"></a></p>
-<h3 id="strto_codepointss-text"><code>str.to_codepoints(s)</code>
-(text)</h3>
-<p>the code points of s, in order</p>
-<p><a id="str.to_graphemes"></a></p>
-<h3 id="strto_graphemess-text"><code>str.to_graphemes(s)</code>
-(text)</h3>
-<p>the grapheme clusters of s, a list of str</p>
 <p><a id="str.to_lowercase"></a></p>
 <h3 id="strto_lowercases-text"><code>str.to_lowercase(s)</code>
 (text)</h3>
@@ -3265,19 +3291,37 @@ its alias</p>
 (lists)</h3>
 <p>the product of the list L cast to uint, prod(uint(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
-<p><a id="uint.read"></a></p>
-<h3 id="uintreads-types"><code>uint.read(s)</code> (types)</h3>
-<p>the whole number the str s writes, from 0: uint.read("12") is 12</p>
 <p><a id="uint.sort"></a></p>
 <h3 id="uintsortl-f1-lists"><code>uint.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to uint, sorted as sort sorts, sort(uint(L), @f)
 (spec §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="uint.str_r_w"></a></p>
+<h3 id="uintstr_r_wx-types"><code>uint.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the whole number from 0 the str x writes,
+uint.str_r_w("12") is 12; the str of the whole number x,
+uint.str_r_w(12) is "12"</p>
 <p><a id="uint.sum"></a></p>
 <h3 id="uintsuml-f1-lists"><code>uint.sum(L, @f[...1])</code>
 (lists)</h3>
 <p>the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
+<p><a id="uint.unicode_r_w"></a></p>
+<h3 id="uintunicode_r_wx-lists"><code>uint.unicode_r_w(x)</code>
+(lists)</h3>
+<p>what Unicode says of the code point c (AOF addition 2, batch 71),
+from UnicodeData.txt: a record [name:, category:, decomposition:, tag:],
+the name ("" for a control, a private use, a surrogate or an unassigned
+code point; an ideograph and a Hangul syllable by the rules NR1 and
+NR2), the General_Category by its short name (Lu, Ll … Cn), the
+decomposition one level deep, a list of codepoints, and its tag (none,
+canonical, compat, font, noBreak, initial, medial, final, isolated,
+circle, super, sub, vertical, wide, narrow, small, square, fraction);
+the other way, of a name (or of such a record) the code point it
+names</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>uint.unicode_r_w(\x{FB01})</code></td><td class="r"><code>[name:&quot;LATIN SMALL LIGATURE FI&quot;,category:&quot;Ll&quot;,decomposition:[\x{66},\x{69}],tag:&quot;compat&quot;]</code></td></tr>
+</table></div>
 <p><a id="uint.write"></a></p>
 <h3 id="uintwriten-types"><code>uint.write(n)</code> (types)</h3>
 <p>the str of the whole number n</p>
@@ -3357,15 +3401,16 @@ round</p>
 (lists)</h3>
 <p>the product of the list L cast to urat, prod(urat(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
-<p><a id="urat.read"></a></p>
-<h3 id="uratreads-types"><code>urat.read(s)</code> (types)</h3>
-<p>the rational from 0 the str s writes, exact: urat.read("1/2"),
-urat.read("0.5")</p>
 <p><a id="urat.sort"></a></p>
 <h3 id="uratsortl-f1-lists"><code>urat.sort(L, @f[...1])</code>
 (lists)</h3>
 <p>the list L cast to urat, sorted as sort sorts, sort(urat(L), @f)
 (spec §7a.1: T.f(x) is f(T(x)))</p>
+<p><a id="urat.str_r_w"></a></p>
+<h3 id="uratstr_r_wx-types"><code>urat.str_r_w(x)</code> (types)</h3>
+<p>both ways by the type of x: the rational from 0 the str x writes,
+exact, urat.str_r_w("1/2"), urat.str_r_w("0.5"); the str of the rational
+x</p>
 <p><a id="urat.sum"></a></p>
 <h3 id="uratsuml-f1-lists"><code>urat.sum(L, @f[...1])</code>
 (lists)</h3>
@@ -3474,18 +3519,6 @@ nothing)</p>
 <p>2^n, n a bit number</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.bytes_from_sint"></a></p>
-<h3
-id="__core__bytes_from_sintl-core"><code>__CORE__.bytes_from_sint(L)</code>
-(<strong>CORE</strong>)</h3>
-<p>bytes.from_sint: a bytes value of numbers from -128 to 127 (spec
-§7a.1, VR)</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
-href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
-href="#bytes"><code>bytes</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l-core"><code>__CORE__.call(name, L)</code>
 (<strong>CORE</strong>)</h3>
@@ -4258,6 +4291,28 @@ of a str</p>
 (<strong>CORE</strong>)</h3>
 <p>f of a and b, as a lazy element: an effect there is an error
 (YO.3)</p>
+<p><a id="__CORE__.random_stream"></a></p>
+<h3
+id="__core__random_streamseed-oo-range-oo-range_ends-oo-core"><code class="long">__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)</code>
+(<strong>CORE</strong>)</h3>
+<p>random.stream(seed: s, range: [a .. b]): a handle of random values,
+each given once (AOE, batch 71): r._shift(n) the next n, a list,
+r._shift() the next one; the same seed gives the same values, in both
+runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with
+range: whole numbers from a to b, each as likely (no modulo bias);
+without, a real in [0, 1) of unlimited precision, its bits drawn as a
+rendering or a comparison needs them; without seed: the system's
+entropy, never the same twice; a range written [a .. b] in the call goes
+by its ends (range_ends: [a, b]), never walked</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
+</table></div>
+<p>Calls: <a href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>,
+<a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.range_chars"></a></p>
 <h3
 id="__core__range_charsa-c-core"><code>__CORE__.range_chars(a, c)</code>
@@ -4352,10 +4407,11 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__round_half_randomx-step1-core"><code class="long">__CORE__.round_half_random(x, @step[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>round.half_random, a stand-in until the random stream (WW): a tie
-goes the other way from the previous tie, the first up, one count per
-process; other values as round; impure: a lazy context refuses it, a
-task claimed pure too [async.impure]</p>
+<p>round.half_random: x rounded to the nearest whole number (or multiple
+of step), a tie up or down as the process's random stream says (AOE,
+batch 71; WW's stand-in, each tie the other way, before), the stream
+keyed by the system's entropy; other values as round; impure: a lazy
+context refuses it, a task claimed pure too [async.impure]</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.round_half_to_oo"><code>__CORE__.round_half_to_oo</code></a>,
@@ -4439,6 +4495,20 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes)
 or of the bytes x, its 32 bytes, the runtime's own (the module hash,
 use("hash"))</p>
+<p><a id="__CORE__.sint_byte_r_w"></a></p>
+<h3
+id="__core__sint_byte_r_wl-core"><code>__CORE__.sint_byte_r_w(L)</code>
+(<strong>CORE</strong>)</h3>
+<p>sint.byte_r_w: both ways by the type of L (AOG, batch 71): a list of
+numbers from -128 to 127 as a bytes value; a bytes value as its bytes
+read as sint, a list of numbers from -128 to 127 (spec §7a.1, VR)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
+href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
+href="#bytes"><code>bytes</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a>, <a
+href="#sint"><code>sint</code></a></p>
 <p><a id="__CORE__.sint_max"></a></p>
 <h3
 id="__core__sint_maxv1-core"><code>__CORE__.sint_max(@v[1...])</code>
@@ -4944,6 +5014,28 @@ id="__core__uint_suml-f1-core"><code>__CORE__.uint_sum(L, @f[...1])</code>
 §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#sum"><code>sum</code></a>, <a
 href="#uint"><code>uint</code></a></p>
+<p><a id="__CORE__.uint_unicode_r_w"></a></p>
+<h3
+id="__core__uint_unicode_r_wx-core"><code>__CORE__.uint_unicode_r_w(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>uint.unicode_r_w(c): what Unicode says of the code point c (AOF
+addition 2, batch 71), from UnicodeData.txt: a record [name:, category:,
+decomposition:, tag:], the name ("" for a control, a private use, a
+surrogate or an unassigned code point; an ideograph and a Hangul
+syllable by the rules NR1 and NR2), the General_Category by its short
+name (Lu, Ll … Cn), the decomposition one level deep, a list of
+codepoints, and its tag (none, canonical, compat, font, noBreak,
+initial, medial, final, isolated, circle, super, sub, vertical, wide,
+narrow, small, square, fraction); the other way, of a name (or of such a
+record) the code point it names</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>uint.unicode_r_w(\x{FB01})</code></td><td class="r"><code>[name:&quot;LATIN SMALL LIGATURE FI&quot;,category:&quot;Ll&quot;,decomposition:[\x{66},\x{69}],tag:&quot;compat&quot;]</code></td></tr>
+</table></div>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#floor"><code>floor</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.urat_max"></a></p>
 <h3
 id="__core__urat_maxv1-core"><code>__CORE__.urat_max(@v[1...])</code>
@@ -5121,7 +5213,8 @@ href="#str"><code>str</code></a></p>
 <p>a real with a decimal text as the exact rational it is (A21.6);
 another number, a</p>
 <p>surd among them, as is (item 176, 2026-12-02)</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
+<p>Calls: <a href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a>, <a
 href="#srat"><code>srat</code></a></p>
 <p><a id="format.fmt_exp10"></a></p>
 <h3 id="formatfmt_exp10a-format"><code>format.fmt_exp10(a)</code>
