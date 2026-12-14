@@ -20,6 +20,7 @@ backslash form exists only inside a quote or a set.
 | Perl | rud1 | Mind |
 |---|---|---|
 | `\d \D \s \S \w \W` | `&d &D &s &S &w &W` | ASCII only, always (Perl: 680 digits without `/a` at Unicode 15.0.0, 770 at 17.0.0; run) |
+| `unpack "A3", $s` on a decoded string | `unpack(t{a3}, s)` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` takes a cluster by its base in NFD (`%[a-z]` takes é both ways, `&d` the keycap 3); values are `str` (AOC addition 7) |
 | `\h \H \v \V` | `&h &H &v &V` | ASCII only (entry 8) |
 | `\N` | `&N` | any byte but LF |
 | `\N{name}` | `\N{name}` | inside a quote or a set; a character by its name |
@@ -52,12 +53,16 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | Pattern | Subject | Perl | rud1 | Mind |
 |---|---|---|---|---|
 | `^.$` | `"e\u{301}"` (é) | | X | clusters, never code points: `.` takes é whole (Perl's `\X`) |
-| `\w` | `"é"` | X | X | `\d`, `\w`, `\s`, `\h`, `\v` and a set take a cluster by its base character, its first code point in NFC, any script (queue 370) |
+| `\w` | `"é"` | X | X | `\d`, `\w`, `\s`, `\h`, `\v` and a set take a cluster by its base character, its first code point in NFD, any script (queues 370, 373) |
 | `\d` | `"\u{663}"` | X | X | a decimal digit of any script (Nd) |
-| `[a-z]` | `"e\u{301}"` | X | | Perl takes the `e` alone; the cluster in NFC is `"é"`, its base U+E9 |
+| `[a-z]`, rud1 `[a..z]` | `"e\u{301}"` | X | X | Perl takes the `e` alone; rud1 the whole cluster, its base in NFD `e` (queue 373) |
+| `[a-z]`, rud1 `[a..z]` | `"\u{E9}"` (é) | | X | both spellings alike: the base is the first code point in NFD; `[à..ÿ]` takes both too |
+| `[a-z]` | `"-"` | | | an error that names `..`: a range is `[a..z]`, as rud1's `[1 .. 6]`; a `-` only as `\-`; a lone `.` a member (AOC addition 11) |
 | `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | X | by its base `3`; the whole keycap is the match |
 | `[[:digit:]]` | the same | X | | a POSIX class takes exactly one ASCII character |
 | `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `bytes` the classes are ASCII only |
+| `[]a]` | `"]"` | X | | an error: a `]` or `[` in a set only escaped, `[\]a]` (AOC addition 9) |
+| `[a-f 0-9]`, rud1 `[a..f 0..9]` | `" "` | X | | a bare blank in a set is no member, ignored as in `%[…]`, with a warning; a space is `\ ` or `\x{20}`; `-p.warnings.regex.allow_blank_in_set=1` allows it (AOC additions 12, 13) |
 | `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
 | `é` | `"e\u{301}"` | | X | NFC, as `==` |
@@ -70,10 +75,10 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, U
 | Class | Code points |
 |---|---|
 | `\d` | 700+ (decimal digits, Nd) |
-| `[0-9]`, `[[:digit:]]` | 10 |
+| `[0..9]`, `[[:digit:]]` | 10 |
 | `\s` | 20+ (White_Space) |
 | `\h` | 10+ |
-| `\v` | 7 |
+| `\v` | 7 (U+000A LF, U+000B VT, U+000C FF, U+000D CR, U+0085 NEL, U+2028 LINE SEPARATOR, U+2029 PARAGRAPH SEPARATOR) |
 | `\w` | 100k+ (letters, decimal digits, `_`) |
 | `[[:alpha:]]` | 52 (0x41..0x5a, 0x61..0x7a) |
 | `[[:alnum:]]` | 62 (0x30..0x39, 0x41..0x5a, 0x61..0x7a) |
@@ -316,7 +321,8 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, U
 48. **A text field is `bytes`, not a `str`.** `unpack(t{name:C/a}, b"\x{02}hi")` is
     `[2, name:b"hi"]`: what was read is bytes, and nothing says they are UTF-8.
     `str(r.name)` is the checked way to a `str` (an `error` when they are not). Hex digits
-    (`h`, `H`) are a `str`.
+    (`h`, `H`) are a `str`. On a `str`, `unpack(t{a2}, "hi")`, it is a `str`:
+    the data is read by grapheme clusters (AOC addition 7).
 
 49. **`C3` is a list, and so is `C1`.** A count on a number code gives a list of that many
     numbers (`[1,2,3]`, `[1]`); without a count it is the number itself. Perl gives a flat

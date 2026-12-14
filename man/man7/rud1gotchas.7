@@ -43,6 +43,17 @@ ASCII only, always (Perl: 680 digits without \f[CR]/a\f[R] at Unicode
 15.0.0, 770 at 17.0.0; run)
 T}
 T{
+\f[CR]unpack \(dqA3\(dq, $s\f[R] on a decoded string
+T}@T{
+\f[CR]unpack(t{a3}, s)\f[R] on a \f[CR]str\f[R]
+T}@T{
+three clusters, not code points: \f[CR]\(dqcafe\(rsu{301}s\(dq\f[R]
+gives \f[CR]\(dqcaf\(dq\f[R], then \f[CR]a*\f[R]
+\f[CR]\(dq\('es\(dq\f[R]; a set or \f[CR]&d\f[R] takes a cluster by its
+base in NFD (\f[CR]%[a\-z]\f[R] takes \('e both ways, \f[CR]&d\f[R] the
+keycap 3); values are \f[CR]str\f[R] (AOC addition 7)
+T}
+T{
 \f[CR]\(rsh \(rsH \(rsv \(rsV\f[R]
 T}@T{
 \f[CR]&h &H &v &V\f[R]
@@ -250,7 +261,7 @@ X
 T}@T{
 \f[CR]\(rsd\f[R], \f[CR]\(rsw\f[R], \f[CR]\(rss\f[R], \f[CR]\(rsh\f[R],
 \f[CR]\(rsv\f[R] and a set take a cluster by its base character, its
-first code point in NFC, any script (queue 370)
+first code point in NFD, any script (queues 370, 373)
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -264,15 +275,38 @@ T}@T{
 a decimal digit of any script (Nd)
 T}
 T{
-\f[CR][a\-z]\f[R]
+\f[CR][a\-z]\f[R], rud1 \f[CR][a..z]\f[R]
 T}@T{
 \f[CR]\(dqe\(rsu{301}\(dq\f[R]
 T}@T{
 X
 T}@T{
+X
 T}@T{
-Perl takes the \f[CR]e\f[R] alone; the cluster in NFC is
-\f[CR]\(dq\('e\(dq\f[R], its base U+E9
+Perl takes the \f[CR]e\f[R] alone; rud1 the whole cluster, its base in
+NFD \f[CR]e\f[R] (queue 373)
+T}
+T{
+\f[CR][a\-z]\f[R], rud1 \f[CR][a..z]\f[R]
+T}@T{
+\f[CR]\(dq\(rsu{E9}\(dq\f[R] (\('e)
+T}@T{
+T}@T{
+X
+T}@T{
+both spellings alike: the base is the first code point in NFD;
+\f[CR][\(`a..\(:y]\f[R] takes both too
+T}
+T{
+\f[CR][a\-z]\f[R]
+T}@T{
+\f[CR]\(dq\-\(dq\f[R]
+T}@T{
+T}@T{
+T}@T{
+an error that names \f[CR]..\f[R]: a range is \f[CR][a..z]\f[R], as
+rud1\(aqs \f[CR][1 .. 6]\f[R]; a \f[CR]\-\f[R] only as
+\f[CR]\(rs\-\f[R]; a lone \f[CR].\f[R] a member (AOC addition 11)
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -306,6 +340,30 @@ X
 T}@T{
 \f[CR]\(rsh\f[R] and \f[CR]\(rsv\f[R] are classes, White_Space\(aqs two
 parts; on \f[CR]bytes\f[R] the classes are ASCII only
+T}
+T{
+\f[CR][]a]\f[R]
+T}@T{
+\f[CR]\(dq]\(dq\f[R]
+T}@T{
+X
+T}@T{
+T}@T{
+an error: a \f[CR]]\f[R] or \f[CR][\f[R] in a set only escaped,
+\f[CR][\(rs]a]\f[R] (AOC addition 9)
+T}
+T{
+\f[CR][a\-f 0\-9]\f[R], rud1 \f[CR][a..f 0..9]\f[R]
+T}@T{
+\f[CR]\(dq \(dq\f[R]
+T}@T{
+X
+T}@T{
+T}@T{
+a bare blank in a set is no member, ignored as in \f[CR]%[\&...]\f[R],
+with a warning; a space is \f[CR]\(rs \f[R] or \f[CR]\(rsx{20}\f[R];
+\f[CR]\-p.warnings.regex.allow_blank_in_set=1\f[R] allows it (AOC
+additions 12, 13)
 T}
 T{
 \f[CR]\(rsw+\f[R]
@@ -387,7 +445,7 @@ T}@T{
 700+ (decimal digits, Nd)
 T}
 T{
-\f[CR][0\-9]\f[R], \f[CR][[:digit:]]\f[R]
+\f[CR][0..9]\f[R], \f[CR][[:digit:]]\f[R]
 T}@T{
 10
 T}
@@ -404,7 +462,8 @@ T}
 T{
 \f[CR]\(rsv\f[R]
 T}@T{
-7
+7 (U+000A LF, U+000B VT, U+000C FF, U+000D CR, U+0085 NEL, U+2028 LINE
+SEPARATOR, U+2029 PARAGRAPH SEPARATOR)
 T}
 T{
 \f[CR]\(rsw\f[R]
@@ -912,6 +971,8 @@ says they are UTF\-8.
 \f[CR]str(r.name)\f[R] is the checked way to a \f[CR]str\f[R] (an
 \f[CR]error\f[R] when they are not).
 Hex digits (\f[CR]h\f[R], \f[CR]H\f[R]) are a \f[CR]str\f[R].
+On a \f[CR]str\f[R], \f[CR]unpack(t{a2}, \(dqhi\(dq)\f[R], it is a
+\f[CR]str\f[R]: the data is read by grapheme clusters (AOC addition 7).
 .IP "49." 4
 \f[B]\f[CB]C3\f[B] is a list, and so is \f[CB]C1\f[B].\f[R] A count on a
 number code gives a list of that many numbers (\f[CR][1,2,3]\f[R],

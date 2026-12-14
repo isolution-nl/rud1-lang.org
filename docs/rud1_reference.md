@@ -21,7 +21,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.byte_r_w`](#sint.byte_r_w), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`uint.unicode_r_w`](#uint.unicode_r_w), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -169,6 +169,11 @@ the record of the defaults of the three kinds, .\_defaults.task.timeout and the 
 ### `h._does_chomp(on)` (io)
 
 whether the items of the handle h come without their separator, False by default; without an argument reads it; with one a new handle on the same stream with it, h unchanged
+
+<a id=".dup2"></a>
+### `._dup2(h1, h2)` (io)
+
+h2 then reads or writes where h1 does (dup2), both flushed first; the old target of h2 comes back as a handle, so .\_dup2(old, h2) undoes it: my(old= .\_dup2(stdout, stderr))
 
 <a id=".env"></a>
 ### `._env` (program)
@@ -2032,7 +2037,7 @@ op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op
 <a id="open"></a>
 ### `open(path, @mode)` (io)
 
-a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it
+a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6)
 
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
@@ -2230,8 +2235,8 @@ the rest of standard input, stdin.\_read()
 the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
 
 ```
-? regex("[0-9]+")
-> re"[0-9]+"
+? regex("[0..9]+")
+> re"[0..9]+"
 ```
 
 <a id="repeat"></a>
@@ -3068,7 +3073,7 @@ the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the low group 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -3340,6 +3345,13 @@ Calls: [`if`](#if)
 x.\_default read as a value (ANV.5, batch 65): a handle's x.\_default(), the part of another record as it is
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.dup2"></a>
+### `__CORE__.dup2(h1, h2)` (__CORE__)
+
+.\_dup2(h1, h2) (AOD addition 5, queue 367, batch 72): both flushed, a copy of h2's target kept, then h2 reads or writes where h1 does (dup2(2)); the copy comes back as a handle, so .\_dup2(old, h2) undoes it; what it makes is closed on exec (AOD addition 6), the standard descriptors stay a child's; an error for a closed handle, another's (handle.not\_owner), a value with no descriptor: my(old= .\_dup2(stdout, stderr)); …; .\_dup2(old, stderr);
+
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.elements"></a>
 ### `__CORE__.elements(v)` (__CORE__)

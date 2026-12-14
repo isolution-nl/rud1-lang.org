@@ -203,8 +203,8 @@ they were used.</p>
 <h2 id="from-perls-regex-to-a-template">From Perl's regex to a template</h2>
 <p>A backslash letter that stands outside a quote in Perl is <code>&amp;</code> and the same letter here. A
 backslash form exists only inside a quote or a set.</p>
-<div class="tw"><table class="key">
-<colgroup><col style="width:18.7%"><col style="width:16.0%"><col style="width:65.3%"></colgroup>
+<div class="tw"><table>
+<colgroup><col style="width:18.3%"><col style="width:15.5%"><col style="width:66.2%"></colgroup>
 
 <thead>
 <tr>
@@ -218,6 +218,11 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>\d \D \s \S \w \W</code></td>
 <td style="text-align: left;"><code class="long">&amp;d &amp;D &amp;s &amp;S &amp;w &amp;W</code></td>
 <td style="text-align: left;">ASCII only, always (Perl: 680 digits without <code>/a</code> at Unicode 15.0.0, 770 at 17.0.0; run)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>unpack "A3", $s</code> on a decoded string</td>
+<td style="text-align: left;"><code>unpack(t{a3}, s)</code> on a <code>str</code></td>
+<td style="text-align: left;">three clusters, not code points: <code>"cafe\u{301}s"</code> gives <code>"caf"</code>, then <code>a*</code> <code>"és"</code>; a set or <code>&amp;d</code> takes a cluster by its base in NFD (<code>%[a-z]</code> takes é both ways, <code>&amp;d</code> the keycap 3); values are <code>str</code> (AOC addition 7)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\h \H \v \V</code></td>
@@ -369,7 +374,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>"é"</code></td>
 <td style="text-align: left;">X</td>
 <td style="text-align: left;">X</td>
-<td style="text-align: left;"><code>\d</code>, <code>\w</code>, <code>\s</code>, <code>\h</code>, <code>\v</code> and a set take a cluster by its base character, its first code point in NFC, any script (queue 370)</td>
+<td style="text-align: left;"><code>\d</code>, <code>\w</code>, <code>\s</code>, <code>\h</code>, <code>\v</code> and a set take a cluster by its base character, its first code point in NFD, any script (queues 370, 373)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\d</code></td>
@@ -379,11 +384,25 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;">a decimal digit of any script (Nd)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>[a-z]</code></td>
+<td style="text-align: left;"><code>[a-z]</code>, rud1 <code>[a..z]</code></td>
 <td style="text-align: left;"><code>"e\u{301}"</code></td>
 <td style="text-align: left;">X</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">Perl takes the <code>e</code> alone; rud1 the whole cluster, its base in NFD <code>e</code> (queue 373)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[a-z]</code>, rud1 <code>[a..z]</code></td>
+<td style="text-align: left;"><code>"\u{E9}"</code> (é)</td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">Perl takes the <code>e</code> alone; the cluster in NFC is <code>"é"</code>, its base U+E9</td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;">both spellings alike: the base is the first code point in NFD; <code>[à..ÿ]</code> takes both too</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[a-z]</code></td>
+<td style="text-align: left;"><code>"-"</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">an error that names <code>..</code>: a range is <code>[a..z]</code>, as rud1's <code>[1 .. 6]</code>; a <code>-</code> only as <code>\-</code>; a lone <code>.</code> a member (AOC addition 11)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\d</code></td>
@@ -405,6 +424,20 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;">X</td>
 <td style="text-align: left;">X</td>
 <td style="text-align: left;"><code>\h</code> and <code>\v</code> are classes, White_Space's two parts; on <code>bytes</code> the classes are ASCII only</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[]a]</code></td>
+<td style="text-align: left;"><code>"]"</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">an error: a <code>]</code> or <code>[</code> in a set only escaped, <code>[\]a]</code> (AOC addition 9)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[a-f 0-9]</code>, rud1 <code>[a..f 0..9]</code></td>
+<td style="text-align: left;"><code>" "</code></td>
+<td style="text-align: left;">X</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">a bare blank in a set is no member, ignored as in <code>%[…]</code>, with a warning; a space is <code>\ </code> or <code>\x{20}</code>; <code class="long">-p.warnings.regex.allow_blank_in_set=1</code> allows it (AOC additions 12, 13)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\w+</code></td>
@@ -452,7 +485,7 @@ backslash form exists only inside a quote or a set.</p>
 </table>
 <p>The code points each class takes on a <code>str</code> (<code>scripts/check_regex_classes.sh</code>, UCD 18.0.0):</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:32.5%"><col style="width:67.5%"></colgroup>
+<colgroup><col style="width:28.6%"><col style="width:71.4%"></colgroup>
 
 <thead>
 <tr>
@@ -466,7 +499,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;">700+ (decimal digits, Nd)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>[0-9]</code>, <code>[[:digit:]]</code></td>
+<td style="text-align: left;"><code>[0..9]</code>, <code>[[:digit:]]</code></td>
 <td style="text-align: left;">10</td>
 </tr>
 <tr>
@@ -479,7 +512,7 @@ backslash form exists only inside a quote or a set.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\v</code></td>
-<td style="text-align: left;">7</td>
+<td style="text-align: left;">7 (U+000A LF, U+000B VT, U+000C FF, U+000D CR, U+0085 NEL, U+2028 LINE SEPARATOR, U+2029 PARAGRAPH SEPARATOR)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\w</code></td>
@@ -753,7 +786,8 @@ template is an <code>error</code> at run time, a compile error when every part i
 <li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/<wbr>a}, b"\x{02}hi")</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
 <code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
-(<code>h</code>, <code>H</code>) are a <code>str</code>.</li>
+(<code>h</code>, <code>H</code>) are a <code>str</code>. On a <code>str</code>, <code>unpack(t{a2}, "hi")</code>, it is a <code>str</code>:
+the data is read by grapheme clusters (AOC addition 7).</li>
 <li><strong><code>C3</code> is a list, and so is <code>C1</code>.</strong> A count on a number code gives a list of that many
 numbers (<code>[1,2,3]</code>, <code>[1]</code>); without a count it is the number itself. Perl gives a flat
 list either way. The normalized form keeps <code>C1</code> apart from <code>C</code> for that reason.</li>

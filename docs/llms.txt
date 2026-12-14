@@ -355,7 +355,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 ### bare_005: regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
-  e.g. `regex("[0-9]+")` is `re"[0-9]+"`
+  e.g. `regex("[0..9]+")` is `re"[0..9]+"`
 - `match(r, s)` (the core's `._match(r, s)`): the leftmost match of the regex r in the str or bytes s: [whole, …], element 0 the whole match, then each group in order, a named one (`(?Pname…)`) by its name, False for a group that took no part; undef when there is none
   e.g. `match(re"(\d+)-(\d+)", "on 2024-12")` is `["2024-12","2024","12"]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)

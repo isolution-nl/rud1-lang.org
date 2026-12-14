@@ -62,18 +62,19 @@ The examples are checked.
 .IP \(bu 2
 \f[B]io\f[R]: \f[CR].buffer.bytes\f[R], \f[CR].buffer.mode\f[R],
 \f[CR].buffer.size\f[R], \f[CR].close\f[R], \f[CR].default\f[R],
-\f[CR].does_chomp\f[R], \f[CR].flush\f[R], \f[CR].line\f[R],
-\f[CR].lines\f[R], \f[CR].print\f[R], \f[CR].read\f[R],
-\f[CR].read.max\f[R], \f[CR].say\f[R], \f[CR].separator\f[R],
-\f[CR].write\f[R], \f[CR]fs\f[R], \f[CR]fs.can_read\f[R],
-\f[CR]fs.can_run\f[R], \f[CR]fs.can_write\f[R], \f[CR]fs.chmod\f[R],
-\f[CR]fs.cwd\f[R], \f[CR]fs.exists\f[R], \f[CR]fs.list\f[R],
-\f[CR]fs.mkdir\f[R], \f[CR]fs.read\f[R], \f[CR]fs.remove\f[R],
-\f[CR]fs.rename\f[R], \f[CR]fs.stat\f[R], \f[CR]fs.temp\f[R],
-\f[CR]fs.write\f[R], \f[CR]line\f[R], \f[CR]lines\f[R], \f[CR]open\f[R],
-\f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R], \f[CR]say\f[R],
-\f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
-\f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]write\f[R]
+\f[CR].does_chomp\f[R], \f[CR].dup2\f[R], \f[CR].flush\f[R],
+\f[CR].line\f[R], \f[CR].lines\f[R], \f[CR].print\f[R],
+\f[CR].read\f[R], \f[CR].read.max\f[R], \f[CR].say\f[R],
+\f[CR].separator\f[R], \f[CR].write\f[R], \f[CR]fs\f[R],
+\f[CR]fs.can_read\f[R], \f[CR]fs.can_run\f[R], \f[CR]fs.can_write\f[R],
+\f[CR]fs.chmod\f[R], \f[CR]fs.cwd\f[R], \f[CR]fs.exists\f[R],
+\f[CR]fs.list\f[R], \f[CR]fs.mkdir\f[R], \f[CR]fs.read\f[R],
+\f[CR]fs.remove\f[R], \f[CR]fs.rename\f[R], \f[CR]fs.stat\f[R],
+\f[CR]fs.temp\f[R], \f[CR]fs.write\f[R], \f[CR]line\f[R],
+\f[CR]lines\f[R], \f[CR]open\f[R], \f[CR]print\f[R], \f[CR]printf\f[R],
+\f[CR]read\f[R], \f[CR]say\f[R], \f[CR]sayf\f[R], \f[CR]stderr\f[R],
+\f[CR]stdin\f[R], \f[CR]stdout\f[R], \f[CR]str._print\f[R],
+\f[CR]str._say\f[R], \f[CR]write\f[R]
 .IP \(bu 2
 \f[B]lax_bool\f[R]: \f[CR]lax_bool\f[R]
 .IP \(bu 2
@@ -283,6 +284,10 @@ and the rest
 whether the items of the handle h come without their separator, False by
 default; without an argument reads it; with one a new handle on the same
 stream with it, h unchanged
+.SS \f[CR]._dup2(h1, h2)\f[R] (io)
+h2 then reads or writes where h1 does (dup2), both flushed first; the
+old target of h2 comes back as a handle, so ._dup2(old, h2) undoes it:
+my(old= ._dup2(stdout, stderr))
 .SS \f[CR]._env\f[R] (program)
 the process\(aqs environment variables, a record of str; read by the top
 task
@@ -1995,7 +2000,9 @@ nested lists
 .SS \f[CR]open(path, \(atmode)\f[R] (io)
 a handle on the file at path, for reading; mode: \(dqwrite\(dq,
 \(dqappend\(dq, \(dqread_write\(dq or \(dqnew\(dq as a named argument;
-h._close() closes it
+h._close() closes it; open(fd: n) a handle on the descriptor n the
+program was started with (3 and up), its mode the descriptor\(aqs (AOD
+addition 6)
 .SS \f[CR]opts(args, spec, \(atoperands[...1])\f[R] (program)
 the options in args by spec, a record of options by their long names,
 each [short: \(dqn\(dq, type: uint(), default: 10]; short: and default:
@@ -2164,8 +2171,8 @@ clusters (.
 is one cluster, a class takes one), on bytes by bytes
 .IP
 .EX
-? regex(\(dq[0\-9]+\(dq)
-> re\(dq[0\-9]+\(dq
+? regex(\(dq[0..9]+\(dq)
+> re\(dq[0..9]+\(dq
 .EE
 .SS \f[CR]repeat(s, n)\f[R] (lists)
 s repeated n times, a str, a list or a bytes value, as s \(ti* n
@@ -2702,7 +2709,9 @@ the aspect of bytes as DWARF\(aqs and WebAssembly\(aqs unsigned LEB128,
 the low group first
 .SS \f[CR]unpack(t, b)\f[R] (data)
 the value the template t reads from the bytes b, all it read kept:
-unpack(t{C}, b\(dqA\(dq) is [65]
+unpack(t{C}, b\(dqA\(dq) is [65]; from a str by its grapheme clusters,
+its text fields str (AOC addition 7): unpack(t{a1 a*},
+\(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]
 .SS \f[CR]unset()\f[R] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CR]until(c, e)\f[R] (control)
@@ -2918,6 +2927,17 @@ x._default(), the part of another record as it is
 .PP
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
+.SS \f[CR]__CORE__.dup2(h1, h2)\f[R] (\f[B]CORE\f[R])
+\&._dup2(h1, h2) (AOD addition 5, queue 367, batch 72): both flushed, a
+copy of h2\(aqs target kept, then h2 reads or writes where h1 does
+(dup2(2)); the copy comes back as a handle, so ._dup2(old, h2) undoes
+it; what it makes is closed on exec (AOD addition 6), the standard
+descriptors stay a child\(aqs; an error for a closed handle,
+another\(aqs (handle.not_owner), a value with no descriptor: my(old=
+\&._dup2(stdout, stderr)); \&...; ._dup2(old, stderr);
+.PP
+Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.has_name\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.elements(v)\f[R] (\f[B]CORE\f[R])
 the arguments, or the elements of a single list, str or bytes argument
 .PP
