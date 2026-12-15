@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -199,6 +199,11 @@ my(x= 3); x= 4
 Output:
 
 ```text
+```
+
+Standard error:
+
+```text
 010.rud:1:11 error assignment to immutable 'x'
 ```
 
@@ -343,8 +348,13 @@ for(i <- [1, 2, 3], i^2)
 Output:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
 9
+```
+
+Standard error:
+
+```text
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
 ```
 
 End such a script with `0;`, or write the values: `for(i <- [1, 2, 3], say(i^2))`.
@@ -442,7 +452,7 @@ family:
 ? [str.grapheme_r_w("hé"), str.codepoint_r_w("hé")]
 > [["h","é"],[\x{68},\x{e9}]]
 
-? my(s= str([101, 769])); [#s, str.length_codepoints(s), str.length_codepoints(s, "NFC"), str.length_bytes(s)]
+? my(s= str([101, 769])); [#s, #s._codepoint_r_w(), #s._codepoint_r_w("NFC"), #s._byte_r_w()]
 > [1,2,1,3]
 
 ? [str.codepoint_r_w([104, 233]), str.to_titlecase_first("ada")]
@@ -453,8 +463,8 @@ family:
 ```
 
 The family, in full: `str.eq_canonical_caseless`, `str.eq_caseless`,
-`str.codepoint_r_w`, `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`, `str.length_bytes`,
-`str.length_codepoints`, `str.split`, `str.substr`, `str.to_casefold`,
+`str.codepoint_r_w`, `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`, `str.byte_r_w`,
+`str.split`, `str.substr`, `str.to_casefold`,
 `str.grapheme_r_w`, `str.codepoint_r_w`, `str.grapheme_r_w`, `str.to_lowercase`,
 `str.to_lowercase_first`, `str.NFC_r_w`, `str.NFD_r_w`, `str.NFKC_r_w`,
 `str.NFKD_r_w`, `str.to_titlecase_first`, `str.to_uppercase`,
@@ -551,6 +561,11 @@ Output:
 
 ```text
 6
+```
+
+Standard error:
+
+```text
 we exited <error("no such item: milk [E08184d]")> at 030.rud:2:37
   in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)
 ```
@@ -565,6 +580,11 @@ my(n= guard(uint.str_r_w("12x"), -1)); if(n < 0, exit(2, "not a number")); n
 ```
 
 Output:
+
+```text
+```
+
+Standard error:
 
 ```text
 not a number
@@ -653,6 +673,11 @@ unpack(t{("a"* "b" || "a")* "!"}, b"aaa!")
 Output:
 
 ```text
+```
+
+Standard error:
+
+```text
 035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on "aaaaaaaaaaaa"…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends
 ```
 
@@ -680,8 +705,13 @@ my(deprecated_( old(x)= x + 1 )_deprecated); old(2)
 Output:
 
 ```text
-037.rud:1:46 warning: 'old' is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
 3
+```
+
+Standard error:
+
+```text
+037.rud:1:46 warning: 'old' is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
 ```
 
 A region marks a piece of code that may run only under conditions (proposed, designed in

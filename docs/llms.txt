@@ -23,15 +23,15 @@
   effect that changes the outside (writing, removing or renaming a file, an open for writing,
   starting a child-process, the network) is not done but reported on standard error as
   `didn't execute … [dry_run.held]`, and gives what it would have given.
-  `-p.dry_run.held=error` is a real run that changes nothing outside: such an effect is a compile
+  `-p.dry_run.held=strict` is a real run that changes nothing outside: such an effect is a compile
   error where the compiler sees it, else a run error; a harness may allow it without asking,
   since such a run only reads. `-w=1` carries the effects out.
 
 ```sh
 $ rud1 -e 'fs.write("o.txt", "hi\n");'; ls
 didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry_run.held]
-$ rud1 -p.dry_run.held=error -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
-1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -p.dry_run.held=error refuses it, -w=1 allows it
+$ rud1 -p.dry_run.held=strict -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
+1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -p.dry_run.held=strict refuses it, -w=1 allows it
 status 1
 $ rud1 -w=1 -e 'fs.write("o.txt", "hi\n");'; cat o.txt
 hi
@@ -405,7 +405,7 @@ CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list 
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12\n' > stock.csv
-$ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
+$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
 ["pen","3"]
 ```
 
@@ -414,7 +414,7 @@ number; `uint.str_r_w("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
-$ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
 15.5
 ```
 
@@ -438,7 +438,8 @@ didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:
 
 The ends `in:`, `out:`, `err:` take a handle (`stdout` passes the program's own on), `pipe()`, or the
 child's own end of the same call: `err: out` puts its errors on its output's pipe, in the order it
-wrote them (`fd: [...]` gives the ends by place, any descriptor). A make, `/bin/sh` standing in for
+wrote them (`fd: [...]` gives the ends by place, any descriptor; at 3 and up `pipe(read: True)` is one the child
+reads, written and closed through `c.fd[k]`, as `comm -12 /dev/fd/3 /dev/fd/4` wants). A make, `/bin/sh` standing in for
 `["/usr/bin/make", "-C", "src"]`:
 
 ```sh
@@ -565,9 +566,9 @@ $ rud1 -e 'for(x <- [1, 2], x * 2);'
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
-(`str.length_bytes` the bytes):
+(`#str.byte_r_w(s)` its UTF-8 bytes):
 
 ```sh
-$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", str.length_bytes("naïve"));'
+$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", #str.byte_r_w("naïve"));'
 2.5 2 2 5 6
 ```

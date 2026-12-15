@@ -1,4 +1,4 @@
-:root{--mark-rud1:"\1F9A7";--mark-trud1:"\1F412";--mark-notyet:"\1F6A7"}
+:root{--mark-rud1:"\1F9A7";--mark-trud1:"\1F412";--mark-notyet:"\1F6A7";--mark-in:"\2328\FE0F";--mark-out:"\1F4DC";--mark-err:"\26A0\FE0F"}
 :root{--bg:#fbfbfa;--fg:#1e2125;--muted:#5b6470;--line:#e3e5e8;--code-bg:#f1f2f4;--code-box:#c9cdd2;--ex-line:#aeb4bb;
   --link:#b7441c;--accent:#ff6b3d;--bar:#1e2125;--bar-fg:#d9dde2;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -50,10 +50,12 @@ table.ex{border-top:1px solid var(--ex-line);margin:0;font-size:.86rem;line-heig
 table.ex td{display:block;border-top:0;border-color:var(--ex-line);min-width:0;padding:.4rem .65rem;overflow-x:auto}
 table.ex code{background:none;border:0;padding:0;font-size:inherit;white-space:pre}
 table.ex td.c{position:relative;padding-left:2.4rem;background:var(--code-bg);border-bottom:0}
-table.ex td.i,table.ex td.o{position:relative;padding-left:2.4rem;background:var(--bg);border-top:1px solid var(--ex-line)}
-table.ex td.i::before{content:"in";position:absolute;left:.65rem;top:.45rem;user-select:none;color:var(--muted);font-family:var(--mono);font-size:.72rem}
-table.ex td.o::before{content:"out";position:absolute;left:.65rem;top:.45rem;user-select:none;color:var(--muted);font-family:var(--mono);font-size:.72rem}
-table.ex td.i code,table.ex td.o code{white-space:pre-wrap;overflow-wrap:anywhere}
+table.ex td.i,table.ex td.o,table.ex td.e{position:relative;padding-left:2.4rem;background:var(--bg);border-top:1px solid var(--ex-line)}
+table.ex td.i::before,table.ex td.o::before,table.ex td.e::before{position:absolute;left:.65rem;top:.4rem;user-select:none;font-size:.95rem}
+table.ex td.i::before{content:var(--mark-in)}
+table.ex td.o::before{content:var(--mark-out)}
+table.ex td.e::before{content:var(--mark-err)}
+table.ex td.i code,table.ex td.o code,table.ex td.e code{white-space:pre-wrap;overflow-wrap:anywhere}
 table.ex .p{position:absolute;left:.65rem;top:.4rem;user-select:none;color:var(--muted);font-family:var(--mono)}
 table.ex .p-rud1::before{content:var(--mark-rud1)}
 table.ex .p-trud1::before{content:var(--mark-trud1)}

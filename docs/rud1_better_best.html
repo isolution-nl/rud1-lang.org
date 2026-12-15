@@ -186,12 +186,12 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=79bb1803" />
+<link rel="stylesheet" href="site.css?v=25f37078" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html" class="here">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.3.77; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -710,9 +710,9 @@ my(r= max([]));
 say(is_defined(r));
 _= twice_half(7);
 say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>-1
-False
-we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
+<tr><td class="o" title="standard output"><code>-1
+False</code></td></tr>
+<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
   in (half at 3:22, twice_half at 8:4)</code></td></tr>
 </table></div>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
@@ -806,7 +806,7 @@ block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body run
 run newest first.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>work
+<tr><td class="o" title="standard output"><code>work
 closed
 5</code></td></tr>
 </table></div>
@@ -916,7 +916,7 @@ refused, with the shortest such text in the message; <code>||</code> ("or else")
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b&quot;15&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
+<tr><td class="e" title="standard error"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
 </table></div>
 <p>Reason (history): a template in a cooked <code>"…"</code> was unreadable (<code>a["\n"]</code> became
 <code>"a[\"\\n\"]"</code>), hence the raw literal; the check on variants has to hold for every input,
@@ -934,7 +934,7 @@ the data: bytes left over are an <code>error</code>, unless it ends in <code>x*<
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[a-z]* &quot;z&quot;}, b&quot;abz&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></td></tr>
+<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></td></tr>
 </table></div>
 <p>In Perl: <code class="long">perl -e '"foot" =~ /<wbr>foo|foot/<wbr>; print $&amp;'</code> gives <code>foo</code>;
 <code class="long">perl -e 'print unpack("C", "AB")'</code> gives <code>65</code>, the <code>B</code> ignored;
@@ -983,7 +983,7 @@ as they run. Reason (spec, principles): whatever can be solved at compile time i
 decided; the checks of declared types are built (section 4).</p>
 <h2 id="30-sub-types">30. Sub-types: nothing is fitted without a word</h2>
 <p>A refinement (<code>type Pct = uint {0..100}</code>), a nominal type (<code>type Id = new sint</code>, no cast
-either way) and an extension (the parent's value and more: a <code>template</code> is its text and its
+either way), which keeps only <code>==</code>, <code>===</code> and its two conversions, <code>OrderId(12)</code> in and <code>sint(o)</code> out: an id is a label, it takes no arithmetic, and <code>UserId(7) === OrderId(7)</code> is <code>False</code> (AOW, the user: "(c) ok"; a measure is a quantity with a unit instead) and an extension (the parent's value and more: a <code>template</code> is its text and its
 tree). A sub-type stands for its parent only where its declaration says so; nothing is inherited
 by default, and the slot's type picks the operation. Haskell's <code>newtype</code> and Rust's
 newtypes are the second; Java's subclasses fit their parent

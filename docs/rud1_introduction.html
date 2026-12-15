@@ -186,12 +186,12 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=79bb1803" />
+<link rel="stylesheet" href="site.css?v=25f37078" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html" class="here">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.3.77; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -331,7 +331,7 @@ ends in a write such as <code>say</code> shows no value after it (2026-12-03): w
 is:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>say(&quot;hello&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>hello</code></td></tr>
+<tr><td class="o" title="standard output"><code>hello</code></td></tr>
 </table></div>
 <p>With a final <code>;</code>, the usual form of a script, no value is shown either.</p>
 <p>Most examples below are sessions, as the REPL will show them (decided): an entry follows the
@@ -377,7 +377,7 @@ and tightened there as far as it goes.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>0.1 + 0.2</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>0.3</code></td></tr>
+<tr><td class="o" title="standard output"><code>0.3</code></td></tr>
 </table></div>
 <p>A comparison gives a <code>bool</code>, shown as <code>1</code> or <code>0</code>. <code>==</code> compares values across the kinds of
 number and refuses two values it cannot compare (a number and a <code>str</code>); <code>===</code> asks whether two
@@ -403,7 +403,7 @@ run in order, so a later one sees the earlier names.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 3); x= 4</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>010.rud:1:11 error assignment to immutable &#39;x&#39;</code></td></tr>
+<tr><td class="e" title="standard error"><code>010.rud:1:11 error assignment to immutable &#39;x&#39;</code></td></tr>
 </table></div>
 <p>The assignment forms are <code>=</code>, the compound ones (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>^=</code>,
 <code>~=</code>, <code>~*=</code>), an element (<code>v[i]= e</code>), a field (<code>p.x= e</code>) and a list of names. An assignment
@@ -502,8 +502,8 @@ value in each round drops those values (a body that writes, <code>say(…)</code
 compiler warns on every run:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>for(i &lt;- [1, 2, 3], i^2)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]
-9</code></td></tr>
+<tr><td class="o" title="standard output"><code>9</code></td></tr>
+<tr><td class="e" title="standard error"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]</code></td></tr>
 </table></div>
 <p>End such a script with <code>0;</code>, or write the values: <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
 <h2 id="lists">Lists</h2>
@@ -560,13 +560,13 @@ family:</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.split(&quot;a,b,c&quot;, &quot;,&quot;), str.join([&quot;a&quot;, &quot;b&quot;], &quot;-&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;a-b&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.substr(&quot;héllo&quot;, 1, 3), str.substr(&quot;héllo&quot;, -2)]</code></td><td class="r"><code>[&quot;éll&quot;,&quot;lo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.grapheme_r_w(&quot;hé&quot;), str.codepoint_r_w(&quot;hé&quot;)]</code></td><td class="r"><code>[[&quot;h&quot;,&quot;é&quot;],[\x{68},\x{e9}]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, str.length_codepoints(s), str.length_codepoints(s, &quot;NFC&quot;), str.length_bytes(s)]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, #s._codepoint_r_w(), #s._codepoint_r_w(&quot;NFC&quot;), #s._byte_r_w()]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.codepoint_r_w([104, 233]), str.to_titlecase_first(&quot;ada&quot;)]</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ABC&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;abc&quot;]</code></td></tr>
 </table></div>
 <p>The family, in full: <code>str.eq_canonical_caseless</code>, <code>str.eq_caseless</code>,
-<code>str.codepoint_r_w</code>, <code>str.is_cased</code>, <code>str.is_casefolded</code>, <code>str.is_lowercase</code>, <code>str.is_uppercase</code>, <code>str.join</code>, <code>str.length_bytes</code>,
-<code>str.length_codepoints</code>, <code>str.split</code>, <code>str.substr</code>, <code>str.to_casefold</code>,
+<code>str.codepoint_r_w</code>, <code>str.is_cased</code>, <code>str.is_casefolded</code>, <code>str.is_lowercase</code>, <code>str.is_uppercase</code>, <code>str.join</code>, <code>str.byte_r_w</code>,
+<code>str.split</code>, <code>str.substr</code>, <code>str.to_casefold</code>,
 <code>str.grapheme_r_w</code>, <code>str.codepoint_r_w</code>, <code>str.grapheme_r_w</code>, <code>str.to_lowercase</code>,
 <code>str.to_lowercase_first</code>, <code>str.NFC_r_w</code>, <code>str.NFD_r_w</code>, <code>str.NFKC_r_w</code>,
 <code>str.NFKD_r_w</code>, <code>str.to_titlecase_first</code>, <code>str.to_uppercase</code>,
@@ -590,7 +590,7 @@ as it is shown. Both give their last argument as their value.</p>
 print(&quot;total: &quot;);
 sayf(&quot;%s items, %s&quot;, total, parts);
 sayf(&quot;half: %s, as a float: %s&quot;, total / 2, total / 2.0);</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>total: 3 items, [1,0.5,&quot;x&quot;]
+<tr><td class="o" title="standard output"><code>total: 3 items, [1,0.5,&quot;x&quot;]
 half: 1.5, as a float: 1.5</code></td></tr>
 </table></div>
 <p><code>sprintf(format, values)</code> writes Perl's formats (<code>%d</code>, <code>%-5s</code>, <code>%#6x</code>, <code>%.3f</code>, …). It is
@@ -630,8 +630,8 @@ Nothing is shown as a result. Otherwise the status is 0.</p>
 say(total([&quot;tea&quot;, &quot;tea&quot;]));
 say(total([&quot;tea&quot;, &quot;milk&quot;]));
 say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>6
-we exited &lt;error(&quot;no such item: milk [E08184d]&quot;)&gt; at 030.rud:2:37
+<tr><td class="o" title="standard output"><code>6</code></td></tr>
+<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;no such item: milk [E08184d]&quot;)&gt; at 030.rud:2:37
   in (price at 030.rud:3:53, total at 030.rud:6:5, say at 030.rud:6:1)</code></td></tr>
 </table></div>
 <p>The exit status of that run is 1. <code>exit(n)</code> ends the program at once with status <code>n</code> (0 to
@@ -639,7 +639,7 @@ we exited &lt;error(&quot;no such item: milk [E08184d]&quot;)&gt; at 030.rud:2:3
 status 2:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(n= guard(uint.str_r_w(&quot;12x&quot;), -1)); if(n &lt; 0, exit(2, &quot;not a number&quot;)); n</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>not a number</code></td></tr>
+<tr><td class="e" title="standard error"><code>not a number</code></td></tr>
 </table></div>
 <p>The spec's section 8 has every state (also <code>missing</code>, <code>inf</code>, <code>overflow</code> and <code>pending</code>), and
 an overview of which object can carry which state and how each spreads.</p>
@@ -656,7 +656,7 @@ while
   line= stdin._line()
 );
 0;</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>[12,30] sum 42
+<tr><td class="o" title="standard output"><code>[12,30] sum 42
 [7,-8,1] sum 0</code></td></tr>
 </table></div>
 <p><code>unpack(t)</code> reads standard input by a template (next section). Files and handles are not
@@ -694,7 +694,7 @@ the rule proposed): a repeat whose rounds each leave a trial
 under way that reads on beyond the round would take time that grows faster than the data.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{(&quot;a&quot;* &quot;b&quot; || &quot;a&quot;)* &quot;!&quot;}, b&quot;aaa!&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></td></tr>
+<tr><td class="e" title="standard error"><code>035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></td></tr>
 </table></div>
 <p>Written so that each round needs its own first byte, the same template passes:</p>
 <div class="ex"><table class="ex">
@@ -708,8 +708,8 @@ a memo of each place and item.</p>
 <code>deprecated</code> item is a warning at each place of use, when compiled:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(deprecated_( old(x)= x + 1 )_deprecated); old(2)</code></td><td class="r"></td></tr>
-<tr><td class="o"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
-3</code></td></tr>
+<tr><td class="o" title="standard output"><code>3</code></td></tr>
+<tr><td class="e" title="standard error"><code>037.rud:1:46 warning: &#39;old&#39; is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]</code></td></tr>
 </table></div>
 <p>A region marks a piece of code that may run only under conditions (proposed, designed in
 part): <code>SOx_( … )_SOx</code> around the code that has to comply.

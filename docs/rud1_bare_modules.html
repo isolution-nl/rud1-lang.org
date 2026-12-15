@@ -185,12 +185,12 @@
         page-break-after: avoid;
       }
     }  </style>
-<link rel="stylesheet" href="site.css?v=79bb1803" />
+<link rel="stylesheet" href="site.css?v=25f37078" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.3.77; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -343,7 +343,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:19.0%"><col style="width:81.0%"></colgroup>
+<colgroup><col style="width:16.8%"><col style="width:83.2%"></colgroup>
 
 <thead>
 <tr>
@@ -393,7 +393,8 @@ does_chomp is set (ANS, batch 65))</td>
 <td><code>pipe()</code></td>
 <td><code>._pipe()</code> (a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one)</td>
+fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child
+reads, the starter writing (queue 394))</td>
 </tr>
 </tbody>
 </table></div>

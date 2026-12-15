@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -17,7 +17,7 @@ lists the question as open, or two of its lines disagree). A rule that the spec 
 without a mark counts as decided here. A dash in Status: the spec has no plan for the form
 as written; the note in Today says more.
 
-The prototype is the one written in Lean, rud1 version 0.3.77; a second runtime, trud1 (in C++), gives the same answers on the whole test corpus.
+The prototype is the one written in Lean, rud1 version 0.3.78; a second runtime, trud1 (in C++), gives the same answers on the whole test corpus.
 The release is the executable `rud1`, from the C++ runtime; files end in `.rud`, and
 `rud1 -e 'code'` and `rud1 file.rud` below run them.
 
@@ -222,7 +222,7 @@ beyond `use`.
 
 The spec lets a policy (of a company, of a project) turn a warning into an error or into
 silence. Built: the switches of `rud1` (`rud1 -h` lists them): `-p.warnings=N` and
-`-p.warnings.NAME=N` (a warning silenced or kept), `-p.errors=1` and `-p.errors.NAME=1` (a warning
+`-p.warnings.NAME=N` (a warning silenced or kept), `-p.warnings=strict` and `-p.warnings.NAME=strict` (a warning
 made a compile error), `-p.underflow.trace=1`, `-p.debug.fd=N`, `-p.marks.fd=N`,
 `-p.kept_bytes.max=N`, `-p.messages.funny=N`, and several in one argument,
 `-p.{NAME=N:…}`. Not built: the configuration file (its format is open), strict mode (open), and a

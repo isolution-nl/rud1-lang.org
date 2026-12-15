@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -50,7 +50,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `line()` | `._stdin._line()` (one item, its separator kept unless does_chomp is set (ANS, batch 65)) |
 | `lines()` | `._stdin._lines()` (the items to the end, a list) |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
-| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one) |
+| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child reads, the starter writing (queue 394)) |
 
 ## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 

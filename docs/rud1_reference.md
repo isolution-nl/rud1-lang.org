@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -21,7 +21,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.byte_r_w`](#sint.byte_r_w), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`uint.unicode_r_w`](#uint.unicode_r_w), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
@@ -30,7 +30,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task)
-- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
+- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.byte_r_w`](#str.byte_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
@@ -218,7 +218,7 @@ one item of the handle h, up to and including the next match of its separator ("
 <a id=".lines"></a>
 ### `h._lines(timeout)` (io)
 
-the rest of the handle h read to its end, the list of its items as h.\_line() gives them, each with its separator (without it when h.\_does\_chomp() is True), the last as it is; at most h.\_read.max() bytes; lines() standard input's
+the rest of the handle h read to its end, the list of its items as h.\_line() gives them, each with its separator (without it when h.\_does\_chomp() is True), the last as it is; at most h.\_read.bytes.max() bytes; lines() standard input's
 
 <a id=".misses"></a>
 ### `t._misses()` (tasks)
@@ -248,10 +248,10 @@ the texts of v to the handle h, no newline; .\_print(…) standard output's
 <a id=".read"></a>
 ### `h._read(timeout)` (io)
 
-the rest of the handle h, read to its end, at most h.\_read.max() bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
+the rest of the handle h, read to its end, at most h.\_read.bytes.max() bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
 
-<a id=".read.max"></a>
-### `h._read.max(n)` (io)
+<a id=".read.bytes.max"></a>
+### `h._read.bytes.max(n)` (io)
 
 the most bytes h.\_read() and h.\_lines() take, 4 MiB (4194304) by default, past it an error naming the way out (read in parts, while(h, …) or h.\_line()); without an argument reads it; with one a new handle on the same stream with it, h unchanged
 
@@ -706,7 +706,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 - line() → .\_stdin.\_line() -- one item, its separator kept unless does\_chomp is set (ANS, batch 65)
 - lines() → .\_stdin.\_lines() -- the items to the end, a list
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
-- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one
+- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child reads, the starter writing (queue 394)
 
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
@@ -1811,7 +1811,7 @@ the next item of standard input, stdin.\_line(): one line with its "\\n" (stdin'
 <a id="lines"></a>
 ### `lines()` (io)
 
-the rest of standard input as the list of its items, stdin.\_lines(): each line with its "\\n", at most stdin.\_read.max() bytes
+the rest of standard input as the list of its items, stdin.\_lines(): each line with its "\\n", at most stdin.\_read.bytes.max() bytes
 
 <a id="list"></a>
 ### `list(…)` (types)
@@ -2160,9 +2160,9 @@ Calls: [`__CORE__.total`](#__CORE__.total)
 the name space of random values: random.stream(seed: s, range: \[a .. b\]), a handle of them, each given once by r.\_shift(n)
 
 <a id="random.stream"></a>
-### `random.stream(seed= oo, range= oo, range_ends= oo)` (lists)
+### `random.stream(seed= oo, range= oo, range_ends= oo, grid= oo)` (lists)
 
-a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); without, a real in \[0, 1) of unlimited precision, its bits drawn as a rendering or a comparison needs them; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
+a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals p/q in \[0, 1), p a whole number from 0 to q - 1, each as likely, exact rationals on the grid 1/q, as random(2\^62) gives its bound; neither: an error naming grid:, no hidden default; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
 
 ```
 ? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
@@ -2592,6 +2592,11 @@ the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, wha
 
 the memory handle's say (ZE): the texts of v joined and a newline, what say writes
 
+<a id="str.byte_r_w"></a>
+### `str.byte_r_w(x[, form])` (text)
+
+both ways by the type of x: the UTF-8 bytes of the str x (of its form), \#str.byte\_r\_w("é") is 2; the str of the bytes x, well-formed UTF-8
+
 <a id="str.chomp"></a>
 ### `str.chomp(s)` (text)
 
@@ -2603,9 +2608,9 @@ s without the line end it ends in, if any: an LF, or a CR LF, which is one graph
 ```
 
 <a id="str.codepoint_r_w"></a>
-### `str.codepoint_r_w(x)` (text)
+### `str.codepoint_r_w(x[, form])` (text)
 
-both ways by the type of x: the code points of the str x in order, a list of codepoint; the str of the code points x, str.codepoint\_r\_w(\[65\]) is "A"
+both ways by the type of x: the code points of the str x in order (of its form, "NFC", "NFD", "NFKC" or "NFKD"), a list of codepoint, \# of it their number; the str of the code points x, str.codepoint\_r\_w(\[65\]) is "A"
 
 <a id="str.contains"></a>
 ### `str.contains(s, t)` (text)
@@ -2686,16 +2691,6 @@ after use("\_perlish"): an alias of str.to\_lowercase (spec §7a)
 ### `str.lcfirst` (text)
 
 after use("\_perlish"): an alias of str.to\_lowercase\_first (spec §7a)
-
-<a id="str.length_bytes"></a>
-### `str.length_bytes(s)` (text)
-
-the number of bytes of s in UTF-8: str.length\_bytes("é") is 2
-
-<a id="str.length_codepoints"></a>
-### `str.length_codepoints(s)` (text)
-
-the number of code points of s (\#s counts characters, grapheme clusters)
 
 <a id="str.split"></a>
 ### `str.split(…)` (text)
@@ -3271,7 +3266,7 @@ Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#_
 <a id="__CORE__.children_end"></a>
 ### `__CORE__.children_end()` (__CORE__)
 
-the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.children.unmanaged=error the program fails
+the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.children.unmanaged=strict the program fails
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook), [`error`](#error), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3285,7 +3280,7 @@ Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`for`](#for)
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)` (__CORE__)
 
-the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end; the Linux gate, 2026-12-01: a cancelled clone left them running), whose failure (-p.children.unmanaged=error) is the clone's when its code did not fail
+the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end; the Linux gate, 2026-12-01: a cancelled clone left them running), whose failure (-p.children.unmanaged=strict) is the clone's when its code did not fail
 
 Calls: [`__CORE__.children_end`](#__CORE__.children_end), [`and`](#and), [`if`](#if)
 
@@ -3381,7 +3376,7 @@ Calls: [`if`](#if)
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout)` (__CORE__)
 
-h.\_read(timeout) and the read of h.\_lines() (ANS additions 5 to 8, batches 66, 68): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
+h.\_read(timeout) and the read of h.\_lines() (ANS additions 5 to 8, batches 66, 68): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.bytes.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
 Calls: [`__CORE__.wait_time`](#__CORE__.wait_time), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3766,9 +3761,9 @@ a random stream's count (AOO 17, batch 74): none, or a whole number from 0; oo i
 Calls: [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.random_stream"></a>
-### `__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)` (__CORE__)
+### `__CORE__.random_stream(seed= oo, range= oo, range_ends= oo, grid= oo)` (__CORE__)
 
-random.stream(seed: s, range: \[a .. b\]): a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); without, a real in \[0, 1) of unlimited precision, its bits drawn as a rendering or a comparison needs them; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
+random.stream(seed: s, range: \[a .. b\]): a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals p/q in \[0, 1), p a whole number from 0 to q - 1, each as likely, exact rationals on the grid 1/q, as random(2\^62) gives its bound; neither: an error naming grid:, no hidden default; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
 
 ```
 ? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
@@ -4449,7 +4444,7 @@ Calls: [`error`](#error), [`if`](#if), [`or`](#or)
 
 \[the template's text, the value as the tree takes it\]
 
-Calls: [`and`](#and), [`error`](#error), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`if`](#if), [`or`](#or), [`str`](#str), [`sum`](#sum)
+Calls: [`and`](#and), [`error`](#error), [`format.fmt_limits`](#format.fmt_limits), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`if`](#if), [`or`](#or), [`str`](#str), [`sum`](#sum)
 
 <a id="format.fmt_count"></a>
 ### `format.fmt_count(code, n)` (format)
@@ -4520,6 +4515,13 @@ until the type pass
 
 Calls: [`__CORE__.kind`](#__CORE__.kind)
 
+<a id="format.fmt_limits"></a>
+### `format.fmt_limits(cv, prec)` (format)
+
+a width and a precision at most 2\^31 - 1, printf's limit (queue 406, batch 75): never a wrap, an abort or a padding past what a process holds
+
+Calls: [`and`](#and), [`error`](#error), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="format.fmt_mark"></a>
 ### `format.fmt_mark(cv)` (format)
 
@@ -4537,7 +4539,7 @@ digits that write no digit for 0 (a precision of 0, as C)
 
 %3%: a % in its width, a literal; it takes no value
 
-Calls: [`if`](#if), [`max`](#max), [`pack`](#pack), [`str`](#str)
+Calls: [`format.fmt_limits`](#format.fmt_limits), [`if`](#if), [`max`](#max), [`pack`](#pack), [`str`](#str)
 
 <a id="format.fmt_pieces"></a>
 ### `format.fmt_pieces(s)` (format)

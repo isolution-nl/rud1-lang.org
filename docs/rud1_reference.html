@@ -185,12 +185,12 @@
         page-break-after: avoid;
       }
     }  </style>
-<link rel="stylesheet" href="site.css?v=79bb1803" />
+<link rel="stylesheet" href="site.css?v=25f37078" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_gotchas.html">Gotchas</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.3.77; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -293,7 +293,7 @@ href="#.line"><code>.line</code></a>, <a
 href="#.lines"><code>.lines</code></a>, <a
 href="#.print"><code>.print</code></a>, <a
 href="#.read"><code>.read</code></a>, <a
-href="#.read.max"><code>.read.max</code></a>, <a
+href="#.read.bytes.max"><code>.read.bytes.max</code></a>, <a
 href="#.say"><code>.say</code></a>, <a
 href="#.separator"><code>.separator</code></a>, <a
 href="#.write"><code>.write</code></a>, <a
@@ -541,6 +541,7 @@ href="#str.NFC_r_w"><code>str.NFC_r_w</code></a>, <a
 href="#str.NFD_r_w"><code>str.NFD_r_w</code></a>, <a
 href="#str.NFKC_r_w"><code>str.NFKC_r_w</code></a>, <a
 href="#str.NFKD_r_w"><code>str.NFKD_r_w</code></a>, <a
+href="#str.byte_r_w"><code>str.byte_r_w</code></a>, <a
 href="#str.chomp"><code>str.chomp</code></a>, <a
 href="#str.codepoint_r_w"><code>str.codepoint_r_w</code></a>, <a
 href="#str.contains"><code>str.contains</code></a>, <a
@@ -557,8 +558,6 @@ href="#str.is_uppercase"><code>str.is_uppercase</code></a>, <a
 href="#str.join"><code>str.join</code></a>, <a
 href="#str.lc"><code>str.lc</code></a>, <a
 href="#str.lcfirst"><code>str.lcfirst</code></a>, <a
-href="#str.length_bytes"><code>str.length_bytes</code></a>, <a
-href="#str.length_codepoints"><code>str.length_codepoints</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
 href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
@@ -807,7 +806,7 @@ timeout seconds; line() standard input's</p>
 <h3 id="h_linestimeout-io"><code>h._lines(timeout)</code> (io)</h3>
 <p>the rest of the handle h read to its end, the list of its items as
 h._line() gives them, each with its separator (without it when
-h._does_chomp() is True), the last as it is; at most h._read.max()
+h._does_chomp() is True), the last as it is; at most h._read.bytes.max()
 bytes; lines() standard input's</p>
 <p><a id=".misses"></a></p>
 <h3 id="t_misses-tasks"><code>t._misses()</code> (tasks)</h3>
@@ -829,11 +828,11 @@ pipe(): cmd._run(out: pipe())</p>
 output's</p>
 <p><a id=".read"></a></p>
 <h3 id="h_readtimeout-io"><code>h._read(timeout)</code> (io)</h3>
-<p>the rest of the handle h, read to its end, at most h._read.max()
-bytes (past it an error, never a cut); ._read() standard input's; undef
-when nothing came within timeout seconds</p>
-<p><a id=".read.max"></a></p>
-<h3 id="h_readmaxn-io"><code>h._read.max(n)</code> (io)</h3>
+<p>the rest of the handle h, read to its end, at most
+h._read.bytes.max() bytes (past it an error, never a cut); ._read()
+standard input's; undef when nothing came within timeout seconds</p>
+<p><a id=".read.bytes.max"></a></p>
+<h3 id="h_readbytesmaxn-io"><code>h._read.bytes.max(n)</code> (io)</h3>
 <p>the most bytes h._read() and h._lines() take, 4 MiB (4194304) by
 default, past it an error naming the way out (read in parts, while(h, …)
 or h._line()); without an argument reads it; with one a new handle on
@@ -1287,7 +1286,8 @@ does_chomp is set (ANS, batch 65)</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 <li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one</li>
+fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child
+reads, the starter writing (queue 394)</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -2327,7 +2327,7 @@ reads by another)</p>
 <p><a id="lines"></a></p>
 <h3 id="lines-io"><code>lines()</code> (io)</h3>
 <p>the rest of standard input as the list of its items, stdin._lines():
-each line with its "\n", at most stdin._read.max() bytes</p>
+each line with its "\n", at most stdin._read.bytes.max() bytes</p>
 <p><a id="list"></a></p>
 <h3 id="list-types"><code>list(…)</code> (types)</h3>
 <p>the type of lists, list(); the cast list(x) is not built yet</p>
@@ -2629,17 +2629,18 @@ real</p>
 b]), a handle of them, each given once by r._shift(n)</p>
 <p><a id="random.stream"></a></p>
 <h3
-id="randomstreamseed-oo-range-oo-range_ends-oo-lists"><code class="long">random.stream(seed= oo, range= oo, range_ends= oo)</code>
+id="randomstreamseed-oo-range-oo-range_ends-oo-grid-oo-lists"><code class="long">random.stream(seed= oo, range= oo, range_ends= oo, grid= oo)</code>
 (lists)</h3>
 <p>a handle of random values, each given once (AOE, batch 71):
 r._shift(n) the next n, a list, r._shift() the next one; the same seed
 gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by
 the SHA-256 of str(s)); with range: whole numbers from a to b, each as
-likely (no modulo bias); without, a real in [0, 1) of unlimited
-precision, its bits drawn as a rendering or a comparison needs them;
-without seed: the system's entropy, never the same twice; a range
-written [a .. b] in the call goes by its ends (range_ends: [a, b]),
-never walked</p>
+likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals
+p/q in [0, 1), p a whole number from 0 to q - 1, each as likely, exact
+rationals on the grid 1/q, as random(2^62) gives its bound; neither: an
+error naming grid:, no hidden default; without seed: the system's
+entropy, never the same twice; a range written [a .. b] in the call goes
+by its ends (range_ends: [a, b]), never walked</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
@@ -2992,6 +2993,12 @@ joined, what print writes (spec §7a.1)</p>
 <h3 id="str_sayv-io"><code>str._say(@v)</code> (io)</h3>
 <p>the memory handle's say (ZE): the texts of v joined and a newline,
 what say writes</p>
+<p><a id="str.byte_r_w"></a></p>
+<h3 id="strbyte_r_wx-form-text"><code>str.byte_r_w(x[, form])</code>
+(text)</h3>
+<p>both ways by the type of x: the UTF-8 bytes of the str x (of its
+form), #str.byte_r_w("é") is 2; the str of the bytes x, well-formed
+UTF-8</p>
 <p><a id="str.chomp"></a></p>
 <h3 id="strchomps-text"><code>str.chomp(s)</code> (text)</h3>
 <p>s without the line end it ends in, if any: an LF, or a CR LF, which
@@ -3001,11 +3008,13 @@ nothing else taken off</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\x{0a}&quot;]</code></td></tr>
 </table></div>
 <p><a id="str.codepoint_r_w"></a></p>
-<h3 id="strcodepoint_r_wx-text"><code>str.codepoint_r_w(x)</code>
+<h3
+id="strcodepoint_r_wx-form-text"><code>str.codepoint_r_w(x[, form])</code>
 (text)</h3>
-<p>both ways by the type of x: the code points of the str x in order, a
-list of codepoint; the str of the code points x, str.codepoint_r_w([65])
-is "A"</p>
+<p>both ways by the type of x: the code points of the str x in order (of
+its form, "NFC", "NFD", "NFKC" or "NFKD"), a list of codepoint, # of it
+their number; the str of the code points x, str.codepoint_r_w([65]) is
+"A"</p>
 <p><a id="str.contains"></a></p>
 <h3 id="strcontainss-t-text"><code>str.contains(s, t)</code> (text)</h3>
 <p>whether s holds t, as str.index finds it</p>
@@ -3071,16 +3080,6 @@ own upper case</p>
 <h3 id="strlcfirst-text"><code>str.lcfirst</code> (text)</h3>
 <p>after use("_perlish"): an alias of str.to_lowercase_first (spec
 §7a)</p>
-<p><a id="str.length_bytes"></a></p>
-<h3 id="strlength_bytess-text"><code>str.length_bytes(s)</code>
-(text)</h3>
-<p>the number of bytes of s in UTF-8: str.length_bytes("é") is 2</p>
-<p><a id="str.length_codepoints"></a></p>
-<h3
-id="strlength_codepointss-text"><code>str.length_codepoints(s)</code>
-(text)</h3>
-<p>the number of code points of s (#s counts characters, grapheme
-clusters)</p>
 <p><a id="str.split"></a></p>
 <h3 id="strsplit-text"><code>str.split(…)</code> (text)</h3>
 <p>an alias (spec §7a), by the number of arguments: with 1 argument
@@ -3618,7 +3617,7 @@ href="#while"><code>while</code></a></p>
 gets a last poll, its hooks given what it saw; one still running (or a
 run due) is not managed: its before_stop (observed), then SIGTERM
 (decision 721), a warning naming it (AQ); with
--p.children.unmanaged=error the program fails</p>
+-p.children.unmanaged=strict the program fails</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a>, <a
@@ -3647,7 +3646,7 @@ for a state, which is told on the clone's standard error too; a value
 that cannot travel (a function) is told, and the clone ends with 255;
 its own children are stopped as at the program's end (children_end; the
 Linux gate, 2026-12-01: a cancelled clone left them running), whose
-failure (-p.children.unmanaged=error) is the clone's when its code did
+failure (-p.children.unmanaged=strict) is the clone's when its code did
 not fail</p>
 <p>Calls: <a
 href="#__CORE__.children_end"><code>__CORE__.children_end</code></a>, <a
@@ -3797,9 +3796,9 @@ id="__core__h_read_allid-k-name-what-timeout-core"><code class="long">__CORE__.h
 (<strong>CORE</strong>)</h3>
 <p>h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
 batches 66, 68): the rest of the handle id to its end; past the most
-bytes of the key k (h._read.max()) an error, never a cut, checked by the
-read as it goes: what it read stays for a later read; a source that
-knows its size (a file) tells it before reading (the host gives the
+bytes of the key k (h._read.bytes.max()) an error, never a cut, checked
+by the read as it goes: what it read stays for a later read; a source
+that knows its size (a file) tells it before reading (the host gives the
 size, a nat), another (a pipe, a terminal) is read to one byte past the
 maximum at most (the host gives -1)</p>
 <p>Calls: <a
@@ -4315,17 +4314,19 @@ from 0; oo is the error that names it, never one value</p>
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.random_stream"></a></p>
 <h3
-id="__core__random_streamseed-oo-range-oo-range_ends-oo-core"><code class="long">__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)</code>
+id="__core__random_streamseed-oo-range-oo-range_ends-oo-grid-oo-core"><code class="long">__CORE__.random_stream(seed= oo, range= oo, range_ends= oo, grid= oo)</code>
 (<strong>CORE</strong>)</h3>
 <p>random.stream(seed: s, range: [a .. b]): a handle of random values,
 each given once (AOE, batch 71): r._shift(n) the next n, a list,
 r._shift() the next one; the same seed gives the same values, in both
 runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with
-range: whole numbers from a to b, each as likely (no modulo bias);
-without, a real in [0, 1) of unlimited precision, its bits drawn as a
-rendering or a comparison needs them; without seed: the system's
-entropy, never the same twice; a range written [a .. b] in the call goes
-by its ends (range_ends: [a, b]), never walked</p>
+range: whole numbers from a to b, each as likely (no modulo bias); with
+grid: q (AOT, queue 388, batch 75), reals p/q in [0, 1), p a whole
+number from 0 to q - 1, each as likely, exact rationals on the grid 1/q,
+as random(2^62) gives its bound; neither: an error naming grid:, no
+hidden default; without seed: the system's entropy, never the same
+twice; a range written [a .. b] in the call goes by its ends
+(range_ends: [a, b]), never walked</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
@@ -5195,6 +5196,7 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>[the template's text, the value as the tree takes it]</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
+href="#format.fmt_limits"><code>format.fmt_limits</code></a>, <a
 href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
 href="#format.fmt_signed"><code>format.fmt_signed</code></a>, <a
@@ -5272,6 +5274,18 @@ id="formatfmt_is_numberx-format"><code>format.fmt_is_number(x)</code>
 (format)</h3>
 <p>until the type pass</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a></p>
+<p><a id="format.fmt_limits"></a></p>
+<h3
+id="formatfmt_limitscv-prec-format"><code>format.fmt_limits(cv, prec)</code>
+(format)</h3>
+<p>a width and a precision at most 2^31 - 1, printf's limit (queue 406,
+batch 75): never a wrap, an abort or a padding past what a process
+holds</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="format.fmt_mark"></a></p>
 <h3 id="formatfmt_markcv-format"><code>format.fmt_mark(cv)</code>
 (format)</h3>
@@ -5286,9 +5300,11 @@ id="formatfmt_none_ofcode-format"><code>format.fmt_none_of(code)</code>
 <h3 id="formatfmt_percentcv-format"><code>format.fmt_percent(cv)</code>
 (format)</h3>
 <p>%3%: a % in its width, a literal; it takes no value</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#max"><code>max</code></a>, <a href="#pack"><code>pack</code></a>,
-<a href="#str"><code>str</code></a></p>
+<p>Calls: <a
+href="#format.fmt_limits"><code>format.fmt_limits</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#max"><code>max</code></a>, <a
+href="#pack"><code>pack</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="format.fmt_pieces"></a></p>
 <h3 id="formatfmt_piecess-format"><code>format.fmt_pieces(s)</code>
 (format)</h3>

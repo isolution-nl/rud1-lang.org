@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -323,6 +323,11 @@ Output:
 ```text
 -1
 False
+```
+
+Standard error:
+
+```text
 we exited <error("odd [E065208]")> at 2:35
   in (half at 3:22, twice_half at 8:4)
 ```
@@ -608,6 +613,11 @@ unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b"15")
 Output:
 
 ```text
+```
+
+Standard error:
+
+```text
 1:8 error template 1:1: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
 ```
 
@@ -635,6 +645,11 @@ unpack(t{%[a-z]* "z"}, b"abz")
 ```
 
 Output:
+
+```text
+```
+
+Standard error:
 
 ```text
 we exited <error("unpack(t{%[a-z]* \"z\"}, b\"abz\"): template 1:9: the data ends inside the literal \"z\": 1 wanted at byte 3, 0 left")> at 1:1
@@ -701,7 +716,7 @@ decided; the checks of declared types are built (section 4).
 ## 30. Sub-types: nothing is fitted without a word
 
 A refinement (`type Pct = uint {0..100}`), a nominal type (`type Id = new sint`, no cast
-either way) and an extension (the parent's value and more: a `template` is its text and its
+either way), which keeps only `==`, `===` and its two conversions, `OrderId(12)` in and `sint(o)` out: an id is a label, it takes no arithmetic, and `UserId(7) === OrderId(7)` is `False` (AOW, the user: "(c) ok"; a measure is a quantity with a unit instead) and an extension (the parent's value and more: a `template` is its text and its
 tree). A sub-type stands for its parent only where its declaration says so; nothing is inherited
 by default, and the slot's type picks the operation. Haskell's `newtype` and Rust's
 newtypes are the second; Java's subclasses fit their parent

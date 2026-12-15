@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.3.77; released: 0.2.0)</small>
+<small>(v0.3.78; released: 0.2.0)</small>
 
 rud1 is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -101,7 +101,7 @@ named arguments, lazy lists.
 ```
 
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect
-such as writing a file is held and reported, and `-p.dry_run.held=error` makes every held effect an error.
+such as writing a file is held and reported, and `-p.dry_run.held=strict` makes every held effect an error.
 
 ```
 [rud1] fs.write("o.txt", "hi")  \\ didn't execute fs.write("o.txt", 2 bytes) at 1:1 [dry_run.held], then its value 2
