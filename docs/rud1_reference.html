@@ -1558,7 +1558,9 @@ number of all but one bit (A03)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitclear(15, 1)</code></td><td class="r"><code>13</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
+<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
+href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="bitflip"></a></p>
 <h3 id="bitflipx-n-bits"><code>bitflip(x, n)</code> (bits)</h3>
 <p>x with bit n the other way</p>
@@ -1599,14 +1601,18 @@ href="#binnot"><code>binnot</code></a></p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
+<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
+href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="bittest"></a></p>
 <h3 id="bittestx-n-bits"><code>bittest(x, n)</code> (bits)</h3>
 <p>whether bit n of x is on</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[bittest(5, 0), bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a></p>
+<p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
+href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="bitxor"></a></p>
 <h3 id="bitxora-b-bits"><code>bitxor(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binxor"><code>binxor</code></a> (gp's name)</p>
@@ -3505,6 +3511,16 @@ nothing)</p>
 <p>2^n, n a bit number</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.bit_sign"></a></p>
+<h3 id="__core__bit_signx-n-core"><code>__CORE__.bit_sign(x, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>where bit n of the whole number x lies above every bit that is not
+its sign (Audit 05 M.15, batch 76), [x &lt; 0], that bit (two's
+complement: 1 for a negative x); else []; no 2^n is made, so a bit
+number past 2^64 has its answer</p>
+<p>Calls: <a
+href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
+href="#abs"><code>abs</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l-core"><code>__CORE__.call(name, L)</code>
 (<strong>CORE</strong>)</h3>
@@ -5397,8 +5413,12 @@ href="#str"><code>str</code></a></p>
 <p>the format with each * replaced by its value, and the other
 values</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
-href="#names"><code>names</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
+href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
+<a href="#or"><code>or</code></a>, <a
 href="#pack"><code>pack</code></a>, <a href="#str"><code>str</code></a>,
 <a href="#sum"><code>sum</code></a>, <a
 href="#unpack"><code>unpack</code></a></p>

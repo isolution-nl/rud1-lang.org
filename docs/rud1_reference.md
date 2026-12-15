@@ -955,7 +955,7 @@ x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 > 13
 ```
 
-Calls: [`__CORE__.bit`](#__CORE__.bit)
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitflip"></a>
 ### `bitflip(x, n)` (bits)
@@ -1015,7 +1015,7 @@ x with bit n on
 > 10
 ```
 
-Calls: [`__CORE__.bit`](#__CORE__.bit)
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bittest"></a>
 ### `bittest(x, n)` (bits)
@@ -1027,7 +1027,7 @@ whether bit n of x is on
 > [True,False]
 ```
 
-Calls: [`__CORE__.bit`](#__CORE__.bit)
+Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitxor"></a>
 ### `bitxor(a, b)` (bits)
@@ -3209,6 +3209,13 @@ Calls: [`if`](#if)
 
 Calls: [`error`](#error), [`if`](#if)
 
+<a id="__CORE__.bit_sign"></a>
+### `__CORE__.bit_sign(x, n)` (__CORE__)
+
+where bit n of the whole number x lies above every bit that is not its sign (Audit 05 M.15, batch 76), \[x \< 0\], that bit (two's complement: 1 for a negative x); else \[\]; no 2\^n is made, so a bit number past 2\^64 has its answer
+
+Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`if`](#if)
+
 <a id="__CORE__.call"></a>
 ### `__CORE__.call(name, L)` (__CORE__)
 
@@ -4604,7 +4611,7 @@ Calls: [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
 
 the format with each \* replaced by its value, and the other values
 
-Calls: [`and`](#and), [`for`](#for), [`if`](#if), [`names`](#names), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
 
 <a id="format.fmt_vector"></a>
 ### `format.fmt_vector(cv, c)` (format)
