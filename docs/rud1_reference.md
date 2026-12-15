@@ -31,7 +31,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task)
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.length_bytes`](#str.length_bytes), [`str.length_codepoints`](#str.length_codepoints), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bool.write`](#bool.write), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int.write`](#int.write), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`nat.write`](#nat.write), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`rat.write`](#rat.write), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sint.write`](#sint.write), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`srat.write`](#srat.write), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint.write`](#uint.write), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`urat.write`](#urat.write), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
 
@@ -268,7 +268,7 @@ whether a report of a task this one started waits; .\_reports.take() the oldest 
 <a id=".run"></a>
 ### `t._run()` (tasks)
 
-starts the task t (task(\[do: f\]), task(\[clone: …\])); its value t; on a list of str, cmd.\_run(out: pipe(), err: out), starts the program cmd, a child-process, and gives its handle
+starts the task t (task(\[do: f\]), task(\[clone: …\])); its value t; on a list of str, cmd.\_run(out: pipe(), err: out), starts the program cmd, a child-process, and gives its handle; in: s (a str, bytes or a list of lines) is its whole input, fed while its output is read
 
 <a id=".say"></a>
 ### `h._say(@v)` (io)
@@ -348,7 +348,7 @@ the name of the state e (in a guard's handler, the state taken): "error", "undef
 <a id=".sys"></a>
 ### `._sys` (program)
 
-what the system gives, read only: \[exit, signals, args, program\]; .\_sys.args the program's arguments
+what the system gives, read only: \[exit, signals, fd, args, program\]; .\_sys.args the program's arguments; .\_sys.fd.max the highest descriptor number the process may open (the soft RLIMIT\_NOFILE less one), .\_sys.fd.max\_hard the hard limit's (an unlimited one capped by the kernel's most for a process), each read when asked (queue 377)
 
 <a id=".task"></a>
 ### `._task` (tasks)
@@ -1044,17 +1044,12 @@ Calls: [`binxor`](#binxor)
 <a id="bool"></a>
 ### `bool(x)` (types)
 
-x as a bool: bool() the type, bool(1) True; the name space of bool.str\_r\_w and bool.write
+x as a bool: bool() the type, bool(1) True; the name space of bool.str\_r\_w
 
 <a id="bool.str_r_w"></a>
 ### `bool.str_r_w(x)` (types)
 
 both ways by the type of x: the bool the str x writes, "True" or "False"; the str of the bool x
-
-<a id="bool.write"></a>
-### `bool.write(b)` (types)
-
-the str of the bool b: "True" or "False"
 
 <a id="bytes"></a>
 ### `bytes(x)` (types)
@@ -1677,11 +1672,6 @@ an alias of sint.str\_r\_w (spec §7a): both ways by the type of x: the whole nu
 
 the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="int.write"></a>
-### `int.write(n)` (types)
-
-an alias of sint.write (spec §7a): the str of the whole number n, its sign written
-
 <a id="int16"></a>
 ### `int16` (types)
 
@@ -1959,11 +1949,6 @@ an alias of uint.str\_r\_w (spec §7a): both ways by the type of x: the whole nu
 
 the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="nat.write"></a>
-### `nat.write(n)` (types)
-
-an alias of uint.write (spec §7a): the str of the whole number n
-
 <a id="near"></a>
 ### `near(x, y, e)` (numbers)
 
@@ -2037,7 +2022,7 @@ op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op
 <a id="open"></a>
 ### `open(path, @mode)` (io)
 
-a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6)
+a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
 
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
@@ -2218,11 +2203,6 @@ an alias of urat.str\_r\_w (spec §7a): both ways by the type of x: the rational
 ### `rat.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="rat.write"></a>
-### `rat.write(q)` (types)
-
-an alias of urat.write (spec §7a): the str of the rational q, its normalized form: 0.5, 0.8(3)
 
 <a id="read"></a>
 ### `read()` (io)
@@ -2476,11 +2456,6 @@ both ways by the type of x: the whole number with a sign the str x writes, sint.
 
 the sum of the list L cast to sint, sum(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="sint.write"></a>
-### `sint.write(n)` (types)
-
-the str of the whole number n, its sign written
-
 <a id="sleb128"></a>
 ### `sleb128` (types)
 
@@ -2561,11 +2536,6 @@ both ways by the type of x: the rational with a sign the str x writes, exact, sr
 ### `srat.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to srat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="srat.write"></a>
-### `srat.write(q)` (types)
-
-the str of the rational q with its sign, its normalized form
 
 <a id="stderr"></a>
 ### `stderr` (io)
@@ -2800,14 +2770,16 @@ the version of Unicode the text functions follow, \[major, minor, update\]
 <a id="subst"></a>
 ### `subst(r, s, t, count= oo)` (text)
 
-s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes
+s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as match gives it (the whole match, then its groups by number and by name), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
 
 ```
 ? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
 > "[ann] [bob]"
+? subst(re"(?P<first>\w+) (?P<last>\w+)", "Ada Lovelace", (m) -> m.last ~ ", " ~ m.first)
+> "Lovelace, Ada"
 ```
 
-Calls: [`error`](#error), [`if`](#if)
+Calls: [`error`](#error), [`if`](#if), [`t`](#t)
 
 <a id="sum"></a>
 ### `sum(L, @f[...1])` (numbers)
@@ -2995,11 +2967,6 @@ what Unicode says of the code point c (AOF addition 2, batch 71), from UnicodeDa
 > [name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]
 ```
 
-<a id="uint.write"></a>
-### `uint.write(n)` (types)
-
-the str of the whole number n
-
 <a id="uint1"></a>
 ### `uint1` (types)
 
@@ -3119,11 +3086,6 @@ both ways by the type of x: the rational from 0 the str x writes, exact, urat.st
 ### `urat.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="urat.write"></a>
-### `urat.write(q)` (types)
-
-the str of the rational q, its normalized form: 0.5, 0.8(3)
 
 <a id="use"></a>
 ### `use("MODULE")` (program)
@@ -3584,6 +3546,13 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if)
 ### `__CORE__.lines_next(h)` (__CORE__)
 
 the next line of the handle h for a round of a loop over it, for(x \<- h, …) or while(h, …): h.\_line() (AHU, AJD)
+
+<a id="__CORE__.listen_handle"></a>
+### `__CORE__.listen_handle(id, name)` (__CORE__)
+
+a listening socket, open(listen: \[port: n\]) (AOH, queue 369, batch 73): a handle whose reads are connections, each a handle given once (h.\_line() waits for the next, h.\_line(timeout: s) at most s seconds, undefined when none came); in a dry run none comes
+
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)` (__CORE__)

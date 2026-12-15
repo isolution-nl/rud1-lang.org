@@ -360,7 +360,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `match(re"(\d+)-(\d+)", "on 2024-12")` is `["2024-12","2024","12"]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
   e.g. `matchall(re"a+", "caaba")` is `[["aa"],["a"]]`
-- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes
+- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as match gives it (the whole match, then its groups by number and by name), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
   e.g. `subst(re"(\w+)@", "ann@ bob@", q"[\1]")` is `"[ann] [bob]"`
 
 ## Idioms
@@ -392,7 +392,8 @@ $ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.splitw("  two  words "
 A regular expression (RE2: no backreferences, linear time); `match` gives undef when there is
 none. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
 decimal digit, `\w` any letter, digit or `_`, `\s` White_Space); the POSIX classes `[[:digit:]]` and so on
-take one ASCII character, and on bytes every class is ASCII:
+take one ASCII character, and on bytes every class is ASCII; a range is `[a..z]`, and sets combine inside
+`[…]` by `-`, `&` and `+`, one kind per level (`[[a..z] - [aeiou]]` the consonants, `[\w - \d]`):
 
 ```sh
 $ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1], " ", m[2]); say(subst(re"o+", "foo boo", "0"));'
@@ -418,13 +419,17 @@ $ rud1 -p.dry_run.held=error -e 'use("csv"); my(rows= csv.table(fs.read("stock.c
 ```
 
 A child-process: a list of str, the program by its full path (no shell, no search of PATH), started
-by `cmd._run(…)`; `out: pipe()` to read its output (`c.out`), `._await()` its exit status (it needs
+by `cmd._run(…)`; `out: pipe()` to read its output (`c.out`), `in: s` to feed it a str, bytes or a list of lines
+(written while its output is read), `._await()` its exit status (it needs
 `-w=1`; a dry run holds it and says what it assumed); an end not mentioned is nothing:
 
 ```sh
 $ rud1 -w=1 -e 'my(c= ["/bin/echo", "hi"]._run(out: pipe())); write(c.out._read()); say(c._await());'
 hi
 0
+$ rud1 -w=1 -e 'my(o= ["/usr/bin/sort"]._run(in: ["pear", "fig"], out: pipe()).out); write(o._read());'
+fig
+pear
 $ rud1 -e 'say(["/bin/echo", "hi"]._run()._await());'
 didn't execute ["/bin/echo", "hi"]._run() at 1:5 [dry_run.held]
 didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:5 [dry_run.held]

@@ -586,13 +586,11 @@ href="#UTF_32LE"><code>UTF_32LE</code></a>, <a
 href="#UTF_8"><code>UTF_8</code></a>, <a
 href="#ber"><code>ber</code></a>, <a href="#bool"><code>bool</code></a>,
 <a href="#bool.str_r_w"><code>bool.str_r_w</code></a>, <a
-href="#bool.write"><code>bool.write</code></a>, <a
 href="#bytes"><code>bytes</code></a>, <a
 href="#decimal"><code>decimal</code></a>, <a
 href="#decimal.str_r_w"><code>decimal.str_r_w</code></a>, <a
 href="#f64"><code>f64</code></a>, <a href="#int"><code>int</code></a>,
 <a href="#int.str_r_w"><code>int.str_r_w</code></a>, <a
-href="#int.write"><code>int.write</code></a>, <a
 href="#int16"><code>int16</code></a>, <a
 href="#int16be"><code>int16be</code></a>, <a
 href="#int16le"><code>int16le</code></a>, <a
@@ -605,12 +603,10 @@ href="#int64le"><code>int64le</code></a>, <a
 href="#int8"><code>int8</code></a>, <a
 href="#list"><code>list</code></a>, <a href="#nat"><code>nat</code></a>,
 <a href="#nat.str_r_w"><code>nat.str_r_w</code></a>, <a
-href="#nat.write"><code>nat.write</code></a>, <a
 href="#num"><code>num</code></a>, <a
 href="#num.str_r_w"><code>num.str_r_w</code></a>, <a
 href="#rat"><code>rat</code></a>, <a
 href="#rat.str_r_w"><code>rat.str_r_w</code></a>, <a
-href="#rat.write"><code>rat.write</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
 <a href="#s16be"><code>s16be</code></a>, <a
 href="#s16le"><code>s16le</code></a>, <a
@@ -622,11 +618,9 @@ href="#s64be"><code>s64be</code></a>, <a
 href="#s64le"><code>s64le</code></a>, <a href="#s8"><code>s8</code></a>,
 <a href="#sint"><code>sint</code></a>, <a
 href="#sint.str_r_w"><code>sint.str_r_w</code></a>, <a
-href="#sint.write"><code>sint.write</code></a>, <a
 href="#sleb128"><code>sleb128</code></a>, <a
 href="#srat"><code>srat</code></a>, <a
 href="#srat.str_r_w"><code>srat.str_r_w</code></a>, <a
-href="#srat.write"><code>srat.write</code></a>, <a
 href="#str"><code>str</code></a>, <a href="#u128"><code>u128</code></a>,
 <a href="#u16"><code>u16</code></a>, <a
 href="#u16be"><code>u16be</code></a>, <a
@@ -639,7 +633,6 @@ href="#u64be"><code>u64be</code></a>, <a
 href="#u64le"><code>u64le</code></a>, <a href="#u8"><code>u8</code></a>,
 <a href="#uint"><code>uint</code></a>, <a
 href="#uint.str_r_w"><code>uint.str_r_w</code></a>, <a
-href="#uint.write"><code>uint.write</code></a>, <a
 href="#uint1"><code>uint1</code></a>, <a
 href="#uint16"><code>uint16</code></a>, <a
 href="#uint16be"><code>uint16be</code></a>, <a
@@ -656,7 +649,6 @@ href="#uint8"><code>uint8</code></a>, <a
 href="#uleb128"><code>uleb128</code></a>, <a
 href="#urat"><code>urat</code></a>, <a
 href="#urat.str_r_w"><code>urat.str_r_w</code></a>, <a
-href="#urat.write"><code>urat.write</code></a>, <a
 href="#utf16"><code>utf16</code></a>, <a
 href="#utf16be"><code>utf16be</code></a>, <a
 href="#utf16le"><code>utf16le</code></a>, <a
@@ -857,7 +849,8 @@ the oldest one</p>
 <h3 id="t_run-tasks"><code>t._run()</code> (tasks)</h3>
 <p>starts the task t (task([do: f]), task([clone: …])); its value t; on
 a list of str, cmd._run(out: pipe(), err: out), starts the program cmd,
-a child-process, and gives its handle</p>
+a child-process, and gives its handle; in: s (a str, bytes or a list of
+lines) is its whole input, fed while its output is read</p>
 <p><a id=".say"></a></p>
 <h3 id="h_sayv-io"><code>h._say(@v)</code> (io)</h3>
 <p>the texts of v and a newline to the handle h; ._say(…) standard
@@ -925,8 +918,11 @@ task</p>
 "error", "undef", "inf", …</p>
 <p><a id=".sys"></a></p>
 <h3 id="_sys-program"><code>._sys</code> (program)</h3>
-<p>what the system gives, read only: [exit, signals, args, program];
-._sys.args the program's arguments</p>
+<p>what the system gives, read only: [exit, signals, fd, args, program];
+._sys.args the program's arguments; ._sys.fd.max the highest descriptor
+number the process may open (the soft RLIMIT_NOFILE less one),
+._sys.fd.max_hard the hard limit's (an unlimited one capped by the
+kernel's most for a process), each read when asked (queue 377)</p>
 <p><a id=".task"></a></p>
 <h3 id="_task-tasks"><code>._task</code> (tasks)</h3>
 <p>the record of the task that runs, its job among its parts</p>
@@ -1621,14 +1617,11 @@ href="#binnot"><code>binnot</code></a></p>
 <p><a id="bool"></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; the name space of
-bool.str_r_w and bool.write</p>
+bool.str_r_w</p>
 <p><a id="bool.str_r_w"></a></p>
 <h3 id="boolstr_r_wx-types"><code>bool.str_r_w(x)</code> (types)</h3>
 <p>both ways by the type of x: the bool the str x writes, "True" or
 "False"; the str of the bool x</p>
-<p><a id="bool.write"></a></p>
-<h3 id="boolwriteb-types"><code>bool.write(b)</code> (types)</h3>
-<p>the str of the bool b: "True" or "False"</p>
 <p><a id="bytes"></a></p>
 <h3 id="bytesx-types"><code>bytes(x)</code> (types)</h3>
 <p>x as a bytes value: of a str its UTF-8, of a list its numbers from 0
@@ -2217,10 +2210,6 @@ the str of the whole number x</p>
 <h3 id="intsuml-f1-lists"><code>int.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="int.write"></a></p>
-<h3 id="intwriten-types"><code>int.write(n)</code> (types)</h3>
-<p>an alias of sint.write (spec §7a): the str of the whole number n, its
-sign written</p>
 <p><a id="int16"></a></p>
 <h3 id="int16-types"><code>int16</code> (types)</h3>
 <p>an alias of the aspect int16le (spec §7a.1)</p>
@@ -2450,9 +2439,6 @@ of the whole number x, uint.str_r_w(12) is "12"</p>
 <h3 id="natsuml-f1-lists"><code>nat.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="nat.write"></a></p>
-<h3 id="natwriten-types"><code>nat.write(n)</code> (types)</h3>
-<p>an alias of uint.write (spec §7a): the str of the whole number n</p>
 <p><a id="near"></a></p>
 <h3 id="nearx-y-e-numbers"><code>near(x, y, e)</code> (numbers)</h3>
 <p>whether the numbers x and y differ by at most e</p>
@@ -2511,7 +2497,10 @@ of a range</p>
 <p>a handle on the file at path, for reading; mode: "write", "append",
 "read_write" or "new" as a named argument; h._close() closes it;
 open(fd: n) a handle on the descriptor n the program was started with (3
-and up), its mode the descriptor's (AOD addition 6)</p>
+and up), its mode the descriptor's (AOD addition 6); open(tcp: [host: h,
+port: n]) a connection, open(listen: [port: n]) a listening socket on
+127.0.0.1 (host: for another address) whose reads are connections, each
+a handle (AOH)</p>
 <p><a id="opts"></a></p>
 <h3
 id="optsargs-spec-operands1-program"><code class="long">opts(args, spec, @operands[...1])</code>
@@ -2684,10 +2673,6 @@ urat.str_r_w("0.5"); the str of the rational x</p>
 <h3 id="ratsuml-f1-lists"><code>rat.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="rat.write"></a></p>
-<h3 id="ratwriteq-types"><code>rat.write(q)</code> (types)</h3>
-<p>an alias of urat.write (spec §7a): the str of the rational q, its
-normalized form: 0.5, 0.8(3)</p>
 <p><a id="read"></a></p>
 <h3 id="read-io"><code>read()</code> (io)</h3>
 <p>the rest of standard input, stdin._read()</p>
@@ -2898,9 +2883,6 @@ writes, sint.str_r_w("-12") is -12; the str of the whole number x</p>
 (lists)</h3>
 <p>the sum of the list L cast to sint, sum(sint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="sint.write"></a></p>
-<h3 id="sintwriten-types"><code>sint.write(n)</code> (types)</h3>
-<p>the str of the whole number n, its sign written</p>
 <p><a id="sleb128"></a></p>
 <h3 id="sleb128-types"><code>sleb128</code> (types)</h3>
 <p>the aspect of bytes as the signed LEB128, two's complement, the low
@@ -2971,9 +2953,6 @@ x</p>
 (lists)</h3>
 <p>the sum of the list L cast to srat, sum(srat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="srat.write"></a></p>
-<h3 id="sratwriteq-types"><code>srat.write(q)</code> (types)</h3>
-<p>the str of the rational q with its sign, its normalized form</p>
 <p><a id="stderr"></a></p>
 <h3 id="stderr-io"><code>stderr</code> (io)</h3>
 <p>the handle of standard error: stderr._say(…)</p>
@@ -3171,12 +3150,16 @@ update]</p>
 (text)</h3>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
-and \\ a backslash (RE2's); t is of s's kind, str or bytes</p>
+and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a
+function, called with each match as match gives it (the whole match,
+then its groups by number and by name), its value, of s's kind, put in
+as it is (queue 384, as Python's re.sub with a function)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, &quot;Ada Lovelace&quot;, (m) -&gt; m.last ~ &quot;, &quot; ~ m.first)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a></p>
+href="#if"><code>if</code></a>, <a href="#t"><code>t</code></a></p>
 <p><a id="sum"></a></p>
 <h3 id="suml-f1-numbers"><code>sum(L, @f[...1])</code> (numbers)</h3>
 <p>the sum of the elements of L, or of f[0] of each; 0 for none</p>
@@ -3330,9 +3313,6 @@ names</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>uint.unicode_r_w(\x{FB01})</code></td><td class="r"><code>[name:&quot;LATIN SMALL LIGATURE FI&quot;,category:&quot;Ll&quot;,decomposition:[\x{66},\x{69}],tag:&quot;compat&quot;]</code></td></tr>
 </table></div>
-<p><a id="uint.write"></a></p>
-<h3 id="uintwriten-types"><code>uint.write(n)</code> (types)</h3>
-<p>the str of the whole number n</p>
 <p><a id="uint1"></a></p>
 <h3 id="uint1-types"><code>uint1</code> (types)</h3>
 <p>the aspect of bytes as bits, the low bit of a byte first</p>
@@ -3426,9 +3406,6 @@ x</p>
 (lists)</h3>
 <p>the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
-<p><a id="urat.write"></a></p>
-<h3 id="uratwriteq-types"><code>urat.write(q)</code> (types)</h3>
-<p>the str of the rational q, its normalized form: 0.5, 0.8(3)</p>
 <p><a id="use"></a></p>
 <h3 id="usemodule-program"><code>use("MODULE")</code> (program)</h3>
 <p>loads the library's module MODULE (csv, format, ccy, _perlish, …) for
@@ -4049,6 +4026,18 @@ href="#if"><code>if</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>the next line of the handle h for a round of a loop over it, for(x
 &lt;- h, …) or while(h, …): h._line() (AHU, AJD)</p>
+<p><a id="__CORE__.listen_handle"></a></p>
+<h3
+id="__core__listen_handleid-name-core"><code class="long">__CORE__.listen_handle(id, name)</code>
+(<strong>CORE</strong>)</h3>
+<p>a listening socket, open(listen: [port: n]) (AOH, queue 369, batch
+73): a handle whose reads are connections, each a handle given once
+(h._line() waits for the next, h._line(timeout: s) at most s seconds,
+undefined when none came); in a dry run none comes</p>
+<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
+<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr-core"><code>__CORE__.main(r)</code>
 (<strong>CORE</strong>)</h3>

@@ -62,6 +62,9 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | `[[:digit:]]` | the same | X | | a POSIX class takes exactly one ASCII character |
 | `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `bytes` the classes are ASCII only |
 | `[]a]` | `"]"` | X | | an error: a `]` or `[` in a set only escaped, `[\]a]` (AOC addition 9) |
+| `(?[ [a-z] - [aeiou] ])`, rud1 `[[a..z] - [aeiou]]` | `"e"` | | | set operations inside `[…]`: `-` difference, `&` intersection, `+` union; operands a set, `[:name:]` or a class escape; plain members only inside a nested set, `[\w - [_]]` (AOI addition 1, queue 374) |
+| `(?[ \w - \d & [:ascii:] ])`, rud1 `[\w - \d & [:ascii:]]` | `"a"` | X | | Perl's `&` binds closer; rud1 takes one kind of operator per level, the mix an error that says to nest: `[[\w - \d] & [:ascii:]]` |
+| `[\w+]` | `"+"` | X | X | an operator next to no operand is a member, as before |
 | `[a-f 0-9]`, rud1 `[a..f 0..9]` | `" "` | X | | a bare blank in a set is no member, ignored as in `%[…]`, with a warning; a space is `\ ` or `\x{20}`; `-p.warnings.regex.allow_blank_in_set=1` allows it (AOC additions 12, 13) |
 | `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
