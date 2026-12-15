@@ -4305,6 +4305,14 @@ of a str</p>
 (<strong>CORE</strong>)</h3>
 <p>f of a and b, as a lazy element: an effect there is an error
 (YO.3)</p>
+<p><a id="__CORE__.rand_count"></a></p>
+<h3
+id="__core__rand_countlabel-n-core"><code>__CORE__.rand_count(label, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>a random stream's count (AOO 17, batch 74): none, or a whole number
+from 0; oo is the error that names it, never one value</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.random_stream"></a></p>
 <h3
 id="__core__random_streamseed-oo-range-oo-range_ends-oo-core"><code class="long">__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)</code>
@@ -4321,8 +4329,10 @@ by its ends (range_ends: [a, b]), never walked</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>,
-<a href="#and"><code>and</code></a>, <a
+<p>Calls: <a
+href="#__CORE__.rand_count"><code>__CORE__.rand_count</code></a>, <a
+href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>, <a
+href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#or"><code>or</code></a>, <a

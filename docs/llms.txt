@@ -506,7 +506,7 @@ $ rud1 -e 'say([ uint.unicode_r_w(_1) | "ﬁ"._codepoint_r_w() ]); say(uint.unic
 ```
 
 Random values come from a handle,
- `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
+ `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.steps`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
 
 ```sh
 $ rud1 -e 'my(dice= random.stream(seed: 42, range: [1 .. 6])); say(dice._shift(10));'

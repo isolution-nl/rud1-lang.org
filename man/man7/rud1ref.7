@@ -3313,6 +3313,11 @@ a str
 Calls: \f[CR]if\f[R]
 .SS \f[CR]__CORE__.pure(f, a, b)\f[R] (\f[B]CORE\f[R])
 f of a and b, as a lazy element: an effect there is an error (YO.3)
+.SS \f[CR]__CORE__.rand_count(label, n)\f[R] (\f[B]CORE\f[R])
+a random stream\(aqs count (AOO 17, batch 74): none, or a whole number
+from 0; oo is the error that names it, never one value
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)\f[R] (\f[B]CORE\f[R])
 random.stream(seed: s, range: [a ..
 b]): a handle of random values, each given once (AOE, batch 71):
@@ -3330,8 +3335,9 @@ b] in the call goes by its ends (range_ends: [a, b]), never walked
 > 10
 .EE
 .PP
-Calls: \f[CR]__CORE__.sha256\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]floor\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.rand_count\f[R], \f[CR]__CORE__.sha256\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]floor\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CR]__CORE__.range_chars(a, c)\f[R] (\f[B]CORE\f[R])
 a range a ..
 c (spec \(sc5): 1 of characters (both ends a str of one code point), 0

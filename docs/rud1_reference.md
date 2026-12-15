@@ -3758,6 +3758,13 @@ Calls: [`if`](#if)
 
 f of a and b, as a lazy element: an effect there is an error (YO.3)
 
+<a id="__CORE__.rand_count"></a>
+### `__CORE__.rand_count(label, n)` (__CORE__)
+
+a random stream's count (AOO 17, batch 74): none, or a whole number from 0; oo is the error that names it, never one value
+
+Calls: [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.random_stream"></a>
 ### `__CORE__.random_stream(seed= oo, range= oo, range_ends= oo)` (__CORE__)
 
@@ -3768,7 +3775,7 @@ random.stream(seed: s, range: \[a .. b\]): a handle of random values, each given
 > 10
 ```
 
-Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.range_chars"></a>
 ### `__CORE__.range_chars(a, c)` (__CORE__)
