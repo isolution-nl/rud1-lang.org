@@ -750,6 +750,6 @@ writes.
 |---|---|
 | `rud1_better_best.md` | good, better, best: rud1's choices beside other languages |
 | `rud1_examples.md` | longer programs |
-| `rud1_gotchas.md` | what might surprise a coder who comes from Perl or gp |
+| `rud1_special.md` | what is special in rud1: what a coder from Perl or gp may not expect, and why |
 | `rud1_not_yet.md` | what is decided or proposed and not yet built |
 | `rud1_spec.md` | the spec, the authority on every rule (a draft, not published yet) |

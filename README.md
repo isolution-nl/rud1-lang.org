@@ -193,7 +193,7 @@ Homebrew checks the formula's sha256 itself.
 | [Good, better, best](docs/rud1_better_best.md) | rud1's choices beside other languages |
 | [Bare modules](docs/rud1_bare_modules.md) | the modules that give the short spellings (`my`, `say`, `if`, …), each form beside the code it stands for; made from their doc comments |
 | [Reference](docs/rud1_reference.md) | every documented function, alphabetical, with an index by area and its checked examples; made from the doc comments, as the REPL's help (`?NAME`) |
-| [Gotchas](docs/rud1_gotchas.md) | where rud1 does what a coder may not expect, each with the smallest case |
+| [What is special in rud1](docs/rud1_special.md) | where rud1 does what a coder may not expect, and why, each with the smallest case |
 | [Not yet](docs/rud1_not_yet.md) | what is decided or proposed and not yet built |
 | [llms.txt](docs/llms.txt) | rud1 for AI tools, in plain text: the bare names, each with one line and a checked example |
 
