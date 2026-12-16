@@ -263,15 +263,15 @@ Output:
 3 6 9
 ```
 
-**`while` and `until`.** `while(guard, body)` runs its body as long as its guard holds,
-the guarded loop of Edsger Dijkstra's guarded commands (1975). `until` tests after the body, so its body runs at least once.
+**`while` and `do {…} until`.** `while(guard, body)` runs its body as long as its guard holds,
+the guarded loop of Edsger Dijkstra's guarded commands (1975). `do {body} until c` tests after the body, so its body runs at least once, as C's `do` does.
 
 ```text
 [rud1] my.mut(n= 1234, s= 0); while(n > 0, s+= n % 10; n//= 10); s  \\> 10
 [rud1] my.mut(n= 27, k= 0);
 while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
 k  \\> 111
-[rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \\> 2468
+[rud1] my.mut(n= 1234); do {n*= 2} until n > 1000; n  \\> 2468
 ```
 
 **`leave`.** `leave(, v)` ends the loop with the value `v`; `leave(2, v)` ends two levels. In a

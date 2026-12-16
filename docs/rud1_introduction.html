@@ -475,8 +475,8 @@ Each part can be a sequence with <code>;</code>.</p>
 </table></div>
 <p>An <code>if</code> without an "else" whose condition is false has no value: its result is <code>undef</code>
 ("Errors are states").</p>
-<p><code>while(c, body)</code> runs <code>body</code> as long as <code>c</code> is true; <code>until(c, body)</code> runs it and then
-tests. <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
+<p><code>while(c, body)</code> runs <code>body</code> as long as <code>c</code> is true; <code>do {body} until c</code> runs it and then
+tests (C's <code>do</code>, the body its own scope, <code>c</code> outside it). <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
 list. The counter is immutable in the body; a loop that changes its counter is a <code>while</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));</code></td><td class="r"></td></tr>

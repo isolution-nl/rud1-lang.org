@@ -412,7 +412,7 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 of the names itself:
 <code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:21.0%"><col style="width:79.0%"></colgroup>
+<colgroup><col style="width:20.0%"><col style="width:80.0%"></colgroup>
 
 <thead>
 <tr>
@@ -435,8 +435,9 @@ AQ)</td>
 <td><code>{c}._while(s)</code></td>
 </tr>
 <tr>
-<td><code>until(c, s)</code></td>
-<td><code>{c}._until(s)</code></td>
+<td><code>do {e} until c</code></td>
+<td><code>{e}._do.until(c)</code> (the block first, its own scope, then
+the stop condition c, outside it (APY); gp's until(c, s) went)</td>
 </tr>
 <tr>
 <td><code>for(x &lt;- L, s)</code></td>

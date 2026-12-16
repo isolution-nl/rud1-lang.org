@@ -15,7 +15,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
-- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`until`](#until), [`while`](#while), [`xor`](#xor)
+- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
@@ -715,7 +715,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - if(c, a, b) → c.\_if(a, b)
 - if(c1, a, c2, b, e) → c1.\_if(a, c2, b, e) -- flat, as `elsif`; AQ
 - while(c, s) → {c}.\_while(s)
-- until(c, s) → {c}.\_until(s)
+- do {e} until c → {e}.\_do.until(c) -- the block first, its own scope, then the stop condition c, outside it (APY); gp's until(c, s) went
 - for(x \<- L, s) → L.\_for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
 - for(i= a, b, s) → \[a .. b\].\_for((i) -\> s)
 - and(a, b, c) → a.\_and(b, c) -- short-circuit on the first
@@ -1296,6 +1296,11 @@ a \[:: …\] as a dict, a key with one value each (A95.7)
 > [a:1,b:2]
 ```
 
+<a id="do"></a>
+### `do {e} until c` (control)
+
+e, then again and again until the bool c is True, tested after each round; {e} its own scope, c outside it (APY); its normal form {e}.\_do.until(c)
+
 <a id="dot"></a>
 ### `dot(v, w)` (lists)
 
@@ -1441,7 +1446,7 @@ Calls: [`format.fmt_pieces`](#format.fmt_pieces)
 
 the text of the values v0 by the format s0, as Perl's sprintf writes it
 
-A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name (APH), with a width and - as %s, no precision:
+A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name (APH), with a width and - as %s, no precision: %N$ takes value N, a value as often as fields take it (AQE):
 
 ```
 ? use("format");
@@ -1451,9 +1456,11 @@ A conversion not translated yet is an error that names it ("not yet"). %T writes
 > "0.667 ff 1.234500e+04"
 ? format.sprintf("%-6T|%s", 3, 3)
 > "uint  |3"
+? format.sprintf("%2$s %1$s %2$s", "a", "b")
+> "b a b"
 ```
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unindex`](#format.fmt_unindex), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str)
 
 <a id="fs"></a>
 ### `fs` (io)
@@ -3039,11 +3046,6 @@ the value the template t reads from the bytes b, all it read kept: unpack(t{C}, 
 
 the state unset, of a name not assigned yet: is\_assigned tells it
 
-<a id="until"></a>
-### `until(c, e)` (control)
-
-e again and again until the bool c is True, tested before each round
-
 <a id="urat"></a>
 ### `urat(x)` (types)
 
@@ -4512,6 +4514,13 @@ number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/
 
 Calls: [`format.fmt_den`](#format.fmt_den), [`if`](#if), [`srat`](#srat), [`str`](#str)
 
+<a id="format.fmt_index"></a>
+### `format.fmt_index(i)` (format)
+
+a field's index as written, its subscripts too (AQE addition 5): 1\[0\]\[2\]$
+
+Calls: [`str`](#str)
+
 <a id="format.fmt_is_number"></a>
 ### `format.fmt_is_number(x)` (format)
 
@@ -4601,7 +4610,7 @@ Calls: [`and`](#and), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp1
 
 the conversion as written, its size letters too
 
-Calls: [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
+Calls: [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
 
 <a id="format.fmt_type"></a>
 ### `format.fmt_type(cv, f, prec, left)` (format)
@@ -4610,12 +4619,19 @@ Calls: [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
 
 Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="format.fmt_unindex"></a>
+### `format.fmt_unindex(s, v)` (format)
+
+AQE (queue 449, batch 79): the format with each field's index %N$ taken out and the values in the fields' order, a value as often as its fields take it; a field past the values, fields with and without an index together: an error each; a value no field takes is none (AQE addition 3)
+
+Calls: [`error`](#error), [`for`](#for), [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+
 <a id="format.fmt_unstar"></a>
 ### `format.fmt_unstar(s, v)` (format)
 
 the format with each \* replaced by its value, and the other values
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_index`](#format.fmt_index), [`format.fmt_is_number`](#format.fmt_is_number), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
 
 <a id="format.fmt_vector"></a>
 ### `format.fmt_vector(cv, c)` (format)

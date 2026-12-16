@@ -389,14 +389,14 @@ for(i= 1, N, say(str.join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));
 2 4 6
 3 6 9</code></td></tr>
 </table></div>
-<p><strong><code>while</code> and <code>until</code>.</strong> <code>while(guard, body)</code> runs its body as long as its guard holds,
-the guarded loop of Edsger Dijkstra's guarded commands (1975). <code>until</code> tests after the body, so its body runs at least once.</p>
+<p><strong><code>while</code> and <code>do {…} until</code>.</strong> <code>while(guard, body)</code> runs its body as long as its guard holds,
+the guarded loop of Edsger Dijkstra's guarded commands (1975). <code>do {body} until c</code> tests after the body, so its body runs at least once, as C's <code>do</code> does.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234, s= 0); while(n &gt; 0, s+= n % 10; n//= 10); s</code></td><td class="r"><code>10</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 27, k= 0);
 while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
 k</code></td><td class="r"><code>111</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234); until(n &gt; 1000, n*= 2); n</code></td><td class="r"><code>2468</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 1234); do {n*= 2} until n &gt; 1000; n</code></td><td class="r"><code>2468</code></td></tr>
 </table></div>
 <p><strong><code>leave</code>.</strong> <code>leave(, v)</code> ends the loop with the value <code>v</code>; <code>leave(2, v)</code> ends two levels. In a
 function, <code>return(v)</code> ends the function: a <code>leave</code> never leaves one. A jump only ends or restarts a

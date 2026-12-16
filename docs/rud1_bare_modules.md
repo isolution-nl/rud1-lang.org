@@ -63,7 +63,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `if(c, a, b)` | `c._if(a, b)` |
 | `if(c1, a, c2, b, e)` | `c1._if(a, c2, b, e)` (flat, as `elsif`; AQ) |
 | `while(c, s)` | `{c}._while(s)` |
-| `until(c, s)` | `{c}._until(s)` |
+| `do {e} until c` | `{e}._do.until(c)` (the block first, its own scope, then the stop condition c, outside it (APY); gp's until(c, s) went) |
 | `for(x <- L, s)` | `L._for((x) -> s)` (a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold) |
 | `for(i= a, b, s)` | `[a .. b]._for((i) -> s)` |
 | `and(a, b, c)` | `a._and(b, c)` (short-circuit on the first) |

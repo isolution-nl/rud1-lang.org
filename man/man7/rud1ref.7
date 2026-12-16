@@ -35,12 +35,13 @@ The examples are checked.
 .IP \(bu 2
 \f[B]control\f[R]: \f[CR].self\f[R], \f[CR]BEGIN\f[R], \f[CR]END\f[R],
 \f[CR]INIT\f[R], \f[CR]alias\f[R], \f[CR]and\f[R], \f[CR]defer\f[R],
-\f[CR]for\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]leave\f[R],
-\f[CR]leave.for\f[R], \f[CR]leave.loop\f[R], \f[CR]leave.until\f[R],
-\f[CR]leave.while\f[R], \f[CR]mut\f[R], \f[CR]my\f[R], \f[CR]next\f[R],
-\f[CR]next.for\f[R], \f[CR]next.until\f[R], \f[CR]next.while\f[R],
-\f[CR]not\f[R], \f[CR]once\f[R], \f[CR]or\f[R], \f[CR]return\f[R],
-\f[CR]until\f[R], \f[CR]while\f[R], \f[CR]xor\f[R]
+\f[CR]do\f[R], \f[CR]for\f[R], \f[CR]guard\f[R], \f[CR]if\f[R],
+\f[CR]leave\f[R], \f[CR]leave.for\f[R], \f[CR]leave.loop\f[R],
+\f[CR]leave.until\f[R], \f[CR]leave.while\f[R], \f[CR]mut\f[R],
+\f[CR]my\f[R], \f[CR]next\f[R], \f[CR]next.for\f[R],
+\f[CR]next.until\f[R], \f[CR]next.while\f[R], \f[CR]not\f[R],
+\f[CR]once\f[R], \f[CR]or\f[R], \f[CR]return\f[R], \f[CR]while\f[R],
+\f[CR]xor\f[R]
 .IP \(bu 2
 \f[B]csv\f[R]: \f[CR]csv\f[R], \f[CR]csv.columns\f[R],
 \f[CR]csv.field\f[R], \f[CR]csv.line\f[R], \f[CR]csv.number\f[R],
@@ -766,7 +767,9 @@ if(c1, a, c2, b, e) \(-> c1._if(a, c2, b, e) \-\- flat, as
 .IP \(bu 2
 while(c, s) \(-> {c}._while(s)
 .IP \(bu 2
-until(c, s) \(-> {c}._until(s)
+do {e} until c \(-> {e}._do.until(c) \-\- the block first, its own
+scope, then the stop condition c, outside it (APY); gp\(aqs until(c, s)
+went
 .IP \(bu 2
 for(x <\- L, s) \(-> L._for((x) \-> s) \-\- a lambda assigns no outer
 \f[CR]mut\f[R]: a loop that does is a \f[CR]{\&...}.while\f[R] or a fold
@@ -1475,6 +1478,10 @@ as a dict, a key with one value each (A95.7)
 ? my(m= [:: a: 1, b: 2]); dict(m)
 > [a:1,b:2]
 .EE
+.SS \f[CR]do {e} until c\f[R] (control)
+e, then again and again until the bool c is True, tested after each
+round; {e} its own scope, c outside it (APY); its normal form
+{e}._do.until(c)
 .SS \f[CR]dot(v, w)\f[R] (lists)
 the sum of the products of the elements of v and w at each place
 .IP
@@ -1587,7 +1594,7 @@ it
 A conversion not translated yet is an error that names it (\(dqnot
 yet\(dq).
 %T writes the value\(aqs type name (APH), with a width and \- as %s, no
-precision:
+precision: %N$ takes value N, a value as often as fields take it (AQE):
 .IP
 .EX
 ? use(\(dqformat\(dq);
@@ -1597,13 +1604,16 @@ precision:
 > \(dq0.667 ff 1.234500e+04\(dq
 ? format.sprintf(\(dq%\-6T|%s\(dq, 3, 3)
 > \(dquint  |3\(dq
+? format.sprintf(\(dq%2$s %1$s %2$s\(dq, \(dqa\(dq, \(dqb\(dq)
+> \(dqb a b\(dq
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
 \f[CR]format.fmt_exact\f[R], \f[CR]format.fmt_is_number\f[R],
 \f[CR]format.fmt_pieces\f[R], \f[CR]format.fmt_rational\f[R],
-\f[CR]format.fmt_unstar\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
-\f[CR]pack\f[R], \f[CR]str\f[R]
+\f[CR]format.fmt_unindex\f[R], \f[CR]format.fmt_unstar\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]pack\f[R],
+\f[CR]str\f[R]
 .SS \f[CR]fs\f[R] (io)
 the name space of the file system: fs.read, fs.write, fs.list, fs.stat,
 fs.exists, \&...
@@ -2715,8 +2725,6 @@ its text fields str (AOC addition 7): unpack(t{a1 a*},
 \(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]
 .SS \f[CR]unset()\f[R] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
-.SS \f[CR]until(c, e)\f[R] (control)
-e again and again until the bool c is True, tested before each round
 .SS \f[CR]urat(x)\f[R] (types)
 x as a rational from 0, exact; urat() the type; rat its alias
 .SS \f[CR]urat.max(\(atv[1...])\f[R] (lists)
@@ -3963,6 +3971,11 @@ str._printf(\(dq%#/s\(dq, 5)] > [\(dq1/4\(dq,\(dq\-1/7\(dq,\(dq5\(dq]
 .PP
 Calls: \f[CR]format.fmt_den\f[R], \f[CR]if\f[R], \f[CR]srat\f[R],
 \f[CR]str\f[R]
+.SS \f[CR]format.fmt_index(i)\f[R] (format)
+a field\(aqs index as written, its subscripts too (AQE addition 5):
+1[0][2]$
+.PP
+Calls: \f[CR]str\f[R]
 .SS \f[CR]format.fmt_is_number(x)\f[R] (format)
 until the type pass
 .PP
@@ -4039,7 +4052,8 @@ Calls: \f[CR]and\f[R], \f[CR]format.fmt_exact\f[R],
 .SS \f[CR]format.fmt_text(cv)\f[R] (format)
 the conversion as written, its size letters too
 .PP
-Calls: \f[CR]format.fmt_mark\f[R], \f[CR]str\f[R]
+Calls: \f[CR]format.fmt_index\f[R], \f[CR]format.fmt_mark\f[R],
+\f[CR]str\f[R]
 .SS \f[CR]format.fmt_type(cv, f, prec, left)\f[R] (format)
 %T, the name of the value\(aqs type as rud1 writes it (APH, batch 78:
 uint, str, list, ccy_EUR), with a width and \- as %s; no precision, no
@@ -4047,13 +4061,25 @@ other flag
 .PP
 Calls: \f[CR]error\f[R], \f[CR]format.fmt_plain\f[R],
 \f[CR]format.fmt_text\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CR]format.fmt_unindex(s, v)\f[R] (format)
+AQE (queue 449, batch 79): the format with each field\(aqs index %N$
+taken out and the values in the fields\(aq order, a value as often as
+its fields take it; a field past the values, fields with and without an
+index together: an error each; a value no field takes is none (AQE
+addition 3)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]format.fmt_index\f[R],
+\f[CR]format.fmt_mark\f[R], \f[CR]format.fmt_text\f[R], \f[CR]if\f[R],
+\f[CR]names\f[R], \f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
+\f[CR]sum\f[R], \f[CR]unpack\f[R]
 .SS \f[CR]format.fmt_unstar(s, v)\f[R] (format)
 the format with each * replaced by its value, and the other values
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
-\f[CR]format.fmt_exact\f[R], \f[CR]format.fmt_is_number\f[R],
-\f[CR]if\f[R], \f[CR]names\f[R], \f[CR]or\f[R], \f[CR]pack\f[R],
-\f[CR]str\f[R], \f[CR]sum\f[R], \f[CR]unpack\f[R]
+\f[CR]format.fmt_exact\f[R], \f[CR]format.fmt_index\f[R],
+\f[CR]format.fmt_is_number\f[R], \f[CR]if\f[R], \f[CR]names\f[R],
+\f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R], \f[CR]sum\f[R],
+\f[CR]unpack\f[R]
 .SS \f[CR]format.fmt_vector(cv, c)\f[R] (format)
 %vd and its kin: the ordinals of the characters, joined by \(dq.\(dq
 .PP

@@ -233,8 +233,8 @@ href="#ccy.codes"><code>ccy.codes</code></a></li>
 href="#END"><code>END</code></a>, <a href="#INIT"><code>INIT</code></a>,
 <a href="#alias"><code>alias</code></a>, <a
 href="#and"><code>and</code></a>, <a
-href="#defer"><code>defer</code></a>, <a
-href="#for"><code>for</code></a>, <a
+href="#defer"><code>defer</code></a>, <a href="#do"><code>do</code></a>,
+<a href="#for"><code>for</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#leave"><code>leave</code></a>, <a
 href="#leave.for"><code>leave.for</code></a>, <a
@@ -249,7 +249,6 @@ href="#next.while"><code>next.while</code></a>, <a
 href="#not"><code>not</code></a>, <a href="#once"><code>once</code></a>,
 <a href="#or"><code>or</code></a>, <a
 href="#return"><code>return</code></a>, <a
-href="#until"><code>until</code></a>, <a
 href="#while"><code>while</code></a>, <a
 href="#xor"><code>xor</code></a></li>
 <li><strong>csv</strong>: <a href="#csv"><code>csv</code></a>, <a
@@ -1302,7 +1301,8 @@ of the names itself:
 <li>if(c1, a, c2, b, e) → c1._if(a, c2, b, e) -- flat, as
 <code>elsif</code>; AQ</li>
 <li>while(c, s) → {c}._while(s)</li>
-<li>until(c, s) → {c}._until(s)</li>
+<li>do {e} until c → {e}._do.until(c) -- the block first, its own scope,
+then the stop condition c, outside it (APY); gp's until(c, s) went</li>
 <li>for(x &lt;- L, s) → L._for((x) -&gt; s) -- a lambda assigns no outer
 <code>mut</code>: a loop that does is a <code>{…}.while</code> or a
 fold</li>
@@ -1872,6 +1872,11 @@ stands</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= [:: a: 1, b: 2]); dict(m)</code></td><td class="r"><code>[a:1,b:2]</code></td></tr>
 </table></div>
+<p><a id="do"></a></p>
+<h3 id="do-e-until-c-control"><code>do {e} until c</code> (control)</h3>
+<p>e, then again and again until the bool c is True, tested after each
+round; {e} its own scope, c outside it (APY); its normal form
+{e}._do.until(c)</p>
 <p><a id="dot"></a></p>
 <h3 id="dotv-w-lists"><code>dot(v, w)</code> (lists)</h3>
 <p>the sum of the products of the elements of v and w at each place</p>
@@ -1992,12 +1997,14 @@ href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 it</p>
 <p>A conversion not translated yet is an error that names it ("not
 yet"). %T writes the value's type name (APH), with a width and - as %s,
-no precision:</p>
+no precision: %N$ takes value N, a value as often as fields take it
+(AQE):</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%-6T|%s&quot;, 3, 3)</code></td><td class="r"><code>&quot;uint  |3&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%2$s %1$s %2$s&quot;, &quot;a&quot;, &quot;b&quot;)</code></td><td class="r"><code>&quot;b a b&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -2006,10 +2013,12 @@ href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
 href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>, <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a>, <a
 href="#format.fmt_rational"><code>format.fmt_rational</code></a>, <a
+href="#format.fmt_unindex"><code>format.fmt_unindex</code></a>, <a
 href="#format.fmt_unstar"><code>format.fmt_unstar</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
-href="#pack"><code>pack</code></a>, <a
-href="#str"><code>str</code></a></p>
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a href="#pack"><code>pack</code></a>,
+<a href="#str"><code>str</code></a></p>
 <p><a id="fs"></a></p>
 <h3 id="fs-io"><code>fs</code> (io)</h3>
 <p>the name space of the file system: fs.read, fs.write, fs.list,
@@ -3374,10 +3383,6 @@ text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
-<p><a id="until"></a></p>
-<h3 id="untilc-e-control"><code>until(c, e)</code> (control)</h3>
-<p>e again and again until the bool c is True, tested before each
-round</p>
 <p><a id="urat"></a></p>
 <h3 id="uratx-types"><code>urat(x)</code> (types)</h3>
 <p>x as a rational from 0, exact; urat() the type; rat its alias</p>
@@ -5283,6 +5288,12 @@ str._printf("%#/s", -1/7), str._printf("%#/s", 5)] &gt;
 <p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#srat"><code>srat</code></a>,
 <a href="#str"><code>str</code></a></p>
+<p><a id="format.fmt_index"></a></p>
+<h3 id="formatfmt_indexi-format"><code>format.fmt_index(i)</code>
+(format)</h3>
+<p>a field's index as written, its subscripts too (AQE addition 5):
+1[0][2]$</p>
+<p>Calls: <a href="#str"><code>str</code></a></p>
 <p><a id="format.fmt_is_number"></a></p>
 <h3
 id="formatfmt_is_numberx-format"><code>format.fmt_is_number(x)</code>
@@ -5404,8 +5415,9 @@ href="#str"><code>str</code></a></p>
 <h3 id="formatfmt_textcv-format"><code>format.fmt_text(cv)</code>
 (format)</h3>
 <p>the conversion as written, its size letters too</p>
-<p>Calls: <a href="#format.fmt_mark"><code>format.fmt_mark</code></a>,
-<a href="#str"><code>str</code></a></p>
+<p>Calls: <a href="#format.fmt_index"><code>format.fmt_index</code></a>,
+<a href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="format.fmt_type"></a></p>
 <h3
 id="formatfmt_typecv-f-prec-left-format"><code class="long">format.fmt_type(cv, f, prec, left)</code>
@@ -5418,6 +5430,25 @@ href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
 href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="format.fmt_unindex"></a></p>
+<h3
+id="formatfmt_unindexs-v-format"><code>format.fmt_unindex(s, v)</code>
+(format)</h3>
+<p>AQE (queue 449, batch 79): the format with each field's index %N$
+taken out and the values in the fields' order, a value as often as its
+fields take it; a field past the values, fields with and without an
+index together: an error each; a value no field takes is none (AQE
+addition 3)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#format.fmt_index"><code>format.fmt_index</code></a>, <a
+href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
+href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
+<a href="#or"><code>or</code></a>, <a
+href="#pack"><code>pack</code></a>, <a href="#str"><code>str</code></a>,
+<a href="#sum"><code>sum</code></a>, <a
+href="#unpack"><code>unpack</code></a></p>
 <p><a id="format.fmt_unstar"></a></p>
 <h3 id="formatfmt_unstars-v-format"><code>format.fmt_unstar(s, v)</code>
 (format)</h3>
@@ -5427,6 +5458,7 @@ values</p>
 href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
+href="#format.fmt_index"><code>format.fmt_index</code></a>, <a
 href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
 <a href="#or"><code>or</code></a>, <a

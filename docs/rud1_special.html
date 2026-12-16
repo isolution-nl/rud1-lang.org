@@ -935,7 +935,7 @@ converts (2026-12-09): <code>my(s= "8"); s &lt; 9</code> is the compile error <c
 A line read from input ends in its line end, which is no part of a number: <code class="long">num.str_r_w(stdin._line()._chomp())</code>.</li>
 <li><strong>A function reads no <code>mut</code> around it.</strong> It would hold the value the name has where the function
 is written, never a later one, so <code class="long">my.mut(c= 0); my(f()= c); c= 2; f()</code> is the compile error <code class="long">a function reads the mut 'c' of an enclosing block: … pass it as an argument</code> (2026-12-09); the value comes in as an argument, <code class="long">my.mut(c= 0); my(f(k)= k); c= 2; f(c)</code> is 2.
-A block written in place (<code>if</code>, <code>while</code>, <code>until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs
+A block written in place (<code>if</code>, <code>while</code>, <code>do {…} until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs
 where it is written and reads it as it is then.</li>
 <li><strong>A condition takes any value, by default.</strong> <code>lax_bool</code> is in force (2026-12-09): <code class="long">my(f(x)= if(x, 1, 2)); [!5, !0, f("")]</code> is
 <code>[False,True,2]</code>, <code>0</code>, <code>""</code> and <code>[]</code> false, the rest true. <code>-p.condition=strict</code> blocks it (ALD, 2026-12-09; from outside it binds the code, <code>use("lax_bool")</code> refused; in the code <code>no("lax_bool")</code> asks it to the block's end), and a

@@ -107,8 +107,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(sgn(n)= if(n < 0, "neg", n == 0, "zero", "pos")); sgn(-2)` is `"neg"`
 - `while(c, s)` (the core's `{c}._while(s)`): runs s as long as c is True
   e.g. `my.mut(i= 1); while(i < 100, i*= 2); i` is `128`
-- `until(c, s)` (the core's `{c}._until(s)`): runs s until c is True
-  e.g. `my.mut(i= 1); until(i > 100, i*= 3); i` is `243`
+- `do {e} until c` (the core's `{e}._do.until(c)`): runs e, then again until c is True; {e} its own scope, c outside it; normal form {e}._do.until(c)
+  e.g. `my.mut(i= 1); do {i*= 3} until i > 100; i` is `243`
 - `for(x <- L, s)` (the core's `L._for((x) -> s)`): runs s for each element x of L
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3], s+= x); s` is `6`
 - `for(i= a, b, s)` (the core's `[a .. b]._for((i) -> s)`): runs s for i from a to b

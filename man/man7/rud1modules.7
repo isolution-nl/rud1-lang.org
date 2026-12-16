@@ -274,9 +274,10 @@ T}@T{
 \f[CR]{c}._while(s)\f[R]
 T}
 T{
-\f[CR]until(c, s)\f[R]
+\f[CR]do {e} until c\f[R]
 T}@T{
-\f[CR]{c}._until(s)\f[R]
+\f[CR]{e}._do.until(c)\f[R] (the block first, its own scope, then the
+stop condition c, outside it (APY); gp\(aqs until(c, s) went)
 T}
 T{
 \f[CR]for(x <\- L, s)\f[R]

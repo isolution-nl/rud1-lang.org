@@ -457,7 +457,7 @@ manual's.
     A line read from input ends in its line end, which is no part of a number: `num.str_r_w(stdin._line()._chomp())`.
 70. **A function reads no `mut` around it.** It would hold the value the name has where the function
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
-    A block written in place (`if`, `while`, `until`, `for`, `._defer`, a comprehension) runs
+    A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs
     where it is written and reads it as it is then.
 71. **A condition takes any value, by default.** `lax_bool` is in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
     `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.condition=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("lax_bool")` refused; in the code `no("lax_bool")` asks it to the block's end), and a

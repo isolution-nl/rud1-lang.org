@@ -307,8 +307,8 @@ Each part can be a sequence with `;`.
 An `if` without an "else" whose condition is false has no value: its result is `undef`
 ("Errors are states").
 
-`while(c, body)` runs `body` as long as `c` is true; `until(c, body)` runs it and then
-tests. `for(i= a, b, body)` counts from `a` to `b`, both included; `for(x <- L, body)` walks a
+`while(c, body)` runs `body` as long as `c` is true; `do {body} until c` runs it and then
+tests (C's `do`, the body its own scope, `c` outside it). `for(i= a, b, body)` counts from `a` to `b`, both included; `for(x <- L, body)` walks a
 list. The counter is immutable in the body; a loop that changes its counter is a `while`.
 
 ```text

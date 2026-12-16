@@ -1258,8 +1258,8 @@ so \f[CR]my.mut(c= 0); my(f()= c); c= 2; f()\f[R] is the compile error
 (2026\-12\-09); the value comes in as an argument,
 \f[CR]my.mut(c= 0); my(f(k)= k); c= 2; f(c)\f[R] is 2.
 A block written in place (\f[CR]if\f[R], \f[CR]while\f[R],
-\f[CR]until\f[R], \f[CR]for\f[R], \f[CR]._defer\f[R], a comprehension)
-runs where it is written and reads it as it is then.
+\f[CR]do {\&...} until\f[R], \f[CR]for\f[R], \f[CR]._defer\f[R], a
+comprehension) runs where it is written and reads it as it is then.
 .IP "71." 4
 \f[B]A condition takes any value, by default.\f[R] \f[CR]lax_bool\f[R]
 is in force (2026\-12\-09):

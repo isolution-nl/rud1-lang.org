@@ -496,7 +496,8 @@ An \f[CR]if\f[R] without an \(dqelse\(dq whose condition is false has no
 value: its result is \f[CR]undef\f[R] (\(dqErrors are states\(dq).
 .PP
 \f[CR]while(c, body)\f[R] runs \f[CR]body\f[R] as long as \f[CR]c\f[R]
-is true; \f[CR]until(c, body)\f[R] runs it and then tests.
+is true; \f[CR]do {body} until c\f[R] runs it and then tests (C\(aqs
+\f[CR]do\f[R], the body its own scope, \f[CR]c\f[R] outside it).
 \f[CR]for(i= a, b, body)\f[R] counts from \f[CR]a\f[R] to \f[CR]b\f[R],
 both included; \f[CR]for(x <\- L, body)\f[R] walks a list.
 The counter is immutable in the body; a loop that changes its counter is

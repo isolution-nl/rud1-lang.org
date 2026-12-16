@@ -303,17 +303,18 @@ Output:
 3 6 9
 .EE
 .PP
-\f[B]\f[CB]while\f[B] and \f[CB]until\f[B].\f[R]
+\f[B]\f[CB]while\f[B] and \f[CB]do {\&...} until\f[B].\f[R]
 \f[CR]while(guard, body)\f[R] runs its body as long as its guard holds,
 the guarded loop of Edsger Dijkstra\(aqs guarded commands (1975).
-\f[CR]until\f[R] tests after the body, so its body runs at least once.
+\f[CR]do {body} until c\f[R] tests after the body, so its body runs at
+least once, as C\(aqs \f[CR]do\f[R] does.
 .IP
 .EX
 [rud1] my.mut(n= 1234, s= 0); while(n > 0, s+= n % 10; n//= 10); s  \(rs\(rs> 10
 [rud1] my.mut(n= 27, k= 0);
 while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
 k  \(rs\(rs> 111
-[rud1] my.mut(n= 1234); until(n > 1000, n*= 2); n  \(rs\(rs> 2468
+[rud1] my.mut(n= 1234); do {n*= 2} until n > 1000; n  \(rs\(rs> 2468
 .EE
 .PP
 \f[B]\f[CB]leave\f[B].\f[R] \f[CR]leave(, v)\f[R] ends the loop with the
