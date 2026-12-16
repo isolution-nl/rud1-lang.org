@@ -574,7 +574,6 @@ href="#str.unicode_version"><code>str.unicode_version</code></a>, <a
 href="#subst"><code>subst</code></a></li>
 <li><strong>types</strong>: <a href="#.count"><code>.count</code></a>,
 <a href="#.src"><code>.src</code></a>, <a
-href="#.type"><code>.type</code></a>, <a
 href="#.types"><code>.types</code></a>, <a
 href="#UTF_16"><code>UTF_16</code></a>, <a
 href="#UTF_16BE"><code>UTF_16BE</code></a>, <a
@@ -943,10 +942,6 @@ it the error [timeout.expired]; oo no deadline of its own</p>
 <p><a id=".tries"></a></p>
 <h3 id="t_tries-tasks"><code>t._tries()</code> (tasks)</h3>
 <p>the tries of the child-process t so far, its retries counted</p>
-<p><a id=".type"></a></p>
-<h3 id="x_type-types"><code>x._type()</code> (types)</h3>
-<p>the declared type of the name x, else the kind of the expression x,
-known when compiled: today()._type() is str()</p>
 <p><a id=".types"></a></p>
 <h3 id="_types-types"><code>._types</code> (types)</h3>
 <p>the language's types, ._types.str, ._types.uint, whatever the program
@@ -1286,8 +1281,9 @@ does_chomp is set (ANS, batch 65)</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 <li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child
-reads, the starter writing (queue 394)</li>
+fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child
+reads, the starter writing, ._pipe.writer() one the child writes,
+._pipe.reader() the default written out (APP, queue 431)</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -1995,11 +1991,13 @@ href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 <p>the text of the values v0 by the format s0, as Perl's sprintf writes
 it</p>
 <p>A conversion not translated yet is an error that names it ("not
-yet").</p>
+yet"). %T writes the value's type name (APH), with a width and - as %s,
+no precision:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%-6T|%s&quot;, 3, 3)</code></td><td class="r"><code>&quot;uint  |3&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -5217,6 +5215,7 @@ href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
 href="#format.fmt_signed"><code>format.fmt_signed</code></a>, <a
 href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
+href="#format.fmt_type"><code>format.fmt_type</code></a>, <a
 href="#format.fmt_vector"><code>format.fmt_vector</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#str"><code>str</code></a>, <a
@@ -5407,6 +5406,18 @@ href="#str"><code>str</code></a></p>
 <p>the conversion as written, its size letters too</p>
 <p>Calls: <a href="#format.fmt_mark"><code>format.fmt_mark</code></a>,
 <a href="#str"><code>str</code></a></p>
+<p><a id="format.fmt_type"></a></p>
+<h3
+id="formatfmt_typecv-f-prec-left-format"><code class="long">format.fmt_type(cv, f, prec, left)</code>
+(format)</h3>
+<p>%T, the name of the value's type as rud1 writes it (APH, batch 78:
+uint, str, list, ccy_EUR), with a width and - as %s; no precision, no
+other flag</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
+href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="format.fmt_unstar"></a></p>
 <h3 id="formatfmt_unstars-v-format"><code>format.fmt_unstar(s, v)</code>
 (format)</h3>

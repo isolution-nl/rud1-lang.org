@@ -438,8 +438,8 @@ didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:
 
 The ends `in:`, `out:`, `err:` take a handle (`stdout` passes the program's own on), `pipe()`, or the
 child's own end of the same call: `err: out` puts its errors on its output's pipe, in the order it
-wrote them (`fd: [...]` gives the ends by place, any descriptor; at 3 and up `pipe(read: True)` is one the child
-reads, written and closed through `c.fd[k]`, as `comm -12 /dev/fd/3 /dev/fd/4` wants). A make, `/bin/sh` standing in for
+wrote them (`fd: [...]` gives the ends by place, any descriptor; at 3 and up a plain `pipe()` is one the child
+reads, written and closed through `c.fd[k]`, `._pipe.writer()` one it writes, as `comm -12 /dev/fd/3 /dev/fd/4` wants). A make, `/bin/sh` standing in for
 `["/usr/bin/make", "-C", "src"]`:
 
 ```sh

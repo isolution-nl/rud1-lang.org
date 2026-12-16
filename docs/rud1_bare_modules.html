@@ -343,7 +343,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:16.8%"><col style="width:83.2%"></colgroup>
+<colgroup><col style="width:15.1%"><col style="width:84.9%"></colgroup>
 
 <thead>
 <tr>
@@ -393,8 +393,9 @@ does_chomp is set (ANS, batch 65))</td>
 <td><code>pipe()</code></td>
 <td><code>._pipe()</code> (a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child
-reads, the starter writing (queue 394))</td>
+fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child
+reads, the starter writing, ._pipe.writer() one the child writes,
+._pipe.reader() the default written out (APP, queue 431))</td>
 </tr>
 </tbody>
 </table></div>

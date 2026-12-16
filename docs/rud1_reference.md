@@ -31,7 +31,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task)
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.byte_r_w`](#str.byte_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.type`](#.type), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
 
@@ -380,11 +380,6 @@ e under a deadline s seconds on, never later than an outer one; past it the erro
 
 the tries of the child-process t so far, its retries counted
 
-<a id=".type"></a>
-### `x._type()` (types)
-
-the declared type of the name x, else the kind of the expression x, known when compiled: today().\_type() is str()
-
 <a id=".types"></a>
 ### `._types` (types)
 
@@ -706,7 +701,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 - line() → .\_stdin.\_line() -- one item, its separator kept unless does\_chomp is set (ANS, batch 65)
 - lines() → .\_stdin.\_lines() -- the items to the end, a list
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
-- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child reads, the starter writing (queue 394)
+- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, .\_pipe.writer() one the child writes, .\_pipe.reader() the default written out (APP, queue 431)
 
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
@@ -1446,7 +1441,7 @@ Calls: [`format.fmt_pieces`](#format.fmt_pieces)
 
 the text of the values v0 by the format s0, as Perl's sprintf writes it
 
-A conversion not translated yet is an error that names it ("not yet").
+A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name (APH), with a width and - as %s, no precision:
 
 ```
 ? use("format");
@@ -1454,6 +1449,8 @@ A conversion not translated yet is an error that names it ("not yet").
 > "   42|ab  |"
 ? format.sprintf("%.3f %x %e", 2/3, 255, 12345)
 > "0.667 ff 1.234500e+04"
+? format.sprintf("%-6T|%s", 3, 3)
+> "uint  |3"
 ```
 
 Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str)
@@ -4451,7 +4448,7 @@ Calls: [`error`](#error), [`if`](#if), [`or`](#or)
 
 \[the template's text, the value as the tree takes it\]
 
-Calls: [`and`](#and), [`error`](#error), [`format.fmt_limits`](#format.fmt_limits), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_vector`](#format.fmt_vector), [`if`](#if), [`or`](#or), [`str`](#str), [`sum`](#sum)
+Calls: [`and`](#and), [`error`](#error), [`format.fmt_limits`](#format.fmt_limits), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_signed`](#format.fmt_signed), [`format.fmt_text`](#format.fmt_text), [`format.fmt_type`](#format.fmt_type), [`format.fmt_vector`](#format.fmt_vector), [`if`](#if), [`or`](#or), [`str`](#str), [`sum`](#sum)
 
 <a id="format.fmt_count"></a>
 ### `format.fmt_count(code, n)` (format)
@@ -4605,6 +4602,13 @@ Calls: [`and`](#and), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp1
 the conversion as written, its size letters too
 
 Calls: [`format.fmt_mark`](#format.fmt_mark), [`str`](#str)
+
+<a id="format.fmt_type"></a>
+### `format.fmt_type(cv, f, prec, left)` (format)
+
+%T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy\_EUR), with a width and - as %s; no precision, no other flag
+
+Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="format.fmt_unstar"></a>
 ### `format.fmt_unstar(s, v)` (format)

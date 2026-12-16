@@ -50,7 +50,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `line()` | `._stdin._line()` (one item, its separator kept unless does_chomp is set (ANS, batch 65)) |
 | `lines()` | `._stdin._lines()` (the items to the end, a list) |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
-| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; pipe(read: True) at 3 and up a pipe the child reads, the starter writing (queue 394)) |
+| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, ._pipe.writer() one the child writes, ._pipe.reader() the default written out (APP, queue 431)) |
 
 ## `bare_002`: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
 

@@ -173,10 +173,10 @@ The examples are checked.
 \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
 \f[CR]str.unicode_version\f[R], \f[CR]subst\f[R]
 .IP \(bu 2
-\f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR].type\f[R],
-\f[CR].types\f[R], \f[CR]UTF_16\f[R], \f[CR]UTF_16BE\f[R],
-\f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R], \f[CR]UTF_32BE\f[R],
-\f[CR]UTF_32LE\f[R], \f[CR]UTF_8\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R],
+\f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR].types\f[R],
+\f[CR]UTF_16\f[R], \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R],
+\f[CR]UTF_32\f[R], \f[CR]UTF_32BE\f[R], \f[CR]UTF_32LE\f[R],
+\f[CR]UTF_8\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R],
 \f[CR]bool.str_r_w\f[R], \f[CR]bytes\f[R], \f[CR]decimal\f[R],
 \f[CR]decimal.str_r_w\f[R], \f[CR]f64\f[R], \f[CR]int\f[R],
 \f[CR]int.str_r_w\f[R], \f[CR]int16\f[R], \f[CR]int16be\f[R],
@@ -415,9 +415,6 @@ e under a deadline s seconds on, never later than an outer one; past it
 the error [timeout.expired]; oo no deadline of its own
 .SS \f[CR]t._tries()\f[R] (tasks)
 the tries of the child\-process t so far, its retries counted
-.SS \f[CR]x._type()\f[R] (types)
-the declared type of the name x, else the kind of the expression x,
-known when compiled: today()._type() is str()
 .SS \f[CR]._types\f[R] (types)
 the language\(aqs types, ._types.str, ._types.uint, whatever the program
 binds: ._types.bool() the type, ._types.bool(x) the cast
@@ -745,8 +742,9 @@ stdout \(-> ._stdout \-\- the standard handles, as stdin, stderr
 .IP \(bu 2
 pipe() \(-> ._pipe() \-\- a fresh anonymous pipe at a
 child\-process\(aqs start, cmd._run(out: pipe()) (AOD addition 4, queue
-363); in a task\(aqs fd: list a two\-way one; pipe(read: True) at 3 and
-up a pipe the child reads, the starter writing (queue 394)
+363); in a task\(aqs fd: list a two\-way one; at 3 and up a plain pipe()
+is a pipe the child reads, the starter writing, ._pipe.writer() one the
+child writes, ._pipe.reader() the default written out (APP, queue 431)
 .SS \f[CR]bare_002\f[R] (bare_002)
 the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
 A105)
@@ -1588,6 +1586,8 @@ it
 .PP
 A conversion not translated yet is an error that names it (\(dqnot
 yet\(dq).
+%T writes the value\(aqs type name (APH), with a width and \- as %s, no
+precision:
 .IP
 .EX
 ? use(\(dqformat\(dq);
@@ -1595,6 +1595,8 @@ yet\(dq).
 > \(dq   42|ab  |\(dq
 ? format.sprintf(\(dq%.3f %x %e\(dq, 2/3, 255, 12345)
 > \(dq0.667 ff 1.234500e+04\(dq
+? format.sprintf(\(dq%\-6T|%s\(dq, 3, 3)
+> \(dquint  |3\(dq
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
@@ -3914,8 +3916,8 @@ Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]format.fmt_limits\f[R],
 \f[CR]format.fmt_mark\f[R], \f[CR]format.fmt_plain\f[R],
 \f[CR]format.fmt_signed\f[R], \f[CR]format.fmt_text\f[R],
-\f[CR]format.fmt_vector\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
-\f[CR]str\f[R], \f[CR]sum\f[R]
+\f[CR]format.fmt_type\f[R], \f[CR]format.fmt_vector\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R], \f[CR]str\f[R], \f[CR]sum\f[R]
 .SS \f[CR]format.fmt_count(code, n)\f[R] (format)
 code with at least n digits
 .PP
@@ -4038,6 +4040,13 @@ Calls: \f[CR]and\f[R], \f[CR]format.fmt_exact\f[R],
 the conversion as written, its size letters too
 .PP
 Calls: \f[CR]format.fmt_mark\f[R], \f[CR]str\f[R]
+.SS \f[CR]format.fmt_type(cv, f, prec, left)\f[R] (format)
+%T, the name of the value\(aqs type as rud1 writes it (APH, batch 78:
+uint, str, list, ccy_EUR), with a width and \- as %s; no precision, no
+other flag
+.PP
+Calls: \f[CR]error\f[R], \f[CR]format.fmt_plain\f[R],
+\f[CR]format.fmt_text\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]format.fmt_unstar(s, v)\f[R] (format)
 the format with each * replaced by its value, and the other values
 .PP
