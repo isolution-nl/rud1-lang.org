@@ -4,7 +4,7 @@
 
 <small>(v0.3.78; released: 0.2.0)</small>
 
-rud1 is meant for more than coders. Auditors, companies and AI tools are expected to
+rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
 silent ambiguity, checks before a program runs, errors that say where, and data formats
 described once for reading and writing. We aim for love.
