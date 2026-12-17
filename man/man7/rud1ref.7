@@ -3027,7 +3027,7 @@ the write of x to the stream id by the handle of the key k (AOB, batch
 host\(aqs rule) again after it
 .PP
 Calls: \f[CR]if\f[R]
-.SS \f[CR]__CORE__.h_read_all(id, k, name, what, timeout)\f[R] (\f[B]CORE\f[R])
+.SS \f[CR]__CORE__.h_read_all(id, k, name, what, timeout, raw)\f[R] (\f[B]CORE\f[R])
 h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
 batches 66, 68): the rest of the handle id to its end; past the most
 bytes of the key k (h._read.bytes.max()) an error, never a cut, checked
@@ -3669,7 +3669,7 @@ rules: no position stands for none)
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
-\f[CR]while\f[R]
+\f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.str_is_cased(s)\f[R] (\f[B]CORE\f[R])
 str.is_cased: whether case mapping changes s: it is not both its own
 lower and its own upper case
@@ -3697,7 +3697,7 @@ Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]__CORE__.white_space\f[R],
 str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]max\f[R], \f[CR]min\f[R], \f[CR]nat\f[R], \f[CR]str\f[R]
+\f[CR]nat\f[R], \f[CR]str\f[R]
 .SS \f[CR]__CORE__.task_after(h, k, o, rv, mx)\f[R] (\f[B]CORE\f[R])
 a task\(aqs hooks after its kth try (A121), o: [ok, value or message,
 again by retries: alone]: after_result or after_fail, before_retry when

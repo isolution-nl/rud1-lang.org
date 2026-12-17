@@ -3820,7 +3820,7 @@ batch 66): held as the buffer mode and size of k say, the stream's own
 <p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_read_all"></a></p>
 <h3
-id="__core__h_read_allid-k-name-what-timeout-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout)</code>
+id="__core__h_read_allid-k-name-what-timeout-raw-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout, raw)</code>
 (<strong>CORE</strong>)</h3>
 <p>h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
 batches 66, 68): the rest of the handle id to its end; past the most
@@ -4823,7 +4823,7 @@ rules: no position stands for none)</p>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
-href="#while"><code>while</code></a></p>
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_is_cased"></a></p>
 <h3
 id="__core__str_is_caseds-core"><code>__CORE__.str_is_cased(s)</code>
@@ -4865,9 +4865,8 @@ id="__core__str_substrs-i-n1-core"><code class="long">__CORE__.str_substr(s, i, 
 <p>str.substr, Perl's rules: i &lt; 0 from the end; n clamped</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#max"><code>max</code></a>, <a
-href="#min"><code>min</code></a>, <a href="#nat"><code>nat</code></a>,
-<a href="#str"><code>str</code></a></p>
+<a href="#nat"><code>nat</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx-core"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code>

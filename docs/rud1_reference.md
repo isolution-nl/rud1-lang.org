@@ -3388,7 +3388,7 @@ the write of x to the stream id by the handle of the key k (AOB, batch 66): held
 Calls: [`if`](#if)
 
 <a id="__CORE__.h_read_all"></a>
-### `__CORE__.h_read_all(id, k, name, what, timeout)` (__CORE__)
+### `__CORE__.h_read_all(id, k, name, what, timeout, raw)` (__CORE__)
 
 h.\_read(timeout) and the read of h.\_lines() (ANS additions 5 to 8, batches 66, 68): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.bytes.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
@@ -4147,7 +4147,7 @@ str.index: the position of the first t in s, counted in characters as str.substr
 > [2,0,False]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`while`](#while)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_is_cased"></a>
 ### `__CORE__.str_is_cased(s)` (__CORE__)
@@ -4183,7 +4183,7 @@ Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CO
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`max`](#max), [`min`](#min), [`nat`](#nat), [`str`](#str)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`nat`](#nat), [`str`](#str)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)
