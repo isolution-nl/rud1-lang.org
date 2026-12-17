@@ -3,7 +3,7 @@
 <small>(v0.3.78; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release. A program that today's prototype does not run yet carries the mark 🚧 after its first
+release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
