@@ -505,7 +505,11 @@ didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:15:3 [dr
 , line= c.out._read()
 , st= c._await()
 );
-if(st != 0, ._sayf(&quot;shasum failed: %s&quot;, st), ._sayf(&quot;%s: %s&quot;, paper, line._splitw()[0]));
+if
+( st
+, ._sayf(&quot;shasum failed: %s&quot;, st)
+, ._sayf(&quot;%s: %s&quot;, paper, line._splitw()[0])
+);
 0;</code></td><td class="r"></td></tr>
 </table></div>
 <p>With <code>-w=1</code>:</p>

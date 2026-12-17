@@ -448,7 +448,11 @@ my
 , line= c.out._read()
 , st= c._await()
 );
-if(st != 0, ._sayf(\(dqshasum failed: %s\(dq, st), ._sayf(\(dq%s: %s\(dq, paper, line._splitw()[0]));
+if
+( st
+, ._sayf(\(dqshasum failed: %s\(dq, st)
+, ._sayf(\(dq%s: %s\(dq, paper, line._splitw()[0])
+);
 0;
 .EE
 .PP

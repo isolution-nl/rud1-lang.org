@@ -425,7 +425,11 @@ my
 , line= c.out._read()
 , st= c._await()
 );
-if(st != 0, ._sayf("shasum failed: %s", st), ._sayf("%s: %s", paper, line._splitw()[0]));
+if
+( st
+, ._sayf("shasum failed: %s", st)
+, ._sayf("%s: %s", paper, line._splitw()[0])
+);
 0;
 ```
 
