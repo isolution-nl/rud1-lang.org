@@ -708,9 +708,8 @@ Decided in generation 24, built in generation 40: a \f[CR]0\f[R]
 followed by a digit is an error, and one \f[CR]_\f[R] between two digits
 of a number is ignored (\f[CR]1_000\f[R]; \f[CR]1__2\f[R] and
 \f[CR]1_\f[R] are errors).
-The same holds for \f[CR]uint.str_r_w(s)\f[R] and
-\f[CR]sint.str_r_w(s)\f[R] and for a template\(aqs \f[CR]$uint\f[R] and
-\f[CR]$sint\f[R].
+The same holds for \f[CR]uint(s)\f[R] and \f[CR]sint(s)\f[R] and for a
+template\(aqs \f[CR]$uint\f[R] and \f[CR]$sint\f[R].
 Built in generation 66: a number in a base is spelled as the escape of a
 byte, \f[CR]\(rsx{7F}\f[R], \f[CR]\(rso{177}\f[R],
 \f[CR]\(rsb{111_1111}\f[R], a whole number of any size;
@@ -719,7 +718,7 @@ byte, \f[CR]\(rsx{7F}\f[R], \f[CR]\(rso{177}\f[R],
 .IP
 .EX
 [rud1] 0177  \(rs\(rs> 1:1 error malformed number \(aq0177\(aq: a 0 before a digit (an octal number is \(rso{177})
-[rud1] [\(rso{177}, \(rsx{DEAD_BEEF}, \(rsb{1001}, 1_000_000, uint.str\(rs_r\(rs_w(\(dq1_000\(dq)]  \(rs\(rs> [127,3735928559,9,1000000,1000]
+[rud1] [\(rso{177}, \(rsx{DEAD_BEEF}, \(rsb{1001}, 1_000_000, uint(\(dq1_000\(dq)]  \(rs\(rs> [127,3735928559,9,1000000,1000]
 [rud1] 0x1F  \(rs\(rs> 1:1 error malformed number \(aq0x1F\(aq: a number in a base is \(rsx{1F}
 .EE
 .PP
@@ -777,12 +776,12 @@ Values of different families are an \f[CR]error\f[R] under \f[CR]==\f[R]
 and plainly not identical under \f[CR]===\f[R]; a \f[CR]str\f[R] and a
 number are not compared, an operator never converts (AKP, 2026\-12\-09:
 order only of comparable items): \f[CR]\(dq1\(dq == 1\f[R] is a compile
-error naming the read, \f[CR]num.str_r_w(\(dq1\(dq) == 1\f[R].
+error naming the read, \f[CR]num(\(dq1\(dq) == 1\f[R].
 .IP
 .EX
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \(rs\(rs> [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \(rs\(rs> [True,False]
-[rud1] num.str_r_w(\(dq1\(dq) == 1  \(rs\(rs> True
+[rud1] num(\(dq1\(dq) == 1  \(rs\(rs> True
 [rud1] \(dq1\(dq === 1  \(rs\(rs> False
 .EE
 .PP
@@ -1074,20 +1073,20 @@ flag, an emoji with its skin tone each count one.
 \f[CR]bytes\f[R] is raw, with its own literal \f[CR]b\(dq\&...\(dq\f[R].
 \f[CR]s[i]\f[R] is a character, a \f[CR]str\f[R], and a slice
 \f[CR]s[a..b]\f[R] takes characters and is a \f[CR]str\f[R], to read and
-to assign; the code points are \f[CR]str.codepoint_r_w(s)\f[R];
-\f[CR]b[i]\f[R] of a \f[CR]bytes\f[R] value is one byte, a number, so a
-\f[CR]str\f[R] and a \f[CR]bytes\f[R] value act as lists of their
-elements, \f[CR]max\f[R] and \f[CR]sort\f[R] included (\f[CR]sum\f[R] of
-the bytes).
+to assign; the code points are \f[CR]codepoint(s)\f[R]; \f[CR]b[i]\f[R]
+of a \f[CR]bytes\f[R] value is one byte, a number, so a \f[CR]str\f[R]
+and a \f[CR]bytes\f[R] value act as lists of their elements,
+\f[CR]max\f[R] and \f[CR]sort\f[R] included (\f[CR]sum\f[R] of the
+bytes).
 Text is joined with \f[CR]\(ti\f[R]; \f[CR]+\f[R] is never defined for
 it, and no text turns into a number by itself
-(\f[CR]uint.str_r_w(\(dq42\(dq)\f[R], \f[CR]str(42)\f[R];
-\f[CR]uint(\(dq42\(dq)\f[R] is the code points \f[CR][52,50]\f[R]).
+(\f[CR]uint(\(dq42\(dq)\f[R], \f[CR]str(42)\f[R];
+\f[CR]codepoint(\(dq42\(dq)\f[R] is the code points \f[CR][52,50]\f[R]).
 A \f[CR]str\f[R] is never normalized unasked.
 .IP
 .EX
 [rud1] [#\(dqh\('e\(dq, #b\(dqh\(rsx{c3}\(rsx{a9}\(dq]  \(rs\(rs> [2,3]
-[rud1] [str.codepoint_r_w(\(dqh\('e\(dq), str.grapheme_r_w(\(dqh\('e\(dq)]  \(rs\(rs> [[\(rsx{68},\(rsx{e9}],[\(dqh\(dq,\(dq\('e\(dq]]
+[rud1] [codepoint(\(dqh\('e\(dq), grapheme(\(dqh\('e\(dq)]  \(rs\(rs> [[\(rsx{68},\(rsx{e9}],[\(dqh\(dq,\(dq\('e\(dq]]
 [rud1] [\(dqh\('ello\(dq[1], \(dqh\('ello\(dq[1..2], b\(dqabc\(dq[1]]  \(rs\(rs> [\(dq\('e\(dq,\(dq\('el\(dq,\(rsx{62}]
 
 [rud1] \(dqabc\(dq + \(dqdef\(dq  \(rs\(rs> 1:1 error \(dqabc\(dq + \(dqdef\(dq: no \(aq+\(aq for a str and a str, known when compiled [E0dc916]
@@ -1112,7 +1111,7 @@ Status: built: \f[CR]str\f[R] and its \f[CR]str.\f[R] family; of
 \f[CR]bytes\f[R] the literal, \f[CR]#\f[R], the index, \f[CR]\(ti\f[R],
 the comparisons and \f[CR]str(b)\f[R], the checked way to a
 \f[CR]str\f[R].
-\f[CR]str.grapheme_r_w\f[R] and \f[CR]bytes(s)\f[R]
+\f[CR]grapheme\f[R] and \f[CR]bytes(s)\f[R]
 (\f[CR]bytes(\(dq\('e\(dq)\f[R] is
 \f[CR]b\(dq\(rsx{c3}\(rsx{a9}\(dq\f[R]) are built as well.
 Not built: the compile error for a \f[CR]str\f[R] joined with

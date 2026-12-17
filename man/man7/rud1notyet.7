@@ -528,15 +528,14 @@ T}@T{
 \(em
 T}
 T{
-\f[CR]str.grapheme_r_w(\(dqx\(dq)\f[R]
+\f[CR]grapheme(\(dqx\(dq)\f[R]
 T}@T{
 decided
 T}@T{
 \f[CR][\(dqx\(dq]\f[R] (built in generation 67, YD, YG: \f[CR]#s\f[R]
 and \f[CR]s[i]\f[R] count these)
 T}@T{
-\f[CR]str.grapheme_r_w(\(dqx\(dq) \(rs\(rs [\(dqx\(dq]\f[R] (the same
-since YK)
+\f[CR]grapheme(\(dqx\(dq) \(rs\(rs [\(dqx\(dq]\f[R] (the same since YK)
 T}
 T{
 \f[CR]str._printf(\(dq%5d\(dq, 42)\f[R]
@@ -619,7 +618,7 @@ T}@T{
 \f[CR]1:1 error undeclared \(aqgrapheme_r_w\(aq\f[R] (dispatch on the
 type of the first argument; for the type pass)
 T}@T{
-\f[CR]str.grapheme_r_w(\(dqab\(dq) \(rs\(rs [\(dqa\(dq,\(dqb\(dq]\f[R]
+\f[CR]grapheme(\(dqab\(dq) \(rs\(rs [\(dqa\(dq,\(dqb\(dq]\f[R]
 T}
 T{
 \f[CR]uint.split(91, base: 2)\f[R]
@@ -718,7 +717,7 @@ my.mut(total= 0);
 my.mut(line= stdin._line());
 while
 ( is_defined(line)
-, total+= sint.str\(rs_r\(rs_w(str.split(line, \(dq\(rsn\(dq)[0]);
+, total+= sint(str.split(line, \(dq\(rsn\(dq)[0]);
   line= stdin._line()
 );
 total  \(rs\(rs> 12

@@ -254,12 +254,12 @@ say(int(1961) - born);</code></td><td class="r"></td></tr>
 <p>Cas signs her messages with a family emoji:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f= &quot;👨\u{200d}👩\u{200d}👧&quot;);
-say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);</code></td><td class="r"></td></tr>
+say([#f, #f._codepoint(), #f._bytes()]);</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code>[1,5,18]</code></pre>
 <p>One thing on the screen, five code points, eighteen bytes. <code>#</code> counts what you see; the other
-counts are views you ask for by name: <code>_codepoint_r_w</code> reads the text as code points,
-<code>_byte_r_w</code> as bytes.</p>
+counts are views you ask for by name: <code>_codepoint()</code> reads the text as code points,
+<code>_bytes()</code> as bytes.</p>
 <h2 id="a-secret-in-pieces">A secret in pieces</h2>
 <p>Ann's archive password is a number; take 3 to keep it short. She wants any two of her
 children plus the notary, or herself, to be able to rebuild it, and no single person to see it.

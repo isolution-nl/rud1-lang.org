@@ -101,7 +101,7 @@ Cas signs her messages with a family emoji:
 ```text
 [rud1]
 my(f= "👨\u{200d}👩\u{200d}👧");
-say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);
+say([#f, #f._codepoint(), #f._bytes()]);
 ```
 
 ```text
@@ -109,8 +109,8 @@ say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);
 ```
 
 One thing on the screen, five code points, eighteen bytes. `#` counts what you see; the other
-counts are views you ask for by name: `_codepoint_r_w` reads the text as code points,
-`_byte_r_w` as bytes.
+counts are views you ask for by name: `_codepoint()` reads the text as code points,
+`_bytes()` as bytes.
 
 ## A secret in pieces
 

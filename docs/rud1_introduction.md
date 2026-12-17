@@ -169,11 +169,11 @@ takes any value: `0`, `""`, `[]` and the like are false (lax conditions, the def
 ```
 
 A number never becomes text by itself, nor text a number: `str(x)` writes a number,
-`uint.str_r_w(s)` and `sint.str_r_w(s)` read one, the whole text. A cast takes no `str`: `uint("42")` is the compile error naming `uint.str_r_w("42")` (Audit 04, 2026-12-10), and
-`str.codepoint_r_w(s)` gives the code points.
+`uint(s)` and `sint(s)` read one, the whole text: a view is named by the type it gives, `uint("42")` is 42 (AQP), and
+`codepoint(s)` gives the code points.
 
 ```text
-? [str(42), uint.str_r_w("42"), sint.str_r_w("-7"), "n = " ~ str(5), str.codepoint_r_w("42")]
+? [str(42), uint("42"), sint("-7"), "n = " ~ str(5), codepoint("42")]
 > ["42",42,-7,"n = 5",[\x{34},\x{32}]]
 ```
 
@@ -449,13 +449,13 @@ family:
 ? [str.substr("héllo", 1, 3), str.substr("héllo", -2)]
 > ["éll","lo"]
 
-? [str.grapheme_r_w("hé"), str.codepoint_r_w("hé")]
+? [grapheme("hé"), codepoint("hé")]
 > [["h","é"],[\x{68},\x{e9}]]
 
-? my(s= str([101, 769])); [#s, #s._codepoint_r_w(), #s._codepoint_r_w("NFC"), #s._byte_r_w()]
+? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint("NFC"), #s._bytes()]
 > [1,2,1,3]
 
-? [str.codepoint_r_w([104, 233]), str.to_titlecase_first("ada")]
+? [str([104, 233]), str.to_titlecase_first("ada")]
 > ["hé","Ada"]
 
 ? [str.to_uppercase("straße"), str.to_lowercase("ABC")]
@@ -463,13 +463,14 @@ family:
 ```
 
 The family, in full: `str.eq_canonical_caseless`, `str.eq_caseless`,
-`str.codepoint_r_w`, `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`, `str.byte_r_w`,
+`str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`,
 `str.split`, `str.substr`, `str.to_casefold`,
-`str.grapheme_r_w`, `str.codepoint_r_w`, `str.grapheme_r_w`, `str.to_lowercase`,
-`str.to_lowercase_first`, `str.NFC_r_w`, `str.NFD_r_w`, `str.NFKC_r_w`,
-`str.NFKD_r_w`, `str.to_titlecase_first`, `str.to_uppercase`,
+`str.to_lowercase`,
+`str.to_lowercase_first`, `str.to_titlecase_first`, `str.to_uppercase`,
 `str.unicode_version`. Two more names exist and give an `error` that says "not built
-yet": `str.is_titlecase`, `str.to_titlecase`.
+yet": `str.is_titlecase`, `str.to_titlecase`. The views of a `str` are named by
+what they give (AQP): `codepoint(s)`, `grapheme(s)`, `bytes(s)`, `NFC(s)`, `NFD(s)`,
+`NFKC(s)`, `NFKD(s)`, `NF1C(s)`.
 
 `bytes` is the type of raw bytes, written `b"…"`, with `\x{89}` for a byte in hex. `#b` counts
 bytes, `b[i]` is one byte, a number (`uint(b)` the numbers of all the bytes), `b[1..2]` is a `bytes` value of two, and `str(b)` is the text when the bytes are well-formed
@@ -522,7 +523,7 @@ Every result has a state. A value is a result in the state `def`. The states met
 - `underflow`: a `uint` that would go below 0, or a read that runs short at the end of
   the input.
 - `error`: something went wrong. `1/0`, a position outside a list, a text
-  that is no number in `uint.str_r_w(s)`, and `error("message")` in your own code.
+  that is no number in `uint(s)`, and `error("message")` in your own code.
 
 A state is no value: there is no literal for one and no `==` against one. An `error` ends
 the sequence, the loop and the call it occurs in, and so travels outward until something
@@ -535,7 +536,7 @@ is there, for the states below `error`; an `error` passes through it.
 ? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]
 > [5,"odd"]
 
-? my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint.str_r_w("12x"), 0)]
+? my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint("12x"), 0)]
 > [-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), "an error")]
@@ -576,7 +577,7 @@ status 2:
 
 ```text
 [rud1]
-my(n= guard(uint.str_r_w("12x"), -1)); if(n < 0, exit(2, "not a number")); n
+my(n= guard(uint("12x"), -1)); if(n < 0, exit(2, "not a number")); n
 ```
 
 Output:
@@ -601,7 +602,7 @@ itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 
 ```text
 [rud1]
-my(numbers(s)= [sint.str_r_w(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
+my(numbers(s)= [sint(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
 my.mut(line= stdin._line());
 while
 ( is_defined(line)

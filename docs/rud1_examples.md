@@ -72,11 +72,11 @@ A generator without a name gives its element as `_1`.
 [rud1] [max(3, 9, 4), min([5, 2, 8]), fold(max, [3, 9, 4])]  \\> [9,2,9]
 ```
 
-**Strings.** `~` joins, `~*` repeats, `#` counts characters (extended grapheme clusters); `str` gives the text of a number, `T.str_r_w` reads one.
+**Strings.** `~` joins, `~*` repeats, `#` counts characters (extended grapheme clusters); `str` gives the text of a number, `uint(s)` (any number type `T(s)`) reads one.
 
 ```text
 [rud1] ["abc" ~ "def", "ab" ~* 3, #"héllo"]  \\> ["abcdef","ababab",5]
-[rud1] [str(42) ~ "!", sint.str_r_w("42") + 1]  \\> ["42!",43]
+[rud1] [str(42) ~ "!", sint("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
 [rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
 [rud1] sayf("x = %s", 5);  \\> x = 5
@@ -160,6 +160,50 @@ one; `@L` spreads a list over the parameters.
 ```text
 [rud1] my(twice(f, x)= f(f(x))); twice(_1 * 3, 5)  \\> 45
 [rud1] fold(_1 + 2 * _2, [1, 2, 3])  \\> 11
+```
+
+**A type shown its own way.** `user_str` is a multi, one definition for each type it
+shows; a `sint` is no `uint`, so a positive `sint` may get its sign while a
+`uint` keeps the language's view, `._str`.
+
+```text
+[rud1]
+my
+( user_str(int i)= if(i > 0, "+" ~ ._str(i), ._str(i))
+, user_str(uint n)= ._str(n)
+);
+my(int t= 3);
+my(d= 3);
+say([t, -t, d]);
+```
+
+Output:
+
+```text
+[+3,-3,3]
+```
+
+A `new` type keeps its base type's views; a definition named as the type is its own read
+from a `str`, and `user_str` its own view.
+
+```text
+[rud1]
+type yn= new bool;
+my
+( user_str(yn a)= "NY"[uint(a)]
+, yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
+);
+my(L= [yn("n"), yn("Y"), yn(True)]);
+say(L);
+my(a= yn("no"));
+say([bool(a), uint(a)]);
+```
+
+Output:
+
+```text
+[N,Y,Y]
+[False,0]
 ```
 
 ## Lists and records
@@ -316,15 +360,15 @@ Output:
 
 ## Strings and Unicode
 
-**The `str.` family.** An index of a `str` gives a character (`"héllo"[1]` is `"é"`); `str.grapheme_r_w` splits it
-into its characters, each a `str` of one: `str.grapheme_r_w("e\u{301}")` is `["é"]`, one character of
+**The `str.` family.** An index of a `str` gives a character (`"héllo"[1]` is `"é"`); `grapheme` splits it
+into its characters, each a `str` of one: `grapheme("e\u{301}")` is `["é"]`, one character of
 two code points. A function of the family is also called on the value, with `._`: `"hello"._substr(-3)` is `str.substr("hello", -3)`.
 
 ```text
-[rud1] str.grapheme_r_w("héllo")  \\> ["h","é","l","l","o"]
+[rud1] grapheme("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"],["h","é","é"]]
-[rud1] my(c= str.grapheme_r_w("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
+[rud1] my(c= grapheme("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
 [rud1] str.join([str.to_titlecase_first(w) | w <- str.split("a red fox", " ")], " ")  \\> "A Red Fox"
 [rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
 [rud1] [._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
@@ -346,8 +390,8 @@ two code points. A function of the family is also called on the value, with `._`
 **Code points.**
 
 ```text
-[rud1] str.codepoint_r_w("hé")  \\> [\x{68},\x{e9}]
-[rud1] str.codepoint_r_w([c + 1 | c <- str.codepoint_r_w("HAL")])  \\> "IBM"
+[rud1] codepoint("hé")  \\> [\x{68},\x{e9}]
+[rud1] str([c + 1 | c <- codepoint("HAL")])  \\> "IBM"
 [rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\x{09}b"]
 ```
 
@@ -465,7 +509,7 @@ my.mut(n= 0, total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint.str_r_w(w) | w <- str.splitw(_1)])
+  total+= sum([sint(w) | w <- str.splitw(_1)])
 );
 say(n, " lines, total ", total);
 ```
@@ -818,7 +862,7 @@ traded, which may differ in length. Here the swaps work on the list of character
 
 ```text
 ? my
-  ( c= "piet mondrian "._grapheme_r_w()
+  ( c= "piet mondrian "._grapheme()
     ._swap([0..0], [1..1])
     ._swap([1..12], [13..13])
     ._swap([3..3], [4..9])
@@ -852,7 +896,7 @@ my
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
-my(count(n)= if("" == str(n), 1, uint.str_r_w(str(n))));
+my(count(n)= if("" == str(n), 1, uint(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
@@ -1117,7 +1161,7 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
-my(reverse(s)= fold((r, c) -> c ~ r, "", str.grapheme_r_w(s)));
+my(reverse(s)= fold((r, c) -> c ~ r, "", grapheme(s)));
 say(reverse("asdf"));
 say(reverse("møøse"));
 ```
@@ -1136,7 +1180,7 @@ Its standard input is `rosetta/in/A+B.in`.
 ```text
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int.str_r_w(w) | w <- str.splitw(s)]);
+my(numbers(s)= [int(w) | w <- str.splitw(s)]);
 say(numbers(line()).sum());
 ```
 

@@ -113,14 +113,15 @@ T}
 T{
 \f[CR]str(x)\f[R]
 T}@T{
-\f[CR]._types.str(x)\f[R] (the cast; str() the type, as bool, bytes,
-sint, uint, srat, urat, list, f64, int, nat, rat)
+\f[CR]._types.str(x)\f[R] (the view of x as a str (AQP), uint(s) the
+other way; str() the type, as bool, bytes, sint, uint, srat, urat, list,
+f64, int, nat, rat)
 T}
 T{
 \f[CR]str.to_uppercase(s)\f[R]
 T}@T{
 \f[CR]._types.str.to_uppercase(s)\f[R] (a type\(aqs name space, as
-uint.str_r_w(s), sint.byte_r_w(L))
+str.splitw(s), uint.sum(L))
 T}
 T{
 \f[CR]s128()\f[R]
@@ -131,7 +132,7 @@ T}
 T{
 \f[CR]decimal(x, d)\f[R]
 T}@T{
-\f[CR]._decimal(x, d)\f[R] (as decimal.str_r_w(s, d))
+\f[CR]._decimal(x, d)\f[R] (decimal(s, d) reads a str (AQP))
 T}
 T{
 \f[CR]contfrac(x)\f[R]
@@ -830,6 +831,54 @@ T{
 \f[CR]centerlift(m)\f[R]
 T}@T{
 \f[CR]._centerlift(m)\f[R]
+T}
+T{
+\f[CR]num(s)\f[R]
+T}@T{
+\f[CR]._num(s)\f[R] (the views named by their target type (AQP, batch
+86): the number a str writes, a number as it is)
+T}
+T{
+\f[CR]real(x)\f[R]
+T}@T{
+\f[CR]._real(x)\f[R] (a number with a real value, as it is)
+T}
+T{
+\f[CR]grapheme(s)\f[R]
+T}@T{
+\f[CR]._grapheme(s)\f[R] (the characters of a str, a list of str)
+T}
+T{
+\f[CR]unicode(c)\f[R]
+T}@T{
+\f[CR]._unicode(c)\f[R] (what Unicode says of a code point; the code
+point of a name)
+T}
+T{
+\f[CR]NFC(s)\f[R]
+T}@T{
+\f[CR]._NFC(s)\f[R] (s in a Unicode normalization form, as NFD, NFKC,
+NFKD, NF1C)
+T}
+T{
+\f[CR]NFD(s)\f[R]
+T}@T{
+\f[CR]._NFD(s)\f[R]
+T}
+T{
+\f[CR]NFKC(s)\f[R]
+T}@T{
+\f[CR]._NFKC(s)\f[R]
+T}
+T{
+\f[CR]NFKD(s)\f[R]
+T}@T{
+\f[CR]._NFKD(s)\f[R]
+T}
+T{
+\f[CR]NF1C(s)\f[R]
+T}@T{
+\f[CR]._NF1C(s)\f[R]
 T}
 T{
 \f[CR]round.half_to_even(x)\f[R]

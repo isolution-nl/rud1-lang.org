@@ -249,7 +249,7 @@ to a site's style check outside the compiler,
 <code>._my(x= 1)</code>, <code>._use("csv")</code> and
 <code>._types.str(1)</code> name them for sure.</p>
 <div class="tw"><table>
-<colgroup><col style="width:27.5%"><col style="width:72.5%"></colgroup>
+<colgroup><col style="width:26.1%"><col style="width:73.9%"></colgroup>
 
 <thead>
 <tr>
@@ -288,13 +288,14 @@ to a site's style check outside the compiler,
 </tr>
 <tr>
 <td><code>str(x)</code></td>
-<td><code>._types.str(x)</code> (the cast; str() the type, as bool,
-bytes, sint, uint, srat, urat, list, f64, int, nat, rat)</td>
+<td><code>._types.str(x)</code> (the view of x as a str (AQP), uint(s)
+the other way; str() the type, as bool, bytes, sint, uint, srat, urat,
+list, f64, int, nat, rat)</td>
 </tr>
 <tr>
 <td><code>str.to_uppercase(s)</code></td>
 <td><code>._types.str.to_uppercase(s)</code> (a type's name space, as
-uint.str_r_w(s), sint.byte_r_w(L))</td>
+str.splitw(s), uint.sum(L))</td>
 </tr>
 <tr>
 <td><code>s128()</code></td>
@@ -303,7 +304,7 @@ s128, u8, u16, u32, u64, u128 (queue 177))</td>
 </tr>
 <tr>
 <td><code>decimal(x, d)</code></td>
-<td><code>._decimal(x, d)</code> (as decimal.str_r_w(s, d))</td>
+<td><code>._decimal(x, d)</code> (decimal(s, d) reads a str (AQP))</td>
 </tr>
 <tr>
 <td><code>contfrac(x)</code></td>
@@ -535,7 +536,7 @@ bind one of the names itself:
 <code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:36.1%"><col style="width:63.9%"></colgroup>
+<colgroup><col style="width:33.7%"><col style="width:66.3%"></colgroup>
 
 <thead>
 <tr>
@@ -892,6 +893,46 @@ of the tasks (pure))</td>
 <tr>
 <td><code>centerlift(m)</code></td>
 <td><code>._centerlift(m)</code></td>
+</tr>
+<tr>
+<td><code>num(s)</code></td>
+<td><code>._num(s)</code> (the views named by their target type (AQP,
+batch 86): the number a str writes, a number as it is)</td>
+</tr>
+<tr>
+<td><code>real(x)</code></td>
+<td><code>._real(x)</code> (a number with a real value, as it is)</td>
+</tr>
+<tr>
+<td><code>grapheme(s)</code></td>
+<td><code>._grapheme(s)</code> (the characters of a str, a list of
+str)</td>
+</tr>
+<tr>
+<td><code>unicode(c)</code></td>
+<td><code>._unicode(c)</code> (what Unicode says of a code point; the
+code point of a name)</td>
+</tr>
+<tr>
+<td><code>NFC(s)</code></td>
+<td><code>._NFC(s)</code> (s in a Unicode normalization form, as NFD,
+NFKC, NFKD, NF1C)</td>
+</tr>
+<tr>
+<td><code>NFD(s)</code></td>
+<td><code>._NFD(s)</code></td>
+</tr>
+<tr>
+<td><code>NFKC(s)</code></td>
+<td><code>._NFKC(s)</code></td>
+</tr>
+<tr>
+<td><code>NFKD(s)</code></td>
+<td><code>._NFKD(s)</code></td>
+</tr>
+<tr>
+<td><code>NF1C(s)</code></td>
+<td><code>._NF1C(s)</code></td>
 </tr>
 <tr>
 <td><code>round.half_to_even(x)</code></td>

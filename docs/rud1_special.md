@@ -71,9 +71,9 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
 | `é` | `"e\u{301}"` | | X | NFC, as `==` |
-| `A` | `"\u{FF21}"` | | | no compatibility: `str.NFKC_r_w(s)` first |
+| `A` | `"\u{FF21}"` | | | no compatibility: `NFKC(s)` first |
 | `2` | `"²"` | | | the same |
-| `Á` | `"\u{FF21}\u{301}"` | | | `str.NF1C_r_w(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
+| `Á` | `"\u{FF21}\u{301}"` | | | `NF1C(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
 
 The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, UCD 18.0.0):
 
@@ -223,7 +223,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, U
 31. **`0177` is an error, octal is `\o{177}`.** Perl reads `0177` as 127 in source and as 177
     from a string, gp as 177 (run). `0177` is
     `1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})`, and
-    `0_177` is an error too, also in `uint.str_r_w("0_177")` and a template's `$uint`. A number in a base
+    `0_177` is an error too, also in `uint("0_177")` and a template's `$uint`. A number in a base
     is spelled as a byte's escape: `\o{177}` is 127, so are `\x{7F}` and `\b{111_1111}`; one `_` between two
     digits is ignored (`1_000`), `1__2` and `1_` are errors.
 
@@ -452,9 +452,9 @@ manual's.
 ## The language: order, captures and conditions
 
 69. **A str that holds a number is no number.** An order is of comparable items, and an operator never
-    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num.str_r_w(s) < 9`, and `sort`, `min`, `max`, `cmp` and
-    `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num.str_r_w(s) < 9` is `True`.
-    A line read from input ends in its line end, which is no part of a number: `num.str_r_w(stdin._line()._chomp())`.
+    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num(s) < 9`, and `sort`, `min`, `max`, `cmp` and
+    `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num(s) < 9` is `True`.
+    A line read from input ends in its line end, which is no part of a number: `num(stdin._line()._chomp())`.
 70. **A function reads no `mut` around it.** It would hold the value the name has where the function
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs

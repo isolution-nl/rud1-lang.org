@@ -115,7 +115,7 @@ Cas signs her messages with a family emoji:
 .EX
 [rud1]
 my(f= \(dq\C'u1F468'\(rsu{200d}\C'u1F469'\(rsu{200d}\C'u1F467'\(dq);
-say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);
+say([#f, #f._codepoint(), #f._bytes()]);
 .EE
 .IP
 .EX
@@ -124,8 +124,8 @@ say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);
 .PP
 One thing on the screen, five code points, eighteen bytes.
 \f[CR]#\f[R] counts what you see; the other counts are views you ask for
-by name: \f[CR]_codepoint_r_w\f[R] reads the text as code points,
-\f[CR]_byte_r_w\f[R] as bytes.
+by name: \f[CR]_codepoint()\f[R] reads the text as code points,
+\f[CR]_bytes()\f[R] as bytes.
 .SH A secret in pieces
 Ann\(aqs archive password is a number; take 3 to keep it short.
 She wants any two of her children plus the notary, or herself, to be

@@ -88,14 +88,13 @@ The examples are checked.
 \f[CR]nat.sum\f[R], \f[CR]random.stream\f[R], \f[CR]rat.max\f[R],
 \f[CR]rat.min\f[R], \f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R],
 \f[CR]rat.sum\f[R], \f[CR]repeat\f[R], \f[CR]reverse\f[R],
-\f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R],
-\f[CR]sint.byte_r_w\f[R], \f[CR]sint.max\f[R], \f[CR]sint.min\f[R],
-\f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R], \f[CR]sint.sum\f[R],
-\f[CR]sort\f[R], \f[CR]srat.max\f[R], \f[CR]srat.min\f[R],
-\f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R], \f[CR]srat.sum\f[R],
-\f[CR]swap\f[R], \f[CR]t\f[R], \f[CR]transpose\f[R],
-\f[CR]uint.max\f[R], \f[CR]uint.min\f[R], \f[CR]uint.prod\f[R],
-\f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R], \f[CR]uint.unicode_r_w\f[R],
+\f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R], \f[CR]sint.max\f[R],
+\f[CR]sint.min\f[R], \f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R],
+\f[CR]sint.sum\f[R], \f[CR]sort\f[R], \f[CR]srat.max\f[R],
+\f[CR]srat.min\f[R], \f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R],
+\f[CR]srat.sum\f[R], \f[CR]swap\f[R], \f[CR]t\f[R],
+\f[CR]transpose\f[R], \f[CR]uint.max\f[R], \f[CR]uint.min\f[R],
+\f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R],
 \f[CR]urat.max\f[R], \f[CR]urat.min\f[R], \f[CR]urat.prod\f[R],
 \f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
 .IP \(bu 2
@@ -156,51 +155,45 @@ The examples are checked.
 \f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
 \f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R], \f[CR]timer\f[R]
 .IP \(bu 2
-\f[B]text\f[R]: \f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
-\f[CR]str.NF1C_r_w\f[R], \f[CR]str.NFC_r_w\f[R], \f[CR]str.NFD_r_w\f[R],
-\f[CR]str.NFKC_r_w\f[R], \f[CR]str.NFKD_r_w\f[R],
-\f[CR]str.byte_r_w\f[R], \f[CR]str.chomp\f[R],
-\f[CR]str.codepoint_r_w\f[R], \f[CR]str.contains\f[R],
+\f[B]text\f[R]: \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R],
+\f[CR]NFKC\f[R], \f[CR]NFKD\f[R], \f[CR]codepoint\f[R],
+\f[CR]grapheme\f[R], \f[CR]match\f[R], \f[CR]matchall\f[R],
+\f[CR]regex\f[R], \f[CR]str.chomp\f[R], \f[CR]str.contains\f[R],
 \f[CR]str.eq_canonical_caseless\f[R], \f[CR]str.eq_caseless\f[R],
-\f[CR]str.fc\f[R], \f[CR]str.grapheme_r_w\f[R], \f[CR]str.index\f[R],
-\f[CR]str.is_cased\f[R], \f[CR]str.is_casefolded\f[R],
-\f[CR]str.is_lowercase\f[R], \f[CR]str.is_titlecase\f[R],
-\f[CR]str.is_uppercase\f[R], \f[CR]str.join\f[R], \f[CR]str.lc\f[R],
-\f[CR]str.lcfirst\f[R], \f[CR]str.split\f[R], \f[CR]str.splitw\f[R],
-\f[CR]str.substr\f[R], \f[CR]str.to_casefold\f[R],
-\f[CR]str.to_lowercase\f[R], \f[CR]str.to_lowercase_first\f[R],
-\f[CR]str.to_substrings\f[R], \f[CR]str.to_titlecase\f[R],
-\f[CR]str.to_titlecase_first\f[R], \f[CR]str.to_uppercase\f[R],
-\f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
-\f[CR]str.unicode_version\f[R], \f[CR]subst\f[R]
+\f[CR]str.fc\f[R], \f[CR]str.index\f[R], \f[CR]str.is_cased\f[R],
+\f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
+\f[CR]str.is_titlecase\f[R], \f[CR]str.is_uppercase\f[R],
+\f[CR]str.join\f[R], \f[CR]str.lc\f[R], \f[CR]str.lcfirst\f[R],
+\f[CR]str.split\f[R], \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R],
+\f[CR]str.to_casefold\f[R], \f[CR]str.to_lowercase\f[R],
+\f[CR]str.to_lowercase_first\f[R], \f[CR]str.to_substrings\f[R],
+\f[CR]str.to_titlecase\f[R], \f[CR]str.to_titlecase_first\f[R],
+\f[CR]str.to_uppercase\f[R], \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
+\f[CR]str.unicode_version\f[R], \f[CR]subst\f[R], \f[CR]unicode\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR].types\f[R],
 \f[CR]UTF_16\f[R], \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R],
 \f[CR]UTF_32\f[R], \f[CR]UTF_32BE\f[R], \f[CR]UTF_32LE\f[R],
-\f[CR]UTF_8\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R],
-\f[CR]bool.str_r_w\f[R], \f[CR]bytes\f[R], \f[CR]decimal\f[R],
-\f[CR]decimal.str_r_w\f[R], \f[CR]f64\f[R], \f[CR]int\f[R],
-\f[CR]int.str_r_w\f[R], \f[CR]int16\f[R], \f[CR]int16be\f[R],
-\f[CR]int16le\f[R], \f[CR]int32\f[R], \f[CR]int32be\f[R],
-\f[CR]int32le\f[R], \f[CR]int64\f[R], \f[CR]int64be\f[R],
-\f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]list\f[R], \f[CR]nat\f[R],
-\f[CR]nat.str_r_w\f[R], \f[CR]num\f[R], \f[CR]num.str_r_w\f[R],
-\f[CR]rat\f[R], \f[CR]rat.str_r_w\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
-\f[CR]s16be\f[R], \f[CR]s16le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R],
-\f[CR]s32le\f[R], \f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R],
-\f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]sint.str_r_w\f[R],
-\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]srat.str_r_w\f[R],
-\f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R],
-\f[CR]u16le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R],
-\f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R],
-\f[CR]uint\f[R], \f[CR]uint.str_r_w\f[R], \f[CR]uint1\f[R],
-\f[CR]uint16\f[R], \f[CR]uint16be\f[R], \f[CR]uint16le\f[R],
-\f[CR]uint2\f[R], \f[CR]uint32\f[R], \f[CR]uint32be\f[R],
-\f[CR]uint32le\f[R], \f[CR]uint4\f[R], \f[CR]uint64\f[R],
-\f[CR]uint64be\f[R], \f[CR]uint64le\f[R], \f[CR]uint8\f[R],
-\f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]urat.str_r_w\f[R],
-\f[CR]utf16\f[R], \f[CR]utf16be\f[R], \f[CR]utf16le\f[R],
-\f[CR]utf32\f[R], \f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
+\f[CR]UTF_8\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R], \f[CR]bytes\f[R],
+\f[CR]decimal\f[R], \f[CR]f64\f[R], \f[CR]int\f[R], \f[CR]int16\f[R],
+\f[CR]int16be\f[R], \f[CR]int16le\f[R], \f[CR]int32\f[R],
+\f[CR]int32be\f[R], \f[CR]int32le\f[R], \f[CR]int64\f[R],
+\f[CR]int64be\f[R], \f[CR]int64le\f[R], \f[CR]int8\f[R],
+\f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R],
+\f[CR]real\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
+\f[CR]s16le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R],
+\f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R],
+\f[CR]sint\f[R], \f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R],
+\f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R], \f[CR]u16le\f[R],
+\f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R], \f[CR]u64\f[R],
+\f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R],
+\f[CR]uint1\f[R], \f[CR]uint16\f[R], \f[CR]uint16be\f[R],
+\f[CR]uint16le\f[R], \f[CR]uint2\f[R], \f[CR]uint32\f[R],
+\f[CR]uint32be\f[R], \f[CR]uint32le\f[R], \f[CR]uint4\f[R],
+\f[CR]uint64\f[R], \f[CR]uint64be\f[R], \f[CR]uint64le\f[R],
+\f[CR]uint8\f[R], \f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
+\f[CR]utf16be\f[R], \f[CR]utf16le\f[R], \f[CR]utf32\f[R],
+\f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .SH Entries
 .SS \f[CR]!e\f[R] (operators)
 not(e), the negation of the bool e; before another prefix too, !#v; a
@@ -507,6 +500,17 @@ answered, else an error names why
 ? (Mod(1, 6) + Mod(1, 4)) == Mod(0, 2)
 > True
 .EE
+.SS \f[CR]NF1C(s)\f[R] (text)
+s in NF1C: each cluster in NFKC where that is shorter in code points and
+one cluster, else in NFC
+.SS \f[CR]NFC(s)\f[R] (text)
+s in Unicode normalization form C, composed
+.SS \f[CR]NFD(s)\f[R] (text)
+s in Unicode normalization form D, decomposed
+.SS \f[CR]NFKC(s)\f[R] (text)
+s in Unicode normalization form KC, compatibility composed
+.SS \f[CR]NFKD(s)\f[R] (text)
+s in Unicode normalization form KD, compatibility decomposed
 .SS \f[CR]Pi\f[R] (numbers)
 the number \(*p, exact: a symbolic form, shown as Pi, its digits on
 demand
@@ -676,16 +680,17 @@ embed(\(dqdata.txt\(dq) \(-> ._embed(\(dqdata.txt\(dq)
 .IP \(bu 2
 embed.dir(\(dqdata\(dq) \(-> ._embed.dir(\(dqdata\(dq)
 .IP \(bu 2
-str(x) \(-> ._types.str(x) \-\- the cast; str() the type, as bool,
-bytes, sint, uint, srat, urat, list, f64, int, nat, rat
+str(x) \(-> ._types.str(x) \-\- the view of x as a str (AQP), uint(s)
+the other way; str() the type, as bool, bytes, sint, uint, srat, urat,
+list, f64, int, nat, rat
 .IP \(bu 2
 str.to_uppercase(s) \(-> ._types.str.to_uppercase(s) \-\- a type\(aqs
-name space, as uint.str_r_w(s), sint.byte_r_w(L)
+name space, as str.splitw(s), uint.sum(L)
 .IP \(bu 2
 s128() \(-> ._types.s128() \-\- the native types s8, s16, s32, s64,
 s128, u8, u16, u32, u64, u128 (queue 177)
 .IP \(bu 2
-decimal(x, d) \(-> ._decimal(x, d) \-\- as decimal.str_r_w(s, d)
+decimal(x, d) \(-> ._decimal(x, d) \-\- decimal(s, d) reads a str (AQP)
 .IP \(bu 2
 contfrac(x) \(-> ._contfrac(x) \-\- as contfrac.nearest(x)
 .SS \f[CR]bare_001\f[R] (bare_001)
@@ -1009,6 +1014,28 @@ lift(m) \(-> ._lift(m)
 .IP \(bu 2
 centerlift(m) \(-> ._centerlift(m)
 .IP \(bu 2
+num(s) \(-> ._num(s) \-\- the views named by their target type (AQP,
+batch 86): the number a str writes, a number as it is
+.IP \(bu 2
+real(x) \(-> ._real(x) \-\- a number with a real value, as it is
+.IP \(bu 2
+grapheme(s) \(-> ._grapheme(s) \-\- the characters of a str, a list of
+str
+.IP \(bu 2
+unicode(c) \(-> ._unicode(c) \-\- what Unicode says of a code point; the
+code point of a name
+.IP \(bu 2
+NFC(s) \(-> ._NFC(s) \-\- s in a Unicode normalization form, as NFD,
+NFKC, NFKD, NF1C
+.IP \(bu 2
+NFD(s) \(-> ._NFD(s)
+.IP \(bu 2
+NFKC(s) \(-> ._NFKC(s)
+.IP \(bu 2
+NFKD(s) \(-> ._NFKD(s)
+.IP \(bu 2
+NF1C(s) \(-> ._NF1C(s)
+.IP \(bu 2
 round.half_to_even(x) \(-> ._round.half_to_even(x) \-\- round\(aqs name
 space, as the other round.half_\&...
 .IP \(bu 2
@@ -1227,14 +1254,12 @@ the same as \f[CR]binxor\f[R] (gp\(aqs name)
 .PP
 Calls: \f[CR]binxor\f[R]
 .SS \f[CR]bool(x)\f[R] (types)
-x as a bool: bool() the type, bool(1) True; the name space of
-bool.str_r_w
-.SS \f[CR]bool.str_r_w(x)\f[R] (types)
-both ways by the type of x: the bool the str x writes, \(dqTrue\(dq or
-\(dqFalse\(dq; the str of the bool x
-.SS \f[CR]bytes(x)\f[R] (types)
-x as a bytes value: of a str its UTF\-8, of a list its numbers from 0 to
-255; bytes() the type
+x as a bool: bool() the type, bool(1) True; of a str the bool it writes,
+bool(\(dqFalse\(dq) is False (AQP)
+.SS \f[CR]bytes(x[, form])\f[R] (types)
+the UTF\-8 bytes of the str x (of its form), #bytes(\(dq\('e\(dq) is 2;
+of a list its numbers from \-128 to 255; bytes() the type; str(b) the
+str of the bytes b, well\-formed UTF\-8
 .SS \f[CR]call(f, L)\f[R] (lists)
 f with the elements of L as its arguments, f(\(atL)
 .IP
@@ -1253,9 +1278,9 @@ ccy_USD (2 decimals), ccy_JPY (0), ccy_KWD (3), ccy_CLF (4), ccy_XTS
 (the code for tests) and ccy_XXX (no currency), these two without a
 minor unit: exact, any number of decimals.
 Each is a type of the using block, read and written by its presentation
-(A05): ccy_EUR.str_r_w(\(dq12.34\(dq), str(ccy_JPY(1500)) is
-\(dq1500\(dq; its parts are .code (\(dqEUR\(dq), .numeric (978) and
-\&.decimals (2; oo for XTS and XXX).
+(A05): ccy_EUR(\(dq12.34\(dq), str(ccy_JPY(1500)) is \(dq1500\(dq; its
+parts are .code (\(dqEUR\(dq), .numeric (978) and .decimals (2; oo for
+XTS and XXX).
 Two currencies never mix (A05): ccy_EUR(1) + ccy_USD(1) is an error; a
 program converts by the number and its own rate, ccy_EUR(srat(x) *
 rate).
@@ -1265,10 +1290,10 @@ alphabetic code, numeric code and minor units (CcyMnrUnts; N.A.
 as %s).
 The generator and its check per release come later.
 ?
-use(\(dqccy\(dq); [ccy_EUR.str_r_w(\(dq12.34\(dq), str(ccy_JPY(1500)),
+use(\(dqccy\(dq); [ccy_EUR(\(dq12.34\(dq), str(ccy_JPY(1500)),
 ccy_EUR.code, ccy_EUR.numeric, ccy_KWD.decimals] >
 [12.34,\(dq1500\(dq,\(dqEUR\(dq,978,3] ?
-use(\(dqccy\(dq); str(ccy_XTS.str_r_w(\(dq0.125\(dq) + ccy_XTS(1)) >
+use(\(dqccy\(dq); str(ccy_XTS(\(dq0.125\(dq) + ccy_XTS(1)) >
 \(dq1.125\(dq
 .SS \f[CR]ccy.codes()\f[R] (ccy)
 the alphabetic codes of the module\(aqs currencies, in the order of the
@@ -1309,6 +1334,11 @@ are an error
 ? cmp(\(dqb\(dq, \(dqa\(dq)
 > 1
 .EE
+.SS \f[CR]codepoint(x[, form])\f[R] (text)
+the code points of the str x in order (of its form, \(dqNFC\(dq,
+\(dqNFD\(dq, \(dqNFKC\(dq or \(dqNFKD\(dq), a list of codepoint, # of it
+their number; str(L) the str of the code points L, str([65]) is
+\(dqA\(dq
 .SS \f[CR]col(v)\f[R] (lists)
 the column of v: a list of one\-element rows (spec \(sc7)
 .IP
@@ -1374,8 +1404,8 @@ that is also a name of h is refused, as is a name not in h
 > [2,0,1,1]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
-\f[CR]str\f[R]
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R], \f[CR]uint\f[R]
 .SS \f[CR]csv.field(f, sep)\f[R] (csv)
 the field f (a str) as a CSV or TSV line writes it with the separator
 sep: in quotes, each \(dq doubled, where it holds sep, a \(dq, a CR or a
@@ -1386,8 +1416,8 @@ LF
 > [\(dqa\(dq,\(dq\(rs\(dqa,b\(rs\(dq\(dq,\(dq\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]csv.csv_check\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R]
+Calls: \f[CR]csv.csv_check\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CR]csv.line(fs, sep)\f[R] (csv)
 the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end
@@ -1408,7 +1438,8 @@ is 3/2)
 > [[\-1.25],[7],[],[]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R], \f[CR]uint\f[R]
 .SS \f[CR]csv.records(s, sep)\f[R] (csv)
 the rows of the CSV or TSV text s after its first, the header: each a
 dict of its fields by the header\(aqs names, in their order; refused as
@@ -1430,7 +1461,8 @@ each a list of its fields (str); an empty s has none
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.csv_check\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R], \f[CR]while\f[R]
+\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R],
+\f[CR]while\f[R]
 .SS \f[CR]csv.table(s, sep)\f[R] (csv)
 the rows of the CSV or TSV text s, as rows gives them, its first the
 header: refused where the header names a column twice or a row has more
@@ -1442,7 +1474,8 @@ or fewer fields than it
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.rows\f[R], \f[CR]error\f[R],
-\f[CR]for\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
+\f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
+\f[CR]str\f[R]
 .SS \f[CR]currency(amount, decimals)\f[R] (data)
 the decimals as data (A07)
 .SS \f[CR]currency_read(s, decimals)\f[R] (data)
@@ -1453,7 +1486,7 @@ the \f[CR]currency\f[R] value of the text s, with that many decimals
 > [amount:1250,decimals:2]
 .EE
 .PP
-Calls: \f[CR]currency\f[R]
+Calls: \f[CR]currency\f[R], \f[CR]decimal\f[R]
 .SS \f[CR]currency_text(c)\f[R] (data)
 the text of a \f[CR]currency\f[R] value: its amount with its decimals
 .IP
@@ -1467,12 +1500,8 @@ Calls: \f[CR]decimal\f[R]
 writes the line of the level dbg to standard error in a debug build
 only; its value the last argument
 .SS \f[CR]decimal(x, \(atn)\f[R] (types)
-x as a decimal, exact: decimal(1/4) is 0.25; decimal(1/3, 2) is an error
-(no exact decimal)
-.SS \f[CR]decimal.str_r_w(x, \(atd)\f[R] (types)
-both ways by the type of x: the decimal the str x writes, exact,
-decimal.str_r_w(\(dq0.25\(dq); the str of x as a decimal,
-decimal.str_r_w(1/4) is \(dq0.25\(dq
+x as a decimal, exact: decimal(1/4) is 0.25, decimal(\(dq0.25\(dq) the
+str read; decimal(1/3, 2) is an error (no exact decimal)
 .SS \f[CR]defer(e)\f[R] (control)
 e runs when the block ends, however it ends (an error, a leave, an exit
 too), the last deferred first; its arguments evaluated where it stands
@@ -1728,6 +1757,9 @@ elements, never negative, gcd(0, 0) 0 (gp\(aqs gcd; AHO)
 .EE
 .PP
 Calls: \f[CR]__CORE__.fold\f[R], \f[CR]if\f[R]
+.SS \f[CR]grapheme(s)\f[R] (text)
+the characters (grapheme clusters) of the str s, a list of str;
+str.join(L) the str of them; str.split(s) the same
 .SS \f[CR]guard(e, h)\f[R] (control)
 the value of e, or, where e is an error (or another state), h applied to
 it: guard(1/x, e \-> 0)
@@ -1774,10 +1806,6 @@ the product of the list L cast to int, prod(sint(L), \(atf) (spec
 .SS \f[CR]int.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to int, sorted as sort sorts, sort(sint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]int.str_r_w(x)\f[R] (types)
-an alias of sint.str_r_w (spec \(sc7a): both ways by the type of x: the
-whole number with a sign the str x writes, sint.str_r_w(\(dq\-12\(dq) is
-\-12; the str of the whole number x
 .SS \f[CR]int.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to int, sum(sint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
@@ -1829,10 +1857,10 @@ The normalized code shows each such condition as its comparison (n != 0,
 #L != 0), or as lax_bool.bool_r_w(x) where the type is not seen in the
 code; a text or bytes literal as written.
 A literal condition is fixed when compiled, the compile error \(dqthis
-branch never runs\(dq (ALU).
+branch never runs\(dq (ALU), and so is a list written out (479).
 .IP
 .EX
-? use(\(dqlax_bool\(dq); my(L= [0]); if(L, \(dqy\(dq, \(dqn\(dq)
+? use(\(dqlax_bool\(dq); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
 > \(dqy\(dq
 .EE
 .SS \f[CR]lcm(x, \(aty[...1])\f[R] (numbers)
@@ -1977,10 +2005,6 @@ the product of the list L cast to nat, prod(uint(L), \(atf) (spec
 .SS \f[CR]nat.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to nat, sorted as sort sorts, sort(uint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]nat.str_r_w(x)\f[R] (types)
-an alias of uint.str_r_w (spec \(sc7a): both ways by the type of x: the
-whole number from 0 the str x writes, uint.str_r_w(\(dq12\(dq) is 12;
-the str of the whole number x, uint.str_r_w(12) is \(dq12\(dq
 .SS \f[CR]nat.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to nat, sum(uint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
@@ -2008,12 +2032,10 @@ level, the place, the text; its value the last argument
 the time in UTC, a str, 2026\-12\-12T18:52:57Z
 .SS \f[CR]null\f[R] (states)
 the state undef, no value
-.SS \f[CR]num\f[R] (types)
-the name space of the numbers of any kind: num.str_r_w(x)
-.SS \f[CR]num.str_r_w(x)\f[R] (types)
-both ways by the type of x: the number the str x writes, of the kind it
-writes, num.str_r_w(\(dq1/3\(dq) a rational, num.str_r_w(\(dq7\(dq) a
-whole number; the str of the number x
+.SS \f[CR]num(x)\f[R] (types)
+the number the str x writes, of the kind it writes, num(\(dq1/3\(dq) a
+rational, num(\(dq7\(dq) a whole number; of a number x itself, checked;
+num.NAME the name space of the numbers of any kind
 .SS \f[CR]once\f[R] (control)
 a word of a declaration: my.mut(.once f= 0), a flag that only mark_once
 sets (its flag: f), 0 or 1, a count in a debug build
@@ -2065,8 +2087,8 @@ and the program ends with status 2 (queue 155)
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.opts_prog\f[R],
 \f[CR]__CORE__.opts_spec\f[R], \f[CR]__CORE__.opts_usage_line\f[R],
 \f[CR]__CORE__.opts_value\f[R], \f[CR]__CORE__.opts_word\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R], \f[CR]while\f[R]
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
 .SS \f[CR]opts.usage(spec, \(atoperands[...1])\f[R] (program)
 the usage line opts writes for spec and operands, for a program\(aqs own
 checks of its arguments, which then write it on standard error and end
@@ -2183,15 +2205,13 @@ the product of the list L cast to rat, prod(srat(L), \(atf) (spec
 .SS \f[CR]rat.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to rat, sorted as sort sorts, sort(srat(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]rat.str_r_w(x)\f[R] (types)
-an alias of srat.str_r_w (spec \(sc7a): both ways by the type of x: the
-rational with a sign the str x writes, exact,
-srat.str_r_w(\(dq\-1/2\(dq) is \-0.5; the str of the rational x
 .SS \f[CR]rat.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to rat, sum(srat(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
 .SS \f[CR]read()\f[R] (io)
 the rest of standard input, stdin._read()
+.SS \f[CR]real(x)\f[R] (types)
+the number x, checked to have a real value
 .SS \f[CR]regex(s)\f[R] (text)
 the str s as a regular expression, compiled at run time, an invalid one
 an error; re\(dq\&...\(dq is one compiled when compiled.
@@ -2216,8 +2236,8 @@ the elements of the list L last first, or the characters of the str L
 > [[3,2,1],\(dqcba\(dq,[]]
 .EE
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]names\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]names\f[R]
 .SS \f[CR]round(x, \(atstep[...1])\f[R] (numbers)
 to the nearest whole number, a half to the even one; with a step, to the
 nearest multiple of it (UF, VA)
@@ -2338,11 +2358,8 @@ x times 2\(han, as in gp; of a whole x a negative n cuts towards 0
 the name of the signal that cancelled the run (\(dqTERM\(dq,
 \(dqINT\(dq, \(dqHUP\(dq), undef before; read in a defer
 .SS \f[CR]sint(x)\f[R] (types)
-x as a whole number with a sign; sint() the type; int its alias
-.SS \f[CR]sint.byte_r_w(L)\f[R] (lists)
-both ways by the type of L (AOG, batch 71): a list of numbers from \-128
-to 127 as a bytes value; a bytes value as its bytes read as sint, a list
-of numbers from \-128 to 127 (spec \(sc7a.1, VR)
+x as a whole number with a sign, sint(\(dq\-12\(dq) \-12 (the str read),
+of bytes the signed bytes; sint() the type; int its alias
 .SS \f[CR]sint.max(\(atv[1...])\f[R] (lists)
 the greatest of v (or of the one list v) cast to sint, max(sint(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -2355,10 +2372,6 @@ the product of the list L cast to sint, prod(sint(L), \(atf) (spec
 .SS \f[CR]sint.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to sint, sorted as sort sorts, sort(sint(L), \(atf)
 (spec \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]sint.str_r_w(x)\f[R] (types)
-both ways by the type of x: the whole number with a sign the str x
-writes, sint.str_r_w(\(dq\-12\(dq) is \-12; the str of the whole number
-x
 .SS \f[CR]sint.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to sint, sum(sint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
@@ -2402,7 +2415,8 @@ is not above x, x not below 0, k from 1 (gp\(aqs sqrtnint; AHO)
 > 1023
 .EE
 .SS \f[CR]srat(x)\f[R] (types)
-x as a rational with a sign, exact; srat() the type
+x as a rational with a sign, exact, srat(\(dq\-1/2\(dq) \-0.5 (the str
+read); srat() the type
 .SS \f[CR]srat.max(\(atv[1...])\f[R] (lists)
 the greatest of v (or of the one list v) cast to srat, max(srat(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -2415,9 +2429,6 @@ the product of the list L cast to srat, prod(srat(L), \(atf) (spec
 .SS \f[CR]srat.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to srat, sorted as sort sorts, sort(srat(L), \(atf)
 (spec \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]srat.str_r_w(x)\f[R] (types)
-both ways by the type of x: the rational with a sign the str x writes,
-exact, srat.str_r_w(\(dq\-1/2\(dq) is \-0.5; the str of the rational x
 .SS \f[CR]srat.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to srat, sum(srat(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
@@ -2432,27 +2443,12 @@ the handle of standard output: stdout._say(\&...), stdout._flush()
 .SS \f[CR]str(x)\f[R] (types)
 the text of x, as say writes it: str(12) is \(dq12\(dq; str() the type;
 the name space of the text functions, str.NAME(s)
-.SS \f[CR]str.NF1C_r_w(s)\f[R] (text)
-s in NF1C: each cluster in NFKC where that is shorter in code points and
-one cluster, else in NFC
-.SS \f[CR]str.NFC_r_w(s)\f[R] (text)
-s in Unicode normalization form C, composed
-.SS \f[CR]str.NFD_r_w(s)\f[R] (text)
-s in Unicode normalization form D, decomposed
-.SS \f[CR]str.NFKC_r_w(s)\f[R] (text)
-s in Unicode normalization form KC, compatibility composed
-.SS \f[CR]str.NFKD_r_w(s)\f[R] (text)
-s in Unicode normalization form KD, compatibility decomposed
 .SS \f[CR]str._print(\(atv)\f[R] (io)
 the memory handle\(aqs print (ZE, the user, 2026\-11\-28): the texts of
 v joined, what print writes (spec \(sc7a.1)
 .SS \f[CR]str._say(\(atv)\f[R] (io)
 the memory handle\(aqs say (ZE): the texts of v joined and a newline,
 what say writes
-.SS \f[CR]str.byte_r_w(x[, form])\f[R] (text)
-both ways by the type of x: the UTF\-8 bytes of the str x (of its form),
-#str.byte_r_w(\(dq\('e\(dq) is 2; the str of the bytes x, well\-formed
-UTF\-8
 .SS \f[CR]str.chomp(s)\f[R] (text)
 s without the line end it ends in, if any: an LF, or a CR LF, which is
 one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two);
@@ -2462,11 +2458,6 @@ nothing else taken off
 ? [str.chomp(\(dqone\(rsn\(dq), str.chomp(\(dqtwo\(dq), str.chomp(\(dqthree\(rsr\(rsn\(dq), str.chomp(\(dq\(rsn\(rsn\(dq)]
 > [\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq,\(dq\(rsx{0a}\(dq]
 .EE
-.SS \f[CR]str.codepoint_r_w(x[, form])\f[R] (text)
-both ways by the type of x: the code points of the str x in order (of
-its form, \(dqNFC\(dq, \(dqNFD\(dq, \(dqNFKC\(dq or \(dqNFKD\(dq), a
-list of codepoint, # of it their number; the str of the code points x,
-str.codepoint_r_w([65]) is \(dqA\(dq
 .SS \f[CR]str.contains(s, t)\f[R] (text)
 whether s holds t, as str.index finds it
 .IP
@@ -2480,10 +2471,6 @@ whether a and b are the same but for case and canonical equivalence
 a and b the same but for case
 .SS \f[CR]str.fc\f[R] (text)
 after use(\(dq_perlish\(dq): an alias of str.to_casefold (spec \(sc7a)
-.SS \f[CR]str.grapheme_r_w(x)\f[R] (text)
-both ways by the type of x: the characters (grapheme clusters) of the
-str x, a list of str; the str of the list x of str joined; str.split(s)
-the same on a str
 .SS \f[CR]str.index(s, t)\f[R] (text)
 the position of the first t in s, counted in characters as str.substr
 counts them, a match being whole characters each == its own (canonically
@@ -2515,7 +2502,7 @@ after use(\(dq_perlish\(dq): an alias of str.to_lowercase_first (spec
 \(sc7a)
 .SS \f[CR]str.split(\&...)\f[R] (text)
 an alias (spec \(sc7a), by the number of arguments: with 1 argument
-str.grapheme_r_w, with 2 arguments str.to_substrings
+grapheme, with 2 arguments str.to_substrings
 .SS \f[CR]str.splitw(s)\f[R] (text)
 the parts of s between White_Space characters (a line end one of them),
 none empty; a common helper beside str.split(s), the characters, and
@@ -2672,8 +2659,8 @@ an alias of the aspect uint64le (spec \(sc7a.1)
 the native type of whole numbers from 0 to 255 (queue 177): u8(300) is
 an error
 .SS \f[CR]uint(x)\f[R] (types)
-x as a whole number from 0: uint(\-1) an error; uint() the type; nat its
-alias
+x as a whole number from 0: uint(\-1) an error, uint(\(dq12\(dq) 12 (the
+str read); uint() the type; nat its alias
 .SS \f[CR]uint.max(\(atv[1...])\f[R] (lists)
 the greatest of v (or of the one list v) cast to uint, max(uint(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -2686,29 +2673,9 @@ the product of the list L cast to uint, prod(uint(L), \(atf) (spec
 .SS \f[CR]uint.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to uint, sorted as sort sorts, sort(uint(L), \(atf)
 (spec \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]uint.str_r_w(x)\f[R] (types)
-both ways by the type of x: the whole number from 0 the str x writes,
-uint.str_r_w(\(dq12\(dq) is 12; the str of the whole number x,
-uint.str_r_w(12) is \(dq12\(dq
 .SS \f[CR]uint.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to uint, sum(uint(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
-.SS \f[CR]uint.unicode_r_w(x)\f[R] (lists)
-what Unicode says of the code point c (AOF addition 2, batch 71), from
-UnicodeData.txt: a record [name:, category:, decomposition:, tag:], the
-name (\(dq\(dq for a control, a private use, a surrogate or an
-unassigned code point; an ideograph and a Hangul syllable by the rules
-NR1 and NR2), the General_Category by its short name (Lu, Ll \&...
-Cn), the decomposition one level deep, a list of codepoints, and its tag
-(none, canonical, compat, font, noBreak, initial, medial, final,
-isolated, circle, super, sub, vertical, wide, narrow, small, square,
-fraction); the other way, of a name (or of such a record) the code point
-it names
-.IP
-.EX
-? uint.unicode_r_w(\(rsx{FB01})
-> [name:\(dqLATIN SMALL LIGATURE FI\(dq,category:\(dqLl\(dq,decomposition:[\(rsx{66},\(rsx{69}],tag:\(dqcompat\(dq]
-.EE
 .SS \f[CR]uint1\f[R] (types)
 the aspect of bytes as bits, the low bit of a byte first
 .SS \f[CR]uint16\f[R] (types)
@@ -2744,6 +2711,9 @@ the aspect of bytes as bytes\(aq values 0 to 255: uint8(b\(dqab\(dq)
 .SS \f[CR]uleb128\f[R] (types)
 the aspect of bytes as DWARF\(aqs and WebAssembly\(aqs unsigned LEB128,
 the low group first
+.SS \f[CR]unicode(x)\f[R] (text)
+the record of the code point x (its name:, \&...); of a str, the code
+point named so
 .SS \f[CR]unpack(t, b)\f[R] (data)
 the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b\(dqA\(dq) is [65]; from a str by its grapheme clusters,
@@ -2752,7 +2722,8 @@ its text fields str (AOC addition 7): unpack(t{a1 a*},
 .SS \f[CR]unset()\f[R] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CR]urat(x)\f[R] (types)
-x as a rational from 0, exact; urat() the type
+x as a rational from 0, exact, urat(\(dq0.5\(dq) 1/2 (the str read);
+urat() the type
 .SS \f[CR]urat.max(\(atv[1...])\f[R] (lists)
 the greatest of v (or of the one list v) cast to urat, max(urat(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -2765,10 +2736,6 @@ the product of the list L cast to urat, prod(urat(L), \(atf) (spec
 .SS \f[CR]urat.sort(L, \(atf[...1])\f[R] (lists)
 the list L cast to urat, sorted as sort sorts, sort(urat(L), \(atf)
 (spec \(sc7a.1: T.f(x) is f(T(x)))
-.SS \f[CR]urat.str_r_w(x)\f[R] (types)
-both ways by the type of x: the rational from 0 the str x writes, exact,
-urat.str_r_w(\(dq1/2\(dq), urat.str_r_w(\(dq0.5\(dq); the str of the
-rational x
 .SS \f[CR]urat.sum(L, \(atf[...1])\f[R] (lists)
 the sum of the list L cast to urat, sum(urat(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
@@ -3293,17 +3260,18 @@ an operand\(aqs name of opts\(aqs spec as [name, kind]: 0 one (NAME), 1
 one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...)
 (queue 166)
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CR]__CORE__.opts_option(op, n, o)\f[R] (\f[B]CORE\f[R])
 the option n of opts\(aqs spec, its record o checked: [name, short or
 \(dq\(dq, type, not required, default]
 .PP
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.named_last\f[R],
-\f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]names\f[R], \f[CR]or\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
-\f[CR]s32\f[R], \f[CR]s64\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R],
-\f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u32\f[R],
-\f[CR]u64\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R]
+\f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]names\f[R], \f[CR]or\f[R], \f[CR]s128\f[R],
+\f[CR]s16\f[R], \f[CR]s32\f[R], \f[CR]s64\f[R], \f[CR]s8\f[R],
+\f[CR]sint\f[R], \f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
+\f[CR]u32\f[R], \f[CR]u64\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R]
 .SS \f[CR]__CORE__.opts_prog()\f[R] (\f[B]CORE\f[R])
 the program\(aqs name as opts writes it, the last part of its path; \-e
 for \-e (read only when needed: a core without ._sys.program reads the
@@ -3342,7 +3310,9 @@ the text v of the option o read by its type: [[value]], or [[], what is
 wrong]
 .PP
 Calls: \f[CR]__CORE__.opts_native\f[R], \f[CR]__CORE__.opts_word\f[R],
-\f[CR]and\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
+\f[CR]and\f[R], \f[CR]codepoint\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]sint\f[R],
+\f[CR]uint\f[R]
 .SS \f[CR]__CORE__.opts_word(o)\f[R] (\f[B]CORE\f[R])
 an option as the usage line and a message write it: \-n, else \-\-name
 .PP
@@ -3394,7 +3364,8 @@ a range a ..
 c (spec \(sc5): 1 of characters (both ends a str of one code point), 0
 not, 2 a str end that is neither
 .PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]codepoint\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R]
 .SS \f[CR]__CORE__.range_ends(op, r)\f[R] (\f[B]CORE\f[R])
 the first and last element of r, a range of consecutive integers
 .PP
@@ -3403,7 +3374,7 @@ Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 the characters of a range of code points, the surrogates left out (spec
 \(sc5)
 .PP
-Calls: \f[CR]or\f[R]
+Calls: \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CR]__CORE__.rat_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 rat.max: the greatest of v (or of the one list v) cast to rat,
 max(srat(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3504,14 +3475,19 @@ Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 hash.sha256: the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes)
 or of the bytes x, its 32 bytes, the runtime\(aqs own (the module hash,
 use(\(dqhash\(dq))
-.SS \f[CR]__CORE__.sint_byte_r_w(L)\f[R] (\f[B]CORE\f[R])
-sint.byte_r_w: both ways by the type of L (AOG, batch 71): a list of
-numbers from \-128 to 127 as a bytes value; a bytes value as its bytes
-read as sint, a list of numbers from \-128 to 127 (spec \(sc7a.1, VR)
+.SS \f[CR]__CORE__.show_in(x, f)\f[R] (\f[B]CORE\f[R])
+an element no user_str takes: a list by its elements, else its shown
+form
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.no_number\f[R],
-\f[CR]__CORE__.not_number\f[R], \f[CR]bytes\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]sint\f[R]
+Calls: \f[CR]__CORE__.show_list\f[R], \f[CR]if\f[R]
+.SS \f[CR]__CORE__.show_list(L, f)\f[R] (\f[B]CORE\f[R])
+AQP addition 2 (batch 86): a list as say shows it, each element by f (a
+user_str where one takes it, else the language\(aqs form)
+.SS \f[CR]__CORE__.show_top(x, f)\f[R] (\f[B]CORE\f[R])
+what say shows of x under a user_str no case of which takes x: a list by
+its elements, else x
+.PP
+Calls: \f[CR]__CORE__.show_list\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.sint_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 sint.max: the greatest of v (or of the one list v) cast to sint,
 max(sint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3706,12 +3682,12 @@ than a common helper.\(dq)
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]__CORE__.white_space\f[R],
-\f[CR]for\f[R], \f[CR]if\f[R]
+\f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.str_substr(s, i, \(atn[...1])\f[R] (\f[B]CORE\f[R])
 str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]nat\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]nat\f[R], \f[CR]str\f[R]
 .SS \f[CR]__CORE__.task_after(h, k, o, rv, mx)\f[R] (\f[B]CORE\f[R])
 a task\(aqs hooks after its kth try (A121), o: [ok, value or message,
 again by retries: alone]: after_result or after_fail, before_retry when
@@ -3846,13 +3822,12 @@ uint.sum: the sum of the list L cast to uint, sum(uint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .PP
 Calls: \f[CR]sum\f[R], \f[CR]uint\f[R]
-.SS \f[CR]__CORE__.uint_unicode_r_w(x)\f[R] (\f[B]CORE\f[R])
-uint.unicode_r_w(c): what Unicode says of the code point c (AOF addition
-2, batch 71), from UnicodeData.txt: a record [name:, category:,
-decomposition:, tag:], the name (\(dq\(dq for a control, a private use,
-a surrogate or an unassigned code point; an ideograph and a Hangul
-syllable by the rules NR1 and NR2), the General_Category by its short
-name (Lu, Ll \&...
+.SS \f[CR]__CORE__.unicode_of(x)\f[R] (\f[B]CORE\f[R])
+unicode(c): what Unicode says of the code point c (AOF addition 2, batch
+71), from UnicodeData.txt: a record [name:, category:, decomposition:,
+tag:], the name (\(dq\(dq for a control, a private use, a surrogate or
+an unassigned code point; an ideograph and a Hangul syllable by the
+rules NR1 and NR2), the General_Category by its short name (Lu, Ll \&...
 Cn), the decomposition one level deep, a list of codepoints, and its tag
 (none, canonical, compat, font, noBreak, initial, medial, final,
 isolated, circle, super, sub, vertical, wide, narrow, small, square,
@@ -3860,7 +3835,7 @@ fraction); the other way, of a name (or of such a record) the code point
 it names
 .IP
 .EX
-? uint.unicode_r_w(\(rsx{FB01})
+? unicode(\(rsx{FB01})
 > [name:\(dqLATIN SMALL LIGATURE FI\(dq,category:\(dqLl\(dq,decomposition:[\(rsx{66},\(rsx{69}],tag:\(dqcompat\(dq]
 .EE
 .PP
@@ -3916,7 +3891,7 @@ whether every code point of the character ch is White_Space
 (Unicode\(aqs property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to
 U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
 .PP
-Calls: \f[CR]and\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]codepoint\f[R], \f[CR]or\f[R]
 .SS \f[CR]__REPL__\f[R] (\f[B]REPL\f[R])
 the REPL\(aqs own functions, which read, run and show a line; a program
 does not call them
@@ -3952,7 +3927,8 @@ Calls: \f[CR]and\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
 the separator sep checked for the function op: one character, not \(dq,
 CR or LF
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R]
 .SS \f[CR]format.fmt_conv(cv)\f[R] (format)
 [the template\(aqs text, the value as the tree takes it]
 .PP
@@ -4060,6 +4036,8 @@ whether the number x is rational, by the text the writer gives it
 .PP
 sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a
 name in it
+.PP
+Calls: \f[CR]grapheme\f[R]
 .SS \f[CR]format.fmt_repeating(x)\f[R] (format)
 %#()s, the repeating decimal form of a rational (ALA, AHX): the exact
 decimal
@@ -4095,7 +4073,8 @@ uint, str, list, ccy_EUR), with a width and \- as %s; no precision, no
 other flag
 .PP
 Calls: \f[CR]error\f[R], \f[CR]format.fmt_plain\f[R],
-\f[CR]format.fmt_text\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]format.fmt_text\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CR]format.fmt_unindex(s, v)\f[R] (format)
 AQE (queue 449, batch 79): the format with each field\(aqs index %N$
 taken out and the values in the fields\(aq order, a value as often as
@@ -4118,9 +4097,9 @@ Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
 .SS \f[CR]format.fmt_vector(cv, c)\f[R] (format)
 %vd and its kin: the ordinals of the characters, joined by \(dq.\(dq
 .PP
-Calls: \f[CR]format.fmt_digits\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
-\f[CR]template\f[R]
+Calls: \f[CR]codepoint\f[R], \f[CR]format.fmt_digits\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]pack\f[R],
+\f[CR]str\f[R], \f[CR]template\f[R]
 .SS \f[CR]fs.tree.tree_below(d)\f[R] (fs.tree)
 the paths below the folder d, a folder before what it holds
 .PP
@@ -4130,7 +4109,7 @@ Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 the path of x in the folder d; \(dq\(dq is the folder the process works
 in
 .PP
-Calls: \f[CR]if\f[R]
+Calls: \f[CR]grapheme\f[R], \f[CR]if\f[R]
 .SS \f[CR]fs.tree.tree_kind(p)\f[R] (fs.tree)
 what p is, a link itself (\(dqlink\(dq), not what it names
 .SS \f[CR]fs.tree.tree_part_re(part)\f[R] (fs.tree)
@@ -4141,8 +4120,8 @@ one, [\&...]
 one of a set ([!\&...]
 one not in it), the rest as written
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
-\f[CR]regex\f[R]
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
+\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]regex\f[R]
 .SS \f[CR]fs.tree.tree_runs(p)\f[R] (fs.tree)
 whether p is a file this process may run (access(2) with X_OK: its
 owner,
@@ -4158,3 +4137,5 @@ Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 \f[CR]fs.tree.tree_kind\f[R], \f[CR]if\f[R], \f[CR]not\f[R]
 .SS \f[CR]hash.hash_hex2(n)\f[R] (hash)
 the byte n (0 to 255) as two lower\-case hex digits
+.PP
+Calls: \f[CR]grapheme\f[R]

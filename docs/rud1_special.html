@@ -488,7 +488,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>"\u{FF21}"</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;">no compatibility: <code>str.NFKC_r_w(s)</code> first</td>
+<td style="text-align: left;">no compatibility: <code>NFKC(s)</code> first</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>2</code></td>
@@ -502,7 +502,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>"\u{FF21}\u{301}"</code></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
-<td style="text-align: left;"><code>str.NF1C_r_w(s)</code> first (<code>"Á"</code>), which keeps <code>"\u{FF21}"</code> and <code>"²"</code></td>
+<td style="text-align: left;"><code>NF1C(s)</code> first (<code>"Á"</code>), which keeps <code>"\u{FF21}"</code> and <code>"²"</code></td>
 </tr>
 </tbody>
 </table>
@@ -722,7 +722,7 @@ a name". Write <code class="long">[v[i] | i &lt;- [0..#v-1], 1 != i]</code>.</li
 <li><strong><code>0177</code> is an error, octal is <code>\o{177}</code>.</strong> Perl reads <code>0177</code> as 127 in source and as 177
 from a string, gp as 177 (run). <code>0177</code> is
 <code class="long">1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})</code>, and
-<code>0_177</code> is an error too, also in <code>uint.str_r_w("0_177")</code> and a template's <code>$uint</code>. A number in a base
+<code>0_177</code> is an error too, also in <code>uint("0_177")</code> and a template's <code>$uint</code>. A number in a base
 is spelled as a byte's escape: <code>\o{177}</code> is 127, so are <code>\x{7F}</code> and <code>\b{111_1111}</code>; one <code>_</code> between two
 digits is ignored (<code>1_000</code>), <code>1__2</code> and <code>1_</code> are errors.</li>
 </ol>
@@ -930,9 +930,9 @@ quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 <h2 id="the-language-order-captures-and-conditions">The language: order, captures and conditions</h2>
 <ol start="69">
 <li><strong>A str that holds a number is no number.</strong> An order is of comparable items, and an operator never
-converts (2026-12-09): <code>my(s= "8"); s &lt; 9</code> is the compile error <code class="long">'s &lt; 9': a str and a uint are not compared: an operator never converts; write the read, num.str_r_w(s) &lt; 9</code>, and <code>sort</code>, <code>min</code>, <code>max</code>, <code>cmp</code> and
-<code>set</code> refuse a <code>str</code> among numbers the same way. The read is written: <code class="long">my(s= "8"); num.str_r_w(s) &lt; 9</code> is <code>True</code>.
-A line read from input ends in its line end, which is no part of a number: <code class="long">num.str_r_w(stdin._line()._chomp())</code>.</li>
+converts (2026-12-09): <code>my(s= "8"); s &lt; 9</code> is the compile error <code class="long">'s &lt; 9': a str and a uint are not compared: an operator never converts; write the read, num(s) &lt; 9</code>, and <code>sort</code>, <code>min</code>, <code>max</code>, <code>cmp</code> and
+<code>set</code> refuse a <code>str</code> among numbers the same way. The read is written: <code>my(s= "8"); num(s) &lt; 9</code> is <code>True</code>.
+A line read from input ends in its line end, which is no part of a number: <code>num(stdin._line()._chomp())</code>.</li>
 <li><strong>A function reads no <code>mut</code> around it.</strong> It would hold the value the name has where the function
 is written, never a later one, so <code class="long">my.mut(c= 0); my(f()= c); c= 2; f()</code> is the compile error <code class="long">a function reads the mut 'c' of an enclosing block: … pass it as an argument</code> (2026-12-09); the value comes in as an argument, <code class="long">my.mut(c= 0); my(f(k)= k); c= 2; f(c)</code> is 2.
 A block written in place (<code>if</code>, <code>while</code>, <code>do {…} until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs

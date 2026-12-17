@@ -117,7 +117,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.is_titlecase("A")` | decided | `we exited <error("str.is_titlecase(\"A\"): not built yet (it waits for the word boundaries of UAX #29)")> at 1:1` | — |
 | `str.is_casefolded("a")` | decided | `True` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.to_casefold("a") \\ True` (without normalization) |
 | `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — |
-| `str.grapheme_r_w("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `str.grapheme_r_w("x") \\ ["x"]` (the same since YK) |
+| `grapheme("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `grapheme("x") \\ ["x"]` (the same since YK) |
 | `str._printf("%5d", 42)` | decided | `" 42"` (built in stage 3: `format.sprintf`, found without a `use`) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) |
 | `printf("%d\n", 42)` | decided | `42` (built 2026-12-09, ALS: bare `printf` and `sayf` wherever bare `print` and `say` are) | `say(42); \\ 42` |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str._print([1, 2]) \\ "[1,2]"` |
@@ -125,7 +125,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= to_uppercase); str.uc("a") \\ "A"` |
 | `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]` (a template) |
-| `grapheme_r_w("ab")` | decided | `1:1 error undeclared 'grapheme_r_w'` (dispatch on the type of the first argument; for the type pass) | `str.grapheme_r_w("ab") \\ ["a","b"]` |
+| `grapheme_r_w("ab")` | decided | `1:1 error undeclared 'grapheme_r_w'` (dispatch on the type of the first argument; for the type pass) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
 
 (a):
@@ -158,7 +158,7 @@ my.mut(total= 0);
 my.mut(line= stdin._line());
 while
 ( is_defined(line)
-, total+= sint.str\_r\_w(str.split(line, "\n")[0]);
+, total+= sint(str.split(line, "\n")[0]);
   line= stdin._line()
 );
 total  \\> 12

@@ -217,14 +217,14 @@ Reason: as gp's `\` and `%`, with the invariant above. Status: built.
 
 Decided in generation 24, built in generation 40: a `0` followed by a digit is an error,
 and one `_` between two digits of a number is ignored
-(`1_000`; `1__2` and `1_` are errors). The same holds for `uint.str_r_w(s)` and
-`sint.str_r_w(s)` and for a template's `$uint` and `$sint`. Built in generation 66: a number
+(`1_000`; `1__2` and `1_` are errors). The same holds for `uint(s)` and
+`sint(s)` and for a template's `$uint` and `$sint`. Built in generation 66: a number
 in a base is spelled as the escape of a byte, `\x{7F}`, `\o{177}`, `\b{111_1111}`, a whole number
 of any size; `0_177`, octal up to then, is an error that names `\o{177}`.
 
 ```text
 [rud1] 0177  \\> 1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})
-[rud1] [\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint.str\_r\_w("1_000")]  \\> [127,3735928559,9,1000000,1000]
+[rud1] [\o{177}, \x{DEAD_BEEF}, \b{1001}, 1_000_000, uint("1_000")]  \\> [127,3735928559,9,1000000,1000]
 [rud1] 0x1F  \\> 1:1 error malformed number '0x1F': a number in a base is \x{1F}
 ```
 
@@ -261,12 +261,12 @@ type may allow more. Status: built.
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an `error` under `==` and plainly not identical under `===`; a
 `str` and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
-comparable items): `"1" == 1` is a compile error naming the read, `num.str_r_w("1") == 1`.
+comparable items): `"1" == 1` is a compile error naming the read, `num("1") == 1`.
 
 ```text
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
 [rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
-[rud1] num.str_r_w("1") == 1  \\> True
+[rud1] num("1") == 1  \\> True
 [rud1] "1" === 1  \\> False
 ```
 
@@ -501,14 +501,14 @@ A `str` is always well-formed UTF-8, and its length counts characters as Unicode
 them, the extended grapheme clusters (UAX \#29): `é` written as `e` and a combining accent, a flag,
 an emoji with its skin tone each count one. `bytes` is raw, with
 its own literal `b"…"`. `s[i]` is a character, a `str`, and a slice `s[a..b]` takes characters and is a `str`,
-to read and to assign; the code points are `str.codepoint_r_w(s)`; `b[i]` of a `bytes` value is one byte, a number, so a `str` and a
+to read and to assign; the code points are `codepoint(s)`; `b[i]` of a `bytes` value is one byte, a number, so a `str` and a
 `bytes` value act as lists of their elements, `max` and `sort` included (`sum` of the bytes).
 Text is joined with `~`; `+` is never defined for it, and no text turns into a number by
-itself (`uint.str_r_w("42")`, `str(42)`; `uint("42")` is the code points `[52,50]`). A `str` is never normalized unasked.
+itself (`uint("42")`, `str(42)`; `codepoint("42")` is the code points `[52,50]`). A `str` is never normalized unasked.
 
 ```text
 [rud1] [#"hé", #b"h\x{c3}\x{a9}"]  \\> [2,3]
-[rud1] [str.codepoint_r_w("hé"), str.grapheme_r_w("hé")]  \\> [[\x{68},\x{e9}],["h","é"]]
+[rud1] [codepoint("hé"), grapheme("hé")]  \\> [[\x{68},\x{e9}],["h","é"]]
 [rud1] ["héllo"[1], "héllo"[1..2], b"abc"[1]]  \\> ["é","él",\x{62}]
 
 [rud1] "abc" + "def"  \\> 1:1 error "abc" + "def": no '+' for a str and a str, known when compiled [E0dc916]
@@ -522,7 +522,7 @@ units, 2 for one code point above FFFF.
 
 Reason: for `s[i]` the spec gives the rule only; for `+` it names the trap of one operator
 that adds and joins. Status: built: `str` and its `str.` family; of `bytes` the literal,
-`#`, the index, `~`, the comparisons and `str(b)`, the checked way to a `str`. `str.grapheme_r_w` and `bytes(s)` (`bytes("é")` is `b"\x{c3}\x{a9}"`) are built
+`#`, the index, `~`, the comparisons and `str(b)`, the checked way to a `str`. `grapheme` and `bytes(s)` (`bytes("é")` is `b"\x{c3}\x{a9}"`) are built
 as well. Not built: the compile error for a `str` joined with `bytes` (an `error` when run, today).
 
 ## 22. Case mapping is the Unicode Standard's full one

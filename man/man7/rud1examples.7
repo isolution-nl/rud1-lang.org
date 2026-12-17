@@ -100,12 +100,12 @@ from the left, \f[CR]f(f(L[0], L[1]), L[2])\f[R] and so on;
 .PP
 \f[B]Strings.\f[R] \f[CR]\(ti\f[R] joins, \f[CR]\(ti*\f[R] repeats,
 \f[CR]#\f[R] counts characters (extended grapheme clusters);
-\f[CR]str\f[R] gives the text of a number, \f[CR]T.str_r_w\f[R] reads
-one.
+\f[CR]str\f[R] gives the text of a number, \f[CR]uint(s)\f[R] (any
+number type \f[CR]T(s)\f[R]) reads one.
 .IP
 .EX
 [rud1] [\(dqabc\(dq \(ti \(dqdef\(dq, \(dqab\(dq \(ti* 3, #\(dqh\('ello\(dq]  \(rs\(rs> [\(dqabcdef\(dq,\(dqababab\(dq,5]
-[rud1] [str(42) \(ti \(dq!\(dq, sint.str_r_w(\(dq42\(dq) + 1]  \(rs\(rs> [\(dq42!\(dq,43]
+[rud1] [str(42) \(ti \(dq!\(dq, sint(\(dq42\(dq) + 1]  \(rs\(rs> [\(dq42!\(dq,43]
 [rud1] str.split(\(dqa,b,c\(dq, \(dq,\(dq)  \(rs\(rs> [\(dqa\(dq,\(dqb\(dq,\(dqc\(dq]
 [rud1] str.join([\(dqa\(dq, \(dqb\(dq, \(dqc\(dq], \(dq\-\(dq)  \(rs\(rs> \(dqa\-b\-c\(dq
 [rud1] sayf(\(dqx = %s\(dq, 5);  \(rs\(rs> x = 5
@@ -197,6 +197,52 @@ that argument a function of them.
 .EX
 [rud1] my(twice(f, x)= f(f(x))); twice(_1 * 3, 5)  \(rs\(rs> 45
 [rud1] fold(_1 + 2 * _2, [1, 2, 3])  \(rs\(rs> 11
+.EE
+.PP
+\f[B]A type shown its own way.\f[R] \f[CR]user_str\f[R] is a multi, one
+definition for each type it shows; a \f[CR]sint\f[R] is no
+\f[CR]uint\f[R], so a positive \f[CR]sint\f[R] may get its sign while a
+\f[CR]uint\f[R] keeps the language\(aqs view, \f[CR]._str\f[R].
+.IP
+.EX
+[rud1]
+my
+( user_str(int i)= if(i > 0, \(dq+\(dq \(ti ._str(i), ._str(i))
+, user_str(uint n)= ._str(n)
+);
+my(int t= 3);
+my(d= 3);
+say([t, \-t, d]);
+.EE
+.PP
+Output:
+.IP
+.EX
+[+3,\-3,3]
+.EE
+.PP
+A \f[CR]new\f[R] type keeps its base type\(aqs views; a definition named
+as the type is its own read from a \f[CR]str\f[R], and
+\f[CR]user_str\f[R] its own view.
+.IP
+.EX
+[rud1]
+type yn= new bool;
+my
+( user_str(yn a)= \(dqNY\(dq[uint(a)]
+, yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
+);
+my(L= [yn(\(dqn\(dq), yn(\(dqY\(dq), yn(True)]);
+say(L);
+my(a= yn(\(dqno\(dq));
+say([bool(a), uint(a)]);
+.EE
+.PP
+Output:
+.IP
+.EX
+[N,Y,Y]
+[False,0]
 .EE
 .SH Lists and records
 \f[B]Indexing.\f[R] Positions count from 0; a literal negative one
@@ -364,18 +410,18 @@ Output:
 .SH Strings and Unicode
 \f[B]The \f[CB]str.\f[B] family.\f[R] An index of a \f[CR]str\f[R] gives
 a character (\f[CR]\(dqh\('ello\(dq[1]\f[R] is \f[CR]\(dq\('e\(dq\f[R]);
-\f[CR]str.grapheme_r_w\f[R] splits it into its characters, each a
-\f[CR]str\f[R] of one: \f[CR]str.grapheme_r_w(\(dqe\(rsu{301}\(dq)\f[R]
-is \f[CR][\(dq\('e\(dq]\f[R], one character of two code points.
+\f[CR]grapheme\f[R] splits it into its characters, each a \f[CR]str\f[R]
+of one: \f[CR]grapheme(\(dqe\(rsu{301}\(dq)\f[R] is
+\f[CR][\(dq\('e\(dq]\f[R], one character of two code points.
 A function of the family is also called on the value, with
 \f[CR]._\f[R]: \f[CR]\(dqhello\(dq._substr(\-3)\f[R] is
 \f[CR]str.substr(\(dqhello\(dq, \-3)\f[R].
 .IP
 .EX
-[rud1] str.grapheme_r_w(\(dqh\('ello\(dq)  \(rs\(rs> [\(dqh\(dq,\(dq\('e\(dq,\(dql\(dq,\(dql\(dq,\(dqo\(dq]
+[rud1] grapheme(\(dqh\('ello\(dq)  \(rs\(rs> [\(dqh\(dq,\(dq\('e\(dq,\(dql\(dq,\(dql\(dq,\(dqo\(dq]
 [rud1] [str.substr(\(dqhello\(dq, 1, 3), \(dqhello\(dq._substr(\-3)]  \(rs\(rs> [\(dqell\(dq,\(dqllo\(dq]
 [rud1] [str.split(\(dqa,,b\(dq, \(dq,\(dq), str.split(\(dqh\('e\('e\(dq, \(dq\(dq)]  \(rs\(rs> [[\(dqa\(dq,\(dq\(dq,\(dqb\(dq],[\(dqh\(dq,\(dq\('e\(dq,\(dq\('e\(dq]]
-[rud1] my(c= str.grapheme_r_w(\(dqhello\(dq)); str.join(c[#c \- 1 .. 0; \-1])  \(rs\(rs> \(dqolleh\(dq
+[rud1] my(c= grapheme(\(dqhello\(dq)); str.join(c[#c \- 1 .. 0; \-1])  \(rs\(rs> \(dqolleh\(dq
 [rud1] str.join([str.to_titlecase_first(w) | w <\- str.split(\(dqa red fox\(dq, \(dq \(dq)], \(dq \(dq)  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] [_1._to_titlecase_first() | \(dqa red fox\(dq._splitw()]._join(\(dq \(dq)  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] [._to_titlecase_first() | \(dqa red fox\(dq._splitw()]._join(\(dq \(dq)  \(rs\(rs> \(dqA Red Fox\(dq
@@ -397,8 +443,8 @@ A function of the family is also called on the value, with
 \f[B]Code points.\f[R]
 .IP
 .EX
-[rud1] str.codepoint_r_w(\(dqh\('e\(dq)  \(rs\(rs> [\(rsx{68},\(rsx{e9}]
-[rud1] str.codepoint_r_w([c + 1 | c <\- str.codepoint_r_w(\(dqHAL\(dq)])  \(rs\(rs> \(dqIBM\(dq
+[rud1] codepoint(\(dqh\('e\(dq)  \(rs\(rs> [\(rsx{68},\(rsx{e9}]
+[rud1] str([c + 1 | c <\- codepoint(\(dqHAL\(dq)])  \(rs\(rs> \(dqIBM\(dq
 [rud1] [\(dq\(rsu{e9}\(dq == \(dq\('e\(dq, #\(dqe\(rsu{301}\(dq, \(dqa\(rstb\(dq]  \(rs\(rs> [True,1,\(dqa\(rsx{09}b\(dq]
 .EE
 .PP
@@ -526,7 +572,7 @@ my.mut(n= 0, total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint.str_r_w(w) | w <\- str.splitw(_1)])
+  total+= sum([sint(w) | w <\- str.splitw(_1)])
 );
 say(n, \(dq lines, total \(dq, total);
 .EE
@@ -1040,7 +1086,7 @@ A search found no way with four swaps.
 .IP
 .EX
 ? my
-  ( c= \(dqpiet mondrian \(dq._grapheme_r_w()
+  ( c= \(dqpiet mondrian \(dq._grapheme()
     ._swap([0..0], [1..1])
     ._swap([1..12], [13..13])
     ._swap([3..3], [4..9])
@@ -1080,7 +1126,7 @@ my
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
-my(count(n)= if(\(dq\(dq == str(n), 1, uint.str_r_w(str(n))));
+my(count(n)= if(\(dq\(dq == str(n), 1, uint(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
@@ -1379,7 +1425,7 @@ Output:
 .EX
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
-my(reverse(s)= fold((r, c) \-> c \(ti r, \(dq\(dq, str.grapheme_r_w(s)));
+my(reverse(s)= fold((r, c) \-> c \(ti r, \(dq\(dq, grapheme(s)));
 say(reverse(\(dqasdf\(dq));
 say(reverse(\(dqm\(/o\(/ose\(dq));
 .EE
@@ -1396,7 +1442,7 @@ Its standard input is \f[CR]rosetta/in/A+B.in\f[R].
 .EX
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int.str_r_w(w) | w <\- str.splitw(s)]);
+my(numbers(s)= [int(w) | w <\- str.splitw(s)]);
 say(numbers(line()).sum());
 .EE
 .PP

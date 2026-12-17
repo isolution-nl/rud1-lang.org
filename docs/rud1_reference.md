@@ -23,15 +23,15 @@ Every function of the library with a doc comment and every operator, method and 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
-- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.byte_r_w`](#sint.byte_r_w), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`uint.unicode_r_w`](#uint.unicode_r_w), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.byte_r_w`](#str.byte_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
 
@@ -524,6 +524,31 @@ a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ sta
 > True
 ```
 
+<a id="NF1C"></a>
+### `NF1C(s)` (text)
+
+s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
+
+<a id="NFC"></a>
+### `NFC(s)` (text)
+
+s in Unicode normalization form C, composed
+
+<a id="NFD"></a>
+### `NFD(s)` (text)
+
+s in Unicode normalization form D, decomposed
+
+<a id="NFKC"></a>
+### `NFKC(s)` (text)
+
+s in Unicode normalization form KC, compatibility composed
+
+<a id="NFKD"></a>
+### `NFKD(s)` (text)
+
+s in Unicode normalization form KD, compatibility decomposed
+
 <a id="Pi"></a>
 ### `Pi` (numbers)
 
@@ -675,10 +700,10 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 - use("csv") → .\_use("csv")
 - embed("data.txt") → .\_embed("data.txt")
 - embed.dir("data") → .\_embed.dir("data")
-- str(x) → .\_types.str(x) -- the cast; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
-- str.to\_uppercase(s) → .\_types.str.to\_uppercase(s) -- a type's name space, as uint.str\_r\_w(s), sint.byte\_r\_w(L)
+- str(x) → .\_types.str(x) -- the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
+- str.to\_uppercase(s) → .\_types.str.to\_uppercase(s) -- a type's name space, as str.splitw(s), uint.sum(L)
 - s128() → .\_types.s128() -- the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)
-- decimal(x, d) → .\_decimal(x, d) -- as decimal.str\_r\_w(s, d)
+- decimal(x, d) → .\_decimal(x, d) -- decimal(s, d) reads a str (AQP)
 - contfrac(x) → .\_contfrac(x) -- as contfrac.nearest(x)
 
 <a id="bare_001"></a>
@@ -831,6 +856,15 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - Mod(a, n) → .\_Mod(a, n)
 - lift(m) → .\_lift(m)
 - centerlift(m) → .\_centerlift(m)
+- num(s) → .\_num(s) -- the views named by their target type (AQP, batch 86): the number a str writes, a number as it is
+- real(x) → .\_real(x) -- a number with a real value, as it is
+- grapheme(s) → .\_grapheme(s) -- the characters of a str, a list of str
+- unicode(c) → .\_unicode(c) -- what Unicode says of a code point; the code point of a name
+- NFC(s) → .\_NFC(s) -- s in a Unicode normalization form, as NFD, NFKC, NFKD, NF1C
+- NFD(s) → .\_NFD(s)
+- NFKC(s) → .\_NFKC(s)
+- NFKD(s) → .\_NFKD(s)
+- NF1C(s) → .\_NF1C(s)
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
 - mark(x) → .\_mark(x) -- the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's
 - mark\_once(x) → .\_mark\_once(x)
@@ -1042,17 +1076,12 @@ Calls: [`binxor`](#binxor)
 <a id="bool"></a>
 ### `bool(x)` (types)
 
-x as a bool: bool() the type, bool(1) True; the name space of bool.str\_r\_w
-
-<a id="bool.str_r_w"></a>
-### `bool.str_r_w(x)` (types)
-
-both ways by the type of x: the bool the str x writes, "True" or "False"; the str of the bool x
+x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("False") is False (AQP)
 
 <a id="bytes"></a>
-### `bytes(x)` (types)
+### `bytes(x[, form])` (types)
 
-x as a bytes value: of a str its UTF-8, of a list its numbers from 0 to 255; bytes() the type
+the UTF-8 bytes of the str x (of its form), \#bytes("é") is 2; of a list its numbers from -128 to 255; bytes() the type; str(b) the str of the bytes b, well-formed UTF-8
 
 <a id="call"></a>
 ### `call(f, L)` (lists)
@@ -1069,7 +1098,7 @@ f with the elements of L as its arguments, f(@L)
 
 currencies of ISO 4217, each a type of decimals of its own (AGM; the user, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
 
-A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR.str\_r\_w("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR.str\_r\_w("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS.str\_r\_w("0.125") + ccy\_XTS(1))   \> "1.125"
+A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS("0.125") + ccy\_XTS(1))   \> "1.125"
 
 <a id="ccy.codes"></a>
 ### `ccy.codes()` (ccy)
@@ -1116,6 +1145,11 @@ the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of
 ? cmp("b", "a")
 > 1
 ```
+
+<a id="codepoint"></a>
+### `codepoint(x[, form])` (text)
+
+the code points of the str x in order (of its form, "NFC", "NFD", "NFKC" or "NFKD"), a list of codepoint, \# of it their number; str(L) the str of the code points L, str(\[65\]) is "A"
 
 <a id="col"></a>
 ### `col(v)` (lists)
@@ -1166,7 +1200,7 @@ the columns that the str cols names in the header h, as indexes from 0 in the or
 > [2,0,1,1]
 ```
 
-Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str), [`uint`](#uint)
 
 <a id="csv.field"></a>
 ### `csv.field(f, sep)` (csv)
@@ -1178,7 +1212,7 @@ the field f (a str) as a CSV or TSV line writes it with the separator sep: in qu
 > ["a","\"a,b\"","\"say \"\"hi\"\"\""]
 ```
 
-Calls: [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`if`](#if), [`or`](#or)
+Calls: [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
 
 <a id="csv.line"></a>
 ### `csv.line(fs, sep)` (csv)
@@ -1202,7 +1236,7 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 > [[-1.25],[7],[],[]]
 ```
 
-Calls: [`and`](#and), [`if`](#if), [`or`](#or)
+Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
 
 <a id="csv.records"></a>
 ### `csv.records(s, sep)` (csv)
@@ -1226,7 +1260,7 @@ the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list
 > [["a","b,c"],["say \"hi\"","2"]]
 ```
 
-Calls: [`and`](#and), [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
+Calls: [`and`](#and), [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
 
 <a id="csv.table"></a>
 ### `csv.table(s, sep)` (csv)
@@ -1238,7 +1272,7 @@ the rows of the CSV or TSV text s, as rows gives them, its first the header: ref
 > [["name","n"],["ab","1"]]
 ```
 
-Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="currency"></a>
 ### `currency(amount, decimals)` (data)
@@ -1255,7 +1289,7 @@ the [`currency`](#currency) value of the text s, with that many decimals
 > [amount:1250,decimals:2]
 ```
 
-Calls: [`currency`](#currency)
+Calls: [`currency`](#currency), [`decimal`](#decimal)
 
 <a id="currency_text"></a>
 ### `currency_text(c)` (data)
@@ -1277,12 +1311,7 @@ writes the line of the level dbg to standard error in a debug build only; its va
 <a id="decimal"></a>
 ### `decimal(x, @n)` (types)
 
-x as a decimal, exact: decimal(1/4) is 0.25; decimal(1/3, 2) is an error (no exact decimal)
-
-<a id="decimal.str_r_w"></a>
-### `decimal.str_r_w(x, @d)` (types)
-
-both ways by the type of x: the decimal the str x writes, exact, decimal.str\_r\_w("0.25"); the str of x as a decimal, decimal.str\_r\_w(1/4) is "0.25"
+x as a decimal, exact: decimal(1/4) is 0.25, decimal("0.25") the str read; decimal(1/3, 2) is an error (no exact decimal)
 
 <a id="defer"></a>
 ### `defer(e)` (control)
@@ -1604,6 +1633,11 @@ the greatest common divisor of whole numbers, of two or of a list's elements, ne
 
 Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 
+<a id="grapheme"></a>
+### `grapheme(s)` (text)
+
+the characters (grapheme clusters) of the str s, a list of str; str.join(L) the str of them; str.split(s) the same
+
 <a id="guard"></a>
 ### `guard(e, h)` (control)
 
@@ -1668,11 +1702,6 @@ the product of the list L cast to int, prod(sint(L), @f) (spec §7a.1: T.f(x) is
 ### `int.sort(L, @f[...1])` (lists)
 
 the list L cast to int, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="int.str_r_w"></a>
-### `int.str_r_w(x)` (types)
-
-an alias of sint.str\_r\_w (spec §7a): both ways by the type of x: the whole number with a sign the str x writes, sint.str\_r\_w("-12") is -12; the str of the whole number x
 
 <a id="int.sum"></a>
 ### `int.sum(L, @f[...1])` (lists)
@@ -1749,10 +1778,10 @@ whether the optional parameter p was left out of the call
 
 conditions that take any value (the user: "We can suply some cast\_ or lax\_ modules.")
 
-With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU).
+With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
 
 ```
-? use("lax_bool"); my(L= [0]); if(L, "y", "n")
+? use("lax_bool"); my(f(L)= if(L, "y", "n")); f([0])
 > "y"
 ```
 
@@ -1948,11 +1977,6 @@ the product of the list L cast to nat, prod(uint(L), @f) (spec §7a.1: T.f(x) is
 
 the list L cast to nat, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="nat.str_r_w"></a>
-### `nat.str_r_w(x)` (types)
-
-an alias of uint.str\_r\_w (spec §7a): both ways by the type of x: the whole number from 0 the str x writes, uint.str\_r\_w("12") is 12; the str of the whole number x, uint.str\_r\_w(12) is "12"
-
 <a id="nat.sum"></a>
 ### `nat.sum(L, @f[...1])` (lists)
 
@@ -2004,14 +2028,9 @@ the time in UTC, a str, 2026-12-12T18:52:57Z
 the state undef, no value
 
 <a id="num"></a>
-### `num` (types)
+### `num(x)` (types)
 
-the name space of the numbers of any kind: num.str\_r\_w(x)
-
-<a id="num.str_r_w"></a>
-### `num.str_r_w(x)` (types)
-
-both ways by the type of x: the number the str x writes, of the kind it writes, num.str\_r\_w("1/3") a rational, num.str\_r\_w("7") a whole number; the str of the number x
+the number the str x writes, of the kind it writes, num("1/3") a rational, num("7") a whole number; of a number x itself, checked; num.NAME the name space of the numbers of any kind
 
 <a id="once"></a>
 ### `once` (control)
@@ -2045,7 +2064,7 @@ the options in args by spec, a record of options by their long names, each \[sho
 > [l:True,w:True,args:["a","b"]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or), [`while`](#while)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opts_prog`](#__CORE__.opts_prog), [`__CORE__.opts_spec`](#__CORE__.opts_spec), [`__CORE__.opts_usage_line`](#__CORE__.opts_usage_line), [`__CORE__.opts_value`](#__CORE__.opts_value), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`while`](#while)
 
 <a id="opts.usage"></a>
 ### `opts.usage(spec, @operands[...1])` (program)
@@ -2205,11 +2224,6 @@ the product of the list L cast to rat, prod(srat(L), @f) (spec §7a.1: T.f(x) is
 
 the list L cast to rat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="rat.str_r_w"></a>
-### `rat.str_r_w(x)` (types)
-
-an alias of srat.str\_r\_w (spec §7a): both ways by the type of x: the rational with a sign the str x writes, exact, srat.str\_r\_w("-1/2") is -0.5; the str of the rational x
-
 <a id="rat.sum"></a>
 ### `rat.sum(L, @f[...1])` (lists)
 
@@ -2219,6 +2233,11 @@ the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(
 ### `read()` (io)
 
 the rest of standard input, stdin.\_read()
+
+<a id="real"></a>
+### `real(x)` (types)
+
+the number x, checked to have a real value
 
 <a id="regex"></a>
 ### `regex(s)` (text)
@@ -2250,7 +2269,7 @@ the elements of the list L last first, or the characters of the str L
 > [[3,2,1],"cba",[]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`names`](#names)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -2432,12 +2451,7 @@ the name of the signal that cancelled the run ("TERM", "INT", "HUP"), undef befo
 <a id="sint"></a>
 ### `sint(x)` (types)
 
-x as a whole number with a sign; sint() the type; int its alias
-
-<a id="sint.byte_r_w"></a>
-### `sint.byte_r_w(L)` (lists)
-
-both ways by the type of L (AOG, batch 71): a list of numbers from -128 to 127 as a bytes value; a bytes value as its bytes read as sint, a list of numbers from -128 to 127 (spec §7a.1, VR)
+x as a whole number with a sign, sint("-12") -12 (the str read), of bytes the signed bytes; sint() the type; int its alias
 
 <a id="sint.max"></a>
 ### `sint.max(@v[1...])` (lists)
@@ -2458,11 +2472,6 @@ the product of the list L cast to sint, prod(sint(L), @f) (spec §7a.1: T.f(x) i
 ### `sint.sort(L, @f[...1])` (lists)
 
 the list L cast to sint, sorted as sort sorts, sort(sint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="sint.str_r_w"></a>
-### `sint.str_r_w(x)` (types)
-
-both ways by the type of x: the whole number with a sign the str x writes, sint.str\_r\_w("-12") is -12; the str of the whole number x
 
 <a id="sint.sum"></a>
 ### `sint.sum(L, @f[...1])` (lists)
@@ -2518,7 +2527,7 @@ the whole k-th root of x, the greatest whole number whose k-th power is not abov
 <a id="srat"></a>
 ### `srat(x)` (types)
 
-x as a rational with a sign, exact; srat() the type
+x as a rational with a sign, exact, srat("-1/2") -0.5 (the str read); srat() the type
 
 <a id="srat.max"></a>
 ### `srat.max(@v[1...])` (lists)
@@ -2539,11 +2548,6 @@ the product of the list L cast to srat, prod(srat(L), @f) (spec §7a.1: T.f(x) i
 ### `srat.sort(L, @f[...1])` (lists)
 
 the list L cast to srat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="srat.str_r_w"></a>
-### `srat.str_r_w(x)` (types)
-
-both ways by the type of x: the rational with a sign the str x writes, exact, srat.str\_r\_w("-1/2") is -0.5; the str of the rational x
 
 <a id="srat.sum"></a>
 ### `srat.sum(L, @f[...1])` (lists)
@@ -2570,31 +2574,6 @@ the handle of standard output: stdout.\_say(…), stdout.\_flush()
 
 the text of x, as say writes it: str(12) is "12"; str() the type; the name space of the text functions, str.NAME(s)
 
-<a id="str.NF1C_r_w"></a>
-### `str.NF1C_r_w(s)` (text)
-
-s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
-
-<a id="str.NFC_r_w"></a>
-### `str.NFC_r_w(s)` (text)
-
-s in Unicode normalization form C, composed
-
-<a id="str.NFD_r_w"></a>
-### `str.NFD_r_w(s)` (text)
-
-s in Unicode normalization form D, decomposed
-
-<a id="str.NFKC_r_w"></a>
-### `str.NFKC_r_w(s)` (text)
-
-s in Unicode normalization form KC, compatibility composed
-
-<a id="str.NFKD_r_w"></a>
-### `str.NFKD_r_w(s)` (text)
-
-s in Unicode normalization form KD, compatibility decomposed
-
 <a id="str._print"></a>
 ### `str._print(@v)` (io)
 
@@ -2605,11 +2584,6 @@ the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, wha
 
 the memory handle's say (ZE): the texts of v joined and a newline, what say writes
 
-<a id="str.byte_r_w"></a>
-### `str.byte_r_w(x[, form])` (text)
-
-both ways by the type of x: the UTF-8 bytes of the str x (of its form), \#str.byte\_r\_w("é") is 2; the str of the bytes x, well-formed UTF-8
-
 <a id="str.chomp"></a>
 ### `str.chomp(s)` (text)
 
@@ -2619,11 +2593,6 @@ s without the line end it ends in, if any: an LF, or a CR LF, which is one graph
 ? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
 > ["one","two","three","\x{0a}"]
 ```
-
-<a id="str.codepoint_r_w"></a>
-### `str.codepoint_r_w(x[, form])` (text)
-
-both ways by the type of x: the code points of the str x in order (of its form, "NFC", "NFD", "NFKC" or "NFKD"), a list of codepoint, \# of it their number; the str of the code points x, str.codepoint\_r\_w(\[65\]) is "A"
 
 <a id="str.contains"></a>
 ### `str.contains(s, t)` (text)
@@ -2649,11 +2618,6 @@ a and b the same but for case
 ### `str.fc` (text)
 
 after use("\_perlish"): an alias of str.to\_casefold (spec §7a)
-
-<a id="str.grapheme_r_w"></a>
-### `str.grapheme_r_w(x)` (text)
-
-both ways by the type of x: the characters (grapheme clusters) of the str x, a list of str; the str of the list x of str joined; str.split(s) the same on a str
 
 <a id="str.index"></a>
 ### `str.index(s, t)` (text)
@@ -2708,7 +2672,7 @@ after use("\_perlish"): an alias of str.to\_lowercase\_first (spec §7a)
 <a id="str.split"></a>
 ### `str.split(…)` (text)
 
-an alias (spec §7a), by the number of arguments: with 1 argument str.grapheme\_r\_w, with 2 arguments str.to\_substrings
+an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with 2 arguments str.to\_substrings
 
 <a id="str.splitw"></a>
 ### `str.splitw(s)` (text)
@@ -2938,7 +2902,7 @@ the native type of whole numbers from 0 to 255 (queue 177): u8(300) is an error
 <a id="uint"></a>
 ### `uint(x)` (types)
 
-x as a whole number from 0: uint(-1) an error; uint() the type; nat its alias
+x as a whole number from 0: uint(-1) an error, uint("12") 12 (the str read); uint() the type; nat its alias
 
 <a id="uint.max"></a>
 ### `uint.max(@v[1...])` (lists)
@@ -2960,25 +2924,10 @@ the product of the list L cast to uint, prod(uint(L), @f) (spec §7a.1: T.f(x) i
 
 the list L cast to uint, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-<a id="uint.str_r_w"></a>
-### `uint.str_r_w(x)` (types)
-
-both ways by the type of x: the whole number from 0 the str x writes, uint.str\_r\_w("12") is 12; the str of the whole number x, uint.str\_r\_w(12) is "12"
-
 <a id="uint.sum"></a>
 ### `uint.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="uint.unicode_r_w"></a>
-### `uint.unicode_r_w(x)` (lists)
-
-what Unicode says of the code point c (AOF addition 2, batch 71), from UnicodeData.txt: a record \[name:, category:, decomposition:, tag:\], the name ("" for a control, a private use, a surrogate or an unassigned code point; an ideograph and a Hangul syllable by the rules NR1 and NR2), the General\_Category by its short name (Lu, Ll … Cn), the decomposition one level deep, a list of codepoints, and its tag (none, canonical, compat, font, noBreak, initial, medial, final, isolated, circle, super, sub, vertical, wide, narrow, small, square, fraction); the other way, of a name (or of such a record) the code point it names
-
-```
-? uint.unicode_r_w(\x{FB01})
-> [name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]
-```
 
 <a id="uint1"></a>
 ### `uint1` (types)
@@ -3050,6 +2999,11 @@ the aspect of bytes as bytes' values 0 to 255: uint8(b"ab")
 
 the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the low group first
 
+<a id="unicode"></a>
+### `unicode(x)` (text)
+
+the record of the code point x (its name:, …); of a str, the code point named so
+
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
@@ -3063,7 +3017,7 @@ the state unset, of a name not assigned yet: is\_assigned tells it
 <a id="urat"></a>
 ### `urat(x)` (types)
 
-x as a rational from 0, exact; urat() the type
+x as a rational from 0, exact, urat("0.5") 1/2 (the str read); urat() the type
 
 <a id="urat.max"></a>
 ### `urat.max(@v[1...])` (lists)
@@ -3084,11 +3038,6 @@ the product of the list L cast to urat, prod(urat(L), @f) (spec §7a.1: T.f(x) i
 ### `urat.sort(L, @f[...1])` (lists)
 
 the list L cast to urat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
-
-<a id="urat.str_r_w"></a>
-### `urat.str_r_w(x)` (types)
-
-both ways by the type of x: the rational from 0 the str x writes, exact, urat.str\_r\_w("1/2"), urat.str\_r\_w("0.5"); the str of the rational x
 
 <a id="urat.sum"></a>
 ### `urat.sum(L, @f[...1])` (lists)
@@ -3693,14 +3642,14 @@ Calls: [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64)
 
 an operand's name of opts's spec as \[name, kind\]: 0 one (NAME), 1 one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue 166)
 
-Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
+Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.opts_option"></a>
 ### `__CORE__.opts_option(op, n, o)` (__CORE__)
 
 the option n of opts's spec, its record o checked: \[name, short or "", type, not required, default\]
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
 
 <a id="__CORE__.opts_prog"></a>
 ### `__CORE__.opts_prog()` (__CORE__)
@@ -3740,7 +3689,7 @@ Calls: [`__CORE__.opts_word`](#__CORE__.opts_word), [`if`](#if)
 
 the text v of the option o read by its type: \[\[value\]\], or \[\[\], what is wrong\]
 
-Calls: [`__CORE__.opts_native`](#__CORE__.opts_native), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.opts_native`](#__CORE__.opts_native), [`__CORE__.opts_word`](#__CORE__.opts_word), [`and`](#and), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`sint`](#sint), [`uint`](#uint)
 
 <a id="__CORE__.opts_word"></a>
 ### `__CORE__.opts_word(o)` (__CORE__)
@@ -3797,7 +3746,7 @@ Calls: [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.sha256`](#__COR
 
 a range a .. c (spec §5): 1 of characters (both ends a str of one code point), 0 not, 2 a str end that is neither
 
-Calls: [`and`](#and), [`if`](#if), [`or`](#or)
+Calls: [`and`](#and), [`codepoint`](#codepoint), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.range_ends"></a>
 ### `__CORE__.range_ends(op, r)` (__CORE__)
@@ -3811,7 +3760,7 @@ Calls: [`error`](#error), [`for`](#for), [`if`](#if), [`or`](#or)
 
 the characters of a range of code points, the surrogates left out (spec §5)
 
-Calls: [`or`](#or)
+Calls: [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.rat_max"></a>
 ### `__CORE__.rat_max(@v[1...])` (__CORE__)
@@ -3937,12 +3886,24 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
 hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32 bytes, the runtime's own (the module hash, use("hash"))
 
-<a id="__CORE__.sint_byte_r_w"></a>
-### `__CORE__.sint_byte_r_w(L)` (__CORE__)
+<a id="__CORE__.show_in"></a>
+### `__CORE__.show_in(x, f)` (__CORE__)
 
-sint.byte\_r\_w: both ways by the type of L (AOG, batch 71): a list of numbers from -128 to 127 as a bytes value; a bytes value as its bytes read as sint, a list of numbers from -128 to 127 (spec §7a.1, VR)
+an element no user\_str takes: a list by its elements, else its shown form
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`bytes`](#bytes), [`error`](#error), [`if`](#if), [`or`](#or), [`sint`](#sint)
+Calls: [`__CORE__.show_list`](#__CORE__.show_list), [`if`](#if)
+
+<a id="__CORE__.show_list"></a>
+### `__CORE__.show_list(L, f)` (__CORE__)
+
+AQP addition 2 (batch 86): a list as say shows it, each element by f (a user\_str where one takes it, else the language's form)
+
+<a id="__CORE__.show_top"></a>
+### `__CORE__.show_top(x, f)` (__CORE__)
+
+what say shows of x under a user\_str no case of which takes x: a list by its elements, else x
+
+Calls: [`__CORE__.show_list`](#__CORE__.show_list), [`if`](#if)
 
 <a id="__CORE__.sint_max"></a>
 ### `__CORE__.sint_max(@v[1...])` (__CORE__)
@@ -4182,14 +4143,14 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 > [["one","two","three"],["1","2"]]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space), [`for`](#for), [`if`](#if)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if)
 
 <a id="__CORE__.str_substr"></a>
 ### `__CORE__.str_substr(s, i, @n[...1])` (__CORE__)
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`nat`](#nat), [`str`](#str)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`str`](#str)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)
@@ -4341,13 +4302,13 @@ uint.sum: the sum of the list L cast to uint, sum(uint(L), @f) (spec §7a.1: T.f
 
 Calls: [`sum`](#sum), [`uint`](#uint)
 
-<a id="__CORE__.uint_unicode_r_w"></a>
-### `__CORE__.uint_unicode_r_w(x)` (__CORE__)
+<a id="__CORE__.unicode_of"></a>
+### `__CORE__.unicode_of(x)` (__CORE__)
 
-uint.unicode\_r\_w(c): what Unicode says of the code point c (AOF addition 2, batch 71), from UnicodeData.txt: a record \[name:, category:, decomposition:, tag:\], the name ("" for a control, a private use, a surrogate or an unassigned code point; an ideograph and a Hangul syllable by the rules NR1 and NR2), the General\_Category by its short name (Lu, Ll … Cn), the decomposition one level deep, a list of codepoints, and its tag (none, canonical, compat, font, noBreak, initial, medial, final, isolated, circle, super, sub, vertical, wide, narrow, small, square, fraction); the other way, of a name (or of such a record) the code point it names
+unicode(c): what Unicode says of the code point c (AOF addition 2, batch 71), from UnicodeData.txt: a record \[name:, category:, decomposition:, tag:\], the name ("" for a control, a private use, a surrogate or an unassigned code point; an ideograph and a Hangul syllable by the rules NR1 and NR2), the General\_Category by its short name (Lu, Ll … Cn), the decomposition one level deep, a list of codepoints, and its tag (none, canonical, compat, font, noBreak, initial, medial, final, isolated, circle, super, sub, vertical, wide, narrow, small, square, fraction); the other way, of a name (or of such a record) the code point it names
 
 ```
-? uint.unicode_r_w(\x{FB01})
+? unicode(\x{FB01})
 > [name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]
 ```
 
@@ -4414,7 +4375,7 @@ Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_de
 
 whether every code point of the character ch is White\_Space (Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
 
-Calls: [`and`](#and), [`or`](#or)
+Calls: [`and`](#and), [`codepoint`](#codepoint), [`or`](#or)
 
 <a id="__REPL__"></a>
 ### `__REPL__` (__REPL__)
@@ -4464,7 +4425,7 @@ Calls: [`and`](#and), [`or`](#or), [`while`](#while)
 
 the separator sep checked for the function op: one character, not ", CR or LF
 
-Calls: [`error`](#error), [`if`](#if), [`or`](#or)
+Calls: [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
 
 <a id="format.fmt_conv"></a>
 ### `format.fmt_conv(cv)` (format)
@@ -4603,6 +4564,8 @@ whether the number x is rational, by the text the writer gives it (digits, a
 
 sign, a point, a fraction, a power); a real that is none (sqrt(2)) has a name in it
 
+Calls: [`grapheme`](#grapheme)
+
 <a id="format.fmt_repeating"></a>
 ### `format.fmt_repeating(x)` (format)
 
@@ -4638,7 +4601,7 @@ Calls: [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_
 
 %T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy\_EUR), with a width and - as %s; no precision, no other flag
 
-Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="format.fmt_unindex"></a>
 ### `format.fmt_unindex(s, v)` (format)
@@ -4659,7 +4622,7 @@ Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#fo
 
 %vd and its kin: the ordinals of the characters, joined by "."
 
-Calls: [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
+Calls: [`codepoint`](#codepoint), [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
 
 <a id="fs.tree.tree_below"></a>
 ### `fs.tree.tree_below(d)` (fs.tree)
@@ -4673,7 +4636,7 @@ Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_
 
 the path of x in the folder d; "" is the folder the process works in
 
-Calls: [`if`](#if)
+Calls: [`grapheme`](#grapheme), [`if`](#if)
 
 <a id="fs.tree.tree_kind"></a>
 ### `fs.tree.tree_kind(p)` (fs.tree)
@@ -4687,7 +4650,7 @@ the regex of one part of a pattern, a name of a folder: \* any characters, ?
 
 one, \[…\] one of a set (\[!…\] one not in it), the rest as written
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`if`](#if), [`regex`](#regex)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`regex`](#regex)
 
 <a id="fs.tree.tree_runs"></a>
 ### `fs.tree.tree_runs(p)` (fs.tree)
@@ -4709,3 +4672,5 @@ Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_
 ### `hash.hash_hex2(n)` (hash)
 
 the byte n (0 to 255) as two lower-case hex digits
+
+Calls: [`grapheme`](#grapheme)

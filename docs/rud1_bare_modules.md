@@ -23,10 +23,10 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 | `use("csv")` | `._use("csv")` |
 | `embed("data.txt")` | `._embed("data.txt")` |
 | `embed.dir("data")` | `._embed.dir("data")` |
-| `str(x)` | `._types.str(x)` (the cast; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
-| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as uint.str_r_w(s), sint.byte_r_w(L)) |
+| `str(x)` | `._types.str(x)` (the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
+| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as str.splitw(s), uint.sum(L)) |
 | `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)) |
-| `decimal(x, d)` | `._decimal(x, d)` (as decimal.str_r_w(s, d)) |
+| `decimal(x, d)` | `._decimal(x, d)` (decimal(s, d) reads a str (AQP)) |
 | `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
@@ -176,6 +176,15 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `Mod(a, n)` | `._Mod(a, n)` |
 | `lift(m)` | `._lift(m)` |
 | `centerlift(m)` | `._centerlift(m)` |
+| `num(s)` | `._num(s)` (the views named by their target type (AQP, batch 86): the number a str writes, a number as it is) |
+| `real(x)` | `._real(x)` (a number with a real value, as it is) |
+| `grapheme(s)` | `._grapheme(s)` (the characters of a str, a list of str) |
+| `unicode(c)` | `._unicode(c)` (what Unicode says of a code point; the code point of a name) |
+| `NFC(s)` | `._NFC(s)` (s in a Unicode normalization form, as NFD, NFKC, NFKD, NF1C) |
+| `NFD(s)` | `._NFD(s)` |
+| `NFKC(s)` | `._NFKC(s)` |
+| `NFKD(s)` | `._NFKD(s)` |
+| `NF1C(s)` | `._NF1C(s)` |
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
 | `mark(x)` | `._mark(x)` (the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
 | `mark_once(x)` | `._mark_once(x)` |

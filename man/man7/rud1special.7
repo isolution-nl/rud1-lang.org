@@ -445,7 +445,7 @@ T}@T{
 T}@T{
 T}@T{
 T}@T{
-no compatibility: \f[CR]str.NFKC_r_w(s)\f[R] first
+no compatibility: \f[CR]NFKC(s)\f[R] first
 T}
 T{
 \f[CR]2\f[R]
@@ -463,7 +463,7 @@ T}@T{
 T}@T{
 T}@T{
 T}@T{
-\f[CR]str.NF1C_r_w(s)\f[R] first (\f[CR]\(dq\('A\(dq\f[R]), which keeps
+\f[CR]NF1C(s)\f[R] first (\f[CR]\(dq\('A\(dq\f[R]), which keeps
 \f[CR]\(dq\(rsu{FF21}\(dq\f[R] and \f[CR]\(dq\(S2\(dq\f[R]
 T}
 .TE
@@ -840,8 +840,7 @@ as 177 (run).
 \f[CR]0177\f[R] is
 \f[CR]1:1 error malformed number \(aq0177\(aq: a 0 before a digit (an octal number is \(rso{177})\f[R],
 and \f[CR]0_177\f[R] is an error too, also in
-\f[CR]uint.str_r_w(\(dq0_177\(dq)\f[R] and a template\(aqs
-\f[CR]$uint\f[R].
+\f[CR]uint(\(dq0_177\(dq)\f[R] and a template\(aqs \f[CR]$uint\f[R].
 A number in a base is spelled as a byte\(aqs escape:
 \f[CR]\(rso{177}\f[R] is 127, so are \f[CR]\(rsx{7F}\f[R] and
 \f[CR]\(rsb{111_1111}\f[R]; one \f[CR]_\f[R] between two digits is
@@ -1243,13 +1242,13 @@ The quotient is \f[CR]//\f[R]: \f[CR][3,9,27] // 2\f[R].
 \f[B]A str that holds a number is no number.\f[R] An order is of
 comparable items, and an operator never converts (2026\-12\-09):
 \f[CR]my(s= \(dq8\(dq); s < 9\f[R] is the compile error
-\f[CR]\(aqs < 9\(aq: a str and a uint are not compared: an operator never converts; write the read, num.str_r_w(s) < 9\f[R],
+\f[CR]\(aqs < 9\(aq: a str and a uint are not compared: an operator never converts; write the read, num(s) < 9\f[R],
 and \f[CR]sort\f[R], \f[CR]min\f[R], \f[CR]max\f[R], \f[CR]cmp\f[R] and
 \f[CR]set\f[R] refuse a \f[CR]str\f[R] among numbers the same way.
-The read is written: \f[CR]my(s= \(dq8\(dq); num.str_r_w(s) < 9\f[R] is
+The read is written: \f[CR]my(s= \(dq8\(dq); num(s) < 9\f[R] is
 \f[CR]True\f[R].
 A line read from input ends in its line end, which is no part of a
-number: \f[CR]num.str_r_w(stdin._line()._chomp())\f[R].
+number: \f[CR]num(stdin._line()._chomp())\f[R].
 .IP "70." 4
 \f[B]A function reads no \f[CB]mut\f[B] around it.\f[R] It would hold
 the value the name has where the function is written, never a later one,

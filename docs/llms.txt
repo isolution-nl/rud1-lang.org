@@ -318,6 +318,24 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `lift(Mod(-1, 7))` is `6`
 - `centerlift(m)` (the core's `._centerlift(m)`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift; AHP)
   e.g. `centerlift(Mod(6, 7))` is `-1`
+- `num(s)` (the core's `._num(s)`): the number the str s writes, of the kind it writes; of a number, the number itself
+  e.g. `num("1/3") + num("7")` is `22/3`
+- `real(x)` (the core's `._real(x)`): a number with a real value, as it is; a str is no real (num(s) reads one)
+  e.g. `real(3/4)` is `0.75`
+- `grapheme(s)` (the core's `._grapheme(s)`): the characters (grapheme clusters) of the str s, a list of str; str.join(L) joins them back
+  e.g. `grapheme("née")` is `["n","é","e"]`
+- `unicode(c)` (the core's `._unicode(c)`): what Unicode says of the code point c, a record (name, category, decomposition); the code point of a name
+  e.g. `unicode(65).name` is `"LATIN CAPITAL LETTER A"`
+- `NFC(s)` (the core's `._NFC(s)`): s in Unicode normalization form C, composed
+  e.g. `NFC("e\u{301}") == "é"` is `True`
+- `NFD(s)` (the core's `._NFD(s)`): s in Unicode normalization form D, decomposed
+  e.g. `#codepoint(NFD("é"))` is `2`
+- `NFKC(s)` (the core's `._NFKC(s)`): s in Unicode normalization form KC, compatibility composed
+  e.g. `codepoint(NFKC("ﬁ"))` is `[\x{66},\x{69}]`
+- `NFKD(s)` (the core's `._NFKD(s)`): s in Unicode normalization form KD, compatibility decomposed
+  e.g. `NFKD("ﬁ")` is `"fi"`
+- `NF1C(s)` (the core's `._NF1C(s)`): s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
+  e.g. `#codepoint(NF1C("e\u{301}"))` is `1`
 - `round.half_to_even(x)` (the core's `._round.half_to_even(x)`): round's name space: a half to the even one
   e.g. `round.half_to_even(5/2)` is `2`
 - `mark(x)` (the core's `._mark(x)`): v itself, its mark written to -p.marks.fd when that is set
@@ -412,7 +430,7 @@ $ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.
 ```
 
 Sum a column (`csv.number` is the exact number of a field in a list, empty when the field is no
-number; `uint.str_r_w("12")` reads one whole number):
+number; `uint("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
@@ -458,11 +476,11 @@ message:
 ```sh
 $ rud1 -e 'exit(3);'; echo "status $?"
 status 3
-$ rud1 -e 'my(n= uint.str_r_w(._sys.args[0])); say(100 / n);' 0; echo "status $?"
-we exited <error("100 / 0: division by zero")> at 1:41
-  in say at 1:37
+$ rud1 -e 'my(n= uint(._sys.args[0])); say(100 / n);' 0; echo "status $?"
+we exited <error("100 / 0: division by zero")> at 1:33
+  in say at 1:29
 status 1
-$ rud1 -e 'say(guard(uint.str_r_w("x"), (!e) -> "not a number"));'
+$ rud1 -e 'say(guard(uint("x"), (!e) -> "not a number"));'
 not a number
 ```
 
@@ -479,31 +497,31 @@ $ rud1 -e 'my(x= 1); x+= 1; say(x);'
 1:11 error assignment to immutable 'x'
 ```
 
-Strings join with `~`, never `+`; a str and a number are not compared (an order is of comparable items), the read is written, `num.str_r_w(s)`:
+Strings join with `~`, never `+`; a str and a number are not compared (an order is of comparable items), the read is written, `num(s)`:
 
 ```sh
 $ rud1 -e 'say("n = " + 1);'
 1:5 error "n = " + 1: no '+' for a str and a uint, known when compiled [E0dc916]
 $ rud1 -e 'say(1 == "1");'
-1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num.str_r_w("1")
-$ rud1 -e 'say(1 == num.str_r_w("1"));'
+1:5 error '1 == "1"': a uint and a str are not compared: an operator never converts; write the read, 1 == num("1")
+$ rud1 -e 'say(1 == num("1"));'
 True
 ```
 
-A number from text is `num.str_r_w(s)`, `uint.str_r_w(s)` (or `sint.str_r_w`, `csv.number`); a cast takes no str (`int("12")` is a compile error naming `sint.str_r_w`), and the codes of the
-characters are `str.codepoint_r_w(s)`. One `X.Y_r_w` name goes both ways, the argument's type telling which: a str is read, any other value written (`uint.str_r_w(12)` is `"12"`, `str.codepoint_r_w([49, 50])` is `"12"`, `str.grapheme_r_w(s)` the clusters):
+A number from text is `num(s)`, `uint(s)`, `int(s)` (or `csv.number`): a view is named by the type it gives, `T(x)`, the type of x telling
+what it does: a str is read, any other value converted; `str(x)` the other way, and the codes of the characters are `codepoint(s)` (`str(12)` is `"12"`, `str([49, 50])` is `"12"`, `grapheme(s)` the clusters):
 
 ```sh
-$ rud1 -e 'say(str.codepoint_r_w("12")); say(uint.str_r_w("12") + 1); say(str.codepoint_r_w([104, 105]));'
+$ rud1 -e 'say(codepoint("12")); say(uint("12") + 1); say(str([104, 105]));'
 [\x{31},\x{32}]
 13
 hi
 ```
 
-What Unicode says of a code point is `uint.unicode_r_w(c)`, a record from UnicodeData.txt (name, category, decomposition one level deep, its tag); a name gives the code point back:
+What Unicode says of a code point is `unicode(c)`, a record from UnicodeData.txt (name, category, decomposition one level deep, its tag); a name gives the code point back:
 
 ```sh
-$ rud1 -e 'say([ uint.unicode_r_w(_1) | "ﬁ"._codepoint_r_w() ]); say(uint.unicode_r_w("GRINNING FACE"));'
+$ rud1 -e 'say([ unicode(_1) | "ﬁ"._codepoint() ]); say(unicode("GRINNING FACE"));'
 [[name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]]
 128512
 ```
@@ -568,9 +586,9 @@ $ rud1 -e 'for(x <- [1, 2], x * 2);'
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
-(`#str.byte_r_w(s)` its UTF-8 bytes):
+(`#bytes(s)` its UTF-8 bytes):
 
 ```sh
-$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", #str.byte_r_w("naïve"));'
+$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", #bytes("naïve"));'
 2.5 2 2 5 6
 ```
