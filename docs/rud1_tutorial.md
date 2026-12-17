@@ -177,7 +177,12 @@ my
   any
   ( 1
   , [ who("Ann")
-    , any(2, [who("Dee"), any(1, [who("Bob"), who("Cas")])])
+    , any
+      ( 2
+      , [ who("Dee")
+        , any(1, [who("Bob"), who("Cas")])
+        ]
+      )
     ]
   )
 , meets(r, here)=
@@ -211,7 +216,12 @@ my
   any
   ( 1
   , [ who("Ann")
-    , any(2, [who("Dee"), any(1, [who("Bob"), who("Cas")])])
+    , any
+      ( 2
+      , [ who("Dee")
+        , any(1, [who("Bob"), who("Cas")])
+        ]
+      )
     ]
   )
 , meets(r, here)=
@@ -239,7 +249,12 @@ my
   any
   ( 1
   , [ who("Ann")
-    , any(2, [who("Dee"), any(1, [who("Bob"), who("Cas")])])
+    , any
+      ( 2
+      , [ who("Dee")
+        , any(1, [who("Bob"), who("Cas")])
+        ]
+      )
     ]
   )
 , meets(r, here)=

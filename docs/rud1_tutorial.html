@@ -308,7 +308,12 @@ A rule is a record, built by two small functions, and judged by a third:</p>
   any
   ( 1
   , [ who(&quot;Ann&quot;)
-    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    , any
+      ( 2
+      , [ who(&quot;Dee&quot;)
+        , any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])
+        ]
+      )
     ]
   )
 , meets(r, here)=
@@ -336,7 +341,12 @@ for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));
   any
   ( 1
   , [ who(&quot;Ann&quot;)
-    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    , any
+      ( 2
+      , [ who(&quot;Dee&quot;)
+        , any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])
+        ]
+      )
     ]
   )
 , meets(r, here)=
@@ -361,7 +371,12 @@ for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));
   any
   ( 1
   , [ who(&quot;Ann&quot;)
-    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    , any
+      ( 2
+      , [ who(&quot;Dee&quot;)
+        , any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])
+        ]
+      )
     ]
   )
 , meets(r, here)=
