@@ -1154,6 +1154,8 @@ level, the place, the text; its value the last argument</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 </table></div>
+<p>Calls: <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="await"></a></p>
 <h3 id="awaitl-mode1-parallel"><code>await(L, @mode[...1])</code>
 (parallel)</h3>
@@ -1957,7 +1959,8 @@ href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
-href="#__CORE__.pure"><code>__CORE__.pure</code></a></p>
+href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="for"></a></p>
 <h3 id="forx---l-e-control"><code>for(x &lt;- L, e)</code>
 (control)</h3>
@@ -2108,11 +2111,9 @@ href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
 href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
 href="#fs.tree.tree_part_re"><code>fs.tree.tree_part_re</code></a>, <a
 href="#fs.tree.tree_shown"><code>fs.tree.tree_shown</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#match"><code>match</code></a>, <a
-href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>, <a
-href="#set"><code>set</code></a></p>
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>,
+<a href="#set"><code>set</code></a></p>
 <p><a id="fs.tree.remove"></a></p>
 <h3 id="fstreeremovep-fstree"><code>fs.tree.remove(p)</code>
 (fs.tree)</h3>
@@ -2373,12 +2374,15 @@ id="mark_once_ifc-key-v-program"><code>mark_once_if(c, "key", @v)</code>
 evaluated</p>
 <p><a id="match"></a></p>
 <h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
-<p>the leftmost match of the regex r in the str or bytes s: [whole, …],
+<p>whether the regex r matches in the str or bytes s, a normal answer,
+no state (AQK): without groups True or False, so match(re"a$", s)
+&amp;&amp; … is a guard; with groups the leftmost match, [whole, …],
 element 0 the whole match, then each group in order, a named one
 (<code>(?P&lt;name&gt;…)</code>) by its name, False for a group that
-took no part; undef when there is none</p>
+took no part, and [] when there is none</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,&quot;12&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(re&quot;a$&quot;, &quot;ba&quot;), match(re&quot;a$&quot;, &quot;ab&quot;), match(re&quot;(a)$&quot;, &quot;ab&quot;)]</code></td><td class="r"><code>[True,False,[]]</code></td></tr>
 </table></div>
 <p><a id="matchall"></a></p>
 <h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
@@ -2586,6 +2590,8 @@ place, text), then ends the run, status 70, the defers running</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); parselect((x) -&gt; x &gt; 1, L)</code></td><td class="r"><code>[2,3]</code></td></tr>
 </table></div>
+<p>Calls: <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="parsum"></a></p>
 <h3 id="parsuml-f1-parallel"><code>parsum(L, @f[...1])</code>
 (parallel)</h3>
@@ -2659,33 +2665,33 @@ by its ends (range_ends: [a, b]), never walked</p>
 </table></div>
 <p><a id="rat"></a></p>
 <h3 id="ratx-types"><code>rat(x)</code> (types)</h3>
-<p>an alias of urat (spec §7a): rat(x) is urat(x)</p>
+<p>an alias of srat (spec §7a): rat(x) is srat(x)</p>
 <p><a id="rat.max"></a></p>
 <h3 id="ratmaxv1-lists"><code>rat.max(@v[1...])</code> (lists)</h3>
-<p>the greatest of v (or of the one list v) cast to rat, max(urat(if(1
+<p>the greatest of v (or of the one list v) cast to rat, max(srat(if(1
 == #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p><a id="rat.min"></a></p>
 <h3 id="ratminv1-lists"><code>rat.min(@v[1...])</code> (lists)</h3>
-<p>the least of v (or of the one list v) cast to rat, min(urat(if(1 ==
+<p>the least of v (or of the one list v) cast to rat, min(srat(if(1 ==
 #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p><a id="rat.prod"></a></p>
 <h3 id="ratprodl-f1-lists"><code>rat.prod(L, @f[...1])</code>
 (lists)</h3>
-<p>the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1:
+<p>the product of the list L cast to rat, prod(srat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
 <p><a id="rat.sort"></a></p>
 <h3 id="ratsortl-f1-lists"><code>rat.sort(L, @f[...1])</code>
 (lists)</h3>
-<p>the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec
+<p>the list L cast to rat, sorted as sort sorts, sort(srat(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
 <p><a id="rat.str_r_w"></a></p>
 <h3 id="ratstr_r_wx-types"><code>rat.str_r_w(x)</code> (types)</h3>
-<p>an alias of urat.str_r_w (spec §7a): both ways by the type of x: the
-rational from 0 the str x writes, exact, urat.str_r_w("1/2"),
-urat.str_r_w("0.5"); the str of the rational x</p>
+<p>an alias of srat.str_r_w (spec §7a): both ways by the type of x: the
+rational with a sign the str x writes, exact, srat.str_r_w("-1/2") is
+-0.5; the str of the rational x</p>
 <p><a id="rat.sum"></a></p>
 <h3 id="ratsuml-f1-lists"><code>rat.sum(L, @f[...1])</code> (lists)</h3>
-<p>the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1:
+<p>the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
 <p><a id="read"></a></p>
 <h3 id="read-io"><code>read()</code> (io)</h3>
@@ -2833,6 +2839,7 @@ one per element of L</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>scan((a, b) -&gt; a + b, [1, 2, 3])</code></td><td class="r"><code>[1,3,6]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a></p>
 <p><a id="select"></a></p>
@@ -2841,6 +2848,8 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)</code></td><td class="r"><code>[2,4]</code></td></tr>
 </table></div>
+<p>Calls: <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
@@ -3385,7 +3394,7 @@ text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
 <p><a id="urat"></a></p>
 <h3 id="uratx-types"><code>urat(x)</code> (types)</h3>
-<p>x as a rational from 0, exact; urat() the type; rat its alias</p>
+<p>x as a rational from 0, exact; urat() the type</p>
 <p><a id="urat.max"></a></p>
 <h3 id="uratmaxv1-lists"><code>urat.max(@v[1...])</code> (lists)</h3>
 <p>the greatest of v (or of the one list v) cast to urat, max(urat(if(1
@@ -4384,42 +4393,42 @@ id="__core__range_of_charsl-core"><code>__CORE__.range_of_chars(L)</code>
 <h3 id="__core__rat_maxv1-core"><code>__CORE__.rat_max(@v[1...])</code>
 (<strong>CORE</strong>)</h3>
 <p>rat.max: the greatest of v (or of the one list v) cast to rat,
-max(urat(if(1 == #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
+max(srat(if(1 == #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#max"><code>max</code></a>, <a
-href="#urat"><code>urat</code></a></p>
+href="#srat"><code>srat</code></a></p>
 <p><a id="__CORE__.rat_min"></a></p>
 <h3 id="__core__rat_minv1-core"><code>__CORE__.rat_min(@v[1...])</code>
 (<strong>CORE</strong>)</h3>
 <p>rat.min: the least of v (or of the one list v) cast to rat,
-min(urat(if(1 == #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
+min(srat(if(1 == #v, v[0], v))) (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#min"><code>min</code></a>, <a
-href="#urat"><code>urat</code></a></p>
+href="#srat"><code>srat</code></a></p>
 <p><a id="__CORE__.rat_prod"></a></p>
 <h3
 id="__core__rat_prodl-f1-core"><code>__CORE__.rat_prod(L, @f[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>rat.prod: the product of the list L cast to rat, prod(urat(L), @f)
+<p>rat.prod: the product of the list L cast to rat, prod(srat(L), @f)
 (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#prod"><code>prod</code></a>, <a
-href="#urat"><code>urat</code></a></p>
+href="#srat"><code>srat</code></a></p>
 <p><a id="__CORE__.rat_sort"></a></p>
 <h3
 id="__core__rat_sortl-f1-core"><code>__CORE__.rat_sort(L, @f[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>rat.sort: the list L cast to rat, sorted as sort sorts, sort(urat(L),
+<p>rat.sort: the list L cast to rat, sorted as sort sorts, sort(srat(L),
 @f) (spec §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#sort"><code>sort</code></a>, <a
-href="#urat"><code>urat</code></a></p>
+href="#srat"><code>srat</code></a></p>
 <p><a id="__CORE__.rat_sum"></a></p>
 <h3
 id="__core__rat_suml-f1-core"><code>__CORE__.rat_sum(L, @f[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>rat.sum: the sum of the list L cast to rat, sum(urat(L), @f) (spec
+<p>rat.sum: the sum of the list L cast to rat, sum(srat(L), @f) (spec
 §7a.1: T.f(x) is f(T(x)))</p>
-<p>Calls: <a href="#sum"><code>sum</code></a>, <a
-href="#urat"><code>urat</code></a></p>
+<p>Calls: <a href="#srat"><code>srat</code></a>, <a
+href="#sum"><code>sum</code></a></p>
 <p><a id="__CORE__.refine"></a></p>
 <h3
 id="__core__refinety-x-v-r-core"><code>__CORE__.refine(ty, x, v, R)</code>
@@ -5014,7 +5023,8 @@ id="__core__transposedop-m-core"><code>__CORE__.transposed(op, M)</code>
 (<strong>CORE</strong>)</h3>
 <p>A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose</p>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
+<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
+<a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.uint_max"></a></p>
 <h3
@@ -5140,6 +5150,17 @@ below 0 is</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.walked"></a></p>
+<h3 id="__core__walkedname-l-core"><code>__CORE__.walked(name, L)</code>
+(<strong>CORE</strong>)</h3>
+<p>L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is
+a stream of its items, no list, so apply, fold, scan, select, parapply,
+parselect and transpose do not walk its record; its part handle_id
+looked up by name, which walks no lazy list</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.white_space"></a></p>
 <h3
 id="__core__white_spacech-core"><code>__CORE__.white_space(ch)</code>

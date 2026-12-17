@@ -639,6 +639,8 @@ f of each element of L, lazily (gp's apply; generation 68, ZN)
 > [1,4,9]
 ```
 
+Calls: [`__CORE__.walked`](#__CORE__.walked)
+
 <a id="await"></a>
 ### `await(L, @mode[...1])` (parallel)
 
@@ -1406,7 +1408,7 @@ fold(f, L) of an empty list: undef
 > 7
 ```
 
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked)
 
 <a id="for"></a>
 ### `for(x <- L, e)` (control)
@@ -1555,7 +1557,7 @@ the paths the pattern p names, sorted: in each part between / a \* any
 
 characters, ? one, \[…\] one of a set, \[!…\] one not in it, and a part \*\* any number of folders (none too), each path below there when it ends p; a name with a dot first only where the part has one (the shell's rule): fs.tree.glob("doc/fpov/\*.tex")
 
-Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`is_defined`](#is_defined), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set)
+Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set)
 
 <a id="fs.tree.remove"></a>
 ### `fs.tree.remove(p)` (fs.tree)
@@ -1857,11 +1859,13 @@ mark\_once when the bool c is True; once the flag is set c is not evaluated
 <a id="match"></a>
 ### `match(r, s)` (text)
 
-the leftmost match of the regex r in the str or bytes s: \[whole, …\], element 0 the whole match, then each group in order, a named one (`(?P<name>…)`) by its name, False for a group that took no part; undef when there is none
+whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match, \[whole, …\], element 0 the whole match, then each group in order, a named one (`(?P<name>…)`) by its name, False for a group that took no part, and \[\] when there is none
 
 ```
 ? match(re"(\d+)-(\d+)", "on 2024-12")
 > ["2024-12","2024","12"]
+? [match(re"a$", "ba"), match(re"a$", "ab"), match(re"(a)$", "ab")]
+> [True,False,[]]
 ```
 
 <a id="matchall"></a>
@@ -2089,6 +2093,8 @@ the elements x of L with f(x), f in parallel
 > [2,3]
 ```
 
+Calls: [`__CORE__.walked`](#__CORE__.walked)
+
 <a id="parsum"></a>
 ### `parsum(L, @f[...1])` (parallel)
 
@@ -2176,37 +2182,37 @@ a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the nex
 <a id="rat"></a>
 ### `rat(x)` (types)
 
-an alias of urat (spec §7a): rat(x) is urat(x)
+an alias of srat (spec §7a): rat(x) is srat(x)
 
 <a id="rat.max"></a>
 ### `rat.max(@v[1...])` (lists)
 
-the greatest of v (or of the one list v) cast to rat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+the greatest of v (or of the one list v) cast to rat, max(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="rat.min"></a>
 ### `rat.min(@v[1...])` (lists)
 
-the least of v (or of the one list v) cast to rat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+the least of v (or of the one list v) cast to rat, min(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="rat.prod"></a>
 ### `rat.prod(L, @f[...1])` (lists)
 
-the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+the product of the list L cast to rat, prod(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="rat.sort"></a>
 ### `rat.sort(L, @f[...1])` (lists)
 
-the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+the list L cast to rat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="rat.str_r_w"></a>
 ### `rat.str_r_w(x)` (types)
 
-an alias of urat.str\_r\_w (spec §7a): both ways by the type of x: the rational from 0 the str x writes, exact, urat.str\_r\_w("1/2"), urat.str\_r\_w("0.5"); the str of the rational x
+an alias of srat.str\_r\_w (spec §7a): both ways by the type of x: the rational with a sign the str x writes, exact, srat.str\_r\_w("-1/2") is -0.5; the str of the rational x
 
 <a id="rat.sum"></a>
 ### `rat.sum(L, @f[...1])` (lists)
 
-the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="read"></a>
 ### `read()` (io)
@@ -2379,7 +2385,7 @@ the values a [`fold`](#fold) passes through, one per element of L
 > [1,3,6]
 ```
 
-Calls: [`__CORE__.pure`](#__CORE__.pure), [`and`](#and), [`for`](#for), [`if`](#if)
+Calls: [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
 
 <a id="select"></a>
 ### `select(f, L)` (lists)
@@ -2390,6 +2396,8 @@ the elements of L for which f holds, lazily (gp's select; ZN)
 ? my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)
 > [2,4]
 ```
+
+Calls: [`__CORE__.walked`](#__CORE__.walked)
 
 <a id="set"></a>
 ### `set(L)` (lists)
@@ -3049,7 +3057,7 @@ the state unset, of a name not assigned yet: is\_assigned tells it
 <a id="urat"></a>
 ### `urat(x)` (types)
 
-x as a rational from 0, exact; urat() the type; rat its alias
+x as a rational from 0, exact; urat() the type
 
 <a id="urat.max"></a>
 ### `urat.max(@v[1...])` (lists)
@@ -3802,37 +3810,37 @@ Calls: [`or`](#or)
 <a id="__CORE__.rat_max"></a>
 ### `__CORE__.rat_max(@v[1...])` (__CORE__)
 
-rat.max: the greatest of v (or of the one list v) cast to rat, max(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+rat.max: the greatest of v (or of the one list v) cast to rat, max(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
 
-Calls: [`if`](#if), [`max`](#max), [`urat`](#urat)
+Calls: [`if`](#if), [`max`](#max), [`srat`](#srat)
 
 <a id="__CORE__.rat_min"></a>
 ### `__CORE__.rat_min(@v[1...])` (__CORE__)
 
-rat.min: the least of v (or of the one list v) cast to rat, min(urat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
+rat.min: the least of v (or of the one list v) cast to rat, min(srat(if(1 == \#v, v\[0\], v))) (spec §7a.1: T.f(x) is f(T(x)))
 
-Calls: [`if`](#if), [`min`](#min), [`urat`](#urat)
+Calls: [`if`](#if), [`min`](#min), [`srat`](#srat)
 
 <a id="__CORE__.rat_prod"></a>
 ### `__CORE__.rat_prod(L, @f[...1])` (__CORE__)
 
-rat.prod: the product of the list L cast to rat, prod(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+rat.prod: the product of the list L cast to rat, prod(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-Calls: [`prod`](#prod), [`urat`](#urat)
+Calls: [`prod`](#prod), [`srat`](#srat)
 
 <a id="__CORE__.rat_sort"></a>
 ### `__CORE__.rat_sort(L, @f[...1])` (__CORE__)
 
-rat.sort: the list L cast to rat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+rat.sort: the list L cast to rat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-Calls: [`sort`](#sort), [`urat`](#urat)
+Calls: [`sort`](#sort), [`srat`](#srat)
 
 <a id="__CORE__.rat_sum"></a>
 ### `__CORE__.rat_sum(L, @f[...1])` (__CORE__)
 
-rat.sum: the sum of the list L cast to rat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+rat.sum: the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
-Calls: [`sum`](#sum), [`urat`](#urat)
+Calls: [`srat`](#srat), [`sum`](#sum)
 
 <a id="__CORE__.refine"></a>
 ### `__CORE__.refine(ty, x, v, R)` (__CORE__)
@@ -4290,7 +4298,7 @@ Calls: [`__CORE__.transposed`](#__CORE__.transposed)
 
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
-Calls: [`error`](#error), [`if`](#if)
+Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.uint_max"></a>
 ### `__CORE__.uint_max(@v[1...])` (__CORE__)
@@ -4387,6 +4395,13 @@ Calls: [`if`](#if), [`str`](#str)
 the timeout t of a wait or a read as the host takes it (A72.6, decision 715): oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`](#or)
+
+<a id="__CORE__.walked"></a>
+### `__CORE__.walked(name, L)` (__CORE__)
+
+L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select, parapply, parselect and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
+
+Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.white_space"></a>
 ### `__CORE__.white_space(ch)` (__CORE__)

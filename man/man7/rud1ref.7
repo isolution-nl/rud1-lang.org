@@ -591,6 +591,8 @@ f of each element of L, lazily (gp\(aqs apply; generation 68, ZN)
 ? my(L= [1, 2, 3]); apply((x) \-> x\(ha2, L)
 > [1,4,9]
 .EE
+.PP
+Calls: \f[CR]__CORE__.walked\f[R]
 .SS \f[CR]await(L, \(atmode[...1])\f[R] (parallel)
 a run\(aqs result, or a list\(aqs by its mode (A72, A73.4; spec \(sc9a):
 L._await(), L._await(\(dqfirst_ok\(dq)
@@ -1552,7 +1554,8 @@ fold(f, L) of an empty list: undef
 > 7
 .EE
 .PP
-Calls: \f[CR]__CORE__.fold\f[R], \f[CR]__CORE__.pure\f[R]
+Calls: \f[CR]__CORE__.fold\f[R], \f[CR]__CORE__.pure\f[R],
+\f[CR]__CORE__.walked\f[R]
 .SS \f[CR]for(x <\- L, e)\f[R] (control)
 e for each element x of the list (or the items of the handle) L, in
 order
@@ -1684,8 +1687,8 @@ has one (the shell\(aqs rule): fs.tree.glob(\(dqdoc/fpov/*.tex\(dq)
 .PP
 Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 \f[CR]fs.tree.tree_kind\f[R], \f[CR]fs.tree.tree_part_re\f[R],
-\f[CR]fs.tree.tree_shown\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
-\f[CR]match\f[R], \f[CR]not\f[R], \f[CR]or\f[R], \f[CR]set\f[R]
+\f[CR]fs.tree.tree_shown\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
+\f[CR]not\f[R], \f[CR]or\f[R], \f[CR]set\f[R]
 .SS \f[CR]fs.tree.remove(p)\f[R] (fs.tree)
 removes p and all below it, a link itself (rm \-r p): True
 .PP
@@ -1898,14 +1901,19 @@ later ones nothing: it flags the unexpected without stopping
 mark_once when the bool c is True; once the flag is set c is not
 evaluated
 .SS \f[CR]match(r, s)\f[R] (text)
-the leftmost match of the regex r in the str or bytes s: [whole, \&...],
-element 0 the whole match, then each group in order, a named one
+whether the regex r matches in the str or bytes s, a normal answer, no
+state (AQK): without groups True or False, so match(re\(dqa$\(dq, s) &&
+\&...
+is a guard; with groups the leftmost match, [whole, \&...], element 0
+the whole match, then each group in order, a named one
 (\f[CR](?P<name>\&...)\f[R]) by its name, False for a group that took no
-part; undef when there is none
+part, and [] when there is none
 .IP
 .EX
 ? match(re\(dq(\(rsd+)\-(\(rsd+)\(dq, \(dqon 2024\-12\(dq)
 > [\(dq2024\-12\(dq,\(dq2024\(dq,\(dq12\(dq]
+? [match(re\(dqa$\(dq, \(dqba\(dq), match(re\(dqa$\(dq, \(dqab\(dq), match(re\(dq(a)$\(dq, \(dqab\(dq)]
+> [True,False,[]]
 .EE
 .SS \f[CR]matchall(r, s)\f[R] (text)
 every match of the regex r in s, left to right, each as match gives it;
@@ -2083,6 +2091,8 @@ the elements x of L with f(x), f in parallel
 ? my(L= [1, 2, 3]); parselect((x) \-> x > 1, L)
 > [2,3]
 .EE
+.PP
+Calls: \f[CR]__CORE__.walked\f[R]
 .SS \f[CR]parsum(L, \(atf[...1])\f[R] (parallel)
 the sum, the terms forced in parallel
 .IP
@@ -2151,25 +2161,25 @@ b] in the call goes by its ends (range_ends: [a, b]), never walked
 > 10
 .EE
 .SS \f[CR]rat(x)\f[R] (types)
-an alias of urat (spec \(sc7a): rat(x) is urat(x)
+an alias of srat (spec \(sc7a): rat(x) is srat(x)
 .SS \f[CR]rat.max(\(atv[1...])\f[R] (lists)
-the greatest of v (or of the one list v) cast to rat, max(urat(if(1 ==
+the greatest of v (or of the one list v) cast to rat, max(srat(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
 .SS \f[CR]rat.min(\(atv[1...])\f[R] (lists)
-the least of v (or of the one list v) cast to rat, min(urat(if(1 == #v,
+the least of v (or of the one list v) cast to rat, min(srat(if(1 == #v,
 v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
 .SS \f[CR]rat.prod(L, \(atf[...1])\f[R] (lists)
-the product of the list L cast to rat, prod(urat(L), \(atf) (spec
+the product of the list L cast to rat, prod(srat(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .SS \f[CR]rat.sort(L, \(atf[...1])\f[R] (lists)
-the list L cast to rat, sorted as sort sorts, sort(urat(L), \(atf) (spec
+the list L cast to rat, sorted as sort sorts, sort(srat(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .SS \f[CR]rat.str_r_w(x)\f[R] (types)
-an alias of urat.str_r_w (spec \(sc7a): both ways by the type of x: the
-rational from 0 the str x writes, exact, urat.str_r_w(\(dq1/2\(dq),
-urat.str_r_w(\(dq0.5\(dq); the str of the rational x
+an alias of srat.str_r_w (spec \(sc7a): both ways by the type of x: the
+rational with a sign the str x writes, exact,
+srat.str_r_w(\(dq\-1/2\(dq) is \-0.5; the str of the rational x
 .SS \f[CR]rat.sum(L, \(atf[...1])\f[R] (lists)
-the sum of the list L cast to rat, sum(urat(L), \(atf) (spec \(sc7a.1:
+the sum of the list L cast to rat, sum(srat(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
 .SS \f[CR]read()\f[R] (io)
 the rest of standard input, stdin._read()
@@ -2285,8 +2295,8 @@ the values a \f[CR]fold\f[R] passes through, one per element of L
 > [1,3,6]
 .EE
 .PP
-Calls: \f[CR]__CORE__.pure\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
-\f[CR]if\f[R]
+Calls: \f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.walked\f[R],
+\f[CR]and\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CR]select(f, L)\f[R] (lists)
 the elements of L for which f holds, lazily (gp\(aqs select; ZN)
 .IP
@@ -2294,6 +2304,8 @@ the elements of L for which f holds, lazily (gp\(aqs select; ZN)
 ? my(L= [1, 2, 3, 4]); select((x) \-> 0 == x % 2, L)
 > [2,4]
 .EE
+.PP
+Calls: \f[CR]__CORE__.walked\f[R]
 .SS \f[CR]set(L)\f[R] (lists)
 L sorted by \f[CR]cmp\f[R], each element once, the widest kind of ===
 ones (A103); its elements comparable (AKP)
@@ -2726,7 +2738,7 @@ its text fields str (AOC addition 7): unpack(t{a1 a*},
 .SS \f[CR]unset()\f[R] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CR]urat(x)\f[R] (types)
-x as a rational from 0, exact; urat() the type; rat its alias
+x as a rational from 0, exact; urat() the type
 .SS \f[CR]urat.max(\(atv[1...])\f[R] (lists)
 the greatest of v (or of the one list v) cast to urat, max(urat(if(1 ==
 #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3380,29 +3392,29 @@ the characters of a range of code points, the surrogates left out (spec
 Calls: \f[CR]or\f[R]
 .SS \f[CR]__CORE__.rat_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 rat.max: the greatest of v (or of the one list v) cast to rat,
-max(urat(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
+max(srat(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
 .PP
-Calls: \f[CR]if\f[R], \f[CR]max\f[R], \f[CR]urat\f[R]
+Calls: \f[CR]if\f[R], \f[CR]max\f[R], \f[CR]srat\f[R]
 .SS \f[CR]__CORE__.rat_min(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 rat.min: the least of v (or of the one list v) cast to rat,
-min(urat(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
+min(srat(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
 .PP
-Calls: \f[CR]if\f[R], \f[CR]min\f[R], \f[CR]urat\f[R]
+Calls: \f[CR]if\f[R], \f[CR]min\f[R], \f[CR]srat\f[R]
 .SS \f[CR]__CORE__.rat_prod(L, \(atf[...1])\f[R] (\f[B]CORE\f[R])
-rat.prod: the product of the list L cast to rat, prod(urat(L), \(atf)
+rat.prod: the product of the list L cast to rat, prod(srat(L), \(atf)
 (spec \(sc7a.1: T.f(x) is f(T(x)))
 .PP
-Calls: \f[CR]prod\f[R], \f[CR]urat\f[R]
+Calls: \f[CR]prod\f[R], \f[CR]srat\f[R]
 .SS \f[CR]__CORE__.rat_sort(L, \(atf[...1])\f[R] (\f[B]CORE\f[R])
-rat.sort: the list L cast to rat, sorted as sort sorts, sort(urat(L),
+rat.sort: the list L cast to rat, sorted as sort sorts, sort(srat(L),
 \(atf) (spec \(sc7a.1: T.f(x) is f(T(x)))
 .PP
-Calls: \f[CR]sort\f[R], \f[CR]urat\f[R]
+Calls: \f[CR]sort\f[R], \f[CR]srat\f[R]
 .SS \f[CR]__CORE__.rat_sum(L, \(atf[...1])\f[R] (\f[B]CORE\f[R])
-rat.sum: the sum of the list L cast to rat, sum(urat(L), \(atf) (spec
+rat.sum: the sum of the list L cast to rat, sum(srat(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .PP
-Calls: \f[CR]sum\f[R], \f[CR]urat\f[R]
+Calls: \f[CR]srat\f[R], \f[CR]sum\f[R]
 .SS \f[CR]__CORE__.refine(ty, x, v, R)\f[R] (\f[B]CORE\f[R])
 v, a number of the type ty (spec \(sc6.3): inside one of the ranges R;
 of a list each element
@@ -3794,7 +3806,7 @@ Calls: \f[CR]__CORE__.transposed\f[R]
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.uint_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 uint.max: the greatest of v (or of the one list v) cast to uint,
 max(uint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3877,6 +3889,14 @@ below 0 is
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]or\f[R]
+.SS \f[CR]__CORE__.walked(name, L)\f[R] (\f[B]CORE\f[R])
+L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a
+stream of its items, no list, so apply, fold, scan, select, parapply,
+parselect and transpose do not walk its record; its part handle_id
+looked up by name, which walks no lazy list
+.PP
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.white_space(ch)\f[R] (\f[B]CORE\f[R])
 whether every code point of the character ch is White_Space
 (Unicode\(aqs property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to

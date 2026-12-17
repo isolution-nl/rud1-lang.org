@@ -124,7 +124,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `guard(x, h)` (the core's `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
   e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
 - `is_defined(x)` (the core's `x._is_defined()`): whether x is a value (not undef)
-  e.g. `is_defined(match(re"x", "abc"))` is `False`
+  e.g. `is_defined(str.index("banana", "x"))` is `False`
 - `is_assigned(x)` (the core's `x._is_assigned()`): whether the variable x has been given a value
   e.g. `my.mut(x); is_assigned(x)` is `False`
 - `is_missing(p)` (the core's `p._is_missing()`): whether the parameter p was left out by the caller
@@ -356,7 +356,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
-- `match(r, s)` (the core's `._match(r, s)`): the leftmost match of the regex r in the str or bytes s: [whole, …], element 0 the whole match, then each group in order, a named one (`(?Pname…)`) by its name, False for a group that took no part; undef when there is none
+- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match, [whole, …], element 0 the whole match, then each group in order, a named one (`(?Pname…)`) by its name, False for a group that took no part, and [] when there is none
   e.g. `match(re"(\d+)-(\d+)", "on 2024-12")` is `["2024-12","2024","12"]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
   e.g. `matchall(re"a+", "caaba")` is `[["aa"],["a"]]`
