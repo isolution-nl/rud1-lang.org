@@ -186,7 +186,7 @@
       }
     }  </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=25f37078" />
+<link rel="stylesheet" href="site.css?v=a16617dd" />
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html" class="here">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
@@ -465,11 +465,8 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;format&quot;);
 my
-( family=                                       \\ as in step 2
-  [ [name: &quot;Ann&quot;, born: 1961, nr: 1]
-  , [name: &quot;Bob&quot;, born: 1990, nr: 2]
-  , [name: &quot;Cas&quot;, born: 1993, nr: 3]
-  ]
+( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |@ people ]
 , p= 2^61 - 1
 , secret= Mod(floor(exp(1) * 10^17), p)       \\ e: 271828182845904523
 , a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
@@ -489,9 +486,9 @@ for
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:18:3 [dry_run.held]
-didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:18:3 [dry_run.held]
-didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:18:3 [dry_run.held]</code></pre>
+<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:15:3 [dry_run.held]
+didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:15:3 [dry_run.held]
+didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:15:3 [dry_run.held]</code></pre>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>trud1 -w=1 015.rud</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>cat Ann.share
@@ -521,11 +518,8 @@ asks all three at once, each as a task, and waits for the answers; a holder who 
 answer within two seconds ends that task with an error instead of a wait forever.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( family=                                         \\ as in step 2
-  [ [name: &quot;Ann&quot;, born: 1961, nr: 1]
-  , [name: &quot;Bob&quot;, born: 1990, nr: 2]
-  , [name: &quot;Cas&quot;, born: 1993, nr: 3]
-  ]
+( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |@ people ]
 , holders= [m.name | m &lt;- family]
 , ask(name)= fs.read(name ~ &quot;.share&quot;)
 );

@@ -373,11 +373,8 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 [rud1]
 use("format");
 my
-( family=                                       \\ as in step 2
-  [ [name: "Ann", born: 1961, nr: 1]
-  , [name: "Bob", born: 1990, nr: 2]
-  , [name: "Cas", born: 1993, nr: 3]
-  ]
+( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |@ people ]
 , p= 2^61 - 1
 , secret= Mod(floor(exp(1) * 10^17), p)       \\ e: 271828182845904523
 , a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
@@ -402,9 +399,9 @@ for
 Standard error:
 
 ```text
-didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:18:3 [dry_run.held]
-didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:18:3 [dry_run.held]
-didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:18:3 [dry_run.held]
+didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:15:3 [dry_run.held]
+didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:15:3 [dry_run.held]
+didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:15:3 [dry_run.held]
 ```
 
 ```text
@@ -450,11 +447,8 @@ answer within two seconds ends that task with an error instead of a wait forever
 ```text
 [rud1]
 my
-( family=                                         \\ as in step 2
-  [ [name: "Ann", born: 1961, nr: 1]
-  , [name: "Bob", born: 1990, nr: 2]
-  , [name: "Cas", born: 1993, nr: 3]
-  ]
+( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |@ people ]
 , holders= [m.name | m <- family]
 , ask(name)= fs.read(name ~ ".share")
 );

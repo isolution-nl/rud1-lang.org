@@ -188,8 +188,9 @@ Homebrew checks the formula's sha256 itself.
 | Document | Content |
 |---|---|
 | [Introduction](docs/rud1_introduction.md) | what the first release holds and offers, how a program looks and runs; each feature marked built, decided or proposed |
+| [Tutorial](docs/rud1_tutorial.md) | a first walk through rud1 in 12 steps, with one family as its data: each step a program and the output it gives |
 | [Examples](docs/rud1_examples.md) | programs, each with the output it gives |
-| [The language](docs/rud1_spec.pdf) | the specification, written as of the first full release (PDF, 70+ pages) |
+| [The language](docs/rud1_spec.pdf) | the specification, written as of the first full release (PDF, 190+ pages) |
 | [Good, better, best](docs/rud1_better_best.md) | rud1's choices beside other languages |
 | [Bare modules](docs/rud1_bare_modules.md) | the modules that give the short spellings (`my`, `say`, `if`, …), each form beside the code it stands for; made from their doc comments |
 | [Reference](docs/rud1_reference.md) | every documented function, alphabetical, with an index by area and its checked examples; made from the doc comments, as the REPL's help (`?NAME`) |

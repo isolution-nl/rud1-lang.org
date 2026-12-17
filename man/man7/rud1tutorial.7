@@ -396,11 +396,8 @@ dry: it shows what it would write and writes nothing.
 [rud1]
 use(\(dqformat\(dq);
 my
-( family=                                       \(rs\(rs as in step 2
-  [ [name: \(dqAnn\(dq, born: 1961, nr: 1]
-  , [name: \(dqBob\(dq, born: 1990, nr: 2]
-  , [name: \(dqCas\(dq, born: 1993, nr: 3]
-  ]
+( people= [ [\(dqAnn\(dq, 1961, 1], [\(dqBob\(dq, 1990, 2], [\(dqCas\(dq, 1993, 3] ]   \(rs\(rs as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |\(at people ]
 , p= 2\(ha61 \- 1
 , secret= Mod(floor(exp(1) * 10\(ha17), p)       \(rs\(rs e: 271828182845904523
 , a= Mod(floor((1 + sqrt(5))/2 * 10\(ha18), p)   \(rs\(rs \(+f: 1618033988749894848 (golden ratio)
@@ -425,9 +422,9 @@ for
 Standard error:
 .IP
 .EX
-didn\(aqt execute fs.write(\(dqAnn.share\(dq, 21 bytes) at 015.rud:18:3 [dry_run.held]
-didn\(aqt execute fs.write(\(dqBob.share\(dq, 22 bytes) at 015.rud:18:3 [dry_run.held]
-didn\(aqt execute fs.write(\(dqCas.share\(dq, 22 bytes) at 015.rud:18:3 [dry_run.held]
+didn\(aqt execute fs.write(\(dqAnn.share\(dq, 21 bytes) at 015.rud:15:3 [dry_run.held]
+didn\(aqt execute fs.write(\(dqBob.share\(dq, 22 bytes) at 015.rud:15:3 [dry_run.held]
+didn\(aqt execute fs.write(\(dqCas.share\(dq, 22 bytes) at 015.rud:15:3 [dry_run.held]
 .EE
 .IP
 .EX
@@ -473,11 +470,8 @@ seconds ends that task with an error instead of a wait forever.
 .EX
 [rud1]
 my
-( family=                                         \(rs\(rs as in step 2
-  [ [name: \(dqAnn\(dq, born: 1961, nr: 1]
-  , [name: \(dqBob\(dq, born: 1990, nr: 2]
-  , [name: \(dqCas\(dq, born: 1993, nr: 3]
-  ]
+( people= [ [\(dqAnn\(dq, 1961, 1], [\(dqBob\(dq, 1990, 2], [\(dqCas\(dq, 1993, 3] ]   \(rs\(rs as in step 2
+, family= [ [name: _1, born: _2, nr: _3] |\(at people ]
 , holders= [m.name | m <\- family]
 , ask(name)= fs.read(name \(ti \(dq.share\(dq)
 );

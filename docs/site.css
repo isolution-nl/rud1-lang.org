@@ -6,7 +6,7 @@
   color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e6e8eb;--muted:#9aa3ad;
   --line:#2c3035;--code-bg:#1f2226;--code-box:#4a5058;--ex-line:#7a838d;--link:#ff8a65;--bar:#0f1113;--bar-fg:#c9ced4}}
-body>*{max-width:46rem;margin-left:auto;margin-right:auto}
+body>*{max-width:max(46rem,50%);margin-left:auto;margin-right:auto}
 html{background:var(--bg);color:var(--fg)}
 body{max-width:none;margin:0;padding:0 1.25rem 4rem;font-family:var(--sans);
   font-size:1.0625rem;line-height:1.65;background:var(--bg);color:var(--fg);hyphens:manual}
