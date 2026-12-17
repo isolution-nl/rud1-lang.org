@@ -957,7 +957,7 @@ T}
 .TE
 .IP \(bu 2
 (a)
-\f[CR][rud1] my(divisors(n)= [d | d <\- [1..n], 0 == n % d]); divisors(12) \(rs\(rs [1,2,3,4,6,12]\f[R]
+\f[CR][rud1] my(divisors(n)= [d | d <\- [1..n], !(n % d)]); divisors(12) \(rs\(rs [1,2,3,4,6,12]\f[R]
 .PP
 Certified modules and capabilities (spec \(sc9b) are proposed and have
 no form to try beyond \f[CR]use\f[R].
@@ -1278,7 +1278,7 @@ what was written before is lost with it.
 .PD 0
 .P
 .PD
-\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(0 == n, 0, 1 + ._self(n \- 1))); f(20000) \(rs\(rs out of fuel\f[R]
+\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000) \(rs\(rs out of fuel\f[R]
 .IP \(bu 2
 \f[CR]\-p.fuel=N\f[R] sets the depth, only lower (a setting from outside
 only tightens, 2026\-12\-09), \f[CR]\-p.steps=N\f[R] the steps; a deeper
@@ -1289,7 +1289,7 @@ The same program with \f[CR]\-p.fuel=1000000\f[R]:
 .PD 0
 .P
 .PD
-\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(0 == n, 0, 1 + ._self(n \- 1))); f(20000)\f[R]
+\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000)\f[R]
 .PD 0
 .P
 .PD

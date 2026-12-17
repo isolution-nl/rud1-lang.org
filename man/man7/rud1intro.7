@@ -484,9 +484,9 @@ Each part can be a sequence with \f[CR];\f[R].
 .EX
 ? my
   ( fizzbuzz(n)= if
-    ( 0 == n % 15, \(dqFizzBuzz\(dq
-    , 0 == n %  5, \(dqBuzz\(dq
-    , 0 == n %  3, \(dqFizz\(dq
+    ( !(n % 15), \(dqFizzBuzz\(dq
+    , !(n %  5), \(dqBuzz\(dq
+    , !(n %  3), \(dqFizz\(dq
     , n
     )
   );
@@ -506,7 +506,7 @@ The counter is immutable in the body; a loop that changes its counter is
 a \f[CR]while\f[R].
 .IP
 .EX
-? my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));
+? my(step(n)= if(n % 2, 3 * n + 1, n // 2));
 ? my.mut(n= 27, k= 0);
 ? while
   ( 1 != n
@@ -583,7 +583,7 @@ A list is lazy, so a range may run to \f[CR]oo\f[R] when only a part of
 it is used.
 .IP
 .EX
-? [x\(ha2 | x <\- [1..10], 0 == x % 2]
+? [x\(ha2 | x <\- [1..10], !(x % 2)]
 > [4,16,36,64,100]
 
 ? [[i, j] | [i <\- [1..3], j <\- [i..3]]]
@@ -771,7 +771,7 @@ needed.
 below \f[CR]error\f[R]; an \f[CR]error\f[R] passes through it.
 .IP
 .EX
-? my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), \(dqodd\(dq)]
+? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), \(dqodd\(dq)]
 > [5,\(dqodd\(dq]
 
 ? my(v= [1, 2, 3]); [guard(v[5], \-1), guard(1/0, 0), guard(uint.str_r_w(\(dq12x\(dq), 0)]

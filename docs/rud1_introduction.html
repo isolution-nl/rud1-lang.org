@@ -465,9 +465,9 @@ Each part can be a sequence with <code>;</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
 ( fizzbuzz(n)= if
-  ( 0 == n % 15, &quot;FizzBuzz&quot;
-  , 0 == n %  5, &quot;Buzz&quot;
-  , 0 == n %  3, &quot;Fizz&quot;
+  ( !(n % 15), &quot;FizzBuzz&quot;
+  , !(n %  5), &quot;Buzz&quot;
+  , !(n %  3), &quot;Fizz&quot;
   , n
   )
 );</code></td><td class="r"></td></tr>
@@ -479,7 +479,7 @@ Each part can be a sequence with <code>;</code>.</p>
 tests (C's <code>do</code>, the body its own scope, <code>c</code> outside it). <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
 list. The counter is immutable in the body; a loop that changes its counter is a <code>while</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(step(n)= if(n % 2, 3 * n + 1, n // 2));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 27, k= 0);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>while
 ( 1 != n
@@ -519,7 +519,7 @@ without a step, <code>[5..1]</code>, is a warning: it is empty, and a step of <c
 Several generators stand in an inner pair of brackets. A list is lazy, so a range may run
 to <code>oo</code> when only a part of it is used.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 2]</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 2)]</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[i, j] | [i &lt;- [1..3], j &lt;- [i..3]]]</code></td><td class="r"><code>[[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(squares= [n^2 | n &lt;- [1..oo]]); squares[0..4]</code></td><td class="r"><code>[1,4,9,16,25]</code></td></tr>
 </table></div>
@@ -615,7 +615,7 @@ are no exceptions, and no <code>return</code>: <code>guard(x, fallback)</code> i
 <code>fallback</code>, which is not evaluated before it is needed. <code>is_defined(x)</code> tells whether a result
 is there, for the states below <code>error</code>; an <code>error</code> passes through it.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint.str_r_w(&quot;12x&quot;), 0)]</code></td><td class="r"><code>[-1,0,0]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[is_defined(max([])), guard(is_defined(1/0), &quot;an error&quot;)]</code></td><td class="r"><code>[False,&quot;an error&quot;]</code></td></tr>
 </table></div>

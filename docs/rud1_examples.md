@@ -58,7 +58,7 @@ A generator without a name gives its element as `_1`.
 ```text
 [rud1] [x^2 | x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
 [rud1] [_1^2 | [1..8]]  \\> [1,4,9,16,25,36,49,64]
-[rud1] [x | x <- [1..30], 0 == x % 7]  \\> [7,14,21,28]
+[rud1] [x | x <- [1..30], !(x % 7)]  \\> [7,14,21,28]
 [rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
 [rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4],[2,4,6,8],[3,6,9,12]]
 ```
@@ -99,7 +99,7 @@ see each other, in any order, and call each other by name (`ev` and `od` below).
 
 ```text
 [rud1] my(fact(n)= if(n < 2, 1, n * ._self(n - 1))); fact(30)  \\> 265252859812191058636308480000000
-[rud1] my(ev(n)= if(0 == n, 1, od(n - 1)), od(n)= if(0 == n, 0, ev(n - 1))); ev(10)  \\> 1
+[rud1] my(ev(n)= if(!n, 1, od(n - 1)), od(n)= if(!n, 0, ev(n - 1))); ev(10)  \\> 1
 ```
 
 A body of several steps is a block `{ … }`; `return(v)` ends the function with the value `v`,
@@ -112,7 +112,7 @@ my
   { for
     ( d <- [2..n]
     , if(d * d > n, return(True));
-      if(0 == n % d, return(False))
+      if(!(n % d), return(False))
     );
     False
   }
@@ -269,7 +269,7 @@ the guarded loop of Edsger Dijkstra's guarded commands (1975). `do {body} until 
 ```text
 [rud1] my.mut(n= 1234, s= 0); while(n > 0, s+= n % 10; n//= 10); s  \\> 10
 [rud1] my.mut(n= 27, k= 0);
-while(1 != n, n= if(0 != n % 2, 3 * n + 1, n / 2); k+= 1);
+while(1 != n, n= if(n % 2, 3 * n + 1, n / 2); k+= 1);
 k  \\> 111
 [rud1] my.mut(n= 1234); do {n*= 2} until n > 1000; n  \\> 2468
 ```
@@ -294,7 +294,7 @@ big  \\> 14
 loop one level up: below, a negative number ends its row.
 
 ```text
-[rud1] my(L= [1..10]); my.mut(s= 0); for(x <- L, if(0 == x % 2, next()); s+= x); s  \\> 25
+[rud1] my(L= [1..10]); my.mut(s= 0); for(x <- L, if(!(x % 2), next()); s+= x); s  \\> 25
 ```
 
 ```text
@@ -375,12 +375,12 @@ two code points. A function of the family is also called on the value, with `._`
 **`error(msg)`.** An `error` that nothing guards ends the program, with status 1.
 
 ```text
-[rud1] my(half(n)= if(0 != n % 2, error("odd"), n / 2)); [half(8), guard(half(7), -1)]  \\> [4,-1]
+[rud1] my(half(n)= if(n % 2, error("odd"), n / 2)); [half(8), guard(half(7), -1)]  \\> [4,-1]
 ```
 
 ```text
 [rud1]
-my(half(n)= if(0 != n % 2, error("odd: " ~ str(n)), n / 2));
+my(half(n)= if(n % 2, error("odd: " ~ str(n)), n / 2));
 say(half(8));
 say(half(7));
 say("not reached");
@@ -395,7 +395,7 @@ Output:
 Standard error:
 
 ```text
-we exited <error("odd: 7 [E00eb94]")> at 091.rud:1:28
+we exited <error("odd: 7 [E00eb94]")> at 091.rud:1:23
   in (half at 091.rud:3:5, say at 091.rud:3:1)
 ```
 
@@ -919,12 +919,12 @@ One question, many spellings: `v % 2`, the low bit, the bit a shift by 1 drops, 
 ```text
 [rud1]
 my
-( odd(v)= if(0 == v, False, even(v - 1))
-, even(v)= if(0 == v, True, odd(v - 1))
+( odd(v)= if(!v, False, even(v - 1))
+, even(v)= if(!v, True, odd(v - 1))
 );
 my(ways=
 [ v -> 1 == v % 2                       /* the remainder */
-, v -> 0 != v % 2
+, v -> v % 2
 , v -> [False, True][v % 2]
 , v -> 1 == binand(v, 1)                /* the low bit */
 , v -> 1 == binand(1, v)
@@ -993,9 +993,9 @@ language writes, `seasoned` as one who knows it.
 /* Rosetta Code: FizzBuzz */
 my
 ( fizzbuzz(n)= if
-  ( 0 == n % 15, "FizzBuzz"
-  , 0 == n %  5, "Buzz"
-  , 0 == n %  3, "Fizz"
+  ( !(n % 15), "FizzBuzz"
+  , !(n %  5), "Buzz"
+  , !(n %  3), "Fizz"
   , n
   )
 );
@@ -1053,7 +1053,7 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Greatest common divisor */
-my(gcd(a, b)= if(0 == b, a, ._self(b, a % b)));
+my(gcd(a, b)= if(!b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
 ```
 
@@ -1071,10 +1071,10 @@ Output:
 my
 ( fib2(n)=                                         \\ [F(n), F(n + 1)]
   if
-  ( 0 == n
+  ( !n
   , [0, 1]
   , my([a, b]= ._self(n // 2), c= a * (2 * b - a), d= a^2 + b^2);
-    if(0 != n % 2, [d, c + d], [c, d])
+    if(n % 2, [d, c + d], [c, d])
   )
 , fib(n)= fib2(n)[0]
 );
@@ -1095,7 +1095,7 @@ Output:
 [rud1]
 /* Rosetta Code: Hailstone sequence */
 my
-( step(n)= if(0 != n % 2, 3 * n + 1, n / 2)
+( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
     fold((a, b) -> if(b[1] > a[1], b, a), [[n, #hailstone(n)] | n <- [1..N]])

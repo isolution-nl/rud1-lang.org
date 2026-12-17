@@ -44,7 +44,7 @@ come out, and the remainder is never negative.
 condition is false is `undef`, and `guard` gives a fallback.
 
 ```
-[rud1] my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), "odd")]  \\ [5,"odd"]
+[rud1] my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]  \\ [5,"odd"]
 ```
 
 Nothing is dropped silently: what the compiler sees is a compile error; at run time a
@@ -97,7 +97,7 @@ another type, and case mapping is the Standard's full one.
 named arguments, lazy lists.
 
 ```
-[rud1] [x^2 | x <- [1..10], 0 == x % 3]  \\ [9,36,81]
+[rud1] [x^2 | x <- [1..10], !(x % 3)]  \\ [9,36,81]
 ```
 
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect

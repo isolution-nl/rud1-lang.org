@@ -702,7 +702,7 @@ that an <code>error</code> ends is added to its stack. There is no <code>throw</
 state is no value: it has no literal and no <code>==</code>; <code>is_defined(x)</code> asks.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))
+( half(n)= if(!(n % 2), n // 2, error(&quot;odd&quot;))
 , twice_half(n)= 2 * half(n)
 );
 say(guard(twice_half(7), -1));
@@ -712,7 +712,7 @@ _= twice_half(7);
 say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>-1
 False</code></td></tr>
-<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
+<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:33
   in (half at 3:22, twice_half at 8:4)</code></td></tr>
 </table></div>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
@@ -753,7 +753,7 @@ generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</c
 <p>A range and a comprehension <code>[e | x &lt;- L, filter, …]</code> give their elements when asked, so a
 list may be endless (<code>oo</code> as a bound).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], !(x % 3)][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
 </table></div>
 <p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
 then kept; <code class="long">my(L= [mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.marks.fd=2</code>

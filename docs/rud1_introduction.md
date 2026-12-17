@@ -294,9 +294,9 @@ Each part can be a sequence with `;`.
 ```text
 ? my
   ( fizzbuzz(n)= if
-    ( 0 == n % 15, "FizzBuzz"
-    , 0 == n %  5, "Buzz"
-    , 0 == n %  3, "Fizz"
+    ( !(n % 15), "FizzBuzz"
+    , !(n %  5), "Buzz"
+    , !(n %  3), "Fizz"
     , n
     )
   );
@@ -312,7 +312,7 @@ tests (C's `do`, the body its own scope, `c` outside it). `for(i= a, b, body)` c
 list. The counter is immutable in the body; a loop that changes its counter is a `while`.
 
 ```text
-? my(step(n)= if(0 != n % 2, 3 * n + 1, n // 2));
+? my(step(n)= if(n % 2, 3 * n + 1, n // 2));
 ? my.mut(n= 27, k= 0);
 ? while
   ( 1 != n
@@ -379,7 +379,7 @@ Several generators stand in an inner pair of brackets. A list is lazy, so a rang
 to `oo` when only a part of it is used.
 
 ```text
-? [x^2 | x <- [1..10], 0 == x % 2]
+? [x^2 | x <- [1..10], !(x % 2)]
 > [4,16,36,64,100]
 
 ? [[i, j] | [i <- [1..3], j <- [i..3]]]
@@ -532,7 +532,7 @@ are no exceptions, and no `return`: `guard(x, fallback)` is `x` when `x` is defi
 is there, for the states below `error`; an `error` passes through it.
 
 ```text
-? my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), "odd")]
+? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]
 > [5,"odd"]
 
 ? my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint.str_r_w("12x"), 0)]

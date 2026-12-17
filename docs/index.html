@@ -236,7 +236,7 @@ and travels outward until something catches it: an <code>if</code>
 without "else" whose condition is false is <code>undef</code>, and
 <code>guard</code> gives a fallback.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
 </table></div>
 <p>Nothing is dropped silently: what the compiler sees is a compile
 error; at run time a statement whose result is thrown away while in a
@@ -285,7 +285,7 @@ another type, and case mapping is the Standard's full one.</p>
 hold both ends, placeholders, <code>defer</code>, named arguments, lazy
 lists.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 3)]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
 </table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
 it is told to: without <code>-w=1</code> an effect such as writing a

@@ -832,7 +832,7 @@ A state is no value: it has no literal and no \f[CR]==\f[R];
 .EX
 [rud1]
 my
-( half(n)= if(0 == n % 2, n // 2, error(\(dqodd\(dq))
+( half(n)= if(!(n % 2), n // 2, error(\(dqodd\(dq))
 , twice_half(n)= 2 * half(n)
 );
 say(guard(twice_half(7), \-1));
@@ -852,7 +852,7 @@ False
 Standard error:
 .IP
 .EX
-we exited <error(\(dqodd [E065208]\(dq)> at 2:35
+we exited <error(\(dqodd [E065208]\(dq)> at 2:33
   in (half at 3:22, twice_half at 8:4)
 .EE
 .PP
@@ -927,7 +927,7 @@ their elements when asked, so a list may be endless (\f[CR]oo\f[R] as a
 bound).
 .IP
 .EX
-[rud1] [x\(ha2 | x <\- [1..oo], 0 == x % 3][0..3]  \(rs\(rs> [9,36,81,144]
+[rud1] [x\(ha2 | x <\- [1..oo], !(x % 3)][0..3]  \(rs\(rs> [9,36,81,144]
 .EE
 .PP
 gp\(aqs comprehensions are eager.
