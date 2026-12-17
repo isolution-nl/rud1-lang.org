@@ -2499,7 +2499,7 @@ the greatest whole number whose square is not above x, x not below 0 (gp's sqrti
 ? sqrtint(99)
 > 9
 ? sqrtint(10^20)
-> 10000000000
+> 10^10
 ```
 
 <a id="sqrtnint"></a>
@@ -4440,9 +4440,9 @@ the mark of value k: %N the number (none with the numbers off), %% a %
 Calls: [`if`](#if), [`str`](#str)
 
 <a id="__REPL__.run"></a>
-### `__REPL__.run(prompt, mark, cont, indent)` (__REPL__)
+### `__REPL__.run(prompt, mark, cont, indent, short)` (__REPL__)
 
-the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark
+the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark; a whole number \>= short as its shortest perfect power found cheaply (AQH)
 
 Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 

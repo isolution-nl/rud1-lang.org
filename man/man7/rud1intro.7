@@ -258,6 +258,8 @@ negative number a \f[CR]sint\f[R]; \f[CR]nat\f[R], \f[CR]int\f[R] and
 come out; \f[CR]//\f[R] is the whole quotient and \f[CR]%\f[R] the
 remainder, which is never negative.
 \f[CR]\(ha\f[R] is the power.
+The REPL shows a whole number from 10^10^ on that is an exact power as
+one, \f[CR]2\(ha100\f[R]; \f[CR]str(2\(ha100)\f[R] gives its digits.
 .IP
 .EX
 ? [7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]
@@ -267,7 +269,7 @@ remainder, which is never negative.
 > [\-4,1,\-3,1]
 
 ? [2\(ha100, 2\(ha\-3, \-3\(ha2]
-> [1267650600228229401496703205376,0.125,\-9]
+> [2\(ha100,0.125,\-9]
 .EE
 .PP
 Sound all over: a value is what it says, or there is none.

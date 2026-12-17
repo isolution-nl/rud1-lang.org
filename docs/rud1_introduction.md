@@ -103,7 +103,7 @@ Whole numbers have no size limit. A literal without a sign is a `uint` (natural 
 negative number a `sint`; `nat`, `int` and `rat` are short aliases of `uint`, `sint`
 and `urat`. `/` is exact and gives a fraction when the division does not come out;
 `//` is the whole quotient and `%` the remainder, which is never negative. `^` is the
-power.
+power. The REPL shows a whole number from $`10^{10}`$ on that is an exact power as one, `2^100`; `str(2^100)` gives its digits.
 
 ```text
 ? [7 / 2, 7 // 2, 7 % 2, 12 / 4, 1/3 + 1/6]
@@ -113,7 +113,7 @@ power.
 > [-4,1,-3,1]
 
 ? [2^100, 2^-3, -3^2]
-> [1267650600228229401496703205376,0.125,-9]
+> [2^100,0.125,-9]
 ```
 
 Sound all over: a value is what it says, or there is none. A `uint` minus a larger `uint`

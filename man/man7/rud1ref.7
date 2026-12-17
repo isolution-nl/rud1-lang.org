@@ -2380,7 +2380,7 @@ the greatest whole number whose square is not above x, x not below 0
 ? sqrtint(99)
 > 9
 ? sqrtint(10\(ha20)
-> 10000000000
+> 10\(ha10
 .EE
 .SS \f[CR]sqrtnint(x, k)\f[R] (numbers)
 the whole k\-th root of x, the greatest whole number whose k\-th power
@@ -3921,9 +3921,10 @@ ending in a void form (say(x))
 the mark of value k: %N the number (none with the numbers off), %% a %
 .PP
 Calls: \f[CR]if\f[R], \f[CR]str\f[R]
-.SS \f[CR]__REPL__.run(prompt, mark, cont, indent)\f[R] (\f[B]REPL\f[R])
+.SS \f[CR]__REPL__.run(prompt, mark, cont, indent, short)\f[R] (\f[B]REPL\f[R])
 the REPL (spec \(sc4a): entries read until the input ends or \(rsq, each
-value shown after the mark
+value shown after the mark; a whole number >= short as its shortest
+perfect power found cheaply (AQH)
 .PP
 Calls: \f[CR]__REPL__.chomp\f[R], \f[CR]__REPL__.fix\f[R],
 \f[CR]__REPL__.line\f[R], \f[CR]__REPL__.mark\f[R],

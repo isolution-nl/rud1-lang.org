@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>rud1: Tutorial</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+<style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
+<link rel="stylesheet" href="site.css?v=25f37078" />
+</head>
+<body>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html" class="here">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
+<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
+<p><em>This document speaks from the future: it shows rud1 as of its first fully operating
+release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
+line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
+<p>Layout: every opening bracket starts its line with its first item, commas lead, every closing bracket stands under its opener.</p>
+<p>The Ruddles are Ann, the mother, and her two children, Bob and Cas. Ann keeps the family's
+papers: deeds, a will, the passwords to the photo archive. She wants the papers safe, and she
+wants her children to be able to open them together when she cannot. Dee Holm, the family's notary, is no Ruddle; she helps.
+Over these steps we build what they need, one piece of rud1 at a time.</p>
+<h2 id="numbers-that-are-what-they-say">Numbers that are what they say</h2>
+<p>Ann leaves a third of everything to each of the three of them, herself included.
+Do the thirds add up?</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1/3 + 1/3 + 1/3, 7 / 2, 2^100]</code></td><td class="r"><code>[1,3.5,2^100]</code></td></tr>
+</table></div>
+<p>Exactly 1. A division that does not come out stays a fraction, and a whole number has no
+size limit. Nothing is rounded unless you ask. A long whole number is shown short, as the power
+it is; its value keeps all 31 digits, and <code>%d</code> writes them.</p>
+<h2 id="data-first">Data first</h2>
+<p>The family, as data. Each member is a record, with named parts; <code>nr</code> numbers them, for the shares of step 9. A function and a comprehension give their ages:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( family=
+  [ [name: &quot;Ann&quot;, born: 1961, nr: 1]
+  , [name: &quot;Bob&quot;, born: 1990, nr: 2]
+  , [name: &quot;Cas&quot;, born: 1993, nr: 3]
+  ]
+);
+my(age(m, year)= year - m.born);
+say([[m.name, age(m, 2026)] | m &lt;- family]);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code class="long">[[&quot;Ann&quot;,65],[&quot;Bob&quot;,36],[&quot;Cas&quot;,33]]</code></pre>
+<p>The names <code>name</code>, <code>born</code> and <code>nr</code> are written three times. Once the records are plain, the same
+list can be written with the names once: the plain rows first, then each row spread into the
+placeholders <code>_1</code> to <code>_3</code>:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
+( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]
+, family= [ [name: _1, born: _2, nr: _3] |@ people ]
+);</code></td><td class="r"></td></tr>
+</table></div>
+<p>Records like these also come ready-made from a database: a query gives one record per row,
+named by the columns. The steps below use <code>family</code>.</p>
+<h2 id="when-the-answer-is-not-a-number">When the answer is not a number</h2>
+<p>How many years before Bob was born was Ann born? Written backwards:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(born= nat(1990));
+say(1961 - born);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code></code></pre>
+<p>Standard error:</p>
+<pre class="text"><code class="long">we exited &lt;underflow&gt; at 004.rud:2:5</code></pre>
+<p>A <code>nat</code> is a natural number; it has no -29. rud1 does not hand you a wrong number: the result
+is the state <code>underflow</code>, and the run stops where it was made. Say that a negative is meant:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(born= nat(1990));
+say(int(1961) - born);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>-29</code></pre>
+<h2 id="text-counts-what-you-see">Text counts what you see</h2>
+<p>Cas signs her messages with a family emoji:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f= &quot;👨\u{200d}👩\u{200d}👧&quot;);
+say([#f, #f._codepoint_r_w(), #f._byte_r_w()]);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>[1,5,18]</code></pre>
+<p>One thing on the screen, five code points, eighteen bytes. <code>#</code> counts what you see; the other
+counts are views you ask for by name: <code>_codepoint_r_w</code> reads the text as code points,
+<code>_byte_r_w</code> as bytes.</p>
+<h2 id="a-secret-in-pieces">A secret in pieces</h2>
+<p>Ann's archive password is a number; take 3 to keep it short. She wants any two of her
+children plus the notary, or herself, to be able to rebuild it, and no single person to see it.
+Shamir's trick: hide the secret as the constant term of a polynomial, hand out points on it.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( secret= 3
+, f(x)= secret + 5*x + 7*x^2
+, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+);
+say(shares);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>[[1,15],[2,41],[3,81]]</code></pre>
+<p>Any three points fix a curve of degree 2, so three shares rebuild the polynomial, and its value
+at 0 is the secret. In exact fractions, Lagrange's formula fits on a screen:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( secret= 3                                \\ as above
+, f(x)= secret + 5*x + 7*x^2
+, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+, at_zero(pts)=
+  fold
+  ( (s, p) -&gt; s + p[1] * fold
+    ( (a, q) -&gt; if(q[0] == p[0], a, a * q[0] / (int(q[0]) - p[0]))
+    , 1
+    , pts
+    )
+  , 0
+  , pts
+  )
+);
+say(at_zero(shares));</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>3</code></pre>
+<p>Leave out the <code>int(…)</code> and it ends in <code>&lt;underflow&gt;</code>, as in step 3: <code>q[0] - p[0]</code> goes below
+zero on <code>nat</code>s. The state caught the mistake before it became a wrong secret.</p>
+<h2 id="rules-as-data">Rules as data</h2>
+<p>Ann writes her rule: herself, or Dee together with one of her children.
+A rule is a record, built by two small functions, and judged by a third:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
+, who(n)= [who: n]
+, any(k, L)= [any: k, of: L]
+, rule=
+  any
+  ( 1
+  , [ who(&quot;Ann&quot;)
+    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    ]
+  )
+, meets(r, here)=
+  if
+  ( names(r) == [&quot;who&quot;]
+  , has(here, r.who)
+  , #[1 | p &lt;- r.of, ._self(p, here)] &gt;= r.any
+  )
+);
+my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
+for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>[&quot;Bob&quot;,&quot;Cas&quot;]: False
+[&quot;Dee&quot;,&quot;Cas&quot;]: True
+[&quot;Ann&quot;]: True</code></pre>
+<p>The loop needs no name for its element: without one, <code>_1</code> is the element, at any depth
+(here also inside <code>meets(…)</code>):</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
+, who(n)= [who: n]
+, any(k, L)= [any: k, of: L]
+, rule=
+  any
+  ( 1
+  , [ who(&quot;Ann&quot;)
+    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    ]
+  )
+, meets(r, here)=
+  if
+  ( names(r) == [&quot;who&quot;]
+  , has(here, r.who)
+  , #[1 | p &lt;- r.of, ._self(p, here)] &gt;= r.any
+  )
+);
+my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
+for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<p>Shortest of all, the <code>@</code> of the spread in front of the list, which calls
+<code>._sayf</code> once for each element:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
+, who(n)= [who: n]
+, any(k, L)= [any: k, of: L]
+, rule=
+  any
+  ( 1
+  , [ who(&quot;Ann&quot;)
+    , any(2, [who(&quot;Dee&quot;), any(1, [who(&quot;Bob&quot;), who(&quot;Cas&quot;)])])
+    ]
+  )
+, meets(r, here)=
+  if
+  ( names(r) == [&quot;who&quot;]
+  , has(here, r.who)
+  , #[1 | p &lt;- r.of, ._self(p, here)] &gt;= r.any
+  )
+);
+@[ [&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;] ]
+ ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1));</code></td><td class="r"></td></tr>
+</table></div>
+<p>Bob and Cas together are not enough; Dee with Cas is; Ann alone is. rud1 has no word for
+“is in the list''; <code>has</code> is ours, three lines up, and could be any test we like. <code>meets</code> calls itself
+as <code>._self</code>: a function names itself by that word, so a rename never misses a place.</p>
+<h2 id="the-real-thing-a-prime-field">The real thing: a prime field</h2>
+<p>With whole numbers, a share gives away something about the secret. Shamir works in a prime
+field: every number taken modulo a prime <code>p</code>. rud1 has that as a value, <code>Mod(n, p)</code>, and the
+arithmetic follows it; a division is the inverse modulo <code>p</code>, and the code of step 5 hardly changes:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( p= 2^61 - 1                             \\ a Mersenne prime
+, secret= Mod(271828182845904523, p)      \\ the first digits of e
+, a= Mod(1618033988749894848, p)          \\ of the golden ratio
+, b= Mod(1414213562373095048, p)          \\ of the square root of 2
+, f(x)= secret + a*x + b*x^2
+, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+, at_zero(pts)=
+  fold
+  ( (s, q) -&gt; s + q[1] * fold
+    ( (m, r) -&gt; if(r[0] == q[0], m, m * r[0] / (Mod(r[0], p) - q[0]))
+    , 1
+    , pts
+    )
+  , 0
+  , pts
+  )
+);
+say(shares[0]);
+say(at_zero(shares) == secret);
+say(at_zero([shares[2], shares[0], shares[1]]) == secret);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>[1,Mod(998232724755200468, 2305843009213693951)]
+True
+True</code></pre>
+<p>The order of the shares does not matter. The numbers are digits of known constants, fixed here, so the output can be shown; Ann's real ones come from <code>random(p)</code>.</p>
+<h2 id="ids-that-never-mix">Ids that never mix</h2>
+<p>Ann numbers the holders and the papers. Both are whole numbers, and that is the danger: a
+holder's number where a paper's belongs is still a number, and nothing would notice. So each
+gets a type of its own, made <code>new</code> from <code>nat</code>:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type HolderId = new nat;
+type PaperId = new nat;
+my
+( bob= HolderId(2)
+, will= PaperId(2)
+);
+say(bob === HolderId(2));
+say(bob === will);
+say(nat(bob) == nat(will));</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code>True
+False
+True</code></pre>
+<p>A <code>new</code> type keeps the values and nothing else: no implicit cast either way, only <code>==</code>, <code>===</code>
+and the two conversions. Mixing them is caught before the program runs:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type HolderId = new nat;
+type PaperId = new nat;
+my
+( bob= HolderId(2)
+, will= PaperId(2)
+);
+say(bob == will);
+say(bob + 1);</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code></code></pre>
+<p>Standard error:</p>
+<pre class="text"><code class="long">014.rud:7:5 error == of a HolderId and a PaperId</code></pre>
+<p><code>bob === will</code> is simply False, as <code>1 === True</code> is: two values of different types are never
+identical. <code>==</code> and <code>+</code> would need a meaning across the types, and there is none, so they are
+errors. <code>nat(bob)</code> is the way back, written out where it is meant.</p>
+<h2 id="each-share-to-its-own-file">Each share to its own file</h2>
+<p>Every holder gets a file with their share. Writing files changes the world outside the
+program, so rud1 first runs dry: it shows what it would write and writes nothing.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;format&quot;);
+my
+( family=                                       \\ as in step 2
+  [ [name: &quot;Ann&quot;, born: 1961, nr: 1]
+  , [name: &quot;Bob&quot;, born: 1990, nr: 2]
+  , [name: &quot;Cas&quot;, born: 1993, nr: 3]
+  ]
+, p= 2^61 - 1
+, secret= Mod(floor(exp(1) * 10^17), p)       \\ e: 271828182845904523
+, a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
+, b= Mod(floor(sqrt(2) * 10^18), p)           \\ 1414213562373095048
+, f(x)= secret + a*x + b*x^2
+, holders= [[name: m.name, x: m.nr] | m &lt;- family]
+);
+
+for
+( h &lt;- holders
+, fs.write
+  ( h.name ~ &quot;.share&quot;
+  , format.sprintf(&quot;%d %d\n&quot;, h.x, lift(f(h.x)))
+  )
+);
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code></code></pre>
+<p>Standard error:</p>
+<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:18:3 [dry_run.held]
+didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:18:3 [dry_run.held]
+didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:18:3 [dry_run.held]</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>trud1 -w=1 015.rud</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>cat Ann.share
+1 998232724755200468</code></td><td class="r"></td></tr>
+</table></div>
+<p>The polynomial is the one of step 7. <code>-w=1</code> makes the run wet: now the files are written.</p>
+<h2 id="a-child-process-a-paperrudk1ks-fingerprint">A child-process: a paper's fingerprint</h2>
+<p>Dee wants to know later that the will was not changed. Its SHA-256 hash is its fingerprint;
+<code>shasum</code> computes it, as a child-process whose output rud1 reads through a pipe.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( paper= &quot;will.txt&quot;
+, c= [&quot;/usr/bin/shasum&quot;, &quot;-a&quot;, &quot;256&quot;, paper]._run(out: pipe())
+, line= c.out._read()
+, st= c._await()
+);
+if(st != 0, ._sayf(&quot;shasum failed: %s&quot;, st), ._sayf(&quot;%s: %s&quot;, paper, line._splitw()[0]));
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<p>With <code>-w=1</code>:</p>
+<pre class="text"><code class="long">will.txt: 9e045e4b23d45c21a72cdec4e8ace921604a7b9ad07a6abdeafeec4b3d07767b</code></pre>
+<p>Starting a child-process is also an effect held in a dry run: without <code>-w=1</code> the child is not
+started, and its output is the end of data, <code>&lt;eod&gt;</code>.</p>
+<h2 id="tasks-ask-everyone-at-once">Tasks: ask everyone at once</h2>
+<p>To open the papers, the holders hand in their shares. Rather than one after the other, rud1
+asks all three at once, each as a task, and waits for the answers; a holder who does not
+answer within two seconds ends that task with an error instead of a wait forever.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+( family=                                         \\ as in step 2
+  [ [name: &quot;Ann&quot;, born: 1961, nr: 1]
+  , [name: &quot;Bob&quot;, born: 1990, nr: 2]
+  , [name: &quot;Cas&quot;, born: 1993, nr: 3]
+  ]
+, holders= [m.name | m &lt;- family]
+, ask(name)= fs.read(name ~ &quot;.share&quot;)
+);
+
+my.mut(asked= []);
+for(h &lt;- holders, asked~= [task([do: () -&gt; ask(h), timeout: 2])._run()]);
+for(t &lt;- asked, print(t._await()));
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<p>With <code>-w=1</code>:</p>
+<pre class="text"><code>1 998232724755200468
+2 2247221382196992558
+3 1712951145957586842</code></pre>
+<p>The tasks are started in a <code>for</code> loop, not in a comprehension: a comprehension is pure, and
+reading a file is not. A task that runs past its timeout gives <code class="long">the timeout expired [timeout.expired]</code> where it is awaited.</p>
+<h2 id="over-the-network-dee-hands-out-a-share">Over the network: Dee hands out a share</h2>
+<p>Dee keeps the share files and answers a holder who asks by name. A listening socket is a
+handle whose reads are connections; it listens on this machine only (127.0.0.1) unless told
+otherwise. Bob asks from a task of his own, so both sides run in one program here.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(srv= open(listen: [port: 8765]));
+
+\\ Bob asks for his share, in a task of his own
+my
+( ask(name)=
+  { my(c= open(tcp: [host: &quot;127.0.0.1&quot;, port: 8765]));
+    c._say(name);
+    my(share= c._line());
+    c._close();  \\ superfluous explicit close
+    share
+  }
+, bob= task(() -&gt; ask(&quot;Bob&quot;))._run()
+);
+
+\\ Dee&#39;s side: one request, a holder&#39;s name, answered with that holder&#39;s share
+my
+( c= srv._line(timeout: 5)
+, name= c._line()._chomp()
+);
+c._print(fs.read(name ~ &quot;.share&quot;));
+c._close();  \\ close early, because we should
+
+print(bob._await());
+0;</code></td><td class="r"></td></tr>
+</table></div>
+<p>With <code>-w=1</code>:</p>
+<pre class="text"><code>2 2247221382196992558</code></pre>
+<p>The listener belongs to the code that opened it: a task cannot read another's handle
+(<code>handle.not_owner</code>), so Dee serves from the main program and Bob connects from his task.
+<code>srv._line(timeout: 5)</code> waits at most five seconds for a connection.</p>
+</body>
+</html>

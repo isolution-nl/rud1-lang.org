@@ -188,7 +188,7 @@
 <link rel="stylesheet" href="site.css?v=25f37078" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
 <p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
@@ -2935,7 +2935,7 @@ digits on demand</p>
 (gp's sqrtint; AHO)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(99)</code></td><td class="r"><code>9</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(10^20)</code></td><td class="r"><code>10000000000</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(10^20)</code></td><td class="r"><code>10^10</code></td></tr>
 </table></div>
 <p><a id="sqrtnint"></a></p>
 <h3 id="sqrtnintx-k-numbers"><code>sqrtnint(x, k)</code> (numbers)</h3>
@@ -5202,10 +5202,11 @@ id="__repl__markmark-k-on-repl"><code>__REPL__.mark(mark, k, on)</code>
 href="#str"><code>str</code></a></p>
 <p><a id="__REPL__.run"></a></p>
 <h3
-id="__repl__runprompt-mark-cont-indent-repl"><code class="long">__REPL__.run(prompt, mark, cont, indent)</code>
+id="__repl__runprompt-mark-cont-indent-short-repl"><code class="long">__REPL__.run(prompt, mark, cont, indent, short)</code>
 (<strong>REPL</strong>)</h3>
 <p>the REPL (spec §4a): entries read until the input ends or \q, each
-value shown after the mark</p>
+value shown after the mark; a whole number &gt;= short as its shortest
+perfect power found cheaply (AQH)</p>
 <p>Calls: <a href="#__REPL__.chomp"><code>__REPL__.chomp</code></a>, <a
 href="#__REPL__.fix"><code>__REPL__.fix</code></a>, <a
 href="#__REPL__.line"><code>__REPL__.line</code></a>, <a
