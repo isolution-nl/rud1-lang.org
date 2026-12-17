@@ -154,7 +154,7 @@ The examples are checked.
 \f[CR].signals.usr1\f[R], \f[CR].signals.usr2\f[R],
 \f[CR].signals.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
 \f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
-\f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R]
+\f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R], \f[CR]timer\f[R]
 .IP \(bu 2
 \f[B]text\f[R]: \f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
 \f[CR]str.NF1C_r_w\f[R], \f[CR]str.NFC_r_w\f[R], \f[CR]str.NFD_r_w\f[R],
@@ -889,6 +889,10 @@ today(x) \(-> ._today(x)
 unpack(x) \(-> ._unpack(x)
 .IP \(bu 2
 task(x) \(-> ._task(x)
+.IP \(bu 2
+timer(s) \(-> ._timer(s) \-\- a wait, a task that is awaited (AQJ, batch
+84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+of the tasks (pure)
 .IP \(bu 2
 apply(f, L) \(-> L._apply(f) \-\- the list is the receiver (the user,
 2026\-11\-28: \(dqThe dot\-underscore\-names should be their base
@@ -1904,24 +1908,29 @@ evaluated
 whether the regex r matches in the str or bytes s, a normal answer, no
 state (AQK): without groups True or False, so match(re\(dqa$\(dq, s) &&
 \&...
-is a guard; with groups the leftmost match, [whole, \&...], element 0
-the whole match, then each group in order, a named one
-(\f[CR](?P<name>\&...)\f[R]) by its name, False for a group that took no
-part, and [] when there is none
+is a guard; with groups the leftmost match as its tree (AQM): node 0 the
+whole match, then a node for each group by the number of its (, a named
+one by its name, each [pos:, len:, text:, kids:] (pos and len in
+grapheme clusters on a str, in bytes on bytes; kids the groups right
+inside), a group that took no part with pos, len and text undef; then
+re, subject and the views text, pre, post and captures (the groups\(aq
+texts); a repeated group keeps its last round; [] when there is none
 .IP
 .EX
-? match(re\(dq(\(rsd+)\-(\(rsd+)\(dq, \(dqon 2024\-12\(dq)
-> [\(dq2024\-12\(dq,\(dq2024\(dq,\(dq12\(dq]
+? my(m= match(re\(dq(\(rsd+)\-(\(rsd+)\(dq, \(dqon 2024\-12\(dq)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
+> [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq,[\(dq2024\(dq,\(dq12\(dq]]
 ? [match(re\(dqa$\(dq, \(dqba\(dq), match(re\(dqa$\(dq, \(dqab\(dq), match(re\(dq(a)$\(dq, \(dqab\(dq)]
 > [True,False,[]]
 .EE
 .SS \f[CR]matchall(r, s)\f[R] (text)
-every match of the regex r in s, left to right, each as match gives it;
-an empty match right after a match is none (RE2\(aqs rule)
+every match of the regex r in s, left to right, each as its tree (as
+match gives one with groups; AQM), a lazy list: a tree is made when it
+is read, the next match looked for when the walk gets there; an empty
+match right after a match is none (RE2\(aqs rule)
 .IP
 .EX
-? matchall(re\(dqa+\(dq, \(dqcaaba\(dq)
-> [[\(dqaa\(dq],[\(dqa\(dq]]
+? [m.text | m <\- matchall(re\(dqa+\(dq, \(dqcaaba\(dq)]
+> [\(dqaa\(dq,\(dqa\(dq]
 .EE
 .SS \f[CR]max(\(atv[1...])\f[R] (numbers)
 the greatest of the arguments, or of the elements of a single list, all
@@ -2550,15 +2559,15 @@ the version of Unicode the text functions follow, [major, minor, update]
 s with each match of the regex r (the first count of them) replaced by
 the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
 groups and \(rs\(rs a backslash (RE2\(aqs); t is of s\(aqs kind, str or
-bytes; or t a function, called with each match as match gives it (the
-whole match, then its groups by number and by name), its value, of
-s\(aqs kind, put in as it is (queue 384, as Python\(aqs re.sub with a
-function)
+bytes; or t a function, called with each match as its tree (AQM: m.text
+the whole match, m[1].text a group\(aqs text, m.y.text the group named
+y), its value, of s\(aqs kind, put in as it is (queue 384, as
+Python\(aqs re.sub with a function)
 .IP
 .EX
 ? subst(re\(dq(\(rsw+)\(at\(dq, \(dqann\(at bob\(at\(dq, q\(dq[\(rs1]\(dq)
 > \(dq[ann] [bob]\(dq
-? subst(re\(dq(?P<first>\(rsw+) (?P<last>\(rsw+)\(dq, \(dqAda Lovelace\(dq, (m) \-> m.last \(ti \(dq, \(dq \(ti m.first)
+? subst(re\(dq(?P<first>\(rsw+) (?P<last>\(rsw+)\(dq, \(dqAda Lovelace\(dq, (m) \-> m.last.text \(ti \(dq, \(dq \(ti m.first.text)
 > \(dqLovelace, Ada\(dq
 .EE
 .PP
@@ -2606,6 +2615,11 @@ the template of parts written in the str s, as the literal t{\&...}
 writes it: template(\(dqC*\(dq) is t{C*}
 .SS \f[CR]time()\f[R] (program)
 the seconds since 1970\-01\-01 UTC, a real
+.SS \f[CR]timer(s)\f[R] (tasks)
+a task that waits: timer(s)._await() ends True after s seconds, any
+number 0 or more (timer(0.25)), the corner asleep meanwhile;
+timer(steps: n) after n rounds of the tasks, pure; awaited as any task
+(AQJ)
 .SS \f[CR]today()\f[R] (program)
 today\(aqs date in UTC, a str, 2026\-12\-12
 .SS \f[CR]transpose(M)\f[R] (lists)

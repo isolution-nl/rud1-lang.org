@@ -29,7 +29,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.NF1C_r_w`](#str.NF1C_r_w), [`str.NFC_r_w`](#str.NFC_r_w), [`str.NFD_r_w`](#str.NFD_r_w), [`str.NFKC_r_w`](#str.NFKC_r_w), [`str.NFKD_r_w`](#str.NFKD_r_w), [`str.byte_r_w`](#str.byte_r_w), [`str.chomp`](#str.chomp), [`str.codepoint_r_w`](#str.codepoint_r_w), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.grapheme_r_w`](#str.grapheme_r_w), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bool.str_r_w`](#bool.str_r_w), [`bytes`](#bytes), [`decimal`](#decimal), [`decimal.str_r_w`](#decimal.str_r_w), [`f64`](#f64), [`int`](#int), [`int.str_r_w`](#int.str_r_w), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`nat.str_r_w`](#nat.str_r_w), [`num`](#num), [`num.str_r_w`](#num.str_r_w), [`rat`](#rat), [`rat.str_r_w`](#rat.str_r_w), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sint.str_r_w`](#sint.str_r_w), [`sleb128`](#sleb128), [`srat`](#srat), [`srat.str_r_w`](#srat.str_r_w), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint.str_r_w`](#uint.str_r_w), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`urat.str_r_w`](#urat.str_r_w), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
@@ -774,6 +774,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - today(x) → .\_today(x)
 - unpack(x) → .\_unpack(x)
 - task(x) → .\_task(x)
+- timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(steps: n).\_await() n rounds of the tasks (pure)
 - apply(f, L) → L.\_apply(f) -- the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
 - await(x) → .\_await(x)
 - binand(x) → .\_binand(x)
@@ -1859,11 +1860,11 @@ mark\_once when the bool c is True; once the flag is set c is not evaluated
 <a id="match"></a>
 ### `match(r, s)` (text)
 
-whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match, \[whole, …\], element 0 the whole match, then each group in order, a named one (`(?P<name>…)`) by its name, False for a group that took no part, and \[\] when there is none
+whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each \[pos:, len:, text:, kids:\] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and captures (the groups' texts); a repeated group keeps its last round; \[\] when there is none
 
 ```
-? match(re"(\d+)-(\d+)", "on 2024-12")
-> ["2024-12","2024","12"]
+? my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
+> ["2024-12","2024",8,"on ",["2024","12"]]
 ? [match(re"a$", "ba"), match(re"a$", "ab"), match(re"(a)$", "ab")]
 > [True,False,[]]
 ```
@@ -1871,11 +1872,11 @@ whether the regex r matches in the str or bytes s, a normal answer, no state (AQ
 <a id="matchall"></a>
 ### `matchall(r, s)` (text)
 
-every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
+every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
 
 ```
-? matchall(re"a+", "caaba")
-> [["aa"],["a"]]
+? [m.text | m <- matchall(re"a+", "caaba")]
+> ["aa","a"]
 ```
 
 <a id="max"></a>
@@ -2777,12 +2778,12 @@ the version of Unicode the text functions follow, \[major, minor, update\]
 <a id="subst"></a>
 ### `subst(r, s, t, count= oo)` (text)
 
-s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as match gives it (the whole match, then its groups by number and by name), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
 
 ```
 ? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
 > "[ann] [bob]"
-? subst(re"(?P<first>\w+) (?P<last>\w+)", "Ada Lovelace", (m) -> m.last ~ ", " ~ m.first)
+? subst(re"(?P<first>\w+) (?P<last>\w+)", "Ada Lovelace", (m) -> m.last.text ~ ", " ~ m.first.text)
 > "Lovelace, Ada"
 ```
 
@@ -2842,6 +2843,11 @@ the template of parts written in the str s, as the literal t{…} writes it: tem
 ### `time()` (program)
 
 the seconds since 1970-01-01 UTC, a real
+
+<a id="timer"></a>
+### `timer(s)` (tasks)
+
+a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure; awaited as any task (AQJ)
 
 <a id="today"></a>
 ### `today()` (program)

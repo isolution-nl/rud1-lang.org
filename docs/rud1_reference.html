@@ -531,7 +531,8 @@ href="#.timeout"><code>.timeout</code></a>, <a
 href="#.tries"><code>.tries</code></a>, <a
 href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
-href="#task"><code>task</code></a></li>
+href="#task"><code>task</code></a>, <a
+href="#timer"><code>timer</code></a></li>
 <li><strong>text</strong>: <a href="#match"><code>match</code></a>, <a
 href="#matchall"><code>matchall</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
@@ -1377,6 +1378,9 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <li>today(x) → ._today(x)</li>
 <li>unpack(x) → ._unpack(x)</li>
 <li>task(x) → ._task(x)</li>
+<li>timer(s) → ._timer(s) -- a wait, a task that is awaited (AQJ, batch
+84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+of the tasks (pure)</li>
 <li>apply(f, L) → L._apply(f) -- the list is the receiver (the user,
 2026-11-28: "The dot-underscore-names should be their base form.");
 <code>._apply(f, L)</code> keeps gp's order</li>
@@ -2376,20 +2380,26 @@ evaluated</p>
 <h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
 <p>whether the regex r matches in the str or bytes s, a normal answer,
 no state (AQK): without groups True or False, so match(re"a$", s)
-&amp;&amp; … is a guard; with groups the leftmost match, [whole, …],
-element 0 the whole match, then each group in order, a named one
-(<code>(?P&lt;name&gt;…)</code>) by its name, False for a group that
-took no part, and [] when there is none</p>
+&amp;&amp; … is a guard; with groups the leftmost match as its tree
+(AQM): node 0 the whole match, then a node for each group by the number
+of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos
+and len in grapheme clusters on a str, in bytes on bytes; kids the
+groups right inside), a group that took no part with pos, len and text
+undef; then re, subject and the views text, pre, post and captures (the
+groups' texts); a repeated group keeps its last round; [] when there is
+none</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,&quot;12&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,8,&quot;on &quot;,[&quot;2024&quot;,&quot;12&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(re&quot;a$&quot;, &quot;ba&quot;), match(re&quot;a$&quot;, &quot;ab&quot;), match(re&quot;(a)$&quot;, &quot;ab&quot;)]</code></td><td class="r"><code>[True,False,[]]</code></td></tr>
 </table></div>
 <p><a id="matchall"></a></p>
 <h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
-<p>every match of the regex r in s, left to right, each as match gives
-it; an empty match right after a match is none (RE2's rule)</p>
+<p>every match of the regex r in s, left to right, each as its tree (as
+match gives one with groups; AQM), a lazy list: a tree is made when it
+is read, the next match looked for when the walk gets there; an empty
+match right after a match is none (RE2's rule)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>matchall(re&quot;a+&quot;, &quot;caaba&quot;)</code></td><td class="r"><code>[[&quot;aa&quot;],[&quot;a&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[m.text | m &lt;- matchall(re&quot;a+&quot;, &quot;caaba&quot;)]</code></td><td class="r"><code>[&quot;aa&quot;,&quot;a&quot;]</code></td></tr>
 </table></div>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
@@ -3172,12 +3182,13 @@ update]</p>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
 and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a
-function, called with each match as match gives it (the whole match,
-then its groups by number and by name), its value, of s's kind, put in
-as it is (queue 384, as Python's re.sub with a function)</p>
+function, called with each match as its tree (AQM: m.text the whole
+match, m[1].text a group's text, m.y.text the group named y), its value,
+of s's kind, put in as it is (queue 384, as Python's re.sub with a
+function)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, &quot;Ada Lovelace&quot;, (m) -&gt; m.last ~ &quot;, &quot; ~ m.first)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, &quot;Ada Lovelace&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#t"><code>t</code></a></p>
@@ -3224,6 +3235,12 @@ writes it: template("C*") is t{C*}</p>
 <p><a id="time"></a></p>
 <h3 id="time-program"><code>time()</code> (program)</h3>
 <p>the seconds since 1970-01-01 UTC, a real</p>
+<p><a id="timer"></a></p>
+<h3 id="timers-tasks"><code>timer(s)</code> (tasks)</h3>
+<p>a task that waits: timer(s)._await() ends True after s seconds, any
+number 0 or more (timer(0.25)), the corner asleep meanwhile;
+timer(steps: n) after n rounds of the tasks, pure; awaited as any task
+(AQJ)</p>
 <p><a id="today"></a></p>
 <h3 id="today-program"><code>today()</code> (program)</h3>
 <p>today's date in UTC, a str, 2026-12-12</p>

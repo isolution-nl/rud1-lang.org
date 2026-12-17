@@ -204,6 +204,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `unpack(t{n:$uint "," s:$uint}, b"12,34")` is `[n:12,b",",s:34]`
 - `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
+- `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure (AQJ)
+  e.g. `[timer(0.01)._await(), timer(steps: 2)._await()]` is `[True,True]`
 - `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily (gp's apply; generation 68, ZN)
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
 - `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
@@ -356,11 +358,11 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
-- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match, [whole, …], element 0 the whole match, then each group in order, a named one (`(?Pname…)`) by its name, False for a group that took no part, and [] when there is none
-  e.g. `match(re"(\d+)-(\d+)", "on 2024-12")` is `["2024-12","2024","12"]`
-- `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as match gives it; an empty match right after a match is none (RE2's rule)
-  e.g. `matchall(re"a+", "caaba")` is `[["aa"],["a"]]`
-- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as match gives it (the whole match, then its groups by number and by name), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and captures (the groups' texts); a repeated group keeps its last round; [] when there is none
+  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]` is `["2024-12","2024",8,"on ",["2024","12"]]`
+- `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
+  e.g. `[m.text | m <- matchall(re"a+", "caaba")]` is `["aa","a"]`
+- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
   e.g. `subst(re"(\w+)@", "ann@ bob@", q"[\1]")` is `"[ann] [bob]"`
 
 ## Idioms
@@ -389,14 +391,14 @@ $ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.splitw("  two  words "
 ["two","words"]
 ```
 
-A regular expression (RE2: no backreferences, linear time); `match` gives undef when there is
-none. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
+A regular expression (RE2: no backreferences, linear time); `match` gives True or False without
+groups, with them the match tree (`m[1].text` a group's text, `m[1].pos` where, `m.pre`), `[]` when there is none. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
 decimal digit, `\w` any letter, digit or `_`, `\s` White_Space); the POSIX classes `[[:digit:]]` and so on
 take one ASCII character, and on bytes every class is ASCII; a range is `[a..z]`, and sets combine inside
 `[…]` by `-`, `&` and `+`, one kind per level (`[[a..z] - [aeiou]]` the consonants, `[\w - \d]`):
 
 ```sh
-$ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1], " ", m[2]); say(subst(re"o+", "foo boo", "0"));'
+$ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1].text, " ", m[2].text); say(subst(re"o+", "foo boo", "0"));'
 2024 12
 f0 b0
 ```

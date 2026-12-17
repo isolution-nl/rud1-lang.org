@@ -119,6 +119,7 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `today(x)` | `._today(x)` |
 | `unpack(x)` | `._unpack(x)` |
 | `task(x)` | `._task(x)` |
+| `timer(s)` | `._timer(s)` (a wait, a task that is awaited (AQJ, batch 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds of the tasks (pure)) |
 | `apply(f, L)` | `L._apply(f)` (the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
 | `binand(x)` | `._binand(x)` |

@@ -535,7 +535,7 @@ bind one of the names itself:
 <code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:37.6%"><col style="width:62.4%"></colgroup>
+<colgroup><col style="width:36.1%"><col style="width:63.9%"></colgroup>
 
 <thead>
 <tr>
@@ -659,6 +659,12 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <tr>
 <td><code>task(x)</code></td>
 <td><code>._task(x)</code></td>
+</tr>
+<tr>
+<td><code>timer(s)</code></td>
+<td><code>._timer(s)</code> (a wait, a task that is awaited (AQJ, batch
+84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+of the tasks (pure))</td>
 </tr>
 <tr>
 <td><code>apply(f, L)</code></td>
