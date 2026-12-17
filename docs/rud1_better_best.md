@@ -240,9 +240,8 @@ grep-ability."). Status: built.
 `True` and `False` are values of a type of their own, shown as `1` and `0`. A `bool` is no
 number: arithmetic on it is an `error`, `uint(b)` is 0 or 1, and a count of the elements that
 pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==` and
-`!=` (`0.1 === 1/10`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes a `bool` and nothing else: gp's
-`if(n%2, …)` is `if(0 != n % 2, …)`, `while(1, …)` is `while(True, …)`; `0`, `""` and `[]`
-are not false (decision 521).
+`!=` (`0.1 === 1/10`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes any value (lax conditions, the default since AKQ): `0`, `""`, `[]` and an empty record are false, so gp's
+`if(n%2, …)` is `if(n % 2, …)` in rud1 too, and `0 == v` is written `!v`; a literal condition is a compile error, `while(1, …)` is `while(True, …)`. rud1 tests emptiness where gp tests zeroness: `if([0, 0], …)` takes its first branch. Under `-p.condition=strict` a condition takes a `bool` only (decision 521).
 
 ```text
 [rud1] [uint(True) + uint(True), #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]

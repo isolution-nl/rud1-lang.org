@@ -330,8 +330,10 @@ Comparisons chain.
 There is no \f[CR]&&\f[R] and no \f[CR]||\f[R]: \f[CR]and\f[R] and
 \f[CR]or\f[R] stop at the first argument that decides, and \f[CR]!\f[R]
 is \(dqnot\(dq.
-A condition takes a \f[CR]bool\f[R]: \f[CR]if(0, 1, 2)\f[R] is a compile
-error, \f[CR]if(0 != n, 1, 2)\f[R] the form.
+A condition takes any value: \f[CR]0\f[R], \f[CR]\(dq\(dq\f[R],
+\f[CR][]\f[R] and the like are false (lax conditions, the default), so
+\f[CR]if(n, 1, 2)\f[R] is the form; a literal condition,
+\f[CR]if(0, 1, 2)\f[R], is a compile error (the branch never runs).
 .IP
 .EX
 ? [1 == 1.0, 1 === \(dq1\(dq, 1 < 2 <= 2, 1 <=> 2, and(True, False), or(False, True), !False]

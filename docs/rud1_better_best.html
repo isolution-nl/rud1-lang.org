@@ -650,9 +650,8 @@ grep-ability."). Status: built.</p>
 <p><code>True</code> and <code>False</code> are values of a type of their own, shown as <code>1</code> and <code>0</code>. A <code>bool</code> is no
 number: arithmetic on it is an <code>error</code>, <code>uint(b)</code> is 0 or 1, and a count of the elements that
 pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0 or 1 under <code>==</code> and
-<code>!=</code> (<code>0.1 === 1/10</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes a <code>bool</code> and nothing else: gp's
-<code>if(n%2, …)</code> is <code>if(0 != n % 2, …)</code>, <code>while(1, …)</code> is <code>while(True, …)</code>; <code>0</code>, <code>""</code> and <code>[]</code>
-are not false (decision 521).</p>
+<code>!=</code> (<code>0.1 === 1/10</code>, A45.4), never under <code>===</code> (<code>True === 1</code> is <code>False</code>), but not ordered (<code>True &lt; 2</code> is an <code>error</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes any value (lax conditions, the default since AKQ): <code>0</code>, <code>""</code>, <code>[]</code> and an empty record are false, so gp's
+<code>if(n%2, …)</code> is <code>if(n % 2, …)</code> in rud1 too, and <code>0 == v</code> is written <code>!v</code>; a literal condition is a compile error, <code>while(1, …)</code> is <code>while(True, …)</code>. rud1 tests emptiness where gp tests zeroness: <code>if([0, 0], …)</code> takes its first branch. Under <code>-p.condition=strict</code> a condition takes a <code>bool</code> only (decision 521).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[uint(True) + uint(True), #[x | x &lt;- [1, 5, 7], x &gt; 3]]</code></td><td class="r"><code>[2,2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>True &lt; 2</code></td><td class="r"><code>1:1 error &#39;True &lt; 2&#39;: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)</code></td></tr>

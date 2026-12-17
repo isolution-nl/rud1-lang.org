@@ -383,7 +383,7 @@ and tightened there as far as it goes.</p>
 number and refuses two values it cannot compare (a number and a <code>str</code>); <code>===</code> asks whether two
 values are the same, and gives <code>0</code> there. Comparisons chain. There is no <code>&amp;&amp;</code> and no
 <code>||</code>: <code>and</code> and <code>or</code> stop at the first argument that decides, and <code>!</code> is "not". A condition
-takes a <code>bool</code>: <code>if(0, 1, 2)</code> is a compile error, <code>if(0 != n, 1, 2)</code> the form.</p>
+takes any value: <code>0</code>, <code>""</code>, <code>[]</code> and the like are false (lax conditions, the default), so <code>if(n, 1, 2)</code> is the form; a literal condition, <code>if(0, 1, 2)</code>, is a compile error (the branch never runs).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1 == 1.0, 1 === &quot;1&quot;, 1 &lt; 2 &lt;= 2, 1 &lt;=&gt; 2, and(True, False), or(False, True), !False]</code></td><td class="r"><code>[True,False,True,-1,False,True,True]</code></td></tr>
 </table></div>

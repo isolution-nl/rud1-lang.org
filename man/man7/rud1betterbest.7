@@ -744,11 +744,16 @@ Against a number it is 0 or 1 under \f[CR]==\f[R] and \f[CR]!=\f[R]
 (\f[CR]True === 1\f[R] is \f[CR]False\f[R]), but not ordered
 (\f[CR]True < 2\f[R] is an \f[CR]error\f[R]), and it is no index
 (\f[CR]v[True]\f[R] is an \f[CR]error\f[R]).
-A condition takes a \f[CR]bool\f[R] and nothing else: gp\(aqs
-\f[CR]if(n%2, \&...)\f[R] is \f[CR]if(0 != n % 2, \&...)\f[R],
-\f[CR]while(1, \&...)\f[R] is \f[CR]while(True, \&...)\f[R];
-\f[CR]0\f[R], \f[CR]\(dq\(dq\f[R] and \f[CR][]\f[R] are not false
-(decision 521).
+A condition takes any value (lax conditions, the default since AKQ):
+\f[CR]0\f[R], \f[CR]\(dq\(dq\f[R], \f[CR][]\f[R] and an empty record are
+false, so gp\(aqs \f[CR]if(n%2, \&...)\f[R] is
+\f[CR]if(n % 2, \&...)\f[R] in rud1 too, and \f[CR]0 == v\f[R] is
+written \f[CR]!v\f[R]; a literal condition is a compile error,
+\f[CR]while(1, \&...)\f[R] is \f[CR]while(True, \&...)\f[R].
+rud1 tests emptiness where gp tests zeroness:
+\f[CR]if([0, 0], \&...)\f[R] takes its first branch.
+Under \f[CR]\-p.condition=strict\f[R] a condition takes a
+\f[CR]bool\f[R] only (decision 521).
 .IP
 .EX
 [rud1] [uint(True) + uint(True), #[x | x <\- [1, 5, 7], x > 3]]  \(rs\(rs> [2,2]

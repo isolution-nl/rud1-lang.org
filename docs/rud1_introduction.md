@@ -161,7 +161,7 @@ A comparison gives a `bool`, shown as `1` or `0`. `==` compares values across th
 number and refuses two values it cannot compare (a number and a `str`); `===` asks whether two
 values are the same, and gives `0` there. Comparisons chain. There is no `&&` and no
 `||`: `and` and `or` stop at the first argument that decides, and `!` is "not". A condition
-takes a `bool`: `if(0, 1, 2)` is a compile error, `if(0 != n, 1, 2)` the form.
+takes any value: `0`, `""`, `[]` and the like are false (lax conditions, the default), so `if(n, 1, 2)` is the form; a literal condition, `if(0, 1, 2)`, is a compile error (the branch never runs).
 
 ```text
 ? [1 == 1.0, 1 === "1", 1 < 2 <= 2, 1 <=> 2, and(True, False), or(False, True), !False]
