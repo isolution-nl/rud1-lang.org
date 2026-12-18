@@ -25,7 +25,7 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 | `embed.dir("data")` | `._embed.dir("data")` |
 | `str(x)` | `._types.str(x)` (the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
 | `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as str.splitw(s), uint.sum(L)) |
-| `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)) |
+| `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one cast to a number)) |
 | `decimal(x, d)` | `._decimal(x, d)` (decimal(s, d) reads a str (AQP)) |
 | `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 

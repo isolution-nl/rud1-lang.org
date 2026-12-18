@@ -867,7 +867,7 @@ signed result: <code>(4/2) - 3</code> is the <code>sint</code> -1, <code>1/2 - 3
 <li><strong>A <code>bool</code> and a number are not ordered, also inside the startup functions.</strong>
 <code>True &lt; 1</code> is an <code>error</code>, and so is <code>max(True, 0)</code>; nor is a <code>bool</code> compared with a number under <code>==</code> (<code>1 == True</code> is a compile error, Audit 04, 2026-12-10). For <code>max</code> the comparison is
 in the startup module, the message points at the call of <code>max</code>. Nor is a <code>bool</code> a number
-in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, <code>uint(True) + 1</code>, and
+in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, <code>uint(u1(True)) + 1</code>, and
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met, a <code>mut</code> when it runs.</strong>
@@ -941,8 +941,8 @@ where it is written and reads it as it is then.</li>
 <code>[False,True,2]</code>, <code>0</code>, <code>""</code> and <code>[]</code> false, the rest true. <code>-p.condition=strict</code> blocks it (ALD, 2026-12-09; from outside it binds the code, <code>use("lax_bool")</code> refused; in the code <code>no("lax_bool")</code> asks it to the block's end), and a
 condition takes a <code>bool</code> only (decision 521): the same code is then <code class="long">a condition takes a bool, not a uint: write True</code>.</li>
 <li><strong><code>1 === True</code> is <code>False</code>.</strong> A <code>bool</code> is no number (rule 1): <code>True</code> is not 1 and
-<code>False</code> not 0, so <code class="long">say([1 === True, uint(True) === 1])</code> is <code>[False,True]</code>: <code>===</code> tells whether two values are the
-same, and a <code>uint</code> and a <code>bool</code> never are, while the conversion <code>uint(True)</code> is written and gives 1.
+<code>False</code> not 0, so <code class="long">say([1 === True, u1(True) === 1])</code> is <code>[False,True]</code>: <code>===</code> tells whether two values are the
+same, and a <code>uint</code> and a <code>bool</code> never are, while the conversion <code>u1(True)</code> is written and gives 1 (AQQ: a native <code>u1</code>, as a <code>uint</code> is far too wide for a <code>bool</code>).
 Comparing them is no question to ask: <code>say(1 == True)</code> is the compile error <code class="long">'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)</code>. In Perl and gp a truth is a number, and
 <code>1 == (1 == 1)</code> holds; in rud1 a condition (with <code>lax_bool</code>, above) reads a number as a truth, a
 comparison never does (APM, queue 425, batch 77).</li>

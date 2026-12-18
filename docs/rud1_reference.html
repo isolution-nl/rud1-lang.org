@@ -609,9 +609,9 @@ href="#s64le"><code>s64le</code></a>, <a href="#s8"><code>s8</code></a>,
 <a href="#sint"><code>sint</code></a>, <a
 href="#sleb128"><code>sleb128</code></a>, <a
 href="#srat"><code>srat</code></a>, <a href="#str"><code>str</code></a>,
-<a href="#u128"><code>u128</code></a>, <a
-href="#u16"><code>u16</code></a>, <a
-href="#u16be"><code>u16be</code></a>, <a
+<a href="#u1"><code>u1</code></a>, <a
+href="#u128"><code>u128</code></a>, <a href="#u16"><code>u16</code></a>,
+<a href="#u16be"><code>u16be</code></a>, <a
 href="#u16le"><code>u16le</code></a>, <a
 href="#u32"><code>u32</code></a>, <a
 href="#u32be"><code>u32be</code></a>, <a
@@ -1240,7 +1240,8 @@ f64, int, nat, rat</li>
 <li>str.to_uppercase(s) → ._types.str.to_uppercase(s) -- a type's name
 space, as str.splitw(s), uint.sum(L)</li>
 <li>s128() → ._types.s128() -- the native types s8, s16, s32, s64, s128,
-u8, u16, u32, u64, u128 (queue 177)</li>
+u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one cast
+to a number)</li>
 <li>decimal(x, d) → ._decimal(x, d) -- decimal(s, d) reads a str
 (AQP)</li>
 <li>contfrac(x) → ._contfrac(x) -- as contfrac.nearest(x)</li>
@@ -2304,16 +2305,17 @@ error passed on (is_defined(1/0) is the error)</p>
 <p>conditions that take any value (the user: "We can suply some cast_ or
 lax_ modules.")</p>
 <p>With use("lax_bool") in a scope, a condition there (of if, while, !,
-and, or, a guard) takes a value of any type by that type's bool_r_w:
-False for the type's zero or empty (0, "", [], an empty record, set or
-bytes value), True for everything else ("0", [0], [[]] are True). It is
-in force by default (AKQ); under -p.condition=strict or after
-no("lax_bool") a condition takes a bool only (decision 521, ALD). The
-normalized code shows each such condition as its comparison (n != 0, #L
-!= 0), or as lax_bool.bool_r_w(x) where the type is not seen in the
-code; a text or bytes literal as written. A literal condition is fixed
-when compiled, the compile error "this branch never runs" (ALU), and so
-is a list written out (479).</p>
+and, or, a guard) takes a value of any type by that type's view bool(x)
+(AQP: a view named by its target type): False for the type's zero or
+empty (0, "", [], an empty record, set or bytes value), True for
+everything else ("0", [0], [[]] are True). It is in force by default
+(AKQ); under -p.condition=strict or after no("lax_bool") a condition
+takes a bool only (decision 521, ALD). The normalized code shows each
+such condition as its comparison (n != 0, #L != 0), or as
+lax_bool.bool(x) where the type is not seen in the code; a text or bytes
+literal as written. A literal condition is fixed when compiled, the
+compile error "this branch never runs" (ALU), and so is a list written
+out (479).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
@@ -3236,6 +3238,10 @@ towards 0 (UF, VA)</p>
 <a href="#ceil"><code>ceil</code></a>, <a
 href="#floor"><code>floor</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="u1"></a></p>
+<h3 id="u1x-types"><code>u1(x)</code> (types)</h3>
+<p>the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's
+one cast to a number, 0 or 1; u1(True) + 1 is overflow</p>
 <p><a id="u128"></a></p>
 <h3 id="u128x-types"><code>u128(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 2^128 - 1 (queue 177):
@@ -3987,10 +3993,10 @@ href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.lax_bool"></a></p>
 <h3 id="__core__lax_boolx-core"><code>__CORE__.lax_bool(x)</code>
 (<strong>CORE</strong>)</h3>
-<p>x where a bool is expected, under use("lax_bool"): its type's
-bool_r_w, False for the type's zero or empty (0, "", [], an empty
-record, set or bytes value), True for everything else ("0", [0], [[]]
-are True); oo and -oo True; a value not defined stays as it is</p>
+<p>x where a bool is expected, under use("lax_bool"): its type's view
+bool(x), False for the type's zero or empty (0, "", [], an empty record,
+set or bytes value), True for everything else ("0", [0], [[]] are True);
+oo and -oo True; a value not defined stays as it is</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>
@@ -5258,8 +5264,7 @@ href="#while"><code>while</code></a></p>
 id="formatfmt_digits_ofn-j-format"><code>format.fmt_digits_of(n, j)</code>
 (format)</h3>
 <p>the whole number n &gt;= 0 in j digits, zeros before it</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#str"><code>str</code></a></p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="format.fmt_exact"></a></p>
 <h3 id="formatfmt_exactx-format"><code>format.fmt_exact(x)</code>
 (format)</h3>
@@ -5282,8 +5287,7 @@ id="formatfmt_fracm-k-keep-format"><code>format.fmt_frac(m, k, keep)</code>
 keep</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#pack"><code>pack</code></a>,
-<a href="#str"><code>str</code></a>, <a
-href="#while"><code>while</code></a></p>
+<a href="#while"><code>while</code></a></p>
 <p><a id="format.fmt_fraction"></a></p>
 <h3 id="formatfmt_fractionx-format"><code>format.fmt_fraction(x)</code>
 (format)</h3>
@@ -5394,8 +5398,8 @@ str._printf("%#()s", -1/7)] &gt; ["0.8(3)","0.25","-0.(142857)"]</p>
 <p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#max"><code>max</code></a>, <a
-href="#srat"><code>srat</code></a>, <a href="#str"><code>str</code></a>,
-<a href="#while"><code>while</code></a></p>
+href="#srat"><code>srat</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="format.fmt_round"></a></p>
 <h3 id="formatfmt_roundq-format"><code>format.fmt_round(q)</code>
 (format)</h3>

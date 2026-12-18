@@ -31,7 +31,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 
 ## Entries
 
@@ -702,7 +702,7 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 - embed.dir("data") → .\_embed.dir("data")
 - str(x) → .\_types.str(x) -- the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
 - str.to\_uppercase(s) → .\_types.str.to\_uppercase(s) -- a type's name space, as str.splitw(s), uint.sum(L)
-- s128() → .\_types.s128() -- the native types s8, s16, s32, s64, s128, u8, u16, u32, u64, u128 (queue 177)
+- s128() → .\_types.s128() -- the native types s8, s16, s32, s64, s128, u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one cast to a number)
 - decimal(x, d) → .\_decimal(x, d) -- decimal(s, d) reads a str (AQP)
 - contfrac(x) → .\_contfrac(x) -- as contfrac.nearest(x)
 
@@ -1778,7 +1778,7 @@ whether the optional parameter p was left out of the call
 
 conditions that take any value (the user: "We can suply some cast\_ or lax\_ modules.")
 
-With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's bool\_r\_w: False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool\_r\_w(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
+With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
 
 ```
 ? use("lax_bool"); my(f(L)= if(L, "y", "n")); f([0])
@@ -2844,6 +2844,11 @@ x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF
 
 Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor), [`if`](#if)
 
+<a id="u1"></a>
+### `u1(x)` (types)
+
+the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's one cast to a number, 0 or 1; u1(True) + 1 is overflow
+
 <a id="u128"></a>
 ### `u128(x)` (types)
 
@@ -3488,7 +3493,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 <a id="__CORE__.lax_bool"></a>
 ### `__CORE__.lax_bool(x)` (__CORE__)
 
-x where a bool is expected, under use("lax\_bool"): its type's bool\_r\_w, False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
+x where a bool is expected, under use("lax\_bool"): its type's view bool(x), False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
@@ -4462,7 +4467,7 @@ Calls: [`if`](#if)
 
 the whole number n \>= 0 in j digits, zeros before it
 
-Calls: [`if`](#if), [`str`](#str)
+Calls: [`if`](#if)
 
 <a id="format.fmt_exact"></a>
 ### `format.fmt_exact(x)` (format)
@@ -4485,7 +4490,7 @@ Calls: [`while`](#while)
 
 %g's fraction: m in k digits, its zeros at the end gone unless keep
 
-Calls: [`and`](#and), [`if`](#if), [`pack`](#pack), [`str`](#str), [`while`](#while)
+Calls: [`and`](#and), [`if`](#if), [`pack`](#pack), [`while`](#while)
 
 <a id="format.fmt_fraction"></a>
 ### `format.fmt_fraction(x)` (format)
@@ -4573,7 +4578,7 @@ Calls: [`grapheme`](#grapheme)
 
 where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
 
-Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`if`](#if), [`max`](#max), [`srat`](#srat), [`str`](#str), [`while`](#while)
+Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`if`](#if), [`max`](#max), [`srat`](#srat), [`while`](#while)
 
 <a id="format.fmt_round"></a>
 ### `format.fmt_round(q)` (format)

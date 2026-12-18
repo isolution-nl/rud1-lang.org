@@ -334,13 +334,13 @@ from a <code>str</code>, and <code>user_str</code> its own view.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type yn= new bool;
 my
-( user_str(yn a)= &quot;NY&quot;[uint(a)]
+( user_str(yn a)= &quot;NY&quot;[u1(a)]
 , yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
 );
 my(L= [yn(&quot;n&quot;), yn(&quot;Y&quot;), yn(True)]);
 say(L);
 my(a= yn(&quot;no&quot;));
-say([bool(a), uint(a)]);</code></td><td class="r"></td></tr>
+say([bool(a), u1(a)]);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[N,Y,Y]
 [False,0]</code></td></tr>
 </table></div>
@@ -1095,7 +1095,7 @@ say(primes(100));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: Greatest common divisor */
 my(gcd(a, b)= if(!b, a, ._self(b, a % b)));
 say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>[21,21,17,0,1099511627776]</code></td></tr>
+<tr><td class="o" title="standard output"><code>[21,21,17,0,2^40]</code></td></tr>
 </table></div>
 <h3 id="fibonacci-sequence-rosettaseasonedfibonacci_sequencerud">Fibonacci sequence (<code class="long">rosetta/<wbr>seasoned/<wbr>Fibonacci_sequence.rud</code>)</h3>
 <div class="ex"><table class="ex">

@@ -125,7 +125,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= to_uppercase); str.uc("a") \\ "A"` |
 | `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]` (a template) |
-| `grapheme_r_w("ab")` | decided | `1:1 error undeclared 'grapheme_r_w'` (dispatch on the type of the first argument; for the type pass) | `grapheme("ab") \\ ["a","b"]` |
+| `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
 
 (a):

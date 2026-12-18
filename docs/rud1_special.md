@@ -388,7 +388,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, U
 57. **A `bool` and a number are not ordered, also inside the startup functions.**
     `True < 1` is an `error`, and so is `max(True, 0)`; nor is a `bool` compared with a number under `==` (`1 == True` is a compile error, Audit 04, 2026-12-10). For `max` the comparison is
     in the startup module, the message points at the call of `max`. Nor is a `bool` a number
-    in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(True) + 1`, and
+    in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(u1(True)) + 1`, and
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
@@ -463,8 +463,8 @@ manual's.
     `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.condition=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("lax_bool")` refused; in the code `no("lax_bool")` asks it to the block's end), and a
     condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.
 72. **`1 === True` is `False`.** A `bool` is no number (rule 1): `True` is not 1 and
-    `False` not 0, so `say([1 === True, uint(True) === 1])` is `[False,True]`: `===` tells whether two values are the
-    same, and a `uint` and a `bool` never are, while the conversion `uint(True)` is written and gives 1.
+    `False` not 0, so `say([1 === True, u1(True) === 1])` is `[False,True]`: `===` tells whether two values are the
+    same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (AQQ: a native `u1`, as a `uint` is far too wide for a `bool`).
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
     `1 == (1 == 1)` holds; in rud1 a condition (with `lax_bool`, above) reads a number as a truth, a
     comparison never does (APM, queue 425, batch 77).

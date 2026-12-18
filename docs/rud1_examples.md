@@ -190,13 +190,13 @@ from a `str`, and `user_str` its own view.
 [rud1]
 type yn= new bool;
 my
-( user_str(yn a)= "NY"[uint(a)]
+( user_str(yn a)= "NY"[u1(a)]
 , yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
 );
 my(L= [yn("n"), yn("Y"), yn(True)]);
 say(L);
 my(a= yn("no"));
-say([bool(a), uint(a)]);
+say([bool(a), u1(a)]);
 ```
 
 Output:
@@ -1104,7 +1104,7 @@ say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
 Output:
 
 ```text
-[21,21,17,0,1099511627776]
+[21,21,17,0,2^40]
 ```
 
 ### Fibonacci sequence (`rosetta/seasoned/Fibonacci_sequence.rud`)
