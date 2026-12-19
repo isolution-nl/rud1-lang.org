@@ -1453,7 +1453,7 @@ e for each element x of the list (or the items of the handle) L, in order
 
 printf formats as templates of parts (Handover 0c; decisions 323 to 328)
 
-[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.py). A conversion that is not translated yet is an error that names it ("not yet").
+[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
 
 <a id="format.format"></a>
 ### `format.format(s)` (format)
@@ -4586,7 +4586,7 @@ Calls: [`if`](#if), [`str`](#str)
 
 the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark; a whole number \>= short as its shortest perfect power found cheaply (AQH)
 
-Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
+Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 
 <a id="__REPL__.silent"></a>
 ### `__REPL__.silent(s)` (__REPL__)

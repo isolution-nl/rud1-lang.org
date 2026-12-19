@@ -75,7 +75,7 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | `2` | `"²"` | | | the same |
 | `Á` | `"\u{FF21}\u{301}"` | | | `NF1C(s)` first (`"Á"`), which keeps `"\u{FF21}"` and `"²"` |
 
-The code points each class takes on a `str` (`scripts/check_regex_classes.sh`, UCD 18.0.0):
+The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, UCD 18.0.0):
 
 | Class | Code points |
 |---|---|

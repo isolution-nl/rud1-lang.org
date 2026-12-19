@@ -447,7 +447,7 @@ by `cmd._run(…)`; `out: pipe()` to read its output (`c.out`), `in: s` to feed 
 $ rud1 -w=1 -e 'my(c= ["/bin/echo", "hi"]._run(out: pipe())); write(c.out._read()); say(c._await());'
 hi
 0
-$ rud1 -w=1 -e 'my(o= ["/usr/bin/sort"]._run(in: ["pear", "fig"], out: pipe()).out); write(o._read());'
+$ rud1 -w=1 -e 'my(c= ["/usr/bin/sort"]._run(in: ["pear", "fig"], out: pipe())); write(c.out._read()); c._await();'
 fig
 pear
 $ rud1 -e 'say(["/bin/echo", "hi"]._run()._await());'
