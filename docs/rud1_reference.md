@@ -3421,6 +3421,13 @@ before a look at the queue of reports (decision 735): each started child-process
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`for`](#for)
 
+<a id="__CORE__.children_stop"></a>
+### `__CORE__.children_stop(L)` (__CORE__)
+
+children past their timeout while their starter reads or writes (516, batch 91), L: \[number, hooks, event\] each: the before\_stop of each, then its end, as an await gives them
+
+Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`for`](#for)
+
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)` (__CORE__)
 
@@ -3494,7 +3501,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 
 h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator (the one of the key k), or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); without it when the does\_chomp of k is set (ANS addition 4, batch 65); one read of the system asks for at most the \_buffer.size() of k (356, batch 68)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if)
 
 <a id="__CORE__.h_lines"></a>
 ### `__CORE__.h_lines(id, k, name, timeout)` (__CORE__)
@@ -3515,14 +3522,14 @@ Calls: [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.texts`](#__CORE__.texts),
 
 the write of x to the stream id by the handle of the key k (AOB, batch 66): held as the buffer mode and size of k say, the stream's own (the host's rule) again after it
 
-Calls: [`if`](#if)
+Calls: [`__CORE__.write_on`](#__CORE__.write_on), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout, raw)` (__CORE__)
 
 h.\_read(timeout) and the read of h.\_lines() (ANS additions 5 to 8, batches 66, 68): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.bytes.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
-Calls: [`__CORE__.wait_time`](#__CORE__.wait_time), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_separator"></a>
 ### `__CORE__.h_separator(id, k, name, sep)` (__CORE__)
@@ -3971,6 +3978,13 @@ Calls: [`sort`](#sort), [`srat`](#srat)
 rat.sum: the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
 Calls: [`srat`](#srat), [`sum`](#sum)
+
+<a id="__CORE__.read_on"></a>
+### `__CORE__.read_on(t, f)` (__CORE__)
+
+the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself never gives a list
+
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`and`](#and), [`field`](#field), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.refine"></a>
 ### `__CORE__.refine(ty, x, v, R)` (__CORE__)
@@ -4551,6 +4565,13 @@ Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_de
 whether every code point of the character ch is White\_Space (Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
 
 Calls: [`and`](#and), [`codepoint`](#codepoint), [`or`](#or)
+
+<a id="__CORE__.write_on"></a>
+### `__CORE__.write_on(id, w)` (__CORE__)
+
+what a write to the stream id gave, w (516, batch 91): where it stopped for children past their timeout, \[children:, written:, left:\], their before\_stop, then the rest written; the bytes written in all
+
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__REPL__"></a>
 ### `__REPL__` (__REPL__)

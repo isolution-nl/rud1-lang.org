@@ -3842,6 +3842,16 @@ poll, its hooks given what it saw; one that ended enters the queue,
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
 href="#for"><code>for</code></a></p>
+<p><a id="__CORE__.children_stop"></a></p>
+<h3
+id="__core__children_stopl-core"><code>__CORE__.children_stop(L)</code>
+(<strong>CORE</strong>)</h3>
+<p>children past their timeout while their starter reads or writes (516,
+batch 91), L: [number, hooks, event] each: the before_stop of each, then
+its end, as an await gives them</p>
+<p>Calls: <a
+href="#__CORE__.child_event"><code>__CORE__.child_event</code></a>, <a
+href="#for"><code>for</code></a></p>
 <p><a id="__CORE__.clone_run"></a></p>
 <h3 id="__core__clone_runf-t-core"><code>__CORE__.clone_run(f, t)</code>
 (<strong>CORE</strong>)</h3>
@@ -3963,6 +3973,7 @@ separator is); without it when the does_chomp of k is set (ANS addition
 4, batch 65); one read of the system asks for at most the _buffer.size()
 of k (356, batch 68)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#if"><code>if</code></a></p>
@@ -3996,7 +4007,10 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>the write of x to the stream id by the handle of the key k (AOB,
 batch 66): held as the buffer mode and size of k say, the stream's own
 (the host's rule) again after it</p>
-<p>Calls: <a href="#if"><code>if</code></a></p>
+<p>Calls: <a
+href="#__CORE__.write_on"><code>__CORE__.write_on</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_read_all"></a></p>
 <h3
 id="__core__h_read_allid-k-name-what-timeout-raw-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout, raw)</code>
@@ -4008,8 +4022,8 @@ by the read as it goes: what it read stays for a later read; a source
 that knows its size (a file) tells it before reading (the host gives the
 size, a nat), another (a pipe, a terminal) is read to one byte past the
 maximum at most (the host gives -1)</p>
-<p>Calls: <a
-href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+<p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
+<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_separator"></a></p>
@@ -4616,6 +4630,19 @@ id="__core__rat_suml-f1-core"><code>__CORE__.rat_sum(L, @f[...1])</code>
 §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#srat"><code>srat</code></a>, <a
 href="#sum"><code>sum</code></a></p>
+<p><a id="__CORE__.read_on"></a></p>
+<h3 id="__core__read_ont-f-core"><code>__CORE__.read_on(t, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>the read f(t), t its seconds (516, batch 91): where it stopped for
+children past their timeout, [children:, left:], their before_stop, then
+the read again with the time that is left; a read itself never gives a
+list</p>
+<p>Calls: <a
+href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
+<a href="#and"><code>and</code></a>, <a
+href="#field"><code>field</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.refine"></a></p>
 <h3
 id="__core__refinety-x-v-r-core"><code>__CORE__.refine(ty, x, v, R)</code>
@@ -5367,6 +5394,17 @@ U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#codepoint"><code>codepoint</code></a>, <a
 href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.write_on"></a></p>
+<h3 id="__core__write_onid-w-core"><code>__CORE__.write_on(id, w)</code>
+(<strong>CORE</strong>)</h3>
+<p>what a write to the stream id gave, w (516, batch 91): where it
+stopped for children past their timeout, [children:, written:, left:],
+their before_stop, then the rest written; the bytes written in all</p>
+<p>Calls: <a
+href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
+<a href="#field"><code>field</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__REPL__"></a></p>
 <h3 id="__repl__-repl"><code>__REPL__</code>
 (<strong>REPL</strong>)</h3>
