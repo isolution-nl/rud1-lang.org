@@ -287,6 +287,15 @@ lists.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 3)]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
 </table></div>
+<p><strong>Type the values.</strong> Text bound for HTML, a URL or SQL
+gets a type of its context, much higher quality code: raw inside,
+escaped when rendered (<code>say</code>, <code>%s</code>,
+<code>str(x)</code>), so an escape is never forgotten nor done twice,
+and a plain <code>str</code> where a typed part belongs is refused.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html.tag(&quot;b&quot;, Html_text(&quot;Tom &amp; &lt;Jerry&gt;&quot;)))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; &amp;lt;Jerry&gt;&lt;/b&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.string(sql.like(&quot;50%&quot;, sql.any)))</code></td><td class="r"><code>&quot;&#39;50\\%%&#39; ESCAPE &#39;\\&#39;&quot;</code></td></tr>
+</table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
 it is told to: without <code>-w=1</code> an effect such as writing a
 file is held and reported, and <code>-p.dry_run.held=strict</code> makes
@@ -388,7 +397,7 @@ runs; each feature marked built, decided or proposed</td>
 </tr>
 <tr>
 <td><a href="rud1_tutorial.html">Tutorial</a></td>
-<td>a first walk through rud1 in 12 steps, with one family as its data:
+<td>a first walk through rud1 in 13 steps, with one family as its data:
 each step a program and the output it gives</td>
 </tr>
 <tr>

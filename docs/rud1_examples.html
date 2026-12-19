@@ -344,6 +344,18 @@ say([bool(a), u1(a)]);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[N,Y,Y]
 [False,0]</code></td></tr>
 </table></div>
+<p>A <code>new</code> type may also have a view of its own, <code>str(T a)= …</code>, one more definition
+of the multi <code>str</code>: its values are written by it wherever they are shown, a list by its
+elements; inside it, <code>str(t)</code> is the raw text.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type Tag = new str;
+my(str(Tag t)= &quot;&lt;&quot; ~ str(t) ~ &quot;&gt;&quot;);
+my(tags= [Tag(&quot;b&quot;), Tag(&quot;i&quot;)]);
+say(tags);
+sayf(&quot;%s, then %s&quot;, tags[0], tags[1]);</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>[&lt;b&gt;,&lt;i&gt;]
+&lt;b&gt;, then &lt;i&gt;</code></td></tr>
+</table></div>
 <h2 id="lists-and-records">Lists and records</h2>
 <p><strong>Indexing.</strong> Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is
 <code>v[#__ - 1]</code>, <code>__</code> the list being indexed); a computed one below 0 is the state <code>underflow</code>.</p>
@@ -1039,6 +1051,39 @@ say([#[f | f &lt;- ways, f(v)] | v &lt;- V]);</code></td><td class="r"></td></tr
 );
 say(sieve(100));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]</code></td></tr>
+</table></div>
+<h2 id="text-in-its-context">Text in its context: html, url, sql</h2>
+<p>Type the values: much higher quality code. The modules <code>html</code>, <code>url</code> and
+<code>sql</code> give text a type of its context; a value is its raw text, escaped only when it is
+rendered, nested contexts inside-out. A link whose search term holds <code>&lt;</code> and <code>&amp;</code>:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
+use(&quot;url&quot;);
+my(term= &quot;x&lt;y &amp; z&quot;);
+my
+( link= html.with
+  ( html.tag(&quot;a&quot;, Html_text(&quot;find &quot; ~ term))
+  , [href: html.attr(url.at(&quot;/search&quot;, [q: term]))]
+  )
+);
+say(link);</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>&lt;a href=&quot;/search?q=x%3Cy%20%26%20z&quot;&gt;find x&amp;lt;y &amp;amp; z&lt;/a&gt;</code></td></tr>
+</table></div>
+<p>SQL: a literal quotes its text, a LIKE pattern escapes its own <code>%</code> and <code>_</code> and
+takes its wildcards as values (<code>sql.any</code>, <code>sql.one</code>), and a query binds its values
+beside the text, never splicing them in.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;);
+my(term= &quot;50%_off&quot;, name= &quot;O&#39;Brien&quot;);
+say(sql.string(name));
+say(sql.string(sql.like(term, sql.any)));
+my(q= sql.query(&quot;SELECT id FROM papers WHERE holder = ?&quot;, [name]));
+say(q);
+say(q.binds);</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>&#39;O&#39;&#39;Brien&#39;
+&#39;50\%\_off%&#39; ESCAPE &#39;\&#39;
+SELECT id FROM papers WHERE holder = ?
+[&quot;O&#39;Brien&quot;]</code></td></tr>
 </table></div>
 <h2 id="classic-programs">Classic programs</h2>
 <p>From the <code>rosetta</code> directory of the rud1 tree, unchanged: <code>basic</code> is written as a coder new to the

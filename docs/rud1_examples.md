@@ -206,6 +206,26 @@ Output:
 [False,0]
 ```
 
+A `new` type may also have a view of its own, `str(T a)= …`, one more definition
+of the multi `str`: its values are written by it wherever they are shown, a list by its
+elements; inside it, `str(t)` is the raw text.
+
+```text
+[rud1]
+type Tag = new str;
+my(str(Tag t)= "<" ~ str(t) ~ ">");
+my(tags= [Tag("b"), Tag("i")]);
+say(tags);
+sayf("%s, then %s", tags[0], tags[1]);
+```
+
+Output:
+
+```text
+[<b>,<i>]
+<b>, then <i>
+```
+
 ## Lists and records
 
 **Indexing.** Positions count from 0; a literal negative one counts from the end (`v[-1]` is
@@ -1023,6 +1043,56 @@ Output:
 
 ```text
 [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97]
+```
+
+## Text in its context: html, url, sql
+
+Type the values: much higher quality code. The modules `html`, `url` and
+`sql` give text a type of its context; a value is its raw text, escaped only when it is
+rendered, nested contexts inside-out. A link whose search term holds `<` and `&`:
+
+```text
+[rud1]
+use("html");
+use("url");
+my(term= "x<y & z");
+my
+( link= html.with
+  ( html.tag("a", Html_text("find " ~ term))
+  , [href: html.attr(url.at("/search", [q: term]))]
+  )
+);
+say(link);
+```
+
+Output:
+
+```text
+<a href="/search?q=x%3Cy%20%26%20z">find x&lt;y &amp; z</a>
+```
+
+SQL: a literal quotes its text, a LIKE pattern escapes its own `%` and `_` and
+takes its wildcards as values (`sql.any`, `sql.one`), and a query binds its values
+beside the text, never splicing them in.
+
+```text
+[rud1]
+use("sql");
+my(term= "50%_off", name= "O'Brien");
+say(sql.string(name));
+say(sql.string(sql.like(term, sql.any)));
+my(q= sql.query("SELECT id FROM papers WHERE holder = ?", [name]));
+say(q);
+say(q.binds);
+```
+
+Output:
+
+```text
+'O''Brien'
+'50\%\_off%' ESCAPE '\'
+SELECT id FROM papers WHERE holder = ?
+["O'Brien"]
 ```
 
 ## Classic programs

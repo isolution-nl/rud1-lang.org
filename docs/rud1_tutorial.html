@@ -574,5 +574,33 @@ print(bob._await());
 <p>The listener belongs to the code that opened it: a task cannot read another's handle
 (<code>handle.not_owner</code>), so Dee serves from the main program and Bob connects from his task.
 <code>srv._line(timeout: 5)</code> waits at most five seconds for a connection.</p>
+<h2 id="a-page-of-holders-raw-inside-escaped-when-rendered">A page of holders: raw inside, escaped when rendered</h2>
+<p>Dee puts the list of holders on a small web page for the family. Cas, fond of a flourish, is on
+file as <code>Cas &lt;the brave&gt;</code>. Pasted into HTML as it is, <code>&lt;the brave&gt;</code> would be read as a
+tag and quietly vanish from the page; Dee's own firm, <code>Dee &amp; co</code>, would make a broken
+entity. Type the values: much higher quality code. An <code>Html_text</code> keeps the raw text and
+escapes it only when it is rendered (<code>say</code>, <code>%s</code>, <code>str(x)</code>), so no escape is
+forgotten and none is done twice.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
+my(holders= [&quot;Ann&quot;, &quot;Bob&quot;, &quot;Cas &lt;the brave&gt;&quot;, &quot;Dee &amp; co&quot;]);
+my(items= [html.tag(&quot;li&quot;, Html_text(h)) | h &lt;- holders]);
+say(html.tag(&quot;ul&quot;, html.doc(@items)));</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code class="long">&lt;ul&gt;&lt;li&gt;Ann&lt;/<wbr>li&gt;&lt;li&gt;Bob&lt;/<wbr>li&gt;&lt;li&gt;Cas &amp;lt;the brave&gt;&lt;/<wbr>li&gt;&lt;li&gt;Dee &amp;amp; co&lt;/<wbr>li&gt;&lt;/<wbr>ul&gt;</code></pre>
+<p>Markup comes only from <code>html.tag</code>; there is no type that lets text into the page unescaped.
+A plain <code>str</code> where an <code>Html_text</code> belongs is refused, not guessed at, and already when the
+program is compiled, so Dee hears of it before the family does:</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
+my(name= &quot;Cas &lt;the brave&gt;&quot;);
+say(html.tag(&quot;li&quot;, name));</code></td><td class="r"></td></tr>
+</table></div>
+<pre class="text"><code></code></pre>
+<p>Standard error:</p>
+<pre class="text"><code class="long">020.rud:3:5 error &#39;html.tag(&quot;li&quot;, name)&#39;: no definition of &#39;html.tag&#39; takes (str, str), known when compiled</code></pre>
+<p>The same holds for a URL (<code>url.at</code>, percent-encoded) and for SQL (<code>sql.string</code>,
+<code>sql.like</code>, <code>sql.query</code>): each context its own type, a value nested in another
+rendered inside-out, <code class="long">html.attr(url.at("/<wbr>search", [q: term]))</code>.</p>
 </body>
 </html>

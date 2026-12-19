@@ -21,6 +21,7 @@ Every function of the library with a doc comment and every operator, method and 
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
+- **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.doc`](#html.doc), [`html.str`](#html.str), [`html.tag`](#html.tag), [`html.with`](#html.with)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
@@ -28,10 +29,12 @@ Every function of the library with a doc comment and every operator, method and 
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **sql**: [`sql`](#sql), [`sql.body`](#sql.body), [`sql.like`](#sql.like), [`sql.query`](#sql.query), [`sql.script`](#sql.script), [`sql.str`](#sql.str), [`sql.string`](#sql.string)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **url**: [`url`](#url), [`url.at`](#url.at), [`url.str`](#url.str)
 
 ## Entries
 
@@ -1668,6 +1671,70 @@ writes it: hash.sha256\_hex("abc") starts "ba7816bf"
 
 Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`hash.hash_hex2`](#hash.hash_hex2), [`uint`](#uint)
 
+<a id="html"></a>
+### `html` (html)
+
+HTML text by types, each value its raw text and its context, escaped when rendered (AQU): type the values, much higher quality code
+
+A module: use("html") gives the types Html\_text (text between tags: \< and & escaped), Html\_attr (an attribute's value in double quotes: \< & " ' escaped), Html (an element: a tag, its attributes, its parts) and Html\_doc (a document of parts, one after the other). Raw inside, escaped when rendered: Html\_text("Tom & Jerry") holds "Tom & Jerry", and say, str(x), %s and write give "Tom &amp; Jerry". Markup comes only from constructors, html.tag("b", Html\_text(name)); there is no raw door (AQV): no type takes markup as text, so a str where a typed part is wanted is refused, when compiled where its type is known then (tag("b", "Tom")), never escaped twice nor forgotten. Nested contexts render inside-out (as a packet in the OSI picture): html.attr(url) escapes the text the url rendered.   ? use("html"); my(name= "Tom & Jerry, 1 \< 2"); str(html.with(html.tag("b", Html\_text(name)), \[class: html.attr("cast")\]))   \> "\<b class=\\"cast\\"\>Tom &amp; Jerry, 1 &lt; 2\</b\>"   ? use("html"); str(html.with(html.tag("a", Html\_text("next")), \[href: html.attr("/?a=1&b=2")\]))   \> "\<a href=\\"/?a=1&amp;b=2\\"\>next\</a\>" Not here yet: html.parse(s), foreign HTML read at an edge (the parser comes later), void elements (br), and checks of tag and attribute names.
+
+<a id="html.attr"></a>
+### `html.attr(x)` (html)
+
+an attribute's value of x: a str as it is, else the text x renders (a url), escaped when the attribute renders
+
+```
+? use("html"); str(html.attr("x<y"))
+> "x&lt;y"
+```
+
+Calls: [`html.str`](#html.str), [`if`](#if)
+
+<a id="html.doc"></a>
+### `html.doc(@ps)` (html)
+
+a document of the parts ps, each an Html\_text, an Html or an Html\_doc
+
+```
+? use("html"); str(html.doc(Html_text("1 < 2"), html.with(html.tag("i", Html_text("!")), [id: html.attr("x")])))
+> "1 &lt; 2<i id=\"x\">!</i>"
+```
+
+Calls: [`html.part`](#html.part)
+
+<a id="html.str"></a>
+### `html.str(Html_text a)` (html)
+
+the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
+
+Html\_text: its text with & and \< escaped Html\_attr: its text with & \< " ' escaped, for an attribute in double quotes Html: its tag, its attributes in double quotes and its parts, each by its own view Html\_doc: its parts one after the other, each by its own view
+
+```
+? use("html"); str(Html_text("a<b & c"))
+> "a&lt;b &amp; c"
+? use("html"); str(Html_attr("say \"hi\""))
+> "say &quot;hi&quot;"
+```
+
+Calls: [`html.swap`](#html.swap)
+
+<a id="html.tag"></a>
+### `html.tag(str t, Html_text p)` (html)
+
+the element t around the part p (an Html\_text, an Html or an Html\_doc); html.with(h, a) gives it attributes
+
+<a id="html.with"></a>
+### `html.with(Html h, list a)` (html)
+
+the element h with the attributes of the record a, each value an Html\_attr (html.attr(x) makes one)
+
+```
+? use("html"); str(html.with(html.tag("a", Html_text("next")), [href: html.attr("/?a=1&b=2")]))
+> "<a href=\"/?a=1&amp;b=2\">next</a>"
+```
+
+Calls: [`for`](#for), [`html.av`](#html.av), [`names`](#names)
+
 <a id="if"></a>
 ### `if(c, a, b)` (control)
 
@@ -2495,6 +2562,74 @@ L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep 
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="sql"></a>
+### `sql` (sql)
+
+SQL text by types, each value its raw text and its context, quoted when rendered (AQU): type the values, much higher quality code
+
+A module: use("sql") gives the types Sql\_str (a string literal, ' doubled), Sql\_ident (a name, " doubled; Sql\_ident\_mysql in backticks, ` doubled), Sql_like (a LIKE pattern of text and wildcards), Sql\_pattern (a LIKE pattern as a literal with its ESCAPE), Sql\_num (a whole number), Sql\_body (a routine's body, which may hold ;), Sql\_script (statements for the mysql client, with a DELIMITER no body holds) and Sql\_query (a statement with ? places and the values bound to them: no value is ever spliced into the text). Raw inside, quoted when rendered: Sql\_str("O'Brien") holds O'Brien, and str(x) gives 'O''Brien'. Wildcards are values, sql.any (%) and sql.one (\_): sql.like(term, sql.any) matches what starts with term, a % or \_ in term matched as itself. Nested contexts render inside-out: sql.string(sql.like(term, sql.any)) quotes the pattern the like gave.   ? use("sql"); str(sql.string("O'Brien"))   \> "'O''Brien'"   ? use("sql"); str(sql.string(sql.like("50%\_off", sql.any)))   \> "'50\\\\%\\\\\_off%' ESCAPE '\\\\'" Not here yet: decimals as Sql\_num, dialects past MySQL's backticks, reading SQL at an edge.
+
+<a id="sql.body"></a>
+### `sql.body(str s)` (sql)
+
+a routine's body, the program's own SQL code, which may hold ;
+
+<a id="sql.like"></a>
+### `sql.like(@ps)` (sql)
+
+a LIKE pattern of the parts ps, each a str (matched as itself) or a wildcard, sql.any or sql.one
+
+```
+? use("sql"); str(sql.like("a_b", sql.one, sql.any))
+> "a\\_b_%"
+```
+
+Calls: [`sql.wild_or_str`](#sql.wild_or_str)
+
+<a id="sql.query"></a>
+### `sql.query(str text, list binds)` (sql)
+
+the statement text, the program's own SQL code with a ? for each value of binds, which the driver binds: no value is spliced in
+
+```
+? use("sql"); my(q= sql.query("SELECT id FROM t WHERE name = ?", ["O'Brien"])); [str(q), q.binds]
+> ["SELECT id FROM t WHERE name = ?",["O'Brien"]]
+```
+
+Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
+
+<a id="sql.script"></a>
+### `sql.script(@ps)` (sql)
+
+the statements ps, each a Sql\_body or a Sql\_query, for the mysql client
+
+Calls: [`sql.part`](#sql.part)
+
+<a id="sql.str"></a>
+### `sql.str(Sql_str a)` (sql)
+
+the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
+
+Sql\_str: its text in single quotes, each ' doubled Sql\_ident: the name in double quotes, each " doubled Sql\_ident\_mysql: the name in backticks, each ` doubled (MySQL) Sql\_wild: % or \_ Sql\_like: a LIKE pattern's view: its text parts with \\ % \_ escaped by \\, its wildcards as they are Sql\_pattern: as a literal, quoted as a Sql\_str, with ESCAPE '\\' Sql\_num: its digits Sql\_body: its text as it is: the program's own SQL code Sql\_script: for the mysql client: DELIMITER d, each part then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no part holds (as a MIME boundary) Sql\_query: its text with its ? places; the values go to the driver beside it, q.binds
+
+```
+? use("sql"); str(Sql_ident("my \"t\""))
+> "\"my \"\"t\"\"\""
+? use("sql"); str(Sql_ident_mysql("order"))
+> "`order`"
+? use("sql"); str(Sql_num(-42))
+> "-42"
+? use("sql"); str.to_substrings(str(sql.script(sql.body("BEGIN SELECT 1; END"), sql.body("SELECT $$"))), "\n")
+> ["DELIMITER $$1","BEGIN SELECT 1; END $$1","SELECT $$ $$1","DELIMITER ;",""]
+```
+
+Calls: [`sql.swap`](#sql.swap)
+
+<a id="sql.string"></a>
+### `sql.string(str s)` (sql)
+
+a literal of s, a str (a Sql\_str) or a Sql\_like (a Sql\_pattern, with its ESCAPE)
+
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
 
@@ -3048,6 +3183,41 @@ the list L cast to urat, sorted as sort sorts, sort(urat(L), @f) (spec §7a.1: T
 ### `urat.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="url"></a>
+### `url` (url)
+
+URLs by types, each part its raw text, percent-encoded when rendered (AQU; RFC 3986): type the values, much higher quality code
+
+A module: use("url") gives the types Url\_seg (a path segment), Url\_query (a name or a value of the query) and Url (a path and a query). [`url.at`](#url.at)(path, q) makes one: path the program's own path, split at "/", each segment a Url\_seg; q a record of the query, each name and value a Url\_query (a number by its text). Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims but & and + kept literal too (! $ & ' ( ) \* + , ; =), : and @; in the query the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded (a space as %20). An url inside HTML renders inside-out: html.attr(url.at(…)) escapes the text the url gave.   ? use("url"); str(url.at("/search", \[q: "café & tea", page: 2\]))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use("url"); str(url.at("/a b/c", \[\]))   \> "/a%20b/c"
+
+<a id="url.at"></a>
+### `url.at(str path, list q)` (url)
+
+the url of the program's own path (split at "/", each segment a Url\_seg) and the record q of its query, each value a str or a number (by its text)
+
+```
+? use("url"); str(url.at("/files/my report.pdf", [v: 2]))
+> "/files/my%20report.pdf?v=2"
+```
+
+Calls: [`if`](#if), [`names`](#names), [`url.str`](#url.str)
+
+<a id="url.str"></a>
+### `url.str(Url_seg a)` (url)
+
+the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
+
+Url\_seg: its text percent-encoded for a path segment (RFC 3986 pchar) Url\_query: its text percent-encoded for a query's name or value Url: its path and its query, each part by its own view
+
+```
+? use("url"); str(Url_seg("a/b c"))
+> "a%2Fb%20c"
+? use("url"); str(Url_query("1+1=2 & more"))
+> "1%2B1%3D2%20%26%20more"
+```
+
+Calls: [`url.enc`](#url.enc)
 
 <a id="use"></a>
 ### `use("MODULE")` (program)
@@ -4483,7 +4653,7 @@ Calls: [`guard`](#guard), [`if`](#if), [`srat`](#srat)
 
 e with 10\^e \<= a \< 10\^(e + 1), a \> 0
 
-Calls: [`while`](#while)
+Calls: [`if`](#if), [`sint`](#sint), [`while`](#while)
 
 <a id="format.fmt_frac"></a>
 ### `format.fmt_frac(m, k, keep)` (format)
@@ -4679,3 +4849,61 @@ Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_
 the byte n (0 to 255) as two lower-case hex digits
 
 Calls: [`grapheme`](#grapheme)
+
+<a id="html.av"></a>
+### `html.av(Html_attr v)` (html)
+
+v, an attribute's value, refused when it is no Html\_attr (html.attr(x) makes one)
+
+<a id="html.part"></a>
+### `html.part(Html_text p)` (html)
+
+p, a part of an element or a document, an Html\_text, an Html or an Html\_doc, else refused
+
+<a id="html.swap"></a>
+### `html.swap(s, pairs)` (html)
+
+the str s with each \[a, b\] of pairs, in their order, a replaced by b
+
+Calls: [`for`](#for)
+
+<a id="sql.part"></a>
+### `sql.part(Sql_body p)` (sql)
+
+p, a script's part, a Sql\_body or a Sql\_query
+
+<a id="sql.swap"></a>
+### `sql.swap(s, pairs)` (sql)
+
+the str s with each \[a, b\] of pairs, in their order, a replaced by b
+
+Calls: [`for`](#for)
+
+<a id="sql.wild"></a>
+### `sql.wild(Sql_wild w)` (sql)
+
+w, refused when it is no wildcard (sql.any, sql.one)
+
+<a id="sql.wild_or_str"></a>
+### `sql.wild_or_str(p)` (sql)
+
+p, a str or a wildcard, else refused
+
+Calls: [`if`](#if), [`sql.wild`](#sql.wild)
+
+<a id="url.enc"></a>
+### `url.enc(s, ok)` (url)
+
+the str s, each character of it not in the str ok nor unreserved as its bytes (UTF-8), each %XX
+
+Calls: [`and`](#and), [`bytes`](#bytes), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
+
+<a id="url.qv"></a>
+### `url.qv(Url_query v)` (url)
+
+v, a name or a value of the query, refused when it is no Url\_query
+
+<a id="url.seg"></a>
+### `url.seg(Url_seg s)` (url)
+
+s, a path segment, refused when it is no Url\_seg

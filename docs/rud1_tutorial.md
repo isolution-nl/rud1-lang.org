@@ -517,3 +517,48 @@ With `-w=1`:
 The listener belongs to the code that opened it: a task cannot read another's handle
 (`handle.not_owner`), so Dee serves from the main program and Bob connects from his task.
 `srv._line(timeout: 5)` waits at most five seconds for a connection.
+
+## A page of holders: raw inside, escaped when rendered
+
+Dee puts the list of holders on a small web page for the family. Cas, fond of a flourish, is on
+file as `Cas <the brave>`. Pasted into HTML as it is, `<the brave>` would be read as a
+tag and quietly vanish from the page; Dee's own firm, `Dee & co`, would make a broken
+entity. Type the values: much higher quality code. An `Html_text` keeps the raw text and
+escapes it only when it is rendered (`say`, `%s`, `str(x)`), so no escape is
+forgotten and none is done twice.
+
+```text
+[rud1]
+use("html");
+my(holders= ["Ann", "Bob", "Cas <the brave>", "Dee & co"]);
+my(items= [html.tag("li", Html_text(h)) | h <- holders]);
+say(html.tag("ul", html.doc(@items)));
+```
+
+```text
+<ul><li>Ann</li><li>Bob</li><li>Cas &lt;the brave></li><li>Dee &amp; co</li></ul>
+```
+
+Markup comes only from `html.tag`; there is no type that lets text into the page unescaped.
+A plain `str` where an `Html_text` belongs is refused, not guessed at, and already when the
+program is compiled, so Dee hears of it before the family does:
+
+```text
+[rud1]
+use("html");
+my(name= "Cas <the brave>");
+say(html.tag("li", name));
+```
+
+```text
+```
+
+Standard error:
+
+```text
+020.rud:3:5 error 'html.tag("li", name)': no definition of 'html.tag' takes (str, str), known when compiled
+```
+
+The same holds for a URL (`url.at`, percent-encoded) and for SQL (`sql.string`,
+`sql.like`, `sql.query`): each context its own type, a value nested in another
+rendered inside-out, `html.attr(url.at("/search", [q: term]))`.

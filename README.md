@@ -100,6 +100,15 @@ named arguments, lazy lists.
 [rud1] [x^2 | x <- [1..10], !(x % 3)]  \\ [9,36,81]
 ```
 
+**Type the values.** Text bound for HTML, a URL or SQL gets a type of its context, much higher
+quality code: raw inside, escaped when rendered (`say`, `%s`, `str(x)`), so an escape is never
+forgotten nor done twice, and a plain `str` where a typed part belongs is refused.
+
+```
+[rud1] use("html"); str(html.tag("b", Html_text("Tom & <Jerry>")))  \\ "<b>Tom &amp; &lt;Jerry></b>"
+[rud1] use("sql"); str(sql.string(sql.like("50%", sql.any)))  \\ "'50\\%%' ESCAPE '\\'"
+```
+
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect
 such as writing a file is held and reported, and `-p.dry_run.held=strict` makes every held effect an error.
 
@@ -188,7 +197,7 @@ Homebrew checks the formula's sha256 itself.
 | Document | Content |
 |---|---|
 | [Introduction](docs/rud1_introduction.md) | what the first release holds and offers, how a program looks and runs; each feature marked built, decided or proposed |
-| [Tutorial](docs/rud1_tutorial.md) | a first walk through rud1 in 12 steps, with one family as its data: each step a program and the output it gives |
+| [Tutorial](docs/rud1_tutorial.md) | a first walk through rud1 in 13 steps, with one family as its data: each step a program and the output it gives |
 | [Examples](docs/rud1_examples.md) | programs, each with the output it gives |
 | [The language](docs/rud1_spec.pdf) | the specification, written as of the first full release (PDF, 190+ pages) |
 | [Good, better, best](docs/rud1_better_best.md) | rud1's choices beside other languages |
