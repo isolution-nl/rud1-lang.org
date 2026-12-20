@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79a; released: 0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -1054,18 +1054,14 @@ say(sieve(100));</code></td><td class="r"></td></tr>
 </table></div>
 <h2 id="text-in-its-context">Text in its context: html, url, sql</h2>
 <p>Type the values: much higher quality code. The modules <code>html</code>, <code>url</code> and
-<code>sql</code> give text a type of its context; a value is its raw text, escaped only when it is
-rendered, nested contexts inside-out. A link whose search term holds <code>&lt;</code> and <code>&amp;</code>:</p>
+<code>sql</code> give text a type of its context; a value is kept as it is and written at its place
+only when it is rendered, nested contexts inside-out; the markup comes from steps,
+<code>.tag("a")</code>, <code>.href(u)</code>. A link whose search term holds <code>&lt;</code> and <code>&amp;</code>:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
 use(&quot;url&quot;);
 my(term= &quot;x&lt;y &amp; z&quot;);
-my
-( link= html.with
-  ( html.tag(&quot;a&quot;, Html_text(&quot;find &quot; ~ term))
-  , [href: html.attr(url.at(&quot;/search&quot;, [q: term]))]
-  )
-);
+my(link= html(&quot;find &quot; ~ term).tag(&quot;a&quot;).href(url(&quot;/search&quot;).query(&quot;q&quot;, term)));
 say(link);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>&lt;a href=&quot;/search?q=x%3Cy%20%26%20z&quot;&gt;find x&amp;lt;y &amp;amp; z&lt;/a&gt;</code></td></tr>
 </table></div>

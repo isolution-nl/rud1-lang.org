@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html" class="here">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79a; released: 0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -578,29 +578,35 @@ print(bob._await());
 <p>Dee puts the list of holders on a small web page for the family. Cas, fond of a flourish, is on
 file as <code>Cas &lt;the brave&gt;</code>. Pasted into HTML as it is, <code>&lt;the brave&gt;</code> would be read as a
 tag and quietly vanish from the page; Dee's own firm, <code>Dee &amp; co</code>, would make a broken
-entity. Type the values: much higher quality code. An <code>Html_text</code> keeps the raw text and
-escapes it only when it is rendered (<code>say</code>, <code>%s</code>, <code>str(x)</code>), so no escape is
-forgotten and none is done twice.</p>
+entity. Type the values: much higher quality code. An <code>html</code> keeps each value as it is,
+and each place of the page writes it only when the page is rendered (<code>say</code>, <code>%s</code>,
+<code>str(x)</code>), so no escape is forgotten and none is done twice. The markup comes from steps:
+<code>html(h).tag("li")</code> puts the element <code>li</code> around the value.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
 my(holders= [&quot;Ann&quot;, &quot;Bob&quot;, &quot;Cas &lt;the brave&gt;&quot;, &quot;Dee &amp; co&quot;]);
-my(items= [html.tag(&quot;li&quot;, Html_text(h)) | h &lt;- holders]);
-say(html.tag(&quot;ul&quot;, html.doc(@items)));</code></td><td class="r"></td></tr>
+my(items= [html(h).tag(&quot;li&quot;) | h &lt;- holders]);
+say(html(items).tag(&quot;ul&quot;));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code class="long">&lt;ul&gt;&lt;li&gt;Ann&lt;/<wbr>li&gt;&lt;li&gt;Bob&lt;/<wbr>li&gt;&lt;li&gt;Cas &amp;lt;the brave&gt;&lt;/<wbr>li&gt;&lt;li&gt;Dee &amp;amp; co&lt;/<wbr>li&gt;&lt;/<wbr>ul&gt;</code></pre>
-<p>Markup comes only from <code>html.tag</code>; there is no type that lets text into the page unescaped.
-A plain <code>str</code> where an <code>Html_text</code> belongs is refused, not guessed at, and already when the
-program is compiled, so Dee hears of it before the family does:</p>
+<p>There is no step that lets text into the page unescaped, and no tag <code>script</code> or
+<code>style</code>, whose text no place escapes. An address is a place of its own: a link to
+<code>javascript:</code> is refused, however it is written (in capitals, with a tab inside), so Dee
+hears of it before the family does:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
-my(name= &quot;Cas &lt;the brave&gt;&quot;);
-say(html.tag(&quot;li&quot;, name));</code></td><td class="r"></td></tr>
+my(home= &quot;JavaScript:alert(&#39;hi&#39;)&quot;);
+say(html(&quot;Cas&quot;).tag(&quot;a&quot;).href(home));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code class="long">020.rud:3:5 error &#39;html.tag(&quot;li&quot;, name)&#39;: no definition of &#39;html.tag&#39; takes (str, str), known when compiled</code></pre>
-<p>The same holds for a URL (<code>url.at</code>, percent-encoded) and for SQL (<code>sql.string</code>,
-<code>sql.like</code>, <code>sql.query</code>): each context its own type, a value nested in another
-rendered inside-out, <code class="long">html.attr(url.at("/<wbr>search", [q: term]))</code>.</p>
+<pre class="text"><code>we exited &lt;error(&quot;html_address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:242:34
+  in html_address at lib/___0/__m/html.rud:242:34
+  in at at lib/___0/__m/html.rud:242:20
+  in 020.rud:3:5
+  in say at 020.rud:3:1</code></pre>
+<p>The same holds for a URL (<code class="long">url("/<wbr>search").query("q", term)</code>, percent-encoded) and for SQL
+(<code>sql.string</code>, <code>sql.like</code>, <code>sql.query</code>): each context its own type, a value nested
+in another rendered inside-out, <code class="long">html("find").tag("a").href(url("/<wbr>search").query("q", term))</code>.</p>
 </body>
 </html>

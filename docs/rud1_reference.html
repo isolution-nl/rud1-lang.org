@@ -190,7 +190,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.3.78; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79a; released: 0.2.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -320,10 +320,10 @@ href="#hash.sha256"><code>hash.sha256</code></a>, <a
 href="#hash.sha256_hex"><code>hash.sha256_hex</code></a></li>
 <li><strong>html</strong>: <a href="#html"><code>html</code></a>, <a
 href="#html.attr"><code>html.attr</code></a>, <a
-href="#html.doc"><code>html.doc</code></a>, <a
+href="#html.html"><code>html.html</code></a>, <a
+href="#html.render"><code>html.render</code></a>, <a
 href="#html.str"><code>html.str</code></a>, <a
-href="#html.tag"><code>html.tag</code></a>, <a
-href="#html.with"><code>html.with</code></a></li>
+href="#html.tag"><code>html.tag</code></a></li>
 <li><strong>io</strong>: <a
 href="#.buffer.bytes"><code>.buffer.bytes</code></a>, <a
 href="#.buffer.mode"><code>.buffer.mode</code></a>, <a
@@ -695,8 +695,10 @@ href="#utf8"><code>utf8</code></a>, <a
 href="#varint"><code>varint</code></a>, <a
 href="#zigzag"><code>zigzag</code></a></li>
 <li><strong>url</strong>: <a href="#url"><code>url</code></a>, <a
-href="#url.at"><code>url.at</code></a>, <a
-href="#url.str"><code>url.str</code></a></li>
+href="#url.fragment"><code>url.fragment</code></a>, <a
+href="#url.query"><code>url.query</code></a>, <a
+href="#url.str"><code>url.str</code></a>, <a
+href="#url.url"><code>url.url</code></a></li>
 </ul>
 <h2 id="entries">Entries</h2>
 <p><a id="op-21"></a></p>
@@ -2281,77 +2283,85 @@ sha256sum</p>
 href="#uint"><code>uint</code></a></p>
 <p><a id="html"></a></p>
 <h3 id="html-html"><code>html</code> (html)</h3>
-<p>HTML text by types, each value its raw text and its context, escaped
-when rendered (AQU): type the values, much higher quality code</p>
-<p>A module: use("html") gives the types Html_text (text between tags:
-&lt; and &amp; escaped), Html_attr (an attribute's value in double
-quotes: &lt; &amp; " ' escaped), Html (an element: a tag, its
-attributes, its parts) and Html_doc (a document of parts, one after the
-other). Raw inside, escaped when rendered: Html_text("Tom &amp; Jerry")
-holds "Tom &amp; Jerry", and say, str(x), %s and write give "Tom &amp;
-Jerry". Markup comes only from constructors, html.tag("b",
-Html_text(name)); there is no raw door (AQV): no type takes markup as
-text, so a str where a typed part is wanted is refused, when compiled
-where its type is known then (tag("b", "Tom")), never escaped twice nor
-forgotten. Nested contexts render inside-out (as a packet in the OSI
-picture): html.attr(url) escapes the text the url rendered. ?
-use("html"); my(name= "Tom &amp; Jerry, 1 &lt; 2");
-str(html.with(html.tag("b", Html_text(name)), [class:
-html.attr("cast")])) &gt; "&lt;b class=\"cast\"&gt;Tom &amp; Jerry, 1
-&lt; 2&lt;/b&gt;" ? use("html"); str(html.with(html.tag("a",
-Html_text("next")), [href: html.attr("/?a=1&amp;b=2")])) &gt; "&lt;a
-href=\"/?a=1&amp;b=2\"&gt;next&lt;/a&gt;" Not here yet: html.parse(s),
-foreign HTML read at an edge (the parser comes later), void elements
-(br), and checks of tag and attribute names.</p>
+<p>HTML by types, each value kept as it is and written at its place when
+rendered (AQU, ARH): type the values, much higher quality code</p>
+<p>A module: use("html") gives the type html, an element (its tag, its
+attributes, its parts) or parts alone, and the types of the HTML
+Standard's tags and words. html(x) holds any value x as it is (a str, a
+number, an html, a url); html([a, b]) holds the parts a and b, one after
+the other. Its steps make the markup, no function makes it: h.tag("b")
+puts the element b around h, h.tag(["b", "p"]) b inside and p around it;
+each attribute of the standard is a step, h.href(u), h.class("cast"),
+h.disabled(); h.attr("data-price", 12) an attribute of your own, its
+name starting with data-. The places write each value once, when the
+page is rendered, from the inside out: between tags a value's text with
+&amp; and &lt; escaped (an html is rendered, never escaped twice); in an
+attribute in double quotes with &amp; &lt; " ' escaped; a name only when
+it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name:
+another is refused); an address only as an url whose scheme is http,
+https, mailto or none (a javascript: address is refused, however
+disguised). A 0 byte is refused at every place. say, str(x), %s and
+write give the rendering. There is no raw door (AQV): no step takes
+markup as text, and the tags script and style, whose text no place
+escapes, are none of it. ? use("html"); my(name= "Tom &amp; Jerry");
+str(html(name).tag(["b", "p"]).class("cast")) &gt; "&lt;p
+class=\"cast\"&gt;<code>b</code>Tom &amp; Jerry&lt;/b&gt;&lt;/p&gt;" ?
+use("html"); use("url");
+str(html("next").tag("a").href(url("/").query("page", 2).query("size",
+10))) &gt; "&lt;a href=\"/?page=2&amp;size=10\"&gt;next&lt;/a&gt;" Not
+here yet: what may stand within what (no p within a p), and html read
+from outside.</p>
 <p><a id="html.attr"></a></p>
-<h3 id="htmlattrx-html"><code>html.attr(x)</code> (html)</h3>
-<p>an attribute's value of x: a str as it is, else the text x renders (a
-url), escaped when the attribute renders</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html.attr(&quot;x&lt;y&quot;))</code></td><td class="r"><code>&quot;x&amp;lt;y&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a href="#html.str"><code>html.str</code></a>, <a
-href="#if"><code>if</code></a></p>
-<p><a id="html.doc"></a></p>
-<h3 id="htmldocps-html"><code>html.doc(@ps)</code> (html)</h3>
-<p>a document of the parts ps, each an Html_text, an Html or an
-Html_doc</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html.doc(Html_text(&quot;1 &lt; 2&quot;), html.with(html.tag(&quot;i&quot;, Html_text(&quot;!&quot;)), [id: html.attr(&quot;x&quot;)])))</code></td><td class="r"><code>&quot;1 &amp;lt; 2&lt;i id=\&quot;x\&quot;&gt;!&lt;/i&gt;&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a href="#html.part"><code>html.part</code></a></p>
-<p><a id="html.str"></a></p>
-<h3 id="htmlstrhtml_text-a-html"><code>html.str(Html_text a)</code>
+<h3
+id="htmlattrhtml-h-str-n-v-html"><code>html.attr(html h, str n, v)</code>
 (html)</h3>
-<p>the views of the module's types, each rendering its raw text in its
-context (AQU, 494: str(T a)= … a type's own view)</p>
-<p>Html_text: its text with &amp; and &lt; escaped Html_attr: its text
-with &amp; &lt; " ' escaped, for an attribute in double quotes Html: its
-tag, its attributes in double quotes and its parts, each by its own view
-Html_doc: its parts one after the other, each by its own view</p>
+<p>an attribute of your own, its name data- and more (lowercase): the
+standard's are steps of their own, h.href(u)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(Html_text(&quot;a&lt;b &amp; c&quot;))</code></td><td class="r"><code>&quot;a&amp;lt;b &amp;amp; c&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(Html_attr(&quot;say \&quot;hi\&quot;&quot;))</code></td><td class="r"><code>&quot;say &amp;quot;hi&amp;quot;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;x&quot;).tag(&quot;i&quot;).attr(&quot;data-price&quot;, 12))</code></td><td class="r"><code>&quot;&lt;i data-price=\&quot;12\&quot;&gt;x&lt;/i&gt;&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#html.swap"><code>html.swap</code></a></p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#html.at"><code>html.at</code></a>, <a
+href="#html.in_name"><code>html.in_name</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
+<p><a id="html.html"></a></p>
+<h3 id="htmlhtmlhtml-h-html"><code>html.html(html h)</code> (html)</h3>
+<p>an html as it is; a list, its parts one after the other; any other
+value, one part, kept as it is</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html([&quot;1 &lt; 2 &quot;, html(&quot;x&quot;).tag(&quot;i&quot;)]))</code></td><td class="r"><code>&quot;1 &amp;lt; 2 &lt;i&gt;x&lt;/i&gt;&quot;</code></td></tr>
+</table></div>
+<p><a id="html.render"></a></p>
+<h3 id="htmlrenderhtml-h-html"><code>html.render(html h)</code>
+(html)</h3>
+<p>the HTML text of h, each value written at its place, from the inside
+out; str(h), say and %s give it</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); html(&quot;a&lt;b&quot;).tag(&quot;b&quot;).id(&quot;x\&quot;y&quot;).render()</code></td><td class="r"><code>&quot;&lt;b id=\&quot;x&amp;quot;y\&quot;&gt;a&amp;lt;b&lt;/b&gt;&quot;</code></td></tr>
+</table></div>
+<p>Calls: <a href="#html.in_name"><code>html.in_name</code></a>, <a
+href="#html.in_text"><code>html.in_text</code></a>, <a
+href="#html.in_value"><code>html.in_value</code></a>, <a
+href="#html.own_attr"><code>html.own_attr</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="html.str"></a></p>
+<h3 id="htmlstrhtml-h-html"><code>html.str(html h)</code> (html)</h3>
+<p>the view of html (494: str(T a)= … a type's own view), its
+rendering</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;Tom &amp; Jerry&quot;).tag(&quot;b&quot;))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; Jerry&lt;/b&gt;&quot;</code></td></tr>
+</table></div>
+<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
 <p><a id="html.tag"></a></p>
 <h3
-id="htmltagstr-t-html_text-p-html"><code>html.tag(str t, Html_text p)</code>
+id="htmltaghtml-h-list-ts-html"><code>html.tag(html h, list ts)</code>
 (html)</h3>
-<p>the element t around the part p (an Html_text, an Html or an
-Html_doc); html.with(h, a) gives it attributes</p>
-<p><a id="html.with"></a></p>
-<h3
-id="htmlwithhtml-h-list-a-html"><code>html.with(Html h, list a)</code>
-(html)</h3>
-<p>the element h with the attributes of the record a, each value an
-Html_attr (html.attr(x) makes one)</p>
+<p>the element t around h, an html (parts alone become its parts); a
+list of tags, the first inside</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html.with(html.tag(&quot;a&quot;, Html_text(&quot;next&quot;)), [href: html.attr(&quot;/?a=1&amp;b=2&quot;)]))</code></td><td class="r"><code>&quot;&lt;a href=\&quot;/?a=1&amp;amp;b=2\&quot;&gt;next&lt;/a&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;x&quot;).tag([&quot;b&quot;, &quot;p&quot;]))</code></td><td class="r"><code>&quot;&lt;p&gt;&lt;b&gt;x&lt;/b&gt;&lt;/p&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html([]).tag(&quot;br&quot;))</code></td><td class="r"><code>&quot;&lt;br&gt;&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#for"><code>for</code></a>, <a
-href="#html.av"><code>html.av</code></a>, <a
-href="#names"><code>names</code></a></p>
 <p><a id="if"></a></p>
 <h3 id="ifc-a-b-control"><code>if(c, a, b)</code> (control)</h3>
 <p>a when the bool c is True, else b, only the arm taken evaluated;
@@ -3612,45 +3622,65 @@ T.f(x) is f(T(x)))</p>
 <h3 id="url-url"><code>url</code> (url)</h3>
 <p>URLs by types, each part its raw text, percent-encoded when rendered
 (AQU; RFC 3986): type the values, much higher quality code</p>
-<p>A module: use("url") gives the types Url_seg (a path segment),
-Url_query (a name or a value of the query) and Url (a path and a query).
-<a href="#url.at"><code>url.at</code></a>(path, q) makes one: path the
-program's own path, split at "/", each segment a Url_seg; q a record of
-the query, each name and value a Url_query (a number by its text). Raw
-inside, encoded when rendered: say, str(x), %s and write give the URL,
-its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX.
-Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . _ ~),
-the sub-delims but &amp; and + kept literal too (! $ &amp; ' ( ) * + , ;
-=), : and @; in the query the unreserved and ! $ ' ( ) * , ; : @ / ?, so
-&amp; = + # and a space are encoded (a space as %20). An url inside HTML
-renders inside-out: html.attr(url.at(…)) escapes the text the url gave.
-? use("url"); str(url.at("/search", [q: "café &amp; tea", page: 2]))
-&gt; "/search?q=caf%C3%A9%20%26%20tea&amp;page=2" ? use("url");
-str(url.at("/a b/c", [])) &gt; "/a%20b/c"</p>
-<p><a id="url.at"></a></p>
-<h3 id="urlatstr-path-list-q-url"><code>url.at(str path, list q)</code>
+<p>A module: use("url") gives the type url, a scheme, an authority, a
+path, a query and a fragment, each part raw. url(s) reads the str s as
+the program writes an address, its parts not encoded (url("/a b") is the
+segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a
+name and a value to the query (a number by its text), u.fragment(f) sets
+the fragment. Raw inside, encoded when rendered: say, str(x), %s and
+write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986
+allows there as %XX. Allowed as they are: in a segment the unreserved
+(A-Z a-z 0-9 - . _ ~), the sub-delims (! $ &amp; ' ( ) * + , ; =), : and
+@; in the query and the fragment the unreserved and ! $ ' ( ) * , ; : @
+/ ?, so &amp; = + # and a space are encoded. The scheme is read as a
+browser reads it (WHATWG URL): tabs and line breaks anywhere are
+dropped, the controls and spaces around are trimmed, and its letters are
+lowercased, so "JavaScript:", " javascript:" and "java\tscript:" all
+have the scheme "javascript". A path without a scheme whose first
+segment holds a : renders that : as %3A, so it is never read as a
+scheme. An url inside HTML renders inside-out: html's address place
+writes the text the url gave. ? use("url");
+str(url("/search").query("q", "café &amp; tea").query("page", 2)) &gt;
+"/search?q=caf%C3%A9%20%26%20tea&amp;page=2" ? use("url");
+url("Java\tScript:alert(1)").scheme &gt; "javascript"</p>
+<p><a id="url.fragment"></a></p>
+<h3 id="urlfragmenturl-u-f-url"><code>url.fragment(url u, f)</code>
 (url)</h3>
-<p>the url of the program's own path (split at "/", each segment a
-Url_seg) and the record q of its query, each value a str or a number (by
-its text)</p>
+<p>the url u with the fragment f (a str or a number), the one it had
+replaced</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url.at(&quot;/files/my report.pdf&quot;, [v: 2]))</code></td><td class="r"><code>&quot;/files/my%20report.pdf?v=2&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/doc&quot;).fragment(&quot;part 2&quot;))</code></td><td class="r"><code>&quot;/doc#part%202&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#names"><code>names</code></a>, <a
-href="#url.str"><code>url.str</code></a></p>
+<p>Calls: <a href="#url.text"><code>url.text</code></a>, <a
+href="#url.url"><code>url.url</code></a></p>
+<p><a id="url.query"></a></p>
+<h3 id="urlqueryurl-u-k-v-url"><code>url.query(url u, k, v)</code>
+(url)</h3>
+<p>the url u with the name k and the value v at the end of its query,
+each a str or a number (by its text)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/files/my report.pdf&quot;).query(&quot;v&quot;, 2))</code></td><td class="r"><code>&quot;/files/my%20report.pdf?v=2&quot;</code></td></tr>
+</table></div>
+<p>Calls: <a href="#url.text"><code>url.text</code></a>, <a
+href="#url.url"><code>url.url</code></a></p>
 <p><a id="url.str"></a></p>
-<h3 id="urlstrurl_seg-a-url"><code>url.str(Url_seg a)</code> (url)</h3>
-<p>the views of the module's types, each rendering its raw text in its
-context (AQU, 494: str(T a)= … a type's own view)</p>
-<p>Url_seg: its text percent-encoded for a path segment (RFC 3986 pchar)
-Url_query: its text percent-encoded for a query's name or value Url: its
-path and its query, each part by its own view</p>
+<h3 id="urlstrurl-u-url"><code>url.str(url u)</code> (url)</h3>
+<p>the url's view (494: str(T a)= … a type's own view): each part
+encoded for its place, inside-out</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(Url_seg(&quot;a/b c&quot;))</code></td><td class="r"><code>&quot;a%2Fb%20c&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(Url_query(&quot;1+1=2 &amp; more&quot;))</code></td><td class="r"><code>&quot;1%2B1%3D2%20%26%20more&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;a:b/c&quot;))</code></td><td class="r"><code>&quot;a:b/c&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/x:y&quot;).query(&quot;a&amp;b&quot;, &quot;1=1&quot;))</code></td><td class="r"><code>&quot;/x:y?a%26b=1%3D1&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#url.enc"><code>url.enc</code></a></p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#url.enc"><code>url.enc</code></a></p>
+<p><a id="url.url"></a></p>
+<h3 id="urlurlurl-u-url"><code>url.url(url u)</code> (url)</h3>
+<p>an url as it is; a str read as the program writes an address, its
+parts raw</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); my(u= url(&quot;https://example.org/a b?x=1#top&quot;)); [u.scheme, u.authority, u.path, u.params, u.anchor]</code></td><td class="r"><code>[&quot;https&quot;,&quot;example.org&quot;, [&quot;&quot;,&quot;a b&quot;], [[&quot;x&quot;,&quot;1&quot;]], [&quot;top&quot;]]</code></td></tr>
+</table></div>
 <p><a id="use"></a></p>
 <h3 id="usemodule-program"><code>use("MODULE")</code> (program)</h3>
 <p>loads the library's module MODULE (csv, format, ccy, _perlish, …) for
@@ -4428,6 +4458,15 @@ href="#__CORE__.no_number"><code>__CORE__.no_number</code></a>, <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.oneof"></a></p>
+<h3
+id="__core__oneofty-x-v-s-core"><code>__CORE__.oneof(ty, x, v, S)</code>
+(<strong>CORE</strong>)</h3>
+<p>v, a value of the enum ty (queue 533): one of the values S; of a list
+each element</p>
+<p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.oo_parts"></a></p>
 <h3
 id="__core__oo_partsr-name-place-core"><code class="long">__CORE__.oo_parts(r, name, place)</code>
@@ -4575,6 +4614,14 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>the n elements of v from i on, a bytes value of a bytes value, a str
 of a str</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.parts_in"></a></p>
+<h3
+id="__core__parts_inty-x-v-p-core"><code>__CORE__.parts_in(ty, x, v, P)</code>
+(<strong>CORE</strong>)</h3>
+<p>v, a record of the type ty narrowed by its parts (queue 533): each
+part P names, [[part, values], …], one of its values</p>
+<p>Calls: <a href="#__CORE__.oneof"><code>__CORE__.oneof</code></a>, <a
+href="#for"><code>for</code></a></p>
 <p><a id="__CORE__.pure"></a></p>
 <h3 id="__core__puref-a-b-core"><code>__CORE__.pure(f, a, b)</code>
 (<strong>CORE</strong>)</h3>
@@ -4700,7 +4747,8 @@ id="__core__refinety-x-v-r-core"><code>__CORE__.refine(ty, x, v, R)</code>
 of a list each element</p>
 <p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#str"><code>str</code></a></p>
+<a href="#or"><code>or</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.retries_in"></a></p>
 <h3 id="__core__retries_inr-core"><code>__CORE__.retries_in(r)</code>
 (<strong>CORE</strong>)</h3>
@@ -5861,22 +5909,55 @@ href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
 <h3 id="hashhash_hex2n-hash"><code>hash.hash_hex2(n)</code> (hash)</h3>
 <p>the byte n (0 to 255) as two lower-case hex digits</p>
 <p>Calls: <a href="#grapheme"><code>grapheme</code></a></p>
-<p><a id="html.av"></a></p>
-<h3 id="htmlavhtml_attr-v-html"><code>html.av(Html_attr v)</code>
+<p><a id="html.at"></a></p>
+<h3 id="htmlathtml-h-n-v-html"><code>html.at(html h, n, v)</code>
 (html)</h3>
-<p>v, an attribute's value, refused when it is no Html_attr
-(html.attr(x) makes one)</p>
-<p><a id="html.part"></a></p>
-<h3 id="htmlparthtml_text-p-html"><code>html.part(Html_text p)</code>
+<p>the element h with the attribute n of the value v; parts alone have
+no attributes, and an attribute is given once</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#html.html"><code>html.html</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="html.bare"></a></p>
+<h3 id="htmlbarex-html"><code>html.bare(x)</code> (html)</h3>
+<p>the text of x, a value of a place: a str as it is, else its text (a
+number, an url); refused when it holds a 0 byte</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#html.str"><code>html.str</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="html.in_name"></a></p>
+<h3 id="htmlin_namen-html"><code>html.in_name(n)</code> (html)</h3>
+<p>the place of a tag's or an attribute's name: n when it is a..z, then
+a..z, 0..9 or -; nothing can be escaped there, so another is refused</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#html.bare"><code>html.bare</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
+<p><a id="html.in_text"></a></p>
+<h3 id="htmlin_texthtml-h-html"><code>html.in_text(html h)</code>
 (html)</h3>
-<p>p, a part of an element or a document, an Html_text, an Html or an
-Html_doc, else refused</p>
+<p>the place between tags: an html rendered, another value's text with
+&amp; and &lt; escaped</p>
+<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
+<p><a id="html.in_value"></a></p>
+<h3 id="htmlin_valuehtml-h-html"><code>html.in_value(html h)</code>
+(html)</h3>
+<p>the place of an attribute's value in double quotes: the text of the
+value (an html rendered) with &amp; &lt; " ' escaped</p>
+<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
+<p><a id="html.own_attr"></a></p>
+<h3 id="htmlown_attra-html"><code>html.own_attr(a)</code> (html)</h3>
+<p>a, an attribute [name, value]: a name of the standard's or one of
+your own (data-…); an address an html_address</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>,
+<a href="#url"><code>url</code></a></p>
 <p><a id="html.swap"></a></p>
 <h3 id="htmlswaps-pairs-html"><code>html.swap(s, pairs)</code>
 (html)</h3>
 <p>the str s with each [a, b] of pairs, in their order, a replaced by
 b</p>
-<p>Calls: <a href="#for"><code>for</code></a></p>
 <p><a id="sql.part"></a></p>
 <h3 id="sqlpartsql_body-p-sql"><code>sql.part(Sql_body p)</code>
 (sql)</h3>
@@ -5895,6 +5976,11 @@ b</p>
 <p>p, a str or a wildcard, else refused</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#sql.wild"><code>sql.wild</code></a></p>
+<p><a id="url.cut"></a></p>
+<h3 id="urlcuts-t-url"><code>url.cut(s, t)</code> (url)</h3>
+<p>[the part of s before the first t, the rest after it] in a list, [s]
+when s has no t</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="url.enc"></a></p>
 <h3 id="urlencs-ok-url"><code>url.enc(s, ok)</code> (url)</h3>
 <p>the str s, each character of it not in the str ok nor unreserved as
@@ -5904,13 +5990,27 @@ href="#bytes"><code>bytes</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#uint"><code>uint</code></a></p>
-<p><a id="url.qv"></a></p>
-<h3 id="urlqvurl_query-v-url"><code>url.qv(Url_query v)</code>
-(url)</h3>
-<p>v, a name or a value of the query, refused when it is no
-Url_query</p>
-<p><a id="url.seg"></a></p>
-<h3 id="urlsegurl_seg-s-url"><code>url.seg(Url_seg s)</code> (url)</h3>
-<p>s, a path segment, refused when it is no Url_seg</p>
+<p><a id="url.scheme_of"></a></p>
+<h3 id="urlscheme_ofs-url"><code>url.scheme_of(s)</code> (url)</h3>
+<p>[the scheme lowercased, the rest] of s when s starts with one (a
+letter, then letters, digits, + - .), else ["", s]</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a>, <a
+href="#or"><code>or</code></a>, <a
+href="#url.cut"><code>url.cut</code></a></p>
+<p><a id="url.text"></a></p>
+<h3 id="urltextx-url"><code>url.text(x)</code> (url)</h3>
+<p>x as a part's text: a str as it is, else its text (a number)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#url.str"><code>url.str</code></a></p>
+<p><a id="url.trimmed"></a></p>
+<h3 id="urltrimmeds-url"><code>url.trimmed(s)</code> (url)</h3>
+<p>s as a browser reads an address: tabs and line breaks dropped, the
+controls and spaces at both ends trimmed</p>
+<p>Calls: <a href="#codepoint"><code>codepoint</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a>, <a
+href="#or"><code>or</code></a></p>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.3.78; released: 0.2.0)</small>
+<small>(v0.3.79a; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -523,31 +523,33 @@ The listener belongs to the code that opened it: a task cannot read another's ha
 Dee puts the list of holders on a small web page for the family. Cas, fond of a flourish, is on
 file as `Cas <the brave>`. Pasted into HTML as it is, `<the brave>` would be read as a
 tag and quietly vanish from the page; Dee's own firm, `Dee & co`, would make a broken
-entity. Type the values: much higher quality code. An `Html_text` keeps the raw text and
-escapes it only when it is rendered (`say`, `%s`, `str(x)`), so no escape is
-forgotten and none is done twice.
+entity. Type the values: much higher quality code. An `html` keeps each value as it is,
+and each place of the page writes it only when the page is rendered (`say`, `%s`,
+`str(x)`), so no escape is forgotten and none is done twice. The markup comes from steps:
+`html(h).tag("li")` puts the element `li` around the value.
 
 ```text
 [rud1]
 use("html");
 my(holders= ["Ann", "Bob", "Cas <the brave>", "Dee & co"]);
-my(items= [html.tag("li", Html_text(h)) | h <- holders]);
-say(html.tag("ul", html.doc(@items)));
+my(items= [html(h).tag("li") | h <- holders]);
+say(html(items).tag("ul"));
 ```
 
 ```text
 <ul><li>Ann</li><li>Bob</li><li>Cas &lt;the brave></li><li>Dee &amp; co</li></ul>
 ```
 
-Markup comes only from `html.tag`; there is no type that lets text into the page unescaped.
-A plain `str` where an `Html_text` belongs is refused, not guessed at, and already when the
-program is compiled, so Dee hears of it before the family does:
+There is no step that lets text into the page unescaped, and no tag `script` or
+`style`, whose text no place escapes. An address is a place of its own: a link to
+`javascript:` is refused, however it is written (in capitals, with a tab inside), so Dee
+hears of it before the family does:
 
 ```text
 [rud1]
 use("html");
-my(name= "Cas <the brave>");
-say(html.tag("li", name));
+my(home= "JavaScript:alert('hi')");
+say(html("Cas").tag("a").href(home));
 ```
 
 ```text
@@ -556,9 +558,13 @@ say(html.tag("li", name));
 Standard error:
 
 ```text
-020.rud:3:5 error 'html.tag("li", name)': no definition of 'html.tag' takes (str, str), known when compiled
+we exited <error("html_address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:242:34
+  in html_address at lib/___0/__m/html.rud:242:34
+  in at at lib/___0/__m/html.rud:242:20
+  in 020.rud:3:5
+  in say at 020.rud:3:1
 ```
 
-The same holds for a URL (`url.at`, percent-encoded) and for SQL (`sql.string`,
-`sql.like`, `sql.query`): each context its own type, a value nested in another
-rendered inside-out, `html.attr(url.at("/search", [q: term]))`.
+The same holds for a URL (`url("/search").query("q", term)`, percent-encoded) and for SQL
+(`sql.string`, `sql.like`, `sql.query`): each context its own type, a value nested
+in another rendered inside-out, `html("find").tag("a").href(url("/search").query("q", term))`.

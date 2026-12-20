@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.3.78; released: 0.2.0)</small>
+<small>(v0.3.79a; released: 0.2.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -33,7 +33,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
-- **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.doc`](#html.doc), [`html.str`](#html.str), [`html.tag`](#html.tag), [`html.with`](#html.with)
+- **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
@@ -46,7 +46,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
-- **url**: [`url`](#url), [`url.at`](#url.at), [`url.str`](#url.str)
+- **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
 
@@ -1686,66 +1686,67 @@ Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`hash.hash_hex2`](#hash.hash_hex2
 <a id="html"></a>
 ### `html` (html)
 
-HTML text by types, each value its raw text and its context, escaped when rendered (AQU): type the values, much higher quality code
+HTML by types, each value kept as it is and written at its place when rendered (AQU, ARH): type the values, much higher quality code
 
-A module: use("html") gives the types Html\_text (text between tags: \< and & escaped), Html\_attr (an attribute's value in double quotes: \< & " ' escaped), Html (an element: a tag, its attributes, its parts) and Html\_doc (a document of parts, one after the other). Raw inside, escaped when rendered: Html\_text("Tom & Jerry") holds "Tom & Jerry", and say, str(x), %s and write give "Tom &amp; Jerry". Markup comes only from constructors, html.tag("b", Html\_text(name)); there is no raw door (AQV): no type takes markup as text, so a str where a typed part is wanted is refused, when compiled where its type is known then (tag("b", "Tom")), never escaped twice nor forgotten. Nested contexts render inside-out (as a packet in the OSI picture): html.attr(url) escapes the text the url rendered.   ? use("html"); my(name= "Tom & Jerry, 1 \< 2"); str(html.with(html.tag("b", Html\_text(name)), \[class: html.attr("cast")\]))   \> "\<b class=\\"cast\\"\>Tom &amp; Jerry, 1 &lt; 2\</b\>"   ? use("html"); str(html.with(html.tag("a", Html\_text("next")), \[href: html.attr("/?a=1&b=2")\]))   \> "\<a href=\\"/?a=1&amp;b=2\\"\>next\</a\>" Not here yet: html.parse(s), foreign HTML read at an edge (the parser comes later), void elements (br), and checks of tag and attribute names.
+A module: use("html") gives the type html, an element (its tag, its attributes, its parts) or parts alone, and the types of the HTML Standard's tags and words. html(x) holds any value x as it is (a str, a number, an html, a url); html(\[a, b\]) holds the parts a and b, one after the other. Its steps make the markup, no function makes it: h.tag("b") puts the element b around h, h.tag(\["b", "p"\]) b inside and p around it; each attribute of the standard is a step, h.href(u), h.class("cast"), h.disabled(); h.attr("data-price", 12) an attribute of your own, its name starting with data-. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. say, str(x), %s and write give the rendering. There is no raw door (AQV): no step takes markup as text, and the tags script and style, whose text no place escapes, are none of it.   ? use("html"); my(name= "Tom & Jerry"); str(html(name).tag(\["b", "p"\]).class("cast"))   \> "\<p class=\\"cast\\"\>`b`Tom &amp; Jerry\</b\>\</p\>"   ? use("html"); use("url"); str(html("next").tag("a").href(url("/").query("page", 2).query("size", 10)))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
 
 <a id="html.attr"></a>
-### `html.attr(x)` (html)
+### `html.attr(html h, str n, v)` (html)
 
-an attribute's value of x: a str as it is, else the text x renders (a url), escaped when the attribute renders
-
-```
-? use("html"); str(html.attr("x<y"))
-> "x&lt;y"
-```
-
-Calls: [`html.str`](#html.str), [`if`](#if)
-
-<a id="html.doc"></a>
-### `html.doc(@ps)` (html)
-
-a document of the parts ps, each an Html\_text, an Html or an Html\_doc
+an attribute of your own, its name data- and more (lowercase): the standard's are steps of their own, h.href(u)
 
 ```
-? use("html"); str(html.doc(Html_text("1 < 2"), html.with(html.tag("i", Html_text("!")), [id: html.attr("x")])))
-> "1 &lt; 2<i id=\"x\">!</i>"
+? use("html"); str(html("x").tag("i").attr("data-price", 12))
+> "<i data-price=\"12\">x</i>"
 ```
 
-Calls: [`html.part`](#html.part)
+Calls: [`error`](#error), [`html.at`](#html.at), [`html.in_name`](#html.in_name), [`if`](#if), [`not`](#not)
+
+<a id="html.html"></a>
+### `html.html(html h)` (html)
+
+an html as it is; a list, its parts one after the other; any other value, one part, kept as it is
+
+```
+? use("html"); str(html(["1 < 2 ", html("x").tag("i")]))
+> "1 &lt; 2 <i>x</i>"
+```
+
+<a id="html.render"></a>
+### `html.render(html h)` (html)
+
+the HTML text of h, each value written at its place, from the inside out; str(h), say and %s give it
+
+```
+? use("html"); html("a<b").tag("b").id("x\"y").render()
+> "<b id=\"x&quot;y\">a&lt;b</b>"
+```
+
+Calls: [`html.in_name`](#html.in_name), [`html.in_text`](#html.in_text), [`html.in_value`](#html.in_value), [`html.own_attr`](#html.own_attr), [`if`](#if)
 
 <a id="html.str"></a>
-### `html.str(Html_text a)` (html)
+### `html.str(html h)` (html)
 
-the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
-
-Html\_text: its text with & and \< escaped Html\_attr: its text with & \< " ' escaped, for an attribute in double quotes Html: its tag, its attributes in double quotes and its parts, each by its own view Html\_doc: its parts one after the other, each by its own view
+the view of html (494: str(T a)= … a type's own view), its rendering
 
 ```
-? use("html"); str(Html_text("a<b & c"))
-> "a&lt;b &amp; c"
-? use("html"); str(Html_attr("say \"hi\""))
-> "say &quot;hi&quot;"
+? use("html"); str(html("Tom & Jerry").tag("b"))
+> "<b>Tom &amp; Jerry</b>"
 ```
 
-Calls: [`html.swap`](#html.swap)
+Calls: [`html.render`](#html.render)
 
 <a id="html.tag"></a>
-### `html.tag(str t, Html_text p)` (html)
+### `html.tag(html h, list ts)` (html)
 
-the element t around the part p (an Html\_text, an Html or an Html\_doc); html.with(h, a) gives it attributes
-
-<a id="html.with"></a>
-### `html.with(Html h, list a)` (html)
-
-the element h with the attributes of the record a, each value an Html\_attr (html.attr(x) makes one)
+the element t around h, an html (parts alone become its parts); a list of tags, the first inside
 
 ```
-? use("html"); str(html.with(html.tag("a", Html_text("next")), [href: html.attr("/?a=1&b=2")]))
-> "<a href=\"/?a=1&amp;b=2\">next</a>"
+? use("html"); str(html("x").tag(["b", "p"]))
+> "<p><b>x</b></p>"
+? use("html"); str(html([]).tag("br"))
+> "<br>"
 ```
-
-Calls: [`for`](#for), [`html.av`](#html.av), [`names`](#names)
 
 <a id="if"></a>
 ### `if(c, a, b)` (control)
@@ -3209,35 +3210,55 @@ the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T
 
 URLs by types, each part its raw text, percent-encoded when rendered (AQU; RFC 3986): type the values, much higher quality code
 
-A module: use("url") gives the types Url\_seg (a path segment), Url\_query (a name or a value of the query) and Url (a path and a query). [`url.at`](#url.at)(path, q) makes one: path the program's own path, split at "/", each segment a Url\_seg; q a record of the query, each name and value a Url\_query (a number by its text). Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims but & and + kept literal too (! $ & ' ( ) \* + , ; =), : and @; in the query the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded (a space as %20). An url inside HTML renders inside-out: html.attr(url.at(…)) escapes the text the url gave.   ? use("url"); str(url.at("/search", \[q: "café & tea", page: 2\]))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use("url"); str(url.at("/a b/c", \[\]))   \> "/a%20b/c"
+A module: use("url") gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use("url"); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use("url"); url("Java\\tScript:alert(1)").scheme   \> "javascript"
 
-<a id="url.at"></a>
-### `url.at(str path, list q)` (url)
+<a id="url.fragment"></a>
+### `url.fragment(url u, f)` (url)
 
-the url of the program's own path (split at "/", each segment a Url\_seg) and the record q of its query, each value a str or a number (by its text)
+the url u with the fragment f (a str or a number), the one it had replaced
 
 ```
-? use("url"); str(url.at("/files/my report.pdf", [v: 2]))
+? use("url"); str(url("/doc").fragment("part 2"))
+> "/doc#part%202"
+```
+
+Calls: [`url.text`](#url.text), [`url.url`](#url.url)
+
+<a id="url.query"></a>
+### `url.query(url u, k, v)` (url)
+
+the url u with the name k and the value v at the end of its query, each a str or a number (by its text)
+
+```
+? use("url"); str(url("/files/my report.pdf").query("v", 2))
 > "/files/my%20report.pdf?v=2"
 ```
 
-Calls: [`if`](#if), [`names`](#names), [`url.str`](#url.str)
+Calls: [`url.text`](#url.text), [`url.url`](#url.url)
 
 <a id="url.str"></a>
-### `url.str(Url_seg a)` (url)
+### `url.str(url u)` (url)
 
-the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
-
-Url\_seg: its text percent-encoded for a path segment (RFC 3986 pchar) Url\_query: its text percent-encoded for a query's name or value Url: its path and its query, each part by its own view
+the url's view (494: str(T a)= … a type's own view): each part encoded for its place, inside-out
 
 ```
-? use("url"); str(Url_seg("a/b c"))
-> "a%2Fb%20c"
-? use("url"); str(Url_query("1+1=2 & more"))
-> "1%2B1%3D2%20%26%20more"
+? use("url"); str(url("a:b/c"))
+> "a:b/c"
+? use("url"); str(url("/x:y").query("a&b", "1=1"))
+> "/x:y?a%26b=1%3D1"
 ```
 
-Calls: [`url.enc`](#url.enc)
+Calls: [`and`](#and), [`if`](#if), [`url.enc`](#url.enc)
+
+<a id="url.url"></a>
+### `url.url(url u)` (url)
+
+an url as it is; a str read as the program writes an address, its parts raw
+
+```
+? use("url"); my(u= url("https://example.org/a b?x=1#top")); [u.scheme, u.authority, u.path, u.params, u.anchor]
+> ["https","example.org", ["","a b"], [["x","1"]], ["top"]]
+```
 
 <a id="use"></a>
 ### `use("MODULE")` (program)
@@ -3825,6 +3846,13 @@ x, if a number; else an error that names the call name(x)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if)
 
+<a id="__CORE__.oneof"></a>
+### `__CORE__.oneof(ty, x, v, S)` (__CORE__)
+
+v, a value of the enum ty (queue 533): one of the values S; of a list each element
+
+Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
+
 <a id="__CORE__.oo_parts"></a>
 ### `__CORE__.oo_parts(r, name, place)` (__CORE__)
 
@@ -3919,6 +3947,13 @@ the n elements of v from i on, a bytes value of a bytes value, a str of a str
 
 Calls: [`if`](#if)
 
+<a id="__CORE__.parts_in"></a>
+### `__CORE__.parts_in(ty, x, v, P)` (__CORE__)
+
+v, a record of the type ty narrowed by its parts (queue 533): each part P names, \[\[part, values\], …\], one of its values
+
+Calls: [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for)
+
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)` (__CORE__)
 
@@ -4011,7 +4046,7 @@ Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`and`](#and), [`fie
 
 v, a number of the type ty (spec §6.3): inside one of the ranges R; of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
+Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.retries_in"></a>
 ### `__CORE__.retries_in(r)` (__CORE__)
@@ -4907,22 +4942,52 @@ the byte n (0 to 255) as two lower-case hex digits
 
 Calls: [`grapheme`](#grapheme)
 
-<a id="html.av"></a>
-### `html.av(Html_attr v)` (html)
+<a id="html.at"></a>
+### `html.at(html h, n, v)` (html)
 
-v, an attribute's value, refused when it is no Html\_attr (html.attr(x) makes one)
+the element h with the attribute n of the value v; parts alone have no attributes, and an attribute is given once
 
-<a id="html.part"></a>
-### `html.part(Html_text p)` (html)
+Calls: [`error`](#error), [`html.html`](#html.html), [`if`](#if)
 
-p, a part of an element or a document, an Html\_text, an Html or an Html\_doc, else refused
+<a id="html.bare"></a>
+### `html.bare(x)` (html)
+
+the text of x, a value of a place: a str as it is, else its text (a number, an url); refused when it holds a 0 byte
+
+Calls: [`error`](#error), [`html.str`](#html.str), [`if`](#if)
+
+<a id="html.in_name"></a>
+### `html.in_name(n)` (html)
+
+the place of a tag's or an attribute's name: n when it is a..z, then a..z, 0..9 or -; nothing can be escaped there, so another is refused
+
+Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`html.bare`](#html.bare), [`if`](#if), [`not`](#not)
+
+<a id="html.in_text"></a>
+### `html.in_text(html h)` (html)
+
+the place between tags: an html rendered, another value's text with & and \< escaped
+
+Calls: [`html.render`](#html.render)
+
+<a id="html.in_value"></a>
+### `html.in_value(html h)` (html)
+
+the place of an attribute's value in double quotes: the text of the value (an html rendered) with & \< " ' escaped
+
+Calls: [`html.render`](#html.render)
+
+<a id="html.own_attr"></a>
+### `html.own_attr(a)` (html)
+
+a, an attribute \[name, value\]: a name of the standard's or one of your own (data-…); an address an html\_address
+
+Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`not`](#not), [`or`](#or), [`url`](#url)
 
 <a id="html.swap"></a>
 ### `html.swap(s, pairs)` (html)
 
 the str s with each \[a, b\] of pairs, in their order, a replaced by b
-
-Calls: [`for`](#for)
 
 <a id="sql.part"></a>
 ### `sql.part(Sql_body p)` (sql)
@@ -4948,6 +5013,13 @@ p, a str or a wildcard, else refused
 
 Calls: [`if`](#if), [`sql.wild`](#sql.wild)
 
+<a id="url.cut"></a>
+### `url.cut(s, t)` (url)
+
+\[the part of s before the first t, the rest after it\] in a list, \[s\] when s has no t
+
+Calls: [`if`](#if)
+
 <a id="url.enc"></a>
 ### `url.enc(s, ok)` (url)
 
@@ -4955,12 +5027,23 @@ the str s, each character of it not in the str ok nor unreserved as its bytes (U
 
 Calls: [`and`](#and), [`bytes`](#bytes), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
 
-<a id="url.qv"></a>
-### `url.qv(Url_query v)` (url)
+<a id="url.scheme_of"></a>
+### `url.scheme_of(s)` (url)
 
-v, a name or a value of the query, refused when it is no Url\_query
+\[the scheme lowercased, the rest\] of s when s starts with one (a letter, then letters, digits, + - .), else \["", s\]
 
-<a id="url.seg"></a>
-### `url.seg(Url_seg s)` (url)
+Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`not`](#not), [`or`](#or), [`url.cut`](#url.cut)
 
-s, a path segment, refused when it is no Url\_seg
+<a id="url.text"></a>
+### `url.text(x)` (url)
+
+x as a part's text: a str as it is, else its text (a number)
+
+Calls: [`if`](#if), [`url.str`](#url.str)
+
+<a id="url.trimmed"></a>
+### `url.trimmed(s)` (url)
+
+s as a browser reads an address: tabs and line breaks dropped, the controls and spaces at both ends trimmed
+
+Calls: [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`if`](#if), [`not`](#not), [`or`](#or)

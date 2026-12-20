@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.3.78; released: 0.2.0)</small>
+<small>(v0.3.79a; released: 0.2.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)

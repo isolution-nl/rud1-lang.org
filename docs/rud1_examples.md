@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.3.78; released: 0.2.0)</small>
+<small>(v0.3.79a; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -1048,20 +1048,16 @@ Output:
 ## Text in its context: html, url, sql
 
 Type the values: much higher quality code. The modules `html`, `url` and
-`sql` give text a type of its context; a value is its raw text, escaped only when it is
-rendered, nested contexts inside-out. A link whose search term holds `<` and `&`:
+`sql` give text a type of its context; a value is kept as it is and written at its place
+only when it is rendered, nested contexts inside-out; the markup comes from steps,
+`.tag("a")`, `.href(u)`. A link whose search term holds `<` and `&`:
 
 ```text
 [rud1]
 use("html");
 use("url");
 my(term= "x<y & z");
-my
-( link= html.with
-  ( html.tag("a", Html_text("find " ~ term))
-  , [href: html.attr(url.at("/search", [q: term]))]
-  )
-);
+my(link= html("find " ~ term).tag("a").href(url("/search").query("q", term)));
 say(link);
 ```
 

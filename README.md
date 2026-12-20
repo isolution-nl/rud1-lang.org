@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.3.78; released: 0.2.0)</small>
+<small>(v0.3.79a; released: 0.2.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -105,7 +105,7 @@ quality code: raw inside, escaped when rendered (`say`, `%s`, `str(x)`), so an e
 forgotten nor done twice, and a plain `str` where a typed part belongs is refused.
 
 ```
-[rud1] use("html"); str(html.tag("b", Html_text("Tom & <Jerry>")))  \\ "<b>Tom &amp; &lt;Jerry></b>"
+[rud1] use("html"); str(html("Tom & <Jerry>").tag("b"))  \\ "<b>Tom &amp; &lt;Jerry></b>"
 [rud1] use("sql"); str(sql.string(sql.like("50%", sql.any)))  \\ "'50\\%%' ESCAPE '\\'"
 ```
 
