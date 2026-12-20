@@ -50,7 +50,7 @@ C++ runtime that gives the same answers on the whole test corpus.
 | the version: `rud1 --version`, the commit and the library's hash | built |
 | the normalized form, `rud1 -w=n` (`-w=layout` the layout alone) | built |
 | the library shown, `rud1 --lib` | built |
-| the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.sh`: macOS arm64, Linux arm64 and x86-64 (static, musl) | built; the Linux build checked 2026-12-11 |
+| the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.rud`: macOS arm64, Linux arm64 and x86-64 (static, musl) | built; the Linux build checked 2026-12-11 |
 
 The binding to libpari is the C++ runtime's alone (the user: "trud1 only'').
 
