@@ -4,6 +4,18 @@
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
+## The names of a module
+
+A module binds a name in one of three ways. *Lands* is what `use("m", __MAIN__)` makes a bare name of; plain `use("m")` lands nothing.
+
+| in the module m | lands as `f` | reached as `m.f` | why |
+|---|:-:|:-:|---|
+| `my(f(x)= …)` | X | X | a name you may want bare, as `sha256(b)` of `hash` |
+| `my.hide(f(x)= …)` | | X | it reads best with its module, as `csv.rows` |
+| `my.private(f(x)= …)` | | | the module's own: it may change it and break nobody |
+
+A name never lands on one you have, nor on a bare one such as `line`: that is a compile error naming both.
+
 ## By area
 
 - **_perlish**: [`_perlish`](#_perlish)

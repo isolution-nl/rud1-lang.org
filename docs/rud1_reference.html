@@ -196,6 +196,45 @@ method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
 <code>?NAME</code>, <code>??NAME</code>, <code>???NAME</code>). The
 examples are checked.</p>
+<h2 id="the-names-of-a-module">The names of a module</h2>
+<p>A module binds a name in one of three ways. <em>Lands</em> is what
+<code>use("m", __MAIN__)</code> makes a bare name of; plain
+<code>use("m")</code> lands nothing.</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:22.4%"><col style="width:8.7%"><col style="width:11.5%"><col style="width:57.4%"></colgroup>
+
+<thead>
+<tr>
+<th>in the module m</th>
+<th style="text-align: center;">lands as <code>f</code></th>
+<th style="text-align: center;">reached as <code>m.f</code></th>
+<th>why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>my(f(x)= …)</code></td>
+<td style="text-align: center;">X</td>
+<td style="text-align: center;">X</td>
+<td>a name you may want bare, as <code>sha256(b)</code> of
+<code>hash</code></td>
+</tr>
+<tr>
+<td><code>my.hide(f(x)= …)</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">X</td>
+<td>it reads best with its module, as <code>csv.rows</code></td>
+</tr>
+<tr>
+<td><code>my.private(f(x)= …)</code></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td>the module's own: it may change it and break nobody</td>
+</tr>
+</tbody>
+</table></div>
+<p>A name never lands on one you have, nor on a bare one such as
+<code>line</code>: that is a compile error naming both.</p>
 <h2 id="by-area">By area</h2>
 <ul>
 <li><strong>_perlish</strong>: <a
