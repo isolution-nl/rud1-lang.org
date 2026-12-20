@@ -4031,8 +4031,15 @@ sum and prod: g over the elements of L (f[0] of each), from a
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.fold\f[R],
 \f[CR]__CORE__.mapped\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]__CORE__.no_number\f[R], \f[CR]__CORE__.not_number\f[R],
-\f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]__CORE__.seq\f[R], \f[CR]__CORE__.total_walk\f[R], \f[CR]and\f[R],
+\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CR]__CORE__.total_walk(g, a, v)\f[R] (\f[B]CORE\f[R])
+g over the elements of v, from the first (a only for an empty list: an
+amount of a currency meets no plain 0, AKY U1); an error at an element
+that is no number, which __CORE__.total then names
+.PP
+Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
+\f[CR]if\f[R]
 .SS \f[CR]__CORE__.transpose(M)\f[R] (\f[B]CORE\f[R])
 M\(rs (A94.8)
 .PP
@@ -4042,6 +4049,11 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
 Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CR]__CORE__.typed_rest(f, v)\f[R] (\f[B]CORE\f[R])
+the arguments v of a typed rest parameter (sint \(atv), each cast by f;
+the first that fails is the result (521, batch 92)
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]__CORE__.uint_max(\(atv[1...])\f[R] (\f[B]CORE\f[R])
 uint.max: the greatest of v (or of the one list v) cast to uint,
 max(uint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))

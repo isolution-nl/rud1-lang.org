@@ -4440,7 +4440,14 @@ Calls: [`if`](#if)
 
 sum and prod: g over the elements of L (f\[0\] of each), from a
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.total_walk`](#__CORE__.total_walk), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.total_walk"></a>
+### `__CORE__.total_walk(g, a, v)` (__CORE__)
+
+g over the elements of v, from the first (a only for an empty list: an amount of a currency meets no plain 0, AKY U1); an error at an element that is no number, which \_\_CORE\_\_.total then names
+
+Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.transpose"></a>
 ### `__CORE__.transpose(M)` (__CORE__)
@@ -4455,6 +4462,13 @@ Calls: [`__CORE__.transposed`](#__CORE__.transposed)
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
 Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
+
+<a id="__CORE__.typed_rest"></a>
+### `__CORE__.typed_rest(f, v)` (__CORE__)
+
+the arguments v of a typed rest parameter (sint @v), each cast by f; the first that fails is the result (521, batch 92)
+
+Calls: [`for`](#for), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.uint_max"></a>
 ### `__CORE__.uint_max(@v[1...])` (__CORE__)
