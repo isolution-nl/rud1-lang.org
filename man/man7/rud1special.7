@@ -669,7 +669,7 @@ model run on 729951 addresses).
 With \f[CR]&h16 ::= %[0\-9a\-f]+ ;\f[R] before each and \f[CR]x*\f[R]
 after each for the \f[CR]3\f[R], the first is an \f[CR]error\f[R] at
 byte 4, the second is
-\f[CR][[b\(dq1\(dq],[[b\(dq:\(dq,[b\(dq2\(dq]]],b\(dq::\(dq,b\(dq3\(dq]\f[R].
+\f[CR][[b\(dq1\(dq], [[b\(dq:\(dq, [b\(dq2\(dq]]],b\(dq::\(dq,b\(dq3\(dq]\f[R].
 Perl\(aqs possessive \f[CR]a++a\f[R] fails the same way (run).
 .IP "10." 4
 \f[B]A star leaves room for a tail only on a code.\f[R]
@@ -739,7 +739,7 @@ counts bytes, always.\f[R] A zip\(aqs name length is in bytes:
 \f[CR]([=nlen] (?u: name:a*))\f[R], not \f[CR](?u: name:a[=nlen])\f[R].
 With \f[CR]=nlen:C\f[R] before each, on the byte 3 and
 \f[CR]h\(rsx{c3}\(rsx{a9}\f[R] the first is
-\f[CR][nlen:3,[name:\(dqh\('e\(dq]]\f[R], the second an
+\f[CR][nlen:3, [name:\(dqh\('e\(dq]]\f[R], the second an
 \f[CR]error\f[R].
 .IP "19." 4
 \f[B]\f[CB]U\f[B] is not Perl\(aqs \f[CB]U\f[B].\f[R] It reads one code
@@ -1286,3 +1286,21 @@ compile error
 In Perl and gp a truth is a number, and \f[CR]1 == (1 == 1)\f[R] holds;
 in rud1 a condition (with \f[CR]lax_bool\f[R], above) reads a number as
 a truth, a comparison never does (APM, queue 425, batch 77).
+.IP "73." 4
+\f[B]An element of a dictionary is its key and value together.\f[R] A
+key is data too, so no walk drops it silently (batch 98).
+In \f[CR][\&... | x <\- d]\f[R] and \f[CR]for(x <\- d, \&...)\f[R] the
+\f[CR]x\f[R] has two parts, the key \f[CR]x.k\f[R] and the value
+\f[CR]x.v\f[R]:
+\f[CR]say([x.k \(ti \(dq!\(dq | x <\- [foo: 42, bar: 1]], [x.v + 1 | x <\- [foo: 42, bar: 1]])\f[R]
+is \f[CR][\(dqfoo!\(dq,\(dqbar!\(dq][43,2]\f[R].
+A list takes the element with its key, so a selection stays a
+dictionary: \f[CR]say([_1 | [foo: 42, bar: 1], _1.v > 1])\f[R] is
+\f[CR][foo:42]\f[R].
+An operator takes it for neither part:
+\f[CR]say([_1 + 1 | [foo: 42]])\f[R] is a compile error that shows
+\f[CR]_1.v + 1\f[R].
+Two dictionaries are \f[CR]==\f[R] whatever the order of their keys,
+\f[CR]===\f[R] takes the order too:
+\f[CR]say([[a: 1, b: 2] == [b: 2, a: 1], [a: 1, b: 2] === [b: 2, a: 1]])\f[R]
+is \f[CR][True,False]\f[R].

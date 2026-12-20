@@ -47,7 +47,7 @@ A value is kept exact; it is written as a short decimal where it has one (`7 / 2
 
 ```text
 [rud1] [1..10]  \\> [1,2,3,4,5,6,7,8,9,10]
-[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9],[10,7,4,1]]
+[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
 [rud1] [1, (5..7), 9]  \\> [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \\> [1,2,3,4,5]
 ```
@@ -59,8 +59,8 @@ A generator without a name gives its element as `_1`.
 [rud1] [x^2 | x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
 [rud1] [_1^2 | [1..8]]  \\> [1,4,9,16,25,36,49,64]
 [rud1] [x | x <- [1..30], !(x % 7)]  \\> [7,14,21,28]
-[rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
-[rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4],[2,4,6,8],[3,6,9,12]]
+[rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
+[rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
 ```
 
 **Sums and folds.** `fold(f, L)` combines the elements from the left, `f(f(L[0], L[1]), L[2])` and so on; `fold(f, a, L)` starts from `a`. `scan` gives every value the fold passes through.
@@ -134,7 +134,7 @@ my(N= [1..40]);
 argument takes the default.
 
 ```text
-[rud1] my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]  \\> [[1,5,6],[1,5,9]]
+[rud1] my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]  \\> [[1,5,6], [1,5,9]]
 [rud1] my(area(w, h= w)= w * h); [area(3), area(3, 4), area(h: 2, w: 5)]  \\> [9,12,10]
 [rud1] my(f(a, b, c)= [a, b, c]); f(c: 9, a: 1, b: 5)  \\> [1,5,9]
 ```
@@ -143,7 +143,7 @@ argument takes the default.
 one; `@L` spreads a list over the parameters.
 
 ```text
-[rud1] my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]  \\> [[1,[]],[1,[2,3]]]
+[rud1] my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]  \\> [[1, []], [1, [2,3]]]
 [rud1] my(mean(@v[1...])= sum(v) / #v); mean(1, 2, 6)  \\> 3
 [rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, @L)  \\> 7
 ```
@@ -232,9 +232,9 @@ Output:
 `v[#__ - 1]`, `__` the list being indexed); a computed one below 0 is the state `underflow`.
 
 ```text
-[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]  \\> [10,40,[20,30],4]
+[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]  \\> [10,40, [20,30],4]
 [rud1] my.mut(v= [1, 2, 3]); v[1]= 9; v~= [4]; v  \\> [1,9,3,4]
-[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <- M]]  \\> [6,[1,2,3],[1,4]]
+[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <- M]]  \\> [6, [1,2,3], [1,4]]
 ```
 
 **Gather and scatter.** Several positions give a list; assigned to, they take a list.
@@ -248,15 +248,15 @@ Output:
 second element, the reverse.
 
 ```text
-[rud1] [[0..20;5], [20..0;-5]]  \\> [[0,5,10,15,20],[20,15,10,5,0]]
+[rud1] [[0..20;5], [20..0;-5]]  \\> [[0,5,10,15,20], [20,15,10,5,0]]
 [rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]  \\> [7,11,13,17,19,23,29,31,37]
-[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]  \\> [[0,2,4],[4,3,2,1,0]]
+[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]  \\> [[0,2,4], [4,3,2,1,0]]
 ```
 
 **Named lists.** A record is a list with names on its elements.
 
 ```text
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \\> [1,2,2,["x","y"]]
+[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \\> [1,2,2, ["x","y"]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <- L]  \\> [2,12]
@@ -387,7 +387,7 @@ two code points. A function of the family is also called on the value, with `._`
 ```text
 [rud1] grapheme("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
-[rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"],["h","é","é"]]
+[rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
 [rud1] my(c= grapheme("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
 [rud1] str.join([str.to_titlecase_first(w) | w <- str.split("a red fox", " ")], " ")  \\> "A Red Fox"
 [rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
@@ -404,7 +404,7 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] [str.to_uppercase("straße"), str.to_lowercase("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
 [rud1] [str.to_titlecase_first("ijs"), str.to_casefold("ß")]  \\> ["Ijs","ss"]
 [rud1] [str.eq_caseless("Straße", "STRASSE"), "Straße" == "STRASSE"]  \\> [True,False]
-[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [True,False,[18,0,0]]
+[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [True,False, [18,0,0]]
 ```
 
 **Code points.**
@@ -421,7 +421,7 @@ two code points. A function of the family is also called on the value, with `._`
 
 ```text
 [rud1] [#"hé", #b"h\x{c3}\x{a9}", str(b"h\x{c3}\x{a9}")]  \\> [2,3,"hé"]
-[rud1] [b"abc"[0], uint(b"abc"), b"abc"[0..1], b"abc"[0, 2]]  \\> [\x{61},[97,98,99],b"ab",b"ac"]
+[rud1] [b"abc"[0], uint(b"abc"), b"abc"[0..1], b"abc"[0, 2]]  \\> [\x{61}, [97,98,99],b"ab",b"ac"]
 [rud1] b"\x{89}PNG" ~ b"\r\n"  \\> b"\x{89}PNG\x{0d}\x{0a}"
 [rud1] [b"ab" == b"ab", b"ab" < b"b", guard(str(b"\x{ff}"), "not UTF-8")]  \\> [True,True,"not UTF-8"]
 ```
@@ -590,10 +590,10 @@ skipped bytes.
   , tpl_two_pairs_rest=    t{(n C)2 x*}
   );
 ? unpack(tpl_three_bytes_be16s, b"\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}")
-> [[1,2,3],[4,5]]
+> [[1,2,3], [4,5]]
 
 ? unpack(tpl_two_pairs_rest, b"\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz")
-> [[[1,2],[3,4]],b"zz"]
+> [[[1,2], [3,4]],b"zz"]
 ```
 
 **A length-prefixed text.** `C/a` is a count byte and that many bytes; the count is an item
@@ -705,7 +705,7 @@ and `$hex` read digits as a number; `&s` is a white space byte, `&w` a word byte
 > [b"HOST:",b" ",name:b"example"]
 
 ? [[str(p.key), p.value] | p <- kv.pairs]
-> [["max_w",640],["h",480]]
+> [["max_w",640], ["h",480]]
 ```
 
 **Alternatives.** `|` reads the variant that fits; `||` is "or else"; a test `??[…]` at the head
@@ -726,10 +726,10 @@ used by its name.
 > [[word:b"abc"]]
 
 ? unpack(tpl_tagged_value, b"\x{02}\x{02}hi")
-> [tag:2,[2,text:b"hi"]]
+> [tag:2, [2,text:b"hi"]]
 
 ? unpack(tpl_typed_values, b"I\x{05}S\x{02}hi")
-> [[[int:[b"I",n:5]],[str:[b"S",2,s:b"hi"]]]]
+> [[[int:[b"I",n:5]], [str:[b"S",2,s:b"hi"]]]]
 ```
 
 ### A PNG: signature and chunks

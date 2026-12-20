@@ -226,7 +226,7 @@ A value is kept exact; it is written as a short decimal where it has one (<code>
 <p><strong>Ranges.</strong> A step follows <code>;</code>; a range among other elements is spliced in, in parentheses after a lone element (<code>[1, 3..9]</code> is a compile error that names the step).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1..10]</code></td><td class="r"><code>[1,2,3,4,5,6,7,8,9,10]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9],[10,7,4,1]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9], [10,7,4,1]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1, (5..7), 9]</code></td><td class="r"><code>[1,5,6,7,9]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..oo]); L[0..4]</code></td><td class="r"><code>[1,2,3,4,5]</code></td></tr>
 </table></div>
@@ -236,8 +236,8 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_1^2 | [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x | x &lt;- [1..30], !(x % 7)]</code></td><td class="r"><code>[7,14,21,28]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[a, b] | [a &lt;- [1..3], b &lt;- [a..3]]]</code></td><td class="r"><code>[[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[i * j | j &lt;- [1..4]] | i &lt;- [1..3]]</code></td><td class="r"><code>[[1,2,3,4],[2,4,6,8],[3,6,9,12]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[a, b] | [a &lt;- [1..3], b &lt;- [a..3]]]</code></td><td class="r"><code>[[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[i * j | j &lt;- [1..4]] | i &lt;- [1..3]]</code></td><td class="r"><code>[[1,2,3,4], [2,4,6,8], [3,6,9,12]]</code></td></tr>
 </table></div>
 <p><strong>Sums and folds.</strong> <code>fold(f, L)</code> combines the elements from the left, <code>f(f(L[0], L[1]), L[2])</code> and so on; <code>fold(f, a, L)</code> starts from <code>a</code>. <code>scan</code> gives every value the fold passes through.</p>
 <div class="ex"><table class="ex">
@@ -295,14 +295,14 @@ my(N= [1..40]);
 <p><strong>Defaults and named arguments.</strong> A default may use the parameters before it; an empty
 argument takes the default.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]</code></td><td class="r"><code>[[1,5,6],[1,5,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]</code></td><td class="r"><code>[[1,5,6], [1,5,9]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(area(w, h= w)= w * h); [area(3), area(3, 4), area(h: 2, w: 5)]</code></td><td class="r"><code>[9,12,10]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, b, c)= [a, b, c]); f(c: 9, a: 1, b: 5)</code></td><td class="r"><code>[1,5,9]</code></td></tr>
 </table></div>
 <p><strong>Rest and spread.</strong> <code>@v</code> takes the remaining arguments as a list, <code>@v[1...]</code> at least
 one; <code>@L</code> spreads a list over the parameters.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]</code></td><td class="r"><code>[[1,[]],[1,[2,3]]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]</code></td><td class="r"><code>[[1, []], [1, [2,3]]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(mean(@v[1...])= sum(v) / #v); mean(1, 2, 6)</code></td><td class="r"><code>3</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, @L)</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
@@ -360,9 +360,9 @@ sayf(&quot;%s, then %s&quot;, tags[0], tags[1]);</code></td><td class="r"></td><
 <p><strong>Indexing.</strong> Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is
 <code>v[#__ - 1]</code>, <code>__</code> the list being indexed); a computed one below 0 is the state <code>underflow</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]</code></td><td class="r"><code>[10,40,[20,30],4]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]</code></td><td class="r"><code>[10,40, [20,30],4]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(v= [1, 2, 3]); v[1]= 9; v~= [4]; v</code></td><td class="r"><code>[1,9,3,4]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6,[1,2,3],[1,4]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [1,2,3], [1,4]]</code></td></tr>
 </table></div>
 <p><strong>Gather and scatter.</strong> Several positions give a list; assigned to, they take a list.</p>
 <div class="ex"><table class="ex">
@@ -372,13 +372,13 @@ sayf(&quot;%s, then %s&quot;, tags[0], tags[1]);</code></td><td class="r"></td><
 <p><strong>Stepped ranges.</strong> As a list (a list of steps is taken in turn), and as positions: every
 second element, the reverse.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[0..20;5], [20..0;-5]]</code></td><td class="r"><code>[[0,5,10,15,20],[20,15,10,5,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[0..20;5], [20..0;-5]]</code></td><td class="r"><code>[[0,5,10,15,20], [20,15,10,5,0]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]</code></td><td class="r"><code>[7,11,13,17,19,23,29,31,37]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]</code></td><td class="r"><code>[[0,2,4],[4,3,2,1,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]</code></td><td class="r"><code>[[0,2,4], [4,3,2,1,0]]</code></td></tr>
 </table></div>
 <p><strong>Named lists.</strong> A record is a list with names on its elements.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]</code></td><td class="r"><code>[1,2,2,[&quot;x&quot;,&quot;y&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]</code></td><td class="r"><code>[1,2,2, [&quot;x&quot;,&quot;y&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(p= [x: 1, y: 2]); p.x+= 10; p</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x: 1] ~ [2, y: 3]</code></td><td class="r"><code>[x:1,2,y:3]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p &lt;- L]</code></td><td class="r"><code>[2,12]</code></td></tr>
@@ -474,7 +474,7 @@ two code points. A function of the family is also called on the value, with <cod
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>grapheme(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;],[&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;], [&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= grapheme(&quot;hello&quot;)); str.join(c[#c - 1 .. 0; -1])</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join([str.to_titlecase_first(w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)], &quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_1._to_titlecase_first() | &quot;a red fox&quot;._splitw()]._join(&quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
@@ -489,7 +489,7 @@ two code points. A function of the family is also called on the value, with <cod
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ΟΔΟΣ&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;οδος&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_titlecase_first(&quot;ijs&quot;), str.to_casefold(&quot;ß&quot;)]</code></td><td class="r"><code>[&quot;Ijs&quot;,&quot;ss&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.eq_caseless(&quot;Straße&quot;, &quot;STRASSE&quot;), &quot;Straße&quot; == &quot;STRASSE&quot;]</code></td><td class="r"><code>[True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.is_lowercase(&quot;abc&quot;), str.is_uppercase(&quot;abc&quot;), str.unicode_version()]</code></td><td class="r"><code>[True,False,[18,0,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.is_lowercase(&quot;abc&quot;), str.is_uppercase(&quot;abc&quot;), str.unicode_version()]</code></td><td class="r"><code>[True,False, [18,0,0]]</code></td></tr>
 </table></div>
 <p><strong>Code points.</strong></p>
 <div class="ex"><table class="ex">
@@ -502,7 +502,7 @@ two code points. A function of the family is also called on the value, with <cod
 (<code>sum(b)</code>, <code>int.sum(b)</code> for the bytes as <code>sint</code>); <code>bytes(L)</code> makes one of numbers from 0 to 255.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;, str(b&quot;h\x{c3}\x{a9}&quot;)]</code></td><td class="r"><code>[2,3,&quot;hé&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;abc&quot;[0], uint(b&quot;abc&quot;), b&quot;abc&quot;[0..1], b&quot;abc&quot;[0, 2]]</code></td><td class="r"><code>[\x{61},[97,98,99],b&quot;ab&quot;,b&quot;ac&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;abc&quot;[0], uint(b&quot;abc&quot;), b&quot;abc&quot;[0..1], b&quot;abc&quot;[0, 2]]</code></td><td class="r"><code>[\x{61}, [97,98,99],b&quot;ab&quot;,b&quot;ac&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>b&quot;\x{89}PNG&quot; ~ b&quot;\r\n&quot;</code></td><td class="r"><code>b&quot;\x{89}PNG\x{0d}\x{0a}&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[b&quot;ab&quot; == b&quot;ab&quot;, b&quot;ab&quot; &lt; b&quot;b&quot;, guard(str(b&quot;\x{ff}&quot;), &quot;not UTF-8&quot;)]</code></td><td class="r"><code>[True,True,&quot;not UTF-8&quot;]</code></td></tr>
 </table></div>
@@ -601,8 +601,8 @@ skipped bytes.</p>
 ( tpl_three_bytes_be16s= t{C3 n*}
 , tpl_two_pairs_rest=    t{(n C)2 x*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_three_bytes_be16s, b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;)</code></td><td class="r"><code>[[1,2,3],[4,5]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_pairs_rest, b&quot;\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz&quot;)</code></td><td class="r"><code>[[[1,2],[3,4]],b&quot;zz&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_three_bytes_be16s, b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;)</code></td><td class="r"><code>[[1,2,3], [4,5]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_pairs_rest, b&quot;\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz&quot;)</code></td><td class="r"><code>[[[1,2], [3,4]],b&quot;zz&quot;]</code></td></tr>
 </table></div>
 <p><strong>A length-prefixed text.</strong> <code>C/a</code> is a count byte and that many bytes; the count is an item
 of the result too. The other two end a text at a mark.</p>
@@ -672,7 +672,7 @@ and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white sp
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_key_digits, b&quot;width=640&quot;)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_rgb_hex, b&quot;#ff8000&quot;)</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_host_header, b&quot;HOST: example&quot;)</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p.key), p.value] | p &lt;- kv.pairs]</code></td><td class="r"><code>[[&quot;max_w&quot;,640],[&quot;h&quot;,480]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p.key), p.value] | p &lt;- kv.pairs]</code></td><td class="r"><code>[[&quot;max_w&quot;,640], [&quot;h&quot;,480]]</code></td></tr>
 </table></div>
 <p><strong>Alternatives.</strong> <code>|</code> reads the variant that fits; <code>||</code> is "or else"; a test <code>??[…]</code> at the head
 of a variant chooses by a count read before. A pattern <code>&amp;name ::= … ;</code> is defined once and
@@ -686,8 +686,8 @@ used by its name.</p>
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_gif_head, b&quot;GIF89a\x{10}\x{00}&quot;)</code></td><td class="r"><code>[kind:[b&quot;GIF89a&quot;],w:16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_number_or_word, b&quot;abc&quot;)</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)</code></td><td class="r"><code>[tag:2,[2,text:b&quot;hi&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_typed_values, b&quot;I\x{05}S\x{02}hi&quot;)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]],[str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)</code></td><td class="r"><code>[tag:2, [2,text:b&quot;hi&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_typed_values, b&quot;I\x{05}S\x{02}hi&quot;)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]], [str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
 </table></div>
 <h3 id="a-png-signature-and-chunks">A PNG: signature and chunks</h3>
 <p>The bytes are a PNG of 2 by 1 pixels, made with python 3.12.3 (<code>zlib</code>, <code>struct</code>). A template

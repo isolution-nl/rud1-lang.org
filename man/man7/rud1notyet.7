@@ -607,7 +607,7 @@ T}@T{
 clusters; not in the core; without groups \f[CR]match\f[R] gives a bool,
 AQK)
 T}@T{
-\f[CR]unpack(t{%[\(haa]* \(dqa\(dq+ x*}, b\(dqcaab\(dq) \(rs\(rs [b\(dqc\(dq,[b\(dqa\(dq,b\(dqa\(dq],b\(dqb\(dq]\f[R]
+\f[CR]unpack(t{%[\(haa]* \(dqa\(dq+ x*}, b\(dqcaab\(dq) \(rs\(rs [b\(dqc\(dq, [b\(dqa\(dq,b\(dqa\(dq],b\(dqb\(dq]\f[R]
 (a template)
 T}
 T{
@@ -995,7 +995,7 @@ are built.
 Not built: \f[CR]parfor\f[R], the state \f[CR]pending\f[R].
 .IP
 .EX
-[rud1] [parapply(x \-> x + 1, [1, 2]), parselect(x \-> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \(rs\(rs> [[2,3],[2,3],6]
+[rud1] [parapply(x \-> x + 1, [1, 2]), parselect(x \-> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \(rs\(rs> [[2,3], [2,3],6]
 .EE
 .PP
 .TS
@@ -1215,7 +1215,7 @@ A repeat of a pattern inside itself ends.
 .PD 0
 .P
 .PD
-\f[CR][rud1] unpack(t{&p ::= \(dq(\(dq &p* \(dq)\(dq ; &p}, b\(dq()\(dq) \(rs\(rs [b\(dq(\(dq,[],b\(dq)\(dq]\f[R]
+\f[CR][rud1] unpack(t{&p ::= \(dq(\(dq &p* \(dq)\(dq ; &p}, b\(dq()\(dq) \(rs\(rs [b\(dq(\(dq, [],b\(dq)\(dq]\f[R]
 .IP \(bu 2
 A failure deep inside a recursive pattern is final: once a variant or a
 round has read bytes and then enters a recursive pattern, nothing else

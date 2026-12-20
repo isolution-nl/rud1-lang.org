@@ -69,7 +69,7 @@ elements is spliced in, in parentheses after a lone element
 .IP
 .EX
 [rud1] [1..10]  \(rs\(rs> [1,2,3,4,5,6,7,8,9,10]
-[rud1] [[1..9;2], [10..1;\-3]]  \(rs\(rs> [[1,3,5,7,9],[10,7,4,1]]
+[rud1] [[1..9;2], [10..1;\-3]]  \(rs\(rs> [[1,3,5,7,9], [10,7,4,1]]
 [rud1] [1, (5..7), 9]  \(rs\(rs> [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \(rs\(rs> [1,2,3,4,5]
 .EE
@@ -82,8 +82,8 @@ A generator without a name gives its element as \f[CR]_1\f[R].
 [rud1] [x\(ha2 | x <\- [1..8]]  \(rs\(rs> [1,4,9,16,25,36,49,64]
 [rud1] [_1\(ha2 | [1..8]]  \(rs\(rs> [1,4,9,16,25,36,49,64]
 [rud1] [x | x <\- [1..30], !(x % 7)]  \(rs\(rs> [7,14,21,28]
-[rud1] [[a, b] | [a <\- [1..3], b <\- [a..3]]]  \(rs\(rs> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
-[rud1] [[i * j | j <\- [1..4]] | i <\- [1..3]]  \(rs\(rs> [[1,2,3,4],[2,4,6,8],[3,6,9,12]]
+[rud1] [[a, b] | [a <\- [1..3], b <\- [a..3]]]  \(rs\(rs> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
+[rud1] [[i * j | j <\- [1..4]] | i <\- [1..3]]  \(rs\(rs> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
 .EE
 .PP
 \f[B]Sums and folds.\f[R] \f[CR]fold(f, L)\f[R] combines the elements
@@ -168,7 +168,7 @@ my(N= [1..40]);
 before it; an empty argument takes the default.
 .IP
 .EX
-[rud1] my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]  \(rs\(rs> [[1,5,6],[1,5,9]]
+[rud1] my(f(a, b= 5, c= a + b)= [a, b, c]); [f(1), f(1, , 9)]  \(rs\(rs> [[1,5,6], [1,5,9]]
 [rud1] my(area(w, h= w)= w * h); [area(3), area(3, 4), area(h: 2, w: 5)]  \(rs\(rs> [9,12,10]
 [rud1] my(f(a, b, c)= [a, b, c]); f(c: 9, a: 1, b: 5)  \(rs\(rs> [1,5,9]
 .EE
@@ -178,7 +178,7 @@ arguments as a list, \f[CR]\(atv[1...]\f[R] at least one;
 \f[CR]\(atL\f[R] spreads a list over the parameters.
 .IP
 .EX
-[rud1] my(f(a, \(atv)= [a, v]); [f(1), f(1, 2, 3)]  \(rs\(rs> [[1,[]],[1,[2,3]]]
+[rud1] my(f(a, \(atv)= [a, v]); [f(1), f(1, 2, 3)]  \(rs\(rs> [[1, []], [1, [2,3]]]
 [rud1] my(mean(\(atv[1...])= sum(v) / #v); mean(1, 2, 6)  \(rs\(rs> 3
 [rud1] my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, \(atL)  \(rs\(rs> 7
 .EE
@@ -272,9 +272,9 @@ counts from the end (\f[CR]v[\-1]\f[R] is \f[CR]v[#__ \- 1]\f[R],
 state \f[CR]underflow\f[R].
 .IP
 .EX
-[rud1] my(v= [10, 20, 30, 40]); [v[0], v[\-1], v[1..2], #v]  \(rs\(rs> [10,40,[20,30],4]
+[rud1] my(v= [10, 20, 30, 40]); [v[0], v[\-1], v[1..2], #v]  \(rs\(rs> [10,40, [20,30],4]
 [rud1] my.mut(v= [1, 2, 3]); v[1]= 9; v\(ti= [4]; v  \(rs\(rs> [1,9,3,4]
-[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <\- M]]  \(rs\(rs> [6,[1,2,3],[1,4]]
+[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <\- M]]  \(rs\(rs> [6, [1,2,3], [1,4]]
 .EE
 .PP
 \f[B]Gather and scatter.\f[R] Several positions give a list; assigned
@@ -289,15 +289,15 @@ to, they take a list.
 and as positions: every second element, the reverse.
 .IP
 .EX
-[rud1] [[0..20;5], [20..0;\-5]]  \(rs\(rs> [[0,5,10,15,20],[20,15,10,5,0]]
+[rud1] [[0..20;5], [20..0;\-5]]  \(rs\(rs> [[0,5,10,15,20], [20,15,10,5,0]]
 [rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]  \(rs\(rs> [7,11,13,17,19,23,29,31,37]
-[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v \- 1; 2], v[#v \- 1 .. 0; \-1]]  \(rs\(rs> [[0,2,4],[4,3,2,1,0]]
+[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v \- 1; 2], v[#v \- 1 .. 0; \-1]]  \(rs\(rs> [[0,2,4], [4,3,2,1,0]]
 .EE
 .PP
 \f[B]Named lists.\f[R] A record is a list with names on its elements.
 .IP
 .EX
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \(rs\(rs> [1,2,2,[\(dqx\(dq,\(dqy\(dq]]
+[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \(rs\(rs> [1,2,2, [\(dqx\(dq,\(dqy\(dq]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \(rs\(rs> [x:11,y:2]
 [rud1] [x: 1] \(ti [2, y: 3]  \(rs\(rs> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <\- L]  \(rs\(rs> [2,12]
@@ -441,7 +441,7 @@ A function of the family is also called on the value, with
 .EX
 [rud1] grapheme(\(dqh\('ello\(dq)  \(rs\(rs> [\(dqh\(dq,\(dq\('e\(dq,\(dql\(dq,\(dql\(dq,\(dqo\(dq]
 [rud1] [str.substr(\(dqhello\(dq, 1, 3), \(dqhello\(dq._substr(\-3)]  \(rs\(rs> [\(dqell\(dq,\(dqllo\(dq]
-[rud1] [str.split(\(dqa,,b\(dq, \(dq,\(dq), str.split(\(dqh\('e\('e\(dq, \(dq\(dq)]  \(rs\(rs> [[\(dqa\(dq,\(dq\(dq,\(dqb\(dq],[\(dqh\(dq,\(dq\('e\(dq,\(dq\('e\(dq]]
+[rud1] [str.split(\(dqa,,b\(dq, \(dq,\(dq), str.split(\(dqh\('e\('e\(dq, \(dq\(dq)]  \(rs\(rs> [[\(dqa\(dq,\(dq\(dq,\(dqb\(dq], [\(dqh\(dq,\(dq\('e\(dq,\(dq\('e\(dq]]
 [rud1] my(c= grapheme(\(dqhello\(dq)); str.join(c[#c \- 1 .. 0; \-1])  \(rs\(rs> \(dqolleh\(dq
 [rud1] str.join([str.to_titlecase_first(w) | w <\- str.split(\(dqa red fox\(dq, \(dq \(dq)], \(dq \(dq)  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] [_1._to_titlecase_first() | \(dqa red fox\(dq._splitw()]._join(\(dq \(dq)  \(rs\(rs> \(dqA Red Fox\(dq
@@ -458,7 +458,7 @@ A function of the family is also called on the value, with
 [rud1] [str.to_uppercase(\(dqstra\(sse\(dq), str.to_lowercase(\(dq\(*O\(*D\(*O\(*S\(dq)]  \(rs\(rs> [\(dqSTRASSE\(dq,\(dq\(*o\(*d\(*o\(ts\(dq]
 [rud1] [str.to_titlecase_first(\(dqijs\(dq), str.to_casefold(\(dq\(ss\(dq)]  \(rs\(rs> [\(dqIjs\(dq,\(dqss\(dq]
 [rud1] [str.eq_caseless(\(dqStra\(sse\(dq, \(dqSTRASSE\(dq), \(dqStra\(sse\(dq == \(dqSTRASSE\(dq]  \(rs\(rs> [True,False]
-[rud1] [str.is_lowercase(\(dqabc\(dq), str.is_uppercase(\(dqabc\(dq), str.unicode_version()]  \(rs\(rs> [True,False,[18,0,0]]
+[rud1] [str.is_lowercase(\(dqabc\(dq), str.is_uppercase(\(dqabc\(dq), str.unicode_version()]  \(rs\(rs> [True,False, [18,0,0]]
 .EE
 .PP
 \f[B]Code points.\f[R]
@@ -480,7 +480,7 @@ does, and a fold goes over them (\f[CR]sum(b)\f[R],
 .IP
 .EX
 [rud1] [#\(dqh\('e\(dq, #b\(dqh\(rsx{c3}\(rsx{a9}\(dq, str(b\(dqh\(rsx{c3}\(rsx{a9}\(dq)]  \(rs\(rs> [2,3,\(dqh\('e\(dq]
-[rud1] [b\(dqabc\(dq[0], uint(b\(dqabc\(dq), b\(dqabc\(dq[0..1], b\(dqabc\(dq[0, 2]]  \(rs\(rs> [\(rsx{61},[97,98,99],b\(dqab\(dq,b\(dqac\(dq]
+[rud1] [b\(dqabc\(dq[0], uint(b\(dqabc\(dq), b\(dqabc\(dq[0..1], b\(dqabc\(dq[0, 2]]  \(rs\(rs> [\(rsx{61}, [97,98,99],b\(dqab\(dq,b\(dqac\(dq]
 [rud1] b\(dq\(rsx{89}PNG\(dq \(ti b\(dq\(rsr\(rsn\(dq  \(rs\(rs> b\(dq\(rsx{89}PNG\(rsx{0d}\(rsx{0a}\(dq
 [rud1] [b\(dqab\(dq == b\(dqab\(dq, b\(dqab\(dq < b\(dqb\(dq, guard(str(b\(dq\(rsx{ff}\(dq), \(dqnot UTF\-8\(dq)]  \(rs\(rs> [True,True,\(dqnot UTF\-8\(dq]
 .EE
@@ -658,10 +658,10 @@ bytes.
   , tpl_two_pairs_rest=    t{(n C)2 x*}
   );
 ? unpack(tpl_three_bytes_be16s, b\(dq\(rsx{01}\(rsx{02}\(rsx{03}\(rsx{00}\(rsx{04}\(rsx{00}\(rsx{05}\(dq)
-> [[1,2,3],[4,5]]
+> [[1,2,3], [4,5]]
 
 ? unpack(tpl_two_pairs_rest, b\(dq\(rsx{00}\(rsx{01}\(rsx{02}\(rsx{00}\(rsx{03}\(rsx{04}zz\(dq)
-> [[[1,2],[3,4]],b\(dqzz\(dq]
+> [[[1,2], [3,4]],b\(dqzz\(dq]
 .EE
 .PP
 \f[B]A length\-prefixed text.\f[R] \f[CR]C/a\f[R] is a count byte and
@@ -779,7 +779,7 @@ byte, \f[CR]&w\f[R] a word byte.
 > [b\(dqHOST:\(dq,b\(dq \(dq,name:b\(dqexample\(dq]
 
 ? [[str(p.key), p.value] | p <\- kv.pairs]
-> [[\(dqmax_w\(dq,640],[\(dqh\(dq,480]]
+> [[\(dqmax_w\(dq,640], [\(dqh\(dq,480]]
 .EE
 .PP
 \f[B]Alternatives.\f[R] \f[CR]|\f[R] reads the variant that fits;
@@ -802,10 +802,10 @@ name.
 > [[word:b\(dqabc\(dq]]
 
 ? unpack(tpl_tagged_value, b\(dq\(rsx{02}\(rsx{02}hi\(dq)
-> [tag:2,[2,text:b\(dqhi\(dq]]
+> [tag:2, [2,text:b\(dqhi\(dq]]
 
 ? unpack(tpl_typed_values, b\(dqI\(rsx{05}S\(rsx{02}hi\(dq)
-> [[[int:[b\(dqI\(dq,n:5]],[str:[b\(dqS\(dq,2,s:b\(dqhi\(dq]]]]
+> [[[int:[b\(dqI\(dq,n:5]], [str:[b\(dqS\(dq,2,s:b\(dqhi\(dq]]]]
 .EE
 .SS A PNG: signature and chunks
 The bytes are a PNG of 2 by 1 pixels, made with python 3.12.3

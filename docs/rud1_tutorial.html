@@ -222,7 +222,7 @@ it is; its value keeps all 31 digits, and <code>%d</code> writes them.</p>
 my(age(m, year)= year - m.born);
 say([[m.name, age(m, 2026)] | m &lt;- family]);</code></td><td class="r"></td></tr>
 </table></div>
-<pre class="text"><code class="long">[[&quot;Ann&quot;,65],[&quot;Bob&quot;,36],[&quot;Cas&quot;,33]]</code></pre>
+<pre class="text"><code class="long">[[&quot;Ann&quot;,65], [&quot;Bob&quot;,36], [&quot;Cas&quot;,33]]</code></pre>
 <p>The names <code>name</code>, <code>born</code> and <code>nr</code> are written three times. Once the records are plain, the same
 list can be written with the names once: the plain rows first, then each row spread into the
 placeholders <code>_1</code> to <code>_3</code>:</p>
@@ -272,7 +272,7 @@ Shamir's trick: hide the secret as the constant term of a polynomial, hand out p
 );
 say(shares);</code></td><td class="r"></td></tr>
 </table></div>
-<pre class="text"><code>[[1,15],[2,41],[3,81]]</code></pre>
+<pre class="text"><code>[[1,15], [2,41], [3,81]]</code></pre>
 <p>Any three points fix a curve of degree 2, so three shares rebuild the polynomial, and its value
 at 0 is the secret. In exact fractions, Lagrange's formula fits on a screen:</p>
 <div class="ex"><table class="ex">

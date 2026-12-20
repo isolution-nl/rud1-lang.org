@@ -440,7 +440,9 @@ whether a is less than b, comparable items only (a str and a number
 never: an operator never converts); it chains, 1 < x < 9
 .SS \f[CR]x <\- L\f[R] (operators)
 a generator: x takes each element of L in turn, in for(x <\- L, \&...)
-and [f(x) | x <\- L]; x<\-1 lexes as one, x < \-1 is the comparison
+and [f(x) | x <\- L]; of a dictionary an element is key and value
+together, x.k and x.v: [x.v | x <\- [a: 1, b: 2]] is [1,2]; x<\-1 lexes
+as one, x < \-1 is the comparison
 .SS \f[CR]x << n\f[R] (operators)
 x shifted left by n bits, x * 2\(han as gp\(aqs shift(x, n); << ends a
 hyper operator too, >>+<<
@@ -458,10 +460,12 @@ a declaration, my(x= 1), f(x)= \&...; elsewhere an assignment to a mut
 name or a place, v[i]= e
 .SS \f[CR]a == b\f[R] (operators)
 whether a and b are equal, comparable items only (1 == 1.0 is True, a
-str and a number are refused); it chains, 1 == x == y
+str and a number are refused), two dictionaries by key, whatever the
+order ([a: 1, b: 2] == [b: 2, a: 1] is True); it chains, 1 == x == y
 .SS \f[CR]a === b\f[R] (operators)
 whether a and b are identical, as a set keeps one of them: of different
-kinds never, and never an error (spec \(sc8); it chains
+kinds never, two dictionaries in the same order only, and never an error
+(spec \(sc8); it chains
 .SS \f[CR]a > b\f[R] (operators)
 whether a is greater than b, comparable items only; it chains, as <
 .SS \f[CR]a >= b\f[R] (operators)
@@ -473,8 +477,8 @@ is \-2; >> starts a hyper operator too, >>+<<
 .SS \f[CR]x>>= e\f[R] (operators)
 x= x >> e: x a mut name or a place, evaluated once
 .SS \f[CR]M >>[j]\f[R] (operators)
-the element j of each row of the matrix M, [r[j] | r <\- M]:
-[[1,2],[3,4]] >>[1] is [2,4]; j an index as v[j] takes, a range too
+the element j of each row of the matrix M, [r[j] | r <\- M]: [[1,2],
+[3,4]] >>[1] is [2,4]; j an index as v[j] takes, a range too
 .SS \f[CR]a >>op s\f[R] (operators)
 op of each element of the list a and s, recursive on nested lists: [1,2]
 >>* 2 is [2,4]
@@ -549,7 +553,7 @@ j] the elements i to j; a str by characters; its value form _[_], (v, i)
 \-> v[i]
 .SS \f[CR]M\(rs\f[R] (operators)
 the transpose of the matrix M (a list of rows), as transpose(M):
-[1,2,3]\(rs is [[1],[2],[3]]; its value form _\(rs
+[1,2,3]\(rs is [[1], [2], [3]]; its value form _\(rs
 .SS \f[CR]a \(ha b\f[R] (operators)
 a to the power b, exact, right\-associative: 2\(ha3\(ha2 is 2\(ha9; its
 right operand binds the prefix \-: 2\(ha\-3/8 is (2\(ha\-3)/8
@@ -1356,7 +1360,7 @@ the column of v: a list of one\-element rows (spec \(sc7)
 .IP
 .EX
 ? my(v= [1, 2]); col(v)
-> [[1],[2]]
+> [[1], [2]]
 .EE
 .SS \f[CR]contfrac(x)\f[R] (numbers)
 the regular continued fraction of x: contfrac(1/3) is [0,3]
@@ -1447,7 +1451,7 @@ is 3/2)
 .IP
 .EX
 ? use(\(dqcsv\(dq); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq7\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
-> [[\-1.25],[7],[],[]]
+> [[\-1.25], [7], [], []]
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
@@ -1459,7 +1463,7 @@ table refuses
 .IP
 .EX
 ? use(\(dqcsv\(dq); csv.records(\(dqname,n\(rsnab,1\(rsncd,2\(rsn\(dq, \(dq,\(dq)
-> [[name:\(dqab\(dq,n:\(dq1\(dq],[name:\(dqcd\(dq,n:\(dq2\(dq]]
+> [[name:\(dqab\(dq,n:\(dq1\(dq], [name:\(dqcd\(dq,n:\(dq2\(dq]]
 .EE
 .PP
 Calls: \f[CR]csv.table\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
@@ -1469,7 +1473,7 @@ each a list of its fields (str); an empty s has none
 .IP
 .EX
 ? use(\(dqcsv\(dq); csv.rows(\(dqa,\(rs\(dqb,c\(rs\(dq\(rsr\(rsn\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq,2\(rsn\(dq, \(dq,\(dq)
-> [[\(dqa\(dq,\(dqb,c\(dq],[\(dqsay \(rs\(dqhi\(rs\(dq\(dq,\(dq2\(dq]]
+> [[\(dqa\(dq,\(dqb,c\(dq], [\(dqsay \(rs\(dqhi\(rs\(dq\(dq,\(dq2\(dq]]
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.csv_check\f[R], \f[CR]error\f[R],
@@ -1482,7 +1486,7 @@ or fewer fields than it
 .IP
 .EX
 ? use(\(dqcsv\(dq); csv.table(\(dqname,n\(rsnab,1\(rsn\(dq, \(dq,\(dq)
-> [[\(dqname\(dq,\(dqn\(dq],[\(dqab\(dq,\(dq1\(dq]]
+> [[\(dqname\(dq,\(dqn\(dq], [\(dqab\(dq,\(dq1\(dq]]
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.rows\f[R], \f[CR]error\f[R],
@@ -1629,7 +1633,7 @@ sprintf (A117)
 ? str(pack(format.format(\(dq%s|%s\(dq), [\(dqab\(dq, \(dqcd\(dq]))
 > \(dqab|cd\(dq
 ? unpack(format.format(\(dq%5d|%s\(dq), b\(dq   42|ab\(dq)
-> [[b\(dq   \(dq,[[42]]],b\(dq|\(dq,b\(dqab\(dq]
+> [[b\(dq   \(dq, [[42]]],b\(dq|\(dq,b\(dqab\(dq]
 ? str(pack(format.format(\(dq%5d|%s\(dq), [[b\(dq   \(dq, [[42]]], \(dqab\(dq]))
 > \(dq   42|ab\(dq
 .EE
@@ -2036,9 +2040,9 @@ texts); a repeated group keeps its last round; [] when there is none
 .IP
 .EX
 ? my(m= match(re\(dq(\(rsd+)\-(\(rsd+)\(dq, \(dqon 2024\-12\(dq)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
-> [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq,[\(dq2024\(dq,\(dq12\(dq]]
+> [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
 ? [match(re\(dqa$\(dq, \(dqba\(dq), match(re\(dqa$\(dq, \(dqab\(dq), match(re\(dq(a)$\(dq, \(dqab\(dq)]
-> [True,False,[]]
+> [True,False, []]
 .EE
 .SS \f[CR]matchall(r, s)\f[R] (text)
 every match of the regex r in s, left to right, each as its tree (as
@@ -2323,7 +2327,7 @@ the elements of the list L last first, or the characters of the str L
 .IP
 .EX
 ? [reverse([1, 2, 3]), reverse(\(dqabc\(dq), reverse([])]
-> [[3,2,1],\(dqcba\(dq,[]]
+> [[3,2,1],\(dqcba\(dq, []]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
@@ -2422,16 +2426,21 @@ the elements of L for which f holds, lazily (gp\(aqs select; ZN)
 .EX
 ? my(L= [1, 2, 3, 4]); select((x) \-> 0 == x % 2, L)
 > [2,4]
+? select((x) \-> 1 < x, [a: 1, b: 2])
+> [b:2]
 .EE
 .PP
 Calls: \f[CR]__CORE__.walked\f[R]
 .SS \f[CR]set(L)\f[R] (lists)
 L sorted by \f[CR]cmp\f[R], each element once, the widest kind of ===
-ones (A103); its elements comparable (AKP)
+ones (A103); its elements comparable (AKP); a dictionary by key, then
+value, the keys kept, so the order its keys came in does not count
 .IP
 .EX
 ? set([2, 1, 2])
 > set([1,2])
+? set([b: 1, a: 2])
+> set([a:2,b:1])
 .EE
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.seq\f[R]
@@ -2470,11 +2479,16 @@ the aspect of bytes as the signed LEB128, two\(aqs complement, the low
 group first
 .SS \f[CR]sort(L, \(atf[...1])\f[R] (lists)
 L in order by f[0], else by \f[CR]cmp\f[R] (A103); stable: equal
-elements keep their order
+elements keep their order; a dictionary by key, then value, the keys
+kept; f compares its values
 .IP
 .EX
 ? sort([3, 1, 2])
 > [1,2,3]
+? sort([b: 1, a: 2])
+> [a:2,b:1]
+? sort([a: 2, b: 1], (x, y) \-> x <=> y)
+> [b:1,a:2]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
@@ -2526,7 +2540,7 @@ for each value of binds, which the driver binds: no value is spliced in
 .IP
 .EX
 ? use(\(dqsql\(dq); my(q= sql.query(\(dqSELECT id FROM t WHERE name = ?\(dq, [\(dqO\(aqBrien\(dq])); [str(q), q.binds]
-> [\(dqSELECT id FROM t WHERE name = ?\(dq,[\(dqO\(aqBrien\(dq]]
+> [\(dqSELECT id FROM t WHERE name = ?\(dq, [\(dqO\(aqBrien\(dq]]
 .EE
 .PP
 Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
@@ -2687,7 +2701,7 @@ common helper.\(dq)
 .IP
 .EX
 ? [str.splitw(\(dq  one\(rsttwo  three \(dq), str.splitw(\(dq1 2\(rsn\(dq)]
-> [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq],[\(dq1\(dq,\(dq2\(dq]]
+> [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq], [\(dq1\(dq,\(dq2\(dq]]
 .EE
 .SS \f[CR]str.substr(s, i, \(atn[...1])\f[R] (text)
 Perl\(aqs rules: i < 0 from the end; n clamped
@@ -2763,7 +2777,7 @@ M._t() is M\(rs, as \f[CR]transpose\f[R] (A94.8)
 .IP
 .EX
 ? my(M= [[1, 2], [3, 4]]); M._t()
-> [[1,3],[2,4]]
+> [[1,3], [2,4]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.transposed\f[R]
@@ -2789,7 +2803,7 @@ M\(rs by name (gp mattranspose)
 .IP
 .EX
 ? my(M= [[1, 2], [3, 4]]); transpose(M)
-> [[1,3],[2,4]]
+> [[1,3], [2,4]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.transposed\f[R]
@@ -3728,6 +3742,8 @@ Calls: \f[CR]__CORE__.show_list\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.show_list(L, f)\f[R] (\f[B]CORE\f[R])
 AQP addition 2 (batch 86): a list as say shows it, each element by f (a
 user_str where one takes it, else the language\(aqs form)
+.PP
+Calls: \f[CR]if\f[R]
 .SS \f[CR]__CORE__.show_top(x, f)\f[R] (\f[B]CORE\f[R])
 what say shows of x under a user_str no case of which takes x: a list by
 its elements, else x
@@ -3923,7 +3939,7 @@ than a common helper.\(dq)
 .IP
 .EX
 ? [str.splitw(\(dq  one\(rsttwo  three \(dq), str.splitw(\(dq1 2\(rsn\(dq)]
-> [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq],[\(dq1\(dq,\(dq2\(dq]]
+> [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq], [\(dq1\(dq,\(dq2\(dq]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]__CORE__.white_space\f[R],
@@ -4006,12 +4022,12 @@ the texts of the elements of the list v joined; v is one argument, so an
 element in a state is that element\(aqs alone: an oo is written oo
 (decision 717)
 .PP
-Calls: \f[CR]__CORE__.fold\f[R], \f[CR]if\f[R]
+Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.texts_faced(v)\f[R] (\f[B]CORE\f[R])
 __CORE__.texts with an element in a bad state of a list in v written as
 its state in place (R3 [U])
 .PP
-Calls: \f[CR]__CORE__.fold\f[R], \f[CR]if\f[R]
+Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.to_substrings(s, sep)\f[R] (\f[B]CORE\f[R])
 str.to_substrings(s, sep) where the compiler does not know sep to be a
 str or a length (queue 173, 2026\-12\-02): with a regex, the pieces

@@ -243,7 +243,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `cmp(x)` (the core's `._cmp(x)`): -1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
   e.g. `cmp(1, 2)` is `-1`
 - `col(x)` (the core's `._col(x)`): the column of v: a list of one-element rows (spec §7)
-  e.g. `my(v= [1, 2]); col(v)` is `[[1],[2]]`
+  e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
 - `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
   e.g. `my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)` is `b"31/2026"`
 - `currency(x)` (the core's `._currency(x)`): a currency: its decimals as data
@@ -286,16 +286,16 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order
+- `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order; a dictionary by key, then value, the keys kept; f compares its values
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
 - `swap(x)` (the core's `._swap(x)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
   e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
 - `t(x)` (the core's `._t(x)`): M._t() is M\, as transpose (A94.8)
-  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3],[2,4]]`
+  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
 - `transpose(x)` (the core's `._transpose(x)`): M\ by name (gp mattranspose)
-  e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3],[2,4]]`
+  e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
 - `truncate(x)` (the core's `._truncate(x)`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
   e.g. `truncate(-7/2)` is `-3`
 - `gcd(x, y)` (the core's `._gcd(x, y)`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
@@ -366,7 +366,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 ### bare_004: reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
-  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba",[]]`
+  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba", []]`
 - `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
   e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
 - `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
@@ -377,7 +377,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
 - `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and captures (the groups' texts); a repeated group keeps its last round; [] when there is none
-  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]` is `["2024-12","2024",8,"on ",["2024","12"]]`
+  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
   e.g. `[m.text | m <- matchall(re"a+", "caaba")]` is `["aa","a"]`
 - `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)

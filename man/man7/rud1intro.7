@@ -349,7 +349,7 @@ it gives, \f[CR]uint(\(dq42\(dq)\f[R] is 42 (AQP), and
 .IP
 .EX
 ? [str(42), uint(\(dq42\(dq), sint(\(dq\-7\(dq), \(dqn = \(dq \(ti str(5), codepoint(\(dq42\(dq)]
-> [\(dq42\(dq,42,\-7,\(dqn = 5\(dq,[\(rsx{34},\(rsx{32}]]
+> [\(dq42\(dq,42,\-7,\(dqn = 5\(dq, [\(rsx{34},\(rsx{32}]]
 .EE
 .SH Names
 \f[CR]my(\&...)\f[R] declares names.
@@ -440,7 +440,7 @@ per line.
   , L= [3, 4]
   );
 ? [count(1), count(1, 2, \(atL)]
-> [[1,0,[]],[1,3,[2,3,4]]]
+> [[1,0, []], [1,3, [2,3,4]]]
 .EE
 .PP
 A function that takes a function is called with a lambda, with a
@@ -456,7 +456,7 @@ value comes in as an argument.
 .EX
 ? my(v= [3, 1, 2]);
 ? [fold(_*_, v), fold((a, b) \-> a + b, v), scan(_+_, v)]
-> [6,6,[3,4,6]]
+> [6,6, [3,4,6]]
 
 ? [sum(v), sum(v, _1\(ha2), sum(v, x \-> 2 * x), max(v)]
 > [6,14,12,3]
@@ -571,10 +571,10 @@ warning: it is empty, and a step of \f[CR]\-1\f[R] may have been meant.
 .IP
 .EX
 ? [[1..5], [1..10;3], [10..1;\-3], [5..1;1]]
-> [[1,2,3,4,5],[1,4,7,10],[10,7,4,1],[]]
+> [[1,2,3,4,5], [1,4,7,10], [10,7,4,1], []]
 
 ? [#[7, 8, 9], [1, 2] \(ti [3], [0] \(ti* 3]
-> [3,[1,2,3],[0,0,0]]
+> [3, [1,2,3], [0,0,0]]
 .EE
 .PP
 A comprehension builds a list from another:
@@ -588,7 +588,7 @@ it is used.
 > [4,16,36,64,100]
 
 ? [[i, j] | [i <\- [1..3], j <\- [i..3]]]
-> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
+> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
 
 ? my(squares= [n\(ha2 | n <\- [1..oo]]); squares[0..4]
 > [1,4,9,16,25]
@@ -603,7 +603,7 @@ A position outside the list is an \f[CR]error\f[R].
 .EX
 ? my(v= [10, 20, 30, 40, 50]);
 ? [v[0], v[\-1], v[1..3], v[0, \-1], v[#v\-1..0;\-1]]
-> [10,50,[20,30,40],[10,50],[50,40,30,20,10]]
+> [10,50, [20,30,40], [10,50], [50,40,30,20,10]]
 .EE
 .PP
 Assigning an element needs a \f[CR]mut\f[R] name, and cannot make the
@@ -612,7 +612,7 @@ A list is a value: a copy does not change with the original.
 .IP
 .EX
 ? my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v\(ti= [4]; [v, w]
-> [[9,2,3,4],[1,2,3]]
+> [[9,2,3,4], [1,2,3]]
 .EE
 .PP
 An element can have a name; a list of named elements serves as a record.
@@ -622,13 +622,13 @@ A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 .IP
 .EX
 ? my(p= [name: \(dqAda\(dq, born: 1815]); [p.name, p[1], names(p)]
-> [\(dqAda\(dq,1815,[\(dqname\(dq,\(dqborn\(dq]]
+> [\(dqAda\(dq,1815, [\(dqname\(dq,\(dqborn\(dq]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 > [x:11,y:2]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <\- M]]
-> [6,[4,5,6],[1,4]]
+> [6, [4,5,6], [1,4]]
 .EE
 .SH Strings and bytes
 A \f[CR]str\f[R] is text, always well\-formed UTF\-8, written between
@@ -662,7 +662,7 @@ The functions on strings carry the type\(aqs name in front, the
 > [\(dq\('ell\(dq,\(dqlo\(dq]
 
 ? [grapheme(\(dqh\('e\(dq), codepoint(\(dqh\('e\(dq)]
-> [[\(dqh\(dq,\(dq\('e\(dq],[\(rsx{68},\(rsx{e9}]]
+> [[\(dqh\(dq,\(dq\('e\(dq], [\(rsx{68},\(rsx{e9}]]
 
 ? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(\(dqNFC\(dq), #s._bytes()]
 > [1,2,1,3]
@@ -702,7 +702,7 @@ A \f[CR]str\f[R] and a \f[CR]bytes\f[R] value do not mix under
 .EX
 ? my(b= b\(dq\(rsx{c3}\(rsx{a9}t\(dq);
 ? [b, #b, b[0], uint(b)]
-> [b\(dq\(rsx{c3}\(rsx{a9}t\(dq,3,\(rsx{c3},[195,169,116]]
+> [b\(dq\(rsx{c3}\(rsx{a9}t\(dq,3,\(rsx{c3}, [195,169,116]]
 
 
 ? [str(b), #str(b), b \(ti b\(dq!\(dq]
@@ -944,7 +944,7 @@ passes:
 .IP
 .EX
 ? unpack(t{(\(dqx\(dq (\(dqa\(dq* \(dqb\(dq || \(dqa\(dq))* \(dq!\(dq}, b\(dqxaxab!\(dq)
-> [[[b\(dqx\(dq,[b\(dqa\(dq]],[b\(dqx\(dq,[[b\(dqa\(dq],b\(dqb\(dq]]],b\(dq!\(dq]
+> [[[b\(dqx\(dq, [b\(dqa\(dq]], [b\(dqx\(dq, [[b\(dqa\(dq],b\(dqb\(dq]]],b\(dq!\(dq]
 .EE
 .PP
 This check covers repeats; a bound for every template, as RE2 gives one

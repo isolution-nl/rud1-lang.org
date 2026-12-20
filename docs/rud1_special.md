@@ -140,7 +140,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `1:2::3`: the second round takes `2:`. Reworded as `&h16 (":" &h16)[..5] "::"` it reads
     (a model run on 729951 addresses). With `&h16 ::= %[0-9a-f]+ ;` before each and `x*` after
     each for the `3`, the first is an `error` at byte 4, the second is
-    `[[b"1"],[[b":",[b"2"]]],b"::",b"3"]`. Perl's possessive `a++a` fails the same way (run).
+    `[[b"1"], [[b":", [b"2"]]],b"::",b"3"]`. Perl's possessive `a++a` fails the same way (run).
 10. **A star leaves room for a tail only on a code.** `data:a* crc:V isize:V` works and gives
     `[data:b"hello",crc:1,isize:2]`; a set's run (`%[…]*`) and a group's repeat stay local:
     `%[a-z]* "o"` on `hello` and `("a")* "a"` on `aaa` are an `error` (entry 52).
@@ -172,7 +172,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 18. **Inside `(?u: … )` a count counts code points; a size counts bytes, always.** A zip's
     name length is in bytes: `([=nlen] (?u: name:a*))`, not `(?u: name:a[=nlen])`. With
     `=nlen:C` before each, on the byte 3 and `h\x{c3}\x{a9}` the first is
-    `[nlen:3,[name:"hé"]]`, the second an `error`.
+    `[nlen:3, [name:"hé"]]`, the second an `error`.
 19. **`U` is not Perl's `U`.** It reads one code point of UTF-8 and gives its number, in
     every mode: `unpack(t{U*}, b"\x{c3}\x{a9}")` is `[[\x{e9}]]`. Perl's `unpack("U*")` on the
     bytes `c3 a9` gives 195 169; 233 comes only as `C0U*` (run).
@@ -468,3 +468,9 @@ manual's.
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
     `1 == (1 == 1)` holds; in rud1 a condition (with `lax_bool`, above) reads a number as a truth, a
     comparison never does (APM, queue 425, batch 77).
+73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it
+    silently (batch 98). In `[… | x <- d]` and `for(x <- d, …)` the `x`
+    has two parts, the key `x.k` and the value `x.v`: `say([x.k ~ "!" | x <- [foo: 42, bar: 1]], [x.v + 1 | x <- [foo: 42, bar: 1]])` is `["foo!","bar!"][43,2]`. A list takes
+    the element with its key, so a selection stays a dictionary: `say([_1 | [foo: 42, bar: 1], _1.v > 1])` is `[foo:42]`. An operator takes
+    it for neither part: `say([_1 + 1 | [foo: 42]])` is a compile error that shows `_1.v + 1`. Two dictionaries are
+    `==` whatever the order of their keys, `===` takes the order too: `say([[a: 1, b: 2] == [b: 2, a: 1], [a: 1, b: 2] === [b: 2, a: 1]])` is `[True,False]`.

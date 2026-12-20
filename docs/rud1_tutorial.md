@@ -45,7 +45,7 @@ say([[m.name, age(m, 2026)] | m <- family]);
 ```
 
 ```text
-[["Ann",65],["Bob",36],["Cas",33]]
+[["Ann",65], ["Bob",36], ["Cas",33]]
 ```
 
 The names `name`, `born` and `nr` are written three times. Once the records are plain, the same
@@ -129,7 +129,7 @@ say(shares);
 ```
 
 ```text
-[[1,15],[2,41],[3,81]]
+[[1,15], [2,41], [3,81]]
 ```
 
 Any three points fix a curve of degree 2, so three shares rebuild the polynomial, and its value

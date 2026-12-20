@@ -639,7 +639,7 @@ Perl's <code>\h</code> also holds <code>\x{a0}</code> and its <code>\v</code> <c
 <code>1:2::3</code>: the second round takes <code>2:</code>. Reworded as <code class="long">&amp;h16 (":" &amp;h16)[..5] "::"</code> it reads
 (a model run on 729951 addresses). With <code>&amp;h16 ::= %[0-9a-f]+ ;</code> before each and <code>x*</code> after
 each for the <code>3</code>, the first is an <code>error</code> at byte 4, the second is
-<code class="long">[[b"1"],[[b":",[b"2"]]],b"::",b"3"]</code>. Perl's possessive <code>a++a</code> fails the same way (run).</li>
+<code class="long">[[b"1"], [[b":", [b"2"]]],b"::",b"3"]</code>. Perl's possessive <code>a++a</code> fails the same way (run).</li>
 <li><strong>A star leaves room for a tail only on a code.</strong> <code>data:a* crc:V isize:V</code> works and gives
 <code>[data:b"hello",crc:1,isize:2]</code>; a set's run (<code>%[…]*</code>) and a group's repeat stay local:
 <code>%[a-z]* "o"</code> on <code>hello</code> and <code>("a")* "a"</code> on <code>aaa</code> are an <code>error</code> (entry 52).</li>
@@ -671,7 +671,7 @@ give the data back; the uncondensed tree does. An <code>x</code> skip keeps its 
 <li><strong>Inside <code>(?u: … )</code> a count counts code points; a size counts bytes, always.</strong> A zip's
 name length is in bytes: <code>([=nlen] (?u: name:a*))</code>, not <code>(?u: name:a[=nlen])</code>. With
 <code>=nlen:C</code> before each, on the byte 3 and <code>h\x{c3}\x{a9}</code> the first is
-<code>[nlen:3,[name:"hé"]]</code>, the second an <code>error</code>.</li>
+<code>[nlen:3, [name:"hé"]]</code>, the second an <code>error</code>.</li>
 <li><strong><code>U</code> is not Perl's <code>U</code>.</strong> It reads one code point of UTF-8 and gives its number, in
 every mode: <code>unpack(t{U*}, b"\x{c3}\x{a9}")</code> is <code>[[\x{e9}]]</code>. Perl's <code>unpack("U*")</code> on the
 bytes <code>c3 a9</code> gives 195 169; 233 comes only as <code>C0U*</code> (run).</li>
@@ -946,6 +946,12 @@ same, and a <code>uint</code> and a <code>bool</code> never are, while the conve
 Comparing them is no question to ask: <code>say(1 == True)</code> is the compile error <code class="long">'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)</code>. In Perl and gp a truth is a number, and
 <code>1 == (1 == 1)</code> holds; in rud1 a condition (with <code>lax_bool</code>, above) reads a number as a truth, a
 comparison never does (APM, queue 425, batch 77).</li>
+<li><strong>An element of a dictionary is its key and value together.</strong> A key is data too, so no walk drops it
+silently (batch 98). In <code>[… | x &lt;- d]</code> and <code>for(x &lt;- d, …)</code> the <code>x</code>
+has two parts, the key <code>x.k</code> and the value <code>x.v</code>: <code class="long">say([x.k ~ "!" | x &lt;- [foo: 42, bar: 1]], [x.v + 1 | x &lt;- [foo: 42, bar: 1]])</code> is <code>["foo!","bar!"][43,2]</code>. A list takes
+the element with its key, so a selection stays a dictionary: <code class="long">say([_1 | [foo: 42, bar: 1], _1.v &gt; 1])</code> is <code>[foo:42]</code>. An operator takes
+it for neither part: <code>say([_1 + 1 | [foo: 42]])</code> is a compile error that shows <code>_1.v + 1</code>. Two dictionaries are
+<code>==</code> whatever the order of their keys, <code>===</code> takes the order too: <code class="long">say([[a: 1, b: 2] == [b: 2, a: 1], [a: 1, b: 2] === [b: 2, a: 1]])</code> is <code>[True,False]</code>.</li>
 </ol>
 </body>
 </html>

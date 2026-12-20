@@ -174,7 +174,7 @@ A number never becomes text by itself, nor text a number: `str(x)` writes a numb
 
 ```text
 ? [str(42), uint("42"), sint("-7"), "n = " ~ str(5), codepoint("42")]
-> ["42",42,-7,"n = 5",[\x{34},\x{32}]]
+> ["42",42,-7,"n = 5", [\x{34},\x{32}]]
 ```
 
 ## Names
@@ -257,7 +257,7 @@ item per line.
   , L= [3, 4]
   );
 ? [count(1), count(1, 2, @L)]
-> [[1,0,[]],[1,3,[2,3,4]]]
+> [[1,0, []], [1,3, [2,3,4]]]
 ```
 
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
@@ -269,7 +269,7 @@ nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile 
 ```text
 ? my(v= [3, 1, 2]);
 ? [fold(_*_, v), fold((a, b) -> a + b, v), scan(_+_, v)]
-> [6,6,[3,4,6]]
+> [6,6, [3,4,6]]
 
 ? [sum(v), sum(v, _1^2), sum(v, x -> 2 * x), max(v)]
 > [6,14,12,3]
@@ -368,10 +368,10 @@ without a step, `[5..1]`, is a warning: it is empty, and a step of `-1` may have
 
 ```text
 ? [[1..5], [1..10;3], [10..1;-3], [5..1;1]]
-> [[1,2,3,4,5],[1,4,7,10],[10,7,4,1],[]]
+> [[1,2,3,4,5], [1,4,7,10], [10,7,4,1], []]
 
 ? [#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]
-> [3,[1,2,3],[0,0,0]]
+> [3, [1,2,3], [0,0,0]]
 ```
 
 A comprehension builds a list from another: `[expression | name <- list, condition]`.
@@ -383,7 +383,7 @@ to `oo` when only a part of it is used.
 > [4,16,36,64,100]
 
 ? [[i, j] | [i <- [1..3], j <- [i..3]]]
-> [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3]]
+> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
 
 ? my(squares= [n^2 | n <- [1..oo]]); squares[0..4]
 > [1,4,9,16,25]
@@ -397,7 +397,7 @@ be a range or a list of positions, and then gives a list. A position outside the
 ```text
 ? my(v= [10, 20, 30, 40, 50]);
 ? [v[0], v[-1], v[1..3], v[0, -1], v[#v-1..0;-1]]
-> [10,50,[20,30,40],[10,50],[50,40,30,20,10]]
+> [10,50, [20,30,40], [10,50], [50,40,30,20,10]]
 ```
 
 Assigning an element needs a `mut` name, and cannot make the list longer; `~=` does that.
@@ -405,7 +405,7 @@ A list is a value: a copy does not change with the original.
 
 ```text
 ? my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]
-> [[9,2,3,4],[1,2,3]]
+> [[9,2,3,4], [1,2,3]]
 ```
 
 An element can have a name; a list of named elements serves as a record. A field is read
@@ -414,13 +414,13 @@ written with `;` between the rows.
 
 ```text
 ? my(p= [name: "Ada", born: 1815]); [p.name, p[1], names(p)]
-> ["Ada",1815,["name","born"]]
+> ["Ada",1815, ["name","born"]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 > [x:11,y:2]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <- M]]
-> [6,[4,5,6],[1,4]]
+> [6, [4,5,6], [1,4]]
 ```
 
 ## Strings and bytes
@@ -450,7 +450,7 @@ family:
 > ["éll","lo"]
 
 ? [grapheme("hé"), codepoint("hé")]
-> [["h","é"],[\x{68},\x{e9}]]
+> [["h","é"], [\x{68},\x{e9}]]
 
 ? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint("NFC"), #s._bytes()]
 > [1,2,1,3]
@@ -480,7 +480,7 @@ comparison.
 ```text
 ? my(b= b"\x{c3}\x{a9}t");
 ? [b, #b, b[0], uint(b)]
-> [b"\x{c3}\x{a9}t",3,\x{c3},[195,169,116]]
+> [b"\x{c3}\x{a9}t",3,\x{c3}, [195,169,116]]
 
 
 ? [str(b), #str(b), b ~ b"!"]
@@ -686,7 +686,7 @@ Written so that each round needs its own first byte, the same template passes:
 
 ```text
 ? unpack(t{("x" ("a"* "b" || "a"))* "!"}, b"xaxab!")
-> [[[b"x",[b"a"]],[b"x",[[b"a"],b"b"]]],b"!"]
+> [[[b"x", [b"a"]], [b"x", [[b"a"],b"b"]]],b"!"]
 ```
 
 This check covers repeats; a bound for every template, as RE2 gives one for its regular

@@ -559,7 +559,7 @@ reads no <code>mut</code> of the code around it (2026-12-09, a compile error nam
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); a= 2</code></td><td class="r"><code>1:11 error assignment to immutable &#39;a&#39;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(a= 1); a= 2; a</code></td><td class="r"><code>2</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]</code></td><td class="r"><code>[[1,2,3],[9,2,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]</code></td><td class="r"><code>[[1,2,3], [9,2,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(k= 1); my(f(x, d)= x + d); k= 10; f(1, k)</code></td><td class="r"><code>11</code></td></tr>
 </table></div>
 <p>Status: built.</p>
@@ -662,14 +662,14 @@ pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. Against a number it is 0
 <p>Reason (the author, generation 29): "Built-ins should be strict where feasible"; a user's
 type may allow more. Status: built.</p>
 <h2 id="10--compares-values--asks-for-the-same-kind-too">10. <code>==</code> compares values, <code>===</code> asks whether they are the same</h2>
-<p><code>==</code> promotes numbers as arithmetic does and ignores the names of a list's fields. <code>===</code>
+<p><code>==</code> promotes numbers as arithmetic does and compares two dictionaries by key, whatever their order (2026-12-20); a dictionary and a list without keys are never equal, as the keys are data too. <code>===</code>
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an <code>error</code> under <code>==</code> and plainly not identical under <code>===</code>; a
 <code>str</code> and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
 comparable items): <code>"1" == 1</code> is a compile error naming the read, <code>num("1") == 1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]</code></td><td class="r"><code>[True,True,True,True]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[True,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[x: 1] == [1], [x: 1] === [1]]</code></td><td class="r"><code>[False,False]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>num(&quot;1&quot;) == 1</code></td><td class="r"><code>True</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;1&quot; === 1</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
@@ -728,7 +728,7 @@ indexed, so <code>v[-1]</code> is the last element; a computed position below 0 
 end of the list as in Python; several indices gather. A position
 out of range is an <code>error</code>, reading as well as storing.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]</code></td><td class="r"><code>[10,40,[10,40]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]</code></td><td class="r"><code>[10,40, [10,40]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20, 30][3]</code></td><td class="r"><code>1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0dc916]</code></td></tr>
 </table></div>
 <p>It departs from gp: <code>echo '[10, 20, 30][1]' | gp -q</code> gives <code>10</code>. Status: built. A 1-based
@@ -739,9 +739,9 @@ and its sign is the direction: <code>[a..b;s]</code>. A range among the other el
 spliced in when it stands in parentheses, so <code>[1, (3..9)]</code> is 1, then 3 to 9; a bare <code>[1, 3..9]</code>, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..4], [4..1; -1], [1, (3..5), 9]]</code></td><td class="r"><code>[[1,2,3,4],[4,3,2,1],[1,3,4,5,9]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9],[10,7,4,1]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]</code></td><td class="r"><code>[[20,30,40],[50,30,10]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..4], [4..1; -1], [1, (3..5), 9]]</code></td><td class="r"><code>[[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9], [10,7,4,1]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]</code></td><td class="r"><code>[[20,30,40], [50,30,10]]</code></td></tr>
 </table></div>
 <p><code class="long">python3.12 -c '.print(list(range(1, 4)))'</code> prints <code>[1, 2, 3]</code>.</p>
 <p>Reason: the step mimics gp's <code>forstep</code>; the older spelling with a second element
@@ -761,7 +761,7 @@ writes one mark line.</p>
 <p>A binary operator has the name <code>_op_</code>, one token without spaces, and the name is its
 function as a value. The names are sealed: a script can't rebind <code>_+_</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]</code></td><td class="r"><code>[55,42,[3,4,6]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]</code></td><td class="r"><code>[55,42, [3,4,6]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(_+_= 5); 1</code></td><td class="r"><code>1:4 error &#39;_+_&#39;: names starting with &#39;_&#39; belong to the language</code></td></tr>
 </table></div>
 <p>Reason: operators are calls of internal names; the names <code>_+_</code> are those of gp's library, libpari (gp's own syntax has no such form).
@@ -793,7 +793,7 @@ An argument <code>@L</code> spreads a list into a call. Every parameter can be g
 (<code>z: 9</code>); the names bind first, then the unnamed arguments fill what is left.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v, z= 0)= [a, v, z]);
-[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]</code></td><td class="r"><code>[[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]</code></td></tr>
+[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]</code></td><td class="r"><code>[[1, [],0], [1, [2,3],0], [1, [2],9], [4, [5],0]]</code></td></tr>
 </table></div>
 <p>The binding is resolved when the program is compiled, wherever the callee is known (section
 4). A rest takes unnamed arguments only, so a mistyped name is reported, never absorbed;
@@ -844,7 +844,7 @@ Text is joined with <code>~</code>; <code>+</code> is never defined for it, and 
 itself (<code>uint("42")</code>, <code>str(42)</code>; <code>codepoint("42")</code> is the code points <code>[52,50]</code>). A <code>str</code> is never normalized unasked.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[#&quot;hé&quot;, #b&quot;h\x{c3}\x{a9}&quot;]</code></td><td class="r"><code>[2,3]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[codepoint(&quot;hé&quot;), grapheme(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}],[&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[codepoint(&quot;hé&quot;), grapheme(&quot;hé&quot;)]</code></td><td class="r"><code>[[\x{68},\x{e9}], [&quot;h&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;héllo&quot;[1], &quot;héllo&quot;[1..2], b&quot;abc&quot;[1]]</code></td><td class="r"><code>[&quot;é&quot;,&quot;él&quot;,\x{62}]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;abc&quot; + &quot;def&quot;</code></td><td class="r"><code>1:1 error &quot;abc&quot; + &quot;def&quot;: no &#39;+&#39; for a str and a str, known when compiled [E0dc916]</code></td></tr>
 </table></div>

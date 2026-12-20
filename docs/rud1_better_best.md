@@ -120,7 +120,7 @@ reads no `mut` of the code around it (2026-12-09, a compile error naming the fix
 ```text
 [rud1] my(a= 1); a= 2  \\> 1:11 error assignment to immutable 'a'
 [rud1] my.mut(a= 1); a= 2; a  \\> 2
-[rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \\> [[1,2,3],[9,2,3]]
+[rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \\> [[1,2,3], [9,2,3]]
 [rud1] my.mut(k= 1); my(f(x, d)= x + d); k= 10; f(1, k)  \\> 11
 ```
 
@@ -257,7 +257,7 @@ type may allow more. Status: built.
 
 ## 10. `==` compares values, `===` asks whether they are the same
 
-`==` promotes numbers as arithmetic does and ignores the names of a list's fields. `===`
+`==` promotes numbers as arithmetic does and compares two dictionaries by key, whatever their order (2026-12-20); a dictionary and a list without keys are never equal, as the keys are data too. `===`
 is identity: numbers by value whatever their kind, names included. Values of
 different families are an `error` under `==` and plainly not identical under `===`; a
 `str` and a number are not compared, an operator never converts (AKP, 2026-12-09: order only of
@@ -265,7 +265,7 @@ comparable items): `"1" == 1` is a compile error naming the read, `num("1") == 1
 
 ```text
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \\> [True,True,True,True]
-[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [True,False]
+[rud1] [[x: 1] == [1], [x: 1] === [1]]  \\> [False,False]
 [rud1] num("1") == 1  \\> True
 [rud1] "1" === 1  \\> False
 ```
@@ -349,7 +349,7 @@ end of the list as in Python; several indices gather. A position
 out of range is an `error`, reading as well as storing.
 
 ```text
-[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\> [10,40,[10,40]]
+[rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[0, -1]]  \\> [10,40, [10,40]]
 [rud1] [10, 20, 30][3]  \\> 1:1 error [10, 20, 30][3]: index 3 is outside 0 .. 2, known when compiled [E0dc916]
 ```
 
@@ -364,9 +364,9 @@ spliced in when it stands in parentheses, so `[1, (3..9)]` is 1, then 3 to 9; a 
 as an index; a stepped range stands alone in its brackets.
 
 ```text
-[rud1] [[1..4], [4..1; -1], [1, (3..5), 9]]  \\> [[1,2,3,4],[4,3,2,1],[1,3,4,5,9]]
-[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9],[10,7,4,1]]
-[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\> [[20,30,40],[50,30,10]]
+[rud1] [[1..4], [4..1; -1], [1, (3..5), 9]]  \\> [[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]
+[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
+[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\> [[20,30,40], [50,30,10]]
 ```
 
 `python3.12 -c '.print(list(range(1, 4)))'` prints `[1, 2, 3]`.
@@ -395,7 +395,7 @@ A binary operator has the name `_op_`, one token without spaces, and the name is
 function as a value. The names are sealed: a script can't rebind `_+_`.
 
 ```text
-[rud1] [fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]  \\> [55,42,[3,4,6]]
+[rud1] [fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]  \\> [55,42, [3,4,6]]
 [rud1] my(_+_= 5); 1  \\> 1:4 error '_+_': names starting with '_' belong to the language
 ```
 
@@ -437,7 +437,7 @@ An argument `@L` spreads a list into a call. Every parameter can be given by nam
 ```text
 [rud1]
 my(f(a, @v, z= 0)= [a, v, z]);
-[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]  \\> [[1,[],0],[1,[2,3],0],[1,[2],9],[4,[5],0]]
+[f(1), f(1, 2, 3), f(1, 2, z: 9), f(@[4, 5])]  \\> [[1, [],0], [1, [2,3],0], [1, [2],9], [4, [5],0]]
 ```
 
 The binding is resolved when the program is compiled, wherever the callee is known (section
@@ -508,7 +508,7 @@ itself (`uint("42")`, `str(42)`; `codepoint("42")` is the code points `[52,50]`)
 
 ```text
 [rud1] [#"hé", #b"h\x{c3}\x{a9}"]  \\> [2,3]
-[rud1] [codepoint("hé"), grapheme("hé")]  \\> [[\x{68},\x{e9}],["h","é"]]
+[rud1] [codepoint("hé"), grapheme("hé")]  \\> [[\x{68},\x{e9}], ["h","é"]]
 [rud1] ["héllo"[1], "héllo"[1..2], b"abc"[1]]  \\> ["é","él",\x{62}]
 
 [rud1] "abc" + "def"  \\> 1:1 error "abc" + "def": no '+' for a str and a str, known when compiled [E0dc916]

@@ -574,7 +574,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>match(re"a+", "caab")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>True</code> (built 2026-12-01: <code>re"…"</code>, <code>regex</code>, <code>match</code>, <code>matchall</code>, <code>subst</code>, <code>split</code>, RE2's semantics by grapheme clusters; not in the core; without groups <code>match</code> gives a bool, AQK)</td>
-<td style="text-align: left;"><code class="long">unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]</code> (a template)</td>
+<td style="text-align: left;"><code class="long">unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c", [b"a",b"a"],b"b"]</code> (a template)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>"ab"._grapheme()</code></td>
@@ -829,7 +829,7 @@ header of a template:</p>
 the core form <code>__CORE__.par(L)</code>, which forces each element of <code>L</code> in a task of its own; an element must
 be pure; <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</code> are built. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]</code></td><td class="r"><code>[[2,3],[2,3],6]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[parapply(x -&gt; x + 1, [1, 2]), parselect(x -&gt; x &gt; 1, [1, 2, 3]), parsum([1, 2, 3])]</code></td><td class="r"><code>[[2,3], [2,3],6]</code></td></tr>
 </table></div>
 <div class="tw"><table class="key">
 <colgroup><col style="width:26.4%"><col style="width:9.4%"><col style="width:28.1%"><col style="width:36.1%"></colgroup>
@@ -963,7 +963,7 @@ UTF-8).<br />
 <li>A pattern that is recursive through another pattern can be a variant.<br />
 <code class="long">[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
 <li>A repeat of a pattern inside itself ends.<br />
-<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(",[],b")"]</code></li>
+<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(", [],b")"]</code></li>
 <li>A failure deep inside a recursive pattern is final: once a variant or a round has read
 bytes and then enters a recursive pattern, nothing else takes over.<br />
 <code class="long">[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />

@@ -124,7 +124,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= to_uppercase); str.uc("a") \\ "A"` |
-| `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c",[b"a",b"a"],b"b"]` (a template) |
+| `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
 | `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
 
@@ -245,7 +245,7 @@ the core form `__CORE__.par(L)`, which forces each element of `L` in a task of i
 be pure; `task(…)`, `t._run()` and `t._await()` are built. Not built: `parfor`, the state `pending`.
 
 ```text
-[rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3],[2,3],6]
+[rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3], [2,3],6]
 ```
 
 | Form | Status | Today | Meanwhile |
@@ -311,7 +311,7 @@ each with what it prints now:
 - A pattern that is recursive through another pattern can be a variant.\
   `[rud1] unpack(t{&val ::= &arr | $dec+ ; &arr ::= "[" &val "]" ; &val}, b"7") \\ [7]`
 - A repeat of a pattern inside itself ends.\
-  `[rud1] unpack(t{&p ::= "(" &p* ")" ; &p}, b"()") \\ [b"(",[],b")"]`
+  `[rud1] unpack(t{&p ::= "(" &p* ")" ; &p}, b"()") \\ [b"(", [],b")"]`
 - A failure deep inside a recursive pattern is final: once a variant or a round has read
   bytes and then enters a recursive pattern, nothing else takes over.\
   `[rud1] unpack(t{&r ::= "(" &r ")" | "a" ; &r || x*}, b"((a")`\

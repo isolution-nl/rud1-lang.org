@@ -421,7 +421,7 @@ whether a is less than b, comparable items only (a str and a number never: an op
 <a id="op-3c-2d"></a>
 ### `x <- L` (operators)
 
-a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; x\<-1 lexes as one, x \< -1 is the comparison
+a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; of a dictionary an element is key and value together, x.k and x.v: \[x.v \| x \<- \[a: 1, b: 2\]\] is \[1,2\]; x\<-1 lexes as one, x \< -1 is the comparison
 
 <a id="op-3c-3c"></a>
 ### `x << n` (operators)
@@ -451,12 +451,12 @@ binds or assigns: inside my(…) a declaration, my(x= 1), f(x)= …; elsewhere a
 <a id="op-3d-3d"></a>
 ### `a == b` (operators)
 
-whether a and b are equal, comparable items only (1 == 1.0 is True, a str and a number are refused); it chains, 1 == x == y
+whether a and b are equal, comparable items only (1 == 1.0 is True, a str and a number are refused), two dictionaries by key, whatever the order (\[a: 1, b: 2\] == \[b: 2, a: 1\] is True); it chains, 1 == x == y
 
 <a id="op-3d-3d-3d"></a>
 ### `a === b` (operators)
 
-whether a and b are identical, as a set keeps one of them: of different kinds never, and never an error (spec §8); it chains
+whether a and b are identical, as a set keeps one of them: of different kinds never, two dictionaries in the same order only, and never an error (spec §8); it chains
 
 <a id="op-3e"></a>
 ### `a > b` (operators)
@@ -481,7 +481,7 @@ x= x \>\> e: x a mut name or a place, evaluated once
 <a id="op-3e-3e-5b-6a-5d"></a>
 ### `M >>[j]` (operators)
 
-the element j of each row of the matrix M, \[r\[j\] \| r \<- M\]: \[\[1,2\],\[3,4\]\] \>\>\[1\] is \[2,4\]; j an index as v\[j\] takes, a range too
+the element j of each row of the matrix M, \[r\[j\] \| r \<- M\]: \[\[1,2\], \[3,4\]\] \>\>\[1\] is \[2,4\]; j an index as v\[j\] takes, a range too
 
 <a id="op-3e-3e-6f-70"></a>
 ### `a >>op s` (operators)
@@ -600,7 +600,7 @@ the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[
 <a id="op-5c"></a>
 ### `M\` (operators)
 
-the transpose of the matrix M (a list of rows), as transpose(M): \[1,2,3\]\\ is \[\[1\],\[2\],\[3\]\]; its value form \_\\
+the transpose of the matrix M (a list of rows), as transpose(M): \[1,2,3\]\\ is \[\[1\], \[2\], \[3\]\]; its value form \_\\
 
 <a id="op-5e"></a>
 ### `a ^ b` (operators)
@@ -1161,7 +1161,7 @@ the column of v: a list of one-element rows (spec §7)
 
 ```
 ? my(v= [1, 2]); col(v)
-> [[1],[2]]
+> [[1], [2]]
 ```
 
 <a id="contfrac"></a>
@@ -1236,7 +1236,7 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 
 ```
 ? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
-> [[-1.25],[7],[],[]]
+> [[-1.25], [7], [], []]
 ```
 
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
@@ -1248,7 +1248,7 @@ the rows of the CSV or TSV text s after its first, the header: each a dict of it
 
 ```
 ? use("csv"); csv.records("name,n\nab,1\ncd,2\n", ",")
-> [[name:"ab",n:"1"],[name:"cd",n:"2"]]
+> [[name:"ab",n:"1"], [name:"cd",n:"2"]]
 ```
 
 Calls: [`csv.table`](#csv.table), [`for`](#for), [`if`](#if)
@@ -1260,7 +1260,7 @@ the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list
 
 ```
 ? use("csv"); csv.rows("a,\"b,c\"\r\n\"say \"\"hi\"\"\",2\n", ",")
-> [["a","b,c"],["say \"hi\"","2"]]
+> [["a","b,c"], ["say \"hi\"","2"]]
 ```
 
 Calls: [`and`](#and), [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
@@ -1272,7 +1272,7 @@ the rows of the CSV or TSV text s, as rows gives them, its first the header: ref
 
 ```
 ? use("csv"); csv.table("name,n\nab,1\n", ",")
-> [["name","n"],["ab","1"]]
+> [["name","n"], ["ab","1"]]
 ```
 
 Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
@@ -1469,7 +1469,7 @@ it reads too, and its tree holds the padding: plain values go through sprintf (A
 ? str(pack(format.format("%s|%s"), ["ab", "cd"]))
 > "ab|cd"
 ? unpack(format.format("%5d|%s"), b"   42|ab")
-> [[b"   ",[[42]]],b"|",b"ab"]
+> [[b"   ", [[42]]],b"|",b"ab"]
 ? str(pack(format.format("%5d|%s"), [[b"   ", [[42]]], "ab"]))
 > "   42|ab"
 ```
@@ -1960,9 +1960,9 @@ whether the regex r matches in the str or bytes s, a normal answer, no state (AQ
 
 ```
 ? my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
-> ["2024-12","2024",8,"on ",["2024","12"]]
+> ["2024-12","2024",8,"on ", ["2024","12"]]
 ? [match(re"a$", "ba"), match(re"a$", "ab"), match(re"(a)$", "ab")]
-> [True,False,[]]
+> [True,False, []]
 ```
 
 <a id="matchall"></a>
@@ -2333,7 +2333,7 @@ the elements of the list L last first, or the characters of the str L
 
 ```
 ? [reverse([1, 2, 3]), reverse("abc"), reverse([])]
-> [[3,2,1],"cba",[]]
+> [[3,2,1],"cba", []]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)
@@ -2482,6 +2482,8 @@ the elements of L for which f holds, lazily (gp's select; ZN)
 ```
 ? my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)
 > [2,4]
+? select((x) -> 1 < x, [a: 1, b: 2])
+> [b:2]
 ```
 
 Calls: [`__CORE__.walked`](#__CORE__.walked)
@@ -2489,11 +2491,13 @@ Calls: [`__CORE__.walked`](#__CORE__.walked)
 <a id="set"></a>
 ### `set(L)` (lists)
 
-L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103); its elements comparable (AKP)
+L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103); its elements comparable (AKP); a dictionary by key, then value, the keys kept, so the order its keys came in does not count
 
 ```
 ? set([2, 1, 2])
 > set([1,2])
+? set([b: 1, a: 2])
+> set([a:2,b:1])
 ```
 
 Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.seq`](#__CORE__.seq)
@@ -2553,11 +2557,15 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep their order
+L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep their order; a dictionary by key, then value, the keys kept; f compares its values
 
 ```
 ? sort([3, 1, 2])
 > [1,2,3]
+? sort([b: 1, a: 2])
+> [a:2,b:1]
+? sort([a: 2, b: 1], (x, y) -> x <=> y)
+> [b:1,a:2]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
@@ -2593,7 +2601,7 @@ the statement text, the program's own SQL code with a ? for each value of binds,
 
 ```
 ? use("sql"); my(q= sql.query("SELECT id FROM t WHERE name = ?", ["O'Brien"])); [str(q), q.binds]
-> ["SELECT id FROM t WHERE name = ?",["O'Brien"]]
+> ["SELECT id FROM t WHERE name = ?", ["O'Brien"]]
 ```
 
 Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
@@ -2816,7 +2824,7 @@ the parts of s between White\_Space characters (a line end one of them), none em
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
-> [["one","two","three"],["1","2"]]
+> [["one","two","three"], ["1","2"]]
 ```
 
 <a id="str.substr"></a>
@@ -2923,7 +2931,7 @@ M.\_t() is M\\, as [`transpose`](#transpose) (A94.8)
 
 ```
 ? my(M= [[1, 2], [3, 4]]); M._t()
-> [[1,3],[2,4]]
+> [[1,3], [2,4]]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
@@ -2960,7 +2968,7 @@ M\\ by name (gp mattranspose)
 
 ```
 ? my(M= [[1, 2], [3, 4]]); transpose(M)
-> [[1,3],[2,4]]
+> [[1,3], [2,4]]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
@@ -4087,6 +4095,8 @@ Calls: [`__CORE__.show_list`](#__CORE__.show_list), [`if`](#if)
 
 AQP addition 2 (batch 86): a list as say shows it, each element by f (a user\_str where one takes it, else the language's form)
 
+Calls: [`if`](#if)
+
 <a id="__CORE__.show_top"></a>
 ### `__CORE__.show_top(x, f)` (__CORE__)
 
@@ -4329,7 +4339,7 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
-> [["one","two","three"],["1","2"]]
+> [["one","two","three"], ["1","2"]]
 ```
 
 Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if)
@@ -4414,14 +4424,14 @@ the parts of a task-record as .\_task gives them (decision 725): each part is ke
 
 the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
 
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
+Calls: [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.texts_faced"></a>
 ### `__CORE__.texts_faced(v)` (__CORE__)
 
 \_\_CORE\_\_.texts with an element in a bad state of a list in v written as its state in place (R3 \[U\])
 
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
+Calls: [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.to_substrings"></a>
 ### `__CORE__.to_substrings(s, sep)` (__CORE__)

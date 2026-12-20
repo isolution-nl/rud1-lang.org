@@ -975,8 +975,9 @@ never: an operator never converts); it chains, 1 &lt; x &lt; 9</p>
 <p><a id="op-3c-2d"></a></p>
 <h3 id="x---l-operators"><code>x &lt;- L</code> (operators)</h3>
 <p>a generator: x takes each element of L in turn, in for(x &lt;- L, …)
-and [f(x) | x &lt;- L]; x&lt;-1 lexes as one, x &lt; -1 is the
-comparison</p>
+and [f(x) | x &lt;- L]; of a dictionary an element is key and value
+together, x.k and x.v: [x.v | x &lt;- [a: 1, b: 2]] is [1,2]; x&lt;-1
+lexes as one, x &lt; -1 is the comparison</p>
 <p><a id="op-3c-3c"></a></p>
 <h3 id="x--n-operators"><code>x &lt;&lt; n</code> (operators)</h3>
 <p>x shifted left by n bits, x * 2^n as gp's shift(x, n); &lt;&lt; ends
@@ -999,11 +1000,13 @@ elsewhere an assignment to a mut name or a place, v[i]= e</p>
 <p><a id="op-3d-3d"></a></p>
 <h3 id="a--b-operators-11"><code>a == b</code> (operators)</h3>
 <p>whether a and b are equal, comparable items only (1 == 1.0 is True, a
-str and a number are refused); it chains, 1 == x == y</p>
+str and a number are refused), two dictionaries by key, whatever the
+order ([a: 1, b: 2] == [b: 2, a: 1] is True); it chains, 1 == x == y</p>
 <p><a id="op-3d-3d-3d"></a></p>
 <h3 id="a--b-operators-12"><code>a === b</code> (operators)</h3>
 <p>whether a and b are identical, as a set keeps one of them: of
-different kinds never, and never an error (spec §8); it chains</p>
+different kinds never, two dictionaries in the same order only, and
+never an error (spec §8); it chains</p>
 <p><a id="op-3e"></a></p>
 <h3 id="a--b-operators-13"><code>a &gt; b</code> (operators)</h3>
 <p>whether a is greater than b, comparable items only; it chains, as
@@ -1023,7 +1026,7 @@ chains, as &lt;</p>
 <p><a id="op-3e-3e-5b-6a-5d"></a></p>
 <h3 id="m-j-operators"><code>M &gt;&gt;[j]</code> (operators)</h3>
 <p>the element j of each row of the matrix M, [r[j] | r &lt;- M]:
-[[1,2],[3,4]] &gt;&gt;[1] is [2,4]; j an index as v[j] takes, a range
+[[1,2], [3,4]] &gt;&gt;[1] is [2,4]; j an index as v[j] takes, a range
 too</p>
 <p><a id="op-3e-3e-6f-70"></a></p>
 <h3 id="a-op-s-operators"><code>a &gt;&gt;op s</code> (operators)</h3>
@@ -1118,7 +1121,7 @@ _[_], (v, i) -&gt; v[i]</p>
 <p><a id="op-5c"></a></p>
 <h3 id="m-operators"><code>M\</code> (operators)</h3>
 <p>the transpose of the matrix M (a list of rows), as transpose(M):
-[1,2,3]\ is [[1],[2],[3]]; its value form _\</p>
+[1,2,3]\ is [[1], [2], [3]]; its value form _\</p>
 <p><a id="op-5e"></a></p>
 <h3 id="a--b-operators-15"><code>a ^ b</code> (operators)</h3>
 <p>a to the power b, exact, right-associative: 2^3^2 is 2^9; its right
@@ -1739,7 +1742,7 @@ str of the code points L, str([65]) is "A"</p>
 <h3 id="colv-lists"><code>col(v)</code> (lists)</h3>
 <p>the column of v: a list of one-element rows (spec §7)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2]); col(v)</code></td><td class="r"><code>[[1],[2]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2]); col(v)</code></td><td class="r"><code>[[1], [2]]</code></td></tr>
 </table></div>
 <p><a id="contfrac"></a></p>
 <h3 id="contfracx-numbers"><code>contfrac(x)</code> (numbers)</h3>
@@ -1833,7 +1836,7 @@ written by field, without the line end</p>
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25],[7],[],[]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25], [7], [], []]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
@@ -1845,7 +1848,7 @@ href="#uint"><code>uint</code></a></p>
 dict of its fields by the header's names, in their order; refused as
 table refuses</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;],[name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;], [name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#csv.table"><code>csv.table</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
@@ -1854,7 +1857,7 @@ href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p>the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
 each a list of its fields (str); an empty s has none</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b,c&quot;],[&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b,c&quot;], [&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#csv.csv_check"><code>csv.csv_check</code></a>, <a
@@ -1869,7 +1872,7 @@ href="#while"><code>while</code></a></p>
 header: refused where the header names a column twice or a row has more
 or fewer fields than it</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;],[&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;], [&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#csv.rows"><code>csv.rows</code></a>, <a
@@ -2035,7 +2038,7 @@ sprintf (A117)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%s|%s&quot;), [&quot;ab&quot;, &quot;cd&quot;]))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(format.format(&quot;%5d|%s&quot;), b&quot;   42|ab&quot;)</code></td><td class="r"><code>[[b&quot;   &quot;,[[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(format.format(&quot;%5d|%s&quot;), b&quot;   42|ab&quot;)</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%5d|%s&quot;), [[b&quot;   &quot;, [[42]]], &quot;ab&quot;]))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a
@@ -2506,8 +2509,8 @@ undef; then re, subject and the views text, pre, post and captures (the
 groups' texts); a repeated group keeps its last round; [] when there is
 none</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,8,&quot;on &quot;,[&quot;2024&quot;,&quot;12&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(re&quot;a$&quot;, &quot;ba&quot;), match(re&quot;a$&quot;, &quot;ab&quot;), match(re&quot;(a)$&quot;, &quot;ab&quot;)]</code></td><td class="r"><code>[True,False,[]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,8,&quot;on &quot;, [&quot;2024&quot;,&quot;12&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(re&quot;a$&quot;, &quot;ba&quot;), match(re&quot;a$&quot;, &quot;ab&quot;), match(re&quot;(a)$&quot;, &quot;ab&quot;)]</code></td><td class="r"><code>[True,False, []]</code></td></tr>
 </table></div>
 <p><a id="matchall"></a></p>
 <h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
@@ -2835,7 +2838,7 @@ class takes one), on bytes by bytes</p>
 <p>the elements of the list L last first, or the characters of the str
 L</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([])]</code></td><td class="r"><code>[[3,2,1],&quot;cba&quot;,[]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([])]</code></td><td class="r"><code>[[3,2,1],&quot;cba&quot;, []]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -2967,15 +2970,19 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <p>the elements of L for which f holds, lazily (gp's select; ZN)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)</code></td><td class="r"><code>[2,4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>select((x) -&gt; 1 &lt; x, [a: 1, b: 2])</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
-the widest kind of === ones (A103); its elements comparable (AKP)</p>
+the widest kind of === ones (A103); its elements comparable (AKP); a
+dictionary by key, then value, the keys kept, so the order its keys came
+in does not count</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([2, 1, 2])</code></td><td class="r"><code>set([1,2])</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>set([b: 1, a: 2])</code></td><td class="r"><code>set([a:2,b:1])</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -3025,9 +3032,12 @@ group first</p>
 <p><a id="sort"></a></p>
 <h3 id="sortl-f1-lists"><code>sort(L, @f[...1])</code> (lists)</h3>
 <p>L in order by f[0], else by <a href="#cmp"><code>cmp</code></a>
-(A103); stable: equal elements keep their order</p>
+(A103); stable: equal elements keep their order; a dictionary by key,
+then value, the keys kept; f compares its values</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([a: 2, b: 1], (x, y) -&gt; x &lt;=&gt; y)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -3076,7 +3086,7 @@ id="sqlquerystr-text-list-binds-sql"><code class="long">sql.query(str text, list
 <p>the statement text, the program's own SQL code with a ? for each
 value of binds, which the driver binds: no value is spliced in</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= sql.query(&quot;SELECT id FROM t WHERE name = ?&quot;, [&quot;O&#39;Brien&quot;])); [str(q), q.binds]</code></td><td class="r"><code>[&quot;SELECT id FROM t WHERE name = ?&quot;,[&quot;O&#39;Brien&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= sql.query(&quot;SELECT id FROM t WHERE name = ?&quot;, [&quot;O&#39;Brien&quot;])); [str(q), q.binds]</code></td><td class="r"><code>[&quot;SELECT id FROM t WHERE name = ?&quot;, [&quot;O&#39;Brien&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a
@@ -3260,7 +3270,7 @@ and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename
 <code>words</code> to <code>splitw</code>, and see it as no more than a
 common helper.")</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;],[&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;], [&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p><a id="str.substr"></a></p>
 <h3 id="strsubstrs-i-n1-text"><code>str.substr(s, i, @n[...1])</code>
@@ -3355,7 +3365,7 @@ href="#if"><code>if</code></a></p>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
 (A94.8)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); M._t()</code></td><td class="r"><code>[[1,3],[2,4]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); M._t()</code></td><td class="r"><code>[[1,3], [2,4]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
@@ -3384,7 +3394,7 @@ timer(steps: n) after n rounds of the tasks, pure; awaited as any task
 <h3 id="transposem-lists"><code>transpose(M)</code> (lists)</h3>
 <p>M\ by name (gp mattranspose)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); transpose(M)</code></td><td class="r"><code>[[1,3],[2,4]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); transpose(M)</code></td><td class="r"><code>[[1,3], [2,4]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
@@ -4775,6 +4785,7 @@ href="#if"><code>if</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>AQP addition 2 (batch 86): a list as say shows it, each element by f
 (a user_str where one takes it, else the language's form)</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.show_top"></a></p>
 <h3 id="__core__show_topx-f-core"><code>__CORE__.show_top(x, f)</code>
 (<strong>CORE</strong>)</h3>
@@ -5073,7 +5084,7 @@ characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename
 <code>words</code> to <code>splitw</code>, and see it as no more than a
 common helper.")</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;],[&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;], [&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
@@ -5197,14 +5208,14 @@ read</p>
 <p>the texts of the elements of the list v joined; v is one argument, so
 an element in a state is that element's alone: an oo is written oo
 (decision 717)</p>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
+<p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.texts_faced"></a></p>
 <h3 id="__core__texts_facedv-core"><code>__CORE__.texts_faced(v)</code>
 (<strong>CORE</strong>)</h3>
 <p>__CORE__.texts with an element in a bad state of a list in v written
 as its state in place (R3 [U])</p>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
+<p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.to_substrings"></a></p>
 <h3
