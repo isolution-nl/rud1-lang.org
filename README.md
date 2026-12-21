@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.4.0a; released: 0.2.0)</small>
+<small>(v0.5.80a; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -162,7 +162,7 @@ Windows:         not yet
 **Linux without Homebrew** (aarch64, x86_64; the binaries are static: any distribution):
 
 ```sh
-V=0.2.0 A=$(uname -m | sed s/aarch64/arm64/)
+V=0.4.0 A=$(uname -m | sed s/aarch64/arm64/)
 N=rud1-$V-linux-$A
 U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
 curl -LO $U/$N.tar.gz
