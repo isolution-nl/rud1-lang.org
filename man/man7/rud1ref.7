@@ -75,8 +75,8 @@ A name never lands on one you have, nor on a bare one such as
 \f[B]bits\f[R]: \f[CR]binand\f[R], \f[CR]binnot\f[R], \f[CR]binor\f[R],
 \f[CR]binxor\f[R], \f[CR]bitand\f[R], \f[CR]bitclear\f[R],
 \f[CR]bitflip\f[R], \f[CR]bitneg\f[R], \f[CR]bitnegimply\f[R],
-\f[CR]bitor\f[R], \f[CR]bitset\f[R], \f[CR]bittest\f[R],
-\f[CR]bitxor\f[R], \f[CR]shift\f[R]
+\f[CR]bitor\f[R], \f[CR]bits\f[R], \f[CR]bitset\f[R],
+\f[CR]bittest\f[R], \f[CR]bitxor\f[R], \f[CR]shift\f[R]
 .IP \(bu 2
 \f[B]ccy\f[R]: \f[CR]ccy\f[R], \f[CR]ccy.codes\f[R]
 .IP \(bu 2
@@ -94,8 +94,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]csv.field\f[R], \f[CR]csv.line\f[R], \f[CR]csv.number\f[R],
 \f[CR]csv.records\f[R], \f[CR]csv.rows\f[R], \f[CR]csv.table\f[R]
 .IP \(bu 2
-\f[B]data\f[R]: \f[CR]convert\f[R], \f[CR]currency\f[R],
-\f[CR]currency_read\f[R], \f[CR]currency_text\f[R], \f[CR]pack\f[R],
+\f[B]data\f[R]: \f[CR]convert\f[R], \f[CR]pack\f[R],
 \f[CR]template\f[R], \f[CR]unpack\f[R]
 .IP \(bu 2
 \f[B]format\f[R]: \f[CR]format\f[R], \f[CR]format.format\f[R],
@@ -174,8 +173,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]\(ha\f[R], \f[CR]\(ha=\f[R], \f[CR]op<<\f[R], \f[CR]\(ti\f[R],
 \f[CR]\(ti*\f[R], \f[CR]\(ti*=\f[R], \f[CR]\(ti=\f[R]
 .IP \(bu 2
-\f[B]parallel\f[R]: \f[CR]await\f[R], \f[CR]parapply\f[R],
-\f[CR]parselect\f[R], \f[CR]parsum\f[R], \f[CR]parvector\f[R]
+\f[B]parallel\f[R]: \f[CR]await\f[R]
 .IP \(bu 2
 \f[B]program\f[R]: \f[CR].defaults\f[R], \f[CR].env\f[R],
 \f[CR].id2msg\f[R], \f[CR].sys\f[R], \f[CR]abort\f[R], \f[CR]alert\f[R],
@@ -195,6 +193,8 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].state\f[R], \f[CR].text\f[R], \f[CR]is_assigned\f[R],
 \f[CR]is_defined\f[R], \f[CR]is_missing\f[R], \f[CR]null\f[R],
 \f[CR]unset\f[R]
+.IP \(bu 2
+\f[B]syslog\f[R]: \f[CR]syslog\f[R]
 .IP \(bu 2
 \f[B]tasks\f[R]: \f[CR].alarm\f[R], \f[CR].alive\f[R],
 \f[CR].await\f[R], \f[CR].deadline\f[R], \f[CR].heritage\f[R],
@@ -857,11 +857,10 @@ xor(a, b) \(-> a._xor(b)
 guard(x, h) \(-> x._guard(h)
 .IP \(bu 2
 is_defined(x) \(-> x._is_defined() \-\- the tests of a state, lazy as
-guard (the user, 2026\-11\-28)
-.IP \(bu 2
-is_assigned(x) \(-> x._is_assigned() \-\- x a variable
-.IP \(bu 2
-is_missing(p) \(-> p._is_missing() \-\- p a parameter with a default
+guard (the user, 2026\-11\-28); is_assigned and is_missing are not bare
+(ARN, 2026\-12\-20): ._is_assigned(x), x a variable, and
+\&._is_missing(p), p a parameter with a default, also written
+x._is_assigned(), p._is_missing()
 .IP \(bu 2
 defer(e) \(-> ._defer(e) \-\- the jumps and the block\(aqs end (queue
 175, the user, 2026\-12\-02), the core\(aqs
@@ -898,24 +897,20 @@ Skipped, \f[CR]abs(\-2)\f[R] gives \(dqundeclared \(aqabs\(aq\(dq;
 bind one of the names itself: \f[CR]my(abs(x)= if(x < 0, \-x, x))\f[R].
 \f[CR]repeat(s, n)\f[R] is the eager repetition \f[CR]s \(ti* n\f[R], no
 keyword.
+.PP
+Not bare (ARN, 2026\-12\-20), their full forms stay:
+\f[CR]._mark(x)\f[R], \f[CR]._mark_once_if(c, x)\f[R],
+\f[CR]._violation(x)\f[R], \f[CR]._unset()\f[R],
+\f[CR]._near(x, y, e)\f[R]; the bit functions, \f[CR]._bitand(a, b)\f[R]
+and the rest, bare by \f[CR]use(\(dqbits\(dq, __MAIN__)\f[R]; the levels
+\f[CR]._alert(x)\f[R], \f[CR]._err(x)\f[R], \f[CR]._notice(x)\f[R],
+\f[CR]._info(x)\f[R], \f[CR]._dbg(x)\f[R], \f[CR]._panic(x)\f[R],
+\f[CR]._abort(x)\f[R], bare by \f[CR]use(\(dqsyslog\(dq, __MAIN__)\f[R].
+The bare modules are loaded by themselves, so they stay small.
 .IP \(bu 2
 abs(x) \(-> ._abs(x)
 .IP \(bu 2
-panic(x) \(-> ._panic(x)
-.IP \(bu 2
-alert(x) \(-> ._alert(x)
-.IP \(bu 2
-abort(x) \(-> ._abort(x)
-.IP \(bu 2
-err(x) \(-> ._err(x)
-.IP \(bu 2
 warn(x) \(-> ._warn(x)
-.IP \(bu 2
-notice(x) \(-> ._notice(x)
-.IP \(bu 2
-info(x) \(-> ._info(x)
-.IP \(bu 2
-dbg(x) \(-> ._dbg(x)
 .IP \(bu 2
 error(x) \(-> ._error(x)
 .IP \(bu 2
@@ -925,8 +920,6 @@ len(x) \(-> ._len(x)
 .IP \(bu 2
 names(x) \(-> ._names(x)
 .IP \(bu 2
-violation(x) \(-> ._violation(x)
-.IP \(bu 2
 now(x) \(-> ._now(x)
 .IP \(bu 2
 pack(x) \(-> ._pack(x)
@@ -934,8 +927,6 @@ pack(x) \(-> ._pack(x)
 open(x) \(-> ._open(x)
 .IP \(bu 2
 signal(x) \(-> ._signal(x)
-.IP \(bu 2
-near(x) \(-> ._near(x)
 .IP \(bu 2
 repeat(x) \(-> ._repeat(x)
 .IP \(bu 2
@@ -967,32 +958,6 @@ form.\(dq); \f[CR]._apply(f, L)\f[R] keeps gp\(aqs order
 .IP \(bu 2
 await(x) \(-> ._await(x)
 .IP \(bu 2
-binand(x) \(-> ._binand(x)
-.IP \(bu 2
-binnot(x) \(-> ._binnot(x)
-.IP \(bu 2
-binor(x) \(-> ._binor(x)
-.IP \(bu 2
-binxor(x) \(-> ._binxor(x)
-.IP \(bu 2
-bitand(x) \(-> ._bitand(x)
-.IP \(bu 2
-bitclear(x) \(-> ._bitclear(x)
-.IP \(bu 2
-bitflip(x) \(-> ._bitflip(x)
-.IP \(bu 2
-bitneg(x) \(-> ._bitneg(x)
-.IP \(bu 2
-bitnegimply(x) \(-> ._bitnegimply(x)
-.IP \(bu 2
-bitor(x) \(-> ._bitor(x)
-.IP \(bu 2
-bitset(x) \(-> ._bitset(x)
-.IP \(bu 2
-bittest(x) \(-> ._bittest(x)
-.IP \(bu 2
-bitxor(x) \(-> ._bitxor(x)
-.IP \(bu 2
 call(f, L) \(-> L._call(f)
 .IP \(bu 2
 ceil(x) \(-> ._ceil(x)
@@ -1002,12 +967,6 @@ cmp(x) \(-> ._cmp(x)
 col(x) \(-> ._col(x)
 .IP \(bu 2
 convert(x) \(-> ._convert(x)
-.IP \(bu 2
-currency(x) \(-> ._currency(x)
-.IP \(bu 2
-currency_read(x) \(-> ._currency_read(x)
-.IP \(bu 2
-currency_text(x) \(-> ._currency_text(x)
 .IP \(bu 2
 dict(x) \(-> ._dict(x)
 .IP \(bu 2
@@ -1022,14 +981,6 @@ fold(f, a, L) \(-> L._fold(f, a)
 max(x) \(-> ._max(x)
 .IP \(bu 2
 min(x) \(-> ._min(x)
-.IP \(bu 2
-parapply(f, L) \(-> L._parapply(f)
-.IP \(bu 2
-parselect(p, L) \(-> L._parselect(p)
-.IP \(bu 2
-parsum(x) \(-> ._parsum(x)
-.IP \(bu 2
-parvector(x) \(-> ._parvector(x)
 .IP \(bu 2
 prod(x) \(-> ._prod(x)
 .IP \(bu 2
@@ -1101,17 +1052,11 @@ NF1C(s) \(-> ._NF1C(s)
 round.half_to_even(x) \(-> ._round.half_to_even(x) \-\- round\(aqs name
 space, as the other round.half_\&...
 .IP \(bu 2
-mark(x) \(-> ._mark(x) \-\- the marks, field, unset, oo and the name
+mark_once(x) \(-> ._mark_once(x) \-\- mark_once, field, oo and the name
 spaces env, fs, process (queue 175, the user, 2026\-12\-02), the
 core\(aqs
 .IP \(bu 2
-mark_once(x) \(-> ._mark_once(x)
-.IP \(bu 2
-mark_once_if(c, x) \(-> ._mark_once_if(c, x)
-.IP \(bu 2
 field(r, k) \(-> ._field(r, k)
-.IP \(bu 2
-unset(x) \(-> ._unset(x)
 .IP \(bu 2
 oo \(-> ._oo
 .IP \(bu 2
@@ -1195,14 +1140,14 @@ the bits of a and b both set; a negative number as in two\(aqs
 complement
 .IP
 .EX
-? binand(12, 10)
+? ._binand(12, 10)
 > 8
 .EE
 .SS \f[CR]binnot(a)\f[R] (bits)
 every bit flipped, two\(aqs complement
 .IP
 .EX
-? binnot(5)
+? ._binnot(5)
 > \-6
 .EE
 .SS \f[CR]binomial(n, k)\f[R] (numbers)
@@ -1219,21 +1164,21 @@ k below 0 (gp\(aqs binomial; AHO)
 the bits of a or b set
 .IP
 .EX
-? binor(12, 10)
+? ._binor(12, 10)
 > 14
 .EE
 .SS \f[CR]binxor(a, b)\f[R] (bits)
 the bits set in one of a and b
 .IP
 .EX
-? binxor(12, 10)
+? ._binxor(12, 10)
 > 6
 .EE
 .SS \f[CR]bitand(a, b)\f[R] (bits)
 the same as \f[CR]binand\f[R] (gp\(aqs name)
 .IP
 .EX
-? bitand(12, 10)
+? ._bitand(12, 10)
 > 8
 .EE
 .PP
@@ -1243,7 +1188,7 @@ x with bit n off; \f[CR]binxor\f[R], for no number of all but one bit
 (A03)
 .IP
 .EX
-? bitclear(15, 1)
+? ._bitclear(15, 1)
 > 13
 .EE
 .PP
@@ -1253,7 +1198,7 @@ Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 x with bit n the other way
 .IP
 .EX
-? bitflip(8, 0)
+? ._bitflip(8, 0)
 > 9
 .EE
 .PP
@@ -1262,7 +1207,7 @@ Calls: \f[CR]__CORE__.bit\f[R], \f[CR]binxor\f[R]
 every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
 .IP
 .EX
-? bitneg(5, 4)
+? ._bitneg(5, 4)
 > 10
 .EE
 .PP
@@ -1272,7 +1217,7 @@ Calls: \f[CR]__CORE__.bit\f[R], \f[CR]binand\f[R], \f[CR]binnot\f[R],
 the bits of x not in y
 .IP
 .EX
-? bitnegimply(12, 10)
+? ._bitnegimply(12, 10)
 > 4
 .EE
 .PP
@@ -1281,16 +1226,34 @@ Calls: \f[CR]binand\f[R], \f[CR]binnot\f[R]
 the same as \f[CR]binor\f[R] (gp\(aqs name)
 .IP
 .EX
-? bitor(12, 10)
+? ._bitor(12, 10)
 > 14
 .EE
 .PP
 Calls: \f[CR]binor\f[R]
+.SS \f[CR]bits\f[R] (bits)
+the bit functions as bare names (ARN, the user, 2026\-12\-20:
+\(dqyes\(dq)
+.PP
+use(\(dqbits\(dq, __MAIN__) gives binand, binnot, binor, binxor, bitand,
+bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
+bitxor to the program, each another name of the language\(aqs
+\&._bitand(a, b), \&...; a list lands a part: use(\(dqbits\(dq,
+__MAIN__, [\(dqbitand\(dq, \(dqbitor\(dq]).
+After a plain use(\(dqbits\(dq), bits.bitand(a, b) is ._bitand(a, b).
+Without either, a._bitand(b) and ._bitand(a, b) work.
+Why a module: the bare modules stay small, and few programs work on
+bits.
+.IP
+.EX
+? use(\(dqbits\(dq, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
+> [2,7,5]
+.EE
 .SS \f[CR]bitset(x, n)\f[R] (bits)
 x with bit n on
 .IP
 .EX
-? bitset(8, 1)
+? ._bitset(8, 1)
 > 10
 .EE
 .PP
@@ -1300,7 +1263,7 @@ Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 whether bit n of x is on
 .IP
 .EX
-? [bittest(5, 0), bittest(5, 1)]
+? [._bittest(5, 0), ._bittest(5, 1)]
 > [True,False]
 .EE
 .PP
@@ -1310,7 +1273,7 @@ Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 the same as \f[CR]binxor\f[R] (gp\(aqs name)
 .IP
 .EX
-? bitxor(12, 10)
+? ._bitxor(12, 10)
 > 6
 .EE
 .PP
@@ -1538,26 +1501,6 @@ or fewer fields than it
 Calls: \f[CR]and\f[R], \f[CR]csv.rows\f[R], \f[CR]error\f[R],
 \f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
 \f[CR]str\f[R]
-.SS \f[CR]currency(amount, decimals)\f[R] (data)
-the decimals as data (A07)
-.SS \f[CR]currency_read(s, decimals)\f[R] (data)
-the \f[CR]currency\f[R] value of the text s, with that many decimals
-.IP
-.EX
-? currency_read(\(dq12.50\(dq, 2)
-> [amount:1250,decimals:2]
-.EE
-.PP
-Calls: \f[CR]currency\f[R], \f[CR]decimal\f[R]
-.SS \f[CR]currency_text(c)\f[R] (data)
-the text of a \f[CR]currency\f[R] value: its amount with its decimals
-.IP
-.EX
-? my(c= currency_read(\(dq12.50\(dq, 2)); currency_text(c)
-> \(dq12.50\(dq
-.EE
-.PP
-Calls: \f[CR]decimal\f[R]
 .SS \f[CR]dbg(\(atv)\f[R] (program)
 writes the line of the level dbg to standard error in a debug build
 only; its value the last argument
@@ -2252,41 +2195,6 @@ tree): pack(t{C*}, [[65, 66]])
 .SS \f[CR]panic(\(atv)\f[R] (program)
 writes the line of the level panic to standard error (time, level,
 place, text), then ends the run, status 70, the defers running
-.SS \f[CR]parapply(f, L)\f[R] (parallel)
-f of each element of L, forced in parallel (gp\(aqs parapply; A19)
-.IP
-.EX
-? my(L= [1, 2]); parapply((x) \-> x + 1, L)
-> [2,3]
-.EE
-.PP
-Calls: \f[CR]apply\f[R]
-.SS \f[CR]parselect(f, L)\f[R] (parallel)
-the elements x of L with f(x), f in parallel
-.IP
-.EX
-? my(L= [1, 2, 3]); parselect((x) \-> x > 1, L)
-> [2,3]
-.EE
-.PP
-Calls: \f[CR]__CORE__.walked\f[R]
-.SS \f[CR]parsum(L, \(atf[...1])\f[R] (parallel)
-the sum, the terms forced in parallel
-.IP
-.EX
-? my(L= [1, 2, 3]); parsum(L)
-> 6
-.EE
-.PP
-Calls: \f[CR]apply\f[R], \f[CR]if\f[R], \f[CR]sum\f[R]
-.SS \f[CR]parvector(uint n, f)\f[R] (parallel)
-[f(1), .., f(n)], forced in parallel; n a count, never below 0 (Audit 04
-q14)
-.IP
-.EX
-? parvector(3, (i) \-> i\(ha2)
-> [1,4,9]
-.EE
 .SS \f[CR]pipe()\f[R] (tasks)
 a fresh anonymous pipe at a child\-process\(aqs start, its starter\(aqs
 end the handle\(aqs: my(c= cmd._run(out: pipe())); c.out._read()
@@ -2807,6 +2715,21 @@ v with the blocks at the ranges r1 and r2 traded (spec \(sc5)
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
 \f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CR]syslog\f[R] (syslog)
+the levels of the system log as bare names (ARN, the user, 2026\-12\-20:
+\(dqok\(dq)
+.PP
+use(\(dqsyslog\(dq, __MAIN__) gives alert(x), err(x), notice(x),
+info(x), dbg(x), panic(x) and abort(x) to the program, each another name
+of the language\(aqs ._alert(x), ._err(x), \&...: a line of its level on
+standard error, with the time and the place of the call; panic and abort
+then end the program.
+A list lands a part: use(\(dqsyslog\(dq, __MAIN__, [\(dqinfo\(dq,
+\(dqerr\(dq]).
+After a plain use(\(dqsyslog\(dq), syslog.info(x) is ._info(x).
+warn, error and errorf stay bare without it.
+Why a module: the bare modules stay small, and a program that logs says
+so at its top.
 .SS \f[CR]t(M)\f[R] (lists)
 M._t() is M\(rs, as \f[CR]transpose\f[R] (A94.8)
 .IP
@@ -3486,8 +3409,6 @@ Calls: \f[CR]if\f[R]
 mark_once(\(dqkey\(dq, v...)
 at the first call: v, made by f only then, on standard error and as a
 mark, with the id (A17)
-.PP
-Calls: \f[CR]mark\f[R]
 .SS \f[CR]__CORE__.merged(a, b, le)\f[R] (\f[B]CORE\f[R])
 the elements of a and b in order, those of a first among equals; a
 failed comparison instead
@@ -4044,7 +3965,7 @@ Calls: \f[CR]__CORE__.task_hook\f[R], \f[CR]if\f[R],
 a descriptor of a task\(aqs fd: list as a value (A72.6, decision 710):
 null for nothing (k 0), else the handle of the host\(aqs number k \- 1
 .PP
-Calls: \f[CR]__CORE__.handle\f[R], \f[CR]if\f[R], \f[CR]unset\f[R]
+Calls: \f[CR]__CORE__.handle\f[R], \f[CR]if\f[R]
 .SS \f[CR]__CORE__.task_fds(L)\f[R] (\f[B]CORE\f[R])
 a task\(aqs fd: list as the host takes it (A72.6, decision 710): 0 where
 it is null, each other element as it is (an error stays one); what is no
@@ -4222,9 +4143,9 @@ Calls: \f[CR]__CORE__.kind\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]or\f[R]
 .SS \f[CR]__CORE__.walked(name, L)\f[R] (\f[B]CORE\f[R])
 L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a
-stream of its items, no list, so apply, fold, scan, select, parapply,
-parselect and transpose do not walk its record; its part handle_id
-looked up by name, which walks no lazy list
+stream of its items, no list, so apply, fold, scan, select and transpose
+do not walk its record; its part handle_id looked up by name, which
+walks no lazy list
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]

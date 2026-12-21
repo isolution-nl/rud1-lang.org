@@ -321,17 +321,10 @@ T{
 \f[CR]is_defined(x)\f[R]
 T}@T{
 \f[CR]x._is_defined()\f[R] (the tests of a state, lazy as guard (the
-user, 2026\-11\-28))
-T}
-T{
-\f[CR]is_assigned(x)\f[R]
-T}@T{
-\f[CR]x._is_assigned()\f[R] (x a variable)
-T}
-T{
-\f[CR]is_missing(p)\f[R]
-T}@T{
-\f[CR]p._is_missing()\f[R] (p a parameter with a default)
+user, 2026\-11\-28); is_assigned and is_missing are not bare (ARN,
+2026\-12\-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a
+parameter with a default, also written x._is_assigned(),
+p._is_missing())
 T}
 T{
 \f[CR]defer(e)\f[R]
@@ -389,6 +382,16 @@ bind one of the names itself: \f[CR]my(abs(x)= if(x < 0, \-x, x))\f[R].
 \f[CR]repeat(s, n)\f[R] is the eager repetition \f[CR]s \(ti* n\f[R], no
 keyword.
 .PP
+Not bare (ARN, 2026\-12\-20), their full forms stay:
+\f[CR]._mark(x)\f[R], \f[CR]._mark_once_if(c, x)\f[R],
+\f[CR]._violation(x)\f[R], \f[CR]._unset()\f[R],
+\f[CR]._near(x, y, e)\f[R]; the bit functions, \f[CR]._bitand(a, b)\f[R]
+and the rest, bare by \f[CR]use(\(dqbits\(dq, __MAIN__)\f[R]; the levels
+\f[CR]._alert(x)\f[R], \f[CR]._err(x)\f[R], \f[CR]._notice(x)\f[R],
+\f[CR]._info(x)\f[R], \f[CR]._dbg(x)\f[R], \f[CR]._panic(x)\f[R],
+\f[CR]._abort(x)\f[R], bare by \f[CR]use(\(dqsyslog\(dq, __MAIN__)\f[R].
+The bare modules are loaded by themselves, so they stay small.
+.PP
 .TS
 tab(@);
 l l.
@@ -404,44 +407,9 @@ T}@T{
 \f[CR]._abs(x)\f[R]
 T}
 T{
-\f[CR]panic(x)\f[R]
-T}@T{
-\f[CR]._panic(x)\f[R]
-T}
-T{
-\f[CR]alert(x)\f[R]
-T}@T{
-\f[CR]._alert(x)\f[R]
-T}
-T{
-\f[CR]abort(x)\f[R]
-T}@T{
-\f[CR]._abort(x)\f[R]
-T}
-T{
-\f[CR]err(x)\f[R]
-T}@T{
-\f[CR]._err(x)\f[R]
-T}
-T{
 \f[CR]warn(x)\f[R]
 T}@T{
 \f[CR]._warn(x)\f[R]
-T}
-T{
-\f[CR]notice(x)\f[R]
-T}@T{
-\f[CR]._notice(x)\f[R]
-T}
-T{
-\f[CR]info(x)\f[R]
-T}@T{
-\f[CR]._info(x)\f[R]
-T}
-T{
-\f[CR]dbg(x)\f[R]
-T}@T{
-\f[CR]._dbg(x)\f[R]
 T}
 T{
 \f[CR]error(x)\f[R]
@@ -464,11 +432,6 @@ T}@T{
 \f[CR]._names(x)\f[R]
 T}
 T{
-\f[CR]violation(x)\f[R]
-T}@T{
-\f[CR]._violation(x)\f[R]
-T}
-T{
 \f[CR]now(x)\f[R]
 T}@T{
 \f[CR]._now(x)\f[R]
@@ -487,11 +450,6 @@ T{
 \f[CR]signal(x)\f[R]
 T}@T{
 \f[CR]._signal(x)\f[R]
-T}
-T{
-\f[CR]near(x)\f[R]
-T}@T{
-\f[CR]._near(x)\f[R]
 T}
 T{
 \f[CR]repeat(x)\f[R]
@@ -563,71 +521,6 @@ T}@T{
 \f[CR]._await(x)\f[R]
 T}
 T{
-\f[CR]binand(x)\f[R]
-T}@T{
-\f[CR]._binand(x)\f[R]
-T}
-T{
-\f[CR]binnot(x)\f[R]
-T}@T{
-\f[CR]._binnot(x)\f[R]
-T}
-T{
-\f[CR]binor(x)\f[R]
-T}@T{
-\f[CR]._binor(x)\f[R]
-T}
-T{
-\f[CR]binxor(x)\f[R]
-T}@T{
-\f[CR]._binxor(x)\f[R]
-T}
-T{
-\f[CR]bitand(x)\f[R]
-T}@T{
-\f[CR]._bitand(x)\f[R]
-T}
-T{
-\f[CR]bitclear(x)\f[R]
-T}@T{
-\f[CR]._bitclear(x)\f[R]
-T}
-T{
-\f[CR]bitflip(x)\f[R]
-T}@T{
-\f[CR]._bitflip(x)\f[R]
-T}
-T{
-\f[CR]bitneg(x)\f[R]
-T}@T{
-\f[CR]._bitneg(x)\f[R]
-T}
-T{
-\f[CR]bitnegimply(x)\f[R]
-T}@T{
-\f[CR]._bitnegimply(x)\f[R]
-T}
-T{
-\f[CR]bitor(x)\f[R]
-T}@T{
-\f[CR]._bitor(x)\f[R]
-T}
-T{
-\f[CR]bitset(x)\f[R]
-T}@T{
-\f[CR]._bitset(x)\f[R]
-T}
-T{
-\f[CR]bittest(x)\f[R]
-T}@T{
-\f[CR]._bittest(x)\f[R]
-T}
-T{
-\f[CR]bitxor(x)\f[R]
-T}@T{
-\f[CR]._bitxor(x)\f[R]
-T}
-T{
 \f[CR]call(f, L)\f[R]
 T}@T{
 \f[CR]L._call(f)\f[R]
@@ -651,21 +544,6 @@ T{
 \f[CR]convert(x)\f[R]
 T}@T{
 \f[CR]._convert(x)\f[R]
-T}
-T{
-\f[CR]currency(x)\f[R]
-T}@T{
-\f[CR]._currency(x)\f[R]
-T}
-T{
-\f[CR]currency_read(x)\f[R]
-T}@T{
-\f[CR]._currency_read(x)\f[R]
-T}
-T{
-\f[CR]currency_text(x)\f[R]
-T}@T{
-\f[CR]._currency_text(x)\f[R]
 T}
 T{
 \f[CR]dict(x)\f[R]
@@ -701,26 +579,6 @@ T{
 \f[CR]min(x)\f[R]
 T}@T{
 \f[CR]._min(x)\f[R]
-T}
-T{
-\f[CR]parapply(f, L)\f[R]
-T}@T{
-\f[CR]L._parapply(f)\f[R]
-T}
-T{
-\f[CR]parselect(p, L)\f[R]
-T}@T{
-\f[CR]L._parselect(p)\f[R]
-T}
-T{
-\f[CR]parsum(x)\f[R]
-T}@T{
-\f[CR]._parsum(x)\f[R]
-T}
-T{
-\f[CR]parvector(x)\f[R]
-T}@T{
-\f[CR]._parvector(x)\f[R]
 T}
 T{
 \f[CR]prod(x)\f[R]
@@ -888,30 +746,15 @@ T}@T{
 round.half_\&...)
 T}
 T{
-\f[CR]mark(x)\f[R]
-T}@T{
-\f[CR]._mark(x)\f[R] (the marks, field, unset, oo and the name spaces
-env, fs, process (queue 175, the user, 2026\-12\-02), the core\(aqs)
-T}
-T{
 \f[CR]mark_once(x)\f[R]
 T}@T{
-\f[CR]._mark_once(x)\f[R]
-T}
-T{
-\f[CR]mark_once_if(c, x)\f[R]
-T}@T{
-\f[CR]._mark_once_if(c, x)\f[R]
+\f[CR]._mark_once(x)\f[R] (mark_once, field, oo and the name spaces env,
+fs, process (queue 175, the user, 2026\-12\-02), the core\(aqs)
 T}
 T{
 \f[CR]field(r, k)\f[R]
 T}@T{
 \f[CR]._field(r, k)\f[R]
-T}
-T{
-\f[CR]unset(x)\f[R]
-T}@T{
-\f[CR]._unset(x)\f[R]
 T}
 T{
 \f[CR]oo\f[R]

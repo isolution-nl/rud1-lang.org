@@ -1183,9 +1183,8 @@ The gp side at large (0\-based lists, \f[CR]my(r)\f[R] without a value,
 compiler finds it.\f[R] No mark is needed:
 \f[CR]my(f()= len(today())); f()\f[R] gives \f[CR]10\f[R], and so does a
 module that \f[CR]use\f[R]s an impure one.
-What changes: a place that requires purity, a hook or the argument of
-\f[CR]parsum\f[R], refuses \f[CR]f\f[R] and names the chain; under
-\f[CR]policy.main.impure=1\f[R] the mark
+What changes: a place that requires purity, a hook, refuses \f[CR]f\f[R]
+and names the chain; under \f[CR]policy.main.impure=1\f[R] the mark
 \f[CR]my.impure(f()= len(today()))\f[R] is required.
 Perl and gp have no such notion.
 .IP "64." 4

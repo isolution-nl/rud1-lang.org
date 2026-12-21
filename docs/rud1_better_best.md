@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -386,7 +386,7 @@ list may be endless (`oo` as a bound).
 ```
 
 gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; `my(L= [mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.marks.fd=2`
+then kept; `my(L= [._mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.marks.fd=2`
 writes one mark line.
 
 ## 16. An operator is a function with a name
@@ -791,12 +791,10 @@ has macros. Reason: static analysis covers the code fully. Status: decided; `laz
 
 ## 39. Parallel without locks
 
-gp's names, `parapply`, `parsum`, `parfor`, take pure arguments only, and a reduction
-runs in a fixed tree order, so a sum of floats gives the same result on any number of threads.
+Pure functions over a fixed tree order, so a sum of floats gives the same result on any number of threads.
 Shared data is immutable and a `{mut}` buffer can't cross threads: no locks in user code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave the locks and the order
-to the coder. Status: built but `parfor`: `parapply`, `parselect`, `parsum` and `parvector`
-(`parsum([1, 2, 3])` is 6); `parfor`, `async` and `await` are not built.
+to the coder. Status: gp's names `parapply`, `parselect`, `parsum` and `parvector` were built and went again (2026-12-20), to keep the bare names few; `task(…)` and `t._await()` are built, `parfor` and `async` are not.
 
 ## 40. A module is a value
 

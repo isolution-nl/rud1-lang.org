@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.3.79b; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79c; released: 0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -1003,7 +1003,8 @@ knalbhdefgicjm</code></td></tr>
 <h2 id="many-ways-is-odd">Many ways to one result: is_odd</h2>
 <p>One question, many spellings: <code>v % 2</code>, the low bit, the bit a shift by 1 drops, a view of the bits, a power, recursion. A condition takes a <code>bool</code>, so each one compares; the result of <code>v % 2</code> is a number. <code>is_even</code> is any of them negated.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__);
+my
 ( odd(v)= if(!v, False, even(v - 1))
 , even(v)= if(!v, True, odd(v - 1))
 );
@@ -1035,7 +1036,8 @@ say([#[f | f &lt;- ways, f(v)] | v &lt;- V]);</code></td><td class="r"></td></tr
 <h2 id="bit-vector-sieve">A bit vector: the sieve</h2>
 <p>A whole number holds a bit vector: <code>bitset</code>, <code>bitclear</code>, <code>bitflip</code> give it with one bit changed, <code>bittest</code> reads one. It has no highest bit to keep, as a sentinel, so the last bit clears like any other.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__);
+my
 ( sieve(N)=
   { my.mut(V= (1 &lt;&lt; (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */
     V= bitclear(bitclear(V, 0), 1);

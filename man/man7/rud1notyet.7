@@ -644,7 +644,7 @@ Built: \f[CR]stdin._line()\f[R] on standard input, \f[CR]say\f[R] and
 \f[CR]print\f[R] on standard output, \f[CR]exit(n)\f[R] and
 \f[CR]exit(n, msg)\f[R] (the message goes to standard error);
 \f[CR]unpack(t)\f[R] on standard input (spec \(sc5d);
-\f[CR]mark(v)\f[R], a line (node, process id, value) on the file
+\f[CR]._mark(v)\f[R], a line (node, process id, value) on the file
 descriptor that \f[CR]rud1 \-p.marks.fd=N\f[R] names, none without it.
 \f[CR]printf \(aqAB\(aq | rud1 \-e \(aqunpack(t{C x*})\(aq\f[R] gives
 \f[CR][65,b\(dqB\(dq]\f[R].
@@ -986,17 +986,12 @@ a template:
 [rud1] unpack(t{(*policy.punctuation.bare: 2) %[.]}, b\(dq.\(dq)  \(rs\(rs> [b\(dq.\(dq]
 .EE
 .SH Concurrency (spec \(sc9a)
-Built (spec \(sc9a, A19): \f[CR]parapply\f[R], \f[CR]parselect\f[R],
-\f[CR]parsum\f[R] and \f[CR]parvector\f[R], gp\(aqs names, over the core
-form \f[CR]__CORE__.par(L)\f[R], which forces each element of
-\f[CR]L\f[R] in a task of its own; an element must be pure;
-\f[CR]task(\&...)\f[R], \f[CR]t._run()\f[R] and \f[CR]t._await()\f[R]
-are built.
+Built: \f[CR]task(\&...)\f[R], \f[CR]t._run()\f[R] and
+\f[CR]t._await()\f[R].
+Gone (2026\-12\-20): \f[CR]parapply\f[R], \f[CR]parselect\f[R],
+\f[CR]parsum\f[R] and \f[CR]parvector\f[R], gp\(aqs names, built in A19,
+to keep the bare names few.
 Not built: \f[CR]parfor\f[R], the state \f[CR]pending\f[R].
-.IP
-.EX
-[rud1] [parapply(x \-> x + 1, [1, 2]), parselect(x \-> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \(rs\(rs> [[2,3], [2,3],6]
-.EE
 .PP
 .TS
 tab(@);

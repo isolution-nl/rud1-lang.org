@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -25,11 +25,11 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bare_003**: [`bare_003`](#bare_003)
 - **bare_004**: [`bare_004`](#bare_004)
 - **bare_005**: [`bare_005`](#bare_005)
-- **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bits`](#bits), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
 - **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
-- **data**: [`convert`](#convert), [`currency`](#currency), [`currency_read`](#currency_read), [`currency_text`](#currency_text), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
+- **data**: [`convert`](#convert), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
@@ -39,10 +39,11 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
-- **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
+- **parallel**: [`await`](#await)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **sql**: [`sql`](#sql), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
+- **syslog**: [`syslog`](#syslog)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
@@ -765,9 +766,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - not(a) → a.\_not() -- or `!a`
 - xor(a, b) → a.\_xor(b)
 - guard(x, h) → x.\_guard(h)
-- is\_defined(x) → x.\_is\_defined() -- the tests of a state, lazy as guard (the user, 2026-11-28)
-- is\_assigned(x) → x.\_is\_assigned() -- x a variable
-- is\_missing(p) → p.\_is\_missing() -- p a parameter with a default
+- is\_defined(x) → x.\_is\_defined() -- the tests of a state, lazy as guard (the user, 2026-11-28); is\_assigned and is\_missing are not bare (ARN, 2026-12-20): .\_is\_assigned(x), x a variable, and .\_is\_missing(p), p a parameter with a default, also written x.\_is\_assigned(), p.\_is\_missing()
 - defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the user, 2026-12-02), the core's
 - leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
 - next(n) → .\_next(n) -- the n-th loop out goes to its next round
@@ -785,25 +784,18 @@ The core keeps no bare name: this module gives the bare spellings of the eager b
 
 Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY), and a program may still bind one of the names itself: `my(abs(x)= if(x < 0, -x, x))`. `repeat(s, n)` is the eager repetition `s ~* n`, no keyword.
 
+Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(c, x)`, `._violation(x)`, `._unset()`, `._near(x, y, e)`; the bit functions, `._bitand(a, b)` and the rest, bare by `use("bits", __MAIN__)`; the levels `._alert(x)`, `._err(x)`, `._notice(x)`, `._info(x)`, `._dbg(x)`, `._panic(x)`, `._abort(x)`, bare by `use("syslog", __MAIN__)`. The bare modules are loaded by themselves, so they stay small.
+
 - abs(x) → .\_abs(x)
-- panic(x) → .\_panic(x)
-- alert(x) → .\_alert(x)
-- abort(x) → .\_abort(x)
-- err(x) → .\_err(x)
 - warn(x) → .\_warn(x)
-- notice(x) → .\_notice(x)
-- info(x) → .\_info(x)
-- dbg(x) → .\_dbg(x)
 - error(x) → .\_error(x)
 - errorf(x) → .\_errorf(x)
 - len(x) → .\_len(x)
 - names(x) → .\_names(x)
-- violation(x) → .\_violation(x)
 - now(x) → .\_now(x)
 - pack(x) → .\_pack(x)
 - open(x) → .\_open(x)
 - signal(x) → .\_signal(x)
-- near(x) → .\_near(x)
 - repeat(x) → .\_repeat(x)
 - sqrt(x) → .\_sqrt(x)
 - exp(x) → .\_exp(x)
@@ -817,27 +809,11 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(steps: n).\_await() n rounds of the tasks (pure)
 - apply(f, L) → L.\_apply(f) -- the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
 - await(x) → .\_await(x)
-- binand(x) → .\_binand(x)
-- binnot(x) → .\_binnot(x)
-- binor(x) → .\_binor(x)
-- binxor(x) → .\_binxor(x)
-- bitand(x) → .\_bitand(x)
-- bitclear(x) → .\_bitclear(x)
-- bitflip(x) → .\_bitflip(x)
-- bitneg(x) → .\_bitneg(x)
-- bitnegimply(x) → .\_bitnegimply(x)
-- bitor(x) → .\_bitor(x)
-- bitset(x) → .\_bitset(x)
-- bittest(x) → .\_bittest(x)
-- bitxor(x) → .\_bitxor(x)
 - call(f, L) → L.\_call(f)
 - ceil(x) → .\_ceil(x)
 - cmp(x) → .\_cmp(x)
 - col(x) → .\_col(x)
 - convert(x) → .\_convert(x)
-- currency(x) → .\_currency(x)
-- currency\_read(x) → .\_currency\_read(x)
-- currency\_text(x) → .\_currency\_text(x)
 - dict(x) → .\_dict(x)
 - dot(x) → .\_dot(x)
 - exit\_status(x) → .\_exit\_status(x)
@@ -845,10 +821,6 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - fold(f, a, L) → L.\_fold(f, a)
 - max(x) → .\_max(x)
 - min(x) → .\_min(x)
-- parapply(f, L) → L.\_parapply(f)
-- parselect(p, L) → L.\_parselect(p)
-- parsum(x) → .\_parsum(x)
-- parvector(x) → .\_parvector(x)
 - prod(x) → .\_prod(x)
 - round(x) → .\_round(x)
 - scan(f, a, L) → L.\_scan(f, a)
@@ -881,11 +853,8 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 - NFKD(s) → .\_NFKD(s)
 - NF1C(s) → .\_NF1C(s)
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
-- mark(x) → .\_mark(x) -- the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's
-- mark\_once(x) → .\_mark\_once(x)
-- mark\_once\_if(c, x) → .\_mark\_once\_if(c, x)
+- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's
 - field(r, k) → .\_field(r, k)
-- unset(x) → .\_unset(x)
 - oo → .\_oo
 - Pi → .\_Pi -- as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's
 - Euler → .\_Euler
@@ -934,7 +903,7 @@ the aspect of bytes as ASN.1's BER compressed integers (Perl's w), the high grou
 the bits of a and b both set; a negative number as in two's complement
 
 ```
-? binand(12, 10)
+? ._binand(12, 10)
 > 8
 ```
 
@@ -944,7 +913,7 @@ the bits of a and b both set; a negative number as in two's complement
 every bit flipped, two's complement
 
 ```
-? binnot(5)
+? ._binnot(5)
 > -6
 ```
 
@@ -966,7 +935,7 @@ the binomial coefficient of whole numbers n and k, n negative too, 0 for k below
 the bits of a or b set
 
 ```
-? binor(12, 10)
+? ._binor(12, 10)
 > 14
 ```
 
@@ -976,7 +945,7 @@ the bits of a or b set
 the bits set in one of a and b
 
 ```
-? binxor(12, 10)
+? ._binxor(12, 10)
 > 6
 ```
 
@@ -986,7 +955,7 @@ the bits set in one of a and b
 the same as [`binand`](#binand) (gp's name)
 
 ```
-? bitand(12, 10)
+? ._bitand(12, 10)
 > 8
 ```
 
@@ -998,7 +967,7 @@ Calls: [`binand`](#binand)
 x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 
 ```
-? bitclear(15, 1)
+? ._bitclear(15, 1)
 > 13
 ```
 
@@ -1010,7 +979,7 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign
 x with bit n the other way
 
 ```
-? bitflip(8, 0)
+? ._bitflip(8, 0)
 > 9
 ```
 
@@ -1022,7 +991,7 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
 every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 
 ```
-? bitneg(5, 4)
+? ._bitneg(5, 4)
 > 10
 ```
 
@@ -1034,7 +1003,7 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot)
 the bits of x not in y
 
 ```
-? bitnegimply(12, 10)
+? ._bitnegimply(12, 10)
 > 4
 ```
 
@@ -1046,11 +1015,23 @@ Calls: [`binand`](#binand), [`binnot`](#binnot)
 the same as [`binor`](#binor) (gp's name)
 
 ```
-? bitor(12, 10)
+? ._bitor(12, 10)
 > 14
 ```
 
 Calls: [`binor`](#binor)
+
+<a id="bits"></a>
+### `bits` (bits)
+
+the bit functions as bare names (ARN, the user, 2026-12-20: "yes")
+
+use("bits", \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and bitxor to the program, each another name of the language's .\_bitand(a, b), …; a list lands a part: use("bits", \_\_MAIN\_\_, \["bitand", "bitor"\]). After a plain use("bits"), bits.bitand(a, b) is .\_bitand(a, b). Without either, a.\_bitand(b) and .\_bitand(a, b) work. Why a module: the bare modules stay small, and few programs work on bits.
+
+```
+? use("bits", __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
+> [2,7,5]
+```
 
 <a id="bitset"></a>
 ### `bitset(x, n)` (bits)
@@ -1058,7 +1039,7 @@ Calls: [`binor`](#binor)
 x with bit n on
 
 ```
-? bitset(8, 1)
+? ._bitset(8, 1)
 > 10
 ```
 
@@ -1070,7 +1051,7 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign
 whether bit n of x is on
 
 ```
-? [bittest(5, 0), bittest(5, 1)]
+? [._bittest(5, 0), ._bittest(5, 1)]
 > [True,False]
 ```
 
@@ -1082,7 +1063,7 @@ Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign
 the same as [`binxor`](#binxor) (gp's name)
 
 ```
-? bitxor(12, 10)
+? ._bitxor(12, 10)
 > 6
 ```
 
@@ -1288,35 +1269,6 @@ the rows of the CSV or TSV text s, as rows gives them, its first the header: ref
 ```
 
 Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
-
-<a id="currency"></a>
-### `currency(amount, decimals)` (data)
-
-the decimals as data (A07)
-
-<a id="currency_read"></a>
-### `currency_read(s, decimals)` (data)
-
-the [`currency`](#currency) value of the text s, with that many decimals
-
-```
-? currency_read("12.50", 2)
-> [amount:1250,decimals:2]
-```
-
-Calls: [`currency`](#currency), [`decimal`](#decimal)
-
-<a id="currency_text"></a>
-### `currency_text(c)` (data)
-
-the text of a [`currency`](#currency) value: its amount with its decimals
-
-```
-? my(c= currency_read("12.50", 2)); currency_text(c)
-> "12.50"
-```
-
-Calls: [`decimal`](#decimal)
 
 <a id="dbg"></a>
 ### `dbg(@v)` (program)
@@ -2171,52 +2123,6 @@ the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{
 
 writes the line of the level panic to standard error (time, level, place, text), then ends the run, status 70, the defers running
 
-<a id="parapply"></a>
-### `parapply(f, L)` (parallel)
-
-f of each element of L, forced in parallel (gp's parapply; A19)
-
-```
-? my(L= [1, 2]); parapply((x) -> x + 1, L)
-> [2,3]
-```
-
-Calls: [`apply`](#apply)
-
-<a id="parselect"></a>
-### `parselect(f, L)` (parallel)
-
-the elements x of L with f(x), f in parallel
-
-```
-? my(L= [1, 2, 3]); parselect((x) -> x > 1, L)
-> [2,3]
-```
-
-Calls: [`__CORE__.walked`](#__CORE__.walked)
-
-<a id="parsum"></a>
-### `parsum(L, @f[...1])` (parallel)
-
-the sum, the terms forced in parallel
-
-```
-? my(L= [1, 2, 3]); parsum(L)
-> 6
-```
-
-Calls: [`apply`](#apply), [`if`](#if), [`sum`](#sum)
-
-<a id="parvector"></a>
-### `parvector(uint n, f)` (parallel)
-
-\[f(1), .., f(n)\], forced in parallel; n a count, never below 0 (Audit 04 q14)
-
-```
-? parvector(3, (i) -> i^2)
-> [1,4,9]
-```
-
 <a id="pipe"></a>
 ### `pipe()` (tasks)
 
@@ -2905,6 +2811,13 @@ v with the blocks at the ranges r1 and r2 traded (spec §5)
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if)
+
+<a id="syslog"></a>
+### `syslog` (syslog)
+
+the levels of the system log as bare names (ARN, the user, 2026-12-20: "ok")
+
+use("syslog", \_\_MAIN\_\_) gives alert(x), err(x), notice(x), info(x), dbg(x), panic(x) and abort(x) to the program, each another name of the language's .\_alert(x), .\_err(x), …: a line of its level on standard error, with the time and the place of the call; panic and abort then end the program. A list lands a part: use("syslog", \_\_MAIN\_\_, \["info", "err"\]). After a plain use("syslog"), syslog.info(x) is .\_info(x). warn, error and errorf stay bare without it. Why a module: the bare modules stay small, and a program that logs says so at its top.
 
 <a id="t"></a>
 ### `t(M)` (lists)
@@ -3729,8 +3642,6 @@ Calls: [`if`](#if)
 
 mark\_once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
 
-Calls: [`mark`](#mark)
-
 <a id="__CORE__.merged"></a>
 ### `__CORE__.merged(a, b, le)` (__CORE__)
 
@@ -4393,7 +4304,7 @@ Calls: [`__CORE__.task_hook`](#__CORE__.task_hook), [`if`](#if), [`is_defined`](
 
 a descriptor of a task's fd: list as a value (A72.6, decision 710): null for nothing (k 0), else the handle of the host's number k - 1
 
-Calls: [`__CORE__.handle`](#__CORE__.handle), [`if`](#if), [`unset`](#unset)
+Calls: [`__CORE__.handle`](#__CORE__.handle), [`if`](#if)
 
 <a id="__CORE__.task_fds"></a>
 ### `__CORE__.task_fds(L)` (__CORE__)
@@ -4595,7 +4506,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`]
 <a id="__CORE__.walked"></a>
 ### `__CORE__.walked(name, L)` (__CORE__)
 
-L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select, parapply, parselect and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
+L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
 Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 

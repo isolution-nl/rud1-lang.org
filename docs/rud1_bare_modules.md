@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -71,9 +71,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `not(a)` | `a._not()` (or `!a`) |
 | `xor(a, b)` | `a._xor(b)` |
 | `guard(x, h)` | `x._guard(h)` |
-| `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the user, 2026-11-28)) |
-| `is_assigned(x)` | `x._is_assigned()` (x a variable) |
-| `is_missing(p)` | `p._is_missing()` (p a parameter with a default) |
+| `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the user, 2026-11-28); is_assigned and is_missing are not bare (ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a parameter with a default, also written x._is_assigned(), p._is_missing()) |
 | `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
 | `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
 | `next(n)` | `._next(n)` (the n-th loop out goes to its next round) |
@@ -88,27 +86,20 @@ The core keeps no bare name: this module gives the bare spellings of the eager b
 
 Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY), and a program may still bind one of the names itself: `my(abs(x)= if(x < 0, -x, x))`. `repeat(s, n)` is the eager repetition `s ~* n`, no keyword.
 
+Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(c, x)`, `._violation(x)`, `._unset()`, `._near(x, y, e)`; the bit functions, `._bitand(a, b)` and the rest, bare by `use("bits", __MAIN__)`; the levels `._alert(x)`, `._err(x)`, `._notice(x)`, `._info(x)`, `._dbg(x)`, `._panic(x)`, `._abort(x)`, bare by `use("syslog", __MAIN__)`. The bare modules are loaded by themselves, so they stay small.
+
 | With `bare_003` | Without |
 |---|---|
 | `abs(x)` | `._abs(x)` |
-| `panic(x)` | `._panic(x)` |
-| `alert(x)` | `._alert(x)` |
-| `abort(x)` | `._abort(x)` |
-| `err(x)` | `._err(x)` |
 | `warn(x)` | `._warn(x)` |
-| `notice(x)` | `._notice(x)` |
-| `info(x)` | `._info(x)` |
-| `dbg(x)` | `._dbg(x)` |
 | `error(x)` | `._error(x)` |
 | `errorf(x)` | `._errorf(x)` |
 | `len(x)` | `._len(x)` |
 | `names(x)` | `._names(x)` |
-| `violation(x)` | `._violation(x)` |
 | `now(x)` | `._now(x)` |
 | `pack(x)` | `._pack(x)` |
 | `open(x)` | `._open(x)` |
 | `signal(x)` | `._signal(x)` |
-| `near(x)` | `._near(x)` |
 | `repeat(x)` | `._repeat(x)` |
 | `sqrt(x)` | `._sqrt(x)` |
 | `exp(x)` | `._exp(x)` |
@@ -122,27 +113,11 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `timer(s)` | `._timer(s)` (a wait, a task that is awaited (AQJ, batch 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds of the tasks (pure)) |
 | `apply(f, L)` | `L._apply(f)` (the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
-| `binand(x)` | `._binand(x)` |
-| `binnot(x)` | `._binnot(x)` |
-| `binor(x)` | `._binor(x)` |
-| `binxor(x)` | `._binxor(x)` |
-| `bitand(x)` | `._bitand(x)` |
-| `bitclear(x)` | `._bitclear(x)` |
-| `bitflip(x)` | `._bitflip(x)` |
-| `bitneg(x)` | `._bitneg(x)` |
-| `bitnegimply(x)` | `._bitnegimply(x)` |
-| `bitor(x)` | `._bitor(x)` |
-| `bitset(x)` | `._bitset(x)` |
-| `bittest(x)` | `._bittest(x)` |
-| `bitxor(x)` | `._bitxor(x)` |
 | `call(f, L)` | `L._call(f)` |
 | `ceil(x)` | `._ceil(x)` |
 | `cmp(x)` | `._cmp(x)` |
 | `col(x)` | `._col(x)` |
 | `convert(x)` | `._convert(x)` |
-| `currency(x)` | `._currency(x)` |
-| `currency_read(x)` | `._currency_read(x)` |
-| `currency_text(x)` | `._currency_text(x)` |
 | `dict(x)` | `._dict(x)` |
 | `dot(x)` | `._dot(x)` |
 | `exit_status(x)` | `._exit_status(x)` |
@@ -150,10 +125,6 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `fold(f, a, L)` | `L._fold(f, a)` |
 | `max(x)` | `._max(x)` |
 | `min(x)` | `._min(x)` |
-| `parapply(f, L)` | `L._parapply(f)` |
-| `parselect(p, L)` | `L._parselect(p)` |
-| `parsum(x)` | `._parsum(x)` |
-| `parvector(x)` | `._parvector(x)` |
 | `prod(x)` | `._prod(x)` |
 | `round(x)` | `._round(x)` |
 | `scan(f, a, L)` | `L._scan(f, a)` |
@@ -186,11 +157,8 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 | `NFKD(s)` | `._NFKD(s)` |
 | `NF1C(s)` | `._NF1C(s)` |
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
-| `mark(x)` | `._mark(x)` (the marks, field, unset, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
-| `mark_once(x)` | `._mark_once(x)` |
-| `mark_once_if(c, x)` | `._mark_once_if(c, x)` |
+| `mark_once(x)` | `._mark_once(x)` (mark_once, field, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
 | `field(r, k)` | `._field(r, k)` |
-| `unset(x)` | `._unset(x)` |
 | `oo` | `._oo` |
 | `Pi` | `._Pi` (as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's) |
 | `Euler` | `._Euler` |

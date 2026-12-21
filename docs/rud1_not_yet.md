@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -140,7 +140,7 @@ digits(91)  \\> [1,0,1,1,0,1,1]
 
 Built: `stdin._line()` on standard input, `say` and `print` on standard output, `exit(n)` and
 `exit(n, msg)` (the message goes to standard error); `unpack(t)` on standard input (spec §5d);
-`mark(v)`, a line (node, process id, value) on the file descriptor that `rud1 -p.marks.fd=N`
+`._mark(v)`, a line (node, process id, value) on the file descriptor that `rud1 -p.marks.fd=N`
 names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B"]`.
 
 | Form | Status | Today | Meanwhile |
@@ -240,13 +240,7 @@ header of a template:
 
 ## Concurrency (spec §9a)
 
-Built (spec §9a, A19): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, over
-the core form `__CORE__.par(L)`, which forces each element of `L` in a task of its own; an element must
-be pure; `task(…)`, `t._run()` and `t._await()` are built. Not built: `parfor`, the state `pending`.
-
-```text
-[rud1] [parapply(x -> x + 1, [1, 2]), parselect(x -> x > 1, [1, 2, 3]), parsum([1, 2, 3])]  \\> [[2,3], [2,3],6]
-```
+Built: `task(…)`, `t._run()` and `t._await()`. Gone (2026-12-20): `parapply`, `parselect`, `parsum` and `parvector`, gp's names, built in A19, to keep the bare names few. Not built: `parfor`, the state `pending`.
 
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|

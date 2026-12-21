@@ -1251,6 +1251,7 @@ A condition takes a \f[CR]bool\f[R], so each one compares; the result of
 .IP
 .EX
 [rud1]
+use(\(dqbits\(dq, __MAIN__);
 my
 ( odd(v)= if(!v, False, even(v \- 1))
 , even(v)= if(!v, True, odd(v \- 1))
@@ -1294,6 +1295,7 @@ like any other.
 .IP
 .EX
 [rud1]
+use(\(dqbits\(dq, __MAIN__);
 my
 ( sieve(N)=
   { my.mut(V= (1 << (N + 1)) \- 1);   /* bit j for the number j, in 0 .. N */

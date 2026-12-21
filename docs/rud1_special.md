@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -418,8 +418,8 @@ manual's.
 
 63. **A function that reads the clock or the input is impure, and the compiler finds it.** No
     mark is needed: `my(f()= len(today())); f()` gives `10`, and so does a module that
-    `use`s an impure one. What changes: a place that requires purity, a hook or the argument of
-    `parsum`, refuses `f` and names the chain; under `policy.main.impure=1` the mark
+    `use`s an impure one. What changes: a place that requires purity, a hook,
+    refuses `f` and names the chain; under `policy.main.impure=1` the mark
     `my.impure(f()= len(today()))` is required. Perl and gp have no such notion.
 64. **`say` alone does not make a function impure.** `say` is pure while nothing depends on
     whether its write worked, so `my(f(n)= (say(n); n^2)); f(3)` needs no mark (it writes

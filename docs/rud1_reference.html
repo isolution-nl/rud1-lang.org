@@ -190,7 +190,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.3.79b; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79c; released: 0.2.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -261,6 +261,7 @@ href="#bitflip"><code>bitflip</code></a>, <a
 href="#bitneg"><code>bitneg</code></a>, <a
 href="#bitnegimply"><code>bitnegimply</code></a>, <a
 href="#bitor"><code>bitor</code></a>, <a
+href="#bits"><code>bits</code></a>, <a
 href="#bitset"><code>bitset</code></a>, <a
 href="#bittest"><code>bittest</code></a>, <a
 href="#bitxor"><code>bitxor</code></a>, <a
@@ -299,10 +300,7 @@ href="#csv.records"><code>csv.records</code></a>, <a
 href="#csv.rows"><code>csv.rows</code></a>, <a
 href="#csv.table"><code>csv.table</code></a></li>
 <li><strong>data</strong>: <a href="#convert"><code>convert</code></a>,
-<a href="#currency"><code>currency</code></a>, <a
-href="#currency_read"><code>currency_read</code></a>, <a
-href="#currency_text"><code>currency_text</code></a>, <a
-href="#pack"><code>pack</code></a>, <a
+<a href="#pack"><code>pack</code></a>, <a
 href="#template"><code>template</code></a>, <a
 href="#unpack"><code>unpack</code></a></li>
 <li><strong>format</strong>: <a href="#format"><code>format</code></a>,
@@ -497,11 +495,8 @@ href="#op-7e"><code>~</code></a>, <a
 href="#op-7e-2a"><code>~*</code></a>, <a
 href="#op-7e-2a-3d"><code>~*=</code></a>, <a
 href="#op-7e-3d"><code>~=</code></a></li>
-<li><strong>parallel</strong>: <a href="#await"><code>await</code></a>,
-<a href="#parapply"><code>parapply</code></a>, <a
-href="#parselect"><code>parselect</code></a>, <a
-href="#parsum"><code>parsum</code></a>, <a
-href="#parvector"><code>parvector</code></a></li>
+<li><strong>parallel</strong>: <a
+href="#await"><code>await</code></a></li>
 <li><strong>program</strong>: <a
 href="#.defaults"><code>.defaults</code></a>, <a
 href="#.env"><code>.env</code></a>, <a
@@ -548,6 +543,8 @@ href="#is_defined"><code>is_defined</code></a>, <a
 href="#is_missing"><code>is_missing</code></a>, <a
 href="#null"><code>null</code></a>, <a
 href="#unset"><code>unset</code></a></li>
+<li><strong>syslog</strong>: <a
+href="#syslog"><code>syslog</code></a></li>
 <li><strong>tasks</strong>: <a href="#.alarm"><code>.alarm</code></a>,
 <a href="#.alive"><code>.alive</code></a>, <a
 href="#.await"><code>.await</code></a>, <a
@@ -1379,9 +1376,10 @@ fold</li>
 <li>xor(a, b) → a._xor(b)</li>
 <li>guard(x, h) → x._guard(h)</li>
 <li>is_defined(x) → x._is_defined() -- the tests of a state, lazy as
-guard (the user, 2026-11-28)</li>
-<li>is_assigned(x) → x._is_assigned() -- x a variable</li>
-<li>is_missing(p) → p._is_missing() -- p a parameter with a default</li>
+guard (the user, 2026-11-28); is_assigned and is_missing are not bare
+(ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p),
+p a parameter with a default, also written x._is_assigned(),
+p._is_missing()</li>
 <li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
 the user, 2026-12-02), the core's</li>
 <li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
@@ -1411,26 +1409,27 @@ arguments are evaluated before the call, as the core's are.</p>
 bind one of the names itself:
 <code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
 is the eager repetition <code>s ~* n</code>, no keyword.</p>
+<p>Not bare (ARN, 2026-12-20), their full forms stay:
+<code>._mark(x)</code>, <code>._mark_once_if(c, x)</code>,
+<code>._violation(x)</code>, <code>._unset()</code>,
+<code>._near(x, y, e)</code>; the bit functions,
+<code>._bitand(a, b)</code> and the rest, bare by
+<code>use("bits", __MAIN__)</code>; the levels <code>._alert(x)</code>,
+<code>._err(x)</code>, <code>._notice(x)</code>, <code>._info(x)</code>,
+<code>._dbg(x)</code>, <code>._panic(x)</code>, <code>._abort(x)</code>,
+bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
+loaded by themselves, so they stay small.</p>
 <ul>
 <li>abs(x) → ._abs(x)</li>
-<li>panic(x) → ._panic(x)</li>
-<li>alert(x) → ._alert(x)</li>
-<li>abort(x) → ._abort(x)</li>
-<li>err(x) → ._err(x)</li>
 <li>warn(x) → ._warn(x)</li>
-<li>notice(x) → ._notice(x)</li>
-<li>info(x) → ._info(x)</li>
-<li>dbg(x) → ._dbg(x)</li>
 <li>error(x) → ._error(x)</li>
 <li>errorf(x) → ._errorf(x)</li>
 <li>len(x) → ._len(x)</li>
 <li>names(x) → ._names(x)</li>
-<li>violation(x) → ._violation(x)</li>
 <li>now(x) → ._now(x)</li>
 <li>pack(x) → ._pack(x)</li>
 <li>open(x) → ._open(x)</li>
 <li>signal(x) → ._signal(x)</li>
-<li>near(x) → ._near(x)</li>
 <li>repeat(x) → ._repeat(x)</li>
 <li>sqrt(x) → ._sqrt(x)</li>
 <li>exp(x) → ._exp(x)</li>
@@ -1448,27 +1447,11 @@ of the tasks (pure)</li>
 2026-11-28: "The dot-underscore-names should be their base form.");
 <code>._apply(f, L)</code> keeps gp's order</li>
 <li>await(x) → ._await(x)</li>
-<li>binand(x) → ._binand(x)</li>
-<li>binnot(x) → ._binnot(x)</li>
-<li>binor(x) → ._binor(x)</li>
-<li>binxor(x) → ._binxor(x)</li>
-<li>bitand(x) → ._bitand(x)</li>
-<li>bitclear(x) → ._bitclear(x)</li>
-<li>bitflip(x) → ._bitflip(x)</li>
-<li>bitneg(x) → ._bitneg(x)</li>
-<li>bitnegimply(x) → ._bitnegimply(x)</li>
-<li>bitor(x) → ._bitor(x)</li>
-<li>bitset(x) → ._bitset(x)</li>
-<li>bittest(x) → ._bittest(x)</li>
-<li>bitxor(x) → ._bitxor(x)</li>
 <li>call(f, L) → L._call(f)</li>
 <li>ceil(x) → ._ceil(x)</li>
 <li>cmp(x) → ._cmp(x)</li>
 <li>col(x) → ._col(x)</li>
 <li>convert(x) → ._convert(x)</li>
-<li>currency(x) → ._currency(x)</li>
-<li>currency_read(x) → ._currency_read(x)</li>
-<li>currency_text(x) → ._currency_text(x)</li>
 <li>dict(x) → ._dict(x)</li>
 <li>dot(x) → ._dot(x)</li>
 <li>exit_status(x) → ._exit_status(x)</li>
@@ -1476,10 +1459,6 @@ of the tasks (pure)</li>
 <li>fold(f, a, L) → L._fold(f, a)</li>
 <li>max(x) → ._max(x)</li>
 <li>min(x) → ._min(x)</li>
-<li>parapply(f, L) → L._parapply(f)</li>
-<li>parselect(p, L) → L._parselect(p)</li>
-<li>parsum(x) → ._parsum(x)</li>
-<li>parvector(x) → ._parvector(x)</li>
 <li>prod(x) → ._prod(x)</li>
 <li>round(x) → ._round(x)</li>
 <li>scan(f, a, L) → L._scan(f, a)</li>
@@ -1518,13 +1497,10 @@ NFKC, NFKD, NF1C</li>
 <li>NF1C(s) → ._NF1C(s)</li>
 <li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
 space, as the other round.half_…</li>
-<li>mark(x) → ._mark(x) -- the marks, field, unset, oo and the name
+<li>mark_once(x) → ._mark_once(x) -- mark_once, field, oo and the name
 spaces env, fs, process (queue 175, the user, 2026-12-02), the
 core's</li>
-<li>mark_once(x) → ._mark_once(x)</li>
-<li>mark_once_if(c, x) → ._mark_once_if(c, x)</li>
 <li>field(r, k) → ._field(r, k)</li>
-<li>unset(x) → ._unset(x)</li>
 <li>oo → ._oo</li>
 <li>Pi → ._Pi -- as oo, the constants Pi and Euler (no name binds them)
 and the state null, written ∅ too (decision 710), the core's</li>
@@ -1594,13 +1570,13 @@ the high group first</p>
 <p>the bits of a and b both set; a negative number as in two's
 complement</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
 <p><a id="binnot"></a></p>
 <h3 id="binnota-bits"><code>binnot(a)</code> (bits)</h3>
 <p>every bit flipped, two's complement</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
 </table></div>
 <p><a id="binomial"></a></p>
 <h3 id="binomialn-k-numbers"><code>binomial(n, k)</code> (numbers)</h3>
@@ -1614,19 +1590,19 @@ for k below 0 (gp's binomial; AHO)</p>
 <h3 id="binora-b-bits"><code>binor(a, b)</code> (bits)</h3>
 <p>the bits of a or b set</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <p><a id="binxor"></a></p>
 <h3 id="binxora-b-bits"><code>binxor(a, b)</code> (bits)</h3>
 <p>the bits set in one of a and b</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
 <p><a id="bitand"></a></p>
 <h3 id="bitanda-b-bits"><code>bitand(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binand"><code>binand</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binand"><code>binand</code></a></p>
 <p><a id="bitclear"></a></p>
@@ -1634,7 +1610,7 @@ for k below 0 (gp's binomial; AHO)</p>
 <p>x with bit n off; <a href="#binxor"><code>binxor</code></a>, for no
 number of all but one bit (A03)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitclear(15, 1)</code></td><td class="r"><code>13</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitclear(15, 1)</code></td><td class="r"><code>13</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
@@ -1643,7 +1619,7 @@ href="#if"><code>if</code></a></p>
 <h3 id="bitflipx-n-bits"><code>bitflip(x, n)</code> (bits)</h3>
 <p>x with bit n the other way</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitflip(8, 0)</code></td><td class="r"><code>9</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitflip(8, 0)</code></td><td class="r"><code>9</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binxor"><code>binxor</code></a></p>
@@ -1652,7 +1628,7 @@ href="#binxor"><code>binxor</code></a></p>
 <p>every bit flipped; of n[0] &gt;= 0 only the low n[0] bits are kept
 (gp)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitneg(5, 4)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitneg(5, 4)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binand"><code>binand</code></a>, <a
@@ -1662,7 +1638,7 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <h3 id="bitnegimplyx-y-bits"><code>bitnegimply(x, y)</code> (bits)</h3>
 <p>the bits of x not in y</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitnegimply(12, 10)</code></td><td class="r"><code>4</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitnegimply(12, 10)</code></td><td class="r"><code>4</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
@@ -1670,14 +1646,28 @@ href="#binnot"><code>binnot</code></a></p>
 <h3 id="bitora-b-bits"><code>bitor(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binor"><code>binor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binor"><code>binor</code></a></p>
+<p><a id="bits"></a></p>
+<h3 id="bits-bits"><code>bits</code> (bits)</h3>
+<p>the bit functions as bare names (ARN, the user, 2026-12-20:
+"yes")</p>
+<p>use("bits", __MAIN__) gives binand, binnot, binor, binxor, bitand,
+bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
+bitxor to the program, each another name of the language's ._bitand(a,
+b), …; a list lands a part: use("bits", __MAIN__, ["bitand", "bitor"]).
+After a plain use("bits"), bits.bitand(a, b) is ._bitand(a, b). Without
+either, a._bitand(b) and ._bitand(a, b) work. Why a module: the bare
+modules stay small, and few programs work on bits.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]</code></td><td class="r"><code>[2,7,5]</code></td></tr>
+</table></div>
 <p><a id="bitset"></a></p>
 <h3 id="bitsetx-n-bits"><code>bitset(x, n)</code> (bits)</h3>
 <p>x with bit n on</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
@@ -1686,7 +1676,7 @@ href="#if"><code>if</code></a></p>
 <h3 id="bittestx-n-bits"><code>bittest(x, n)</code> (bits)</h3>
 <p>whether bit n of x is on</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[bittest(5, 0), bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[._bittest(5, 0), ._bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
@@ -1695,7 +1685,7 @@ href="#if"><code>if</code></a></p>
 <h3 id="bitxora-b-bits"><code>bitxor(a, b)</code> (bits)</h3>
 <p>the same as <a href="#binxor"><code>binxor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>bitxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binxor"><code>binxor</code></a></p>
 <p><a id="bool"></a></p>
@@ -1918,30 +1908,6 @@ href="#for"><code>for</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#str"><code>str</code></a></p>
-<p><a id="currency"></a></p>
-<h3
-id="currencyamount-decimals-data"><code>currency(amount, decimals)</code>
-(data)</h3>
-<p>the decimals as data (A07)</p>
-<p><a id="currency_read"></a></p>
-<h3
-id="currency_reads-decimals-data"><code>currency_read(s, decimals)</code>
-(data)</h3>
-<p>the <a href="#currency"><code>currency</code></a> value of the text
-s, with that many decimals</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>currency_read(&quot;12.50&quot;, 2)</code></td><td class="r"><code>[amount:1250,decimals:2]</code></td></tr>
-</table></div>
-<p>Calls: <a href="#currency"><code>currency</code></a>, <a
-href="#decimal"><code>decimal</code></a></p>
-<p><a id="currency_text"></a></p>
-<h3 id="currency_textc-data"><code>currency_text(c)</code> (data)</h3>
-<p>the text of a <a href="#currency"><code>currency</code></a> value:
-its amount with its decimals</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(c= currency_read(&quot;12.50&quot;, 2)); currency_text(c)</code></td><td class="r"><code>&quot;12.50&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a href="#decimal"><code>decimal</code></a></p>
 <p><a id="dbg"></a></p>
 <h3 id="dbgv-program"><code>dbg(@v)</code> (program)</h3>
 <p>writes the line of the level dbg to standard error in a debug build
@@ -2743,40 +2709,6 @@ tree): pack(t{C*}, [[65, 66]])</p>
 <h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
 <p>writes the line of the level panic to standard error (time, level,
 place, text), then ends the run, status 70, the defers running</p>
-<p><a id="parapply"></a></p>
-<h3 id="parapplyf-l-parallel"><code>parapply(f, L)</code>
-(parallel)</h3>
-<p>f of each element of L, forced in parallel (gp's parapply; A19)</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); parapply((x) -&gt; x + 1, L)</code></td><td class="r"><code>[2,3]</code></td></tr>
-</table></div>
-<p>Calls: <a href="#apply"><code>apply</code></a></p>
-<p><a id="parselect"></a></p>
-<h3 id="parselectf-l-parallel"><code>parselect(f, L)</code>
-(parallel)</h3>
-<p>the elements x of L with f(x), f in parallel</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); parselect((x) -&gt; x &gt; 1, L)</code></td><td class="r"><code>[2,3]</code></td></tr>
-</table></div>
-<p>Calls: <a
-href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
-<p><a id="parsum"></a></p>
-<h3 id="parsuml-f1-parallel"><code>parsum(L, @f[...1])</code>
-(parallel)</h3>
-<p>the sum, the terms forced in parallel</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); parsum(L)</code></td><td class="r"><code>6</code></td></tr>
-</table></div>
-<p>Calls: <a href="#apply"><code>apply</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#sum"><code>sum</code></a></p>
-<p><a id="parvector"></a></p>
-<h3 id="parvectoruint-n-f-parallel"><code>parvector(uint n, f)</code>
-(parallel)</h3>
-<p>[f(1), .., f(n)], forced in parallel; n a count, never below 0 (Audit
-04 q14)</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>parvector(3, (i) -&gt; i^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
-</table></div>
 <p><a id="pipe"></a></p>
 <h3 id="pipe-tasks"><code>pipe()</code> (tasks)</h3>
 <p>a fresh anonymous pipe at a child-process's start, its starter's end
@@ -3385,6 +3317,18 @@ href="#__CORE__.slices"><code>__CORE__.slices</code></a>, <a
 href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="syslog"></a></p>
+<h3 id="syslog-syslog"><code>syslog</code> (syslog)</h3>
+<p>the levels of the system log as bare names (ARN, the user,
+2026-12-20: "ok")</p>
+<p>use("syslog", __MAIN__) gives alert(x), err(x), notice(x), info(x),
+dbg(x), panic(x) and abort(x) to the program, each another name of the
+language's ._alert(x), ._err(x), …: a line of its level on standard
+error, with the time and the place of the call; panic and abort then end
+the program. A list lands a part: use("syslog", __MAIN__, ["info",
+"err"]). After a plain use("syslog"), syslog.info(x) is ._info(x). warn,
+error and errorf stay bare without it. Why a module: the bare modules
+stay small, and a program that logs says so at its top.</p>
 <p><a id="t"></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
@@ -4332,7 +4276,6 @@ id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>
 (<strong>CORE</strong>)</h3>
 <p>mark_once("key", v...) at the first call: v, made by f only then, on
 standard error and as a mark, with the id (A17)</p>
-<p>Calls: <a href="#mark"><code>mark</code></a></p>
 <p><a id="__CORE__.merged"></a></p>
 <h3
 id="__core__mergeda-b-le-core"><code>__CORE__.merged(a, b, le)</code>
@@ -5204,8 +5147,7 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>a descriptor of a task's fd: list as a value (A72.6, decision 710):
 null for nothing (k 0), else the handle of the host's number k - 1</p>
 <p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
-<a href="#if"><code>if</code></a>, <a
-href="#unset"><code>unset</code></a></p>
+<a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.task_fds"></a></p>
 <h3 id="__core__task_fdsl-core"><code>__CORE__.task_fds(L)</code>
 (<strong>CORE</strong>)</h3>
@@ -5472,9 +5414,9 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <h3 id="__core__walkedname-l-core"><code>__CORE__.walked(name, L)</code>
 (<strong>CORE</strong>)</h3>
 <p>L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is
-a stream of its items, no list, so apply, fold, scan, select, parapply,
-parselect and transpose do not walk its record; its part handle_id
-looked up by name, which walks no lazy list</p>
+a stream of its items, no list, so apply, fold, scan, select and
+transpose do not walk its record; its part handle_id looked up by name,
+which walks no lazy list</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,

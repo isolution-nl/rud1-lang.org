@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.3.79b; released: 0.2.0)</small>
+<small>(v0.3.79c; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -982,6 +982,7 @@ One question, many spellings: `v % 2`, the low bit, the bit a shift by 1 drops, 
 
 ```text
 [rud1]
+use("bits", __MAIN__);
 my
 ( odd(v)= if(!v, False, even(v - 1))
 , even(v)= if(!v, True, odd(v - 1))
@@ -1022,6 +1023,7 @@ A whole number holds a bit vector: `bitset`, `bitclear`, `bitflip` give it with 
 
 ```text
 [rud1]
+use("bits", __MAIN__);
 my
 ( sieve(N)=
   { my.mut(V= (1 << (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */

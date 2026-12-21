@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html" class="here">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.3.79b; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79c; released: 0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -896,8 +896,8 @@ manual's.</p>
 <ol start="63">
 <li><strong>A function that reads the clock or the input is impure, and the compiler finds it.</strong> No
 mark is needed: <code>my(f()= len(today())); f()</code> gives <code>10</code>, and so does a module that
-<code>use</code>s an impure one. What changes: a place that requires purity, a hook or the argument of
-<code>parsum</code>, refuses <code>f</code> and names the chain; under <code>policy.main.impure=1</code> the mark
+<code>use</code>s an impure one. What changes: a place that requires purity, a hook,
+refuses <code>f</code> and names the chain; under <code>policy.main.impure=1</code> the mark
 <code>my.impure(f()= len(today()))</code> is required. Perl and gp have no such notion.</li>
 <li><strong><code>say</code> alone does not make a function impure.</strong> <code>say</code> is pure while nothing depends on
 whether its write worked, so <code>my(f(n)= (say(n); n^2)); f(3)</code> needs no mark (it writes

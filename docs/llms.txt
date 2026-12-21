@@ -125,10 +125,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
 - `is_defined(x)` (the core's `x._is_defined()`): whether x is a value (not undef)
   e.g. `is_defined(str.index("banana", "x"))` is `False`
-- `is_assigned(x)` (the core's `x._is_assigned()`): whether the variable x has been given a value
-  e.g. `my.mut(x); is_assigned(x)` is `False`
-- `is_missing(p)` (the core's `p._is_missing()`): whether the parameter p was left out by the caller
-  e.g. `my(f(!a, b= 1)= is_missing(b)); f(1)` is `True`
 - `defer(e)` (the core's `._defer(e)`): runs e when the block ends
   e.g. `my(f()= { defer(say("bye")); say("hi"); 1 }); f()` is `1`
 - `leave(n, v)` (the core's `._leave(n, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
@@ -148,22 +144,8 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `abs(x)` (the core's `._abs(x)`): the absolute value
   e.g. `abs(-7/2)` is `3.5`
-- `panic(x)` (the core's `._panic(x)`): reports x on standard error at the level panic and ends the run
-  (it ends the run)
-- `alert(x)` (the core's `._alert(x)`): reports x on standard error at the level alert (a time, the level, the place, the text); its value x
-  e.g. `alert("disk low")` is `"disk low"`
-- `abort(x)` (the core's `._abort(x)`): reports x at the level abort and ends the run
-  (it ends the run)
-- `err(x)` (the core's `._err(x)`): reports x at the level err; its value x
-  e.g. `err("x")` is `"x"`
-- `warn(x)` (the core's `._warn(x)`): reports x at the level warn; its value x
+- `warn(x)` (the core's `._warn(x)`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use("syslog", __MAIN__), the bit functions with use("bits", __MAIN__)
   e.g. `warn("careful")` is `"careful"`
-- `notice(x)` (the core's `._notice(x)`): reports x at the level notice; its value x
-  e.g. `notice("starting")` is `"starting"`
-- `info(x)` (the core's `._info(x)`): reports x at the level info; its value x
-  e.g. `info("note")` is `"note"`
-- `dbg(x)` (the core's `._dbg(x)`): reports x at the level dbg (shown when debugging is asked); its value x
-  e.g. `dbg(42)` is `42`
 - `error(x)` (the core's `._error(x)`): an error with the message x, which a guard catches
   e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
 - `errorf(x)` (the core's `._errorf(x)`): an error with a message by a format, as str._printf
@@ -172,8 +154,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `len("née")` is `3`
 - `names(x)` (the core's `._names(x)`): the names of a record's fields
   e.g. `names([a: 1, b: 2])` is `["a","b"]`
-- `violation(x)` (the core's `._violation(x)`): ends the run at once with status 70, the name reported; no guard sees it
-  (it ends the run)
 - `now(x)` (the core's `._now(x)`): the time now, a str
   e.g. `#now() > 0` is `True`
 - `pack(x)` (the core's `._pack(x)`): the bytes a template t{…} writes of a value
@@ -182,8 +162,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
 - `signal(x)` (the core's `._signal(x)`): the signals by name, as numbers
   e.g. `signal.term` is `15`
-- `near(x)` (the core's `._near(x)`): whether abs(x - y) < eps, as near(x, y, eps)
-  (trud1 refuses it: not in the core)
 - `repeat(x)` (the core's `._repeat(x)`): s repeated k times, as s ~* k
   e.g. `repeat("ab", 3)` is `"ababab"`
 - `sqrt(x)` (the core's `._sqrt(x)`): the exact square root: a rational where it is one, else a surd as sqrt(2)
@@ -210,32 +188,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
 - `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
-- `binand(x)` (the core's `._binand(x)`): the bits of a and b both set; a negative number as in two's complement
-  e.g. `binand(12, 10)` is `8`
-- `binnot(x)` (the core's `._binnot(x)`): every bit flipped, two's complement
-  e.g. `binnot(5)` is `-6`
-- `binor(x)` (the core's `._binor(x)`): the bits of a or b set
-  e.g. `binor(12, 10)` is `14`
-- `binxor(x)` (the core's `._binxor(x)`): the bits set in one of a and b
-  e.g. `binxor(12, 10)` is `6`
-- `bitand(x)` (the core's `._bitand(x)`): the same as binand (gp's name)
-  e.g. `bitand(12, 10)` is `8`
-- `bitclear(x)` (the core's `._bitclear(x)`): x with bit n off; binxor, for no number of all but one bit (A03)
-  e.g. `bitclear(15, 1)` is `13`
-- `bitflip(x)` (the core's `._bitflip(x)`): x with bit n the other way
-  e.g. `bitflip(8, 0)` is `9`
-- `bitneg(x)` (the core's `._bitneg(x)`): every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
-  e.g. `bitneg(5, 4)` is `10`
-- `bitnegimply(x)` (the core's `._bitnegimply(x)`): the bits of x not in y
-  e.g. `bitnegimply(12, 10)` is `4`
-- `bitor(x)` (the core's `._bitor(x)`): the same as binor (gp's name)
-  e.g. `bitor(12, 10)` is `14`
-- `bitset(x)` (the core's `._bitset(x)`): x with bit n on
-  e.g. `bitset(8, 1)` is `10`
-- `bittest(x)` (the core's `._bittest(x)`): whether bit n of x is on
-  e.g. `[bittest(5, 0), bittest(5, 1)]` is `[True,False]`
-- `bitxor(x)` (the core's `._bitxor(x)`): the same as binxor (gp's name)
-  e.g. `bitxor(12, 10)` is `6`
 - `call(f, L)` (the core's `L._call(f)`): f with the elements of L as its arguments, f(@L)
   e.g. `call(max, [2, 9])` is `9`
 - `ceil(x)` (the core's `._ceil(x)`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
@@ -246,12 +198,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
 - `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
   e.g. `my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)` is `b"31/2026"`
-- `currency(x)` (the core's `._currency(x)`): a currency: its decimals as data
-  (see currency_read and currency_text)
-- `currency_read(x)` (the core's `._currency_read(x)`): the currency value of the text s, with that many decimals
-  e.g. `currency_read("12.50", 2)` is `[amount:1250,decimals:2]`
-- `currency_text(x)` (the core's `._currency_text(x)`): the text of a currency value: its amount with its decimals
-  e.g. `my(c= currency_read("12.50", 2)); currency_text(c)` is `"12.50"`
 - `dict(x)` (the core's `._dict(x)`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
 - `dot(x)` (the core's `._dot(x)`): the sum of the products of the elements of v and w at each place
@@ -266,14 +212,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `max(3, 7, 5)` is `7`
 - `min(x)` (the core's `._min(x)`): the least of the arguments, or of the elements of a single list, all of one kind
   e.g. `min([3, 7, 5])` is `3`
-- `parapply(f, L)` (the core's `L._parapply(f)`): f of each element of L, forced in parallel (gp's parapply; A19)
-  e.g. `my(L= [1, 2]); parapply((x) -> x + 1, L)` is `[2,3]`
-- `parselect(p, L)` (the core's `L._parselect(p)`): the elements x of L with f(x), f in parallel
-  e.g. `my(L= [1, 2, 3]); parselect((x) -> x > 1, L)` is `[2,3]`
-- `parsum(x)` (the core's `._parsum(x)`): the sum, the terms forced in parallel
-  e.g. `my(L= [1, 2, 3]); parsum(L)` is `6`
-- `parvector(x)` (the core's `._parvector(x)`): [f(1), .., f(n)], forced in parallel; n a count, never below 0 (Audit 04 q14)
-  e.g. `parvector(3, (i) -> i^2)` is `[1,4,9]`
 - `prod(x)` (the core's `._prod(x)`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
 - `round(x)` (the core's `._round(x)`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
@@ -338,16 +276,10 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `#codepoint(NF1C("e\u{301}"))` is `1`
 - `round.half_to_even(x)` (the core's `._round.half_to_even(x)`): round's name space: a half to the even one
   e.g. `round.half_to_even(5/2)` is `2`
-- `mark(x)` (the core's `._mark(x)`): v itself, its mark written to -p.marks.fd when that is set
-  e.g. `mark([1, 2])` is `[1,2]`
 - `mark_once(x)` (the core's `._mark_once(x)`): a mark by a literal key, written once
-  (its value is only compared with 0)
-- `mark_once_if(c, x)` (the core's `._mark_once_if(c, x)`): mark_once when c is True
   (its value is only compared with 0)
 - `field(r, k)` (the core's `._field(r, k)`): the field of the record r by the name k, a str
   e.g. `field([a: 1, b: 2], "b")` is `2`
-- `unset(x)` (the core's `._unset(x)`): the state of no value
-  e.g. `my(x= unset()); is_defined(x)` is `False`
 - `oo` (the core's `._oo`): infinity, above every number
   e.g. `oo > 10^100` is `True`
 - `Pi` (the core's `._Pi`): the constant π, exact
