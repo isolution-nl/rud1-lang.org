@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.3.79a; released: 0.2.0)</small>
+<small>(v0.3.79b; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -558,13 +558,13 @@ say(html("Cas").tag("a").href(home));
 Standard error:
 
 ```text
-we exited <error("html_address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:242:34
-  in html_address at lib/___0/__m/html.rud:242:34
+we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:242:34
+  in html.address at lib/___0/__m/html.rud:242:34
   in at at lib/___0/__m/html.rud:242:20
   in 020.rud:3:5
   in say at 020.rud:3:1
 ```
 
 The same holds for a URL (`url("/search").query("q", term)`, percent-encoded) and for SQL
-(`sql.string`, `sql.like`, `sql.query`): each context its own type, a value nested
+(`sql("… WHERE name = ?", [name])`: a value beside the text, a table's name a `sql.table`): each context its own type, a value nested
 in another rendered inside-out, `html("find").tag("a").href(url("/search").query("q", term))`.

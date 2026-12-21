@@ -192,7 +192,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.3.79a; released: 0.2.0)</small></p>
+<p><small>(v0.3.79b; released: 0.2.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -294,7 +294,7 @@ escaped when rendered (<code>say</code>, <code>%s</code>,
 and a plain <code>str</code> where a typed part belongs is refused.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;Tom &amp; &lt;Jerry&gt;&quot;).tag(&quot;b&quot;))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; &amp;lt;Jerry&gt;&lt;/b&gt;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.string(sql.like(&quot;50%&quot;, sql.any)))</code></td><td class="r"><code>&quot;&#39;50\\%%&#39; ESCAPE &#39;\\&#39;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql([&quot;SELECT id FROM &quot;, sql.table(&quot;my table&quot;)]))</code></td><td class="r"><code>&quot;SELECT id FROM \&quot;my table\&quot;&quot;</code></td></tr>
 </table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
 it is told to: without <code>-w=1</code> an effect such as writing a

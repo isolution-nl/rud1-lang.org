@@ -190,7 +190,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.3.79a; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79b; released: 0.2.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -536,12 +536,8 @@ href="#use"><code>use</code></a>, <a
 href="#violation"><code>violation</code></a>, <a
 href="#warn"><code>warn</code></a></li>
 <li><strong>sql</strong>: <a href="#sql"><code>sql</code></a>, <a
-href="#sql.body"><code>sql.body</code></a>, <a
-href="#sql.like"><code>sql.like</code></a>, <a
-href="#sql.query"><code>sql.query</code></a>, <a
-href="#sql.script"><code>sql.script</code></a>, <a
-href="#sql.str"><code>sql.str</code></a>, <a
-href="#sql.string"><code>sql.string</code></a></li>
+href="#sql.sql"><code>sql.sql</code></a>, <a
+href="#sql.str"><code>sql.str</code></a></li>
 <li><strong>states</strong>: <a href="#.data"><code>.data</code></a>, <a
 href="#.id"><code>.id</code></a>, <a
 href="#.origin"><code>.origin</code></a>, <a
@@ -3098,78 +3094,58 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="sql"></a></p>
 <h3 id="sql-sql"><code>sql</code> (sql)</h3>
-<p>SQL text by types, each value its raw text and its context, quoted
-when rendered (AQU): type the values, much higher quality code</p>
-<p>A module: use("sql") gives the types Sql_str (a string literal, '
-doubled), Sql_ident (a name, " doubled; Sql_ident_mysql in backticks, `
-doubled), Sql_like (a LIKE pattern of text and wildcards), Sql_pattern
-(a LIKE pattern as a literal with its ESCAPE), Sql_num (a whole number),
-Sql_body (a routine's body, which may hold ;), Sql_script (statements
-for the mysql client, with a DELIMITER no body holds) and Sql_query (a
-statement with ? places and the values bound to them: no value is ever
-spliced into the text). Raw inside, quoted when rendered:
-Sql_str("O'Brien") holds O'Brien, and str(x) gives 'O''Brien'. Wildcards
-are values, sql.any (%) and sql.one (_): sql.like(term, sql.any) matches
-what starts with term, a % or _ in term matched as itself. Nested
-contexts render inside-out: sql.string(sql.like(term, sql.any)) quotes
-the pattern the like gave. ? use("sql"); str(sql.string("O'Brien")) &gt;
-"'O''Brien'" ? use("sql"); str(sql.string(sql.like("50%_off", sql.any)))
-&gt; "'50\\%\\_off%' ESCAPE '\\'" Not here yet: decimals as Sql_num,
-dialects past MySQL's backticks, reading SQL at an edge.</p>
-<p><a id="sql.body"></a></p>
-<h3 id="sqlbodystr-s-sql"><code>sql.body(str s)</code> (sql)</h3>
-<p>a routine's body, the program's own SQL code, which may hold ;</p>
-<p><a id="sql.like"></a></p>
-<h3 id="sqllikeps-sql"><code>sql.like(@ps)</code> (sql)</h3>
-<p>a LIKE pattern of the parts ps, each a str (matched as itself) or a
-wildcard, sql.any or sql.one</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.like(&quot;a_b&quot;, sql.one, sql.any))</code></td><td class="r"><code>&quot;a\\_b_%&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a
-href="#sql.wild_or_str"><code>sql.wild_or_str</code></a></p>
-<p><a id="sql.query"></a></p>
-<h3
-id="sqlquerystr-text-list-binds-sql"><code class="long">sql.query(str text, list binds)</code>
+<p>a statement of SQL, each value beside its text at a ?, never in it
+(ARM): type the values, much higher quality code</p>
+<p>A module: use("sql") gives the type sql, a statement: a text known
+when compiled with a ? for each value, and the values beside it, which
+the database's driver binds; and the types of the names, sql.table and
+sql.column, each written in "…" with every " doubled when the statement
+is rendered (a 0 byte, or no name at all, refused). sql(text) is a
+statement without values, sql(text, [values]) one with a value for each
+?, and sql([parts]) one made of parts, each a text, a name or another
+sql (its values come along, in their places). A text that is only known
+when run is refused when compiled: no value from outside gets into a
+statement, so nothing needs escaping and nothing can be forgotten. Every
+? of a text is a place. The number of places against the number of
+values is checked when compiled where both are known, else when the
+statement is made. str(q) is its text, q.values its values. ?
+use("sql"); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person
+WHERE name = ?", [who])); [str(q), q.values] &gt; ["SELECT id, name FROM
+person WHERE name = ?", ["O'Brien"]] ? use("sql"); my(t= "person");
+str(sql(["SELECT id FROM ", sql.table(t), sql(" WHERE year_birth &lt;
+?", [1970])])) &gt; "SELECT id FROM \"person\" WHERE year_birth &lt; ?"
+This is the form of 0.4.0, a text with its places. After it a statement
+becomes a tree of parts (the table, the columns, the conditions, the
+order), and its text is made only when rendered, by the module of the
+database: the conditions and the chains come with that higher-level
+module. Not here yet: a module per database (its own quoting of names,
+LIMIT and the like).</p>
+<p><a id="sql.sql"></a></p>
+<h3 id="sqlsqlx-list-values-sql"><code>sql.sql(x, list values)</code>
 (sql)</h3>
-<p>the statement text, the program's own SQL code with a ? for each
-value of binds, which the driver binds: no value is spliced in</p>
+<p>a statement: a text known when compiled with a ? for each value, the
+values beside it; or one made of parts, each a text, a name (sql.table,
+sql.column) or a sql</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= sql.query(&quot;SELECT id FROM t WHERE name = ?&quot;, [&quot;O&#39;Brien&quot;])); [str(q), q.binds]</code></td><td class="r"><code>[&quot;SELECT id FROM t WHERE name = ?&quot;, [&quot;O&#39;Brien&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql(&quot;SELECT 1&quot;))</code></td><td class="r"><code>&quot;SELECT 1&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= sql([&quot;SELECT name FROM &quot;, sql.table(&quot;my \&quot;t\&quot;&quot;), sql(&quot; WHERE id = ?&quot;, [7])])); [str(q), q.values]</code></td><td class="r"><code>[&quot;SELECT name FROM \&quot;my \&quot;\&quot;t\&quot;\&quot;\&quot; WHERE id = ?&quot;, [7]]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#sql.str"><code>sql.str</code></a></p>
-<p><a id="sql.script"></a></p>
-<h3 id="sqlscriptps-sql"><code>sql.script(@ps)</code> (sql)</h3>
-<p>the statements ps, each a Sql_body or a Sql_query, for the mysql
-client</p>
-<p>Calls: <a href="#sql.part"><code>sql.part</code></a></p>
+<p>Calls: <a href="#sql.form"><code>sql.form</code></a></p>
 <p><a id="sql.str"></a></p>
-<h3 id="sqlstrsql_str-a-sql"><code>sql.str(Sql_str a)</code> (sql)</h3>
-<p>the views of the module's types, each rendering its raw text in its
-context (AQU, 494: str(T a)= … a type's own view)</p>
-<p>Sql_str: its text in single quotes, each ' doubled Sql_ident: the
-name in double quotes, each " doubled Sql_ident_mysql: the name in
-backticks, each ` doubled (MySQL) Sql_wild: % or _ Sql_like: a LIKE
-pattern's view: its text parts with \ % _ escaped by \, its wildcards as
-they are Sql_pattern: as a literal, quoted as a Sql_str, with ESCAPE '\'
-Sql_num: its digits Sql_body: its text as it is: the program's own SQL
-code Sql_script: for the mysql client: DELIMITER d, each part then d,
-DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no part holds
-(as a MIME boundary) Sql_query: its text with its ? places; the values
-go to the driver beside it, q.binds</p>
+<h3 id="sqlstrsql-q-sql"><code>sql.str(sql q)</code> (sql)</h3>
+<p>the views of the module's types: a statement its text, each name in
+"…" (its values go beside it, q.values); a name in "…", each " doubled;
+a script for the mysql program</p>
+<p>sql.script([statements: [s, …]]): for the mysql program, statements
+within a statement: DELIMITER d, each statement then d, DELIMITER ; at
+the end; d the first of $$, $$1, $$2 … that no statement holds (as a
+MIME boundary); a statement with values is none of it (the program sends
+no values)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(Sql_ident(&quot;my \&quot;t\&quot;&quot;))</code></td><td class="r"><code>&quot;\&quot;my \&quot;\&quot;t\&quot;\&quot;\&quot;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(Sql_ident_mysql(&quot;order&quot;))</code></td><td class="r"><code>&quot;`order`&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(Sql_num(-42))</code></td><td class="r"><code>&quot;-42&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str.to_substrings(str(sql.script(sql.body(&quot;BEGIN SELECT 1; END&quot;), sql.body(&quot;SELECT $$&quot;))), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$1&quot;,&quot;BEGIN SELECT 1; END $$1&quot;,&quot;SELECT $$ $$1&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.column(&quot;year_birth&quot;))</code></td><td class="r"><code>&quot;\&quot;year_birth\&quot;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); str.to_substrings(str(sql.script([statements: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#sql.swap"><code>sql.swap</code></a></p>
-<p><a id="sql.string"></a></p>
-<h3 id="sqlstringstr-s-sql"><code>sql.string(str s)</code> (sql)</h3>
-<p>a literal of s, a str (a Sql_str) or a Sql_like (a Sql_pattern, with
-its ESCAPE)</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="sqrt"></a></p>
 <h3 id="sqrtx-numbers"><code>sqrt(x)</code> (numbers)</h3>
 <p>the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
@@ -5948,7 +5924,7 @@ value (an html rendered) with &amp; &lt; " ' escaped</p>
 <p><a id="html.own_attr"></a></p>
 <h3 id="htmlown_attra-html"><code>html.own_attr(a)</code> (html)</h3>
 <p>a, an attribute [name, value]: a name of the standard's or one of
-your own (data-…); an address an html_address</p>
+your own (data-…); an address an html.address</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>,
@@ -5958,24 +5934,52 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 (html)</h3>
 <p>the str s with each [a, b] of pairs, in their order, a replaced by
 b</p>
-<p><a id="sql.part"></a></p>
-<h3 id="sqlpartsql_body-p-sql"><code>sql.part(Sql_body p)</code>
+<p><a id="sql.form"></a></p>
+<h3 id="sqlformsql-q-list-vs-sql"><code>sql.form(sql q, list vs)</code>
 (sql)</h3>
-<p>p, a script's part, a Sql_body or a Sql_query</p>
+<p>the statement of x and the values vs: a sql as it is (with no more
+values), a text with its values, a list of parts (with no values of its
+own)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="sql.made"></a></p>
+<h3 id="sqlmadeps-vs-sql"><code>sql.made(ps, vs)</code> (sql)</h3>
+<p>the statement of the parts ps, each a text or a name, and the values
+vs, one for each ? of its texts; a text that holds a 0 byte refused</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#sql.places"><code>sql.places</code></a>, <a
+href="#sql.sql"><code>sql.sql</code></a>, <a
+href="#sql.str"><code>sql.str</code></a>, <a
+href="#sum"><code>sum</code></a></p>
+<p><a id="sql.named"></a></p>
+<h3 id="sqlnameds-sql"><code>sql.named(s)</code> (sql)</h3>
+<p>the name s in "…", each " doubled; no name, or one that holds a 0
+byte, refused</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#sql.str"><code>sql.str</code></a>, <a
+href="#sql.swap"><code>sql.swap</code></a></p>
+<p><a id="sql.part"></a></p>
+<h3 id="sqlpartstr-t-sql"><code>sql.part(str t)</code> (sql)</h3>
+<p>a part of a statement, as its parts and its values: a text, a name
+(sql.table, sql.column) or a sql; any other refused</p>
+<p><a id="sql.places"></a></p>
+<h3 id="sqlplacess-sql"><code>sql.places(s)</code> (sql)</h3>
+<p>the number of ? in the text s, each one a place of a value</p>
+<p><a id="sql.statement"></a></p>
+<h3 id="sqlstatementsql-q-sql"><code>sql.statement(sql q)</code>
+(sql)</h3>
+<p>the text of q, a statement of a script; one with values refused: the
+mysql program sends none</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#sql.str"><code>sql.str</code></a></p>
 <p><a id="sql.swap"></a></p>
 <h3 id="sqlswaps-pairs-sql"><code>sql.swap(s, pairs)</code> (sql)</h3>
 <p>the str s with each [a, b] of pairs, in their order, a replaced by
 b</p>
 <p>Calls: <a href="#for"><code>for</code></a></p>
-<p><a id="sql.wild"></a></p>
-<h3 id="sqlwildsql_wild-w-sql"><code>sql.wild(Sql_wild w)</code>
-(sql)</h3>
-<p>w, refused when it is no wildcard (sql.any, sql.one)</p>
-<p><a id="sql.wild_or_str"></a></p>
-<h3 id="sqlwild_or_strp-sql"><code>sql.wild_or_str(p)</code> (sql)</h3>
-<p>p, a str or a wildcard, else refused</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#sql.wild"><code>sql.wild</code></a></p>
 <p><a id="url.cut"></a></p>
 <h3 id="urlcuts-t-url"><code>url.cut(s, t)</code> (url)</h3>
 <p>[the part of s before the first t, the rest after it] in a list, [s]

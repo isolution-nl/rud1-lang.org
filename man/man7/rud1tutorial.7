@@ -587,8 +587,8 @@ say(html(\(dqCas\(dq).tag(\(dqa\(dq).href(home));
 Standard error:
 .IP
 .EX
-we exited <error(\(dqhtml_address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:242:34
-  in html_address at lib/___0/__m/html.rud:242:34
+we exited <error(\(dqhtml.address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:242:34
+  in html.address at lib/___0/__m/html.rud:242:34
   in at at lib/___0/__m/html.rud:242:20
   in 020.rud:3:5
   in say at 020.rud:3:1
@@ -596,7 +596,8 @@ we exited <error(\(dqhtml_address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqja
 .PP
 The same holds for a URL
 (\f[CR]url(\(dq/search\(dq).query(\(dqq\(dq, term)\f[R],
-percent\-encoded) and for SQL (\f[CR]sql.string\f[R],
-\f[CR]sql.like\f[R], \f[CR]sql.query\f[R]): each context its own type, a
-value nested in another rendered inside\-out,
+percent\-encoded) and for SQL
+(\f[CR]sql(\(dq\&... WHERE name = ?\(dq, [name])\f[R]: a value beside
+the text, a table\(aqs name a \f[CR]sql.table\f[R]): each context its
+own type, a value nested in another rendered inside\-out,
 \f[CR]html(\(dqfind\(dq).tag(\(dqa\(dq).href(url(\(dq/search\(dq).query(\(dqq\(dq, term))\f[R].

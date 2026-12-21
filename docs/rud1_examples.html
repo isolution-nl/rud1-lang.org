@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html" class="here">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.3.79a; released: 0.2.0)</small></p>
+<p class="version"><small>(v0.3.79b; released: 0.2.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -1065,21 +1065,23 @@ my(link= html(&quot;find &quot; ~ term).tag(&quot;a&quot;).href(url(&quot;/searc
 say(link);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>&lt;a href=&quot;/search?q=x%3Cy%20%26%20z&quot;&gt;find x&amp;lt;y &amp;amp; z&lt;/a&gt;</code></td></tr>
 </table></div>
-<p>SQL: a literal quotes its text, a LIKE pattern escapes its own <code>%</code> and <code>_</code> and
-takes its wildcards as values (<code>sql.any</code>, <code>sql.one</code>), and a query binds its values
-beside the text, never splicing them in.</p>
+<p>SQL: a statement's text is known when compiled, each value goes beside it at a <code>?</code>, never
+spliced in, and a name of a table or a column (<code>sql.table</code>, <code>sql.column</code>) is quoted where it
+stands; a statement made of parts takes the values of its parts. (The form of 0.4.0: later a
+statement is a tree of parts, so statements can be joined.)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;);
-my(term= &quot;50%_off&quot;, name= &quot;O&#39;Brien&quot;);
-say(sql.string(name));
-say(sql.string(sql.like(term, sql.any)));
-my(q= sql.query(&quot;SELECT id FROM papers WHERE holder = ?&quot;, [name]));
+my(name= &quot;O&#39;Brien&quot;, born= 1970);
+my(q= sql(&quot;SELECT id, name FROM person WHERE name = ?&quot;, [name]));
 say(q);
-say(q.binds);</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>&#39;O&#39;&#39;Brien&#39;
-&#39;50\%\_off%&#39; ESCAPE &#39;\&#39;
-SELECT id FROM papers WHERE holder = ?
-[&quot;O&#39;Brien&quot;]</code></td></tr>
+say(q.values);
+my(older= sql([&quot;SELECT id FROM &quot;, sql.table(&quot;person&quot;), sql(&quot; WHERE year_birth &lt; ?&quot;, [born])]));
+say(older);
+say(older.values);</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>SELECT id, name FROM person WHERE name = ?
+[&quot;O&#39;Brien&quot;]
+SELECT id FROM &quot;person&quot; WHERE year_birth &lt; ?
+[1970]</code></td></tr>
 </table></div>
 <h2 id="classic-programs">Classic programs</h2>
 <p>From the <code>rosetta</code> directory of the rud1 tree, unchanged: <code>basic</code> is written as a coder new to the

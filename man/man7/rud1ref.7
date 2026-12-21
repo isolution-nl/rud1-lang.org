@@ -189,9 +189,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R],
 \f[CR]warn\f[R]
 .IP \(bu 2
-\f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.body\f[R], \f[CR]sql.like\f[R],
-\f[CR]sql.query\f[R], \f[CR]sql.script\f[R], \f[CR]sql.str\f[R],
-\f[CR]sql.string\f[R]
+\f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.sql\f[R], \f[CR]sql.str\f[R]
 .IP \(bu 2
 \f[B]states\f[R]: \f[CR].data\f[R], \f[CR].id\f[R], \f[CR].origin\f[R],
 \f[CR].state\f[R], \f[CR].text\f[R], \f[CR]is_assigned\f[R],
@@ -2550,90 +2548,73 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]__CORE__.sort_le\f[R], \f[CR]__CORE__.sorted_cmp\f[R],
 \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CR]sql\f[R] (sql)
-SQL text by types, each value its raw text and its context, quoted when
-rendered (AQU): type the values, much higher quality code
+a statement of SQL, each value beside its text at a ?, never in it
+(ARM): type the values, much higher quality code
 .PP
-A module: use(\(dqsql\(dq) gives the types Sql_str (a string literal,
-\(aq doubled), Sql_ident (a name, \(dq doubled; Sql_ident_mysql in
-backticks, \(ga doubled), Sql_like (a LIKE pattern of text and
-wildcards), Sql_pattern (a LIKE pattern as a literal with its ESCAPE),
-Sql_num (a whole number), Sql_body (a routine\(aqs body, which may hold
-;), Sql_script (statements for the mysql client, with a DELIMITER no
-body holds) and Sql_query (a statement with ?
-places and the values bound to them: no value is ever spliced into the
-text).
-Raw inside, quoted when rendered: Sql_str(\(dqO\(aqBrien\(dq) holds
-O\(aqBrien, and str(x) gives \(aqO\(aq\(aqBrien\(aq.
-Wildcards are values, sql.any (%) and sql.one (_): sql.like(term,
-sql.any) matches what starts with term, a % or _ in term matched as
-itself.
-Nested contexts render inside\-out: sql.string(sql.like(term, sql.any))
-quotes the pattern the like gave.
+A module: use(\(dqsql\(dq) gives the type sql, a statement: a text known
+when compiled with a ?
+for each value, and the values beside it, which the database\(aqs driver
+binds; and the types of the names, sql.table and sql.column, each
+written in \(dq\&...\(dq with every \(dq doubled when the statement is
+rendered (a 0 byte, or no name at all, refused).
+sql(text) is a statement without values, sql(text, [values]) one with a
+value for each ?, and sql([parts]) one made of parts, each a text, a
+name or another sql (its values come along, in their places).
+A text that is only known when run is refused when compiled: no value
+from outside gets into a statement, so nothing needs escaping and
+nothing can be forgotten.
+Every ?
+of a text is a place.
+The number of places against the number of values is checked when
+compiled where both are known, else when the statement is made.
+str(q) is its text, q.values its values.
 ?
-use(\(dqsql\(dq); str(sql.string(\(dqO\(aqBrien\(dq)) >
-\(dq\(aqO\(aq\(aqBrien\(aq\(dq ?
-use(\(dqsql\(dq); str(sql.string(sql.like(\(dq50%_off\(dq, sql.any))) >
-\(dq\(aq50\(rs\(rs%\(rs\(rs_off%\(aq ESCAPE \(aq\(rs\(rs\(aq\(dq Not
-here yet: decimals as Sql_num, dialects past MySQL\(aqs backticks,
-reading SQL at an edge.
-.SS \f[CR]sql.body(str s)\f[R] (sql)
-a routine\(aqs body, the program\(aqs own SQL code, which may hold ;
-.SS \f[CR]sql.like(\(atps)\f[R] (sql)
-a LIKE pattern of the parts ps, each a str (matched as itself) or a
-wildcard, sql.any or sql.one
+use(\(dqsql\(dq); my(who= \(dqO\(aqBrien\(dq); my(q= sql(\(dqSELECT id,
+name FROM person WHERE name = ?\(dq, [who])); [str(q), q.values] >
+[\(dqSELECT id, name FROM person WHERE name = ?\(dq,
+[\(dqO\(aqBrien\(dq]] ?
+use(\(dqsql\(dq); my(t= \(dqperson\(dq); str(sql([\(dqSELECT id FROM
+\(dq, sql.table(t), sql(\(dq WHERE year_birth < ?\(dq, [1970])])) >
+\(dqSELECT id FROM \(rs\(dqperson\(rs\(dq WHERE year_birth < ?\(dq This
+is the form of 0.4.0, a text with its places.
+After it a statement becomes a tree of parts (the table, the columns,
+the conditions, the order), and its text is made only when rendered, by
+the module of the database: the conditions and the chains come with that
+higher\-level module.
+Not here yet: a module per database (its own quoting of names, LIMIT and
+the like).
+.SS \f[CR]sql.sql(x, list values)\f[R] (sql)
+a statement: a text known when compiled with a ?
+for each value, the values beside it; or one made of parts, each a text,
+a name (sql.table, sql.column) or a sql
 .IP
 .EX
-? use(\(dqsql\(dq); str(sql.like(\(dqa_b\(dq, sql.one, sql.any))
-> \(dqa\(rs\(rs_b_%\(dq
+? use(\(dqsql\(dq); str(sql(\(dqSELECT 1\(dq))
+> \(dqSELECT 1\(dq
+? use(\(dqsql\(dq); my(q= sql([\(dqSELECT name FROM \(dq, sql.table(\(dqmy \(rs\(dqt\(rs\(dq\(dq), sql(\(dq WHERE id = ?\(dq, [7])])); [str(q), q.values]
+> [\(dqSELECT name FROM \(rs\(dqmy \(rs\(dq\(rs\(dqt\(rs\(dq\(rs\(dq\(rs\(dq WHERE id = ?\(dq, [7]]
 .EE
 .PP
-Calls: \f[CR]sql.wild_or_str\f[R]
-.SS \f[CR]sql.query(str text, list binds)\f[R] (sql)
-the statement text, the program\(aqs own SQL code with a ?
-for each value of binds, which the driver binds: no value is spliced in
+Calls: \f[CR]sql.form\f[R]
+.SS \f[CR]sql.str(sql q)\f[R] (sql)
+the views of the module\(aqs types: a statement its text, each name in
+\(dq\&...\(dq (its values go beside it, q.values); a name in
+\(dq\&...\(dq, each \(dq doubled; a script for the mysql program
+.PP
+sql.script([statements: [s, \&...]]): for the mysql program, statements
+within a statement: DELIMITER d, each statement then d, DELIMITER ; at
+the end; d the first of $$, $$1, $$2 \&...
+that no statement holds (as a MIME boundary); a statement with values is
+none of it (the program sends no values)
 .IP
 .EX
-? use(\(dqsql\(dq); my(q= sql.query(\(dqSELECT id FROM t WHERE name = ?\(dq, [\(dqO\(aqBrien\(dq])); [str(q), q.binds]
-> [\(dqSELECT id FROM t WHERE name = ?\(dq, [\(dqO\(aqBrien\(dq]]
+? use(\(dqsql\(dq); str(sql.column(\(dqyear_birth\(dq))
+> \(dq\(rs\(dqyear_birth\(rs\(dq\(dq
+? use(\(dqsql\(dq); my(tr= sql([\(dqCREATE TRIGGER person_added AFTER INSERT ON \(dq, sql.table(\(dqperson\(dq), \(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END\(dq])); str.to_substrings(str(sql.script([statements: [tr]])), \(dq\(rsn\(dq)
+> [\(dqDELIMITER $$\(dq,\(dqCREATE TRIGGER person_added AFTER INSERT ON \(rs\(dqperson\(rs\(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$\(dq,\(dqDELIMITER ;\(dq,\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
-.SS \f[CR]sql.script(\(atps)\f[R] (sql)
-the statements ps, each a Sql_body or a Sql_query, for the mysql client
-.PP
-Calls: \f[CR]sql.part\f[R]
-.SS \f[CR]sql.str(Sql_str a)\f[R] (sql)
-the views of the module\(aqs types, each rendering its raw text in its
-context (AQU, 494: str(T a)= \&...
-a type\(aqs own view)
-.PP
-Sql_str: its text in single quotes, each \(aq doubled Sql_ident: the
-name in double quotes, each \(dq doubled Sql_ident_mysql: the name in
-backticks, each \(ga doubled (MySQL) Sql_wild: % or _ Sql_like: a LIKE
-pattern\(aqs view: its text parts with \(rs % _ escaped by \(rs, its
-wildcards as they are Sql_pattern: as a literal, quoted as a Sql_str,
-with ESCAPE \(aq\(rs\(aq Sql_num: its digits Sql_body: its text as it
-is: the program\(aqs own SQL code Sql_script: for the mysql client:
-DELIMITER d, each part then d, DELIMITER ; at the end; d the first of
-$$, $$1, $$2 \&...
-that no part holds (as a MIME boundary) Sql_query: its text with its ?
-places; the values go to the driver beside it, q.binds
-.IP
-.EX
-? use(\(dqsql\(dq); str(Sql_ident(\(dqmy \(rs\(dqt\(rs\(dq\(dq))
-> \(dq\(rs\(dqmy \(rs\(dq\(rs\(dqt\(rs\(dq\(rs\(dq\(rs\(dq\(dq
-? use(\(dqsql\(dq); str(Sql_ident_mysql(\(dqorder\(dq))
-> \(dq\(gaorder\(ga\(dq
-? use(\(dqsql\(dq); str(Sql_num(\-42))
-> \(dq\-42\(dq
-? use(\(dqsql\(dq); str.to_substrings(str(sql.script(sql.body(\(dqBEGIN SELECT 1; END\(dq), sql.body(\(dqSELECT $$\(dq))), \(dq\(rsn\(dq)
-> [\(dqDELIMITER $$1\(dq,\(dqBEGIN SELECT 1; END $$1\(dq,\(dqSELECT $$ $$1\(dq,\(dqDELIMITER ;\(dq,\(dq\(dq]
-.EE
-.PP
-Calls: \f[CR]sql.swap\f[R]
-.SS \f[CR]sql.string(str s)\f[R] (sql)
-a literal of s, a str (a Sql_str) or a Sql_like (a Sql_pattern, with its
-ESCAPE)
+Calls: \f[CR]if\f[R]
 .SS \f[CR]sqrt(x)\f[R] (numbers)
 the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
 digits on demand
@@ -4534,24 +4515,46 @@ value (an html rendered) with & < \(dq \(aq escaped
 Calls: \f[CR]html.render\f[R]
 .SS \f[CR]html.own_attr(a)\f[R] (html)
 a, an attribute [name, value]: a name of the standard\(aqs or one of
-your own (data\-\&...); an address an html_address
+your own (data\-\&...); an address an html.address
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]not\f[R],
 \f[CR]or\f[R], \f[CR]url\f[R]
 .SS \f[CR]html.swap(s, pairs)\f[R] (html)
 the str s with each [a, b] of pairs, in their order, a replaced by b
-.SS \f[CR]sql.part(Sql_body p)\f[R] (sql)
-p, a script\(aqs part, a Sql_body or a Sql_query
+.SS \f[CR]sql.form(sql q, list vs)\f[R] (sql)
+the statement of x and the values vs: a sql as it is (with no more
+values), a text with its values, a list of parts (with no values of its
+own)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CR]sql.made(ps, vs)\f[R] (sql)
+the statement of the parts ps, each a text or a name, and the values vs,
+one for each ?
+of its texts; a text that holds a 0 byte refused
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.places\f[R],
+\f[CR]sql.sql\f[R], \f[CR]sql.str\f[R], \f[CR]sum\f[R]
+.SS \f[CR]sql.named(s)\f[R] (sql)
+the name s in \(dq\&...\(dq, each \(dq doubled; no name, or one that
+holds a 0 byte, refused
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R],
+\f[CR]sql.swap\f[R]
+.SS \f[CR]sql.part(str t)\f[R] (sql)
+a part of a statement, as its parts and its values: a text, a name
+(sql.table, sql.column) or a sql; any other refused
+.SS \f[CR]sql.places(s)\f[R] (sql)
+the number of ?
+in the text s, each one a place of a value
+.SS \f[CR]sql.statement(sql q)\f[R] (sql)
+the text of q, a statement of a script; one with values refused: the
+mysql program sends none
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
 .SS \f[CR]sql.swap(s, pairs)\f[R] (sql)
 the str s with each [a, b] of pairs, in their order, a replaced by b
 .PP
 Calls: \f[CR]for\f[R]
-.SS \f[CR]sql.wild(Sql_wild w)\f[R] (sql)
-w, refused when it is no wildcard (sql.any, sql.one)
-.SS \f[CR]sql.wild_or_str(p)\f[R] (sql)
-p, a str or a wildcard, else refused
-.PP
-Calls: \f[CR]if\f[R], \f[CR]sql.wild\f[R]
 .SS \f[CR]url.cut(s, t)\f[R] (url)
 [the part of s before the first t, the rest after it] in a list, [s]
 when s has no t

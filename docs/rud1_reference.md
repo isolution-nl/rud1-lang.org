@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.3.79a; released: 0.2.0)</small>
+<small>(v0.3.79b; released: 0.2.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -41,7 +41,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await), [`parapply`](#parapply), [`parselect`](#parselect), [`parsum`](#parsum), [`parvector`](#parvector)
 - **program**: [`.defaults`](#.defaults), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opts`](#opts), [`opts.usage`](#opts.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
-- **sql**: [`sql`](#sql), [`sql.body`](#sql.body), [`sql.like`](#sql.like), [`sql.query`](#sql.query), [`sql.script`](#sql.script), [`sql.str`](#sql.str), [`sql.string`](#sql.string)
+- **sql**: [`sql`](#sql), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
@@ -2586,70 +2586,39 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.neve
 <a id="sql"></a>
 ### `sql` (sql)
 
-SQL text by types, each value its raw text and its context, quoted when rendered (AQU): type the values, much higher quality code
+a statement of SQL, each value beside its text at a ?, never in it (ARM): type the values, much higher quality code
 
-A module: use("sql") gives the types Sql\_str (a string literal, ' doubled), Sql\_ident (a name, " doubled; Sql\_ident\_mysql in backticks, ` doubled), Sql_like (a LIKE pattern of text and wildcards), Sql\_pattern (a LIKE pattern as a literal with its ESCAPE), Sql\_num (a whole number), Sql\_body (a routine's body, which may hold ;), Sql\_script (statements for the mysql client, with a DELIMITER no body holds) and Sql\_query (a statement with ? places and the values bound to them: no value is ever spliced into the text). Raw inside, quoted when rendered: Sql\_str("O'Brien") holds O'Brien, and str(x) gives 'O''Brien'. Wildcards are values, sql.any (%) and sql.one (\_): sql.like(term, sql.any) matches what starts with term, a % or \_ in term matched as itself. Nested contexts render inside-out: sql.string(sql.like(term, sql.any)) quotes the pattern the like gave.   ? use("sql"); str(sql.string("O'Brien"))   \> "'O''Brien'"   ? use("sql"); str(sql.string(sql.like("50%\_off", sql.any)))   \> "'50\\\\%\\\\\_off%' ESCAPE '\\\\'" Not here yet: decimals as Sql\_num, dialects past MySQL's backticks, reading SQL at an edge.
+A module: use("sql") gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.values its values.   ? use("sql"); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.values\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use("sql"); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
 
-<a id="sql.body"></a>
-### `sql.body(str s)` (sql)
+<a id="sql.sql"></a>
+### `sql.sql(x, list values)` (sql)
 
-a routine's body, the program's own SQL code, which may hold ;
-
-<a id="sql.like"></a>
-### `sql.like(@ps)` (sql)
-
-a LIKE pattern of the parts ps, each a str (matched as itself) or a wildcard, sql.any or sql.one
+a statement: a text known when compiled with a ? for each value, the values beside it; or one made of parts, each a text, a name (sql.table, sql.column) or a sql
 
 ```
-? use("sql"); str(sql.like("a_b", sql.one, sql.any))
-> "a\\_b_%"
+? use("sql"); str(sql("SELECT 1"))
+> "SELECT 1"
+? use("sql"); my(q= sql(["SELECT name FROM ", sql.table("my \"t\""), sql(" WHERE id = ?", [7])])); [str(q), q.values]
+> ["SELECT name FROM \"my \"\"t\"\"\" WHERE id = ?", [7]]
 ```
 
-Calls: [`sql.wild_or_str`](#sql.wild_or_str)
-
-<a id="sql.query"></a>
-### `sql.query(str text, list binds)` (sql)
-
-the statement text, the program's own SQL code with a ? for each value of binds, which the driver binds: no value is spliced in
-
-```
-? use("sql"); my(q= sql.query("SELECT id FROM t WHERE name = ?", ["O'Brien"])); [str(q), q.binds]
-> ["SELECT id FROM t WHERE name = ?", ["O'Brien"]]
-```
-
-Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
-
-<a id="sql.script"></a>
-### `sql.script(@ps)` (sql)
-
-the statements ps, each a Sql\_body or a Sql\_query, for the mysql client
-
-Calls: [`sql.part`](#sql.part)
+Calls: [`sql.form`](#sql.form)
 
 <a id="sql.str"></a>
-### `sql.str(Sql_str a)` (sql)
+### `sql.str(sql q)` (sql)
 
-the views of the module's types, each rendering its raw text in its context (AQU, 494: str(T a)= … a type's own view)
+the views of the module's types: a statement its text, each name in "…" (its values go beside it, q.values); a name in "…", each " doubled; a script for the mysql program
 
-Sql\_str: its text in single quotes, each ' doubled Sql\_ident: the name in double quotes, each " doubled Sql\_ident\_mysql: the name in backticks, each ` doubled (MySQL) Sql\_wild: % or \_ Sql\_like: a LIKE pattern's view: its text parts with \\ % \_ escaped by \\, its wildcards as they are Sql\_pattern: as a literal, quoted as a Sql\_str, with ESCAPE '\\' Sql\_num: its digits Sql\_body: its text as it is: the program's own SQL code Sql\_script: for the mysql client: DELIMITER d, each part then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no part holds (as a MIME boundary) Sql\_query: its text with its ? places; the values go to the driver beside it, q.binds
+sql.script(\[statements: \[s, …\]\]): for the mysql program, statements within a statement: DELIMITER d, each statement then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no statement holds (as a MIME boundary); a statement with values is none of it (the program sends no values)
 
 ```
-? use("sql"); str(Sql_ident("my \"t\""))
-> "\"my \"\"t\"\"\""
-? use("sql"); str(Sql_ident_mysql("order"))
-> "`order`"
-? use("sql"); str(Sql_num(-42))
-> "-42"
-? use("sql"); str.to_substrings(str(sql.script(sql.body("BEGIN SELECT 1; END"), sql.body("SELECT $$"))), "\n")
-> ["DELIMITER $$1","BEGIN SELECT 1; END $$1","SELECT $$ $$1","DELIMITER ;",""]
+? use("sql"); str(sql.column("year_birth"))
+> "\"year_birth\""
+? use("sql"); my(tr= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); str.to_substrings(str(sql.script([statements: [tr]])), "\n")
+> ["DELIMITER $$","CREATE TRIGGER person_added AFTER INSERT ON \"person\" FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$","DELIMITER ;",""]
 ```
 
-Calls: [`sql.swap`](#sql.swap)
-
-<a id="sql.string"></a>
-### `sql.string(str s)` (sql)
-
-a literal of s, a str (a Sql\_str) or a Sql\_like (a Sql\_pattern, with its ESCAPE)
+Calls: [`if`](#if)
 
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
@@ -4980,7 +4949,7 @@ Calls: [`html.render`](#html.render)
 <a id="html.own_attr"></a>
 ### `html.own_attr(a)` (html)
 
-a, an attribute \[name, value\]: a name of the standard's or one of your own (data-…); an address an html\_address
+a, an attribute \[name, value\]: a name of the standard's or one of your own (data-…); an address an html.address
 
 Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`not`](#not), [`or`](#or), [`url`](#url)
 
@@ -4989,10 +4958,43 @@ Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`not`](#not), [`or`](#or)
 
 the str s with each \[a, b\] of pairs, in their order, a replaced by b
 
-<a id="sql.part"></a>
-### `sql.part(Sql_body p)` (sql)
+<a id="sql.form"></a>
+### `sql.form(sql q, list vs)` (sql)
 
-p, a script's part, a Sql\_body or a Sql\_query
+the statement of x and the values vs: a sql as it is (with no more values), a text with its values, a list of parts (with no values of its own)
+
+Calls: [`error`](#error), [`if`](#if)
+
+<a id="sql.made"></a>
+### `sql.made(ps, vs)` (sql)
+
+the statement of the parts ps, each a text or a name, and the values vs, one for each ? of its texts; a text that holds a 0 byte refused
+
+Calls: [`error`](#error), [`if`](#if), [`sql.places`](#sql.places), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str), [`sum`](#sum)
+
+<a id="sql.named"></a>
+### `sql.named(s)` (sql)
+
+the name s in "…", each " doubled; no name, or one that holds a 0 byte, refused
+
+Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str), [`sql.swap`](#sql.swap)
+
+<a id="sql.part"></a>
+### `sql.part(str t)` (sql)
+
+a part of a statement, as its parts and its values: a text, a name (sql.table, sql.column) or a sql; any other refused
+
+<a id="sql.places"></a>
+### `sql.places(s)` (sql)
+
+the number of ? in the text s, each one a place of a value
+
+<a id="sql.statement"></a>
+### `sql.statement(sql q)` (sql)
+
+the text of q, a statement of a script; one with values refused: the mysql program sends none
+
+Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
 
 <a id="sql.swap"></a>
 ### `sql.swap(s, pairs)` (sql)
@@ -5000,18 +5002,6 @@ p, a script's part, a Sql\_body or a Sql\_query
 the str s with each \[a, b\] of pairs, in their order, a replaced by b
 
 Calls: [`for`](#for)
-
-<a id="sql.wild"></a>
-### `sql.wild(Sql_wild w)` (sql)
-
-w, refused when it is no wildcard (sql.any, sql.one)
-
-<a id="sql.wild_or_str"></a>
-### `sql.wild_or_str(p)` (sql)
-
-p, a str or a wildcard, else refused
-
-Calls: [`if`](#if), [`sql.wild`](#sql.wild)
 
 <a id="url.cut"></a>
 ### `url.cut(s, t)` (url)

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.3.79a; released: 0.2.0)</small>
+<small>(v0.3.79b; released: 0.2.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -1067,28 +1067,30 @@ Output:
 <a href="/search?q=x%3Cy%20%26%20z">find x&lt;y &amp; z</a>
 ```
 
-SQL: a literal quotes its text, a LIKE pattern escapes its own `%` and `_` and
-takes its wildcards as values (`sql.any`, `sql.one`), and a query binds its values
-beside the text, never splicing them in.
+SQL: a statement's text is known when compiled, each value goes beside it at a `?`, never
+spliced in, and a name of a table or a column (`sql.table`, `sql.column`) is quoted where it
+stands; a statement made of parts takes the values of its parts. (The form of 0.4.0: later a
+statement is a tree of parts, so statements can be joined.)
 
 ```text
 [rud1]
 use("sql");
-my(term= "50%_off", name= "O'Brien");
-say(sql.string(name));
-say(sql.string(sql.like(term, sql.any)));
-my(q= sql.query("SELECT id FROM papers WHERE holder = ?", [name]));
+my(name= "O'Brien", born= 1970);
+my(q= sql("SELECT id, name FROM person WHERE name = ?", [name]));
 say(q);
-say(q.binds);
+say(q.values);
+my(older= sql(["SELECT id FROM ", sql.table("person"), sql(" WHERE year_birth < ?", [born])]));
+say(older);
+say(older.values);
 ```
 
 Output:
 
 ```text
-'O''Brien'
-'50\%\_off%' ESCAPE '\'
-SELECT id FROM papers WHERE holder = ?
+SELECT id, name FROM person WHERE name = ?
 ["O'Brien"]
+SELECT id FROM "person" WHERE year_birth < ?
+[1970]
 ```
 
 ## Classic programs
