@@ -753,7 +753,7 @@ written \f[CR]!v\f[R]; a literal condition is a compile error,
 \f[CR]while(1, \&...)\f[R] is \f[CR]while(True, \&...)\f[R].
 rud1 tests emptiness where gp tests zeroness:
 \f[CR]if([0, 0], \&...)\f[R] takes its first branch.
-Under \f[CR]\-p.condition=strict\f[R] a condition takes a
+Under \f[CR]\-p.bool_mode=strict\f[R] a condition takes a
 \f[CR]bool\f[R] only (decision 521).
 .IP
 .EX

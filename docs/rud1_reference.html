@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80c; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80d; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -267,6 +267,8 @@ href="#bitset"><code>bitset</code></a>, <a
 href="#bittest"><code>bittest</code></a>, <a
 href="#bitxor"><code>bitxor</code></a>, <a
 href="#shift"><code>shift</code></a></li>
+<li><strong>bool_mode</strong>: <a
+href="#bool_mode"><code>bool_mode</code></a></li>
 <li><strong>ccy</strong>: <a href="#ccy"><code>ccy</code></a>, <a
 href="#ccy.codes"><code>ccy.codes</code></a></li>
 <li><strong>control</strong>: <a href="#.self"><code>.self</code></a>,
@@ -368,8 +370,6 @@ href="#stdout"><code>stdout</code></a>, <a
 href="#str._print"><code>str._print</code></a>, <a
 href="#str._say"><code>str._say</code></a>, <a
 href="#write"><code>write</code></a></li>
-<li><strong>lax_bool</strong>: <a
-href="#lax_bool"><code>lax_bool</code></a></li>
 <li><strong>lists</strong>: <a href="#apply"><code>apply</code></a>, <a
 href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
@@ -573,6 +573,7 @@ href="#.ticker"><code>.ticker</code></a>, <a
 href="#.tid"><code>.tid</code></a>, <a
 href="#.timeout"><code>.timeout</code></a>, <a
 href="#.tries"><code>.tries</code></a>, <a
+href="#.yield_every"><code>.yield_every</code></a>, <a
 href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
 href="#task"><code>task</code></a>, <a
@@ -639,6 +640,7 @@ href="#int64"><code>int64</code></a>, <a
 href="#int64be"><code>int64be</code></a>, <a
 href="#int64le"><code>int64le</code></a>, <a
 href="#int8"><code>int8</code></a>, <a
+href="#is_T"><code>is_T</code></a>, <a
 href="#list"><code>list</code></a>, <a href="#nat"><code>nat</code></a>,
 <a href="#num"><code>num</code></a>, <a
 href="#rat"><code>rat</code></a>, <a href="#real"><code>real</code></a>,
@@ -989,6 +991,12 @@ binds: ._types.bool() the type, ._types.bool(x) the cast</p>
 <h3 id="h_writex-io"><code>h._write(x)</code> (io)</h3>
 <p>the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output's</p>
+<p><a id=".yield_every"></a></p>
+<h3 id="t_yield_everyn-tasks"><code>t._yield_every(n)</code>
+(tasks)</h3>
+<p>the steps the task t runs between its turns, given before its run
+(ARU): task(f)._yield_every(1)._run() turns at every round; 250 by
+default, -p.task.yield_every=N; its value t</p>
 <p><a id="op-2f"></a></p>
 <h3 id="a--b-operators-6"><code>a / b</code> (operators)</h3>
 <p>the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an
@@ -1693,6 +1701,29 @@ href="#if"><code>if</code></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; of a str the bool it
 writes, bool("False") is False (AQP)</p>
+<p><a id="bool_mode"></a></p>
+<h3 id="bool_mode-bool_mode"><code>bool_mode</code> (bool_mode)</h3>
+<p>what a condition takes (ARW, 2026-12-21; before, lax_bool and
+-p.condition)</p>
+<p>The mode is on the policy scale: dflt (0, rud1's own and the
+default), strict (1), lax (2). Under dflt and lax a condition (of if,
+while, !, and, or, a guard) takes a value of any type by that type's
+view bool(x) (AQP: a view named by its target type): False for the
+type's zero or empty (0, "", [], an empty record, set or bytes value),
+True for everything else ("0", [0], [[]] are True); under strict a
+condition takes a bool only (decision 521). From outside,
+-p.bool_mode=strict, it binds the code; in code
+use("bool_mode").strict() asks strict conditions to the end of the
+block, and use("bool_mode").lax() lax ones, written out where a company
+policy (an overlay's startup) moved the default to strict. The
+normalized code shows each condition under use("bool_mode").lax() as its
+comparison (n != 0, #L != 0), or as bool_mode.bool(x) where the type is
+not seen in the code; a text or bytes literal as written. A literal
+condition is fixed when compiled, the compile error "this branch never
+runs" (ALU), and so is a list written out (479).</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bool_mode&quot;).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
+</table></div>
 <p><a id="bytes"></a></p>
 <h3 id="bytesx-form-types"><code>bytes(x[, form])</code> (types)</h3>
 <p>the UTF-8 bytes of the str x (of its form), #bytes("é") is 2; of a
@@ -2104,7 +2135,7 @@ chmod(2)</p>
 <p>the names in the folder at path, sorted, without . and ..</p>
 <p><a id="fs.mkdir"></a></p>
 <h3 id="fsmkdirpath-io"><code>fs.mkdir(path)</code> (io)</h3>
-<p>makes the folder path</p>
+<p>makes the folder path, 0770 cut by the umask</p>
 <p><a id="fs.read"></a></p>
 <h3 id="fsreadpath-io"><code>fs.read(path)</code> (io)</h3>
 <p>the bytes of the file at path, read whole</p>
@@ -2200,7 +2231,11 @@ href="#if"><code>if</code></a></p>
 <p><a id="fs.write"></a></p>
 <h3 id="fswritepath-b-io"><code>fs.write(path, b)</code> (io)</h3>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
-what was there</p>
+what was there: a new file beside the end of its links, renamed over it;
+mode: "in_place" writes the file itself; a new file 0660, cut by the
+umask (ARX). Replace / in_place: other symlinks see it X / X, other hard
+links see it - / X (in_place warns, [file.hard_links]), mode kept X / X,
+owner kept - / X, atomic X / -</p>
 <p><a id="gcd"></a></p>
 <h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
 <p>the greatest common divisor of whole numbers, of two or of a list's
@@ -2394,6 +2429,13 @@ little-endian</p>
 <p><a id="int8"></a></p>
 <h3 id="int8-types"><code>int8</code> (types)</h3>
 <p>the aspect of bytes as signed bytes, -128 to 127</p>
+<p><a id="is_T"></a></p>
+<h3 id="is_tx-types"><code>is_T(x)</code> (types)</h3>
+<p>whether x is of the type T, a test for every type, the language's or
+the program's, made from the type (ARV): is_str(x), is_uint(x), is_cp(x)
+after type cp = uint {0..55295, 57344..1114111}; a narrowed type runs
+its check, a union tests its members; False or True; a call form, not a
+value</p>
 <p><a id="is_assigned"></a></p>
 <h3 id="is_assignedx-states"><code>is_assigned(x)</code> (states)</h3>
 <p>whether the name x has been assigned, unset otherwise</p>
@@ -2404,25 +2446,6 @@ error passed on (is_defined(1/0) is the error)</p>
 <p><a id="is_missing"></a></p>
 <h3 id="is_missingp-states"><code>is_missing(p)</code> (states)</h3>
 <p>whether the optional parameter p was left out of the call</p>
-<p><a id="lax_bool"></a></p>
-<h3 id="lax_bool-lax_bool"><code>lax_bool</code> (lax_bool)</h3>
-<p>conditions that take any value (the user: "We can suply some cast_ or
-lax_ modules.")</p>
-<p>With use("lax_bool") in a scope, a condition there (of if, while, !,
-and, or, a guard) takes a value of any type by that type's view bool(x)
-(AQP: a view named by its target type): False for the type's zero or
-empty (0, "", [], an empty record, set or bytes value), True for
-everything else ("0", [0], [[]] are True). It is in force by default
-(AKQ); under -p.condition=strict or after no("lax_bool") a condition
-takes a bool only (decision 521, ALD). The normalized code shows each
-such condition as its comparison (n != 0, #L != 0), or as
-lax_bool.bool(x) where the type is not seen in the code; a text or bytes
-literal as written. A literal condition is fixed when compiled, the
-compile error "this branch never runs" (ALU), and so is a list written
-out (479).</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;lax_bool&quot;); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
-</table></div>
 <p><a id="lcm"></a></p>
 <h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
 <p>the least common multiple of whole numbers, of two or of a list's
@@ -3712,6 +3735,17 @@ number past 2^64 has its answer</p>
 <p>Calls: <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#abs"><code>abs</code></a>, <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.bool_mode"></a></p>
+<h3 id="__core__bool_modex-core"><code>__CORE__.bool_mode(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>x where a bool is expected, where lax conditions are in force
+(bool_mode dflt or lax): its type's view bool(x), False for the type's
+zero or empty (0, "", [], an empty record, set or bytes value), True for
+everything else ("0", [0], [[]] are True); oo and -oo True; a value not
+defined stays as it is</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l-core"><code>__CORE__.call(name, L)</code>
 (<strong>CORE</strong>)</h3>
@@ -4207,16 +4241,6 @@ href="#sum"><code>sum</code></a></p>
 <p>the kind of x as a message names it: "a bool", "a str", "a list", "a
 bytes value", "a number" (oo and -oo too, decision 717); "" if not
 defined</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a></p>
-<p><a id="__CORE__.lax_bool"></a></p>
-<h3 id="__core__lax_boolx-core"><code>__CORE__.lax_bool(x)</code>
-(<strong>CORE</strong>)</h3>
-<p>x where a bool is expected, under use("lax_bool"): its type's view
-bool(x), False for the type's zero or empty (0, "", [], an empty record,
-set or bytes value), True for everything else ("0", [0], [[]] are True);
-oo and -oo True; a value not defined stays as it is</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>

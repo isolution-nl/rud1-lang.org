@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80c; released: 0.4.0)</small>
+<small>(v0.5.80d; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -26,6 +26,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bare_004**: [`bare_004`](#bare_004)
 - **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bits`](#bits), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **bool_mode**: [`bool_mode`](#bool_mode)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
 - **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
@@ -35,7 +36,6 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
 - **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.lines`](#.lines), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.separator`](#.separator), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`lines`](#lines), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lax_bool**: [`lax_bool`](#lax_bool)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
@@ -44,9 +44,9 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **sql**: [`sql`](#sql), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.reports`](#.reports), [`.run`](#.run), [`.signal`](#.signal), [`.signals`](#.signals), [`.signals.clear`](#.signals.clear), [`.signals.hup`](#.signals.hup), [`.signals.int`](#.signals.int), [`.signals.term`](#.signals.term), [`.signals.usr1`](#.signals.usr1), [`.signals.usr2`](#.signals.usr2), [`.signals.wait`](#.signals.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_substrings`](#str.to_substrings), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`.types`](#.types), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
@@ -405,6 +405,11 @@ the language's types, .\_types.str, .\_types.uint, whatever the program binds: .
 ### `h._write(x)` (io)
 
 the bytes (or the text) x to the handle h as they are; .\_write(x) standard output's
+
+<a id=".yield_every"></a>
+### `t._yield_every(n)` (tasks)
+
+the steps the task t runs between its turns, given before its run (ARU): task(f).\_yield\_every(1).\_run() turns at every round; 250 by default, -p.task.yield\_every=N; its value t
 
 <a id="op-2f"></a>
 ### `a / b` (operators)
@@ -1074,6 +1079,18 @@ Calls: [`binxor`](#binxor)
 
 x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("False") is False (AQP)
 
+<a id="bool_mode"></a>
+### `bool_mode` (bool_mode)
+
+what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
+
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); under strict a condition takes a bool only (decision 521). From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (an overlay's startup) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool\_mode.bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
+
+```
+? use("bool_mode").lax(); my(f(L)= if(L, "y", "n")); f([0])
+> "y"
+```
+
 <a id="bytes"></a>
 ### `bytes(x[, form])` (types)
 
@@ -1504,7 +1521,7 @@ the names in the folder at path, sorted, without . and ..
 <a id="fs.mkdir"></a>
 ### `fs.mkdir(path)` (io)
 
-makes the folder path
+makes the folder path, 0770 cut by the umask
 
 <a id="fs.read"></a>
 ### `fs.read(path)` (io)
@@ -1584,7 +1601,7 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 <a id="fs.write"></a>
 ### `fs.write(path, b)` (io)
 
-writes the bytes (or the str) b to the file at path, whole, replacing what was there
+writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; mode: "in\_place" writes the file itself; a new file 0660, cut by the umask (ARX). Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
 ### `gcd(x, @y[...1])` (numbers)
@@ -1790,6 +1807,11 @@ the aspect of bytes as 64-bit two's complement whole numbers, little-endian
 
 the aspect of bytes as signed bytes, -128 to 127
 
+<a id="is_T"></a>
+### `is_T(x)` (types)
+
+whether x is of the type T, a test for every type, the language's or the program's, made from the type (ARV): is\_str(x), is\_uint(x), is\_cp(x) after type cp = uint {0..55295, 57344..1114111}; a narrowed type runs its check, a union tests its members; False or True; a call form, not a value
+
 <a id="is_assigned"></a>
 ### `is_assigned(x)` (states)
 
@@ -1804,18 +1826,6 @@ whether x holds a value, no state (undef, unset, inf): a bool, the error passed 
 ### `is_missing(p)` (states)
 
 whether the optional parameter p was left out of the call
-
-<a id="lax_bool"></a>
-### `lax_bool` (lax_bool)
-
-conditions that take any value (the user: "We can suply some cast\_ or lax\_ modules.")
-
-With use("lax\_bool") in a scope, a condition there (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True). It is in force by default (AKQ); under -p.condition=strict or after no("lax\_bool") a condition takes a bool only (decision 521, ALD). The normalized code shows each such condition as its comparison (n != 0, \#L != 0), or as lax\_bool.bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
-
-```
-? use("lax_bool"); my(f(L)= if(L, "y", "n")); f([0])
-> "y"
-```
 
 <a id="lcm"></a>
 ### `lcm(x, @y[...1])` (numbers)
@@ -3276,6 +3286,13 @@ where bit n of the whole number x lies above every bit that is not its sign (Aud
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`if`](#if)
 
+<a id="__CORE__.bool_mode"></a>
+### `__CORE__.bool_mode(x)` (__CORE__)
+
+x where a bool is expected, where lax conditions are in force (bool\_mode dflt or lax): its type's view bool(x), False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
+
+Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+
 <a id="__CORE__.call"></a>
 ### `__CORE__.call(name, L)` (__CORE__)
 
@@ -3587,13 +3604,6 @@ Calls: [`sint`](#sint), [`sum`](#sum)
 ### `__CORE__.kind(x)` (__CORE__)
 
 the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number" (oo and -oo too, decision 717); "" if not defined
-
-Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
-
-<a id="__CORE__.lax_bool"></a>
-### `__CORE__.lax_bool(x)` (__CORE__)
-
-x where a bool is expected, under use("lax\_bool"): its type's view bool(x), False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 

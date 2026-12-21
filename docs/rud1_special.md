@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80c; released: 0.4.0)</small>
+<small>(v0.5.80d; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -459,14 +459,14 @@ manual's.
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs
     where it is written and reads it as it is then.
-71. **A condition takes any value, by default.** `lax_bool` is in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
-    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.condition=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("lax_bool")` refused; in the code `no("lax_bool")` asks it to the block's end), and a
+71. **A condition takes any value, by default.** lax conditions (`bool_mode` dflt) are in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
+    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool_mode=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("bool_mode").lax()` refused; in the code `use("bool_mode").strict()` asks it to the block's end), and a
     condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.
 72. **`1 === True` is `False`.** A `bool` is no number (rule 1): `True` is not 1 and
     `False` not 0, so `say([1 === True, u1(True) === 1])` is `[False,True]`: `===` tells whether two values are the
     same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (AQQ: a native `u1`, as a `uint` is far too wide for a `bool`).
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
-    `1 == (1 == 1)` holds; in rud1 a condition (with `lax_bool`, above) reads a number as a truth, a
+    `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool_mode`, above) reads a number as a truth, a
     comparison never does (APM, queue 425, batch 77).
 73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it
     silently (batch 98). In `[… | x <- d]` and `for(x <- d, …)` the `x`

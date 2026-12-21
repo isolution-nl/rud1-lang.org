@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html" class="here">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80c; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80d; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -938,14 +938,14 @@ A line read from input ends in its line end, which is no part of a number: <code
 is written, never a later one, so <code class="long">my.mut(c= 0); my(f()= c); c= 2; f()</code> is the compile error <code class="long">a function reads the mut 'c' of an enclosing block: … pass it as an argument</code> (2026-12-09); the value comes in as an argument, <code class="long">my.mut(c= 0); my(f(k)= k); c= 2; f(c)</code> is 2.
 A block written in place (<code>if</code>, <code>while</code>, <code>do {…} until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs
 where it is written and reads it as it is then.</li>
-<li><strong>A condition takes any value, by default.</strong> <code>lax_bool</code> is in force (2026-12-09): <code class="long">my(f(x)= if(x, 1, 2)); [!5, !0, f("")]</code> is
-<code>[False,True,2]</code>, <code>0</code>, <code>""</code> and <code>[]</code> false, the rest true. <code>-p.condition=strict</code> blocks it (ALD, 2026-12-09; from outside it binds the code, <code>use("lax_bool")</code> refused; in the code <code>no("lax_bool")</code> asks it to the block's end), and a
+<li><strong>A condition takes any value, by default.</strong> lax conditions (<code>bool_mode</code> dflt) are in force (2026-12-09): <code class="long">my(f(x)= if(x, 1, 2)); [!5, !0, f("")]</code> is
+<code>[False,True,2]</code>, <code>0</code>, <code>""</code> and <code>[]</code> false, the rest true. <code>-p.bool_mode=strict</code> blocks it (ALD, 2026-12-09; from outside it binds the code, <code>use("bool_mode").lax()</code> refused; in the code <code>use("bool_mode").strict()</code> asks it to the block's end), and a
 condition takes a <code>bool</code> only (decision 521): the same code is then <code class="long">a condition takes a bool, not a uint: write True</code>.</li>
 <li><strong><code>1 === True</code> is <code>False</code>.</strong> A <code>bool</code> is no number (rule 1): <code>True</code> is not 1 and
 <code>False</code> not 0, so <code class="long">say([1 === True, u1(True) === 1])</code> is <code>[False,True]</code>: <code>===</code> tells whether two values are the
 same, and a <code>uint</code> and a <code>bool</code> never are, while the conversion <code>u1(True)</code> is written and gives 1 (AQQ: a native <code>u1</code>, as a <code>uint</code> is far too wide for a <code>bool</code>).
 Comparing them is no question to ask: <code>say(1 == True)</code> is the compile error <code class="long">'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)</code>. In Perl and gp a truth is a number, and
-<code>1 == (1 == 1)</code> holds; in rud1 a condition (with <code>lax_bool</code>, above) reads a number as a truth, a
+<code>1 == (1 == 1)</code> holds; in rud1 a condition (with lax conditions, <code>bool_mode</code>, above) reads a number as a truth, a
 comparison never does (APM, queue 425, batch 77).</li>
 <li><strong>An element of a dictionary is its key and value together.</strong> A key is data too, so no walk drops it
 silently (batch 98). In <code>[… | x &lt;- d]</code> and <code>for(x &lt;- d, …)</code> the <code>x</code>

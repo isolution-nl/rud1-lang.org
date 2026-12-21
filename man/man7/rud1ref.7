@@ -79,6 +79,8 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]bitor\f[R], \f[CR]bits\f[R], \f[CR]bitset\f[R],
 \f[CR]bittest\f[R], \f[CR]bitxor\f[R], \f[CR]shift\f[R]
 .IP \(bu 2
+\f[B]bool_mode\f[R]: \f[CR]bool_mode\f[R]
+.IP \(bu 2
 \f[B]ccy\f[R]: \f[CR]ccy\f[R], \f[CR]ccy.codes\f[R]
 .IP \(bu 2
 \f[B]control\f[R]: \f[CR].self\f[R], \f[CR]BEGIN\f[R], \f[CR]END\f[R],
@@ -127,8 +129,6 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]read\f[R], \f[CR]say\f[R], \f[CR]sayf\f[R], \f[CR]stderr\f[R],
 \f[CR]stdin\f[R], \f[CR]stdout\f[R], \f[CR]str._print\f[R],
 \f[CR]str._say\f[R], \f[CR]write\f[R]
-.IP \(bu 2
-\f[B]lax_bool\f[R]: \f[CR]lax_bool\f[R]
 .IP \(bu 2
 \f[B]lists\f[R]: \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R],
 \f[CR]col\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
@@ -207,7 +207,8 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].signals.usr1\f[R], \f[CR].signals.usr2\f[R],
 \f[CR].signals.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
 \f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
-\f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R], \f[CR]timer\f[R]
+\f[CR].yield_every\f[R], \f[CR]pipe\f[R], \f[CR]signal\f[R],
+\f[CR]task\f[R], \f[CR]timer\f[R]
 .IP \(bu 2
 \f[B]text\f[R]: \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R],
 \f[CR]NFKC\f[R], \f[CR]NFKD\f[R], \f[CR]codepoint\f[R],
@@ -233,15 +234,15 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]int16be\f[R], \f[CR]int16le\f[R], \f[CR]int32\f[R],
 \f[CR]int32be\f[R], \f[CR]int32le\f[R], \f[CR]int64\f[R],
 \f[CR]int64be\f[R], \f[CR]int64le\f[R], \f[CR]int8\f[R],
-\f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R],
-\f[CR]real\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
-\f[CR]s16le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R],
-\f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R],
-\f[CR]sint\f[R], \f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R],
-\f[CR]u1\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R],
-\f[CR]u16le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R],
-\f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R],
-\f[CR]uint\f[R], \f[CR]uint1\f[R], \f[CR]uint16\f[R],
+\f[CR]is_T\f[R], \f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]num\f[R],
+\f[CR]rat\f[R], \f[CR]real\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
+\f[CR]s16be\f[R], \f[CR]s16le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R],
+\f[CR]s32le\f[R], \f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R],
+\f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]sleb128\f[R], \f[CR]srat\f[R],
+\f[CR]str\f[R], \f[CR]u1\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
+\f[CR]u16be\f[R], \f[CR]u16le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R],
+\f[CR]u32le\f[R], \f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R],
+\f[CR]u8\f[R], \f[CR]uint\f[R], \f[CR]uint1\f[R], \f[CR]uint16\f[R],
 \f[CR]uint16be\f[R], \f[CR]uint16le\f[R], \f[CR]uint2\f[R],
 \f[CR]uint32\f[R], \f[CR]uint32be\f[R], \f[CR]uint32le\f[R],
 \f[CR]uint4\f[R], \f[CR]uint64\f[R], \f[CR]uint64be\f[R],
@@ -473,6 +474,10 @@ binds: ._types.bool() the type, ._types.bool(x) the cast
 .SS \f[CB]h._write(x)\f[B] (io)
 the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output\(aqs
+.SS \f[CB]t._yield_every(n)\f[B] (tasks)
+the steps the task t runs between its turns, given before its run (ARU):
+task(f)._yield_every(1)._run() turns at every round; 250 by default,
+\-p.task.yield_every=N; its value t
 .SS \f[CB]a / b\f[B] (operators)
 the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an error
 .SS \f[CB]a // b\f[B] (operators)
@@ -1282,6 +1287,33 @@ Calls: \f[CR]binxor\f[R]
 .SS \f[CB]bool(x)\f[B] (types)
 x as a bool: bool() the type, bool(1) True; of a str the bool it writes,
 bool(\(dqFalse\(dq) is False (AQP)
+.SS \f[CB]bool_mode\f[B] (bool_mode)
+what a condition takes (ARW, 2026\-12\-21; before, lax_bool and
+\-p.condition)
+.PP
+The mode is on the policy scale: dflt (0, rud1\(aqs own and the
+default), strict (1), lax (2).
+Under dflt and lax a condition (of if, while, !, and, or, a guard) takes
+a value of any type by that type\(aqs view bool(x) (AQP: a view named by
+its target type): False for the type\(aqs zero or empty (0, \(dq\(dq,
+[], an empty record, set or bytes value), True for everything else
+(\(dq0\(dq, [0], [[]] are True); under strict a condition takes a bool
+only (decision 521).
+From outside, \-p.bool_mode=strict, it binds the code; in code
+use(\(dqbool_mode\(dq).strict() asks strict conditions to the end of the
+block, and use(\(dqbool_mode\(dq).lax() lax ones, written out where a
+company policy (an overlay\(aqs startup) moved the default to strict.
+The normalized code shows each condition under
+use(\(dqbool_mode\(dq).lax() as its comparison (n != 0, #L != 0), or as
+bool_mode.bool(x) where the type is not seen in the code; a text or
+bytes literal as written.
+A literal condition is fixed when compiled, the compile error \(dqthis
+branch never runs\(dq (ALU), and so is a list written out (479).
+.IP
+.EX
+? use(\(dqbool_mode\(dq).lax(); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
+> \(dqy\(dq
+.EE
 .SS \f[CB]bytes(x[, form])\f[B] (types)
 the UTF\-8 bytes of the str x (of its form), #bytes(\(dq\('e\(dq) is 2;
 of a list its numbers from \-128 to 255; bytes() the type; str(b) the
@@ -1676,7 +1708,7 @@ whether there is something at path
 the names in the folder at path, sorted, without .
 and ..
 .SS \f[CB]fs.mkdir(path)\f[B] (io)
-makes the folder path
+makes the folder path, 0770 cut by the umask
 .SS \f[CB]fs.read(path)\f[B] (io)
 the bytes of the file at path, read whole
 .SS \f[CB]fs.remove(path)\f[B] (io)
@@ -1750,7 +1782,12 @@ Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 \f[CR]fs.tree.tree_runs\f[R], \f[CR]if\f[R]
 .SS \f[CB]fs.write(path, b)\f[B] (io)
 writes the bytes (or the str) b to the file at path, whole, replacing
-what was there
+what was there: a new file beside the end of its links, renamed over it;
+mode: \(dqin_place\(dq writes the file itself; a new file 0660, cut by
+the umask (ARX).
+Replace / in_place: other symlinks see it X / X, other hard links see it
+\- / X (in_place warns, [file.hard_links]), mode kept X / X, owner kept
+\- / X, atomic X / \-
 .SS \f[CB]gcd(x, \(aty[...1])\f[B] (numbers)
 the greatest common divisor of whole numbers, of two or of a list\(aqs
 elements, never negative, gcd(0, 0) 0 (gp\(aqs gcd; AHO)
@@ -1925,6 +1962,12 @@ the aspect of bytes as 64\-bit two\(aqs complement whole numbers,
 little\-endian
 .SS \f[CB]int8\f[B] (types)
 the aspect of bytes as signed bytes, \-128 to 127
+.SS \f[CB]is_T(x)\f[B] (types)
+whether x is of the type T, a test for every type, the language\(aqs or
+the program\(aqs, made from the type (ARV): is_str(x), is_uint(x),
+is_cp(x) after type cp = uint {0..55295, 57344..1114111}; a narrowed
+type runs its check, a union tests its members; False or True; a call
+form, not a value
 .SS \f[CB]is_assigned(x)\f[B] (states)
 whether the name x has been assigned, unset otherwise
 .SS \f[CB]is_defined(x)\f[B] (states)
@@ -1932,27 +1975,6 @@ whether x holds a value, no state (undef, unset, inf): a bool, the error
 passed on (is_defined(1/0) is the error)
 .SS \f[CB]is_missing(p)\f[B] (states)
 whether the optional parameter p was left out of the call
-.SS \f[CB]lax_bool\f[B] (lax_bool)
-conditions that take any value (the user: \(dqWe can suply some cast_ or
-lax_ modules.\(dq)
-.PP
-With use(\(dqlax_bool\(dq) in a scope, a condition there (of if, while,
-!, and, or, a guard) takes a value of any type by that type\(aqs view
-bool(x) (AQP: a view named by its target type): False for the type\(aqs
-zero or empty (0, \(dq\(dq, [], an empty record, set or bytes value),
-True for everything else (\(dq0\(dq, [0], [[]] are True).
-It is in force by default (AKQ); under \-p.condition=strict or after
-no(\(dqlax_bool\(dq) a condition takes a bool only (decision 521, ALD).
-The normalized code shows each such condition as its comparison (n != 0,
-#L != 0), or as lax_bool.bool(x) where the type is not seen in the code;
-a text or bytes literal as written.
-A literal condition is fixed when compiled, the compile error \(dqthis
-branch never runs\(dq (ALU), and so is a list written out (479).
-.IP
-.EX
-? use(\(dqlax_bool\(dq); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
-> \(dqy\(dq
-.EE
 .SS \f[CB]lcm(x, \(aty[...1])\f[B] (numbers)
 the least common multiple of whole numbers, of two or of a list\(aqs
 elements, never negative, 0 with a 0 (gp\(aqs lcm; AHO)
@@ -3047,6 +3069,14 @@ sign (Audit 05 M.15, batch 76), [x < 0], that bit (two\(aqs complement:
 2\(ha64 has its answer
 .PP
 Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.bool_mode(x)\f[B] (\f[B]CORE\f[B])
+x where a bool is expected, where lax conditions are in force (bool_mode
+dflt or lax): its type\(aqs view bool(x), False for the type\(aqs zero
+or empty (0, \(dq\(dq, [], an empty record, set or bytes value), True
+for everything else (\(dq0\(dq, [0], [[]] are True); oo and \-oo True; a
+value not defined stays as it is
+.PP
+Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.call(name, L)\f[B] (\f[B]CORE\f[B])
 a call as a message shows it: str.substr(\(dqabc\(dq, 5, 1)
 .SS \f[CB]__CORE__.child_after(h, id, k, o)\f[B] (\f[B]CORE\f[B])
@@ -3362,14 +3392,6 @@ Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
 the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
 \(dqa list\(dq, \(dqa bytes value\(dq, \(dqa number\(dq (oo and \-oo
 too, decision 717); \(dq\(dq if not defined
-.PP
-Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
-.SS \f[CB]__CORE__.lax_bool(x)\f[B] (\f[B]CORE\f[B])
-x where a bool is expected, under use(\(dqlax_bool\(dq): its type\(aqs
-view bool(x), False for the type\(aqs zero or empty (0, \(dq\(dq, [], an
-empty record, set or bytes value), True for everything else (\(dq0\(dq,
-[0], [[]] are True); oo and \-oo True; a value not defined stays as it
-is
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.level(lv, place, on, v)\f[B] (\f[B]CORE\f[B])

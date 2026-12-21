@@ -1262,16 +1262,16 @@ A block written in place (\f[CR]if\f[R], \f[CR]while\f[R],
 \f[CR]do {\&...} until\f[R], \f[CR]for\f[R], \f[CR]._defer\f[R], a
 comprehension) runs where it is written and reads it as it is then.
 .IP "71." 4
-\f[B]A condition takes any value, by default.\f[R] \f[CR]lax_bool\f[R]
-is in force (2026\-12\-09):
+\f[B]A condition takes any value, by default.\f[R] lax conditions
+(\f[CR]bool_mode\f[R] dflt) are in force (2026\-12\-09):
 \f[CR]my(f(x)= if(x, 1, 2)); [!5, !0, f(\(dq\(dq)]\f[R] is
 \f[CR][False,True,2]\f[R], \f[CR]0\f[R], \f[CR]\(dq\(dq\f[R] and
 \f[CR][]\f[R] false, the rest true.
-\f[CR]\-p.condition=strict\f[R] blocks it (ALD, 2026\-12\-09; from
-outside it binds the code, \f[CR]use(\(dqlax_bool\(dq)\f[R] refused; in
-the code \f[CR]no(\(dqlax_bool\(dq)\f[R] asks it to the block\(aqs end),
-and a condition takes a \f[CR]bool\f[R] only (decision 521): the same
-code is then
+\f[CR]\-p.bool_mode=strict\f[R] blocks it (ALD, 2026\-12\-09; from
+outside it binds the code, \f[CR]use(\(dqbool_mode\(dq).lax()\f[R]
+refused; in the code \f[CR]use(\(dqbool_mode\(dq).strict()\f[R] asks it
+to the block\(aqs end), and a condition takes a \f[CR]bool\f[R] only
+(decision 521): the same code is then
 \f[CR]a condition takes a bool, not a uint: write True\f[R].
 .IP "72." 4
 \f[B]\f[CB]1 === True\f[B] is \f[CB]False\f[B].\f[R] A \f[CR]bool\f[R]
@@ -1286,8 +1286,9 @@ Comparing them is no question to ask: \f[CR]say(1 == True)\f[R] is the
 compile error
 \f[CR]\(aq1 == True\(aq: a uint and a bool are not compared (\(aq===\(aq tells whether two values are the same)\f[R].
 In Perl and gp a truth is a number, and \f[CR]1 == (1 == 1)\f[R] holds;
-in rud1 a condition (with \f[CR]lax_bool\f[R], above) reads a number as
-a truth, a comparison never does (APM, queue 425, batch 77).
+in rud1 a condition (with lax conditions, \f[CR]bool_mode\f[R], above)
+reads a number as a truth, a comparison never does (APM, queue 425,
+batch 77).
 .IP "73." 4
 \f[B]An element of a dictionary is its key and value together.\f[R] A
 key is data too, so no walk drops it silently (batch 98).
