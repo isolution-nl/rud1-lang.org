@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80g; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80h; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -542,8 +542,12 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <code>._dbg(x)</code>, <code>._panic(x)</code>, <code>._abort(x)</code>,
 bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
 loaded by themselves, so they stay small.</p>
+<p>Not here either: the reserved constants True, False, Pi, Euler, null
+(written ∅ too) and oo live directly under <code>__CORE__</code> (ASH
+additions 5, 18, 35, 36): written bare, never called, with no
+<code>._</code> form, and no binding takes one.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:29.9%"><col style="width:70.1%"></colgroup>
+<colgroup><col style="width:31.0%"><col style="width:69.0%"></colgroup>
 
 <thead>
 <tr>
@@ -832,30 +836,12 @@ other round.half_…)</td>
 </tr>
 <tr>
 <td><code>mark_once(x)</code></td>
-<td><code>._mark_once(x)</code> (mark_once, field, oo and the name
-spaces env, fs, process (queue 175, the author, 2026-12-02), the
-core's)</td>
+<td><code>._mark_once(x)</code> (mark_once, field and the name spaces
+env, fs, process (queue 175, the author, 2026-12-02), the core's)</td>
 </tr>
 <tr>
 <td><code>field(r, k)</code></td>
 <td><code>._field(r, k)</code></td>
-</tr>
-<tr>
-<td><code>oo</code></td>
-<td><code>._oo</code></td>
-</tr>
-<tr>
-<td><code>Pi</code></td>
-<td><code>._Pi</code> (as oo, the constants Pi and Euler (no name binds
-them) and the state null, written ∅ too (decision 710), the core's)</td>
-</tr>
-<tr>
-<td><code>Euler</code></td>
-<td><code>._Euler</code></td>
-</tr>
-<tr>
-<td><code>null</code></td>
-<td><code>._null</code></td>
 </tr>
 <tr>
 <td><code>env.get(k)</code></td>

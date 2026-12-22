@@ -38,9 +38,11 @@ hi
 ```
 
 - Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable, `n+= 1`; `~` joins
-  strings, `#x` is a length; `[1, 2, 3]` a list, `[a: 1, b: 2]` a record (`r.a`), `[:]` an empty
-  map; `(x) -> x + 1` a lambda, `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the
-  last; `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
+  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`),
+  `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
+  too) are the core's reserved constants, written bare and never bound; `(x) -> x + 1` a lambda,
+  `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
+  `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
   `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`; most bare
   names below are another way of writing one.
 
@@ -260,7 +262,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `num("1/3") + num("7")` is `22/3`
 - `real(x)` (the core's `._real(x)`): a number with a real value, as it is; a str is no real (num(s) reads one)
   e.g. `real(3/4)` is `0.75`
-- `grapheme(s)` (the core's `._grapheme(s)`): the characters (grapheme clusters) of the str s, a list of str; str.join(L) joins them back
+- `grapheme(s)` (the core's `._grapheme(s)`): the characters (grapheme clusters) of the str s, a list of str; L._join("") joins them back
   e.g. `grapheme("née")` is `["n","é","e"]`
 - `unicode(c)` (the core's `._unicode(c)`): what Unicode says of the code point c, a record (name, category, decomposition); the code point of a name
   e.g. `unicode(65).name` is `"LATIN CAPITAL LETTER A"`
@@ -280,14 +282,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   (its value is only compared with 0)
 - `field(r, k)` (the core's `._field(r, k)`): the field of the record r by the name k, a str
   e.g. `field([a: 1, b: 2], "b")` is `2`
-- `oo` (the core's `._oo`): infinity, above every number
-  e.g. `oo > 10^100` is `True`
-- `Pi` (the core's `._Pi`): the constant π, exact
-  (trud1 refuses it: not in the core)
-- `Euler` (the core's `._Euler`): Euler's constant γ
-  (trud1 refuses it: not in the core)
-- `null` (the core's `._null`): the state null, written ∅ too
-  e.g. `is_defined(null)` is `False`
 - `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; undef when it is not set
   e.g. `is_defined(env.get("HOME"))` is `True`
 - `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
@@ -299,7 +293,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba", []]`
-- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
+- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
   e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
 - `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
   e.g. `opts.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
@@ -471,8 +465,8 @@ Everything bound is read (`!x` marks one unread on purpose), and every value goe
 ```sh
 $ rud1 -e 'my(a= 1, b= 2); say(a);'
 1:10 error 'b' is bound and never read
-$ rud1 -e 'my(L= [3, 1, 2]); L._sort(); say(L);'
-1:19 error 'L._sort()': its value goes nowhere (void context): write _= L._sort()
+$ rud1 -e 'my(L= [3, 1, 2]); L._reverse(); say(L);'
+1:19 error 'L._reverse()': its value goes nowhere (void context): write _= L._reverse()
 ```
 
 A lambda does not assign an outer variable; a `for` loop does:

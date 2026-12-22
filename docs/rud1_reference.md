@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80g; released: 0.4.0)</small>
+<small>(v0.5.80h; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -644,7 +644,7 @@ Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, 
 - fc → str.to\_casefold
 
 ```
-? use("_perlish"); ["a red fox"._splitw.ucfirst.join(" "), str.uc("ß"), "ABC"._lcfirst()]
+? use("_perlish"); [" "._join("a red fox"._splitw.ucfirst()), str.uc("ß"), "ABC"._lcfirst()]
 > ["A Red Fox","SS","aBC"]
 ? use("_perlish"); [["Ab", "cD"]._lc(), str.fc("Straße")]
 > [["ab","cd"],"strasse"]
@@ -793,6 +793,8 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 
 Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(c, x)`, `._violation(x)`, `._unset()`, `._near(x, y, e)`; the bit functions, `._bitand(a, b)` and the rest, bare by `use("bits", __MAIN__)`; the levels `._alert(x)`, `._err(x)`, `._notice(x)`, `._info(x)`, `._dbg(x)`, `._panic(x)`, `._abort(x)`, bare by `use("syslog", __MAIN__)`. The bare modules are loaded by themselves, so they stay small.
 
+Not here either: the reserved constants True, False, Pi, Euler, null (written ∅ too) and oo live directly under `__CORE__` (ASH additions 5, 18, 35, 36): written bare, never called, with no `._` form, and no binding takes one.
+
 - abs(x) → .\_abs(x)
 - warn(x) → .\_warn(x)
 - error(x) → .\_error(x)
@@ -860,12 +862,8 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 - NFKD(s) → .\_NFKD(s)
 - NF1C(s) → .\_NF1C(s)
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
-- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field, oo and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's
+- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's
 - field(r, k) → .\_field(r, k)
-- oo → .\_oo
-- Pi → .\_Pi -- as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's
-- Euler → .\_Euler
-- null → .\_null
 - env.get(k) → .\_env.get(k) -- as env.names()
 - fs.read(p) → .\_fs.read(p) -- as the other fs. functions
 - process.start\_time() → .\_process.start\_time()
@@ -1622,7 +1620,7 @@ Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 <a id="grapheme"></a>
 ### `grapheme(s)` (text)
 
-the characters (grapheme clusters) of the str s, a list of str; str.join(L) the str of them; str.split(s) the same
+the characters (grapheme clusters) of the str s, a list of str; "".\_join(L) the str of them; str.split(s) the same
 
 <a id="guard"></a>
 ### `guard(e, h)` (control)
@@ -2099,11 +2097,13 @@ a handle on the file at path, for reading; open(path).\_mode(k) another kind, a 
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\]; short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
 
 ```
 ? opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
 > [n:5,args:["x"]]
+? opts(["-n", "5"], [n: 3, count: 7])
+> [n:5,count:7,args:[]]
 ? opts(["-lw", "a", "b"], [l: [short: "l", type: bool()], w: [short: "w", type: bool()]], ["FILE..."])
 > [l:True,w:True,args:["a","b"]]
 ```
@@ -2425,7 +2425,7 @@ the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(g,
 > [b:2]
 ```
 
-Calls: [`__CORE__.walked`](#__CORE__.walked)
+Calls: [`__CORE__.walked`](#__CORE__.walked), [`bool`](#bool)
 
 <a id="set"></a>
 ### `set(L)` (lists)
@@ -2706,9 +2706,9 @@ whether s is its own title case
 whether s is its own upper case, str.to\_uppercase(s)
 
 <a id="str.join"></a>
-### `str.join(L, sep)` (text)
+### `str.join(sep, L)` (text)
 
-the str of the list L of str, sep between each two: str.join(\["a", "b"\], "-") is "a-b"
+the str of the list L, each element through str(x), sep between each two: str.join("-", \["a", 1\]) is "a-1"; "-".\_join(L) and L.\_join("-") the same, L.\_join() L itself
 
 <a id="str.lc"></a>
 ### `str.lc` (text)
@@ -3760,6 +3760,13 @@ a start's option r as the host takes it (decision 715): oo is a state and no par
 
 Calls: [`and`](#and), [`if`](#if), [`names`](#names), [`or`](#or)
 
+<a id="__CORE__.opts_given"></a>
+### `__CORE__.opts_given(op, n, o)` (__CORE__)
+
+an option of opts's spec given by its default alone (ASI 2, batch 109), \[n: 3\], as its record: the type from the value (a whole number 0 or more uint(), a negative one sint(), a str str(), False a bool() one), the default the value, a one-letter name its own short option (-n), a longer one the long form only (--count); a record (a list) stays as it is
+
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`sint`](#sint), [`str`](#str), [`uint`](#uint)
+
 <a id="__CORE__.opts_native"></a>
 ### `__CORE__.opts_native(t, z)` (__CORE__)
 
@@ -3793,7 +3800,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined)
 
 opts's spec and operands checked: \[the options, each as opts\_option gives it, the operands, each as opts\_operand gives it\]
 
-Calls: [`__CORE__.opts_operand`](#__CORE__.opts_operand), [`__CORE__.opts_option`](#__CORE__.opts_option), [`and`](#and), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or)
+Calls: [`__CORE__.opts_given`](#__CORE__.opts_given), [`__CORE__.opts_operand`](#__CORE__.opts_operand), [`__CORE__.opts_option`](#__CORE__.opts_option), [`and`](#and), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or)
 
 <a id="__CORE__.opts_usage"></a>
 ### `__CORE__.opts_usage(spec, @operands[...1])` (__CORE__)

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80g; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80h; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1195,7 +1195,7 @@ too: "ǆemal" gives "ǅemal"</li>
 <li>fc → str.to_casefold</li>
 </ul>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [&quot;a red fox&quot;._splitw.ucfirst.join(&quot; &quot;), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [&quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst()), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
 </table></div>
 <p><a id="abort"></a></p>
@@ -1431,6 +1431,10 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 <code>._dbg(x)</code>, <code>._panic(x)</code>, <code>._abort(x)</code>,
 bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
 loaded by themselves, so they stay small.</p>
+<p>Not here either: the reserved constants True, False, Pi, Euler, null
+(written ∅ too) and oo live directly under <code>__CORE__</code> (ASH
+additions 5, 18, 35, 36): written bare, never called, with no
+<code>._</code> form, and no binding takes one.</p>
 <ul>
 <li>abs(x) → ._abs(x)</li>
 <li>warn(x) → ._warn(x)</li>
@@ -1509,15 +1513,10 @@ NFKC, NFKD, NF1C</li>
 <li>NF1C(s) → ._NF1C(s)</li>
 <li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
 space, as the other round.half_…</li>
-<li>mark_once(x) → ._mark_once(x) -- mark_once, field, oo and the name
+<li>mark_once(x) → ._mark_once(x) -- mark_once, field and the name
 spaces env, fs, process (queue 175, the author, 2026-12-02), the
 core's</li>
 <li>field(r, k) → ._field(r, k)</li>
-<li>oo → ._oo</li>
-<li>Pi → ._Pi -- as oo, the constants Pi and Euler (no name binds them)
-and the state null, written ∅ too (decision 710), the core's</li>
-<li>Euler → ._Euler</li>
-<li>null → ._null</li>
 <li>env.get(k) → ._env.get(k) -- as env.names()</li>
 <li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
 <li>process.start_time() → ._process.start_time()</li>
@@ -2254,7 +2253,7 @@ href="#if"><code>if</code></a></p>
 <p><a id="grapheme"></a></p>
 <h3 id="graphemes-text"><code>grapheme(s)</code> (text)</h3>
 <p>the characters (grapheme clusters) of the str s, a list of str;
-str.join(L) the str of them; str.split(s) the same</p>
+""._join(L) the str of them; str.split(s) the same</p>
 <p><a id="guard"></a></p>
 <h3 id="guarde-h-control"><code>guard(e, h)</code> (control)</h3>
 <p>the value of e, or, where e is an error (or another state), h applied
@@ -2687,8 +2686,10 @@ a handle (AOH)</p>
 id="optsargs-spec-operands1-program"><code class="long">opts(args, spec, @operands[...1])</code>
 (program)</h3>
 <p>the options in args by spec, a record of options by their long names,
-each [short: "n", type: uint(), default: 10]; short: and default: may be
-left out, type: is a type as a value (queue 158), str() (when left out),
+each [short: "n", type: uint(), default: 10], or its default alone, [n:
+10] (a one-letter name its own short option, the type from the value:
+uint, sint, str, False a bool; ASI 2); short: and default: may be left
+out, type: is a type as a value (queue 158), str() (when left out),
 uint(), sint() or bool(), or a native type, s8() to u128() (a value
 outside its range is a wrong argument); one without default: is
 required, a bool() one takes no value and is False when not given. The
@@ -2705,6 +2706,7 @@ standard error the program's name and what is wrong, then the usage line
 (opts.usage), and the program ends with status 2 (queue 155)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,args:[&quot;x&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-n&quot;, &quot;5&quot;], [n: 3, count: 7])</code></td><td class="r"><code>[n:5,count:7,args:[]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opts([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
@@ -2987,8 +2989,8 @@ ZN; queue 594)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>select((x) -&gt; 1 &lt; x, [a: 1, b: 2])</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
+<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
+<a href="#bool"><code>bool</code></a></p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
@@ -3243,9 +3245,10 @@ own upper case</p>
 (text)</h3>
 <p>whether s is its own upper case, str.to_uppercase(s)</p>
 <p><a id="str.join"></a></p>
-<h3 id="strjoinl-sep-text"><code>str.join(L, sep)</code> (text)</h3>
-<p>the str of the list L of str, sep between each two: str.join(["a",
-"b"], "-") is "a-b"</p>
+<h3 id="strjoinsep-l-text"><code>str.join(sep, L)</code> (text)</h3>
+<p>the str of the list L, each element through str(x), sep between each
+two: str.join("-", ["a", 1]) is "a-1"; "-"._join(L) and L._join("-") the
+same, L._join() L itself</p>
 <p><a id="str.lc"></a></p>
 <h3 id="strlc-text"><code>str.lc</code> (text)</h3>
 <p>after use("_perlish"): an alias of str.to_lowercase (spec §7a)</p>
@@ -4438,6 +4441,23 @@ was written), ever whether the last such part is oo</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
 <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.opts_given"></a></p>
+<h3
+id="__core__opts_givenop-n-o-core"><code>__CORE__.opts_given(op, n, o)</code>
+(<strong>CORE</strong>)</h3>
+<p>an option of opts's spec given by its default alone (ASI 2, batch
+109), [n: 3], as its record: the type from the value (a whole number 0
+or more uint(), a negative one sint(), a str str(), False a bool() one),
+the default the value, a one-letter name its own short option (-n), a
+longer one the long form only (--count); a record (a list) stays as it
+is</p>
+<p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#bool"><code>bool</code></a>,
+<a href="#error"><code>error</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#sint"><code>sint</code></a>,
+<a href="#str"><code>str</code></a>, <a
+href="#uint"><code>uint</code></a></p>
 <p><a id="__CORE__.opts_native"></a></p>
 <h3
 id="__core__opts_nativet-z-core"><code>__CORE__.opts_native(t, z)</code>
@@ -4499,6 +4519,7 @@ id="__core__opts_specop-spec-operands-core"><code class="long">__CORE__.opts_spe
 <p>opts's spec and operands checked: [the options, each as opts_option
 gives it, the operands, each as opts_operand gives it]</p>
 <p>Calls: <a
+href="#__CORE__.opts_given"><code>__CORE__.opts_given</code></a>, <a
 href="#__CORE__.opts_operand"><code>__CORE__.opts_operand</code></a>, <a
 href="#__CORE__.opts_option"><code>__CORE__.opts_option</code></a>, <a
 href="#and"><code>and</code></a>, <a

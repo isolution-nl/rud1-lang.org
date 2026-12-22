@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80g; released: 0.4.0)</small>
+<small>(v0.5.80h; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -444,7 +444,7 @@ A string has no index. The functions on strings carry the type's name in front, 
 family:
 
 ```text
-? [str.split("a,b,c", ","), str.join(["a", "b"], "-")]
+? [str.split("a,b,c", ","), str.join("-", ["a", "b"])]
 > [["a","b","c"],"a-b"]
 
 ? [str.substr("héllo", 1, 3), str.substr("héllo", -2)]

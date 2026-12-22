@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80g; released: 0.4.0)</small>
+<small>(v0.5.80h; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -78,7 +78,7 @@ A generator without a name gives its element as `_1`.
 [rud1] ["abc" ~ "def", "ab" ~* 3, #"héllo"]  \\> ["abcdef","ababab",5]
 [rud1] [str(42) ~ "!", sint("42") + 1]  \\> ["42!",43]
 [rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
-[rud1] str.join(["a", "b", "c"], "-")  \\> "a-b-c"
+[rud1] str.join("-", ["a", "b", "c"])  \\> "a-b-c"
 [rud1] sayf("x = %s", 5);  \\> x = 5
 ```
 
@@ -321,7 +321,7 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 ```text
 [rud1]
 my(N= 3);
-for(i= 1, N, say(str.join([str(i * j) | j <- [1..N]], " ")));
+for(i= 1, N, say(str.join(" ", [str(i * j) | j <- [1..N]])));
 0;
 ```
 
@@ -394,14 +394,14 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] grapheme("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
-[rud1] my(c= grapheme("hello")); str.join(c[#c - 1 .. 0; -1])  \\> "olleh"
-[rud1] str.join([str.to_titlecase_first(w) | w <- str.split("a red fox", " ")], " ")  \\> "A Red Fox"
-[rud1] [_1._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
-[rud1] [._to_titlecase_first() | "a red fox"._splitw()]._join(" ")  \\> "A Red Fox"
-[rud1] "a red fox"._splitw.to_titlecase_first.join(" ")  \\> "A Red Fox"
+[rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -1]._join("")  \\> "olleh"
+[rud1] str.join(" ", [str.to_titlecase_first(w) | w <- str.split("a red fox", " ")])  \\> "A Red Fox"
+[rud1] " "._join([_1._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] " "._join([._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] " "._join("a red fox"._splitw.to_titlecase_first())  \\> "A Red Fox"
 [rud1] use("_perlish");
 \\ ...
-"a red fox"._splitw.ucfirst.join(" ")  \\> "A Red Fox"
+" "._join("a red fox"._splitw.ucfirst())  \\> "A Red Fox"
 ```
 
 **Case mapping.** Unicode's full mappings, untailored.
@@ -895,7 +895,7 @@ traded, which may differ in length. Here the swaps work on the list of character
     ._swap([3..6], [7..7])
     ._swap([3..10], [12..12])
   );
-? str.join(c)
+? c._join("")
 > "i paint modern"
 ```
 

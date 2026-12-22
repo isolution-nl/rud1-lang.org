@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80g; released: 0.4.0)</small>
+<small>(v0.5.80h; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -88,6 +88,8 @@ Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY),
 
 Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(c, x)`, `._violation(x)`, `._unset()`, `._near(x, y, e)`; the bit functions, `._bitand(a, b)` and the rest, bare by `use("bits", __MAIN__)`; the levels `._alert(x)`, `._err(x)`, `._notice(x)`, `._info(x)`, `._dbg(x)`, `._panic(x)`, `._abort(x)`, bare by `use("syslog", __MAIN__)`. The bare modules are loaded by themselves, so they stay small.
 
+Not here either: the reserved constants True, False, Pi, Euler, null (written ∅ too) and oo live directly under `__CORE__` (ASH additions 5, 18, 35, 36): written bare, never called, with no `._` form, and no binding takes one.
+
 | With `bare_003` | Without |
 |---|---|
 | `abs(x)` | `._abs(x)` |
@@ -157,12 +159,8 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 | `NFKD(s)` | `._NFKD(s)` |
 | `NF1C(s)` | `._NF1C(s)` |
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
-| `mark_once(x)` | `._mark_once(x)` (mark_once, field, oo and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's) |
+| `mark_once(x)` | `._mark_once(x)` (mark_once, field and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's) |
 | `field(r, k)` | `._field(r, k)` |
-| `oo` | `._oo` |
-| `Pi` | `._Pi` (as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's) |
-| `Euler` | `._Euler` |
-| `null` | `._null` |
 | `env.get(k)` | `._env.get(k)` (as env.names()) |
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
