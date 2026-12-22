@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80e; released: 0.4.0)</small>
+<small>(v0.5.80f; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no

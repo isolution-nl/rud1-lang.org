@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80e; released: 0.4.0)</small>
+<small>(v0.5.80f; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -144,7 +144,7 @@ the bytes the handle h holds now: read ahead and not yet read (stdin), written a
 <a id=".buffer.mode"></a>
 ### `h._buffer.mode(m)` (io)
 
-how the handle h holds what is written: none 0 (at once), line 1 (up to a line end), block 2 (until h.\_buffer.size() bytes); the host's rule by default (a terminal by line, a pipe or file by block, stderr none); without an argument reads it; with one a new handle on the same stream with it, h unchanged (stdout and stderr)
+how the handle h holds what is written, by its name or number: none 0 (at once), line 1 (up to a line end), block 2 (until h.\_buffer.size() bytes), h.\_buffer.mode(line); the host's rule by default (a terminal by line, a pipe or file by block, stderr none); without an argument reads it; with one a new handle on the same stream with it, h unchanged (stdout and stderr)
 
 <a id=".buffer.size"></a>
 ### `h._buffer.size(n)` (io)
@@ -1601,7 +1601,7 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 <a id="fs.write"></a>
 ### `fs.write(path, b)` (io)
 
-writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; mode: "in\_place" writes the file itself; a new file 0660, cut by the umask (ARX). Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
+writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write(path, b).\_mode(in\_place) writes the file itself, .\_mode(append) adds to its end; a new file 0660, cut by the umask (ARX), .\_mode(n) with n the permission bits, \\o{600}, in place of the old mode too (batch 107). Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
 ### `gcd(x, @y[...1])` (numbers)
@@ -2090,9 +2090,9 @@ the state inf, the size of what has no end: \#\[1 .. oo\] is oo; a bound of a ra
 op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op\<\< a, op of s and each element: 2 \*\<\< \[1,2\] is \[2,4\]; recursive on nested lists
 
 <a id="open"></a>
-### `open(path, @mode)` (io)
+### `open(path)` (io)
 
-a handle on the file at path, for reading; mode: "write", "append", "read\_write" or "new" as a named argument; h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
+a handle on the file at path, for reading; open(path).\_mode(k) another kind, a file\_mode by its name: write, append, read\_write or new (batch 107), .\_mode(k, n) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
 
 <a id="opts"></a>
 ### `opts(args, spec, @operands[...1])` (program)

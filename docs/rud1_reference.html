@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80e; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80f; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -767,11 +767,12 @@ ended it</p>
 (stdin), written and not yet written out (stdout, stderr)</p>
 <p><a id=".buffer.mode"></a></p>
 <h3 id="h_buffermodem-io"><code>h._buffer.mode(m)</code> (io)</h3>
-<p>how the handle h holds what is written: none 0 (at once), line 1 (up
-to a line end), block 2 (until h._buffer.size() bytes); the host's rule
-by default (a terminal by line, a pipe or file by block, stderr none);
-without an argument reads it; with one a new handle on the same stream
-with it, h unchanged (stdout and stderr)</p>
+<p>how the handle h holds what is written, by its name or number: none 0
+(at once), line 1 (up to a line end), block 2 (until h._buffer.size()
+bytes), h._buffer.mode(line); the host's rule by default (a terminal by
+line, a pipe or file by block, stderr none); without an argument reads
+it; with one a new handle on the same stream with it, h unchanged
+(stdout and stderr)</p>
 <p><a id=".buffer.size"></a></p>
 <h3 id="h_buffersizen-io"><code>h._buffer.size(n)</code> (io)</h3>
 <p>the bytes of a block of the handle h, 8192 for stdout and stderr, the
@@ -2232,10 +2233,12 @@ href="#if"><code>if</code></a></p>
 <h3 id="fswritepath-b-io"><code>fs.write(path, b)</code> (io)</h3>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
-mode: "in_place" writes the file itself; a new file 0660, cut by the
-umask (ARX). Replace / in_place: other symlinks see it X / X, other hard
-links see it - / X (in_place warns, [file.hard_links]), mode kept X / X,
-owner kept - / X, atomic X / -</p>
+fs.write(path, b)._mode(in_place) writes the file itself, ._mode(append)
+adds to its end; a new file 0660, cut by the umask (ARX), ._mode(n) with
+n the permission bits, \o{600}, in place of the old mode too (batch
+107). Replace / in_place: other symlinks see it X / X, other hard links
+see it - / X (in_place warns, [file.hard_links]), mode kept X / X, owner
+kept - / X, atomic X / -</p>
 <p><a id="gcd"></a></p>
 <h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
 <p>the greatest common divisor of whole numbers, of two or of a list's
@@ -2667,9 +2670,11 @@ of a range</p>
 [-1,-2]); s op&lt;&lt; a, op of s and each element: 2 *&lt;&lt; [1,2] is
 [2,4]; recursive on nested lists</p>
 <p><a id="open"></a></p>
-<h3 id="openpath-mode-io"><code>open(path, @mode)</code> (io)</h3>
-<p>a handle on the file at path, for reading; mode: "write", "append",
-"read_write" or "new" as a named argument; h._close() closes it;
+<h3 id="openpath-io"><code>open(path)</code> (io)</h3>
+<p>a handle on the file at path, for reading; open(path)._mode(k)
+another kind, a file_mode by its name: write, append, read_write or new
+(batch 107), ._mode(k, n) with n the permission bits of a file it makes,
+\o{600}, cut by the umask (0660 by default); h._close() closes it;
 open(fd: n) a handle on the descriptor n the program was started with (3
 and up), its mode the descriptor's (AOD addition 6); open(tcp: [host: h,
 port: n]) a connection, open(listen: [port: n]) a listening socket on
