@@ -186,12 +186,12 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=a16617dd" />
+<link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80f; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80g; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1175,7 +1175,7 @@ operand binds the prefix -: 2^-3/8 is (2^-3)/8</p>
 <p>x= x ^ e: x a mut name or a place, evaluated once</p>
 <p><a id="_perlish"></a></p>
 <h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
-<p>Perl's case names as aliases of rud1's (AHB A, AHE; the user,
+<p>Perl's case names as aliases of rud1's (AHB A, AHE; the author,
 2026-12-03: "A, as (almost user-level) aliases. So
 <code>._to_titlecase_first</code> remains the canonical name.
 use("perlish")", then "Maybe make it <code>use("_perlish")</code>
@@ -1218,9 +1218,11 @@ level, the place, the text; its value the last argument</p>
 <p>True when both bools are, b evaluated only when a is True</p>
 <p><a id="apply"></a></p>
 <h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
-<p>f of each element of L, lazily (gp's apply; generation 68, ZN)</p>
+<p>f of each element of L, lazily, as [f(x) | x &lt;- L] (gp's apply;
+generation 68, ZN; queue 594)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 | x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
@@ -1249,13 +1251,13 @@ queue 175, 177)</p>
 <code>__CORE__.exit(n)</code>; this module gives their short spellings,
 <code>my(…)</code> and <code>exit(n)</code>. <code>my</code> stays a
 reserved word, one fixed meaning.</p>
-<p>The core keeps no bare name (the user, 2026-12-02: "Even use can be
+<p>The core keeps no bare name (the author, 2026-12-02: "Even use can be
 created (early) in bare_000, etc. Yes, get rid of anything feasible."):
 this module gives early, so that modules can still be loaded,
 <code>use(…)</code> and <code>embed(…)</code> (with
 <code>embed.dir(…)</code>), the core's <code>._use(…)</code> and
-<code>._embed(…)</code>; and the types with their name spaces (the user,
-2026-12-02: "All types can probably live under ._types. Then all
+<code>._embed(…)</code>; and the types with their name spaces (the
+author, 2026-12-02: "All types can probably live under ._types. Then all
 base-type-bare-names probably also get set up in bare_000."):
 <code>str(x)</code> is <code>._types.str(x)</code>, <code>str()</code>
 the type, <code>str.to_uppercase(s)</code> is
@@ -1320,7 +1322,7 @@ to a number)</li>
 <code>._stdout._flush()</code>; this module gives the bare spellings,
 each another way of writing its method; <code>sayf</code> and
 <code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
-<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
+<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the author: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
 <code>printf</code> are the debug handle's (A76.2).</p>
@@ -1332,7 +1334,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 '._say'".</p>
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too (queue
-175, the user, 2026-12-02), the core's <code>._stdin</code>,
+175, the author, 2026-12-02), the core's <code>._stdin</code>,
 <code>._stdout</code>, <code>._stderr</code>; and <code>pipe()</code>
 (AOD addition 4, queue 363), the core's <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
@@ -1386,18 +1388,18 @@ fold</li>
 <li>xor(a, b) → a._xor(b)</li>
 <li>guard(x, h) → x._guard(h)</li>
 <li>is_defined(x) → x._is_defined() -- the tests of a state, lazy as
-guard (the user, 2026-11-28); is_assigned and is_missing are not bare
+guard (the author, 2026-11-28); is_assigned and is_missing are not bare
 (ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p),
 p a parameter with a default, also written x._is_assigned(),
 p._is_missing()</li>
 <li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
-the user, 2026-12-02), the core's</li>
+the author, 2026-12-02), the core's</li>
 <li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
-count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave()
+count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave()
 the innermost, leave(2) two, leave(, v) with v</li>
 <li>next(n) → ._next(n) -- the n-th loop out goes to its next round</li>
 <li>leave.loop(n, v) → ._leave.loop(n, v) -- loops only, a { … } not
-counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to
+counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to
 ignore a block")</li>
 <li>leave.for(n, v) → ._leave.for(n, v) -- for loops only; leave.while,
 leave.until the same (AHF: "mentions the (type of) loop")</li>
@@ -1408,7 +1410,7 @@ next.until the same</li>
 </ul>
 <p><a id="bare_003"></a></p>
 <h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
-<p>the eager builtins (the user, 2026-11-28: "let's move those to the
+<p>the eager builtins (the author, 2026-11-28: "let's move those to the
 bare-modules-side as well.")</p>
 <p>The core keeps no bare name: this module gives the bare spellings of
 the eager builtins, of the core's and of the startup module's, each
@@ -1453,7 +1455,7 @@ loaded by themselves, so they stay small.</p>
 <li>timer(s) → ._timer(s) -- a wait, a task that is awaited (AQJ, batch
 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
 of the tasks (pure)</li>
-<li>apply(f, L) → L._apply(f) -- the list is the receiver (the user,
+<li>apply(f, L) → L._apply(f) -- the list is the receiver (the author,
 2026-11-28: "The dot-underscore-names should be their base form.");
 <code>._apply(f, L)</code> keeps gp's order</li>
 <li>await(x) → ._await(x)</li>
@@ -1481,7 +1483,7 @@ of the tasks (pure)</li>
 <li>t(x) → ._t(x)</li>
 <li>transpose(x) → ._transpose(x)</li>
 <li>truncate(x) → ._truncate(x)</li>
-<li>gcd(x, y) → ._gcd(x, y) -- the number theory of gp, AHO (the user,
+<li>gcd(x, y) → ._gcd(x, y) -- the number theory of gp, AHO (the author,
 2026-12-03), and Mod with lift and centerlift, AHP</li>
 <li>lcm(x, y) → ._lcm(x, y)</li>
 <li>valuation(x, p) → ._valuation(x, p)</li>
@@ -1508,7 +1510,7 @@ NFKC, NFKD, NF1C</li>
 <li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
 space, as the other round.half_…</li>
 <li>mark_once(x) → ._mark_once(x) -- mark_once, field, oo and the name
-spaces env, fs, process (queue 175, the user, 2026-12-02), the
+spaces env, fs, process (queue 175, the author, 2026-12-02), the
 core's</li>
 <li>field(r, k) → ._field(r, k)</li>
 <li>oo → ._oo</li>
@@ -1522,8 +1524,8 @@ and the state null, written ∅ too (decision 710), the core's</li>
 </ul>
 <p><a id="bare_004"></a></p>
 <h3 id="bare_004-bare_004"><code>bare_004</code> (bare_004)</h3>
-<p>reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO:
-OK")</p>
+<p>reverse and opts, for filters (queue 155; the author, 2026-12-01:
+"AFO: OK")</p>
 <p>The startup module has <code>reverse(L)</code> and
 <code>opts(args, spec)</code>; this module gives their bare spellings,
 each another way of writing its core name, as <code>bare_003</code>
@@ -1550,7 +1552,7 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 </ul>
 <p><a id="bare_005"></a></p>
 <h3 id="bare_005-bare_005"><code>bare_005</code> (bare_005)</h3>
-<p>regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are
+<p>regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are
 we postponing having regex-functionality? grep has -E.")</p>
 <p>The startup module has the regular expressions of the spec:
 <code>regex(s)</code> and the literal <code>re"…"</code>,
@@ -1661,7 +1663,7 @@ href="#binnot"><code>binnot</code></a></p>
 <p>Calls: <a href="#binor"><code>binor</code></a></p>
 <p><a id="bits"></a></p>
 <h3 id="bits-bits"><code>bits</code> (bits)</h3>
-<p>the bit functions as bare names (ARN, the user, 2026-12-20:
+<p>the bit functions as bare names (ARN, the author, 2026-12-20:
 "yes")</p>
 <p>use("bits", __MAIN__) gives binand, binnot, binor, binxor, bitand,
 bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
@@ -1739,7 +1741,7 @@ the bytes b, well-formed UTF-8</p>
 <p><a id="ccy"></a></p>
 <h3 id="ccy-ccy"><code>ccy</code> (ccy)</h3>
 <p>currencies of ISO 4217, each a type of decimals of its own (AGM; the
-user, 2026-12-02: "we could start with a minimal implementation: CNY,
+author, 2026-12-02: "we could start with a minimal implementation: CNY,
 EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of
 decimals than 0 or 2.")</p>
 <p>A module: use("ccy") gives the types ccy_CNY, ccy_EUR, ccy_GBP,
@@ -1825,7 +1827,7 @@ href="#if"><code>if</code></a>, <a href="#named"><code>named</code></a>,
 href="#unpack"><code>unpack</code></a></p>
 <p><a id="csv"></a></p>
 <h3 id="csv-csv"><code>csv</code> (csv)</h3>
-<p>CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user,
+<p>CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author,
 2026-12-01: "A, an then ask the community-to-be, to deliver more.")</p>
 <p>A module: use("csv"); <a
 href="#csv.rows"><code>csv.rows</code></a>(s, ",") reads the str s as
@@ -2748,6 +2750,7 @@ the handle's: my(c= cmd._run(out: pipe())); c.out._read()</p>
 <p>x = 3</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>print(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>x = 3</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
@@ -2953,6 +2956,7 @@ s8(x) x checked into it</p>
 <p>x = 3</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>x = 3</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
@@ -2973,9 +2977,14 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a></p>
 <p><a id="select"></a></p>
 <h3 id="selectf-l-lists"><code>select(f, L)</code> (lists)</h3>
-<p>the elements of L for which f holds, lazily (gp's select; ZN)</p>
+<p>the elements of L for which f holds, lazily, as [x | x &lt;- L,
+f(x)]; apply(g, select(f, L)) as [g(x) | x &lt;- L, f(x)] (gp's select;
+ZN; queue 594)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)</code></td><td class="r"><code>[2,4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[2,4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); apply((x) -&gt; x^2, select((x) -&gt; 0 == x % 2, L))</code></td><td class="r"><code>[4,16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>select((x) -&gt; 1 &lt; x, [a: 1, b: 2])</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
 <p>Calls: <a
@@ -3171,8 +3180,8 @@ item, str.splitw(stdin)</p>
 name space of the text functions, str.NAME(s)</p>
 <p><a id="str._print"></a></p>
 <h3 id="str_printv-io"><code>str._print(@v)</code> (io)</h3>
-<p>the memory handle's print (ZE, the user, 2026-11-28): the texts of v
-joined, what print writes (spec §7a.1)</p>
+<p>the memory handle's print (ZE, the author, 2026-11-28): the texts of
+v joined, what print writes (spec §7a.1)</p>
 <p><a id="str._say"></a></p>
 <h3 id="str_sayv-io"><code>str._say(@v)</code> (io)</h3>
 <p>the memory handle's say (ZE): the texts of v joined and a newline,
@@ -3252,7 +3261,7 @@ grapheme, with 2 arguments str.to_substrings</p>
 <h3 id="strsplitws-text"><code>str.splitw(s)</code> (text)</h3>
 <p>the parts of s between White_Space characters (a line end one of
 them), none empty; a common helper beside str.split(s), the characters,
-and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename
+and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename
 <code>words</code> to <code>splitw</code>, and see it as no more than a
 common helper.")</p>
 <div class="ex"><table class="ex">
@@ -3348,7 +3357,7 @@ href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="syslog"></a></p>
 <h3 id="syslog-syslog"><code>syslog</code> (syslog)</h3>
-<p>the levels of the system log as bare names (ARN, the user,
+<p>the levels of the system log as bare names (ARN, the author,
 2026-12-20: "ok")</p>
 <p>use("syslog", __MAIN__) gives alert(x), err(x), notice(x), info(x),
 dbg(x), panic(x) and abort(x) to the program, each another name of the
@@ -3916,9 +3925,9 @@ href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a></p>
 id="__core__decimalsty-x-v-d-core"><code>__CORE__.decimals(ty, x, v, d)</code>
 (<strong>CORE</strong>)</h3>
 <p>v, of a type with the presentation %.dd: any value, the places are
-writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy,
+writing only (AHR, 2026-12-03, the author: "Yes, let's make values holy,
 and any rounding must be explicit."); of %s (d -1; %.*d before ALA) the
-same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was
+same, any exact value (ALL, 2026-12-09, the author: "b for sure"; it was
 item 195's finite decimal only); of a list each element</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.default_of"></a></p>
@@ -4032,9 +4041,9 @@ href="#is_defined"><code>is_defined</code></a></p>
 id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
 (<strong>CORE</strong>)</h3>
 <p>a handle's say and print: one write; value: the last of v, or what
-failed; a list with an element in a bad state (R3 [U], the user: "mostly
-U, yes") is written with that element shown as its state in place, and
-its value is that state</p>
+failed; a list with an element in a bad state (R3 [U], the author:
+"mostly U, yes") is written with that element shown as its state in
+place, and its value is that state</p>
 <p>Calls: <a href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
 href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
 href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a>, <a
@@ -4550,7 +4559,7 @@ href="#or"><code>or</code></a>, <a href="#sint"><code>sint</code></a>,
 <h3 id="__core__outputv-end-core"><code>__CORE__.output(v, end)</code>
 (<strong>CORE</strong>)</h3>
 <p>one write; value: the last of v, or what failed; a list with an
-element in a bad state (R3 [U], the user: "mostly U, yes") is written
+element in a bad state (R3 [U], the author: "mostly U, yes") is written
 with that element shown as its state in place, and its value is that
 state</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
@@ -5016,8 +5025,8 @@ href="#urat"><code>urat</code></a></p>
 <p><a id="__CORE__.str__print"></a></p>
 <h3 id="__core__str__printv-core"><code>__CORE__.str__print(@v)</code>
 (<strong>CORE</strong>)</h3>
-<p>str._print, the memory handle's print (ZE, the user, 2026-11-28): the
-texts of v joined, what print writes (spec §7a.1)</p>
+<p>str._print, the memory handle's print (ZE, the author, 2026-11-28):
+the texts of v joined, what print writes (spec §7a.1)</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
 <p><a id="__CORE__.str__say"></a></p>
 <h3 id="__core__str__sayv-core"><code>__CORE__.str__say(@v)</code>
@@ -5116,7 +5125,7 @@ str.to_uppercase(s)</p>
 (<strong>CORE</strong>)</h3>
 <p>str.splitw: the parts of s between White_Space characters (a line end
 one of them), none empty; a common helper beside str.split(s), the
-characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename
+characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename
 <code>words</code> to <code>splitw</code>, and see it as no more than a
 common helper.")</p>
 <div class="ex"><table class="ex">

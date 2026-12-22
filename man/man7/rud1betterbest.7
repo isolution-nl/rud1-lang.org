@@ -767,7 +767,7 @@ prints \f[CR]True 20\f[R]; Rust and Java refuse \f[CR]True + True\f[R]
 when compiled.
 .PP
 Reason (the author, generation 29): \(dqBuilt\-ins should be strict
-where feasible\(dq; a user\(aqs type may allow more.
+where feasible\(dq; a coder\(aqs type may allow more.
 Status: built.
 .SS 10. \f[CB]==\f[B] compares values, \f[CB]===\f[B] asks whether they are the same
 \f[CR]==\f[R] promotes numbers as arithmetic does and compares two
@@ -902,7 +902,7 @@ proposed.
 \f[CR][a..b]\f[R] runs from \f[CR]a\f[R] to \f[CR]b\f[R], both included;
 one that runs backwards is empty when its bounds are known only at run
 time, and a compile error that names \f[CR][]\f[R] and the step
-\f[CR]\-1\f[R] when they are known when compiled (the user,
+\f[CR]\-1\f[R] when they are known when compiled (the author,
 2026\-12\-02).
 A step follows a \f[CR];\f[R] and its sign is the direction:
 \f[CR][a..b;s]\f[R].
@@ -1357,16 +1357,16 @@ A refinement (\f[CR]type Pct = uint {0..100}\f[R]), a nominal type
 \f[CR]==\f[R], \f[CR]===\f[R] and its two conversions,
 \f[CR]OrderId(12)\f[R] in and \f[CR]sint(o)\f[R] out: an id is a label,
 it takes no arithmetic, and \f[CR]UserId(7) === OrderId(7)\f[R] is
-\f[CR]False\f[R] (AOW, the user: \(dq(c) ok\(dq; a measure is a quantity
-with a unit instead) and an extension (the parent\(aqs value and more: a
-\f[CR]template\f[R] is its text and its tree).
+\f[CR]False\f[R] (AOW, the author: \(dq(c) ok\(dq; a measure is a
+quantity with a unit instead) and an extension (the parent\(aqs value
+and more: a \f[CR]template\f[R] is its text and its tree).
 A sub\-type stands for its parent only where its declaration says so;
 nothing is inherited by default, and the slot\(aqs type picks the
 operation.
 Haskell\(aqs \f[CR]newtype\f[R] and Rust\(aqs newtypes are the second;
 Java\(aqs subclasses fit their parent always.
 Reason (the author): \(dqBuilt\-ins should be strict where
-feasible\(aq\(aq; a user can make a lax variant.
+feasible\(aq\(aq; a coder can make a lax variant.
 Status: decided; refinements built (\f[CR]Pct(150)\f[R] is an
 \f[CR]error\f[R], a slot \f[CR]Pct p\f[R] checks each value), while the
 prototype still lets a \f[CR]Pct\f[R] pass where a \f[CR]uint\f[R] is
@@ -1458,7 +1458,7 @@ built.
 Pure functions over a fixed tree order, so a sum of floats gives the
 same result on any number of threads.
 Shared data is immutable and a \f[CR]{mut}\f[R] buffer can\(aqt cross
-threads: no locks in user code.
+threads: no locks in a coder\(aqs code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave
 the locks and the order to the coder.
 Status: gp\(aqs names \f[CR]parapply\f[R], \f[CR]parselect\f[R],

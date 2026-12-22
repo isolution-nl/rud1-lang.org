@@ -613,7 +613,7 @@ right operand binds the prefix \-: 2\(ha\-3/8 is (2\(ha\-3)/8
 .SS \f[CB]x\(ha= e\f[B] (operators)
 x= x \(ha e: x a mut name or a place, evaluated once
 .SS \f[CB]_perlish\f[B] (_perlish)
-Perl\(aqs case names as aliases of rud1\(aqs (AHB A, AHE; the user,
+Perl\(aqs case names as aliases of rud1\(aqs (AHB A, AHE; the author,
 2026\-12\-03: \(dqA, as (almost user\-level) aliases.
 So \f[CR]._to_titlecase_first\f[R] remains the canonical name.
 use(\(dqperlish\(dq)\(dq, then \(dqMaybe make it
@@ -657,10 +657,13 @@ a word of a declaration: my(.alias a= b), a is another name of b
 .SS \f[CB]and(a, b)\f[B] (control)
 True when both bools are, b evaluated only when a is True
 .SS \f[CB]apply(f, L)\f[B] (lists)
-f of each element of L, lazily (gp\(aqs apply; generation 68, ZN)
+f of each element of L, lazily, as [f(x) | x <\- L] (gp\(aqs apply;
+generation 68, ZN; queue 594)
 .IP
 .EX
 ? my(L= [1, 2, 3]); apply((x) \-> x\(ha2, L)
+> [1,4,9]
+? my(L= [1, 2, 3]); [x\(ha2 | x <\- L]
 > [1,4,9]
 .EE
 .PP
@@ -689,14 +692,14 @@ written \f[CR]__CORE__.exit(n)\f[R]; this module gives their short
 spellings, \f[CR]my(\&...)\f[R] and \f[CR]exit(n)\f[R].
 \f[CR]my\f[R] stays a reserved word, one fixed meaning.
 .PP
-The core keeps no bare name (the user, 2026\-12\-02: \(dqEven use can be
-created (early) in bare_000, etc.
+The core keeps no bare name (the author, 2026\-12\-02: \(dqEven use can
+be created (early) in bare_000, etc.
 Yes, get rid of anything feasible.\(dq): this module gives early, so
 that modules can still be loaded, \f[CR]use(\&...)\f[R] and
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
 core\(aqs \f[CR]._use(\&...)\f[R] and \f[CR]._embed(\&...)\f[R]; and the
-types with their name spaces (the user, 2026\-12\-02: \(dqAll types can
-probably live under ._types.
+types with their name spaces (the author, 2026\-12\-02: \(dqAll types
+can probably live under ._types.
 Then all base\-type\-bare\-names probably also get set up in
 bare_000.\(dq): \f[CR]str(x)\f[R] is \f[CR]._types.str(x)\f[R],
 \f[CR]str()\f[R] the type, \f[CR]str.to_uppercase(s)\f[R] is
@@ -773,7 +776,7 @@ The core has the standard handles\(aq methods only:
 module gives the bare spellings, each another way of writing its method;
 \f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
 \f[CR]._stdout._sayf(f, \&...)\f[R] and
-\f[CR]._stdout._printf(f, \&...)\f[R] (ALS, 2026\-12\-09, the user:
+\f[CR]._stdout._printf(f, \&...)\f[R] (ALS, 2026\-12\-09, the author:
 \(dqWhere our bare say exists, our bare sayf should always also
 exist.\(dq).
 Inside a DEBUG block \f[CR]say\f[R], \f[CR]print\f[R], \f[CR]sayf\f[R]
@@ -787,7 +790,7 @@ where a program binds its own; skipped, \f[CR]._say(1)\f[R] gives
 \(dqundeclared \(aq._say\(aq\(dq.
 .PP
 The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
-\f[CR]stderr\f[R], are this module\(aqs too (queue 175, the user,
+\f[CR]stderr\f[R], are this module\(aqs too (queue 175, the author,
 2026\-12\-02), the core\(aqs \f[CR]._stdin\f[R], \f[CR]._stdout\f[R],
 \f[CR]._stderr\f[R]; and \f[CR]pipe()\f[R] (AOD addition 4, queue 363),
 the core\(aqs \f[CR]._pipe()\f[R].
@@ -864,22 +867,22 @@ xor(a, b) \(-> a._xor(b)
 guard(x, h) \(-> x._guard(h)
 .IP \(bu 2
 is_defined(x) \(-> x._is_defined() \-\- the tests of a state, lazy as
-guard (the user, 2026\-11\-28); is_assigned and is_missing are not bare
-(ARN, 2026\-12\-20): ._is_assigned(x), x a variable, and
+guard (the author, 2026\-11\-28); is_assigned and is_missing are not
+bare (ARN, 2026\-12\-20): ._is_assigned(x), x a variable, and
 \&._is_missing(p), p a parameter with a default, also written
 x._is_assigned(), p._is_missing()
 .IP \(bu 2
 defer(e) \(-> ._defer(e) \-\- the jumps and the block\(aqs end (queue
-175, the user, 2026\-12\-02), the core\(aqs
+175, the author, 2026\-12\-02), the core\(aqs
 .IP \(bu 2
 leave(n, v) \(-> ._leave(n, v) \-\- the n\-th block out left with v, the
-count first as next(n) (AGW B, the user, 2026\-12\-03: \(dqB ok\(dq):
+count first as next(n) (AGW B, the author, 2026\-12\-03: \(dqB ok\(dq):
 leave() the innermost, leave(2) two, leave(, v) with v
 .IP \(bu 2
 next(n) \(-> ._next(n) \-\- the n\-th loop out goes to its next round
 .IP \(bu 2
 leave.loop(n, v) \(-> ._leave.loop(n, v) \-\- loops only, a { \&...
-} not counted (AHF, the user, 2026\-12\-03: \(dqit needs at least
+} not counted (AHF, the author, 2026\-12\-03: \(dqit needs at least
 leave.loop, to ignore a block\(dq)
 .IP \(bu 2
 leave.for(n, v) \(-> ._leave.for(n, v) \-\- for loops only; leave.while,
@@ -891,7 +894,7 @@ next.until the same
 return(v) \(-> ._return(v) \-\- the function\(aqs end with v (AID,
 2026\-12\-04): a leave never crosses a function boundary (AIB)
 .SS \f[CB]bare_003\f[B] (bare_003)
-the eager builtins (the user, 2026\-11\-28: \(dqlet\(aqs move those to
+the eager builtins (the author, 2026\-11\-28: \(dqlet\(aqs move those to
 the bare\-modules\-side as well.\(dq)
 .PP
 The core keeps no bare name: this module gives the bare spellings of the
@@ -959,7 +962,7 @@ timer(s) \(-> ._timer(s) \-\- a wait, a task that is awaited (AQJ, batch
 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
 of the tasks (pure)
 .IP \(bu 2
-apply(f, L) \(-> L._apply(f) \-\- the list is the receiver (the user,
+apply(f, L) \(-> L._apply(f) \-\- the list is the receiver (the author,
 2026\-11\-28: \(dqThe dot\-underscore\-names should be their base
 form.\(dq); \f[CR]._apply(f, L)\f[R] keeps gp\(aqs order
 .IP \(bu 2
@@ -1013,8 +1016,8 @@ transpose(x) \(-> ._transpose(x)
 .IP \(bu 2
 truncate(x) \(-> ._truncate(x)
 .IP \(bu 2
-gcd(x, y) \(-> ._gcd(x, y) \-\- the number theory of gp, AHO (the user,
-2026\-12\-03), and Mod with lift and centerlift, AHP
+gcd(x, y) \(-> ._gcd(x, y) \-\- the number theory of gp, AHO (the
+author, 2026\-12\-03), and Mod with lift and centerlift, AHP
 .IP \(bu 2
 lcm(x, y) \(-> ._lcm(x, y)
 .IP \(bu 2
@@ -1060,7 +1063,7 @@ round.half_to_even(x) \(-> ._round.half_to_even(x) \-\- round\(aqs name
 space, as the other round.half_\&...
 .IP \(bu 2
 mark_once(x) \(-> ._mark_once(x) \-\- mark_once, field, oo and the name
-spaces env, fs, process (queue 175, the user, 2026\-12\-02), the
+spaces env, fs, process (queue 175, the author, 2026\-12\-02), the
 core\(aqs
 .IP \(bu 2
 field(r, k) \(-> ._field(r, k)
@@ -1081,7 +1084,7 @@ functions
 .IP \(bu 2
 process.start_time() \(-> ._process.start_time()
 .SS \f[CB]bare_004\f[B] (bare_004)
-reverse and opts, for filters (queue 155; the user, 2026\-12\-01:
+reverse and opts, for filters (queue 155; the author, 2026\-12\-01:
 \(dqAFO: OK\(dq)
 .PP
 The startup module has \f[CR]reverse(L)\f[R] and
@@ -1112,8 +1115,8 @@ opts(a, s, o) \(-> ._opts(a, s, o)
 opts.usage(s, o) \(-> ._opts.usage(s, o) \-\- opts\(aq name space (queue
 175)
 .SS \f[CB]bare_005\f[B] (bare_005)
-regex, match, matchall and subst (AFW A; the user, 2026\-12\-01: \(dqAre
-we postponing having regex\-functionality?
+regex, match, matchall and subst (AFW A; the author, 2026\-12\-01:
+\(dqAre we postponing having regex\-functionality?
 grep has \-E.\(dq)
 .PP
 The startup module has the regular expressions of the spec:
@@ -1239,7 +1242,7 @@ the same as \f[CR]binor\f[R] (gp\(aqs name)
 .PP
 Calls: \f[CR]binor\f[R]
 .SS \f[CB]bits\f[B] (bits)
-the bit functions as bare names (ARN, the user, 2026\-12\-20:
+the bit functions as bare names (ARN, the author, 2026\-12\-20:
 \(dqyes\(dq)
 .PP
 use(\(dqbits\(dq, __MAIN__) gives binand, binnot, binor, binxor, bitand,
@@ -1328,7 +1331,7 @@ f with the elements of L as its arguments, f(\(atL)
 .EE
 .SS \f[CB]ccy\f[B] (ccy)
 currencies of ISO 4217, each a type of decimals of its own (AGM; the
-user, 2026\-12\-02: \(dqwe could start with a minimal implementation:
+author, 2026\-12\-02: \(dqwe could start with a minimal implementation:
 CNY, EUR, GBP, JPY, USD, XTS, XXX.\(dq; 2026\-12\-03: \(dqAdd one per
 different nr of decimals than 0 or 2.\(dq)
 .PP
@@ -1422,7 +1425,7 @@ passed on (A05.8); x a str or bytes, the result bytes
 Calls: \f[CR]bytes\f[R], \f[CR]if\f[R], \f[CR]named\f[R],
 \f[CR]pack\f[R], \f[CR]unpack\f[R]
 .SS \f[CB]csv\f[B] (csv)
-CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user,
+CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author,
 2026\-12\-01: \(dqA, an then ask the community\-to\-be, to deliver
 more.\(dq)
 .PP
@@ -2233,6 +2236,7 @@ x = 3
 .IP
 .EX
 ? print(\(dqx = \(dq, 3)
+x = 3
 .EE
 .PP
 Calls: \f[CR]__CORE__.h_output\f[R]
@@ -2392,6 +2396,7 @@ x = 3
 .IP
 .EX
 ? say(\(dqx = \(dq, 3)
+x = 3
 .EE
 .PP
 Calls: \f[CR]__CORE__.h_output\f[R]
@@ -2409,11 +2414,19 @@ the values a \f[CR]fold\f[R] passes through, one per element of L
 Calls: \f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.walked\f[R],
 \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]select(f, L)\f[B] (lists)
-the elements of L for which f holds, lazily (gp\(aqs select; ZN)
+the elements of L for which f holds, lazily, as [x | x <\- L, f(x)];
+apply(g, select(f, L)) as [g(x) | x <\- L, f(x)] (gp\(aqs select; ZN;
+queue 594)
 .IP
 .EX
 ? my(L= [1, 2, 3, 4]); select((x) \-> 0 == x % 2, L)
 > [2,4]
+? my(L= [1, 2, 3, 4]); [x | x <\- L, 0 == x % 2]
+> [2,4]
+? my(L= [1, 2, 3, 4]); apply((x) \-> x\(ha2, select((x) \-> 0 == x % 2, L))
+> [4,16]
+? my(L= [1, 2, 3, 4]); [x\(ha2 | x <\- L, 0 == x % 2]
+> [4,16]
 ? select((x) \-> 1 < x, [a: 1, b: 2])
 > [b:2]
 .EE
@@ -2604,8 +2617,8 @@ the handle of standard output: stdout._say(\&...), stdout._flush()
 the text of x, as say writes it: str(12) is \(dq12\(dq; str() the type;
 the name space of the text functions, str.NAME(s)
 .SS \f[CB]str._print(\(atv)\f[B] (io)
-the memory handle\(aqs print (ZE, the user, 2026\-11\-28): the texts of
-v joined, what print writes (spec \(sc7a.1)
+the memory handle\(aqs print (ZE, the author, 2026\-11\-28): the texts
+of v joined, what print writes (spec \(sc7a.1)
 .SS \f[CB]str._say(\(atv)\f[B] (io)
 the memory handle\(aqs say (ZE): the texts of v joined and a newline,
 what say writes
@@ -2666,7 +2679,7 @@ grapheme, with 2 arguments str.to_substrings
 .SS \f[CB]str.splitw(s)\f[B] (text)
 the parts of s between White_Space characters (a line end one of them),
 none empty; a common helper beside str.split(s), the characters, and
-str.split(s, sep) (AHA, the user, 2026\-12\-03: \(dqRename
+str.split(s, sep) (AHA, the author, 2026\-12\-03: \(dqRename
 \f[CR]words\f[R] to \f[CR]splitw\f[R], and see it as no more than a
 common helper.\(dq)
 .IP
@@ -2744,8 +2757,8 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
 \f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]syslog\f[B] (syslog)
-the levels of the system log as bare names (ARN, the user, 2026\-12\-20:
-\(dqok\(dq)
+the levels of the system log as bare names (ARN, the author,
+2026\-12\-20: \(dqok\(dq)
 .PP
 use(\(dqsyslog\(dq, __MAIN__) gives alert(x), err(x), notice(x),
 info(x), dbg(x), panic(x) and abort(x) to the program, each another name
@@ -3187,11 +3200,11 @@ Calls: \f[CR]__CORE__.children_end\f[R], \f[CR]and\f[R], \f[CR]if\f[R]
 a DEBUG line (A17)
 .SS \f[CB]__CORE__.decimals(ty, x, v, d)\f[B] (\f[B]CORE\f[B])
 v, of a type with the presentation %.dd: any value, the places are
-writing only (AHR, 2026\-12\-03, the user: \(dqYes, let\(aqs make values
-holy, and any rounding must be explicit.\(dq); of %s (d \-1; %.*d before
-ALA) the same, any exact value (ALL, 2026\-12\-09, the user: \(dqb for
-sure\(dq; it was item 195\(aqs finite decimal only); of a list each
-element
+writing only (AHR, 2026\-12\-03, the author: \(dqYes, let\(aqs make
+values holy, and any rounding must be explicit.\(dq); of %s (d \-1; %.*d
+before ALA) the same, any exact value (ALL, 2026\-12\-09, the author:
+\(dqb for sure\(dq; it was item 195\(aqs finite decimal only); of a list
+each element
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.default_of(x)\f[B] (\f[B]CORE\f[B])
@@ -3263,7 +3276,7 @@ Calls: \f[CR]__CORE__.h_read_all\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.h_output(id, v, end, k= id)\f[B] (\f[B]CORE\f[B])
 a handle\(aqs say and print: one write; value: the last of v, or what
-failed; a list with an element in a bad state (R3 [U], the user:
+failed; a list with an element in a bad state (R3 [U], the author:
 \(dqmostly U, yes\(dq) is written with that element shown as its state
 in place, and its value is that state
 .PP
@@ -3585,8 +3598,9 @@ Calls: \f[CR]if\f[R]
 the kinds of k that differ from the first
 .SS \f[CB]__CORE__.output(v, end)\f[B] (\f[B]CORE\f[B])
 one write; value: the last of v, or what failed; a list with an element
-in a bad state (R3 [U], the user: \(dqmostly U, yes\(dq) is written with
-that element shown as its state in place, and its value is that state
+in a bad state (R3 [U], the author: \(dqmostly U, yes\(dq) is written
+with that element shown as its state in place, and its value is that
+state
 .PP
 Calls: \f[CR]__CORE__.texts\f[R], \f[CR]__CORE__.texts_faced\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
@@ -3878,7 +3892,7 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.no_number\f[R],
 \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]error\f[R],
 \f[CR]if\f[R], \f[CR]srat\f[R], \f[CR]urat\f[R]
 .SS \f[CB]__CORE__.str__print(\(atv)\f[B] (\f[B]CORE\f[B])
-str._print, the memory handle\(aqs print (ZE, the user, 2026\-11\-28):
+str._print, the memory handle\(aqs print (ZE, the author, 2026\-11\-28):
 the texts of v joined, what print writes (spec \(sc7a.1)
 .PP
 Calls: \f[CR]__CORE__.texts\f[R]
@@ -3951,7 +3965,7 @@ str.is_uppercase: whether s is its own upper case, str.to_uppercase(s)
 .SS \f[CB]__CORE__.str_splitw(s)\f[B] (\f[B]CORE\f[B])
 str.splitw: the parts of s between White_Space characters (a line end
 one of them), none empty; a common helper beside str.split(s), the
-characters, and str.split(s, sep) (AHA, the user, 2026\-12\-03:
+characters, and str.split(s, sep) (AHA, the author, 2026\-12\-03:
 \(dqRename \f[CR]words\f[R] to \f[CR]splitw\f[R], and see it as no more
 than a common helper.\(dq)
 .IP

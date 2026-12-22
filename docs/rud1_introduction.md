@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -52,9 +52,9 @@ C++ runtime that gives the same answers on the whole test corpus.
 | the library shown, `rud1 --lib` | built |
 | the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.rud`: macOS arm64, Linux arm64 and x86-64 (static, musl) | built; the Linux build checked 2026-12-11 |
 
-The binding to libpari is the C++ runtime's alone (the user: "trud1 only'').
+The binding to libpari is the C++ runtime's alone (the author: "trud1 only'').
 
-The filters are a start (the user, 2026-12-01: "A, an then ask the community-to-be, to deliver
+The filters are a start (the author, 2026-12-01: "A, an then ask the community-to-be, to deliver
 more.''): more filters, and what the CSV ones leave out (other separators and quote characters,
 a join by row position, types beyond number and text, `csvlook`, `csvstack`,
 `in2csv` and their kin), are welcome from the community, each a script with its cases.
@@ -92,6 +92,7 @@ after gp; built, with plain lines); the sessions here leave the numbers out.
 > 14
 
 ? say("hello");
+hello
 ```
 
 `\\` starts a comment that runs to the end of the line; the main form of a comment is
@@ -263,7 +264,7 @@ item per line.
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
 first argument, `_2` the second) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
-only (`max(apply(f, v))` for a function). A lambda neither reads
+only (`max(apply(f, v))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
 nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.
 
 ```text
@@ -511,7 +512,7 @@ half: 1.5, as a float: 1.5
 `sprintf(format, values)` writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is
 written in rud1 itself: it takes the format apart with a template and writes the values with
 another, and it is checked against Perl's own `sprintf`. Today it is a library file that a
-program stands after; with `use` (proposed) it becomes a module. `str._printf`, the call of the memory handle `str` (ZE, the user, 2026-11-28), the same as a
+program stands after; with `use` (proposed) it becomes a module. `str._printf`, the call of the memory handle `str` (ZE, the author, 2026-11-28), the same as a
 function of the `str` family, is decided.
 
 ## Errors are states

@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -8,7 +8,7 @@ The language's core has the method forms and the `__CORE__` ones; the modules `b
 
 The core has `._my(…)`, with its chain (`._my.mut(…)`, `._my.sint(…)`, …), also written `__CORE__.my(…)`, and `._exit(n)`, also written `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
 
-The core keeps no bare name (the user, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the user, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -31,11 +31,11 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), `._stdin._lines()` (the items to the end, ANS), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the user: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), `._stdin._lines()` (the items to the end, ANS), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
-The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the author, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
 
 Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
@@ -71,16 +71,16 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 | `not(a)` | `a._not()` (or `!a`) |
 | `xor(a, b)` | `a._xor(b)` |
 | `guard(x, h)` | `x._guard(h)` |
-| `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the user, 2026-11-28); is_assigned and is_missing are not bare (ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a parameter with a default, also written x._is_assigned(), p._is_missing()) |
-| `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the user, 2026-12-02), the core's) |
-| `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
+| `is_defined(x)` | `x._is_defined()` (the tests of a state, lazy as guard (the author, 2026-11-28); is_assigned and is_missing are not bare (ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a parameter with a default, also written x._is_assigned(), p._is_missing()) |
+| `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the author, 2026-12-02), the core's) |
+| `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
 | `next(n)` | `._next(n)` (the n-th loop out goes to its next round) |
-| `leave.loop(n, v)` | `._leave.loop(n, v)` (loops only, a { … } not counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to ignore a block")) |
+| `leave.loop(n, v)` | `._leave.loop(n, v)` (loops only, a { … } not counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a block")) |
 | `leave.for(n, v)` | `._leave.for(n, v)` (for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")) |
 | `next.for(n)` | `._next.for(n)` (for loops only; next.while, next.until the same) |
 | `return(v)` | `._return(v)` (the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)) |
 
-## `bare_003`: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
+## `bare_003`: the eager builtins (the author, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
 The core keeps no bare name: this module gives the bare spellings of the eager builtins, of the core's and of the startup module's, each another way of writing its core name, `._abs(x)`; the arguments are evaluated before the call, as the core's are.
 
@@ -111,7 +111,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 | `unpack(x)` | `._unpack(x)` |
 | `task(x)` | `._task(x)` |
 | `timer(s)` | `._timer(s)` (a wait, a task that is awaited (AQJ, batch 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds of the tasks (pure)) |
-| `apply(f, L)` | `L._apply(f)` (the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
+| `apply(f, L)` | `L._apply(f)` (the list is the receiver (the author, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
 | `call(f, L)` | `L._call(f)` |
 | `ceil(x)` | `._ceil(x)` |
@@ -137,7 +137,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 | `t(x)` | `._t(x)` |
 | `transpose(x)` | `._transpose(x)` |
 | `truncate(x)` | `._truncate(x)` |
-| `gcd(x, y)` | `._gcd(x, y)` (the number theory of gp, AHO (the user, 2026-12-03), and Mod with lift and centerlift, AHP) |
+| `gcd(x, y)` | `._gcd(x, y)` (the number theory of gp, AHO (the author, 2026-12-03), and Mod with lift and centerlift, AHP) |
 | `lcm(x, y)` | `._lcm(x, y)` |
 | `valuation(x, p)` | `._valuation(x, p)` |
 | `logint(x, b)` | `._logint(x, b)` |
@@ -157,7 +157,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 | `NFKD(s)` | `._NFKD(s)` |
 | `NF1C(s)` | `._NF1C(s)` |
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_…) |
-| `mark_once(x)` | `._mark_once(x)` (mark_once, field, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's) |
+| `mark_once(x)` | `._mark_once(x)` (mark_once, field, oo and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's) |
 | `field(r, k)` | `._field(r, k)` |
 | `oo` | `._oo` |
 | `Pi` | `._Pi` (as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's) |
@@ -167,7 +167,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
 
-## `bare_004`: reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+## `bare_004`: reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 The startup module has `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
@@ -181,7 +181,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 | `opts(a, s, o)` | `._opts(a, s, o)` |
 | `opts.usage(s, o)` | `._opts.usage(s, o)` (opts' name space (queue 175)) |
 
-## `bare_005`: regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+## `bare_005`: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
 The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
 

@@ -1132,7 +1132,7 @@ count of the trues, \f[CR]#[b | b <\- L, b]\f[R]; a count is
 \f[B]\f[CB]defer\f[B] evaluates its call\(aqs arguments where the
 \f[CB]defer\f[B] is met, a \f[CB]mut\f[B] when it runs.\f[R]
 \f[CR]my.mut(a= 1); { defer(sayf(\(dqdefer %s\(dq, a)); a= 2; sayf(\(dqbody %s\(dq, a) };\f[R]
-writes \f[CR]body 2\f[R], then \f[CR]defer 2\f[R] (ACO, the user
+writes \f[CR]body 2\f[R], then \f[CR]defer 2\f[R] (ACO, the author
 2026\-11\-30: an argument that reads a \f[CR]mut\f[R] is read when the
 defer runs; before, \f[CR]defer 1\f[R], the \(dqGo rule\(dq).
 An argument that reads no \f[CR]mut\f[R] is taken where the
@@ -1172,8 +1172,8 @@ cast too: \f[CR]my(cast(n)= uint(n)); cast(\-1)\f[R] ends with
 \f[CR]uint(\-1): \-1 is negative\f[R].
 Of constants, \f[CR]1/0\f[R], \f[CR]uint(\-1)\f[R],
 \f[CR]my(z= 0); 1/z\f[R], the same message is a compile error,
-\f[CR]known when compiled\f[R] (YR, the user, 2026\-11\-28: \(dqWhat the
-compiler can catch, it should.\(aq\(aq).
+\f[CR]known when compiled\f[R] (YR, the author, 2026\-11\-28: \(dqWhat
+the compiler can catch, it should.\(aq\(aq).
 The message is the operation with its values, as rud1 writes them, then
 why; a value longer than 40 characters by its kind and size
 (\f[CR][\&...; 1000 elements]\f[R]).
@@ -1232,7 +1232,7 @@ With the blank, \f[CR]n < \-1\f[R], it is the comparison.
 .IP "68." 4
 \f[B]\f[CB]v\(rs2\f[B] is not gp\(aqs quotient.\f[R] In gp
 \f[CR]\(rs\f[R] is the Euclidean quotient (\f[CR][3,9,27]\(rs2\f[R]
-gives \f[CR][1, 4, 13]\f[R], the user\(aqs run of gp).
+gives \f[CR][1, 4, 13]\f[R], the author\(aqs run of gp).
 In rud1 a \f[CR]\(rs\f[R] after a value is the transpose (A94.8), so
 \f[CR]v\(rs2\f[R] is the compile error
 \f[CR]\(aq\(rs\(aq after a value is the transpose; the quotient is \(aq//\(aq: a // b\f[R];

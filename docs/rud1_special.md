@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -393,7 +393,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
     `my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };` writes `body 2`, then
-    `defer 2` (ACO, the user 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
+    `defer 2` (ACO, the author 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
     is read at the exit: `defer({ sayf("defer %s", a) })` writes `defer 2`. So `exit_status()`
     belongs in a block: `defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
@@ -407,7 +407,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(t{a["\x{0}"]}, b"abc")`
     is `[b"abc"]`, no `error`.
 61. **A run-time error of an operator says what and why.** `my(inv(z)= 1/z); inv(0)` ends the program with
-    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the user, 2026-11-28: "What the compiler can catch, it should.'').
+    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the author, 2026-11-28: "What the compiler can catch, it should.'').
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
 
@@ -445,7 +445,7 @@ manual's.
     is one token, the arrow of a generator (`[x | x <- L]`), so `if(n<-1, …)` is the compile
     error `a generator 'x <- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n < -1'`. With the blank, `n < -1`, it is the comparison.
 68. **`v\2` is not gp's quotient.** In gp `\` is the Euclidean quotient (`[3,9,27]\2`
-    gives `[1, 4, 13]`, the user's run of gp). In rud1 a `\` after a value is the transpose
+    gives `[1, 4, 13]`, the author's run of gp). In rud1 a `\` after a value is the transpose
     (A94.8), so `v\2` is the compile error `'\' after a value is the transpose; the quotient is '//': a // b`; but `v\-2` and `v\+2` compile, as `v` transposed minus 2: no
     quotient. The quotient is `//`: `[3,9,27] // 2`.
 

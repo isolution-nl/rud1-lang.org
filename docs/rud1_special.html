@@ -187,12 +187,12 @@
     }
   </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=a16617dd" />
+<link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html" class="here">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80f; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80g; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -873,7 +873,7 @@ in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, 
 <code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met, a <code>mut</code> when it runs.</strong>
 <code class="long">my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };</code> writes <code>body 2</code>, then
-<code>defer 2</code> (ACO, the user 2026-11-30: an argument that reads a <code>mut</code> is read when the defer runs; before, <code>defer 1</code>, the "Go rule"). An argument that reads no <code>mut</code> is taken where the <code>defer</code> is met. A block
+<code>defer 2</code> (ACO, the author 2026-11-30: an argument that reads a <code>mut</code> is read when the defer runs; before, <code>defer 1</code>, the "Go rule"). An argument that reads no <code>mut</code> is taken where the <code>defer</code> is met. A block
 is read at the exit: <code>defer({ sayf("defer %s", a) })</code> writes <code>defer 2</code>. So <code>exit_status()</code>
 belongs in a block: <code>defer(say(exit_status()))</code> is a compile error that says so.</li>
 <li><strong><code>%[[:alpha:]]</code> is not Perl's class.</strong> It is a set with an inner bracket that holds the
@@ -887,7 +887,7 @@ a zero byte and takes it: <code class="long">unpack(t{a["\x{0}"] x*}, b"ab\x{00}
 <code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(t{a["\x{0}"]}, b"abc")</code>
 is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <li><strong>A run-time error of an operator says what and why.</strong> <code>my(inv(z)= 1/z); inv(0)</code> ends the program with
-<code class="long">we exited &lt;error("1 /<wbr> 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the user, 2026-11-28: “What the compiler can catch, it should.'').
+<code class="long">we exited &lt;error("1 /<wbr> 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the author, 2026-11-28: “What the compiler can catch, it should.'').
 The message is the operation with its values, as rud1 writes them, then why; a value
 longer than 40 characters by its kind and size (<code>[…; 1000 elements]</code>).</li>
 </ol>
@@ -924,7 +924,7 @@ for what comes first): the last <code>END</code> met runs first.</li>
 is one token, the arrow of a generator (<code>[x | x &lt;- L]</code>), so <code>if(n&lt;-1, …)</code> is the compile
 error <code class="long">a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
 <li><strong><code>v\2</code> is not gp's quotient.</strong> In gp <code>\</code> is the Euclidean quotient (<code>[3,9,27]\2</code>
-gives <code>[1, 4, 13]</code>, the user's run of gp). In rud1 a <code>\</code> after a value is the transpose
+gives <code>[1, 4, 13]</code>, the author's run of gp). In rud1 a <code>\</code> after a value is the transpose
 (A94.8), so <code>v\2</code> is the compile error <code class="long">'\' after a value is the transpose; the quotient is '/<wbr>/<wbr>': a /<wbr>/<wbr> b</code>; but <code>v\-2</code> and <code>v\+2</code> compile, as <code>v</code> transposed minus 2: no
 quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 </ol>

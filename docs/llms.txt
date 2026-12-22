@@ -140,7 +140,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `return(v)` (the core's `._return(v)`): ends the function with v; a leave never crosses a function boundary
   e.g. `my(f(L)= { for(x <- L, if(x > 2, return(x))); 0 }); f([1, 5, 9])` is `5`
 
-### bare_003: the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
+### bare_003: the eager builtins (the author, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
 - `abs(x)` (the core's `._abs(x)`): the absolute value
   e.g. `abs(-7/2)` is `3.5`
@@ -184,7 +184,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
 - `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure (AQJ)
   e.g. `[timer(0.01)._await(), timer(steps: 2)._await()]` is `[True,True]`
-- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily (gp's apply; generation 68, ZN)
+- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L] (gp's apply; generation 68, ZN; queue 594)
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
 - `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
@@ -218,7 +218,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `round(5/2)` is `2`
 - `scan(f, a, L)` (the core's `L._scan(f, a)`): the values a fold passes through, one per element of L
   e.g. `scan((a, b) -> a + b, [1, 2, 3])` is `[1,3,6]`
-- `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily (gp's select; ZN)
+- `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(g, select(f, L)) as [g(x) | x <- L, f(x)] (gp's select; ZN; queue 594)
   e.g. `my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)` is `[2,4]`
 - `set(x)` (the core's `._set(x)`): L sorted by cmp, each element once
   e.g. `set([2, 1, 2])` is `set([1,2])`
@@ -295,7 +295,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `process.start_time()` (the core's `._process.start_time()`): when the run started
   e.g. `is_defined(process.start_time())` is `True`
 
-### bare_004: reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+### bare_004: reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba", []]`
@@ -304,7 +304,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
   e.g. `opts.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
 
-### bare_005: regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+### bare_005: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`

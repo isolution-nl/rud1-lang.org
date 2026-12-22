@@ -2,15 +2,80 @@
 
 # rud1
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
 silent ambiguity, checks before a program runs, errors that say where, and data formats
 described once for reading and writing. We aim for love.
 
-**Exact numbers, errors as states of a value, and one checked template language that reads
-and writes binary and text formats.**
+**Exact** numbers, errors as **states** of a value, and one checked **template** language that
+reads and writes binary and text formats.
+
+<div class="front">
+<div class="claims">
+
+**Exact**
+
+- whole numbers without a size limit, fractions, reals kept as surds: `1/10 + 2/10 == 3/10`
+- `/` gives a fraction when the division does not come out; a remainder is never negative
+- rounding only when a value is written in a rounded form, as `"%.6f"`
+
+**States**
+
+- a result that went wrong carries its state (`error`, `undef`, …) outward, nothing is thrown
+- `guard` gives a fallback, or reads the state by its parts
+- nothing is dropped silently: a compile error where it is seen, a stop at run time
+
+**Templates**
+
+- one `t{…}` describes a format, for reading (`unpack`) and for writing (`pack`)
+- compiled with the program: two variants that can read the same text are refused
+- `pack` reads back what it wrote, or it is an error
+
+</div>
+<div class="sample">
+
+A small Unix filter, `top.rud`: the words that come most often.
+
+```
+#!/usr/bin/env rud1
+my(o= opts(._sys.args, [n: [short: "n", type: uint(), default: 3]]));
+my.mut(seen= [:]);
+for(line <- stdin, for(word <- str.splitw(str.to_lowercase(line)), seen[word]= guard(seen[word], 0) + 1));
+my(counted= [[word: e.k, count: e.v] | e <- seen]);
+my(by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
+my(shown= min(o.n, #counted));
+if(0 < shown, for(x <- sort(counted, by_count)[0 .. shown - 1], ._sayf("%3d %s", x.count, x.word)));
+0;
+```
+
+Its input, `poem.txt`:
+
+```
+the cat sat on the mat
+the dog sat on the log
+```
+
+```
+$ rud1 top.rud < poem.txt
+```
+
+Output:
+
+```text
+  4 the
+  2 on
+  2 sat
+```
+
+</div>
+</div>
+
+Each claim is shown by an example below, and each example was run when this page was made;
+the [goals](docs/rud1_goals.md) mark every aim verified, preliminary or stated, with its
+evidence. New to rud1? The [learning path](docs/rud1_learn_what.md) starts at the beginning.
+
 
 rud1 (pronounced Rudi; `.rud`) started out inspired by pari/gp, Perl and C++, and keeps their terse one-liners.
 It has grown its own character: what can be decided before a program runs is decided then, a result that
@@ -134,7 +199,7 @@ otherwise, is an error that names rud1's form.
 ## What is to come (decided or planned)
 
 - A type pass: types inferred, the run-time checks of today made static.
-- The format translator, written with templates as their first user; `printf` whose
+- The format translator, the first program written with templates; `printf` whose
   sub-formats are functions, so that modules add conversions; later `pandoc.rud`.
 - Templates that change what they read next from the data (hooks), and the rest of text:
   word boundaries.

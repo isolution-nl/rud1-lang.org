@@ -186,23 +186,83 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=a16617dd" />
+<link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80f; released: 0.4.0)</small></p>
+<p><small>(v0.5.80g; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
 and no silent ambiguity, checks before a program runs, errors that say
 where, and data formats described once for reading and writing. We aim
 for love.</p>
-<p><strong>Exact numbers, errors as states of a value, and one checked
-template language that reads and writes binary and text
-formats.</strong></p>
+<p><strong>Exact</strong> numbers, errors as <strong>states</strong> of
+a value, and one checked <strong>template</strong> language that reads
+and writes binary and text formats.</p>
+<div class="front">
+<div class="claims">
+
+<p><strong>Exact</strong></p>
+<ul>
+<li>whole numbers without a size limit, fractions, reals kept as surds:
+<code>1/10 + 2/10 == 3/10</code></li>
+<li><code>/</code> gives a fraction when the division does not come out;
+a remainder is never negative</li>
+<li>rounding only when a value is written in a rounded form, as
+<code>"%.6f"</code></li>
+</ul>
+<p><strong>States</strong></p>
+<ul>
+<li>a result that went wrong carries its state (<code>error</code>,
+<code>undef</code>, …) outward, nothing is thrown</li>
+<li><code>guard</code> gives a fallback, or reads the state by its
+parts</li>
+<li>nothing is dropped silently: a compile error where it is seen, a
+stop at run time</li>
+</ul>
+<p><strong>Templates</strong></p>
+<ul>
+<li>one <code>t{…}</code> describes a format, for reading
+(<code>unpack</code>) and for writing (<code>pack</code>)</li>
+<li>compiled with the program: two variants that can read the same text
+are refused</li>
+<li><code>pack</code> reads back what it wrote, or it is an error</li>
+</ul>
+</div>
+<div class="sample">
+
+<p>A small Unix filter, <code>top.rud</code>: the words that come most
+often.</p>
+<pre><code>#!/usr/bin/env rud1
+my(o= opts(._sys.args, [n: [short: &quot;n&quot;, type: uint(), default: 3]]));
+my.mut(seen= [:]);
+for(line &lt;- stdin, for(word &lt;- str.splitw(str.to_lowercase(line)), seen[word]= guard(seen[word], 0) + 1));
+my(counted= [[word: e.k, count: e.v] | e &lt;- seen]);
+my(by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
+my(shown= min(o.n, #counted));
+if(0 &lt; shown, for(x &lt;- sort(counted, by_count)[0 .. shown - 1], ._sayf(&quot;%3d %s&quot;, x.count, x.word)));
+0;</code></pre>
+<p>Its input, <code>poem.txt</code>:</p>
+<pre><code>the cat sat on the mat
+the dog sat on the log</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 top.rud &lt; poem.txt</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>  4 the
+  2 on
+  2 sat</code></td></tr>
+</table></div>
+</div>
+</div>
+
+<p>Each claim is shown by an example below, and each example was run
+when this page was made; the <a href="rud1_goals.html">goals</a> mark
+every aim verified, preliminary or stated, with its evidence. New to
+rud1? The <a href="rud1_learn_what.html">learning path</a> starts at the
+beginning.</p>
 <p>rud1 (pronounced Rudi; <code>.rud</code>) started out inspired by
 pari/gp, Perl and C++, and keeps their terse one-liners. It has grown
 its own character: what can be decided before a program runs is decided
@@ -323,7 +383,7 @@ planned)</h2>
 <ul>
 <li>A type pass: types inferred, the run-time checks of today made
 static.</li>
-<li>The format translator, written with templates as their first user;
+<li>The format translator, the first program written with templates;
 <code>printf</code> whose sub-formats are functions, so that modules add
 conversions; later <code>pandoc.rud</code>.</li>
 <li>Templates that change what they read next from the data (hooks), and

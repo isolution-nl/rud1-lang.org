@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -633,7 +633,7 @@ x= x \^ e: x a mut name or a place, evaluated once
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
 
-Perl's case names as aliases of rud1's (AHB A, AHE; the user, 2026-12-03: "A, as (almost user-level) aliases. So `._to_titlecase_first` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
+Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._to_titlecase_first` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
 
 `use("_perlish")`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
 
@@ -678,10 +678,12 @@ True when both bools are, b evaluated only when a is True
 <a id="apply"></a>
 ### `apply(f, L)` (lists)
 
-f of each element of L, lazily (gp's apply; generation 68, ZN)
+f of each element of L, lazily, as \[f(x) \| x \<- L\] (gp's apply; generation 68, ZN; queue 594)
 
 ```
 ? my(L= [1, 2, 3]); apply((x) -> x^2, L)
+> [1,4,9]
+? my(L= [1, 2, 3]); [x^2 | x <- L]
 > [1,4,9]
 ```
 
@@ -708,7 +710,7 @@ the declaration, the program's end, use and embed, the types (A98.1; queue 175, 
 
 The core has `._my(…)`, with its chain (`._my.mut(…)`, `._my.sint(…)`, …), also written `__CORE__.my(…)`, and `._exit(n)`, also written `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
 
-The core keeps no bare name (the user, 2026-12-02: "Even use can be created (early) in bare\_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the user, 2026-12-02: "All types can probably live under .\_types. Then all base-type-bare-names probably also get set up in bare\_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare\_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under .\_types. Then all base-type-bare-names probably also get set up in bare\_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -732,11 +734,11 @@ Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use
 
 the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), `._stdin._lines()` (the items to the end, ANS), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the user: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), `._stdin._lines()` (the items to the end, ANS), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
-The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the user, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the author, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
 
 Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
@@ -771,11 +773,11 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - not(a) → a.\_not() -- or `!a`
 - xor(a, b) → a.\_xor(b)
 - guard(x, h) → x.\_guard(h)
-- is\_defined(x) → x.\_is\_defined() -- the tests of a state, lazy as guard (the user, 2026-11-28); is\_assigned and is\_missing are not bare (ARN, 2026-12-20): .\_is\_assigned(x), x a variable, and .\_is\_missing(p), p a parameter with a default, also written x.\_is\_assigned(), p.\_is\_missing()
-- defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the user, 2026-12-02), the core's
-- leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
+- is\_defined(x) → x.\_is\_defined() -- the tests of a state, lazy as guard (the author, 2026-11-28); is\_assigned and is\_missing are not bare (ARN, 2026-12-20): .\_is\_assigned(x), x a variable, and .\_is\_missing(p), p a parameter with a default, also written x.\_is\_assigned(), p.\_is\_missing()
+- defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the author, 2026-12-02), the core's
+- leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
 - next(n) → .\_next(n) -- the n-th loop out goes to its next round
-- leave.loop(n, v) → .\_leave.loop(n, v) -- loops only, a { … } not counted (AHF, the user, 2026-12-03: "it needs at least leave.loop, to ignore a block")
+- leave.loop(n, v) → .\_leave.loop(n, v) -- loops only, a { … } not counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a block")
 - leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")
 - next.for(n) → .\_next.for(n) -- for loops only; next.while, next.until the same
 - return(v) → .\_return(v) -- the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)
@@ -783,7 +785,7 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 <a id="bare_003"></a>
 ### `bare_003` (bare_003)
 
-the eager builtins (the user, 2026-11-28: "let's move those to the bare-modules-side as well.")
+the eager builtins (the author, 2026-11-28: "let's move those to the bare-modules-side as well.")
 
 The core keeps no bare name: this module gives the bare spellings of the eager builtins, of the core's and of the startup module's, each another way of writing its core name, `._abs(x)`; the arguments are evaluated before the call, as the core's are.
 
@@ -812,7 +814,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 - unpack(x) → .\_unpack(x)
 - task(x) → .\_task(x)
 - timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(steps: n).\_await() n rounds of the tasks (pure)
-- apply(f, L) → L.\_apply(f) -- the list is the receiver (the user, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
+- apply(f, L) → L.\_apply(f) -- the list is the receiver (the author, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
 - await(x) → .\_await(x)
 - call(f, L) → L.\_call(f)
 - ceil(x) → .\_ceil(x)
@@ -838,7 +840,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 - t(x) → .\_t(x)
 - transpose(x) → .\_transpose(x)
 - truncate(x) → .\_truncate(x)
-- gcd(x, y) → .\_gcd(x, y) -- the number theory of gp, AHO (the user, 2026-12-03), and Mod with lift and centerlift, AHP
+- gcd(x, y) → .\_gcd(x, y) -- the number theory of gp, AHO (the author, 2026-12-03), and Mod with lift and centerlift, AHP
 - lcm(x, y) → .\_lcm(x, y)
 - valuation(x, p) → .\_valuation(x, p)
 - logint(x, b) → .\_logint(x, b)
@@ -858,7 +860,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 - NFKD(s) → .\_NFKD(s)
 - NF1C(s) → .\_NF1C(s)
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
-- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field, oo and the name spaces env, fs, process (queue 175, the user, 2026-12-02), the core's
+- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field, oo and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's
 - field(r, k) → .\_field(r, k)
 - oo → .\_oo
 - Pi → .\_Pi -- as oo, the constants Pi and Euler (no name binds them) and the state null, written ∅ too (decision 710), the core's
@@ -871,7 +873,7 @@ Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(
 <a id="bare_004"></a>
 ### `bare_004` (bare_004)
 
-reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO: OK")
+reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 The startup module has `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
@@ -886,7 +888,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 <a id="bare_005"></a>
 ### `bare_005` (bare_005)
 
-regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
+regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
 The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
 
@@ -1029,7 +1031,7 @@ Calls: [`binor`](#binor)
 <a id="bits"></a>
 ### `bits` (bits)
 
-the bit functions as bare names (ARN, the user, 2026-12-20: "yes")
+the bit functions as bare names (ARN, the author, 2026-12-20: "yes")
 
 use("bits", \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and bitxor to the program, each another name of the language's .\_bitand(a, b), …; a list lands a part: use("bits", \_\_MAIN\_\_, \["bitand", "bitor"\]). After a plain use("bits"), bits.bitand(a, b) is .\_bitand(a, b). Without either, a.\_bitand(b) and .\_bitand(a, b) work. Why a module: the bare modules stay small, and few programs work on bits.
 
@@ -1109,7 +1111,7 @@ f with the elements of L as its arguments, f(@L)
 <a id="ccy"></a>
 ### `ccy` (ccy)
 
-currencies of ISO 4217, each a type of decimals of its own (AGM; the user, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
+currencies of ISO 4217, each a type of decimals of its own (AGM; the author, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
 
 A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS("0.125") + ccy\_XTS(1))   \> "1.125"
 
@@ -1199,7 +1201,7 @@ Calls: [`bytes`](#bytes), [`if`](#if), [`named`](#named), [`pack`](#pack), [`unp
 <a id="csv"></a>
 ### `csv` (csv)
 
-CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the user, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
+CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
 
 A module: use("csv"); [`csv.rows`](#csv.rows)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.records`](#csv.records)(s, ",") each row after the header as a dict by it; [`csv.columns`](#csv.columns)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
@@ -2147,6 +2149,7 @@ x = 3
 
 ```
 ? print("x = ", 3)
+x = 3
 ```
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
@@ -2382,6 +2385,7 @@ x = 3
 
 ```
 ? say("x = ", 3)
+x = 3
 ```
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
@@ -2406,11 +2410,17 @@ Calls: [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked),
 <a id="select"></a>
 ### `select(f, L)` (lists)
 
-the elements of L for which f holds, lazily (gp's select; ZN)
+the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(g, select(f, L)) as \[g(x) \| x \<- L, f(x)\] (gp's select; ZN; queue 594)
 
 ```
 ? my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)
 > [2,4]
+? my(L= [1, 2, 3, 4]); [x | x <- L, 0 == x % 2]
+> [2,4]
+? my(L= [1, 2, 3, 4]); apply((x) -> x^2, select((x) -> 0 == x % 2, L))
+> [4,16]
+? my(L= [1, 2, 3, 4]); [x^2 | x <- L, 0 == x % 2]
+> [4,16]
 ? select((x) -> 1 < x, [a: 1, b: 2])
 > [b:2]
 ```
@@ -2618,7 +2628,7 @@ the text of x, as say writes it: str(12) is "12"; str() the type; the name space
 <a id="str._print"></a>
 ### `str._print(@v)` (io)
 
-the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
+the memory handle's print (ZE, the author, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
 
 <a id="str._say"></a>
 ### `str._say(@v)` (io)
@@ -2718,7 +2728,7 @@ an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with
 <a id="str.splitw"></a>
 ### `str.splitw(s)` (text)
 
-the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
@@ -2825,7 +2835,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`_
 <a id="syslog"></a>
 ### `syslog` (syslog)
 
-the levels of the system log as bare names (ARN, the user, 2026-12-20: "ok")
+the levels of the system log as bare names (ARN, the author, 2026-12-20: "ok")
 
 use("syslog", \_\_MAIN\_\_) gives alert(x), err(x), notice(x), info(x), dbg(x), panic(x) and abort(x) to the program, each another name of the language's .\_alert(x), .\_err(x), …: a line of its level on standard error, with the time and the place of the call; panic and abort then end the program. A list lands a part: use("syslog", \_\_MAIN\_\_, \["info", "err"\]). After a plain use("syslog"), syslog.info(x) is .\_info(x). warn, error and errorf stay bare without it. Why a module: the bare modules stay small, and a program that logs says so at its top.
 
@@ -3383,7 +3393,7 @@ a DEBUG line (A17)
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)` (__CORE__)
 
-v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the user: "Yes, let's make values holy, and any rounding must be explicit."); of %s (d -1; %.\*d before ALA) the same, any exact value (ALL, 2026-12-09, the user: "b for sure"; it was item 195's finite decimal only); of a list each element
+v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the author: "Yes, let's make values holy, and any rounding must be explicit."); of %s (d -1; %.\*d before ALA) the same, any exact value (ALL, 2026-12-09, the author: "b for sure"; it was item 195's finite decimal only); of a list each element
 
 Calls: [`if`](#if)
 
@@ -3453,7 +3463,7 @@ Calls: [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`if`](#if), [`is_defined`
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end, k= id)` (__CORE__)
 
-a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
+a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the author: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
 Calls: [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3826,7 +3836,7 @@ the kinds of k that differ from the first
 <a id="__CORE__.output"></a>
 ### `__CORE__.output(v, end)` (__CORE__)
 
-one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the user: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
+one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the author: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
 Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4184,7 +4194,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 <a id="__CORE__.str__print"></a>
 ### `__CORE__.str__print(@v)` (__CORE__)
 
-str.\_print, the memory handle's print (ZE, the user, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
+str.\_print, the memory handle's print (ZE, the author, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
@@ -4272,7 +4282,7 @@ str.is\_uppercase: whether s is its own upper case, str.to\_uppercase(s)
 <a id="__CORE__.str_splitw"></a>
 ### `__CORE__.str_splitw(s)` (__CORE__)
 
-str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the user, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]

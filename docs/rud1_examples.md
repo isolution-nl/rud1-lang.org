@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -119,6 +119,12 @@ my
 );
 my(N= [1..40]);
 [n | n <- N, is_prime(n)]  \\> [2,3,5,7,11,13,17,19,23,29,31,37]
+```
+
+Output:
+
+```text
+[2,3,5,7,11,13,17,19,23,29,31,37]
 ```
 
 **Lambdas.**

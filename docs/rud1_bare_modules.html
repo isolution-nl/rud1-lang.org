@@ -186,12 +186,12 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=a16617dd" />
+<link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="index.html#install">Install</a><a href="index.html#documents">Documents</a><a href="rud1_introduction.html">Introduction</a><a href="rud1_tutorial.html">Tutorial</a><a href="rud1_examples.html">Examples</a><a href="rud1_better_best.html">good/.../best</a><a href="rud1_special.html">What is special in rud1</a><a href="rud1_not_yet.html">not yet</a><a href="rud1_bare_modules.html" class="here">Bare modules</a><a href="rud1_reference.html">Reference</a><a href="rud1_spec.pdf">Spec (PDF)</a><a href="https://github.com/isolution-nl/rud1-lang.org">GitHub</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80f; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80g; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -210,13 +210,13 @@ queue 175, 177)</h2>
 <code>__CORE__.exit(n)</code>; this module gives their short spellings,
 <code>my(…)</code> and <code>exit(n)</code>. <code>my</code> stays a
 reserved word, one fixed meaning.</p>
-<p>The core keeps no bare name (the user, 2026-12-02: "Even use can be
+<p>The core keeps no bare name (the author, 2026-12-02: "Even use can be
 created (early) in bare_000, etc. Yes, get rid of anything feasible."):
 this module gives early, so that modules can still be loaded,
 <code>use(…)</code> and <code>embed(…)</code> (with
 <code>embed.dir(…)</code>), the core's <code>._use(…)</code> and
-<code>._embed(…)</code>; and the types with their name spaces (the user,
-2026-12-02: "All types can probably live under ._types. Then all
+<code>._embed(…)</code>; and the types with their name spaces (the
+author, 2026-12-02: "All types can probably live under ._types. Then all
 base-type-bare-names probably also get set up in bare_000."):
 <code>str(x)</code> is <code>._types.str(x)</code>, <code>str()</code>
 the type, <code>str.to_uppercase(s)</code> is
@@ -325,7 +325,7 @@ the bare I/O on the standard handles (A105)</h2>
 <code>._stdout._flush()</code>; this module gives the bare spellings,
 each another way of writing its method; <code>sayf</code> and
 <code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
-<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the user: "Where
+<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the author: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
 <code>printf</code> are the debug handle's (A76.2).</p>
@@ -337,7 +337,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 '._say'".</p>
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too (queue
-175, the user, 2026-12-02), the core's <code>._stdin</code>,
+175, the author, 2026-12-02), the core's <code>._stdin</code>,
 <code>._stdout</code>, <code>._stderr</code>; and <code>pipe()</code>
 (AOD addition 4, queue 363), the core's <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
@@ -415,7 +415,7 @@ with the method's laziness (<code>and(a, b)</code> evaluates
 of the names itself:
 <code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:17.4%"><col style="width:82.6%"></colgroup>
+<colgroup><col style="width:17.3%"><col style="width:82.7%"></colgroup>
 
 <thead>
 <tr>
@@ -475,7 +475,7 @@ fold)</td>
 <tr>
 <td><code>is_defined(x)</code></td>
 <td><code>x._is_defined()</code> (the tests of a state, lazy as guard
-(the user, 2026-11-28); is_assigned and is_missing are not bare (ARN,
+(the author, 2026-11-28); is_assigned and is_missing are not bare (ARN,
 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a
 parameter with a default, also written x._is_assigned(),
 p._is_missing())</td>
@@ -483,12 +483,12 @@ p._is_missing())</td>
 <tr>
 <td><code>defer(e)</code></td>
 <td><code>._defer(e)</code> (the jumps and the block's end (queue 175,
-the user, 2026-12-02), the core's)</td>
+the author, 2026-12-02), the core's)</td>
 </tr>
 <tr>
 <td><code>leave(n, v)</code></td>
 <td><code>._leave(n, v)</code> (the n-th block out left with v, the
-count first as next(n) (AGW B, the user, 2026-12-03: "B ok"): leave()
+count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave()
 the innermost, leave(2) two, leave(, v) with v)</td>
 </tr>
 <tr>
@@ -499,7 +499,7 @@ round)</td>
 <tr>
 <td><code>leave.loop(n, v)</code></td>
 <td><code>._leave.loop(n, v)</code> (loops only, a { … } not counted
-(AHF, the user, 2026-12-03: "it needs at least leave.loop, to ignore a
+(AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a
 block"))</td>
 </tr>
 <tr>
@@ -520,8 +520,8 @@ the same)</td>
 </tbody>
 </table></div>
 <h2
-id="bare_003-the-eager-builtins-the-user-2026-11-28-lets-move-those-to-the-bare-modules-side-as-well"><code>bare_003</code>:
-the eager builtins (the user, 2026-11-28: "let's move those to the
+id="bare_003-the-eager-builtins-the-author-2026-11-28-lets-move-those-to-the-bare-modules-side-as-well"><code>bare_003</code>:
+the eager builtins (the author, 2026-11-28: "let's move those to the
 bare-modules-side as well.")</h2>
 <p>The core keeps no bare name: this module gives the bare spellings of
 the eager builtins, of the core's and of the startup module's, each
@@ -543,7 +543,7 @@ is the eager repetition <code>s ~* n</code>, no keyword.</p>
 bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
 loaded by themselves, so they stay small.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:30.0%"><col style="width:70.0%"></colgroup>
+<colgroup><col style="width:29.9%"><col style="width:70.1%"></colgroup>
 
 <thead>
 <tr>
@@ -640,7 +640,7 @@ of the tasks (pure))</td>
 </tr>
 <tr>
 <td><code>apply(f, L)</code></td>
-<td><code>L._apply(f)</code> (the list is the receiver (the user,
+<td><code>L._apply(f)</code> (the list is the receiver (the author,
 2026-11-28: "The dot-underscore-names should be their base form.");
 <code>._apply(f, L)</code> keeps gp's order)</td>
 </tr>
@@ -746,7 +746,7 @@ of the tasks (pure))</td>
 </tr>
 <tr>
 <td><code>gcd(x, y)</code></td>
-<td><code>._gcd(x, y)</code> (the number theory of gp, AHO (the user,
+<td><code>._gcd(x, y)</code> (the number theory of gp, AHO (the author,
 2026-12-03), and Mod with lift and centerlift, AHP)</td>
 </tr>
 <tr>
@@ -833,7 +833,7 @@ other round.half_…)</td>
 <tr>
 <td><code>mark_once(x)</code></td>
 <td><code>._mark_once(x)</code> (mark_once, field, oo and the name
-spaces env, fs, process (queue 175, the user, 2026-12-02), the
+spaces env, fs, process (queue 175, the author, 2026-12-02), the
 core's)</td>
 </tr>
 <tr>
@@ -872,8 +872,8 @@ them) and the state null, written ∅ too (decision 710), the core's)</td>
 </tbody>
 </table></div>
 <h2
-id="bare_004-reverse-and-opts-for-filters-queue-155-the-user-2026-12-01-afo-ok"><code>bare_004</code>:
-reverse and opts, for filters (queue 155; the user, 2026-12-01: "AFO:
+id="bare_004-reverse-and-opts-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
+reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO:
 OK")</h2>
 <p>The startup module has <code>reverse(L)</code> and
 <code>opts(args, spec)</code>; this module gives their bare spellings,
@@ -918,8 +918,8 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 </tbody>
 </table></div>
 <h2
-id="bare_005-regex-match-matchall-and-subst-afw-a-the-user-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
-regex, match, matchall and subst (AFW A; the user, 2026-12-01: "Are we
+id="bare_005-regex-match-matchall-and-subst-afw-a-the-author-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
+regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we
 postponing having regex-functionality? grep has -E.")</h2>
 <p>The startup module has the regular expressions of the spec:
 <code>regex(s)</code> and the literal <code>re"…"</code>,

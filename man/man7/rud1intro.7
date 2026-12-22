@@ -197,13 +197,13 @@ built; the Linux build checked 2026\-12\-11
 T}
 .TE
 .PP
-The binding to libpari is the C++ runtime\(aqs alone (the user:
+The binding to libpari is the C++ runtime\(aqs alone (the author:
 \(dqtrud1 only\(aq\(aq).
 .PP
-The filters are a start (the user, 2026\-12\-01: \(dqA, an then ask the
-community\-to\-be, to deliver more.\(aq\(aq): more filters, and what the
-CSV ones leave out (other separators and quote characters, a join by row
-position, types beyond number and text, \f[CR]csvlook\f[R],
+The filters are a start (the author, 2026\-12\-01: \(dqA, an then ask
+the community\-to\-be, to deliver more.\(aq\(aq): more filters, and what
+the CSV ones leave out (other separators and quote characters, a join by
+row position, types beyond number and text, \f[CR]csvlook\f[R],
 \f[CR]csvstack\f[R], \f[CR]in2csv\f[R] and their kin), are welcome from
 the community, each a script with its cases.
 .SH Running code
@@ -244,6 +244,7 @@ built, with plain lines); the sessions here leave the numbers out.
 > 14
 
 ? say(\(dqhello\(dq);
+hello
 .EE
 .PP
 \f[CR]\(rs\(rs\f[R] starts a comment that runs to the end of the line;
@@ -449,7 +450,8 @@ placeholder (\f[CR]_1\f[R] is the first argument, \f[CR]_2\f[R] the
 second) or with an operator\(aqs name (\f[CR]_+_\f[R], \f[CR]_*_\f[R]).
 The startup functions \f[CR]fold\f[R], \f[CR]prod\f[R], \f[CR]scan\f[R]
 and \f[CR]sum\f[R] work so; \f[CR]max\f[R] and \f[CR]min\f[R] take the
-elements only (\f[CR]max(apply(f, v))\f[R] for a function).
+elements only (\f[CR]max(apply(f, v))\f[R], the same as
+\f[CR]max([f(x) | x <\- v])\f[R], for a function).
 A lambda neither reads nor assigns a \f[CR]mut\f[R] of the code around
 it (2026\-12\-09: reading one is a compile error naming the fix); the
 value comes in as an argument.
@@ -740,7 +742,7 @@ own \f[CR]sprintf\f[R].
 Today it is a library file that a program stands after; with
 \f[CR]use\f[R] (proposed) it becomes a module.
 \f[CR]str._printf\f[R], the call of the memory handle \f[CR]str\f[R]
-(ZE, the user, 2026\-11\-28), the same as a function of the
+(ZE, the author, 2026\-11\-28), the same as a function of the
 \f[CR]str\f[R] family, is decided.
 .SH Errors are states
 Every result has a state.

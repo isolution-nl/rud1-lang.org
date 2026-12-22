@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -252,7 +252,7 @@ pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==` 
 `python3.12 -c '.print(True == 1, [10, 20][True])'` prints `True 20`; Rust and Java refuse
 `True + True` when compiled.
 
-Reason (the author, generation 29): "Built-ins should be strict where feasible"; a user's
+Reason (the author, generation 29): "Built-ins should be strict where feasible"; a coder's
 type may allow more. Status: built.
 
 ## 10. `==` compares values, `===` asks whether they are the same
@@ -358,7 +358,7 @@ list type for translated gp code, `vector`, is proposed.
 
 ## 14. Ranges hold both ends, take a step after `;`, and splice
 
-`[a..b]` runs from `a` to `b`, both included; one that runs backwards is empty when its bounds are known only at run time, and a compile error that names `[]` and the step `-1` when they are known when compiled (the user, 2026-12-02). A step follows a `;`
+`[a..b]` runs from `a` to `b`, both included; one that runs backwards is empty when its bounds are known only at run time, and a compile error that names `[]` and the step `-1` when they are known when compiled (the author, 2026-12-02). A step follows a `;`
 and its sign is the direction: `[a..b;s]`. A range among the other elements of a list is
 spliced in when it stands in parentheses, so `[1, (3..9)]` is 1, then 3 to 9; a bare `[1, 3..9]`, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.
@@ -715,11 +715,11 @@ decided; the checks of declared types are built (section 4).
 ## 30. Sub-types: nothing is fitted without a word
 
 A refinement (`type Pct = uint {0..100}`), a nominal type (`type Id = new sint`, no cast
-either way), which keeps only `==`, `===` and its two conversions, `OrderId(12)` in and `sint(o)` out: an id is a label, it takes no arithmetic, and `UserId(7) === OrderId(7)` is `False` (AOW, the user: "(c) ok"; a measure is a quantity with a unit instead) and an extension (the parent's value and more: a `template` is its text and its
+either way), which keeps only `==`, `===` and its two conversions, `OrderId(12)` in and `sint(o)` out: an id is a label, it takes no arithmetic, and `UserId(7) === OrderId(7)` is `False` (AOW, the author: "(c) ok"; a measure is a quantity with a unit instead) and an extension (the parent's value and more: a `template` is its text and its
 tree). A sub-type stands for its parent only where its declaration says so; nothing is inherited
 by default, and the slot's type picks the operation. Haskell's `newtype` and Rust's
 newtypes are the second; Java's subclasses fit their parent
-always. Reason (the author): "Built-ins should be strict where feasible''; a user can make a lax
+always. Reason (the author): "Built-ins should be strict where feasible''; a coder can make a lax
 variant. Status: decided; refinements built (`Pct(150)` is an `error`, a slot `Pct p` checks each
 value), while the prototype still lets a `Pct` pass where a `uint` is wanted.
 
@@ -792,7 +792,7 @@ has macros. Reason: static analysis covers the code fully. Status: decided; `laz
 ## 39. Parallel without locks
 
 Pure functions over a fixed tree order, so a sum of floats gives the same result on any number of threads.
-Shared data is immutable and a `{mut}` buffer can't cross threads: no locks in user code.
+Shared data is immutable and a `{mut}` buffer can't cross threads: no locks in a coder's code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave the locks and the order
 to the coder. Status: gp's names `parapply`, `parselect`, `parsum` and `parvector` were built and went again (2026-12-20), to keep the bare names few; `task(…)` and `t._await()` are built, `parfor` and `async` are not.
 

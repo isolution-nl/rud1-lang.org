@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80f; released: 0.4.0)</small>
+<small>(v0.5.80g; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -30,7 +30,7 @@ How to read the tables:
   status 1.
 - Meanwhile is a program that works today, with its result after `\\>`. A dash: nothing
   shorter than writing it out yourself.
-- The binding to libpari is the separate package `pari.rud`, written for the C++ runtime alone (the user, 2026-11-19:
+- The binding to libpari is the separate package `pari.rud`, written for the C++ runtime alone (the author, 2026-11-19:
   "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use("pari")`; `pari.factorint(n)`, its values of the type `GEN_` (kinds `t_INT_`, `t_FRAC_`, …).
 - A form without a row is not thereby built: the list follows the audit of generation 30
   and the spec's own marks.
@@ -285,7 +285,7 @@ destructuring assignment is a compile error (spec §2):\
 `[rud1] my.mut(a= 0); [a, a]= [3, 4]; a \\ 1:15 error name 'a' twice in one destructuring assignment`
 
 Repaired in generation 32: `defer` evaluates the strict arguments of its call when the
-`defer` is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the user: "ACO") an argument that reads a `mut` is read when the defer runs.\
+`defer` is met (spec §8, "Go rule"); since 2026-11-30 (ACO, the author: "ACO") an argument that reads a `mut` is read when the defer runs.\
 `[rud1] my(f(x)= sayf("f %s", x)); my.mut(a= 1); { defer(f(a)); a= 2; say("body") }; 0`\
 `\\ body`\
 `\\ f 2`\
