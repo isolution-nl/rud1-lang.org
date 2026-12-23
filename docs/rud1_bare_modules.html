@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80i; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80j; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -201,25 +201,24 @@ every other document is written with them; a program skips one with
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-the-declaration-the-programs-end-use-and-embed-the-types-a981-queue-175-177"><code>bare_000</code>:
-the declaration, the program's end, use and embed, the types (A98.1;
-queue 175, 177)</h2>
-<p>The core has <code>._my(…)</code>, with its chain
-(<code>._my.mut(…)</code>, <code>._my.sint(…)</code>, …), also written
-<code>__CORE__.my(…)</code>, and <code>._exit(n)</code>, also written
-<code>__CORE__.exit(n)</code>; this module gives their short spellings,
-<code>my(…)</code> and <code>exit(n)</code>. <code>my</code> stays a
-reserved word, one fixed meaning.</p>
+id="bare_000-the-programs-end-embed-the-types-a981-queue-175-177"><code>bare_000</code>:
+the program's end, embed, the types (A98.1; queue 175, 177)</h2>
+<p>The core has <code>._exit(n)</code>, also written
+<code>__CORE__.exit(n)</code>; this module gives its short spelling,
+<code>exit(n)</code>. <code>my(…)</code>, with its chain
+(<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
+<code>use(…)</code> and <code>no(…)</code> are the core's own names
+(T04, batch 111): reserved, one fixed meaning, there whether this module
+is loaded or not.</p>
 <p>The core keeps no bare name (the author, 2026-12-02: "Even use can be
 created (early) in bare_000, etc. Yes, get rid of anything feasible."):
-this module gives early, so that modules can still be loaded,
-<code>use(…)</code> and <code>embed(…)</code> (with
-<code>embed.dir(…)</code>), the core's <code>._use(…)</code> and
-<code>._embed(…)</code>; and the types with their name spaces (the
-author, 2026-12-02: "All types can probably live under ._types. Then all
-base-type-bare-names probably also get set up in bare_000."):
-<code>str(x)</code> is <code>._types.str(x)</code>, <code>str()</code>
-the type, <code>str.to_uppercase(s)</code> is
+this module gives early <code>embed(…)</code> (with
+<code>embed.dir(…)</code>), the core's <code>._embed(…)</code>; and the
+types with their name spaces (the author, 2026-12-02: "All types can
+probably live under ._types. Then all base-type-bare-names probably also
+get set up in bare_000."): <code>str(x)</code> is
+<code>._types.str(x)</code>, <code>str()</code> the type,
+<code>str.to_uppercase(s)</code> is
 <code>._types.str.to_uppercase(s)</code>, the same for
 <code>bool</code>, <code>bytes</code>, <code>sint</code>,
 <code>uint</code>, <code>srat</code>, <code>urat</code>,
@@ -244,13 +243,11 @@ wants. rud1's own startup and modules are not bound by a program's
 rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
-<p>Skipped, <code>my(x= 1)</code> gives "undeclared 'my'",
-<code>exit(1)</code> "undeclared 'exit'", <code>use("csv")</code>
-"undeclared 'use'", <code>str(1)</code> "undeclared 'str'";
-<code>._my(x= 1)</code>, <code>._use("csv")</code> and
+<p>Skipped, <code>exit(1)</code> gives "undeclared 'exit'",
+<code>str(1)</code> "undeclared 'str'"; <code>._exit(1)</code> and
 <code>._types.str(1)</code> name them for sure.</p>
-<div class="tw"><table>
-<colgroup><col style="width:24.7%"><col style="width:75.3%"></colgroup>
+<div class="tw"><table class="key">
+<colgroup><col style="width:19.6%"><col style="width:80.4%"></colgroup>
 
 <thead>
 <tr>
@@ -260,24 +257,8 @@ to a site's style check outside the compiler,
 </thead>
 <tbody>
 <tr>
-<td><code>my(x= 1)</code></td>
-<td><code>._my(x= 1)</code></td>
-</tr>
-<tr>
-<td><code>my.mut(i= 0)</code></td>
-<td><code>._my.mut(i= 0)</code></td>
-</tr>
-<tr>
-<td><code class="long">my(.alias up= str.to_uppercase)</code></td>
-<td><code class="long">._my(.alias up= ._types.str.to_uppercase)</code></td>
-</tr>
-<tr>
 <td><code>exit(n)</code></td>
 <td><code>._exit(n)</code></td>
-</tr>
-<tr>
-<td><code>use("csv")</code></td>
-<td><code>._use("csv")</code></td>
 </tr>
 <tr>
 <td><code>embed("data.txt")</code></td>

@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80i; released: 0.4.0)</small>
+<small>(v0.5.80j; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -118,7 +118,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `foo|foot` on `barefoot` gives `foo` (run). The compile-time checks go by the same rule.
 3.  **`X??[e]` is `X`, then a test.** In Perl `X??` is the non-greedy optional (run). An
     optional `X` before a test is `X???[e]`. `unpack(t{"a"??[1 == 1]}, b"a")` is `[b"a"]`,
-    `unpack(t{"a"???[1 == 1]}, b"")` is `[[]]`.
+    `unpack(t{"a"???[1 == 1]}, b"")` is `[[,]]`.
 4.  **Blanks inside a set are ignored.** `%[ \t]` holds the tab only; a space is `\x{20}` or
     `\ `. Perl's `/xx` does the same (run).
 5.  **A `^` in the middle of a set is "but not".** `%[&w ^ _ &d]` is the letters, and

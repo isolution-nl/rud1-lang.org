@@ -682,24 +682,23 @@ L._await(), L._await(\(dqfirst_ok\(dq)
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.named_last\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]str\f[R]
 .SS \f[CB]bare_000\f[B] (bare_000)
-the declaration, the program\(aqs end, use and embed, the types (A98.1;
-queue 175, 177)
+the program\(aqs end, embed, the types (A98.1; queue 175, 177)
 .PP
-The core has \f[CR]._my(\&...)\f[R], with its chain
-(\f[CR]._my.mut(\&...)\f[R], \f[CR]._my.sint(\&...)\f[R], \&...), also
-written \f[CR]__CORE__.my(\&...)\f[R], and \f[CR]._exit(n)\f[R], also
-written \f[CR]__CORE__.exit(n)\f[R]; this module gives their short
-spellings, \f[CR]my(\&...)\f[R] and \f[CR]exit(n)\f[R].
-\f[CR]my\f[R] stays a reserved word, one fixed meaning.
+The core has \f[CR]._exit(n)\f[R], also written
+\f[CR]__CORE__.exit(n)\f[R]; this module gives its short spelling,
+\f[CR]exit(n)\f[R].
+\f[CR]my(\&...)\f[R], with its chain (\f[CR]my.mut(\&...)\f[R],
+\f[CR]my.sint(\&...)\f[R], \&...), \f[CR]use(\&...)\f[R] and
+\f[CR]no(\&...)\f[R] are the core\(aqs own names (T04, batch 111):
+reserved, one fixed meaning, there whether this module is loaded or not.
 .PP
 The core keeps no bare name (the author, 2026\-12\-02: \(dqEven use can
 be created (early) in bare_000, etc.
-Yes, get rid of anything feasible.\(dq): this module gives early, so
-that modules can still be loaded, \f[CR]use(\&...)\f[R] and
+Yes, get rid of anything feasible.\(dq): this module gives early
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
-core\(aqs \f[CR]._use(\&...)\f[R] and \f[CR]._embed(\&...)\f[R]; and the
-types with their name spaces (the author, 2026\-12\-02: \(dqAll types
-can probably live under ._types.
+core\(aqs \f[CR]._embed(\&...)\f[R]; and the types with their name
+spaces (the author, 2026\-12\-02: \(dqAll types can probably live under
+\&._types.
 Then all base\-type\-bare\-names probably also get set up in
 bare_000.\(dq): \f[CR]str(x)\f[R] is \f[CR]._types.str(x)\f[R],
 \f[CR]str()\f[R] the type, \f[CR]str.to_uppercase(s)\f[R] is
@@ -729,23 +728,11 @@ Naming rules (a prefix, a case per kind of name) are style, left to a
 site\(aqs style check outside the compiler,
 \f[CR]rud1 \-\-check\-style\f[R] (A98.2).
 .PP
-Skipped, \f[CR]my(x= 1)\f[R] gives \(dqundeclared \(aqmy\(aq\(dq,
-\f[CR]exit(1)\f[R] \(dqundeclared \(aqexit\(aq\(dq,
-\f[CR]use(\(dqcsv\(dq)\f[R] \(dqundeclared \(aquse\(aq\(dq,
-\f[CR]str(1)\f[R] \(dqundeclared \(aqstr\(aq\(dq; \f[CR]._my(x= 1)\f[R],
-\f[CR]._use(\(dqcsv\(dq)\f[R] and \f[CR]._types.str(1)\f[R] name them
-for sure.
-.IP \(bu 2
-my(x= 1) \(-> ._my(x= 1)
-.IP \(bu 2
-my.mut(i= 0) \(-> ._my.mut(i= 0)
-.IP \(bu 2
-my(.alias up= str.to_uppercase) \(-> ._my(.alias up=
-\&._types.str.to_uppercase)
+Skipped, \f[CR]exit(1)\f[R] gives \(dqundeclared \(aqexit\(aq\(dq,
+\f[CR]str(1)\f[R] \(dqundeclared \(aqstr\(aq\(dq; \f[CR]._exit(1)\f[R]
+and \f[CR]._types.str(1)\f[R] name them for sure.
 .IP \(bu 2
 exit(n) \(-> ._exit(n)
-.IP \(bu 2
-use(\(dqcsv\(dq) \(-> ._use(\(dqcsv\(dq)
 .IP \(bu 2
 embed(\(dqdata.txt\(dq) \(-> ._embed(\(dqdata.txt\(dq)
 .IP \(bu 2
@@ -1493,7 +1480,7 @@ is 3/2)
 .IP
 .EX
 ? use(\(dqcsv\(dq); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq7\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
-> [[\-1.25], [7], [], []]
+> [[\-1.25], [7], [,], [,]]
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
@@ -2062,7 +2049,7 @@ texts); a repeated group keeps its last round; [] when there is none
 ? my(m= match(re\(dq(\(rsd+)\-(\(rsd+)\(dq, \(dqon 2024\-12\(dq)); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
 > [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
 ? [match(re\(dqa$\(dq, \(dqba\(dq), match(re\(dqa$\(dq, \(dqab\(dq), match(re\(dq(a)$\(dq, \(dqab\(dq)]
-> [True,False, []]
+> [True,False, [,]]
 .EE
 .SS \f[CB]matchall(r, s)\f[B] (text)
 every match of the regex r in s, left to right, each as its tree (as
@@ -2199,7 +2186,7 @@ and the program ends with status 2 (queue 155)
 ? opts([\(dq\-n\(dq, \(dq5\(dq, \(dqx\(dq], [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])
 > [n:5,args:[\(dqx\(dq]]
 ? opts([\(dq\-n\(dq, \(dq5\(dq], [n: 3, count: 7])
-> [n:5,count:7,args:[]]
+> [n:5,count:7,args:[,]]
 ? opts([\(dq\-lw\(dq, \(dqa\(dq, \(dqb\(dq], [l: [short: \(dql\(dq, type: bool()], w: [short: \(dqw\(dq, type: bool()]], [\(dqFILE...\(dq])
 > [l:True,w:True,args:[\(dqa\(dq,\(dqb\(dq]]
 .EE
@@ -2318,8 +2305,8 @@ ends the function that runs, its value v
 the elements of the list L last first, or the characters of the str L
 .IP
 .EX
-? [reverse([1, 2, 3]), reverse(\(dqabc\(dq), reverse([])]
-> [[3,2,1],\(dqcba\(dq, []]
+? [reverse([1, 2, 3]), reverse(\(dqabc\(dq), reverse([,])]
+> [[3,2,1],\(dqcba\(dq, [,]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],

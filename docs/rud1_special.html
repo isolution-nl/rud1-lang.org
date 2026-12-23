@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80i; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80j; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -618,7 +618,7 @@ template's header can't ask for it ("policy.ranking comes from outside a templat
 <code>foo|foot</code> on <code>barefoot</code> gives <code>foo</code> (run). The compile-time checks go by the same rule.</li>
 <li><strong><code>X??[e]</code> is <code>X</code>, then a test.</strong> In Perl <code>X??</code> is the non-greedy optional (run). An
 optional <code>X</code> before a test is <code>X???[e]</code>. <code>unpack(t{"a"??[1 == 1]}, b"a")</code> is <code>[b"a"]</code>,
-<code>unpack(t{"a"???[1 == 1]}, b"")</code> is <code>[[]]</code>.</li>
+<code>unpack(t{"a"???[1 == 1]}, b"")</code> is <code>[[,]]</code>.</li>
 <li><strong>Blanks inside a set are ignored.</strong> <code>%[ \t]</code> holds the tab only; a space is <code>\x{20}</code> or
 <code>\ </code>. Perl's <code>/xx</code> does the same (run).</li>
 <li><strong>A <code>^</code> in the middle of a set is "but not".</strong> <code>%[&amp;w ^ _ &amp;d]</code> is the letters, and

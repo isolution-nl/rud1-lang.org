@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80i; released: 0.4.0)</small>
+<small>(v0.5.80j; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -258,7 +258,7 @@ item per line.
   , L= [3, 4]
   );
 ? [count(1), count(1, 2, @L)]
-> [[1,0, []], [1,3, [2,3,4]]]
+> [[1,0, [,]], [1,3, [2,3,4]]]
 ```
 
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
@@ -369,7 +369,7 @@ without a step, `[5..1]`, is a warning: it is empty, and a step of `-1` may have
 
 ```text
 ? [[1..5], [1..10;3], [10..1;-3], [5..1;1]]
-> [[1,2,3,4,5], [1,4,7,10], [10,7,4,1], []]
+> [[1,2,3,4,5], [1,4,7,10], [10,7,4,1], [,]]
 
 ? [#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]
 > [3, [1,2,3], [0,0,0]]

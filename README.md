@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80i; released: 0.4.0)</small>
+<small>(v0.5.80j; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -36,11 +36,11 @@ reads and writes binary and text formats.
 </div>
 <div class="sample">
 
-A small Unix filter, `topN.rud`: the words that come most often.
+A small Unix filter, `topn.rud`: the words that come most often.
 
 ```
 #!/usr/bin/env rud1
-\\ topN (filter)
+\\ topn (filter)
 
 my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
 
@@ -73,7 +73,7 @@ the dog sat on the log
 ```
 
 ```
-$ rud1 topN.rud < poem.txt
+$ rud1 topn.rud < poem.txt
 ```
 
 Output:

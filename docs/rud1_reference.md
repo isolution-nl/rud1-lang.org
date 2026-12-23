@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80i; released: 0.4.0)</small>
+<small>(v0.5.80j; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -706,21 +706,17 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
-the declaration, the program's end, use and embed, the types (A98.1; queue 175, 177)
+the program's end, embed, the types (A98.1; queue 175, 177)
 
-The core has `._my(…)`, with its chain (`._my.mut(…)`, `._my.sint(…)`, …), also written `__CORE__.my(…)`, and `._exit(n)`, also written `__CORE__.exit(n)`; this module gives their short spellings, `my(…)` and `exit(n)`. `my` stays a reserved word, one fixed meaning.
+The core has `._exit(n)`, also written `__CORE__.exit(n)`; this module gives its short spelling, `exit(n)`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not.
 
-The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare\_000, etc. Yes, get rid of anything feasible."): this module gives early, so that modules can still be loaded, `use(…)` and `embed(…)` (with `embed.dir(…)`), the core's `._use(…)` and `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under .\_types. Then all base-type-bare-names probably also get set up in bare\_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare\_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under .\_types. Then all base-type-bare-names probably also get set up in bare\_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
-Skipped, `my(x= 1)` gives "undeclared 'my'", `exit(1)` "undeclared 'exit'", `use("csv")` "undeclared 'use'", `str(1)` "undeclared 'str'"; `._my(x= 1)`, `._use("csv")` and `._types.str(1)` name them for sure.
+Skipped, `exit(1)` gives "undeclared 'exit'", `str(1)` "undeclared 'str'"; `._exit(1)` and `._types.str(1)` name them for sure.
 
-- my(x= 1) → .\_my(x= 1)
-- my.mut(i= 0) → .\_my.mut(i= 0)
-- my(.alias up= str.to\_uppercase) → .\_my(.alias up= .\_types.str.to\_uppercase)
 - exit(n) → .\_exit(n)
-- use("csv") → .\_use("csv")
 - embed("data.txt") → .\_embed("data.txt")
 - embed.dir("data") → .\_embed.dir("data")
 - str(x) → .\_types.str(x) -- the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
@@ -1246,7 +1242,7 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 
 ```
 ? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
-> [[-1.25], [7], [], []]
+> [[-1.25], [7], [,], [,]]
 ```
 
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
@@ -1937,7 +1933,7 @@ whether the regex r matches in the str or bytes s, a normal answer, no state (AQ
 ? my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]
 > ["2024-12","2024",8,"on ", ["2024","12"]]
 ? [match(re"a$", "ba"), match(re"a$", "ab"), match(re"(a)$", "ab")]
-> [True,False, []]
+> [True,False, [,]]
 ```
 
 <a id="matchall"></a>
@@ -2103,7 +2099,7 @@ the options in args by spec, a record of options by their long names, each \[sho
 ? opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
 > [n:5,args:["x"]]
 ? opts(["-n", "5"], [n: 3, count: 7])
-> [n:5,count:7,args:[]]
+> [n:5,count:7,args:[,]]
 ? opts(["-lw", "a", "b"], [l: [short: "l", type: bool()], w: [short: "w", type: bool()]], ["FILE..."])
 > [l:True,w:True,args:["a","b"]]
 ```
@@ -2264,8 +2260,8 @@ ends the function that runs, its value v
 the elements of the list L last first, or the characters of the str L
 
 ```
-? [reverse([1, 2, 3]), reverse("abc"), reverse([])]
-> [[3,2,1],"cba", []]
+? [reverse([1, 2, 3]), reverse("abc"), reverse([,])]
+> [[3,2,1],"cba", [,]]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)

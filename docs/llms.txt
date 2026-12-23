@@ -40,7 +40,10 @@ hi
 - Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable, `n+= 1`; `~` joins
   strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
-  too) are the core's reserved constants, written bare and never bound; `(x) -> x + 1` a lambda,
+  too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
+  `my(.alias up= str.to_uppercase)` another name for a function), `use("csv")` (a module, its names under its
+  own name, `csv.number("-1.5")`), `no("bare_002")`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
+  same way; `(x) -> x + 1` a lambda,
   `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
   `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`; most bare
@@ -51,18 +54,10 @@ hi
 The names a program has without declaring them, from the modules `bare_000` to `bare_005` that
 every run loads; each row is a form and the core's form it is another way of writing.
 
-### bare_000: the declaration, the program's end, use and embed, the types (A98.1; queue 175, 177)
+### bare_000: the program's end, embed, the types (A98.1; queue 175, 177)
 
-- `my(x= 1)` (the core's `._my(x= 1)`): binds a name once, as a value: my(a= 1, b= 2) binds two; my(f(x)= …) a function
-  e.g. `my(x= 2); x * 3` is `6`
-- `my.mut(i= 0)` (the core's `._my.mut(i= 0)`): binds a variable, which may be assigned (i= 5, i+= 1, s~= "x", L~= [v])
-  e.g. `my.mut(i= 0); i+= 5; i` is `5`
-- `my(.alias up= str.to_uppercase)` (the core's `._my(.alias up= ._types.str.to_uppercase)`): another name for a function, called as the function itself
-  e.g. `my(.alias up= str.to_uppercase); up("abc")` is `"ABC"`
 - `exit(n)` (the core's `._exit(n)`): ends the program with the status n (after its defers)
   (the run ends: see Exit statuses below)
-- `use("csv")` (the core's `._use("csv")`): loads a module of the library or of the program's own folder; its names under its own name
-  e.g. `use("csv"); csv.number("-1.5")` is `[-1.5]`
 - `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
   (it reads a file beside the program)
 - `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
@@ -292,7 +287,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 ### bare_004: reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
-  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([])]` is `[[3,2,1],"cba", []]`
+  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
 - `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
   e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
 - `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec

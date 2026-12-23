@@ -21,11 +21,11 @@ the dog sat on the log
 .PP
 The script:
 .PP
-\f[CR]top.rud\f[R]:
+\f[CR]topn.rud\f[R]:
 .IP
 .EX
 #!/usr/bin/env rud1
-/* top.rud: the words of standard input that come most often, each with its count, as
+/* topn.rud: the words of standard input that come most often, each with its count, as
    tr \-s \(aq \(aq \(aq\(rsn\(aq | sort | uniq \-c | sort \-rn | head does; \-n how many (3 if not given) */
 my(o= opts(._sys.args, [n: [short: \(dqn\(dq, type: uint(), default: 3]]));
 my.mut(seen= [:]);
@@ -40,7 +40,7 @@ if(0 < shown, for(x <\- sort(counted, by_count)[0 .. shown \- 1], ._sayf(\(dq%3d
 Run it:
 .IP
 .EX
-$ rud1 top.rud < poem.txt
+$ rud1 topn.rud < poem.txt
 .EE
 .PP
 Output:
@@ -52,7 +52,7 @@ Output:
 .EE
 .IP
 .EX
-$ rud1 top.rud \-n 5 < poem.txt
+$ rud1 topn.rud \-n 5 < poem.txt
 .EE
 .PP
 Output:
@@ -87,10 +87,141 @@ its last statement.
 No input at all is fine too:
 .IP
 .EX
-$ printf \(aq\(aq | rud1 top.rud
+$ printf \(aq\(aq | rud1 topn.rud
 .EE
 .PP
 Nothing to count, nothing written, status 0.
+.SH The same, tighter
+The script works, so now it can lose some weight.
+Here is \f[CR]topn.rud\f[R] again, as the front page has it: the same
+job in fewer moves.
+.PP
+\f[CR]topn.rud\f[R]:
+.IP
+.EX
+#!/usr/bin/env rud1
+\(rs\(rs topn (filter)
+
+my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+
+for
+( line <\- stdin
+, [seen[w]+= 1 |w <\- line._to_lowercase.splitw()]
+);
+
+my
+( counted= [[word: e.k, count: e.v] | e <\- seen]
+, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
+, shown= min(o.n, #counted)
+);
+
+if
+( 0 < shown
+, for
+  ( x <\- sort(counted, by_count)[0 .. shown \- 1]
+  , ._sayf(\(dq%3d %s\(dq, x.count, x.word)
+  )
+);
+0; \(rs\(rs exit
+.EE
+.PP
+It answers as before:
+.IP
+.EX
+$ rud1 topn.rud < poem.txt
+.EE
+.PP
+Output:
+.IP
+.EX
+  4 the
+  2 on
+  2 sat
+.EE
+.PP
+What changed:
+.IP \(bu 2
+\f[CR][n: 3]\f[R]: an option given just its default; the type comes from
+the 3, and \f[CR]\-n\f[R] from the name.
+.IP \(bu 2
+\f[CR].mut seen\f[R] inside the one \f[CR]my(\&...)\f[R]: a single word
+marks the one name that changes, the rest stay fixed.
+.IP \(bu 2
+\f[CR][:0]\f[R] is a dictionary that reads 0 for a word it has not seen
+yet, so counting is just \f[CR]+= 1\f[R], and the \f[CR]guard\f[R] from
+before can go home.
+.IP \(bu 2
+\f[CR][seen[w]+= 1 | w <\- \&...]\f[R] walks the words of a line as a
+comprehension does; here only the counting matters.
+.IP \(bu 2
+\f[CR]line._to_lowercase.splitw()\f[R] reads left to right: the line, in
+lower case, split into words.
+.IP \(bu 2
+\f[CR].pure\f[R] promises that \f[CR]by_count\f[R] gives the same answer
+for the same pair, every time, which is what \f[CR]sort\f[R] counts on;
+the compiler keeps the promise checked, and blames the function the day
+it reads the clock or writes a line.
+.IP \(bu 2
+\f[CR]\(rs\(rs exit\f[R] is a comment: the \f[CR]0;\f[R] at the end is
+still the status.
+.PP
+Neither form is the right one: the first says each step out loud, the
+second trusts you with the shortcuts.
+Write the first until the second reads as easily.
+.SH The same, in the fewest lines
+One more squeeze, for the fun of it.
+\f[CR]topn_short.rud\f[R] does the same job and fits on a postcard:
+.PP
+\f[CR]topn_short.rud\f[R]:
+.IP
+.EX
+#!/usr/bin/env rud1
+my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+[[seen[w]+= 1 |w <\- _1._to_lowercase.splitw()] | stdin];
+my(by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
+, shown= min(o.n, #seen)
+);
+or(0 < shown, exit(0));
+[sayf(\(dq%3d %s\(dq, _1.v, _1.k) | sort([[k: _1.k, v: _1.v] | seen], by_count)[0 .. shown \- 1]];
+0; \(rs\(rs exit
+.EE
+.PP
+Same answers, and an empty input still ends quietly with status 0:
+.IP
+.EX
+$ rud1 topn_short.rud < poem.txt
+.EE
+.PP
+Output:
+.IP
+.EX
+  4 the
+  2 on
+  2 sat
+.EE
+.IP
+.EX
+$ printf \(aq\(aq | rud1 topn_short.rud
+.EE
+.PP
+What changed:
+.IP \(bu 2
+\f[CR][\&... | stdin]\f[R] is a comprehension over standard input
+itself: each line is \f[CR]_1\f[R], so the loop needs no name for it.
+.IP \(bu 2
+\f[CR]or(0 < shown, exit(0))\f[R] is the early way out: when there is
+nothing to show, the script leaves right there, and the rest can assume
+there is.
+.IP \(bu 2
+\f[CR][k: _1.k, v: _1.v]\f[R] builds a small record per entry first,
+because sorting the record \f[CR]seen\f[R] itself would sort its values
+and leave the words behind.
+.IP \(bu 2
+\f[CR][sayf(\&...) | \&...]\f[R] prints from a comprehension; the list
+it makes is never used, only the lines it writes.
+.PP
+Handy for a one\-off; for a script someone else will read next year, the
+first form is the kinder one.
 .PP
 That is the learning path.
 From here: the tutorial walks through rud1 in 13 steps, the introduction

@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80i; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80j; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -304,7 +304,7 @@ argument takes the default.</p>
 <p><strong>Rest and spread.</strong> <code>@v</code> takes the remaining arguments as a list, <code>@v[1...]</code> at least
 one; <code>@L</code> spreads a list over the parameters.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]</code></td><td class="r"><code>[[1, []], [1, [2,3]]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, @v)= [a, v]); [f(1), f(1, 2, 3)]<span class="ny" title="not yet built" aria-label="not yet built"></span></code></td><td class="r"><code>[[1, []], [1, [2,3]]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(mean(@v[1...])= sum(v) / #v); mean(1, 2, 6)</code></td><td class="r"><code>3</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(f(a, b, c)= a + b * c, L= [2, 3]); f(1, @L)</code></td><td class="r"><code>7</code></td></tr>
 </table></div>

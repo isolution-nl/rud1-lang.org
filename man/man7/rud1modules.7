@@ -14,22 +14,22 @@ its block, or with \f[CR]\-p.bare.skip=bare_002\f[R] for its source.
 Trudi loads every one.
 Each table shows a form with the module and without it.
 Made from the modules\(aq doc comments.
-.SH \f[CB]bare_000\f[B]: the declaration, the program\(aqs end, use and embed, the types (A98.1; queue 175, 177)
-The core has \f[CR]._my(\&...)\f[R], with its chain
-(\f[CR]._my.mut(\&...)\f[R], \f[CR]._my.sint(\&...)\f[R], \&...), also
-written \f[CR]__CORE__.my(\&...)\f[R], and \f[CR]._exit(n)\f[R], also
-written \f[CR]__CORE__.exit(n)\f[R]; this module gives their short
-spellings, \f[CR]my(\&...)\f[R] and \f[CR]exit(n)\f[R].
-\f[CR]my\f[R] stays a reserved word, one fixed meaning.
+.SH \f[CB]bare_000\f[B]: the program\(aqs end, embed, the types (A98.1; queue 175, 177)
+The core has \f[CR]._exit(n)\f[R], also written
+\f[CR]__CORE__.exit(n)\f[R]; this module gives its short spelling,
+\f[CR]exit(n)\f[R].
+\f[CR]my(\&...)\f[R], with its chain (\f[CR]my.mut(\&...)\f[R],
+\f[CR]my.sint(\&...)\f[R], \&...), \f[CR]use(\&...)\f[R] and
+\f[CR]no(\&...)\f[R] are the core\(aqs own names (T04, batch 111):
+reserved, one fixed meaning, there whether this module is loaded or not.
 .PP
 The core keeps no bare name (the author, 2026\-12\-02: \(dqEven use can
 be created (early) in bare_000, etc.
-Yes, get rid of anything feasible.\(dq): this module gives early, so
-that modules can still be loaded, \f[CR]use(\&...)\f[R] and
+Yes, get rid of anything feasible.\(dq): this module gives early
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
-core\(aqs \f[CR]._use(\&...)\f[R] and \f[CR]._embed(\&...)\f[R]; and the
-types with their name spaces (the author, 2026\-12\-02: \(dqAll types
-can probably live under ._types.
+core\(aqs \f[CR]._embed(\&...)\f[R]; and the types with their name
+spaces (the author, 2026\-12\-02: \(dqAll types can probably live under
+\&._types.
 Then all base\-type\-bare\-names probably also get set up in
 bare_000.\(dq): \f[CR]str(x)\f[R] is \f[CR]._types.str(x)\f[R],
 \f[CR]str()\f[R] the type, \f[CR]str.to_uppercase(s)\f[R] is
@@ -59,12 +59,9 @@ Naming rules (a prefix, a case per kind of name) are style, left to a
 site\(aqs style check outside the compiler,
 \f[CR]rud1 \-\-check\-style\f[R] (A98.2).
 .PP
-Skipped, \f[CR]my(x= 1)\f[R] gives \(dqundeclared \(aqmy\(aq\(dq,
-\f[CR]exit(1)\f[R] \(dqundeclared \(aqexit\(aq\(dq,
-\f[CR]use(\(dqcsv\(dq)\f[R] \(dqundeclared \(aquse\(aq\(dq,
-\f[CR]str(1)\f[R] \(dqundeclared \(aqstr\(aq\(dq; \f[CR]._my(x= 1)\f[R],
-\f[CR]._use(\(dqcsv\(dq)\f[R] and \f[CR]._types.str(1)\f[R] name them
-for sure.
+Skipped, \f[CR]exit(1)\f[R] gives \(dqundeclared \(aqexit\(aq\(dq,
+\f[CR]str(1)\f[R] \(dqundeclared \(aqstr\(aq\(dq; \f[CR]._exit(1)\f[R]
+and \f[CR]._types.str(1)\f[R] name them for sure.
 .PP
 .TS
 tab(@);
@@ -77,29 +74,9 @@ Without
 T}
 _
 T{
-\f[CR]my(x= 1)\f[R]
-T}@T{
-\f[CR]._my(x= 1)\f[R]
-T}
-T{
-\f[CR]my.mut(i= 0)\f[R]
-T}@T{
-\f[CR]._my.mut(i= 0)\f[R]
-T}
-T{
-\f[CR]my(.alias up= str.to_uppercase)\f[R]
-T}@T{
-\f[CR]._my(.alias up= ._types.str.to_uppercase)\f[R]
-T}
-T{
 \f[CR]exit(n)\f[R]
 T}@T{
 \f[CR]._exit(n)\f[R]
-T}
-T{
-\f[CR]use(\(dqcsv\(dq)\f[R]
-T}@T{
-\f[CR]._use(\(dqcsv\(dq)\f[R]
 T}
 T{
 \f[CR]embed(\(dqdata.txt\(dq)\f[R]
