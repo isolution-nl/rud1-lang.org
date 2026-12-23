@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80h; released: 0.4.0)</small></p>
+<p><small>(v0.5.80i; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -235,22 +235,37 @@ are refused</li>
 </div>
 <div class="sample">
 
-<p>A small Unix filter, <code>top.rud</code>: the words that come most
+<p>A small Unix filter, <code>topN.rud</code>: the words that come most
 often.</p>
 <pre><code>#!/usr/bin/env rud1
-my(o= opts(._sys.args, [n: [short: &quot;n&quot;, type: uint(), default: 3]]));
-my.mut(seen= [:]);
-for(line &lt;- stdin, for(word &lt;- str.splitw(str.to_lowercase(line)), seen[word]= guard(seen[word], 0) + 1));
-my(counted= [[word: e.k, count: e.v] | e &lt;- seen]);
-my(by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
-my(shown= min(o.n, #counted));
-if(0 &lt; shown, for(x &lt;- sort(counted, by_count)[0 .. shown - 1], ._sayf(&quot;%3d %s&quot;, x.count, x.word)));
-0;</code></pre>
+\\ topN (filter)
+
+my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+
+for
+( line &lt;- stdin
+, [seen[w]+= 1 |w &lt;- line._to_lowercase.splitw()]
+);
+
+my
+( counted= [[word: e.k, count: e.v] | e &lt;- seen]
+, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
+, shown= min(o.n, #counted)
+);
+
+if
+( 0 &lt; shown
+, for
+  ( x &lt;- sort(counted, by_count)[0 .. shown - 1]
+  , ._sayf(&quot;%3d %s&quot;, x.count, x.word)
+  )
+);
+0; \\ exit</code></pre>
 <p>Its input, <code>poem.txt</code>:</p>
 <pre><code>the cat sat on the mat
 the dog sat on the log</code></pre>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 top.rud &lt; poem.txt</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topN.rud &lt; poem.txt</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>  4 the
   2 on
   2 sat</code></td></tr>

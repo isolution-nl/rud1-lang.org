@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80h; released: 0.4.0)</small>
+<small>(v0.5.80i; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -36,18 +36,33 @@ reads and writes binary and text formats.
 </div>
 <div class="sample">
 
-A small Unix filter, `top.rud`: the words that come most often.
+A small Unix filter, `topN.rud`: the words that come most often.
 
 ```
 #!/usr/bin/env rud1
-my(o= opts(._sys.args, [n: [short: "n", type: uint(), default: 3]]));
-my.mut(seen= [:]);
-for(line <- stdin, for(word <- str.splitw(str.to_lowercase(line)), seen[word]= guard(seen[word], 0) + 1));
-my(counted= [[word: e.k, count: e.v] | e <- seen]);
-my(by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
-my(shown= min(o.n, #counted));
-if(0 < shown, for(x <- sort(counted, by_count)[0 .. shown - 1], ._sayf("%3d %s", x.count, x.word)));
-0;
+\\ topN (filter)
+
+my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+
+for
+( line <- stdin
+, [seen[w]+= 1 |w <- line._to_lowercase.splitw()]
+);
+
+my
+( counted= [[word: e.k, count: e.v] | e <- seen]
+, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
+, shown= min(o.n, #counted)
+);
+
+if
+( 0 < shown
+, for
+  ( x <- sort(counted, by_count)[0 .. shown - 1]
+  , ._sayf("%3d %s", x.count, x.word)
+  )
+);
+0; \\ exit
 ```
 
 Its input, `poem.txt`:
@@ -58,7 +73,7 @@ the dog sat on the log
 ```
 
 ```
-$ rud1 top.rud < poem.txt
+$ rud1 topN.rud < poem.txt
 ```
 
 Output:
