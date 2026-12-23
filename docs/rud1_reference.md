@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80j; released: 0.4.0)</small>
+<small>(v0.5.80k; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 

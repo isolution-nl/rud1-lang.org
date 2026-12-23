@@ -1,6 +1,6 @@
 # Goals and evidence
 
-<small>(v0.5.80j; released: 0.4.0)</small>
+<small>(v0.5.80k; released: 0.4.0)</small>
 
 What rud1 aims for, and how far each aim is shown. **verified**: a check of the gate (the full set of checks a change has to pass) or a proof in the Lean tree names it; **preliminary**: built in part, or built and not yet checked by the gate; **stated goal**: written down, not built. The evidence is looked up when this page is made, so a renamed check or proof stops the build instead of leaving a stale claim here.
 
