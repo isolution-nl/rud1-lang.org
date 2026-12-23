@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80k; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80l; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -335,12 +335,11 @@ href="#.does_chomp"><code>.does_chomp</code></a>, <a
 href="#.dup2"><code>.dup2</code></a>, <a
 href="#.flush"><code>.flush</code></a>, <a
 href="#.line"><code>.line</code></a>, <a
-href="#.lines"><code>.lines</code></a>, <a
 href="#.print"><code>.print</code></a>, <a
 href="#.read"><code>.read</code></a>, <a
 href="#.read.bytes.max"><code>.read.bytes.max</code></a>, <a
 href="#.say"><code>.say</code></a>, <a
-href="#.separator"><code>.separator</code></a>, <a
+href="#.sep"><code>.sep</code></a>, <a
 href="#.write"><code>.write</code></a>, <a
 href="#fs"><code>fs</code></a>, <a
 href="#fs.can_read"><code>fs.can_read</code></a>, <a
@@ -358,7 +357,6 @@ href="#fs.stat"><code>fs.stat</code></a>, <a
 href="#fs.temp"><code>fs.temp</code></a>, <a
 href="#fs.write"><code>fs.write</code></a>, <a
 href="#line"><code>line</code></a>, <a
-href="#lines"><code>lines</code></a>, <a
 href="#open"><code>open</code></a>, <a
 href="#print"><code>print</code></a>, <a
 href="#printf"><code>printf</code></a>, <a
@@ -633,6 +631,9 @@ href="#f64"><code>f64</code></a>, <a href="#int"><code>int</code></a>,
 <a href="#int16"><code>int16</code></a>, <a
 href="#int16be"><code>int16be</code></a>, <a
 href="#int16le"><code>int16le</code></a>, <a
+href="#int24"><code>int24</code></a>, <a
+href="#int24be"><code>int24be</code></a>, <a
+href="#int24le"><code>int24le</code></a>, <a
 href="#int32"><code>int32</code></a>, <a
 href="#int32be"><code>int32be</code></a>, <a
 href="#int32le"><code>int32le</code></a>, <a
@@ -648,6 +649,9 @@ href="#rat"><code>rat</code></a>, <a href="#real"><code>real</code></a>,
 href="#s16"><code>s16</code></a>, <a
 href="#s16be"><code>s16be</code></a>, <a
 href="#s16le"><code>s16le</code></a>, <a
+href="#s24"><code>s24</code></a>, <a
+href="#s24be"><code>s24be</code></a>, <a
+href="#s24le"><code>s24le</code></a>, <a
 href="#s32"><code>s32</code></a>, <a
 href="#s32be"><code>s32be</code></a>, <a
 href="#s32le"><code>s32le</code></a>, <a
@@ -661,6 +665,9 @@ href="#srat"><code>srat</code></a>, <a href="#str"><code>str</code></a>,
 href="#u128"><code>u128</code></a>, <a href="#u16"><code>u16</code></a>,
 <a href="#u16be"><code>u16be</code></a>, <a
 href="#u16le"><code>u16le</code></a>, <a
+href="#u24"><code>u24</code></a>, <a
+href="#u24be"><code>u24be</code></a>, <a
+href="#u24le"><code>u24le</code></a>, <a
 href="#u32"><code>u32</code></a>, <a
 href="#u32be"><code>u32be</code></a>, <a
 href="#u32le"><code>u32le</code></a>, <a
@@ -673,6 +680,9 @@ href="#uint16"><code>uint16</code></a>, <a
 href="#uint16be"><code>uint16be</code></a>, <a
 href="#uint16le"><code>uint16le</code></a>, <a
 href="#uint2"><code>uint2</code></a>, <a
+href="#uint24"><code>uint24</code></a>, <a
+href="#uint24be"><code>uint24be</code></a>, <a
+href="#uint24le"><code>uint24le</code></a>, <a
 href="#uint32"><code>uint32</code></a>, <a
 href="#uint32be"><code>uint32be</code></a>, <a
 href="#uint32le"><code>uint32le</code></a>, <a
@@ -842,13 +852,8 @@ set, so its ._signals.hup() finds ._task.job new</p>
 <p>one item of the handle h, up to and including the next match of its
 separator ("\n" by default) or of sep for this call, without it when
 h._does_chomp() is True; eod at the end; undef when nothing came within
-timeout seconds; line() standard input's</p>
-<p><a id=".lines"></a></p>
-<h3 id="h_linestimeout-io"><code>h._lines(timeout)</code> (io)</h3>
-<p>the rest of the handle h read to its end, the list of its items as
-h._line() gives them, each with its separator (without it when
-h._does_chomp() is True), the last as it is; at most h._read.bytes.max()
-bytes; lines() standard input's</p>
+timeout seconds; line() standard input's; all the items to the end, a
+list: [str](h), [x | x &lt;- h] (ASH 87)</p>
 <p><a id=".misses"></a></p>
 <h3 id="t_misses-tasks"><code>t._misses()</code> (tasks)</h3>
 <p>the heartbeats the child-process t has missed</p>
@@ -874,7 +879,7 @@ h._read.bytes.max() bytes (past it an error, never a cut); ._read()
 standard input's; undef when nothing came within timeout seconds</p>
 <p><a id=".read.bytes.max"></a></p>
 <h3 id="h_readbytesmaxn-io"><code>h._read.bytes.max(n)</code> (io)</h3>
-<p>the most bytes h._read() and h._lines() take, 4 MiB (4194304) by
+<p>the most bytes h._read() and [str](h) take, 4 MiB (4194304) by
 default, past it an error naming the way out (read in parts, while(h, …)
 or h._line()); without an argument reads it; with one a new handle on
 the same stream with it, h unchanged</p>
@@ -899,13 +904,12 @@ output's (inside DEBUG the debug handle's)</p>
 <h3 id="_self-control"><code>._self</code> (control)</h3>
 <p>the function (or the lambda) that runs, for a recursion without a
 name</p>
-<p><a id=".separator"></a></p>
-<h3 id="h_separatorsep-io"><code>h._separator(sep)</code> (io)</h3>
+<p><a id=".sep"></a></p>
+<h3 id="h_sepsep-io"><code>h._sep(sep)</code> (io)</h3>
 <p>the separator of the items of the handle h, "\n" by default, a str or
 a regex (one that matches empty too: re"(?m)^"; no item is empty);
 without an argument reads it; with one a new handle on the same stream
-with it, h unchanged, also for the same sep:
-stdin._separator(re"(?m)^")</p>
+with it, h unchanged, also for the same sep: stdin._sep(re"(?m)^")</p>
 <p><a id=".shift"></a></p>
 <h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
 <p>the next n values of the random stream r, a list, each given once;
@@ -1265,10 +1269,10 @@ get set up in bare_000."): <code>str(x)</code> is
 <code>uint</code>, <code>srat</code>, <code>urat</code>,
 <code>list</code>, <code>f64</code>, the short names <code>int</code>,
 <code>nat</code>, <code>rat</code>, and the native types <code>s8</code>
-to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177,
-none built yet); <code>decimal(x, d)</code> and
-<code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code> and
-<code>._contfrac(x)</code>.</p>
+to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177;
+<code>u24</code>, <code>s24</code> ASH 85); <code>decimal(x, d)</code>
+and <code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code>
+and <code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -1296,9 +1300,9 @@ other way; str() the type, as bool, bytes, sint, uint, srat, urat, list,
 f64, int, nat, rat</li>
 <li>str.to_uppercase(s) → ._types.str.to_uppercase(s) -- a type's name
 space, as str.splitw(s), uint.sum(L)</li>
-<li>s128() → ._types.s128() -- the native types s8, s16, s32, s64, s128,
-u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one cast
-to a number)</li>
+<li>s128() → ._types.s128() -- the native types s8, s16, s24, s32, s64,
+s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85; u1
+AQQ: u1(b) a bool's one cast to a number)</li>
 <li>decimal(x, d) → ._decimal(x, d) -- decimal(s, d) reads a str
 (AQP)</li>
 <li>contfrac(x) → ._contfrac(x) -- as contfrac.nearest(x)</li>
@@ -1309,11 +1313,11 @@ to a number)</li>
 <p>The core has the standard handles' methods only:
 <code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
-<code>._stdin._line()</code> (one item, AJD),
-<code>._stdin._lines()</code> (the items to the end, ANS), and
-<code>._stdout._flush()</code>; this module gives the bare spellings,
-each another way of writing its method; <code>sayf</code> and
-<code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
+<code>._stdin._line()</code> (one item, AJD; the items to the end are
+<code>[str](stdin)</code>, ASH 87), and <code>._stdout._flush()</code>;
+this module gives the bare spellings, each another way of writing its
+method; <code>sayf</code> and <code>printf</code> too, for
+<code>._stdout._sayf(f, …)</code> and
 <code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the author: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
@@ -1343,7 +1347,6 @@ bind one of the names itself:
 <li>read() → ._stdin._read()</li>
 <li>line() → ._stdin._line() -- one item, its separator kept unless
 does_chomp is set (ANS, batch 65)</li>
-<li>lines() → ._stdin._lines() -- the items to the end, a list</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 <li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
@@ -2400,6 +2403,17 @@ big-endian</p>
 <h3 id="int16le-types"><code>int16le</code> (types)</h3>
 <p>the aspect of bytes as 16-bit two's complement whole numbers,
 little-endian</p>
+<p><a id="int24"></a></p>
+<h3 id="int24-types"><code>int24</code> (types)</h3>
+<p>an alias of the aspect int24le (spec §7a.1)</p>
+<p><a id="int24be"></a></p>
+<h3 id="int24be-types"><code>int24be</code> (types)</h3>
+<p>the aspect of bytes as 24-bit two's complement whole numbers,
+big-endian</p>
+<p><a id="int24le"></a></p>
+<h3 id="int24le-types"><code>int24le</code> (types)</h3>
+<p>the aspect of bytes as 24-bit two's complement whole numbers,
+little-endian</p>
 <p><a id="int32"></a></p>
 <h3 id="int32-types"><code>int32</code> (types)</h3>
 <p>an alias of the aspect int32le (spec §7a.1)</p>
@@ -2491,12 +2505,8 @@ list each element (gp's lift; AHP)</p>
 <p><a id="line"></a></p>
 <h3 id="line-io"><code>line()</code> (io)</h3>
 <p>the next item of standard input, stdin._line(): one line with its
-"\n" (stdin's settings are the defaults: stdin._separator(p)._line()
-reads by another)</p>
-<p><a id="lines"></a></p>
-<h3 id="lines-io"><code>lines()</code> (io)</h3>
-<p>the rest of standard input as the list of its items, stdin._lines():
-each line with its "\n", at most stdin._read.bytes.max() bytes</p>
+"\n" (stdin's settings are the defaults: stdin._sep(p)._line() reads by
+another)</p>
 <p><a id="list"></a></p>
 <h3 id="list-types"><code>list(…)</code> (types)</h3>
 <p>the type of lists, list(); the cast list(x) is not built yet</p>
@@ -2920,6 +2930,16 @@ s16(x) x checked into it</p>
 <p><a id="s16le"></a></p>
 <h3 id="s16le-types"><code>s16le</code> (types)</h3>
 <p>an alias of the aspect int16le (spec §7a.1)</p>
+<p><a id="s24"></a></p>
+<h3 id="s24x-types"><code>s24(x)</code> (types)</h3>
+<p>the native type of whole numbers from -2^23 to 2^23 - 1 (ASH 85,
+MySQL's MEDIUMINT): s24(x) x checked into it</p>
+<p><a id="s24be"></a></p>
+<h3 id="s24be-types"><code>s24be</code> (types)</h3>
+<p>an alias of the aspect int24be (spec §7a.1)</p>
+<p><a id="s24le"></a></p>
+<h3 id="s24le-types"><code>s24le</code> (types)</h3>
+<p>an alias of the aspect int24le (spec §7a.1)</p>
 <p><a id="s32"></a></p>
 <h3 id="s32x-types"><code>s32(x)</code> (types)</h3>
 <p>the native type of whole numbers from -2^31 to 2^31 - 1 (queue 177):
@@ -3163,7 +3183,7 @@ T.f(x) is f(T(x)))</p>
 <p><a id="stdin"></a></p>
 <h3 id="stdin-io"><code>stdin</code> (io)</h3>
 <p>the handle of standard input: stdin._read(), stdin._line(),
-stdin._lines(), for(line &lt;- stdin, …); where a str is wanted its next
+[str](stdin), for(line &lt;- stdin, …); where a str is wanted its next
 item, str.splitw(stdin)</p>
 <p><a id="stdout"></a></p>
 <h3 id="stdout-io"><code>stdout</code> (io)</h3>
@@ -3186,7 +3206,7 @@ what say writes</p>
 is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two);
 nothing else taken off</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\x{0a}&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\u{0a}&quot;]</code></td></tr>
 </table></div>
 <p><a id="str.contains"></a></p>
 <h3 id="strcontainss-t-text"><code>str.contains(s, t)</code> (text)</h3>
@@ -3431,6 +3451,17 @@ u16(x) x checked into it</p>
 <p><a id="u16le"></a></p>
 <h3 id="u16le-types"><code>u16le</code> (types)</h3>
 <p>an alias of the aspect uint16le (spec §7a.1)</p>
+<p><a id="u24"></a></p>
+<h3 id="u24x-types"><code>u24(x)</code> (types)</h3>
+<p>the native type of whole numbers from 0 to 2^24 - 1 (ASH 85, MySQL's
+MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex, six
+digits</p>
+<p><a id="u24be"></a></p>
+<h3 id="u24be-types"><code>u24be</code> (types)</h3>
+<p>an alias of the aspect uint24be (spec §7a.1)</p>
+<p><a id="u24le"></a></p>
+<h3 id="u24le-types"><code>u24le</code> (types)</h3>
+<p>an alias of the aspect uint24le (spec §7a.1)</p>
 <p><a id="u32"></a></p>
 <h3 id="u32x-types"><code>u32(x)</code> (types)</h3>
 <p>the native type of whole numbers from 0 to 2^32 - 1 (queue 177):
@@ -3499,6 +3530,17 @@ uint16le(b) the numbers of the bytes b</p>
 <p><a id="uint2"></a></p>
 <h3 id="uint2-types"><code>uint2</code> (types)</h3>
 <p>the aspect of bytes as 2-bit fields, the low bits of a byte first</p>
+<p><a id="uint24"></a></p>
+<h3 id="uint24-types"><code>uint24</code> (types)</h3>
+<p>an alias of the aspect uint24le (spec §7a.1)</p>
+<p><a id="uint24be"></a></p>
+<h3 id="uint24be-types"><code>uint24be</code> (types)</h3>
+<p>the aspect of bytes as 24-bit unsigned whole numbers, big-endian:
+uint24be(b) the numbers of the bytes b</p>
+<p><a id="uint24le"></a></p>
+<h3 id="uint24le-types"><code>uint24le</code> (types)</h3>
+<p>the aspect of bytes as 24-bit unsigned whole numbers, little-endian:
+uint24le(b) the numbers of the bytes b</p>
 <p><a id="uint32"></a></p>
 <h3 id="uint32-types"><code>uint32</code> (types)</h3>
 <p>an alias of the aspect uint32le (spec §7a.1)</p>
@@ -3993,6 +4035,18 @@ href="#pack"><code>pack</code></a></p>
 pure</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_all"></a></p>
+<h3 id="__core__h_allh-core"><code>__CORE__.h_all(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>the items of the handle h to its end as a list, [str](h) and [x | x
+&lt;- h] (ASH 19, 87; batch 113, where h._lines() went): the rest read
+as h._read() gives it (at most h._read.bytes.max() bytes), then cut into
+its items by its separator, each as h._line() gives it; [,] at the end
+of input, no item left (batch 113)</p>
+<p>Calls: <a
+href="#__CORE__.lines_handle"><code>__CORE__.lines_handle</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_chomping"></a></p>
 <h3
 id="__core__h_chompingid-k-name-on-core"><code class="long">__CORE__.h_chomping(id, k, name, on)</code>
@@ -4020,17 +4074,6 @@ href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.h_lines"></a></p>
-<h3
-id="__core__h_linesid-k-name-timeout-core"><code class="long">__CORE__.h_lines(id, k, name, timeout)</code>
-(<strong>CORE</strong>)</h3>
-<p>h._lines(timeout) (ANS, batch 65): the rest of the handle id read to
-its end, as h._read gives it, then cut into its items by the separator
-of the key k, each as h._line() gives it</p>
-<p>Calls: <a
-href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
 id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
@@ -4058,13 +4101,13 @@ href="#is_defined"><code>is_defined</code></a></p>
 <h3
 id="__core__h_read_allid-k-name-what-timeout-raw-core"><code class="long">__CORE__.h_read_all(id, k, name, what, timeout, raw)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._read(timeout) and the read of h._lines() (ANS additions 5 to 8,
-batches 66, 68): the rest of the handle id to its end; past the most
-bytes of the key k (h._read.bytes.max()) an error, never a cut, checked
-by the read as it goes: what it read stays for a later read; a source
-that knows its size (a file) tells it before reading (the host gives the
-size, a nat), another (a pipe, a terminal) is read to one byte past the
-maximum at most (the host gives -1)</p>
+<p>h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read
+of [str](h), ASH 87): the rest of the handle id to its end; past the
+most bytes of the key k (h._read.bytes.max()) an error, never a cut,
+checked by the read as it goes: what it read stays for a later read; a
+source that knows its size (a file) tells it before reading (the host
+gives the size, a nat), another (a pipe, a terminal) is read to one byte
+past the maximum at most (the host gives -1)</p>
 <p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
 <a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
@@ -4073,9 +4116,9 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <h3
 id="__core__h_separatorid-k-name-sep-core"><code class="long">__CORE__.h_separator(id, k, name, sep)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._separator(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on
-the stream id with the settings of the key k and the separator sep, k as
-it was, also for the same sep; h._separator() reads it</p>
+<p>h._sep(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on the
+stream id with the settings of the key k and the separator sep, k as it
+was, also for the same sep; h._sep() reads it</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
@@ -4111,7 +4154,6 @@ all of them; a setting given gives a new handle (AOB, batch 66)</p>
 <p>Calls: <a
 href="#__CORE__.h_chomping"><code>__CORE__.h_chomping</code></a>, <a
 href="#__CORE__.h_line"><code>__CORE__.h_line</code></a>, <a
-href="#__CORE__.h_lines"><code>__CORE__.h_lines</code></a>, <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
 href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
@@ -4458,11 +4500,13 @@ id="__core__opts_nativet-z-core"><code>__CORE__.opts_native(t, z)</code>
 u128), a state where it is outside its range</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
-<a href="#s32"><code>s32</code></a>, <a
-href="#s64"><code>s64</code></a>, <a href="#s8"><code>s8</code></a>, <a
+<a href="#s24"><code>s24</code></a>, <a
+href="#s32"><code>s32</code></a>, <a href="#s64"><code>s64</code></a>,
+<a href="#s8"><code>s8</code></a>, <a
 href="#u128"><code>u128</code></a>, <a href="#u16"><code>u16</code></a>,
-<a href="#u32"><code>u32</code></a>, <a
-href="#u64"><code>u64</code></a>, <a href="#u8"><code>u8</code></a></p>
+<a href="#u24"><code>u24</code></a>, <a
+href="#u32"><code>u32</code></a>, <a href="#u64"><code>u64</code></a>,
+<a href="#u8"><code>u8</code></a></p>
 <p><a id="__CORE__.opts_operand"></a></p>
 <h3
 id="__core__opts_operandop-w-core"><code>__CORE__.opts_operand(op, w)</code>
@@ -4489,13 +4533,15 @@ href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
 <a href="#or"><code>or</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
-<a href="#s32"><code>s32</code></a>, <a
-href="#s64"><code>s64</code></a>, <a href="#s8"><code>s8</code></a>, <a
+<a href="#s24"><code>s24</code></a>, <a
+href="#s32"><code>s32</code></a>, <a href="#s64"><code>s64</code></a>,
+<a href="#s8"><code>s8</code></a>, <a
 href="#sint"><code>sint</code></a>, <a href="#str"><code>str</code></a>,
 <a href="#u128"><code>u128</code></a>, <a
-href="#u16"><code>u16</code></a>, <a href="#u32"><code>u32</code></a>,
-<a href="#u64"><code>u64</code></a>, <a href="#u8"><code>u8</code></a>,
-<a href="#uint"><code>uint</code></a></p>
+href="#u16"><code>u16</code></a>, <a href="#u24"><code>u24</code></a>,
+<a href="#u32"><code>u32</code></a>, <a
+href="#u64"><code>u64</code></a>, <a href="#u8"><code>u8</code></a>, <a
+href="#uint"><code>uint</code></a></p>
 <p><a id="__CORE__.opts_prog"></a></p>
 <h3 id="__core__opts_prog-core"><code>__CORE__.opts_prog()</code>
 (<strong>CORE</strong>)</h3>
@@ -5067,7 +5113,7 @@ href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme
 cut in two); nothing else taken off</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\x{0a}&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\u{0a}&quot;]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a

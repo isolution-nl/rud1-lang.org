@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80k; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80l; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -224,10 +224,10 @@ get set up in bare_000."): <code>str(x)</code> is
 <code>uint</code>, <code>srat</code>, <code>urat</code>,
 <code>list</code>, <code>f64</code>, the short names <code>int</code>,
 <code>nat</code>, <code>rat</code>, and the native types <code>s8</code>
-to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177,
-none built yet); <code>decimal(x, d)</code> and
-<code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code> and
-<code>._contfrac(x)</code>.</p>
+to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177;
+<code>u24</code>, <code>s24</code> ASH 85); <code>decimal(x, d)</code>
+and <code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code>
+and <code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -247,7 +247,7 @@ to a site's style check outside the compiler,
 <code>str(1)</code> "undeclared 'str'"; <code>._exit(1)</code> and
 <code>._types.str(1)</code> name them for sure.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:19.6%"><col style="width:80.4%"></colgroup>
+<colgroup><col style="width:18.9%"><col style="width:81.1%"></colgroup>
 
 <thead>
 <tr>
@@ -281,9 +281,9 @@ str.splitw(s), uint.sum(L))</td>
 </tr>
 <tr>
 <td><code>s128()</code></td>
-<td><code>._types.s128()</code> (the native types s8, s16, s32, s64,
-s128, u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one
-cast to a number))</td>
+<td><code>._types.s128()</code> (the native types s8, s16, s24, s32,
+s64, s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85;
+u1 AQQ: u1(b) a bool's one cast to a number))</td>
 </tr>
 <tr>
 <td><code>decimal(x, d)</code></td>
@@ -301,11 +301,11 @@ the bare I/O on the standard handles (A105)</h2>
 <p>The core has the standard handles' methods only:
 <code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
-<code>._stdin._line()</code> (one item, AJD),
-<code>._stdin._lines()</code> (the items to the end, ANS), and
-<code>._stdout._flush()</code>; this module gives the bare spellings,
-each another way of writing its method; <code>sayf</code> and
-<code>printf</code> too, for <code>._stdout._sayf(f, …)</code> and
+<code>._stdin._line()</code> (one item, AJD; the items to the end are
+<code>[str](stdin)</code>, ASH 87), and <code>._stdout._flush()</code>;
+this module gives the bare spellings, each another way of writing its
+method; <code>sayf</code> and <code>printf</code> too, for
+<code>._stdout._sayf(f, …)</code> and
 <code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the author: "Where
 our bare say exists, our bare sayf should always also exist."). Inside a
 DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
@@ -327,7 +327,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:15.1%"><col style="width:84.9%"></colgroup>
+<colgroup><col style="width:15.0%"><col style="width:85.0%"></colgroup>
 
 <thead>
 <tr>
@@ -364,10 +364,6 @@ bind one of the names itself:
 <td><code>line()</code></td>
 <td><code>._stdin._line()</code> (one item, its separator kept unless
 does_chomp is set (ANS, batch 65))</td>
-</tr>
-<tr>
-<td><code>lines()</code></td>
-<td><code>._stdin._lines()</code> (the items to the end, a list)</td>
 </tr>
 <tr>
 <td><code>stdout</code></td>

@@ -26,14 +26,15 @@ The script:
 .EX
 #!/usr/bin/env rud1
 /* topn.rud: the words of standard input that come most often, each with its count, as
-   tr \-s \(aq \(aq \(aq\(rsn\(aq | sort | uniq \-c | sort \-rn | head does; \-n how many (3 if not given) */
+ | tr \-s \(aq \(aq \(aq\(rsn\(aq | sort | uniq \-c | sort \-rn | head does; \-n how many (3 if not given)
+ */
 my(o= opts(._sys.args, [n: [short: \(dqn\(dq, type: uint(), default: 3]]));
-my.mut(seen= [:]);
-for(line <\- stdin, for(word <\- str.splitw(str.to_lowercase(line)), seen[word]= guard(seen[word], 0) + 1));
+my.mut(seen= [:0]);
+for(line <\- stdin, for(word <\- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
 my(counted= [[word: e.k, count: e.v] | e <\- seen]);
-my(by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
+my(.pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
 my(shown= min(o.n, #counted));
-if(0 < shown, for(x <\- sort(counted, by_count)[0 .. shown \- 1], ._sayf(\(dq%3d %s\(dq, x.count, x.word)));
+for(x <\- sort(counted, by_count)[<shown], ._sayf(\(dq%3d %s\(dq, x.count, x.word));
 0;
 .EE
 .PP
@@ -71,8 +72,8 @@ Line by line:
 the value 5; without it, 3.
 .IP \(bu 2
 \f[CR]seen\f[R] is a dictionary from a word to its count;
-\f[CR]guard(seen[word], 0)\f[R] is 0 for a word not seen yet (reading a
-missing key gives a state, and \f[CR]guard\f[R] gives the fallback).
+\f[CR][:0]\f[R] makes it read 0 for a word not seen yet, so counting is
+just \f[CR]+= 1\f[R].
 .IP \(bu 2
 \f[CR][[word: e.k, count: e.v] | e <\- seen]\f[R] is a list
 comprehension: one element for each entry of \f[CR]seen\f[R], its key
@@ -80,6 +81,16 @@ comprehension: one element for each entry of \f[CR]seen\f[R], its key
 .IP \(bu 2
 \f[CR]sort\f[R] takes a comparison; \f[CR]cmp(b.count, a.count)\f[R]
 puts the larger count first.
+\f[CR].pure\f[R] promises that \f[CR]by_count\f[R] gives the same answer
+for the same pair, every time, which is what \f[CR]sort\f[R] counts on;
+the compiler keeps the promise checked, and blames the function the day
+it reads the clock or writes a line.
+.IP \(bu 2
+\f[CR][<shown]\f[R] is the first \f[CR]shown\f[R] places,
+\f[CR][0 .. shown \- 1]\f[R] without the \f[CR]\- 1\f[R].
+\f[CR]min\f[R] keeps \f[CR]shown\f[R] within the list, since reading
+past its end is an error; with no input \f[CR]shown\f[R] is 0,
+\f[CR][<0]\f[R] holds nothing, and the loop has nothing to do.
 .IP \(bu 2
 The last \f[CR]0;\f[R] is the status: a script ends with the value of
 its last statement.
@@ -115,12 +126,9 @@ my
 , shown= min(o.n, #counted)
 );
 
-if
-( 0 < shown
-, for
-  ( x <\- sort(counted, by_count)[0 .. shown \- 1]
-  , ._sayf(\(dq%3d %s\(dq, x.count, x.word)
-  )
+for
+( x <\- sort(counted, by_count)[<shown]
+, ._sayf(\(dq%3d %s\(dq, x.count, x.word)
 );
 0; \(rs\(rs exit
 .EE
@@ -147,20 +155,11 @@ the 3, and \f[CR]\-n\f[R] from the name.
 \f[CR].mut seen\f[R] inside the one \f[CR]my(\&...)\f[R]: a single word
 marks the one name that changes, the rest stay fixed.
 .IP \(bu 2
-\f[CR][:0]\f[R] is a dictionary that reads 0 for a word it has not seen
-yet, so counting is just \f[CR]+= 1\f[R], and the \f[CR]guard\f[R] from
-before can go home.
-.IP \(bu 2
 \f[CR][seen[w]+= 1 | w <\- \&...]\f[R] walks the words of a line as a
 comprehension does; here only the counting matters.
 .IP \(bu 2
 \f[CR]line._to_lowercase.splitw()\f[R] reads left to right: the line, in
 lower case, split into words.
-.IP \(bu 2
-\f[CR].pure\f[R] promises that \f[CR]by_count\f[R] gives the same answer
-for the same pair, every time, which is what \f[CR]sort\f[R] counts on;
-the compiler keeps the promise checked, and blames the function the day
-it reads the clock or writes a line.
 .IP \(bu 2
 \f[CR]\(rs\(rs exit\f[R] is a comment: the \f[CR]0;\f[R] at the end is
 still the status.
@@ -178,11 +177,10 @@ One more squeeze, for the fun of it.
 #!/usr/bin/env rud1
 my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
 [[seen[w]+= 1 |w <\- _1._to_lowercase.splitw()] | stdin];
-my(by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
+my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
 , shown= min(o.n, #seen)
 );
-or(0 < shown, exit(0));
-[sayf(\(dq%3d %s\(dq, _1.v, _1.k) | sort([[k: _1.k, v: _1.v] | seen], by_count)[0 .. shown \- 1]];
+[sayf(\(dq%3d %s\(dq, _1.v, _1.k) | sort([[k: _1.k, v: _1.v] | seen], by_count)[<shown]];
 0; \(rs\(rs exit
 .EE
 .PP
@@ -208,10 +206,6 @@ What changed:
 .IP \(bu 2
 \f[CR][\&... | stdin]\f[R] is a comprehension over standard input
 itself: each line is \f[CR]_1\f[R], so the loop needs no name for it.
-.IP \(bu 2
-\f[CR]or(0 < shown, exit(0))\f[R] is the early way out: when there is
-nothing to show, the script leaves right there, and the rest can assume
-there is.
 .IP \(bu 2
 \f[CR][k: _1.k, v: _1.v]\f[R] builds a small record per entry first,
 because sorting the record \f[CR]seen\f[R] itself would sort its values

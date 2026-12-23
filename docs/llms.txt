@@ -31,7 +31,7 @@
 $ rud1 -e 'fs.write("o.txt", "hi\n");'; ls
 didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry_run.held]
 $ rud1 -p.dry_run.held=strict -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
-1:1 error fs.write("o.txt", "hi\x{0a}") at 1:1 changes the outside; -p.dry_run.held=strict refuses it, -w=1 allows it
+1:1 error fs.write("o.txt", "hi\u{0a}") at 1:1 changes the outside; -p.dry_run.held=strict refuses it, -w=1 allows it
 status 1
 $ rud1 -w=1 -e 'fs.write("o.txt", "hi\n");'; cat o.txt
 hi
@@ -88,8 +88,6 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str
   (it reads standard input: see the idioms)
 - `line()` (the core's `._stdin._line()`): the next line of standard input, with its LF; <eod> at the end
-  (it reads standard input: see the idioms)
-- `lines()` (the core's `._stdin._lines()`): the rest of standard input as a list of lines, each with its LF
   (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
   e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`

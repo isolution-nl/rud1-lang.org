@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80k; released: 0.4.0)</small>
+<small>(v0.5.80l; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -8,7 +8,7 @@ The language's core has the method forms and the `__CORE__` ones; the modules `b
 
 The core has `._exit(n)`, also written `__CORE__.exit(n)`; this module gives its short spelling, `exit(n)`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not.
 
-The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177, none built yet); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177; `u24`, `s24` ASH 85); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -21,13 +21,13 @@ Skipped, `exit(1)` gives "undeclared 'exit'", `str(1)` "undeclared 'str'"; `._ex
 | `embed.dir("data")` | `._embed.dir("data")` |
 | `str(x)` | `._types.str(x)` (the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
 | `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as str.splitw(s), uint.sum(L)) |
-| `s128()` | `._types.s128()` (the native types s8, s16, s32, s64, s128, u1, u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool's one cast to a number)) |
+| `s128()` | `._types.s128()` (the native types s8, s16, s24, s32, s64, s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85; u1 AQQ: u1(b) a bool's one cast to a number)) |
 | `decimal(x, d)` | `._decimal(x, d)` (decimal(s, d) reads a str (AQP)) |
 | `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD), `._stdin._lines()` (the items to the end, ANS), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD; the items to the end are `[str](stdin)`, ASH 87), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
@@ -44,7 +44,6 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `write(s)` | `._stdout._write(s)` |
 | `read()` | `._stdin._read()` |
 | `line()` | `._stdin._line()` (one item, its separator kept unless does_chomp is set (ANS, batch 65)) |
-| `lines()` | `._stdin._lines()` (the items to the end, a list) |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
 | `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, ._pipe.writer() one the child writes, ._pipe.reader() the default written out (APP, queue 431)) |
 

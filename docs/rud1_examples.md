@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80k; released: 0.4.0)</small>
+<small>(v0.5.80l; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -418,7 +418,7 @@ two code points. A function of the family is also called on the value, with `._`
 ```text
 [rud1] codepoint("hé")  \\> [\x{68},\x{e9}]
 [rud1] str([c + 1 | c <- codepoint("HAL")])  \\> "IBM"
-[rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\x{09}b"]
+[rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\u{09}b"]
 ```
 
 **`bytes`.** Written `b"…"`; `str(b)` decodes it as UTF-8, or is an `error`. A slice of it is a `bytes` value, and a slice can be replaced

@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80k; released: 0.4.0)</small>
+<small>(v0.5.80l; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -580,7 +580,7 @@ my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]
 Run as `printf 'quit\r\nlast' | rud1 file.rud`. Output:
 
 ```text
-["quit\x{0d}\x{0a}","last",False]
+["quit\u{0d}\u{0a}","last",False]
 ```
 
 With the bytes `quit` CR LF in a file `f.txt`,

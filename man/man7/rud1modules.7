@@ -38,9 +38,9 @@ bare_000.\(dq): \f[CR]str(x)\f[R] is \f[CR]._types.str(x)\f[R],
 \f[CR]urat\f[R], \f[CR]list\f[R], \f[CR]f64\f[R], the short names
 \f[CR]int\f[R], \f[CR]nat\f[R], \f[CR]rat\f[R], and the native types
 \f[CR]s8\f[R] to \f[CR]s128\f[R], \f[CR]u8\f[R] to \f[CR]u128\f[R]
-(queue 177, none built yet); \f[CR]decimal(x, d)\f[R] and
-\f[CR]contfrac(x)\f[R], no types, are \f[CR]._decimal(x, d)\f[R] and
-\f[CR]._contfrac(x)\f[R].
+(queue 177; \f[CR]u24\f[R], \f[CR]s24\f[R] ASH 85);
+\f[CR]decimal(x, d)\f[R] and \f[CR]contfrac(x)\f[R], no types, are
+\f[CR]._decimal(x, d)\f[R] and \f[CR]._contfrac(x)\f[R].
 .PP
 A scope\(aqs rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
@@ -104,9 +104,9 @@ T}
 T{
 \f[CR]s128()\f[R]
 T}@T{
-\f[CR]._types.s128()\f[R] (the native types s8, s16, s32, s64, s128, u1,
-u8, u16, u32, u64, u128 (queue 177; u1 AQQ: u1(b) a bool\(aqs one cast
-to a number))
+\f[CR]._types.s128()\f[R] (the native types s8, s16, s24, s32, s64,
+s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85; u1
+AQQ: u1(b) a bool\(aqs one cast to a number))
 T}
 T{
 \f[CR]decimal(x, d)\f[R]
@@ -123,8 +123,8 @@ T}
 The core has the standard handles\(aq methods only:
 \f[CR]._stdout._say(\&...)\f[R], \f[CR]._stdout._print(\&...)\f[R],
 \f[CR]._stdout._write(s)\f[R], \f[CR]._stdin._read()\f[R],
-\f[CR]._stdin._line()\f[R] (one item, AJD), \f[CR]._stdin._lines()\f[R]
-(the items to the end, ANS), and \f[CR]._stdout._flush()\f[R]; this
+\f[CR]._stdin._line()\f[R] (one item, AJD; the items to the end are
+\f[CR][str](stdin)\f[R], ASH 87), and \f[CR]._stdout._flush()\f[R]; this
 module gives the bare spellings, each another way of writing its method;
 \f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
 \f[CR]._stdout._sayf(f, \&...)\f[R] and
@@ -198,11 +198,6 @@ T{
 T}@T{
 \f[CR]._stdin._line()\f[R] (one item, its separator kept unless
 does_chomp is set (ANS, batch 65))
-T}
-T{
-\f[CR]lines()\f[R]
-T}@T{
-\f[CR]._stdin._lines()\f[R] (the items to the end, a list)
 T}
 T{
 \f[CR]stdout\f[R]
