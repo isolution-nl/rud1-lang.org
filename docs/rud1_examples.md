@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80r; released: 0.4.0)</small>
+<small>(v0.5.80s; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -526,7 +526,7 @@ in the body, with its line feed; `str.splitw` gives its words.
 
 ```text
 [rud1]
-my.mut(n= 0, total= 0);
+my.mut(n= 0, int total= 0);
 while
 ( stdin
 , n+= 1;
@@ -921,7 +921,7 @@ my(count(n)= if("" == str(n), 1, uint(str(n))));
 my
 ( run(prog, buf)=
   { my(len= #buf);
-    my.mut(s= buf, c= 0, hand= b"");
+    my.mut(s= buf, int c= 0, hand= b"");
     my(p= unpack(tpl_program, prog));
     for
     ( o <- p.ops

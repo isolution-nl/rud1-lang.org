@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80r; released: 0.4.0)</small>
+<small>(v0.5.80s; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -154,7 +154,7 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 
 ```text
 [rud1]
-my.mut(total= 0);
+my.mut(int total= 0);
 my.mut(line= stdin._line());
 while
 ( is_defined(line)

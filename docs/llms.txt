@@ -37,7 +37,8 @@ $ rud1 -w=1 -e 'fs.write("o.txt", "hi\n");'; cat o.txt
 hi
 ```
 
-- Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable, `n+= 1`; `~` joins
+- Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable of its first
+  value's type, here `uint` (`int n= 0`, `rat n= 0`, `any n= 0` take more), `n+= 1`; `~` joins
   strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
@@ -356,7 +357,7 @@ number; `uint("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
-$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(rat total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
 15.5
 ```
 

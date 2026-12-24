@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80s; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -2992,8 +2992,11 @@ ZN; queue 594)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); select((e) -&gt; 1 &lt; e.v, d)</code></td><td class="r"><code>[b:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); [e | e &lt;- d, 1 &lt; e.v]</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
-<a href="#use"><code>use</code></a></p>
+<p>Calls: <a href="#__CORE__.packed"><code>__CORE__.packed</code></a>,
+<a href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#use"><code>use</code></a></p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
@@ -3067,10 +3070,12 @@ order</p>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
+href="#__CORE__.packed"><code>__CORE__.packed</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#__CORE__.sort_le"><code>__CORE__.sort_le</code></a>, <a
 href="#__CORE__.sorted_cmp"><code>__CORE__.sorted_cmp</code></a>, <a
+href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="split"></a></p>
@@ -4614,6 +4619,13 @@ state</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
 href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a>, <a
 href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.packed"></a></p>
+<h3 id="__core__packedr-core"><code>__CORE__.packed(r)</code>
+(<strong>CORE</strong>)</h3>
+<p>r, elements of a [byte], as one: sort and select give a [byte] of a
+[byte], as a [T] of a [T] (ASM addition 4, batch 120)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.part"></a></p>
 <h3 id="__core__partv-i-n-core"><code>__CORE__.part(v, i, n)</code>

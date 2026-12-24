@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80r; released: 0.4.0)</small>
+<small>(v0.5.80s; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -2427,7 +2427,7 @@ the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(g,
 > [b:2]
 ```
 
-Calls: [`__CORE__.walked`](#__CORE__.walked), [`use`](#use)
+Calls: [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`use`](#use)
 
 <a id="set"></a>
 ### `set(L)` (lists)
@@ -2513,7 +2513,7 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [1,2,3]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="split"></a>
 ### `split(…)` (text)
@@ -3887,6 +3887,13 @@ the kinds of k that differ from the first
 one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the author: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
 
 Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.packed"></a>
+### `__CORE__.packed(r)` (__CORE__)
+
+r, elements of a \[byte\], as one: sort and select give a \[byte\] of a \[byte\], as a \[T\] of a \[T\] (ASM addition 4, batch 120)
+
+Calls: [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.part"></a>
 ### `__CORE__.part(v, i, n)` (__CORE__)
