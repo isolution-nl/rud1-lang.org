@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80m; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80n; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -553,9 +553,9 @@ the formatter <code>rud1 -w</code> writes the normalized form in this style (gen
 rustfmt do for theirs.</p>
 <h2 id="3-immutable-by-default">3. Immutable by default</h2>
 <p>A name declared with <code>my(…)</code> can't be assigned again; <code>my.mut(…)</code> makes it changeable.
-Values are immutable unless their type says otherwise: if <code>w</code> is a (dynamic or fixed length)
-array, then by default <code>w[0]= 9</code> builds a new list and rebinds <code>w</code>; in-place change comes
-with the <code>{mut}</code> type attribute (decided, with the type pass). A function
+Values are immutable: if <code>w</code> is a (dynamic or fixed length)
+array, then <code>w[0]= 9</code> builds a new list and rebinds <code>w</code>, and <code>w._sort()</code> on such a
+name sorts <code>w</code> itself; a copy taken before keeps its value. A function
 reads no <code>mut</code> of the code around it (2026-12-09, a compile error naming the fix): the value comes in as an argument.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); a= 2</code></td><td class="r"><code>1:11 error assignment to immutable &#39;a&#39;</code></td></tr>
@@ -1042,7 +1042,7 @@ has macros. Reason: static analysis covers the code fully. Status: decided; <cod
 <code>sym</code> parameters are built.</p>
 <h2 id="39-parallel-without-locks">39. Parallel without locks</h2>
 <p>Pure functions over a fixed tree order, so a sum of floats gives the same result on any number of threads.
-Shared data is immutable and a <code>{mut}</code> buffer can't cross threads: no locks in a coder's code.
+Shared data is immutable and a <code>my.mut</code> name can't cross threads: no locks in a coder's code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave the locks and the order
 to the coder. Status: gp's names <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code> were built and went again (2026-12-20), to keep the bare names few; <code>task(…)</code> and <code>t._await()</code> are built, <code>parfor</code> and <code>async</code> are not.</p>
 <h2 id="40-a-module-is-a-value">40. A module is a value</h2>

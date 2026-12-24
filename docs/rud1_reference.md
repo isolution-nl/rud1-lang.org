@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80m; released: 0.4.0)</small>
+<small>(v0.5.80n; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -1412,7 +1412,7 @@ fold(f, L) of an empty list: undef
 > 7
 ```
 
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked)
+Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked)
 
 <a id="for"></a>
 ### `for(x <- L, e)` (control)
@@ -2268,7 +2268,7 @@ the elements of the list L last first, or the characters of the str L
 > [[3,2,1],"cba", [,]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -2420,7 +2420,7 @@ the values a [`fold`](#fold) passes through, one per element of L
 > [1,3,6]
 ```
 
-Calls: [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
 
 <a id="select"></a>
 ### `select(f, L)` (lists)
@@ -2511,7 +2511,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values
+L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
 
 ```
 ? sort([3, 1, 2])
@@ -2522,6 +2522,8 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [a:2,b:1]
 ? sort([a: 2, b: 1], (x, y) -> x <=> y)
 > [b:1,a:2]
+? my.mut(L= [3, 1, 2]); L._sort(); L
+> [1,2,3]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
@@ -3657,13 +3659,6 @@ int.sum: the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x
 
 Calls: [`sint`](#sint), [`sum`](#sum)
 
-<a id="__CORE__.is_null"></a>
-### `__CORE__.is_null(x)` (__CORE__)
-
-whether x is null itself, the state undef, and in no other state (an error, an underflow, eod)
-
-Calls: [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
-
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
@@ -3775,14 +3770,7 @@ Calls: [`sum`](#sum), [`uint`](#uint)
 
 the error of a whole-list function on a list made endless whose length is oo (Audit 04 q49), at once, never the endless walk
 
-Calls: [`and`](#and), [`error`](#error), [`if`](#if)
-
-<a id="__CORE__.no_null"></a>
-### `__CORE__.no_null(x)` (__CORE__)
-
-x with 0 for each null in it, at any depth; what holds no null (a handle) as it is
-
-Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`error`](#error), [`guard`](#guard), [`if`](#if)
 
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)` (__CORE__)
@@ -3797,13 +3785,6 @@ Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`if`](#if)
 "" for a number or a value not defined, else what x is
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if)
-
-<a id="__CORE__.null_order"></a>
-### `__CORE__.null_order(a, b)` (__CORE__)
-
--1, 0 or 1 by sort's own order, for values with null in them: null first, a list or a record by its elements, a name before its value; the rest as \_\_CORE\_\_.sort\_order
-
-Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`names`](#names), [`while`](#while)
 
 <a id="__CORE__.num_in"></a>
 ### `__CORE__.num_in(x)` (__CORE__)
@@ -4204,7 +4185,7 @@ Calls: [`if`](#if)
 <a id="__CORE__.sort_le"></a>
 ### `__CORE__.sort_le(op, a, b, r)` (__CORE__)
 
-whether a goes before b, by r, what the comparison of a and b gave
+whether a goes before b, by r, what the comparison of a and b gave; op() the call as a message shows it
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4218,16 +4199,9 @@ Calls: [`__CORE__.merged`](#__CORE__.merged), [`for`](#for), [`if`](#if)
 <a id="__CORE__.sorted_cmp"></a>
 ### `__CORE__.sorted_cmp(L, le, @f[...1])` (__CORE__)
 
-L sorted at once (\_\_CORE\_\_.sort\_cmp), in sort's own order (batch 114) or by f\[0\], called once per comparison (batch 56); where an element is oo, a comparison fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
+L sorted at once (\_\_CORE\_\_.sort\_cmp), in sort's own order (batch 114), null first (ASH 65, 66) and oo last, an element in another state the result, or by f\[0\], called once per comparison (batch 56); where a comparison by f fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
 
-Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`__CORE__.sorted`](#__CORE__.sorted), [`__CORE__.sorted_null`](#__CORE__.sorted_null), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
-
-<a id="__CORE__.sorted_null"></a>
-### `__CORE__.sorted_null(L)` (__CORE__)
-
-L, where null stands at some depth, in sort's own order: null before every other value, two of them equal (ASH 65, 66; batch 114); an element in another state is that state. The nulls of a list without keys go first, the rest sorted as any list; with keys, or null in a list in it, the places sorted, one pair at a time
-
-Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`__CORE__.no_null`](#__CORE__.no_null), [`__CORE__.null_order`](#__CORE__.null_order), [`if`](#if), [`is_defined`](#is_defined), [`names`](#names), [`sort`](#sort)
+Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.srat_max"></a>
 ### `__CORE__.srat_max(@v[1...])` (__CORE__)

@@ -571,10 +571,10 @@ form in this style (generation 62), as gofmt and rustfmt do for theirs.
 .SS 3. Immutable by default
 A name declared with \f[CR]my(\&...)\f[R] can\(aqt be assigned again;
 \f[CR]my.mut(\&...)\f[R] makes it changeable.
-Values are immutable unless their type says otherwise: if \f[CR]w\f[R]
-is a (dynamic or fixed length) array, then by default \f[CR]w[0]= 9\f[R]
-builds a new list and rebinds \f[CR]w\f[R]; in\-place change comes with
-the \f[CR]{mut}\f[R] type attribute (decided, with the type pass).
+Values are immutable: if \f[CR]w\f[R] is a (dynamic or fixed length)
+array, then \f[CR]w[0]= 9\f[R] builds a new list and rebinds
+\f[CR]w\f[R], and \f[CR]w._sort()\f[R] on such a name sorts \f[CR]w\f[R]
+itself; a copy taken before keeps its value.
 A function reads no \f[CR]mut\f[R] of the code around it (2026\-12\-09,
 a compile error naming the fix): the value comes in as an argument.
 .IP
@@ -1457,7 +1457,7 @@ built.
 .SS 39. Parallel without locks
 Pure functions over a fixed tree order, so a sum of floats gives the
 same result on any number of threads.
-Shared data is immutable and a \f[CR]{mut}\f[R] buffer can\(aqt cross
+Shared data is immutable and a \f[CR]my.mut\f[R] name can\(aqt cross
 threads: no locks in a coder\(aqs code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave
 the locks and the order to the coder.

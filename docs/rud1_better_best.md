@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80m; released: 0.4.0)</small>
+<small>(v0.5.80n; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -112,9 +112,9 @@ rustfmt do for theirs.
 ## 3. Immutable by default
 
 A name declared with `my(…)` can't be assigned again; `my.mut(…)` makes it changeable.
-Values are immutable unless their type says otherwise: if `w` is a (dynamic or fixed length)
-array, then by default `w[0]= 9` builds a new list and rebinds `w`; in-place change comes
-with the `{mut}` type attribute (decided, with the type pass). A function
+Values are immutable: if `w` is a (dynamic or fixed length)
+array, then `w[0]= 9` builds a new list and rebinds `w`, and `w._sort()` on such a
+name sorts `w` itself; a copy taken before keeps its value. A function
 reads no `mut` of the code around it (2026-12-09, a compile error naming the fix): the value comes in as an argument.
 
 ```text
@@ -792,7 +792,7 @@ has macros. Reason: static analysis covers the code fully. Status: decided; `laz
 ## 39. Parallel without locks
 
 Pure functions over a fixed tree order, so a sum of floats gives the same result on any number of threads.
-Shared data is immutable and a `{mut}` buffer can't cross threads: no locks in a coder's code.
+Shared data is immutable and a `my.mut` name can't cross threads: no locks in a coder's code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave the locks and the order
 to the coder. Status: gp's names `parapply`, `parselect`, `parsum` and `parvector` were built and went again (2026-12-20), to keep the bare names few; `task(…)` and `t._await()` are built, `parfor` and `async` are not.
 
