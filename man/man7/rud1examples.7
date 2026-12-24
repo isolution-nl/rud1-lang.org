@@ -205,20 +205,19 @@ that argument a function of them.
 [rud1] fold(_1 + 2 * _2, [1, 2, 3])  \(rs\(rs> 11
 .EE
 .PP
-\f[B]A type shown its own way.\f[R] \f[CR]user_str\f[R] is a multi, one
-definition for each type it shows; a \f[CR]sint\f[R] is no
-\f[CR]uint\f[R], so a positive \f[CR]sint\f[R] may get its sign while a
-\f[CR]uint\f[R] keeps the language\(aqs view, \f[CR]._str\f[R].
+\f[B]A type shown its own way.\f[R] How a value is shown is its
+type\(aqs caster to \f[CR]str\f[R], in the block
+\f[CR].str. { \&... }\f[R], its value \f[CR]_1\f[R].
+A difference between two counts wants its sign, a count does not, so the
+difference is a type of its own.
 .IP
 .EX
 [rud1]
-my
-( user_str(int i)= if(i > 0, \(dq+\(dq \(ti ._str(i), ._str(i))
-, user_str(uint n)= ._str(n)
-);
-my(int t= 3);
+type delta= new int;
+\&.str. { delta= if(int(_1) > 0, \(dq+\(dq \(ti str(int(_1)), str(int(_1))) };
+my(t= delta(3));
 my(d= 3);
-say([t, \-t, d]);
+say([t, delta(\-3), d]);
 .EE
 .PP
 Output:
@@ -228,16 +227,14 @@ Output:
 .EE
 .PP
 A \f[CR]new\f[R] type keeps its base type\(aqs views; a definition named
-as the type is its own read from a \f[CR]str\f[R], and
-\f[CR]user_str\f[R] its own view.
+as the type is its own read from a \f[CR]str\f[R], and its caster to
+\f[CR]str\f[R] its own view.
 .IP
 .EX
 [rud1]
 type yn= new bool;
-my
-( user_str(yn a)= \(dqNY\(dq[u1(a)]
-, yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
-);
+\&.str. { yn= \(dqNY\(dq[u1(_1)] };
+my(yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]);
 my(L= [yn(\(dqn\(dq), yn(\(dqY\(dq), yn(True)]);
 say(L);
 my(a= yn(\(dqno\(dq));
@@ -251,15 +248,14 @@ Output:
 [False,0]
 .EE
 .PP
-A \f[CR]new\f[R] type may also have a view of its own,
-\f[CR]str(T a)= \&...\f[R], one more definition of the multi
-\f[CR]str\f[R]: its values are written by it wherever they are shown, a
-list by its elements; inside it, \f[CR]str(t)\f[R] is the raw text.
+The caster is used wherever a value is shown, a list by its elements;
+inside it, \f[CR]str(_1)\f[R] is the raw text, so text stays raw until
+it is written.
 .IP
 .EX
 [rud1]
 type Tag = new str;
-my(str(Tag t)= \(dq<\(dq \(ti str(t) \(ti \(dq>\(dq);
+\&.str. { Tag= \(dq<\(dq \(ti str(_1) \(ti \(dq>\(dq };
 my(tags= [Tag(\(dqb\(dq), Tag(\(dqi\(dq)]);
 say(tags);
 sayf(\(dq%s, then %s\(dq, tags[0], tags[1]);

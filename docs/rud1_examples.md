@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80p; released: 0.4.0)</small>
+<small>(v0.5.80q; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -168,19 +168,17 @@ one; `@L` spreads a list over the parameters.
 [rud1] fold(_1 + 2 * _2, [1, 2, 3])  \\> 11
 ```
 
-**A type shown its own way.** `user_str` is a multi, one definition for each type it
-shows; a `sint` is no `uint`, so a positive `sint` may get its sign while a
-`uint` keeps the language's view, `._str`.
+**A type shown its own way.** How a value is shown is its type's caster to `str`, in the
+block `.str. { … }`, its value `_1`. A difference between two counts wants its
+sign, a count does not, so the difference is a type of its own.
 
 ```text
 [rud1]
-my
-( user_str(int i)= if(i > 0, "+" ~ ._str(i), ._str(i))
-, user_str(uint n)= ._str(n)
-);
-my(int t= 3);
+type delta= new int;
+.str. { delta= if(int(_1) > 0, "+" ~ str(int(_1)), str(int(_1))) };
+my(t= delta(3));
 my(d= 3);
-say([t, -t, d]);
+say([t, delta(-3), d]);
 ```
 
 Output:
@@ -190,15 +188,13 @@ Output:
 ```
 
 A `new` type keeps its base type's views; a definition named as the type is its own read
-from a `str`, and `user_str` its own view.
+from a `str`, and its caster to `str` its own view.
 
 ```text
 [rud1]
 type yn= new bool;
-my
-( user_str(yn a)= "NY"[u1(a)]
-, yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
-);
+.str. { yn= "NY"[u1(_1)] };
+my(yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]);
 my(L= [yn("n"), yn("Y"), yn(True)]);
 say(L);
 my(a= yn("no"));
@@ -212,14 +208,13 @@ Output:
 [False,0]
 ```
 
-A `new` type may also have a view of its own, `str(T a)= …`, one more definition
-of the multi `str`: its values are written by it wherever they are shown, a list by its
-elements; inside it, `str(t)` is the raw text.
+The caster is used wherever a value is shown, a list by its elements; inside it, `str(_1)`
+is the raw text, so text stays raw until it is written.
 
 ```text
 [rud1]
 type Tag = new str;
-my(str(Tag t)= "<" ~ str(t) ~ ">");
+.str. { Tag= "<" ~ str(_1) ~ ">" };
 my(tags= [Tag("b"), Tag("i")]);
 say(tags);
 sayf("%s, then %s", tags[0], tags[1]);

@@ -1276,11 +1276,12 @@ company policy (a file of an overlay\(aqs __h/init_leave/ with
 use(\(dqbool_mode\(dq).strict();) moved the default to strict.
 The normalized code shows each condition under
 use(\(dqbool_mode\(dq).lax() as its comparison (n != 0, #L != 0), or as
-bool_mode.bool(x) where the type is not seen in the code (bool(x) where
-the program has a .bool.
-block); a text or bytes literal as written.
+bool(x) where the type is not seen in the code; a text or bytes literal
+as written.
 A literal condition is fixed when compiled, the compile error \(dqthis
 branch never runs\(dq (ALU), and so is a list written out (479).
+The module itself binds nothing: the two switches are all there is to
+it.
 .IP
 .EX
 ? use(\(dqbool_mode\(dq).lax(); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
@@ -1872,9 +1873,8 @@ out; str(h), say and %s give it
 .PP
 Calls: \f[CR]html.in_name\f[R], \f[CR]html.in_text\f[R],
 \f[CR]html.in_value\f[R], \f[CR]html.own_attr\f[R], \f[CR]if\f[R]
-.SS \f[CB]html.str(html h)\f[B] (html)
-the view of html (494: str(T a)= \&...
-a type\(aqs own view), its rendering
+.SS \f[CB]html.str(html x)\f[B] (html)
+the view of html, its rendering
 .IP
 .EX
 ? use(\(dqhtml\(dq); str(html(\(dqTom & Jerry\(dq).tag(\(dqb\(dq))
@@ -2551,7 +2551,7 @@ a name (sql.table, sql.column) or a sql
 .EE
 .PP
 Calls: \f[CR]sql.form\f[R]
-.SS \f[CB]sql.str(sql q)\f[B] (sql)
+.SS \f[CB]sql.str(sql x)\f[B] (sql)
 the views of the module\(aqs types: a statement its text, each name in
 \(dq\&...\(dq (its values go beside it, q.values); a name in
 \(dq\&...\(dq, each \(dq doubled; a script for the mysql program
@@ -2569,7 +2569,7 @@ none of it (the program sends no values)
 > [\(dqDELIMITER $$\(dq,\(dqCREATE TRIGGER person_added AFTER INSERT ON \(rs\(dqperson\(rs\(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$\(dq,\(dqDELIMITER ;\(dq,\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]if\f[R]
+Calls: \f[CR]sql.text_of\f[R]
 .SS \f[CB]sqrt(x)\f[B] (numbers)
 the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
 digits on demand
@@ -3009,9 +3009,8 @@ a str or a number (by its text)
 .EE
 .PP
 Calls: \f[CR]url.text\f[R], \f[CR]url.url\f[R]
-.SS \f[CB]url.str(url u)\f[B] (url)
-the url\(aqs view (494: str(T a)= \&...
-a type\(aqs own view): each part encoded for its place, inside\-out
+.SS \f[CB]url.str(url x)\f[B] (url)
+the url\(aqs view: each part encoded for its place, inside\-out
 .IP
 .EX
 ? use(\(dqurl\(dq); str(url(\(dqa:b/c\(dq))
@@ -3020,8 +3019,7 @@ a type\(aqs own view): each part encoded for its place, inside\-out
 > \(dq/x:y?a%26b=1%3D1\(dq
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]split\f[R],
-\f[CR]url.enc\f[R]
+Calls: \f[CR]url.text_of\f[R]
 .SS \f[CB]url.url(url u)\f[B] (url)
 an url as it is; a str read as the program writes an address, its parts
 raw
@@ -3805,21 +3803,6 @@ Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 hash.sha256: the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes)
 or of the bytes x, its 32 bytes, the runtime\(aqs own (the module hash,
 use(\(dqhash\(dq))
-.SS \f[CB]__CORE__.show_in(x, f)\f[B] (\f[B]CORE\f[B])
-an element no user_str takes: a list by its elements, else its shown
-form
-.PP
-Calls: \f[CR]__CORE__.show_list\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.show_list(L, f)\f[B] (\f[B]CORE\f[B])
-AQP addition 2 (batch 86): a list as say shows it, each element by f (a
-user_str where one takes it, else the language\(aqs form)
-.PP
-Calls: \f[CR]if\f[R]
-.SS \f[CB]__CORE__.show_top(x, f)\f[B] (\f[B]CORE\f[B])
-what say shows of x under a user_str no case of which takes x: a list by
-its elements, else x
-.PP
-Calls: \f[CR]__CORE__.show_list\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.sint_max(\(atv[1...])\f[B] (\f[B]CORE\f[B])
 sint.max: the greatest of v (or of the one list v) cast to sint,
 max(sint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -4557,6 +4540,10 @@ the number of ?
 in the text s, each one a place of a value
 .PP
 Calls: \f[CR]split\f[R]
+.SS \f[CB]sql.script_text(sql.script s)\f[B] (sql)
+the text of s for the mysql program
+.PP
+Calls: \f[CR]sql.statement\f[R], \f[CR]sql.str\f[R], \f[CR]while\f[R]
 .SS \f[CB]sql.statement(sql q)\f[B] (sql)
 the text of q, a statement of a script; one with values refused: the
 mysql program sends none
@@ -4566,6 +4553,10 @@ Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
 the str s with each [a, b] of pairs, in their order, a replaced by b
 .PP
 Calls: \f[CR]for\f[R], \f[CR]split\f[R]
+.SS \f[CB]sql.text_of(sql q)\f[B] (sql)
+the text of the statement q, each name in \(dq\&...\(dq
+.PP
+Calls: \f[CR]if\f[R], \f[CR]sql.str\f[R]
 .SS \f[CB]url.cut(s, t)\f[B] (url)
 [the part of s before the first t, the rest after it] in a list, [s]
 when s has no t
@@ -4587,6 +4578,11 @@ Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 x as a part\(aqs text: a str as it is, else its text (a number)
 .PP
 Calls: \f[CR]if\f[R], \f[CR]url.str\f[R]
+.SS \f[CB]url.text_of(url u)\f[B] (url)
+the text of the url u, each part encoded for its place, inside\-out
+.PP
+Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]split\f[R],
+\f[CR]url.enc\f[R]
 .SS \f[CB]url.trimmed(s)\f[B] (url)
 s as a browser reads an address: tabs and line breaks dropped, the
 controls and spaces at both ends trimmed

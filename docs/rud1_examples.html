@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -318,27 +318,23 @@ one; <code>@L</code> spreads a list over the parameters.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(twice(f, x)= f(f(x))); twice(_1 * 3, 5)</code></td><td class="r"><code>45</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fold(_1 + 2 * _2, [1, 2, 3])</code></td><td class="r"><code>11</code></td></tr>
 </table></div>
-<p><strong>A type shown its own way.</strong> <code>user_str</code> is a multi, one definition for each type it
-shows; a <code>sint</code> is no <code>uint</code>, so a positive <code>sint</code> may get its sign while a
-<code>uint</code> keeps the language's view, <code>._str</code>.</p>
+<p><strong>A type shown its own way.</strong> How a value is shown is its type's caster to <code>str</code>, in the
+block <code>.str. { … }</code>, its value <code>_1</code>. A difference between two counts wants its
+sign, a count does not, so the difference is a type of its own.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( user_str(int i)= if(i &gt; 0, &quot;+&quot; ~ ._str(i), ._str(i))
-, user_str(uint n)= ._str(n)
-);
-my(int t= 3);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type delta= new int;
+.str. { delta= if(int(_1) &gt; 0, &quot;+&quot; ~ str(int(_1)), str(int(_1))) };
+my(t= delta(3));
 my(d= 3);
-say([t, -t, d]);</code></td><td class="r"></td></tr>
+say([t, delta(-3), d]);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[+3,-3,3]</code></td></tr>
 </table></div>
 <p>A <code>new</code> type keeps its base type's views; a definition named as the type is its own read
-from a <code>str</code>, and <code>user_str</code> its own view.</p>
+from a <code>str</code>, and its caster to <code>str</code> its own view.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type yn= new bool;
-my
-( user_str(yn a)= &quot;NY&quot;[u1(a)]
-, yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]
-);
+.str. { yn= &quot;NY&quot;[u1(_1)] };
+my(yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]);
 my(L= [yn(&quot;n&quot;), yn(&quot;Y&quot;), yn(True)]);
 say(L);
 my(a= yn(&quot;no&quot;));
@@ -346,12 +342,11 @@ say([bool(a), u1(a)]);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[N,Y,Y]
 [False,0]</code></td></tr>
 </table></div>
-<p>A <code>new</code> type may also have a view of its own, <code>str(T a)= …</code>, one more definition
-of the multi <code>str</code>: its values are written by it wherever they are shown, a list by its
-elements; inside it, <code>str(t)</code> is the raw text.</p>
+<p>The caster is used wherever a value is shown, a list by its elements; inside it, <code>str(_1)</code>
+is the raw text, so text stays raw until it is written.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type Tag = new str;
-my(str(Tag t)= &quot;&lt;&quot; ~ str(t) ~ &quot;&gt;&quot;);
+.str. { Tag= &quot;&lt;&quot; ~ str(_1) ~ &quot;&gt;&quot; };
 my(tags= [Tag(&quot;b&quot;), Tag(&quot;i&quot;)]);
 say(tags);
 sayf(&quot;%s, then %s&quot;, tags[0], tags[1]);</code></td><td class="r"></td></tr>

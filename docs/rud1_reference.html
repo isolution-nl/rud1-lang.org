@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1694,11 +1694,11 @@ block, and use("bool_mode").lax() lax ones, written out where a company
 policy (a file of an overlay's __h/init_leave/ with
 use("bool_mode").strict();) moved the default to strict. The normalized
 code shows each condition under use("bool_mode").lax() as its comparison
-(n != 0, #L != 0), or as bool_mode.bool(x) where the type is not seen in
-the code (bool(x) where the program has a .bool. block); a text or bytes
-literal as written. A literal condition is fixed when compiled, the
-compile error "this branch never runs" (ALU), and so is a list written
-out (479).</p>
+(n != 0, #L != 0), or as bool(x) where the type is not seen in the code;
+a text or bytes literal as written. A literal condition is fixed when
+compiled, the compile error "this branch never runs" (ALU), and so is a
+list written out (479). The module itself binds nothing: the two
+switches are all there is to it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bool_mode&quot;).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
@@ -2332,9 +2332,8 @@ href="#html.in_value"><code>html.in_value</code></a>, <a
 href="#html.own_attr"><code>html.own_attr</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="html.str"></a></p>
-<h3 id="htmlstrhtml-h-html"><code>html.str(html h)</code> (html)</h3>
-<p>the view of html (494: str(T a)= … a type's own view), its
-rendering</p>
+<h3 id="htmlstrhtml-x-html"><code>html.str(html x)</code> (html)</h3>
+<p>the view of html, its rendering</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;Tom &amp; Jerry&quot;).tag(&quot;b&quot;))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; Jerry&lt;/b&gt;&quot;</code></td></tr>
 </table></div>
@@ -3123,7 +3122,7 @@ sql.column) or a sql</p>
 </table></div>
 <p>Calls: <a href="#sql.form"><code>sql.form</code></a></p>
 <p><a id="sql.str"></a></p>
-<h3 id="sqlstrsql-q-sql"><code>sql.str(sql q)</code> (sql)</h3>
+<h3 id="sqlstrsql-x-sql"><code>sql.str(sql x)</code> (sql)</h3>
 <p>the views of the module's types: a statement its text, each name in
 "…" (its values go beside it, q.values); a name in "…", each " doubled;
 a script for the mysql program</p>
@@ -3136,7 +3135,7 @@ no values)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.column(&quot;year_birth&quot;))</code></td><td class="r"><code>&quot;\&quot;year_birth\&quot;&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statements: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#if"><code>if</code></a></p>
+<p>Calls: <a href="#sql.text_of"><code>sql.text_of</code></a></p>
 <p><a id="sqrt"></a></p>
 <h3 id="sqrtx-numbers"><code>sqrt(x)</code> (numbers)</h3>
 <p>the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
@@ -3664,16 +3663,13 @@ each a str or a number (by its text)</p>
 <p>Calls: <a href="#url.text"><code>url.text</code></a>, <a
 href="#url.url"><code>url.url</code></a></p>
 <p><a id="url.str"></a></p>
-<h3 id="urlstrurl-u-url"><code>url.str(url u)</code> (url)</h3>
-<p>the url's view (494: str(T a)= … a type's own view): each part
-encoded for its place, inside-out</p>
+<h3 id="urlstrurl-x-url"><code>url.str(url x)</code> (url)</h3>
+<p>the url's view: each part encoded for its place, inside-out</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;a:b/c&quot;))</code></td><td class="r"><code>&quot;a:b/c&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/x:y&quot;).query(&quot;a&amp;b&quot;, &quot;1=1&quot;))</code></td><td class="r"><code>&quot;/x:y?a%26b=1%3D1&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#split"><code>split</code></a>,
-<a href="#url.enc"><code>url.enc</code></a></p>
+<p>Calls: <a href="#url.text_of"><code>url.text_of</code></a></p>
 <p><a id="url.url"></a></p>
 <h3 id="urlurlurl-u-url"><code>url.url(url u)</code> (url)</h3>
 <p>an url as it is; a str read as the program writes an address, its
@@ -4883,28 +4879,6 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes)
 or of the bytes x, its 32 bytes, the runtime's own (the module hash,
 use("hash"))</p>
-<p><a id="__CORE__.show_in"></a></p>
-<h3 id="__core__show_inx-f-core"><code>__CORE__.show_in(x, f)</code>
-(<strong>CORE</strong>)</h3>
-<p>an element no user_str takes: a list by its elements, else its shown
-form</p>
-<p>Calls: <a
-href="#__CORE__.show_list"><code>__CORE__.show_list</code></a>, <a
-href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.show_list"></a></p>
-<h3 id="__core__show_listl-f-core"><code>__CORE__.show_list(L, f)</code>
-(<strong>CORE</strong>)</h3>
-<p>AQP addition 2 (batch 86): a list as say shows it, each element by f
-(a user_str where one takes it, else the language's form)</p>
-<p>Calls: <a href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.show_top"></a></p>
-<h3 id="__core__show_topx-f-core"><code>__CORE__.show_top(x, f)</code>
-(<strong>CORE</strong>)</h3>
-<p>what say shows of x under a user_str no case of which takes x: a list
-by its elements, else x</p>
-<p>Calls: <a
-href="#__CORE__.show_list"><code>__CORE__.show_list</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.sint_max"></a></p>
 <h3
 id="__core__sint_maxv1-core"><code>__CORE__.sint_max(@v[1...])</code>
@@ -6020,6 +5994,14 @@ href="#sql.swap"><code>sql.swap</code></a></p>
 <h3 id="sqlplacess-sql"><code>sql.places(s)</code> (sql)</h3>
 <p>the number of ? in the text s, each one a place of a value</p>
 <p>Calls: <a href="#split"><code>split</code></a></p>
+<p><a id="sql.script_text"></a></p>
+<h3
+id="sqlscript_textsqlscript-s-sql"><code>sql.script_text(sql.script s)</code>
+(sql)</h3>
+<p>the text of s for the mysql program</p>
+<p>Calls: <a href="#sql.statement"><code>sql.statement</code></a>, <a
+href="#sql.str"><code>sql.str</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="sql.statement"></a></p>
 <h3 id="sqlstatementsql-q-sql"><code>sql.statement(sql q)</code>
 (sql)</h3>
@@ -6034,6 +6016,11 @@ href="#sql.str"><code>sql.str</code></a></p>
 b</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#split"><code>split</code></a></p>
+<p><a id="sql.text_of"></a></p>
+<h3 id="sqltext_ofsql-q-sql"><code>sql.text_of(sql q)</code> (sql)</h3>
+<p>the text of the statement q, each name in "…"</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#sql.str"><code>sql.str</code></a></p>
 <p><a id="url.cut"></a></p>
 <h3 id="urlcuts-t-url"><code>url.cut(s, t)</code> (url)</h3>
 <p>[the part of s before the first t, the rest after it] in a list, [s]
@@ -6063,6 +6050,13 @@ href="#url.cut"><code>url.cut</code></a></p>
 <p>x as a part's text: a str as it is, else its text (a number)</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#url.str"><code>url.str</code></a></p>
+<p><a id="url.text_of"></a></p>
+<h3 id="urltext_ofurl-u-url"><code>url.text_of(url u)</code> (url)</h3>
+<p>the text of the url u, each part encoded for its place,
+inside-out</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#split"><code>split</code></a>,
+<a href="#url.enc"><code>url.enc</code></a></p>
 <p><a id="url.trimmed"></a></p>
 <h3 id="urltrimmeds-url"><code>url.trimmed(s)</code> (url)</h3>
 <p>s as a browser reads an address: tabs and line breaks dropped, the

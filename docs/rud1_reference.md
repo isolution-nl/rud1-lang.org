@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80p; released: 0.4.0)</small>
+<small>(v0.5.80q; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -1061,7 +1061,7 @@ x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("F
 
 what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
 
-The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool\_mode.bool(x) where the type is not seen in the code (bool(x) where the program has a .bool. block); a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
 
 ```
 ? use("bool_mode").lax(); my(f(L)= if(L, "y", "n")); f([0])
@@ -1673,9 +1673,9 @@ the HTML text of h, each value written at its place, from the inside out; str(h)
 Calls: [`html.in_name`](#html.in_name), [`html.in_text`](#html.in_text), [`html.in_value`](#html.in_value), [`html.own_attr`](#html.own_attr), [`if`](#if)
 
 <a id="html.str"></a>
-### `html.str(html h)` (html)
+### `html.str(html x)` (html)
 
-the view of html (494: str(T a)= … a type's own view), its rendering
+the view of html, its rendering
 
 ```
 ? use("html"); str(html("Tom & Jerry").tag("b"))
@@ -2548,7 +2548,7 @@ a statement: a text known when compiled with a ? for each value, the values besi
 Calls: [`sql.form`](#sql.form)
 
 <a id="sql.str"></a>
-### `sql.str(sql q)` (sql)
+### `sql.str(sql x)` (sql)
 
 the views of the module's types: a statement its text, each name in "…" (its values go beside it, q.values); a name in "…", each " doubled; a script for the mysql program
 
@@ -2561,7 +2561,7 @@ sql.script(\[statements: \[s, …\]\]): for the mysql program, statements within
 > ["DELIMITER $$","CREATE TRIGGER person_added AFTER INSERT ON \"person\" FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$","DELIMITER ;",""]
 ```
 
-Calls: [`if`](#if)
+Calls: [`sql.text_of`](#sql.text_of)
 
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
@@ -3183,9 +3183,9 @@ the url u with the name k and the value v at the end of its query, each a str or
 Calls: [`url.text`](#url.text), [`url.url`](#url.url)
 
 <a id="url.str"></a>
-### `url.str(url u)` (url)
+### `url.str(url x)` (url)
 
-the url's view (494: str(T a)= … a type's own view): each part encoded for its place, inside-out
+the url's view: each part encoded for its place, inside-out
 
 ```
 ? use("url"); str(url("a:b/c"))
@@ -3194,7 +3194,7 @@ the url's view (494: str(T a)= … a type's own view): each part encoded for its
 > "/x:y?a%26b=1%3D1"
 ```
 
-Calls: [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
+Calls: [`url.text_of`](#url.text_of)
 
 <a id="url.url"></a>
 ### `url.url(url u)` (url)
@@ -4084,27 +4084,6 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
 hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32 bytes, the runtime's own (the module hash, use("hash"))
 
-<a id="__CORE__.show_in"></a>
-### `__CORE__.show_in(x, f)` (__CORE__)
-
-an element no user\_str takes: a list by its elements, else its shown form
-
-Calls: [`__CORE__.show_list`](#__CORE__.show_list), [`if`](#if)
-
-<a id="__CORE__.show_list"></a>
-### `__CORE__.show_list(L, f)` (__CORE__)
-
-AQP addition 2 (batch 86): a list as say shows it, each element by f (a user\_str where one takes it, else the language's form)
-
-Calls: [`if`](#if)
-
-<a id="__CORE__.show_top"></a>
-### `__CORE__.show_top(x, f)` (__CORE__)
-
-what say shows of x under a user\_str no case of which takes x: a list by its elements, else x
-
-Calls: [`__CORE__.show_list`](#__CORE__.show_list), [`if`](#if)
-
 <a id="__CORE__.sint_max"></a>
 ### `__CORE__.sint_max(@v[1...])` (__CORE__)
 
@@ -4980,6 +4959,13 @@ the number of ? in the text s, each one a place of a value
 
 Calls: [`split`](#split)
 
+<a id="sql.script_text"></a>
+### `sql.script_text(sql.script s)` (sql)
+
+the text of s for the mysql program
+
+Calls: [`sql.statement`](#sql.statement), [`sql.str`](#sql.str), [`while`](#while)
+
 <a id="sql.statement"></a>
 ### `sql.statement(sql q)` (sql)
 
@@ -4993,6 +4979,13 @@ Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
 the str s with each \[a, b\] of pairs, in their order, a replaced by b
 
 Calls: [`for`](#for), [`split`](#split)
+
+<a id="sql.text_of"></a>
+### `sql.text_of(sql q)` (sql)
+
+the text of the statement q, each name in "…"
+
+Calls: [`if`](#if), [`sql.str`](#sql.str)
 
 <a id="url.cut"></a>
 ### `url.cut(s, t)` (url)
@@ -5021,6 +5014,13 @@ Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`not`](#not), [`or`
 x as a part's text: a str as it is, else its text (a number)
 
 Calls: [`if`](#if), [`url.str`](#url.str)
+
+<a id="url.text_of"></a>
+### `url.text_of(url u)` (url)
+
+the text of the url u, each part encoded for its place, inside-out
+
+Calls: [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
 
 <a id="url.trimmed"></a>
 ### `url.trimmed(s)` (url)
