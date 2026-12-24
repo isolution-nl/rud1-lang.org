@@ -654,14 +654,19 @@ a word of a declaration: my(.alias a= b), a is another name of b
 .SS \f[CB]and(a, b)\f[B] (control)
 True when both bools are, b evaluated only when a is True
 .SS \f[CB]apply(f, L)\f[B] (lists)
-f of each element of L, lazily, as [f(x) | x <\- L] (gp\(aqs apply;
-generation 68, ZN; queue 594)
+f of each element of L, lazily, as [f(x) | x <\- L]; of a record an
+element is its key and value together, .k and .v, and the result keeps
+the keys (gp\(aqs apply; generation 68, ZN; queue 594)
 .IP
 .EX
 ? my(L= [1, 2, 3]); apply((x) \-> x\(ha2, L)
 > [1,4,9]
 ? my(L= [1, 2, 3]); [x\(ha2 | x <\- L]
 > [1,4,9]
+? my(d= [b: 2, a: 1]); apply((e) \-> e.v + 1, d)
+> [b:3,a:2]
+? my(d= [b: 2, a: 1]); [e.v + 1 | e <\- d]
+> [3,2]
 .EE
 .PP
 Calls: \f[CR]__CORE__.walked\f[R]
@@ -1279,16 +1284,21 @@ Under dflt and lax a condition (of if, while, !, and, or, a guard) takes
 a value of any type by that type\(aqs view bool(x) (AQP: a view named by
 its target type): False for the type\(aqs zero or empty (0, \(dq\(dq,
 [], an empty record, set or bytes value), True for everything else
-(\(dq0\(dq, [0], [[]] are True); under strict a condition takes a bool
-only (decision 521).
+(\(dq0\(dq, [0], [[]] are True); a type of the program\(aqs by the
+caster its block gives, .bool.
+{ T= \&...
+} (ASH 96); under strict a condition takes a bool only (decision 521),
+and bool(x) is written.
 From outside, \-p.bool_mode=strict, it binds the code; in code
 use(\(dqbool_mode\(dq).strict() asks strict conditions to the end of the
 block, and use(\(dqbool_mode\(dq).lax() lax ones, written out where a
-company policy (an overlay\(aqs startup) moved the default to strict.
+company policy (a file of an overlay\(aqs __h/init_leave/ with
+use(\(dqbool_mode\(dq).strict();) moved the default to strict.
 The normalized code shows each condition under
 use(\(dqbool_mode\(dq).lax() as its comparison (n != 0, #L != 0), or as
-bool_mode.bool(x) where the type is not seen in the code; a text or
-bytes literal as written.
+bool_mode.bool(x) where the type is not seen in the code (bool(x) where
+the program has a .bool.
+block); a text or bytes literal as written.
 A literal condition is fixed when compiled, the compile error \(dqthis
 branch never runs\(dq (ALU), and so is a list written out (479).
 .IP
@@ -1598,17 +1608,21 @@ multiple of it (UF, VA)
 .PP
 Calls: \f[CR]__CORE__.stepped\f[R]
 .SS \f[CB]fold(f, \(ata[...1], L)\f[B] (lists)
-fold(f, L) of an empty list: undef
+f of the result so far and each element of L in turn, from the first
+element\(aqs value or from the start a; fold(f, L) of an empty list:
+undef; of a record an element is its key and value together, .k and .v
 .IP
 .EX
 ? my(L= [1, 2, 3, 4]); fold((a, b) \-> a + b, L)
 > 10
 ? my(L= [1, 2]); fold((a, b) \-> a \- b, 10, L)
 > 7
+? my(d= [b: 2, a: 1]); fold((s, e) \-> s + e.v, 0, d)
+> 3
 .EE
 .PP
-Calls: \f[CR]__CORE__.fold\f[R], \f[CR]__CORE__.never_ends\f[R],
-\f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.walked\f[R]
+Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
+\f[CR]__CORE__.walked\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]for(x <\- L, e)\f[B] (control)
 e for each element x of the list (or the items of the handle) L, in
 order
@@ -2404,6 +2418,8 @@ the values a \f[CR]fold\f[R] passes through, one per element of L
 .EX
 ? scan((a, b) \-> a + b, [1, 2, 3])
 > [1,3,6]
+? my(d= [b: 2, a: 1]); scan((s, e) \-> s + e.v, 0, d)
+> [b:2,a:3]
 .EE
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
@@ -2423,11 +2439,13 @@ queue 594)
 > [4,16]
 ? my(L= [1, 2, 3, 4]); [x\(ha2 | x <\- L, 0 == x % 2]
 > [4,16]
-? select((x) \-> 1 < x, [a: 1, b: 2])
+? my(d= [a: 1, b: 2]); select((e) \-> 1 < e.v, d)
+> [b:2]
+? my(d= [a: 1, b: 2]); [e | e <\- d, 1 < e.v]
 > [b:2]
 .EE
 .PP
-Calls: \f[CR]__CORE__.walked\f[R], \f[CR]bool\f[R]
+Calls: \f[CR]__CORE__.walked\f[R], \f[CR]use\f[R]
 .SS \f[CB]set(L)\f[B] (lists)
 L sorted by \f[CR]cmp\f[R], each element once, the widest kind of ===
 ones (A103); its elements comparable (AKP); a dictionary by key, then
@@ -2479,8 +2497,9 @@ L in order; without a comparison any values in one line: null, bool,
 numbers, str, bytes, lists, records, functions, handles, each kind by
 its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
-value, the keys kept; f compares its values; L._sort() on a my.mut name
-sorts L itself and gives it, a copy taken before keeps its order
+value, the keys kept; f gets its elements, .k and .v; L._sort() on a
+my.mut name sorts L itself and gives it, a copy taken before keeps its
+order
 .IP
 .EX
 ? sort([3, 1, 2])
@@ -2489,7 +2508,7 @@ sorts L itself and gives it, a copy taken before keeps its order
 > [True,2.5,3,\(dqa\(dq]
 ? sort([b: 1, a: 2])
 > [a:2,b:1]
-? sort([a: 2, b: 1], (x, y) \-> x <=> y)
+? my(d= [a: 2, b: 1]); sort(d, (x, y) \-> x.v <=> y.v)
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); L._sort(); L
 > [1,2,3]
@@ -2744,6 +2763,8 @@ the sum of the elements of L, or of f[0] of each; 0 for none
 > 6
 ? sum([1, 2, 3], (x) \-> x\(ha2)
 > 14
+? my(d= [b: 2, a: 1]); sum(d, (e) \-> e.v\(ha2)
+> 5
 ? sum([])
 > 0
 .EE
@@ -3107,14 +3128,6 @@ sign (Audit 05 M.15, batch 76), [x < 0], that bit (two\(aqs complement:
 2\(ha64 has its answer
 .PP
 Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.bool_mode(x)\f[B] (\f[B]CORE\f[B])
-x where a bool is expected, where lax conditions are in force (bool_mode
-dflt or lax): its type\(aqs view bool(x), False for the type\(aqs zero
-or empty (0, \(dq\(dq, [], an empty record, set or bytes value), True
-for everything else (\(dq0\(dq, [0], [[]] are True); oo and \-oo True; a
-value not defined stays as it is
-.PP
-Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.call(name, L)\f[B] (\f[B]CORE\f[B])
 a call as a message shows it: str.substr(\(dqabc\(dq, 5, 1)
 .SS \f[CB]__CORE__.child_after(h, id, k, o)\f[B] (\f[B]CORE\f[B])
@@ -3265,7 +3278,7 @@ each element
 Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]pack\f[R]
 .SS \f[CB]__CORE__.fold(f, v)\f[B] (\f[B]CORE\f[B])
-f over the elements of v, the startup module\(aqs own f known to be pure
+f over the values of v, the startup module\(aqs own f known to be pure
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_all(h)\f[B] (\f[B]CORE\f[B])
@@ -3464,12 +3477,16 @@ found closed at start ([] as a rule; each got /dev/null), its standard
 handles
 .PP
 Calls: \f[CR]__CORE__.std_handle\f[R]
+.SS \f[CB]__CORE__.map_values(f, L)\f[B] (\f[B]CORE\f[B])
+f of the value of each element of L, the keys kept: a function on T over
+a list of T (ASH 10, 16), the elements of a cast to a list type
 .SS \f[CB]__CORE__.mapped(L, f)\f[B] (\f[B]CORE\f[B])
 L, or f[0] of each element when f holds a function
 .PP
 Calls: \f[CR]__CORE__.mapped_by\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.mapped_by(L, f)\f[B] (\f[B]CORE\f[B])
-f of each element of L, the keys kept
+f of each element of L (of a record its key and value together, ASH
+102), the keys kept
 .SS \f[CB]__CORE__.mark_once(id, f)\f[B] (\f[B]CORE\f[B])
 mark_once(\(dqkey\(dq, v...)
 at the first call: v, made by f only then, on standard error and as a

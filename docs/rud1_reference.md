@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80n; released: 0.4.0)</small>
+<small>(v0.5.80o; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -673,13 +673,17 @@ True when both bools are, b evaluated only when a is True
 <a id="apply"></a>
 ### `apply(f, L)` (lists)
 
-f of each element of L, lazily, as \[f(x) \| x \<- L\] (gp's apply; generation 68, ZN; queue 594)
+f of each element of L, lazily, as \[f(x) \| x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
 
 ```
 ? my(L= [1, 2, 3]); apply((x) -> x^2, L)
 > [1,4,9]
 ? my(L= [1, 2, 3]); [x^2 | x <- L]
 > [1,4,9]
+? my(d= [b: 2, a: 1]); apply((e) -> e.v + 1, d)
+> [b:3,a:2]
+? my(d= [b: 2, a: 1]); [e.v + 1 | e <- d]
+> [3,2]
 ```
 
 Calls: [`__CORE__.walked`](#__CORE__.walked)
@@ -1074,7 +1078,7 @@ x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("F
 
 what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
 
-The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); under strict a condition takes a bool only (decision 521). From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (an overlay's startup) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool\_mode.bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool\_mode.bool(x) where the type is not seen in the code (bool(x) where the program has a .bool. block); a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479).
 
 ```
 ? use("bool_mode").lax(); my(f(L)= if(L, "y", "n")); f([0])
@@ -1403,16 +1407,18 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 <a id="fold"></a>
 ### `fold(f, @a[...1], L)` (lists)
 
-fold(f, L) of an empty list: undef
+f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(f, L) of an empty list: undef; of a record an element is its key and value together, .k and .v
 
 ```
 ? my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)
 > 10
 ? my(L= [1, 2]); fold((a, b) -> a - b, 10, L)
 > 7
+? my(d= [b: 2, a: 1]); fold((s, e) -> s + e.v, 0, d)
+> 3
 ```
 
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if)
 
 <a id="for"></a>
 ### `for(x <- L, e)` (control)
@@ -2418,6 +2424,8 @@ the values a [`fold`](#fold) passes through, one per element of L
 ```
 ? scan((a, b) -> a + b, [1, 2, 3])
 > [1,3,6]
+? my(d= [b: 2, a: 1]); scan((s, e) -> s + e.v, 0, d)
+> [b:2,a:3]
 ```
 
 Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
@@ -2436,11 +2444,13 @@ the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(g,
 > [4,16]
 ? my(L= [1, 2, 3, 4]); [x^2 | x <- L, 0 == x % 2]
 > [4,16]
-? select((x) -> 1 < x, [a: 1, b: 2])
+? my(d= [a: 1, b: 2]); select((e) -> 1 < e.v, d)
+> [b:2]
+? my(d= [a: 1, b: 2]); [e | e <- d, 1 < e.v]
 > [b:2]
 ```
 
-Calls: [`__CORE__.walked`](#__CORE__.walked), [`bool`](#bool)
+Calls: [`__CORE__.walked`](#__CORE__.walked), [`use`](#use)
 
 <a id="set"></a>
 ### `set(L)` (lists)
@@ -2511,7 +2521,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
 
 ```
 ? sort([3, 1, 2])
@@ -2520,7 +2530,7 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [True,2.5,3,"a"]
 ? sort([b: 1, a: 2])
 > [a:2,b:1]
-? sort([a: 2, b: 1], (x, y) -> x <=> y)
+? my(d= [a: 2, b: 1]); sort(d, (x, y) -> x.v <=> y.v)
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); L._sort(); L
 > [1,2,3]
@@ -2833,6 +2843,8 @@ the sum of the elements of L, or of f\[0\] of each; 0 for none
 > 6
 ? sum([1, 2, 3], (x) -> x^2)
 > 14
+? my(d= [b: 2, a: 1]); sum(d, (e) -> e.v^2)
+> 5
 ? sum([])
 > 0
 ```
@@ -3345,13 +3357,6 @@ where bit n of the whole number x lies above every bit that is not its sign (Aud
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`if`](#if)
 
-<a id="__CORE__.bool_mode"></a>
-### `__CORE__.bool_mode(x)` (__CORE__)
-
-x where a bool is expected, where lax conditions are in force (bool\_mode dflt or lax): its type's view bool(x), False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); oo and -oo True; a value not defined stays as it is
-
-Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
-
 <a id="__CORE__.call"></a>
 ### `__CORE__.call(name, L)` (__CORE__)
 
@@ -3484,7 +3489,7 @@ Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), 
 <a id="__CORE__.fold"></a>
 ### `__CORE__.fold(f, v)` (__CORE__)
 
-f over the elements of v, the startup module's own f known to be pure
+f over the values of v, the startup module's own f known to be pure
 
 Calls: [`for`](#for), [`if`](#if)
 
@@ -3699,6 +3704,11 @@ Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.w
 
 Calls: [`__CORE__.std_handle`](#__CORE__.std_handle)
 
+<a id="__CORE__.map_values"></a>
+### `__CORE__.map_values(f, L)` (__CORE__)
+
+f of the value of each element of L, the keys kept: a function on T over a list of T (ASH 10, 16), the elements of a cast to a list type
+
 <a id="__CORE__.mapped"></a>
 ### `__CORE__.mapped(L, f)` (__CORE__)
 
@@ -3709,7 +3719,7 @@ Calls: [`__CORE__.mapped_by`](#__CORE__.mapped_by), [`if`](#if)
 <a id="__CORE__.mapped_by"></a>
 ### `__CORE__.mapped_by(L, f)` (__CORE__)
 
-f of each element of L, the keys kept
+f of each element of L (of a record its key and value together, ASH 102), the keys kept
 
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)

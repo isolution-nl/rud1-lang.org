@@ -179,7 +179,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
 - `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure (AQJ)
   e.g. `[timer(0.01)._await(), timer(steps: 2)._await()]` is `[True,True]`
-- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L] (gp's apply; generation 68, ZN; queue 594)
+- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
 - `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
@@ -201,7 +201,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   (it is read while the run ends)
 - `floor(x)` (the core's `._floor(x)`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
   e.g. `floor(-1/2)` is `-1`
-- `fold(f, a, L)` (the core's `L._fold(f, a)`): fold(f, L) of an empty list: undef
+- `fold(f, a, L)` (the core's `L._fold(f, a)`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(f, L) of an empty list: undef; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)` is `10`
 - `max(x)` (the core's `._max(x)`): the greatest of the arguments, or of the elements of a single list, all of one kind
   e.g. `max(3, 7, 5)` is `7`
@@ -219,7 +219,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`

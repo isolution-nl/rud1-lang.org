@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80n; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1222,11 +1222,14 @@ level, the place, the text; its value the last argument</p>
 <p>True when both bools are, b evaluated only when a is True</p>
 <p><a id="apply"></a></p>
 <h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
-<p>f of each element of L, lazily, as [f(x) | x &lt;- L] (gp's apply;
-generation 68, ZN; queue 594)</p>
+<p>f of each element of L, lazily, as [f(x) | x &lt;- L]; of a record an
+element is its key and value together, .k and .v, and the result keeps
+the keys (gp's apply; generation 68, ZN; queue 594)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 | x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); apply((e) -&gt; e.v + 1, d)</code></td><td class="r"><code>[b:3,a:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); [e.v + 1 | e &lt;- d]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
@@ -1707,17 +1710,20 @@ default), strict (1), lax (2). Under dflt and lax a condition (of if,
 while, !, and, or, a guard) takes a value of any type by that type's
 view bool(x) (AQP: a view named by its target type): False for the
 type's zero or empty (0, "", [], an empty record, set or bytes value),
-True for everything else ("0", [0], [[]] are True); under strict a
-condition takes a bool only (decision 521). From outside,
--p.bool_mode=strict, it binds the code; in code
+True for everything else ("0", [0], [[]] are True); a type of the
+program's by the caster its block gives, .bool. { T= … } (ASH 96); under
+strict a condition takes a bool only (decision 521), and bool(x) is
+written. From outside, -p.bool_mode=strict, it binds the code; in code
 use("bool_mode").strict() asks strict conditions to the end of the
 block, and use("bool_mode").lax() lax ones, written out where a company
-policy (an overlay's startup) moved the default to strict. The
-normalized code shows each condition under use("bool_mode").lax() as its
-comparison (n != 0, #L != 0), or as bool_mode.bool(x) where the type is
-not seen in the code; a text or bytes literal as written. A literal
-condition is fixed when compiled, the compile error "this branch never
-runs" (ALU), and so is a list written out (479).</p>
+policy (a file of an overlay's __h/init_leave/ with
+use("bool_mode").strict();) moved the default to strict. The normalized
+code shows each condition under use("bool_mode").lax() as its comparison
+(n != 0, #L != 0), or as bool_mode.bool(x) where the type is not seen in
+the code (bool(x) where the program has a .bool. block); a text or bytes
+literal as written. A literal condition is fixed when compiled, the
+compile error "this branch never runs" (ALU), and so is a list written
+out (479).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bool_mode&quot;).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
@@ -2035,15 +2041,19 @@ multiple of it (UF, VA)</p>
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="fold"></a></p>
 <h3 id="foldf-a1-l-lists"><code>fold(f, @a[...1], L)</code> (lists)</h3>
-<p>fold(f, L) of an empty list: undef</p>
+<p>f of the result so far and each element of L in turn, from the first
+element's value or from the start a; fold(f, L) of an empty list: undef;
+of a record an element is its key and value together, .k and .v</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); fold((a, b) -&gt; a + b, L)</code></td><td class="r"><code>10</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)</code></td><td class="r"><code>7</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); fold((s, e) -&gt; s + e.v, 0, d)</code></td><td class="r"><code>3</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
+<p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
-href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
+href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="for"></a></p>
 <h3 id="forx---l-e-control"><code>for(x &lt;- L, e)</code>
 (control)</h3>
@@ -2987,6 +2997,7 @@ Perl's printf with \n: sayf("%d items", n)</p>
 one per element of L</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>scan((a, b) -&gt; a + b, [1, 2, 3])</code></td><td class="r"><code>[1,3,6]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); scan((s, e) -&gt; s + e.v, 0, d)</code></td><td class="r"><code>[b:2,a:3]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -3004,10 +3015,11 @@ ZN; queue 594)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[2,4]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); apply((x) -&gt; x^2, select((x) -&gt; 0 == x % 2, L))</code></td><td class="r"><code>[4,16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>select((x) -&gt; 1 &lt; x, [a: 1, b: 2])</code></td><td class="r"><code>[b:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); select((e) -&gt; 1 &lt; e.v, d)</code></td><td class="r"><code>[b:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); [e | e &lt;- d, 1 &lt; e.v]</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
-<a href="#bool"><code>bool</code></a></p>
+<a href="#use"><code>use</code></a></p>
 <p><a id="set"></a></p>
 <h3 id="setl-lists"><code>set(L)</code> (lists)</h3>
 <p>L sorted by <a href="#cmp"><code>cmp</code></a>, each element once,
@@ -3069,13 +3081,14 @@ group first</p>
 numbers, str, bytes, lists, records, functions, handles, each kind by
 its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
-value, the keys kept; f compares its values; L._sort() on a my.mut name
-sorts L itself and gives it, a copy taken before keeps its order</p>
+value, the keys kept; f gets its elements, .k and .v; L._sort() on a
+my.mut name sorts L itself and gives it, a copy taken before keeps its
+order</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [3, &quot;a&quot;, True, 2.5]); sort(L)</code></td><td class="r"><code>[True,2.5,3,&quot;a&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([a: 2, b: 1], (x, y) -&gt; x &lt;=&gt; y)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 2, b: 1]); sort(d, (x, y) -&gt; x.v &lt;=&gt; y.v)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); L._sort(); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
@@ -3364,6 +3377,7 @@ href="#if"><code>if</code></a>, <a href="#t"><code>t</code></a></p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([1, 2, 3])</code></td><td class="r"><code>6</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([1, 2, 3], (x) -&gt; x^2)</code></td><td class="r"><code>14</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); sum(d, (e) -&gt; e.v^2)</code></td><td class="r"><code>5</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sum([])</code></td><td class="r"><code>0</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
@@ -3796,17 +3810,6 @@ number past 2^64 has its answer</p>
 <p>Calls: <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#abs"><code>abs</code></a>, <a href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.bool_mode"></a></p>
-<h3 id="__core__bool_modex-core"><code>__CORE__.bool_mode(x)</code>
-(<strong>CORE</strong>)</h3>
-<p>x where a bool is expected, where lax conditions are in force
-(bool_mode dflt or lax): its type's view bool(x), False for the type's
-zero or empty (0, "", [], an empty record, set or bytes value), True for
-everything else ("0", [0], [[]] are True); oo and -oo True; a value not
-defined stays as it is</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l-core"><code>__CORE__.call(name, L)</code>
 (<strong>CORE</strong>)</h3>
@@ -4041,7 +4044,7 @@ href="#pack"><code>pack</code></a></p>
 <p><a id="__CORE__.fold"></a></p>
 <h3 id="__core__foldf-v-core"><code>__CORE__.fold(f, v)</code>
 (<strong>CORE</strong>)</h3>
-<p>f over the elements of v, the startup module's own f known to be
+<p>f over the values of v, the startup module's own f known to be
 pure</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
@@ -4351,6 +4354,12 @@ found closed at start ([] as a rule; each got /dev/null), its standard
 handles</p>
 <p>Calls: <a
 href="#__CORE__.std_handle"><code>__CORE__.std_handle</code></a></p>
+<p><a id="__CORE__.map_values"></a></p>
+<h3
+id="__core__map_valuesf-l-core"><code>__CORE__.map_values(f, L)</code>
+(<strong>CORE</strong>)</h3>
+<p>f of the value of each element of L, the keys kept: a function on T
+over a list of T (ASH 10, 16), the elements of a cast to a list type</p>
 <p><a id="__CORE__.mapped"></a></p>
 <h3 id="__core__mappedl-f-core"><code>__CORE__.mapped(L, f)</code>
 (<strong>CORE</strong>)</h3>
@@ -4361,7 +4370,8 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.mapped_by"></a></p>
 <h3 id="__core__mapped_byl-f-core"><code>__CORE__.mapped_by(L, f)</code>
 (<strong>CORE</strong>)</h3>
-<p>f of each element of L, the keys kept</p>
+<p>f of each element of L (of a record its key and value together, ASH
+102), the keys kept</p>
 <p><a id="__CORE__.mark_once"></a></p>
 <h3
 id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>

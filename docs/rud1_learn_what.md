@@ -1,6 +1,6 @@
 # Learn rud1, step 1: what rud1 is
 
-<small>(v0.5.80n; released: 0.4.0)</small>
+<small>(v0.5.80o; released: 0.4.0)</small>
 
 rud1 (say "Rudi") is a mostly functional programming language with a REPL after pari/gp's. It
 is built to be calm to work with: numbers are exact unless you ask otherwise, what can be found
