@@ -4,9 +4,9 @@
 .SH NAME
 rud1, trud1 \- run a program in rud1, or its REPL
 .SH SYNOPSIS
-\f[B]rud1\f[R] [\-w=0|\-w=1] [\-\-core] [\-p.fuel=N] [\-p.steps=N]
-[\-p.kept_bytes.max=N] [\-p.debug.fd=N] [\-p.warnings=N]
-[\-p.warnings.NAME=N] [\-p.warnings=strict] [\-n] [\-e SRC | \-E SRC |
+\f[B]rud1\f[R] [\-w=0|\-w=1] [\-\-core] [\-p.fuel=N] [\-p.step.max=N]
+[\-p.kept_byte.max=N] [\-p.debug.fd=N] [\-p.warning=N]
+[\-p.warning.NAME=N] [\-p.warning=strict] [\-n] [\-e SRC | \-E SRC |
 FILE] [ARG...]
 .PP
 \f[B]rud1\f[R] [\-q|\-q0] [\-p.repl.NAME=S...]
@@ -21,7 +21,7 @@ The executable runs the program in \f[I]FILE\f[R] (\f[CR]\-\f[R]
 standard input), or the one given by \f[CR]\-e\f[R] \f[I]SRC\f[R];
 without either it starts the REPL.
 The program\(aqs arguments, every word after the program, are
-\f[CR]._sys.args\f[R].
+\f[CR]._sys.arg\f[R].
 .PP
 A run is a dry run unless \f[CR]\-w=1\f[R] is given: what changes the
 outside (writing or removing files, starting a child\-process) is held
@@ -116,7 +116,7 @@ reserved (a compiler\(aqs output file)
 the evaluation\(aqs depth limit (default 100000, what the evaluator\(aqs
 stack holds); past it the run ends with <overflow>
 .TP
-\f[B]\-p.steps=N, \-\-policy.steps=N\f[R]
+\f[B]\-p.step.max=N, \-\-policy.step.max=N\f[R]
 the rounds of loops and the calls a run may take (default oo: no limit)
 .TP
 \f[B]\-p.dry_run.held=strict, \-\-policy.dry_run.held=strict\f[R]
@@ -127,11 +127,11 @@ compile error where the compiler sees it, else a run error; not with
 \f[B]\-p.debug.fd=N, \-\-policy.debug.fd=N\f[R]
 where the DEBUG lines go, 1 or 2 (default 2)
 .TP
-\f[B]\-p.marks.fd=N, \-\-policy.marks.fd=N\f[R]
+\f[B]\-p.mark.fd=N, \-\-policy.mark.fd=N\f[R]
 write the marks of mark(v) to the open file descriptor N, a line each:
 node, process id, value; not set: no marks
 .TP
-\f[B]\-p.kept_bytes.max=N, \-\-policy.kept_bytes.max=N\f[R]
+\f[B]\-p.kept_byte.max=N, \-\-policy.kept_byte.max=N\f[R]
 unpack(t) on a pipe keeps at most N bytes from the mark (an error past
 it)
 .TP
@@ -166,7 +166,7 @@ at start)
 a dry run\(aqs polls of a signal no running child sends: after this long
 of False ones in all (2), the next gives True, reported (dry_run.held)
 .TP
-\f[B]\-p.reports.left=S, \-\-policy.reports.left=S\f[R]
+\f[B]\-p.report.left=S, \-\-policy.report.left=S\f[R]
 reports left in a queue at the program\(aqs end (decision 728): a
 warning (dflt, lax), strict also a failing status
 .TP
@@ -178,19 +178,19 @@ $RUD1_PATH, after the library\(aqs __m/)
 the bare modules (bare_000 to bare_005) skipped for the program\(aqs
 source, a module keeping its own: their bare names undeclared (A105)
 .TP
-\f[B]\-p.messages.funny=N, \-\-policy.messages.funny=N\f[R]
+\f[B]\-p.message.funny=N, \-\-policy.message.funny=N\f[R]
 the funny messages of level N and below (0 none, 1 the default, 2 all)
 .TP
-\f[B]\-p.warnings=N, \-\-policy.warnings=N\f[R]
+\f[B]\-p.warning=N, \-\-policy.warning=N\f[R]
 the warnings of level N and below (0 none, 1 the default)
 .TP
-\f[B]\-p.warnings.NAME=N, \-\-policy.warnings.NAME=N\f[R]
+\f[B]\-p.warning.NAME=N, \-\-policy.warning.NAME=N\f[R]
 the warning NAME (a dotted name or its W0 id) at level N (not 0)
 .TP
-\f[B]\-p.warnings=strict, \-\-policy.warnings=strict\f[R]
+\f[B]\-p.warning=strict, \-\-policy.warning=strict\f[R]
 every warning a compile error: the program does not run
 .TP
-\f[B]\-p.warnings.NAME=strict, \-\-policy.warnings.NAME=strict\f[R]
+\f[B]\-p.warning.NAME=strict, \-\-policy.warning.NAME=strict\f[R]
 the warning NAME a compile error (=dflt: a warning again)
 .TP
 \f[B]\-p.task.yield_every=N\f[R]
@@ -198,14 +198,14 @@ a task\(aqs steps between turns (ARU; 250): a turn at a round once N
 passed, 1 every round; the code\(aqs t._yield_every(n) for one task
 .TP
 \f[B]\-p.task.NAME=N, \-p.task.NAME.pure=N, \-p.task.NAME.impure=N\f[R]
-a task\(aqs default (A121): timeout (4), heartbeat (0), misses (0 in
-pure code, else 2), retries (0: none), retries.max (3), reports (64: the
-size of a starter\(aqs queue of reports); N a number as code writes one
-(2, 0.05, 5e\-2), or oo
+a task\(aqs default (A121): timeout (4), heartbeat (0), miss (0 in pure
+code, else 2), retry (0: none), retry.max (3), report (64: the size of a
+starter\(aqs queue of reports); N a number as code writes one (2, 0.05,
+5e\-2), or oo
 .RS
 a setting from outside only tightens: a timeout and a heartbeat only
-shorten, misses, retries, retries.max and reports only go down (more is
-written in the code, ._defaults.task.timeout= \&...); task.NAME after
+shorten, miss, retry, retry.max and report only go down (more
+is written in the code, ._default.task.timeout= \&...); task.NAME after
 both its split values is an error (it would have no effect)
 .RE
 .TP
@@ -233,13 +233,13 @@ a strictness from outside moves only toward strict (lax, dflt, strict)
 .TP
 \f[B]\-p.{NAME=N:...}, \-\-policy.{NAME=N:...}\f[R]
 several policies in one argument, no blanks; a group also after a dot of
-a name: \-p.messages.{funny=1}
+a name: \-p.message.{funny=1}
 .TP
 \f[B]FILE\f[R]
 the program; \(aq\-\(aq standard input
 .TP
 \f[B]ARG...\f[R]
-the program\(aqs arguments, ._sys.args: every word after the program, as
+the program\(aqs arguments, ._sys.arg: every word after the program, as
 it is (one that starts with \- too)
 .PP
 Tools (AKX), the stages one at a time; \-\-lex and \-\-parse first on

@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -734,7 +734,7 @@ it:
 among them the policy that moves the warning out of sight.
 
 A policy is set on the command line as `-p.NAME=N` (`--policy.NAME=N`): the level of a
-warning, the warnings shown (`-p.warnings=0` shows none), a trace of each `uint` that went
+warning, the warnings shown (`-p.warning=0` shows none), a trace of each `uint` that went
 below 0, the most bytes `unpack(t)` keeps of a pipe.
 
 ## Deterministic

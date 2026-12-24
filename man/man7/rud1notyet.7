@@ -650,7 +650,7 @@ Built: \f[CR]stdin._line()\f[R] on standard input, \f[CR]say\f[R] and
 \f[CR]exit(n, msg)\f[R] (the message goes to standard error);
 \f[CR]unpack(t)\f[R] on standard input (spec \(sc5d);
 \f[CR]._mark(v)\f[R], a line (node, process id, value) on the file
-descriptor that \f[CR]rud1 \-p.marks.fd=N\f[R] names, none without it.
+descriptor that \f[CR]rud1 \-p.mark.fd=N\f[R] names, none without it.
 \f[CR]printf \(aqAB\(aq | rud1 \-e \(aqunpack(t{C x*})\(aq\f[R] gives
 \f[CR][65,b\(dqB\(dq]\f[R].
 .PP
@@ -973,12 +973,12 @@ no form to try beyond \f[CR]use\f[R].
 The spec lets a policy (of a company, of a project) turn a warning into
 an error or into silence.
 Built: the switches of \f[CR]rud1\f[R] (\f[CR]rud1 \-h\f[R] lists them):
-\f[CR]\-p.warnings=N\f[R] and \f[CR]\-p.warnings.NAME=N\f[R] (a warning
-silenced or kept), \f[CR]\-p.warnings=strict\f[R] and
-\f[CR]\-p.warnings.NAME=strict\f[R] (a warning made a compile error),
+\f[CR]\-p.warning=N\f[R] and \f[CR]\-p.warning.NAME=N\f[R] (a warning
+silenced or kept), \f[CR]\-p.warning=strict\f[R] and
+\f[CR]\-p.warning.NAME=strict\f[R] (a warning made a compile error),
 \f[CR]\-p.underflow.trace=1\f[R], \f[CR]\-p.debug.fd=N\f[R],
-\f[CR]\-p.marks.fd=N\f[R], \f[CR]\-p.kept_bytes.max=N\f[R],
-\f[CR]\-p.messages.funny=N\f[R], and several in one argument,
+\f[CR]\-p.mark.fd=N\f[R], \f[CR]\-p.kept_byte.max=N\f[R],
+\f[CR]\-p.message.funny=N\f[R], and several in one argument,
 \f[CR]\-p.{NAME=N:\&...}\f[R].
 Not built: the configuration file (its format is open), strict mode
 (open), and a form in a program that sets a policy.
@@ -1245,10 +1245,10 @@ what was written before is lost with it.
 \f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000) \(rs\(rs out of fuel\f[R]
 .IP \(bu 2
 \f[CR]\-p.fuel=N\f[R] sets the depth, only lower (a setting from outside
-only tightens, 2026\-12\-09), \f[CR]\-p.steps=N\f[R] the steps; a deeper
-limit is written in the code, \f[CR]._defaults.fuel= N\f[R], a line of
-the program\(aqs top level (ALU, 2026\-12\-09), a value above 100000 the
-run\(aqs own risk.
+only tightens, 2026\-12\-09), \f[CR]\-p.step.max=N\f[R] the steps; a
+deeper limit is written in the code, \f[CR]._default.fuel= N\f[R], a
+line of the program\(aqs top level (ALU, 2026\-12\-09), a value above
+100000 the run\(aqs own risk.
 The same program with \f[CR]\-p.fuel=1000000\f[R]:
 .br
 \f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000)\f[R]
@@ -1316,7 +1316,7 @@ forces one where it is made (decisions 625 and 711).
 The REPL\(aqs prompt is not read while tasks run (CZ).
 The outside\(aqs part of a start\(aqs defaults (A123, decision 713) is
 not built: no configuration locks, blocks or limits a line of
-\f[CR]._defaults\f[R]; the settings \f[CR]task.NAME\f[R] tune from
+\f[CR]._default\f[R]; the settings \f[CR]task.NAME\f[R] tune from
 outside.
 .br
 \f[CR][rud1] my(h= open(\(dqdata.txt\(dq)); my(t= task((c) \-> h._line())._run()); \(rs\(rs 1:47 violation \(aqhandle.not_owner\(aq (nothing after it ran, nothing written)\f[R]

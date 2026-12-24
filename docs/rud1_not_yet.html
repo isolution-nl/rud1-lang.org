@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -599,7 +599,7 @@ digits(91)</code></td><td class="r"><code>[1,0,1,1,0,1,1]</code></td></tr>
 <h2 id="input-and-output-spec-5a-5c">Input and output (spec §5a, §5c)</h2>
 <p>Built: <code>stdin._line()</code> on standard input, <code>say</code> and <code>print</code> on standard output, <code>exit(n)</code> and
 <code>exit(n, msg)</code> (the message goes to standard error); <code>unpack(t)</code> on standard input (spec §5d);
-<code>._mark(v)</code>, a line (node, process id, value) on the file descriptor that <code>rud1 -p.marks.fd=N</code>
+<code>._mark(v)</code>, a line (node, process id, value) on the file descriptor that <code>rud1 -p.mark.fd=N</code>
 names, none without it. <code class="long">printf 'AB' | rud1 -e 'unpack(t{C x*})'</code> gives <code>[65,b"B"]</code>.</p>
 <div class="tw"><table>
 <colgroup><col style="width:19.3%"><col style="width:4.1%"><col style="width:63.0%"><col style="width:13.6%"></colgroup>
@@ -811,10 +811,10 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 beyond <code>use</code>.</p>
 <h2 id="policies-and-configuration-spec-8-9a">Policies and configuration (spec §8, §9a)</h2>
 <p>The spec lets a policy (of a company, of a project) turn a warning into an error or into
-silence. Built: the switches of <code>rud1</code> (<code>rud1 -h</code> lists them): <code>-p.warnings=N</code> and
-<code>-p.warnings.NAME=N</code> (a warning silenced or kept), <code>-p.warnings=strict</code> and <code>-p.warnings.NAME=strict</code> (a warning
-made a compile error), <code>-p.underflow.trace=1</code>, <code>-p.debug.fd=N</code>, <code>-p.marks.fd=N</code>,
-<code>-p.kept_bytes.max=N</code>, <code>-p.messages.funny=N</code>, and several in one argument,
+silence. Built: the switches of <code>rud1</code> (<code>rud1 -h</code> lists them): <code>-p.warning=N</code> and
+<code>-p.warning.NAME=N</code> (a warning silenced or kept), <code>-p.warning=strict</code> and <code>-p.warning.NAME=strict</code> (a warning
+made a compile error), <code>-p.underflow.trace=1</code>, <code>-p.debug.fd=N</code>, <code>-p.mark.fd=N</code>,
+<code>-p.kept_byte.max=N</code>, <code>-p.message.funny=N</code>, and several in one argument,
 <code>-p.{NAME=N:…}</code>. Not built: the configuration file (its format is open), strict mode (open), and a
 form in a program that sets a policy. The one policy that a program can ask for today stands in the
 header of a template:</p>
@@ -984,8 +984,8 @@ where the items count them.<br />
 calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
 the budget up, and what was written before is lost with it.<br />
 <code class="long">[rud1] say("start"); my(f(n)= if(!n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel</code></li>
-<li><code>-p.fuel=N</code> sets the depth, only lower (a setting from outside only tightens, 2026-12-09), <code>-p.steps=N</code> the steps;
-a deeper limit is written in the code, <code>._defaults.fuel= N</code>, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with <code>-p.fuel=1000000</code>:<br />
+<li><code>-p.fuel=N</code> sets the depth, only lower (a setting from outside only tightens, 2026-12-09), <code>-p.step.max=N</code> the steps;
+a deeper limit is written in the code, <code>._default.fuel= N</code>, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with <code>-p.fuel=1000000</code>:<br />
 <code class="long">[rud1] say("start"); my(f(n)= if(!n, 0, 1 + ._self(n - 1))); f(20000)</code><br />
 <code class="long">\\ rud1: -p.fuel=1000000: a setting from outside only tightens: in force is fuel=100000 …</code></li>
 <li>Indexing a list is linear in the index. A list made by a range or a comprehension keeps
@@ -1017,7 +1017,7 @@ name or as a core term (rows above).</li>
 compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
 <code>fd:</code> is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
 it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
-start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>._defaults</code>;
+start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of <code>._default</code>;
 the settings <code>task.NAME</code> tune from outside.<br />
 <code class="long">[rud1] my(h= open("data.txt")); my(t= task((c) -&gt; h._line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)</code></li>
 </ul>

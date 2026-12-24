@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -386,7 +386,7 @@ list may be endless (`oo` as a bound).
 ```
 
 gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; `my(L= [._mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.marks.fd=2`
+then kept; `my(L= [._mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.mark.fd=2`
 writes one mark line.
 
 ## 16. An operator is a function with a name

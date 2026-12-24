@@ -54,7 +54,16 @@ hi
 The names a program has without declaring them, from the modules `bare_000` to `bare_005` that
 every run loads; each row is a form and the core's form it is another way of writing.
 
-### bare_000: the program's end, embed, the types (A98.1; queue 175, 177)
+### the types: reserved words, the core's, always there
+
+- `str(x)`: the text of a value (the cast); str() the type; the same for bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
+  e.g. `str(3/4) ~ "!"` is `"0.75!"`
+- `str.to_uppercase(s)`: a str function by its type's name space; Unicode's full case mapping
+  e.g. `str.to_uppercase("straße")` is `"STRASSE"`
+- `s128()`: a native type (s8 to s128, u8 to u128), as a value
+  e.g. `s128()` is `s128()`
+
+### bare_000: the program's end, embed, decimal, contfrac (A98.1; queue 175)
 
 - `exit(n)` (the core's `._exit(n)`): ends the program with the status n (after its defers)
   (the run ends: see Exit statuses below)
@@ -62,12 +71,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   (it reads a file beside the program)
 - `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
   (it reads a folder beside the program)
-- `str(x)` (the core's `._types.str(x)`): the text of a value (the cast); str() the type
-  e.g. `str(3/4) ~ "!"` is `"0.75!"`
-- `str.to_uppercase(s)` (the core's `._types.str.to_uppercase(s)`): a str function by its type's name space; Unicode's full case mapping
-  e.g. `str.to_uppercase("straße")` is `"STRASSE"`
-- `s128()` (the core's `._types.s128()`): a native type (s8 to s128, u8 to u128), as a value
-  e.g. `s128()` is `s128()`
 - `decimal(x, d)` (the core's `._decimal(x, d)`): the exact decimal text of x / 10^d, d places at least
   e.g. `decimal(1200, 2)` is `"12.00"`
 - `contfrac(x)` (the core's `._contfrac(x)`): the regular continued fraction of x
@@ -282,21 +285,23 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `process.start_time()` (the core's `._process.start_time()`): when the run started
   e.g. `is_defined(process.start_time())` is `True`
 
-### bare_004: reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
+### bare_004: reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
-- `opts(a, s, o)` (the core's `._opts(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opts.usage), and the program ends with status 2 (queue 155)
-  e.g. `opts(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
-- `opts.usage(s, o)` (the core's `._opts.usage(s, o)`): the usage line of an opts spec
-  e.g. `opts.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
+- `opt(a, s, o)` (the core's `._opt(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
+- `opt.usage(s, o)` (the core's `._opt.usage(s, o)`): the usage line of a spec of opt
+  e.g. `opt.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
+- `split(s, x)` (the core's `._split(s, x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
+  e.g. `split("a,b", ",")` is `["a","b"]`
 
 ### bare_005: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
 - `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
-- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and captures (the groups' texts); a repeated group keeps its last round; [] when there is none
-  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.captures]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
+- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
+  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
   e.g. `[m.text | m <- matchall(re"a+", "caaba")]` is `["aa","a"]`
 - `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
@@ -323,7 +328,7 @@ TWO
 Split a string, by a separator or into words:
 
 ```sh
-$ rud1 -e 'say(str.to_substrings("a,b,,c", ",")); say(str.splitw("  two  words "));'
+$ rud1 -e 'say(split("a,b,,c", ",")); say(str.splitw("  two  words "));'
 ["a","b","","c"]
 ["two","words"]
 ```
@@ -389,15 +394,15 @@ make ended with 2
 ```
 
 Exit statuses: `exit(n)` ends the program with status n; an error that nothing guards is
-status 1, a wrong argument to `opts` status 2; `guard(x, (e) -> …)` catches an error, `e.text` its
+status 1, a wrong argument to `opt` status 2; `guard(x, (e) -> …)` catches an error, `e.text` its
 message:
 
 ```sh
 $ rud1 -e 'exit(3);'; echo "status $?"
 status 3
-$ rud1 -e 'my(n= uint(._sys.args[0])); say(100 / n);' 0; echo "status $?"
-we exited <error("100 / 0: division by zero")> at 1:33
-  in say at 1:29
+$ rud1 -e 'my(n= uint(._sys.arg[0])); say(100 / n);' 0; echo "status $?"
+we exited <error("100 / 0: division by zero")> at 1:32
+  in say at 1:28
 status 1
 $ rud1 -e 'say(guard(uint("x"), (!e) -> "not a number"));'
 not a number
@@ -446,7 +451,7 @@ $ rud1 -e 'say([ unicode(_1) | "ﬁ"._codepoint() ]); say(unicode("GRINNING FACE
 ```
 
 Random values come from a handle,
- `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.steps`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
+ `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.step.max`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
 
 ```sh
 $ rud1 -e 'my(dice= random.stream(seed: 42, range: [1 .. 6])); say(dice._shift(10));'

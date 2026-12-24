@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -208,7 +208,7 @@ the dog sat on the log</code></pre>
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s &#39; &#39; &#39;\n&#39; | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opts(._sys.args, [n: [short: &quot;n&quot;, type: uint(), default: 3]]));
+my(o= opt(._sys.arg, [n: [short: &quot;n&quot;, type: uint(), default: 3]]));
 my.mut(seen= [:0]);
 for(line &lt;- stdin, for(word &lt;- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
 my(counted= [[word: e.k, count: e.v] | e &lt;- seen]);
@@ -233,7 +233,7 @@ for(x &lt;- sort(counted, by_count)[&lt;shown], ._sayf(&quot;%3d %s&quot;, x.cou
 </table></div>
 <p>Line by line:</p>
 <ul>
-<li><code>opts</code> reads the options: <code>-n 5</code> gives
+<li><code>opt</code> reads the options: <code>-n 5</code> gives
 <code>o.n</code> the value 5; without it, 3.</li>
 <li><code>seen</code> is a dictionary from a word to its count;
 <code>[:0]</code> makes it read 0 for a word not seen yet, so counting
@@ -268,7 +268,7 @@ fewer moves.</p>
 <pre><code>#!/usr/bin/env rud1
 \\ topn (filter)
 
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 
 for
 ( line &lt;- stdin
@@ -314,7 +314,7 @@ reads as easily.</p>
 the same job and fits on a postcard:</p>
 <p><code>topn_short.rud</code>:</p>
 <pre><code>#!/usr/bin/env rud1
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 [[seen[w]+= 1 |w &lt;- _1._to_lowercase.splitw()] | stdin];
 my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
 , shown= min(o.n, #seen)

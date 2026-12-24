@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -201,33 +201,24 @@ every other document is written with them; a program skips one with
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-the-programs-end-embed-the-types-a981-queue-175-177"><code>bare_000</code>:
-the program's end, embed, the types (A98.1; queue 175, 177)</h2>
+id="bare_000-the-programs-end-embed-decimal-contfrac-a981-queue-175"><code>bare_000</code>:
+the program's end, embed, decimal, contfrac (A98.1; queue 175)</h2>
 <p>The core has <code>._exit(n)</code>, also written
 <code>__CORE__.exit(n)</code>; this module gives its short spelling,
 <code>exit(n)</code>. <code>my(…)</code>, with its chain
 (<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
 <code>use(…)</code> and <code>no(…)</code> are the core's own names
 (T04, batch 111): reserved, one fixed meaning, there whether this module
-is loaded or not.</p>
-<p>The core keeps no bare name (the author, 2026-12-02: "Even use can be
-created (early) in bare_000, etc. Yes, get rid of anything feasible."):
-this module gives early <code>embed(…)</code> (with
-<code>embed.dir(…)</code>), the core's <code>._embed(…)</code>; and the
-types with their name spaces (the author, 2026-12-02: "All types can
-probably live under ._types. Then all base-type-bare-names probably also
-get set up in bare_000."): <code>str(x)</code> is
-<code>._types.str(x)</code>, <code>str()</code> the type,
-<code>str.to_uppercase(s)</code> is
-<code>._types.str.to_uppercase(s)</code>, the same for
-<code>bool</code>, <code>bytes</code>, <code>sint</code>,
-<code>uint</code>, <code>srat</code>, <code>urat</code>,
-<code>list</code>, <code>f64</code>, the short names <code>int</code>,
-<code>nat</code>, <code>rat</code>, and the native types <code>s8</code>
-to <code>s128</code>, <code>u8</code> to <code>u128</code> (queue 177;
-<code>u24</code>, <code>s24</code> ASH 85); <code>decimal(x, d)</code>
-and <code>contfrac(x)</code>, no types, are <code>._decimal(x, d)</code>
-and <code>._contfrac(x)</code>.</p>
+is loaded or not. So are the types, <code>str</code>, <code>uint</code>,
+<code>list</code>, the short <code>int</code>, <code>nat</code>,
+<code>rat</code>, the native <code>s8</code> to <code>s128</code> and
+<code>u1</code> to <code>u128</code> (batch 117).</p>
+<p>The core keeps few other bare names (the author, 2026-12-02: "Even
+use can be created (early) in bare_000, etc. Yes, get rid of anything
+feasible."): this module gives early <code>embed(…)</code> (with
+<code>embed.dir(…)</code>), the core's <code>._embed(…)</code>;
+<code>decimal(x, d)</code> and <code>contfrac(x)</code>, no types, are
+<code>._decimal(x, d)</code> and <code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -243,11 +234,10 @@ wants. rud1's own startup and modules are not bound by a program's
 rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
-<p>Skipped, <code>exit(1)</code> gives "undeclared 'exit'",
-<code>str(1)</code> "undeclared 'str'"; <code>._exit(1)</code> and
-<code>._types.str(1)</code> name them for sure.</p>
+<p>Skipped, <code>exit(1)</code> gives "undeclared 'exit'";
+<code>._exit(1)</code> names it for sure.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:18.9%"><col style="width:81.1%"></colgroup>
+<colgroup><col style="width:35.1%"><col style="width:64.9%"></colgroup>
 
 <thead>
 <tr>
@@ -267,23 +257,6 @@ to a site's style check outside the compiler,
 <tr>
 <td><code>embed.dir("data")</code></td>
 <td><code>._embed.dir("data")</code></td>
-</tr>
-<tr>
-<td><code>str(x)</code></td>
-<td><code>._types.str(x)</code> (the view of x as a str (AQP), uint(s)
-the other way; str() the type, as bool, bytes, sint, uint, srat, urat,
-list, f64, int, nat, rat)</td>
-</tr>
-<tr>
-<td><code>str.to_uppercase(s)</code></td>
-<td><code>._types.str.to_uppercase(s)</code> (a type's name space, as
-str.splitw(s), uint.sum(L))</td>
-</tr>
-<tr>
-<td><code>s128()</code></td>
-<td><code>._types.s128()</code> (the native types s8, s16, s24, s32,
-s64, s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85;
-u1 AQQ: u1(b) a bool's one cast to a number))</td>
 </tr>
 <tr>
 <td><code>decimal(x, d)</code></td>
@@ -835,13 +808,13 @@ env, fs, process (queue 175, the author, 2026-12-02), the core's)</td>
 </tbody>
 </table></div>
 <h2
-id="bare_004-reverse-and-opts-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
-reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO:
-OK")</h2>
-<p>The startup module has <code>reverse(L)</code> and
-<code>opts(args, spec)</code>; this module gives their bare spellings,
-each another way of writing its core name, as <code>bare_003</code>
-does. Beside them the startup module has
+id="bare_004-reverse-opt-and-split-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
+reverse, opt and split, for filters (queue 155; the author, 2026-12-01:
+"AFO: OK")</h2>
+<p>The startup module has <code>reverse(L)</code>,
+<code>opt(args, spec)</code> and <code>str.split(s, x)</code>; this
+module gives their bare spellings, each another way of writing its core
+name, as <code>bare_003</code> does. Beside them the startup module has
 <code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
 <code>str.splitw(s)</code> and <code>str.chomp(s)</code>, in the name
 space <code>str</code>, which no bare module gives.</p>
@@ -849,7 +822,7 @@ space <code>str</code>, which no bare module gives.</p>
 its end, walked by <code>for(line &lt;- stdin, …)</code> and
 <code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
 off.
-<code class="long">opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
+<code class="long">opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
 gives the options by name and the operands as <code>args:</code>; a
 wrong argument writes the usage line on standard error and ends the
 program with status 2.</p>
@@ -857,7 +830,7 @@ program with status 2.</p>
 <code>._reverse(L)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:36.2%"><col style="width:63.8%"></colgroup>
+<colgroup><col style="width:22.6%"><col style="width:77.4%"></colgroup>
 
 <thead>
 <tr>
@@ -871,12 +844,18 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <td><code>._reverse(L)</code></td>
 </tr>
 <tr>
-<td><code>opts(a, s, o)</code></td>
-<td><code>._opts(a, s, o)</code></td>
+<td><code>opt(a, s, o)</code></td>
+<td><code>._opt(a, s, o)</code></td>
 </tr>
 <tr>
-<td><code>opts.usage(s, o)</code></td>
-<td><code>._opts.usage(s, o)</code> (opts' name space (queue 175))</td>
+<td><code>opt.usage(s, o)</code></td>
+<td><code>._opt.usage(s, o)</code> (opt's name space (queue 175))</td>
+</tr>
+<tr>
+<td><code>split(s, x)</code></td>
+<td><code>._split(s, x)</code> (str.split(s, x), s._split(x): x a
+separator, a regex, a length (with rest: True or False); split(s) the
+characters)</td>
 </tr>
 </tbody>
 </table></div>

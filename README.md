@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -42,7 +42,7 @@ A small Unix filter, `topn.rud`: the words that come most often.
 #!/usr/bin/env rud1
 \\ topn (filter)
 
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 
 for
 ( line <- stdin

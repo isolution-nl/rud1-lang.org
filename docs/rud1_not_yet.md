@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -140,7 +140,7 @@ digits(91)  \\> [1,0,1,1,0,1,1]
 
 Built: `stdin._line()` on standard input, `say` and `print` on standard output, `exit(n)` and
 `exit(n, msg)` (the message goes to standard error); `unpack(t)` on standard input (spec §5d);
-`._mark(v)`, a line (node, process id, value) on the file descriptor that `rud1 -p.marks.fd=N`
+`._mark(v)`, a line (node, process id, value) on the file descriptor that `rud1 -p.mark.fd=N`
 names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B"]`.
 
 | Form | Status | Today | Meanwhile |
@@ -221,10 +221,10 @@ beyond `use`.
 ## Policies and configuration (spec §8, §9a)
 
 The spec lets a policy (of a company, of a project) turn a warning into an error or into
-silence. Built: the switches of `rud1` (`rud1 -h` lists them): `-p.warnings=N` and
-`-p.warnings.NAME=N` (a warning silenced or kept), `-p.warnings=strict` and `-p.warnings.NAME=strict` (a warning
-made a compile error), `-p.underflow.trace=1`, `-p.debug.fd=N`, `-p.marks.fd=N`,
-`-p.kept_bytes.max=N`, `-p.messages.funny=N`, and several in one argument,
+silence. Built: the switches of `rud1` (`rud1 -h` lists them): `-p.warning=N` and
+`-p.warning.NAME=N` (a warning silenced or kept), `-p.warning=strict` and `-p.warning.NAME=strict` (a warning
+made a compile error), `-p.underflow.trace=1`, `-p.debug.fd=N`, `-p.mark.fd=N`,
+`-p.kept_byte.max=N`, `-p.message.funny=N`, and several in one argument,
 `-p.{NAME=N:…}`. Not built: the configuration file (its format is open), strict mode (open), and a
 form in a program that sets a policy. The one policy that a program can ask for today stands in the
 header of a template:
@@ -330,8 +330,8 @@ each with what it prints now:
   calls take no depth; a recursion that is not a tail call does, and about 15000 levels of it use
   the budget up, and what was written before is lost with it.\
   `[rud1] say("start"); my(f(n)= if(!n, 0, 1 + ._self(n - 1))); f(20000) \\ out of fuel`
-- `-p.fuel=N` sets the depth, only lower (a setting from outside only tightens, 2026-12-09), `-p.steps=N` the steps;
-  a deeper limit is written in the code, `._defaults.fuel= N`, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with `-p.fuel=1000000`:\
+- `-p.fuel=N` sets the depth, only lower (a setting from outside only tightens, 2026-12-09), `-p.step.max=N` the steps;
+  a deeper limit is written in the code, `._default.fuel= N`, a line of the program's top level (ALU, 2026-12-09), a value above 100000 the run's own risk. The same program with `-p.fuel=1000000`:\
   `[rud1] say("start"); my(f(n)= if(!n, 0, 1 + ._self(n - 1))); f(20000)`\
   `\\ rud1: -p.fuel=1000000: a setting from outside only tightens: in force is fuel=100000 …`
 - Indexing a list is linear in the index. A list made by a range or a comprehension keeps
@@ -363,6 +363,6 @@ each with what it prints now:
   compiler does not see that yet: a starter's handle named in a task's function compiles and halts when it runs.
   `fd:` is the low-level way; friendlier forms are not built. A list or a record is forced whole only by using
   it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
-  start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `._defaults`;
+  start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `._default`;
   the settings `task.NAME` tune from outside.\
   `[rud1] my(h= open("data.txt")); my(t= task((c) -> h._line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`

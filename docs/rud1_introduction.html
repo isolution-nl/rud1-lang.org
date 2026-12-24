@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -728,7 +728,7 @@ it:</p>
 <p><code>rud1 --explain W0cd2c8</code> says what <code>deprecated</code> means, with an example and the ways out,
 among them the policy that moves the warning out of sight.</p>
 <p>A policy is set on the command line as <code>-p.NAME=N</code> (<code>--policy.NAME=N</code>): the level of a
-warning, the warnings shown (<code>-p.warnings=0</code> shows none), a trace of each <code>uint</code> that went
+warning, the warnings shown (<code>-p.warning=0</code> shows none), a trace of each <code>uint</code> that went
 below 0, the most bytes <code>unpack(t)</code> keeps of a pipe.</p>
 <h2 id="deterministic">Deterministic</h2>
 <p>The prototype's evaluator is a function in Lean: the same program on the same input gives the

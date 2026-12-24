@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -24,7 +24,7 @@ The script:
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s ' ' '\n' | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opts(._sys.args, [n: [short: "n", type: uint(), default: 3]]));
+my(o= opt(._sys.arg, [n: [short: "n", type: uint(), default: 3]]));
 my.mut(seen= [:0]);
 for(line <- stdin, for(word <- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
 my(counted= [[word: e.k, count: e.v] | e <- seen]);
@@ -64,7 +64,7 @@ Output:
 
 Line by line:
 
-- `opts` reads the options: `-n 5` gives `o.n` the value 5; without it, 3.
+- `opt` reads the options: `-n 5` gives `o.n` the value 5; without it, 3.
 - `seen` is a dictionary from a word to its count; `[:0]` makes it read 0 for a word not seen
   yet, so counting is just `+= 1`.
 - `[[word: e.k, count: e.v] | e <- seen]` is a list comprehension: one element for each entry
@@ -97,7 +97,7 @@ has it: the same job in fewer moves.
 #!/usr/bin/env rud1
 \\ topn (filter)
 
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 
 for
 ( line <- stdin
@@ -152,7 +152,7 @@ One more squeeze, for the fun of it. `topn_short.rud` does the same job and fits
 
 ```
 #!/usr/bin/env rud1
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 [[seen[w]+= 1 |w <- _1._to_lowercase.splitw()] | stdin];
 my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
 , shown= min(o.n, #seen)

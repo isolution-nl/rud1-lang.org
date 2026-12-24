@@ -1,27 +1,24 @@
 # rud1: the bare modules
 
-<small>(v0.5.80o; released: 0.4.0)</small>
+<small>(v0.5.80p; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
-## `bare_000`: the program's end, embed, the types (A98.1; queue 175, 177)
+## `bare_000`: the program's end, embed, decimal, contfrac (A98.1; queue 175)
 
-The core has `._exit(n)`, also written `__CORE__.exit(n)`; this module gives its short spelling, `exit(n)`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not.
+The core has `._exit(n)`, also written `__CORE__.exit(n)`; this module gives its short spelling, `exit(n)`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
-The core keeps no bare name (the author, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; and the types with their name spaces (the author, 2026-12-02: "All types can probably live under ._types. Then all base-type-bare-names probably also get set up in bare_000."): `str(x)` is `._types.str(x)`, `str()` the type, `str.to_uppercase(s)` is `._types.str.to_uppercase(s)`, the same for `bool`, `bytes`, `sint`, `uint`, `srat`, `urat`, `list`, `f64`, the short names `int`, `nat`, `rat`, and the native types `s8` to `s128`, `u8` to `u128` (queue 177; `u24`, `s24` ASH 85); `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+The core keeps few other bare names (the author, 2026-12-02: "Even use can be created (early) in bare_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
-Skipped, `exit(1)` gives "undeclared 'exit'", `str(1)` "undeclared 'str'"; `._exit(1)` and `._types.str(1)` name them for sure.
+Skipped, `exit(1)` gives "undeclared 'exit'"; `._exit(1)` names it for sure.
 
 | With `bare_000` | Without |
 |---|---|
 | `exit(n)` | `._exit(n)` |
 | `embed("data.txt")` | `._embed("data.txt")` |
 | `embed.dir("data")` | `._embed.dir("data")` |
-| `str(x)` | `._types.str(x)` (the view of x as a str (AQP), uint(s) the other way; str() the type, as bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat) |
-| `str.to_uppercase(s)` | `._types.str.to_uppercase(s)` (a type's name space, as str.splitw(s), uint.sum(L)) |
-| `s128()` | `._types.s128()` (the native types s8, s16, s24, s32, s64, s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85; u1 AQQ: u1(b) a bool's one cast to a number)) |
 | `decimal(x, d)` | `._decimal(x, d)` (decimal(s, d) reads a str (AQP)) |
 | `contfrac(x)` | `._contfrac(x)` (as contfrac.nearest(x)) |
 
@@ -160,19 +157,20 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
 
-## `bare_004`: reverse and opts, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
+## `bare_004`: reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
-The startup module has `reverse(L)` and `opts(args, spec)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `reverse(L)`, `opt(args, spec)` and `str.split(s, x)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opts(._sys.args, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
 Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
 | With `bare_004` | Without |
 |---|---|
 | `reverse(L)` | `._reverse(L)` |
-| `opts(a, s, o)` | `._opts(a, s, o)` |
-| `opts.usage(s, o)` | `._opts.usage(s, o)` (opts' name space (queue 175)) |
+| `opt(a, s, o)` | `._opt(a, s, o)` |
+| `opt.usage(s, o)` | `._opt.usage(s, o)` (opt's name space (queue 175)) |
+| `split(s, x)` | `._split(s, x)` (str.split(s, x), s._split(x): x a separator, a regex, a length (with rest: True or False); split(s) the characters) |
 
 ## `bare_005`: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 

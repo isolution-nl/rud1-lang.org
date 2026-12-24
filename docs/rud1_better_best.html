@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80o; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80p; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -756,7 +756,7 @@ list may be endless (<code>oo</code> as a bound).</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], !(x % 3)][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
 </table></div>
 <p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; <code class="long">my(L= [._mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.marks.fd=2</code>
+then kept; <code class="long">my(L= [._mark(x) | x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.mark.fd=2</code>
 writes one mark line.</p>
 <h2 id="16-an-operator-is-a-function-with-a-name">16. An operator is a function with a name</h2>
 <p>A binary operator has the name <code>_op_</code>, one token without spaces, and the name is its

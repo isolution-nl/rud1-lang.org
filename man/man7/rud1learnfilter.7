@@ -28,7 +28,7 @@ The script:
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr \-s \(aq \(aq \(aq\(rsn\(aq | sort | uniq \-c | sort \-rn | head does; \-n how many (3 if not given)
  */
-my(o= opts(._sys.args, [n: [short: \(dqn\(dq, type: uint(), default: 3]]));
+my(o= opt(._sys.arg, [n: [short: \(dqn\(dq, type: uint(), default: 3]]));
 my.mut(seen= [:0]);
 for(line <\- stdin, for(word <\- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
 my(counted= [[word: e.k, count: e.v] | e <\- seen]);
@@ -68,7 +68,7 @@ Output:
 .PP
 Line by line:
 .IP \(bu 2
-\f[CR]opts\f[R] reads the options: \f[CR]\-n 5\f[R] gives \f[CR]o.n\f[R]
+\f[CR]opt\f[R] reads the options: \f[CR]\-n 5\f[R] gives \f[CR]o.n\f[R]
 the value 5; without it, 3.
 .IP \(bu 2
 \f[CR]seen\f[R] is a dictionary from a word to its count;
@@ -113,7 +113,7 @@ job in fewer moves.
 #!/usr/bin/env rud1
 \(rs\(rs topn (filter)
 
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 
 for
 ( line <\- stdin
@@ -175,7 +175,7 @@ One more squeeze, for the fun of it.
 .IP
 .EX
 #!/usr/bin/env rud1
-my(o= opts(._sys.args, [n: 3]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
 [[seen[w]+= 1 |w <\- _1._to_lowercase.splitw()] | stdin];
 my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
 , shown= min(o.n, #seen)

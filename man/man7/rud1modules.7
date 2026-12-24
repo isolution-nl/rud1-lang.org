@@ -14,7 +14,7 @@ its block, or with \f[CR]\-p.bare.skip=bare_002\f[R] for its source.
 Trudi loads every one.
 Each table shows a form with the module and without it.
 Made from the modules\(aq doc comments.
-.SH \f[CB]bare_000\f[B]: the program\(aqs end, embed, the types (A98.1; queue 175, 177)
+.SH \f[CB]bare_000\f[B]: the program\(aqs end, embed, decimal, contfrac (A98.1; queue 175)
 The core has \f[CR]._exit(n)\f[R], also written
 \f[CR]__CORE__.exit(n)\f[R]; this module gives its short spelling,
 \f[CR]exit(n)\f[R].
@@ -22,25 +22,18 @@ The core has \f[CR]._exit(n)\f[R], also written
 \f[CR]my.sint(\&...)\f[R], \&...), \f[CR]use(\&...)\f[R] and
 \f[CR]no(\&...)\f[R] are the core\(aqs own names (T04, batch 111):
 reserved, one fixed meaning, there whether this module is loaded or not.
+So are the types, \f[CR]str\f[R], \f[CR]uint\f[R], \f[CR]list\f[R], the
+short \f[CR]int\f[R], \f[CR]nat\f[R], \f[CR]rat\f[R], the native
+\f[CR]s8\f[R] to \f[CR]s128\f[R] and \f[CR]u1\f[R] to \f[CR]u128\f[R]
+(batch 117).
 .PP
-The core keeps no bare name (the author, 2026\-12\-02: \(dqEven use can
-be created (early) in bare_000, etc.
+The core keeps few other bare names (the author, 2026\-12\-02: \(dqEven
+use can be created (early) in bare_000, etc.
 Yes, get rid of anything feasible.\(dq): this module gives early
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
-core\(aqs \f[CR]._embed(\&...)\f[R]; and the types with their name
-spaces (the author, 2026\-12\-02: \(dqAll types can probably live under
-\&._types.
-Then all base\-type\-bare\-names probably also get set up in
-bare_000.\(dq): \f[CR]str(x)\f[R] is \f[CR]._types.str(x)\f[R],
-\f[CR]str()\f[R] the type, \f[CR]str.to_uppercase(s)\f[R] is
-\f[CR]._types.str.to_uppercase(s)\f[R], the same for \f[CR]bool\f[R],
-\f[CR]bytes\f[R], \f[CR]sint\f[R], \f[CR]uint\f[R], \f[CR]srat\f[R],
-\f[CR]urat\f[R], \f[CR]list\f[R], \f[CR]f64\f[R], the short names
-\f[CR]int\f[R], \f[CR]nat\f[R], \f[CR]rat\f[R], and the native types
-\f[CR]s8\f[R] to \f[CR]s128\f[R], \f[CR]u8\f[R] to \f[CR]u128\f[R]
-(queue 177; \f[CR]u24\f[R], \f[CR]s24\f[R] ASH 85);
-\f[CR]decimal(x, d)\f[R] and \f[CR]contfrac(x)\f[R], no types, are
-\f[CR]._decimal(x, d)\f[R] and \f[CR]._contfrac(x)\f[R].
+core\(aqs \f[CR]._embed(\&...)\f[R]; \f[CR]decimal(x, d)\f[R] and
+\f[CR]contfrac(x)\f[R], no types, are \f[CR]._decimal(x, d)\f[R] and
+\f[CR]._contfrac(x)\f[R].
 .PP
 A scope\(aqs rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
@@ -59,9 +52,8 @@ Naming rules (a prefix, a case per kind of name) are style, left to a
 site\(aqs style check outside the compiler,
 \f[CR]rud1 \-\-check\-style\f[R] (A98.2).
 .PP
-Skipped, \f[CR]exit(1)\f[R] gives \(dqundeclared \(aqexit\(aq\(dq,
-\f[CR]str(1)\f[R] \(dqundeclared \(aqstr\(aq\(dq; \f[CR]._exit(1)\f[R]
-and \f[CR]._types.str(1)\f[R] name them for sure.
+Skipped, \f[CR]exit(1)\f[R] gives \(dqundeclared \(aqexit\(aq\(dq;
+\f[CR]._exit(1)\f[R] names it for sure.
 .PP
 .TS
 tab(@);
@@ -87,26 +79,6 @@ T{
 \f[CR]embed.dir(\(dqdata\(dq)\f[R]
 T}@T{
 \f[CR]._embed.dir(\(dqdata\(dq)\f[R]
-T}
-T{
-\f[CR]str(x)\f[R]
-T}@T{
-\f[CR]._types.str(x)\f[R] (the view of x as a str (AQP), uint(s) the
-other way; str() the type, as bool, bytes, sint, uint, srat, urat, list,
-f64, int, nat, rat)
-T}
-T{
-\f[CR]str.to_uppercase(s)\f[R]
-T}@T{
-\f[CR]._types.str.to_uppercase(s)\f[R] (a type\(aqs name space, as
-str.splitw(s), uint.sum(L))
-T}
-T{
-\f[CR]s128()\f[R]
-T}@T{
-\f[CR]._types.s128()\f[R] (the native types s8, s16, s24, s32, s64,
-s128, u1, u8, u16, u24, u32, u64, u128 (queue 177; u24, s24 ASH 85; u1
-AQQ: u1(b) a bool\(aqs one cast to a number))
 T}
 T{
 \f[CR]decimal(x, d)\f[R]
@@ -754,9 +726,9 @@ T}@T{
 \f[CR]._process.start_time()\f[R]
 T}
 .TE
-.SH \f[CB]bare_004\f[B]: reverse and opts, for filters (queue 155; the author, 2026\-12\-01: \(dqAFO: OK\(dq)
-The startup module has \f[CR]reverse(L)\f[R] and
-\f[CR]opts(args, spec)\f[R]; this module gives their bare spellings,
+.SH \f[CB]bare_004\f[B]: reverse, opt and split, for filters (queue 155; the author, 2026\-12\-01: \(dqAFO: OK\(dq)
+The startup module has \f[CR]reverse(L)\f[R], \f[CR]opt(args, spec)\f[R]
+and \f[CR]str.split(s, x)\f[R]; this module gives their bare spellings,
 each another way of writing its core name, as \f[CR]bare_003\f[R] does.
 Beside them the startup module has \f[CR]str.contains(s, t)\f[R],
 \f[CR]str.index(s, t)\f[R], \f[CR]str.splitw(s)\f[R] and
@@ -767,7 +739,7 @@ A handle is a stream of its items (AHU, 2026\-12\-03), each line with
 its end, walked by \f[CR]for(line <\- stdin, \&...)\f[R] and
 \f[CR]while(stdin, \&...)\f[R]; \f[CR]str.chomp(line)\f[R] takes the LF
 off.
-\f[CR]opts(._sys.args, [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])\f[R]
+\f[CR]opt(._sys.arg, [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])\f[R]
 gives the options by name and the operands as \f[CR]args:\f[R]; a wrong
 argument writes the usage line on standard error and ends the program
 with status 2.
@@ -792,14 +764,20 @@ T}@T{
 \f[CR]._reverse(L)\f[R]
 T}
 T{
-\f[CR]opts(a, s, o)\f[R]
+\f[CR]opt(a, s, o)\f[R]
 T}@T{
-\f[CR]._opts(a, s, o)\f[R]
+\f[CR]._opt(a, s, o)\f[R]
 T}
 T{
-\f[CR]opts.usage(s, o)\f[R]
+\f[CR]opt.usage(s, o)\f[R]
 T}@T{
-\f[CR]._opts.usage(s, o)\f[R] (opts\(aq name space (queue 175))
+\f[CR]._opt.usage(s, o)\f[R] (opt\(aqs name space (queue 175))
+T}
+T{
+\f[CR]split(s, x)\f[R]
+T}@T{
+\f[CR]._split(s, x)\f[R] (str.split(s, x), s._split(x): x a separator, a
+regex, a length (with rest: True or False); split(s) the characters)
 T}
 .TE
 .SH \f[CB]bare_005\f[B]: regex, match, matchall and subst (AFW A; the author, 2026\-12\-01: \(dqAre we postponing having regex\-functionality? grep has \-E.\(dq)
