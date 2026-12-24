@@ -219,7 +219,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order by f[0], else by cmp (A103); stable: equal elements keep their order; a dictionary by key, then value, the keys kept; f compares its values
+- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`

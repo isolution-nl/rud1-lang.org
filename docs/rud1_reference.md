@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80l; released: 0.4.0)</small>
+<small>(v0.5.80m; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -1874,7 +1874,7 @@ leave counting while loops only: leave.while() ends the nearest while, leave.whi
 <a id="len"></a>
 ### `len(v)` (lists)
 
-the length of v, as \#v: the elements of a list, the characters (grapheme clusters) of a str, the bytes of a bytes value
+the length of v, as \#v: the elements of a list, the characters (grapheme clusters) of a str, the bytes of a bytes value; inside v\[ … \] a bare \# is that of v, v\[\# - 1\] its last element
 
 <a id="lift"></a>
 ### `lift(m)` (numbers)
@@ -2511,11 +2511,13 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order by f\[0\], else by [`cmp`](#cmp) (A103); stable: equal elements keep their order; a dictionary by key, then value, the keys kept; f compares its values
+L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f compares its values
 
 ```
 ? sort([3, 1, 2])
 > [1,2,3]
+? my(L= [3, "a", True, 2.5]); sort(L)
+> [True,2.5,3,"a"]
 ? sort([b: 1, a: 2])
 > [a:2,b:1]
 ? sort([a: 2, b: 1], (x, y) -> x <=> y)
@@ -3655,6 +3657,13 @@ int.sum: the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x
 
 Calls: [`sint`](#sint), [`sum`](#sum)
 
+<a id="__CORE__.is_null"></a>
+### `__CORE__.is_null(x)` (__CORE__)
+
+whether x is null itself, the state undef, and in no other state (an error, an underflow, eod)
+
+Calls: [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
@@ -3700,7 +3709,12 @@ Calls: [`__CORE__.std_handle`](#__CORE__.std_handle)
 
 L, or f\[0\] of each element when f holds a function
 
-Calls: [`if`](#if)
+Calls: [`__CORE__.mapped_by`](#__CORE__.mapped_by), [`if`](#if)
+
+<a id="__CORE__.mapped_by"></a>
+### `__CORE__.mapped_by(L, f)` (__CORE__)
+
+f of each element of L, the keys kept
 
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)
@@ -3763,6 +3777,13 @@ the error of a whole-list function on a list made endless whose length is oo (Au
 
 Calls: [`and`](#and), [`error`](#error), [`if`](#if)
 
+<a id="__CORE__.no_null"></a>
+### `__CORE__.no_null(x)` (__CORE__)
+
+x with 0 for each null in it, at any depth; what holds no null (a handle) as it is
+
+Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)` (__CORE__)
 
@@ -3776,6 +3797,13 @@ Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`if`](#if)
 "" for a number or a value not defined, else what x is
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if)
+
+<a id="__CORE__.null_order"></a>
+### `__CORE__.null_order(a, b)` (__CORE__)
+
+-1, 0 or 1 by sort's own order, for values with null in them: null first, a list or a record by its elements, a name before its value; the rest as \_\_CORE\_\_.sort\_order
+
+Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`names`](#names), [`while`](#while)
 
 <a id="__CORE__.num_in"></a>
 ### `__CORE__.num_in(x)` (__CORE__)
@@ -4190,9 +4218,16 @@ Calls: [`__CORE__.merged`](#__CORE__.merged), [`for`](#for), [`if`](#if)
 <a id="__CORE__.sorted_cmp"></a>
 ### `__CORE__.sorted_cmp(L, le, @f[...1])` (__CORE__)
 
-L sorted at once (\_\_CORE\_\_.sort\_cmp), by cmp (batch 55) or by f\[0\], called once per comparison (batch 56); where a comparison fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
+L sorted at once (\_\_CORE\_\_.sort\_cmp), in sort's own order (batch 114) or by f\[0\], called once per comparison (batch 56); where an element is oo, a comparison fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
 
-Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`__CORE__.sorted`](#__CORE__.sorted), [`__CORE__.sorted_null`](#__CORE__.sorted_null), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.sorted_null"></a>
+### `__CORE__.sorted_null(L)` (__CORE__)
+
+L, where null stands at some depth, in sort's own order: null before every other value, two of them equal (ASH 65, 66; batch 114); an element in another state is that state. The nulls of a list without keys go first, the rest sorted as any list; with keys, or null in a list in it, the places sorted, one pair at a time
+
+Calls: [`__CORE__.is_null`](#__CORE__.is_null), [`__CORE__.no_null`](#__CORE__.no_null), [`__CORE__.null_order`](#__CORE__.null_order), [`if`](#if), [`is_defined`](#is_defined), [`names`](#names), [`sort`](#sort)
 
 <a id="__CORE__.srat_max"></a>
 ### `__CORE__.srat_max(@v[1...])` (__CORE__)

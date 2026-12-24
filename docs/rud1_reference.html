@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80l; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80m; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -2494,7 +2494,8 @@ compile error</p>
 <p><a id="len"></a></p>
 <h3 id="lenv-lists"><code>len(v)</code> (lists)</h3>
 <p>the length of v, as #v: the elements of a list, the characters
-(grapheme clusters) of a str, the bytes of a bytes value</p>
+(grapheme clusters) of a str, the bytes of a bytes value; inside v[ … ]
+a bare # is that of v, v[# - 1] its last element</p>
 <p><a id="lift"></a></p>
 <h3 id="liftm-numbers"><code>lift(m)</code> (numbers)</h3>
 <p>the residue of the Mod m, in [0, n); a whole number as it is; of a
@@ -3060,11 +3061,14 @@ T.f(x) is f(T(x)))</p>
 group first</p>
 <p><a id="sort"></a></p>
 <h3 id="sortl-f1-lists"><code>sort(L, @f[...1])</code> (lists)</h3>
-<p>L in order by f[0], else by <a href="#cmp"><code>cmp</code></a>
-(A103); stable: equal elements keep their order; a dictionary by key,
-then value, the keys kept; f compares its values</p>
+<p>L in order; without a comparison any values in one line: null, bool,
+numbers, str, bytes, lists, records, functions, handles, each kind by
+its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
+equal elements (1 and 1.0) keep their order; a dictionary by key, then
+value, the keys kept; f compares its values</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [3, &quot;a&quot;, True, 2.5]); sort(L)</code></td><td class="r"><code>[True,2.5,3,&quot;a&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([a: 2, b: 1], (x, y) -&gt; x &lt;=&gt; y)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 </table></div>
@@ -4286,6 +4290,14 @@ id="__core__int_suml-f1-core"><code>__CORE__.int_sum(L, @f[...1])</code>
 §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#sint"><code>sint</code></a>, <a
 href="#sum"><code>sum</code></a></p>
+<p><a id="__CORE__.is_null"></a></p>
+<h3 id="__core__is_nullx-core"><code>__CORE__.is_null(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether x is null itself, the state undef, and in no other state (an
+error, an underflow, eod)</p>
+<p>Calls: <a href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx-core"><code>__CORE__.kind(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4345,7 +4357,13 @@ href="#__CORE__.std_handle"><code>__CORE__.std_handle</code></a></p>
 <h3 id="__core__mappedl-f-core"><code>__CORE__.mapped(L, f)</code>
 (<strong>CORE</strong>)</h3>
 <p>L, or f[0] of each element when f holds a function</p>
-<p>Calls: <a href="#if"><code>if</code></a></p>
+<p>Calls: <a
+href="#__CORE__.mapped_by"><code>__CORE__.mapped_by</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.mapped_by"></a></p>
+<h3 id="__core__mapped_byl-f-core"><code>__CORE__.mapped_by(L, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>f of each element of L, the keys kept</p>
 <p><a id="__CORE__.mark_once"></a></p>
 <h3
 id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>
@@ -4419,6 +4437,14 @@ length is oo (Audit 04 q49), at once, never the endless walk</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.no_null"></a></p>
+<h3 id="__core__no_nullx-core"><code>__CORE__.no_null(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>x with 0 for each null in it, at any depth; what holds no null (a
+handle) as it is</p>
+<p>Calls: <a href="#__CORE__.is_null"><code>__CORE__.is_null</code></a>,
+<a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.no_number"></a></p>
 <h3
 id="__core__no_numberop-x-core"><code>__CORE__.no_number(op, x)</code>
@@ -4433,6 +4459,18 @@ href="#if"><code>if</code></a></p>
 <p>"" for a number or a value not defined, else what x is</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.null_order"></a></p>
+<h3
+id="__core__null_ordera-b-core"><code>__CORE__.null_order(a, b)</code>
+(<strong>CORE</strong>)</h3>
+<p>-1, 0 or 1 by sort's own order, for values with null in them: null
+first, a list or a record by its elements, a name before its value; the
+rest as __CORE__.sort_order</p>
+<p>Calls: <a href="#__CORE__.is_null"><code>__CORE__.is_null</code></a>,
+<a href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#names"><code>names</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.num_in"></a></p>
 <h3 id="__core__num_inx-core"><code>__CORE__.num_in(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -5007,13 +5045,30 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__sorted_cmpl-le-f1-core"><code class="long">__CORE__.sorted_cmp(L, le, @f[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>L sorted at once (__CORE__.sort_cmp), by cmp (batch 55) or by f[0],
-called once per comparison (batch 56); where a comparison fails or gives
-no number, by le one pair at a time, which gives what the first failed
-comparison gives</p>
-<p>Calls: <a href="#__CORE__.sorted"><code>__CORE__.sorted</code></a>,
-<a href="#if"><code>if</code></a>, <a
+<p>L sorted at once (__CORE__.sort_cmp), in sort's own order (batch 114)
+or by f[0], called once per comparison (batch 56); where an element is
+oo, a comparison fails or gives no number, by le one pair at a time,
+which gives what the first failed comparison gives</p>
+<p>Calls: <a href="#__CORE__.is_null"><code>__CORE__.is_null</code></a>,
+<a href="#__CORE__.sorted"><code>__CORE__.sorted</code></a>, <a
+href="#__CORE__.sorted_null"><code>__CORE__.sorted_null</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.sorted_null"></a></p>
+<h3 id="__core__sorted_nulll-core"><code>__CORE__.sorted_null(L)</code>
+(<strong>CORE</strong>)</h3>
+<p>L, where null stands at some depth, in sort's own order: null before
+every other value, two of them equal (ASH 65, 66; batch 114); an element
+in another state is that state. The nulls of a list without keys go
+first, the rest sorted as any list; with keys, or null in a list in it,
+the places sorted, one pair at a time</p>
+<p>Calls: <a href="#__CORE__.is_null"><code>__CORE__.is_null</code></a>,
+<a href="#__CORE__.no_null"><code>__CORE__.no_null</code></a>, <a
+href="#__CORE__.null_order"><code>__CORE__.null_order</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#names"><code>names</code></a>, <a
+href="#sort"><code>sort</code></a></p>
 <p><a id="__CORE__.srat_max"></a></p>
 <h3
 id="__core__srat_maxv1-core"><code>__CORE__.srat_max(@v[1...])</code>
