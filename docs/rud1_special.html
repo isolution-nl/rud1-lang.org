@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -426,7 +426,7 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>"\u{A0}"</code></td>
 <td style="text-align: left;">X</td>
 <td style="text-align: left;">X</td>
-<td style="text-align: left;"><code>\h</code> and <code>\v</code> are classes, White_Space's two parts; on <code>bytes</code> the classes are ASCII only</td>
+<td style="text-align: left;"><code>\h</code> and <code>\v</code> are classes, White_Space's two parts; on <code>[byte]</code> the classes are ASCII only</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[]a]</code></td>
@@ -807,7 +807,7 @@ patterns of both pieces are pooled (one defined in both, differently, is an <cod
 are the headers. Each piece has to be a template by itself: a count can't be named in one
 piece and used in the next (<code>t{ a[=n]}</code> alone is a compile error). A join that is no
 template is an <code>error</code> at run time, a compile error when every part is a literal.</li>
-<li><strong>A text field is <code>bytes</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/<wbr>a}, b"\x{02}hi")</code> is
+<li><strong>A text field is <code>[byte]</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/<wbr>a}, b"\x{02}hi")</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
 <code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
 (<code>h</code>, <code>H</code>) are a <code>str</code>. On a <code>str</code>, <code>unpack(t{a2}, "hi")</code>, it is a <code>str</code>:

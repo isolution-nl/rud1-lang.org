@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -47,7 +47,7 @@ means C++, Rust, Java, Perl, Python and gp.
 | 18 | a rest anywhere, spreads, every parameter by name | Ruby, Python | C++, Rust, Java, gp | built |
 | 19 | `defer`, which gets the block's result | Go, Swift, Zig | C++, Rust (RAII), Java, Python (`finally`) | built |
 | 20 | long names are the names; short ones by `alias` | — | Perl, gp | built |
-| 21 | a `str` is characters (extended grapheme clusters): `#s`, `s[i]` and `s[a..b]` by character; `bytes` apart | Swift 6.4 (`s.count`; no `s[i]` by number) | Python (code points), C++, Perl, gp (bytes), Java (UTF-16), Rust (no `s[i]`, slices by byte) | built |
+| 21 | a `str` is characters (extended grapheme clusters): `#s`, `s[i]` and `s[a..b]` by character; `[byte]` apart | Swift 6.4 (`s.count`; no `s[i]` by number) | Python (code points), C++, Perl, gp (bytes), Java (UTF-16), Rust (no `s[i]`, slices by byte) | built |
 | 22 | full Unicode case mapping, Final_Sigma, no locale | Python, Rust | Perl, Java (locale), C++ | built |
 | 23 | `\x{89}`, braces required | Perl's `\x{…}` | C++, Java, Python | built |
 | 24 | reading changes nothing: CR, LF, BOM kept | Perl on Unix | Python | built |
@@ -495,14 +495,14 @@ an `alias.perl` module, or such, can bring perlish shortnames." Status: the name
 built. Modules are not: today a script gives its own short names with `my(.alias …)`, as in
 the last line, a dotted one too (`my(.alias uc= to_uppercase); str.uc("abc")` is `"ABC"`).
 
-## 21. A `str` is characters; `bytes` is another type; `s[i]` is a character
+## 21. A `str` is characters; `[byte]` is another type; `s[i]` is a character
 
 A `str` is always well-formed UTF-8, and its length counts characters as Unicode defines
 them, the extended grapheme clusters (UAX \#29): `é` written as `e` and a combining accent, a flag,
-an emoji with its skin tone each count one. `bytes` is raw, with
+an emoji with its skin tone each count one. `[byte]` is raw, with
 its own literal `b"…"`. `s[i]` is a character, a `str`, and a slice `s[a..b]` takes characters and is a `str`,
-to read and to assign; the code points are `codepoint(s)`; `b[i]` of a `bytes` value is one byte, a number, so a `str` and a
-`bytes` value act as lists of their elements, `max` and `sort` included (`sum` of the bytes).
+to read and to assign; the code points are `codepoint(s)`; `b[i]` of a `[byte]` is one byte, a number, so a `str` and a
+`[byte]` act as lists of their elements, `max` and `sort` included (`sum` of the bytes).
 Text is joined with `~`; `+` is never defined for it, and no text turns into a number by
 itself (`uint("42")`, `str(42)`; `codepoint("42")` is the code points `[52,50]`). A `str` is never normalized unasked.
 
@@ -521,9 +521,9 @@ itself (`uint("42")`, `str(42)`; `codepoint("42")` is the code points `[52,50]`)
 units, 2 for one code point above FFFF.
 
 Reason: for `s[i]` the spec gives the rule only; for `+` it names the trap of one operator
-that adds and joins. Status: built: `str` and its `str.` family; of `bytes` the literal,
-`#`, the index, `~`, the comparisons and `str(b)`, the checked way to a `str`. `grapheme` and `bytes(s)` (`bytes("é")` is `b"\x{c3}\x{a9}"`) are built
-as well. Not built: the compile error for a `str` joined with `bytes` (an `error` when run, today).
+that adds and joins. Status: built: `str` and its `str.` family; of `[byte]` the literal,
+`#`, the index, `~`, the comparisons and `str(b)`, the checked way to a `str`. `grapheme` and `[byte](s)` (`[byte]("é")` is `b"\x{c3}\x{a9}"`) are built
+as well. Not built: the compile error for a `str` joined with `[byte]` (an `error` when run, today).
 
 ## 22. Case mapping is the Unicode Standard's full one
 
@@ -623,7 +623,7 @@ Standard error:
 Reason (history): a template in a cooked `"…"` was unreadable (`a["\n"]` became
 `"a[\"\\n\"]"`), hence the raw literal; the check on variants has to hold for every input,
 as a search over short texts "would leave a silent hole". Status: built: the literal, the
-parser and its checks (generations 23 to 28), `unpack(t, b)` on a `bytes` value (generation
+parser and its checks (generations 23 to 28), `unpack(t, b)` on a `[byte]` (generation
 29). Built since: `unpack(t)` on standard input (generation 40), `pack` (generation 41). How strict the check on variants is, is
 proposed.
 

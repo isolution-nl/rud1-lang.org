@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -89,7 +89,6 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written âˆ
 | `error(x)` | `._error(x)` |
 | `errorf(x)` | `._errorf(x)` |
 | `len(x)` | `._len(x)` |
-| `names(x)` | `._names(x)` |
 | `now(x)` | `._now(x)` |
 | `pack(x)` | `._pack(x)` |
 | `open(x)` | `._open(x)` |
@@ -104,7 +103,7 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written âˆ
 | `today(x)` | `._today(x)` |
 | `unpack(x)` | `._unpack(x)` |
 | `task(x)` | `._task(x)` |
-| `timer(s)` | `._timer(s)` (a wait, a task that is awaited (AQJ, batch 84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds of the tasks (pure)) |
+| `timer(s)` | `._timer(s)` (a wait, a task that is awaited (AQJ, batch 84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds of the tasks (pure)) |
 | `apply(f, L)` | `L._apply(f)` (the list is the receiver (the author, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order) |
 | `await(x)` | `._await(x)` |
 | `call(f, L)` | `L._call(f)` |
@@ -153,7 +152,7 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written âˆ
 | `round.half_to_even(x)` | `._round.half_to_even(x)` (round's name space, as the other round.half_â€¦) |
 | `mark_once(x)` | `._mark_once(x)` (mark_once, field and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's) |
 | `field(r, k)` | `._field(r, k)` |
-| `env.get(k)` | `._env.get(k)` (as env.names()) |
+| `env.get(k)` | `._env.get(k)` (as [key](._env)) |
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
 
@@ -161,7 +160,7 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written âˆ
 
 The startup module has `reverse(L)`, `opt(args, spec)` and `str.split(s, x)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, â€¦)` and `while(stdin, â€¦)`; `str.chomp(line)` takes the LF off. `opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, â€¦)` and `while(stdin, â€¦)`; `str.chomp(line)` takes the LF off. `opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `arg:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
 Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
@@ -174,7 +173,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 
 ## `bare_005`: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
-The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"â€¦"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
+The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"â€¦"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on a [byte] by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
 
 Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(match(s)= s)`.
 

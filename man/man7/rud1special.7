@@ -346,7 +346,7 @@ T}@T{
 X
 T}@T{
 \f[CR]\(rsh\f[R] and \f[CR]\(rsv\f[R] are classes, White_Space\(aqs two
-parts; on \f[CR]bytes\f[R] the classes are ASCII only
+parts; on \f[CR][byte]\f[R] the classes are ASCII only
 T}
 T{
 \f[CR][]a]\f[R]
@@ -1007,7 +1007,7 @@ error).
 A join that is no template is an \f[CR]error\f[R] at run time, a compile
 error when every part is a literal.
 .IP "48." 4
-\f[B]A text field is \f[CB]bytes\f[B], not a \f[CB]str\f[B].\f[R]
+\f[B]A text field is \f[CB][byte]\f[B], not a \f[CB]str\f[B].\f[R]
 \f[CR]unpack(t{name:C/a}, b\(dq\(rsx{02}hi\(dq)\f[R] is
 \f[CR][2, name:b\(dqhi\(dq]\f[R]: what was read is bytes, and nothing
 says they are UTF\-8.

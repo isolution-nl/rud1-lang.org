@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -162,7 +162,7 @@ same tree are an error, not a file that some other reader takes differently.
 [rud1] unpack(t{$dec+ || $hex[2]}, b"15")  \\ [15]
 ```
 
-**Unicode as the Standard has it.** A `str` is characters (extended grapheme clusters), `bytes` is
+**Unicode as the Standard has it.** A `str` is characters (extended grapheme clusters), `[byte]` is
 another type, and case mapping is the Standard's full one.
 
 ```

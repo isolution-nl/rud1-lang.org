@@ -38,7 +38,7 @@ hi
 ```
 
 - Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable, `n+= 1`; `~` joins
-  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`),
+  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
   `my(.alias up= str.to_uppercase)` another name for a function), `use("csv")` (a module, its names under its
@@ -150,8 +150,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
 - `len(x)` (the core's `._len(x)`): the length, as #x: a str's in grapheme clusters
   e.g. `len("née")` is `3`
-- `names(x)` (the core's `._names(x)`): the names of a record's fields
-  e.g. `names([a: 1, b: 2])` is `["a","b"]`
 - `now(x)` (the core's `._now(x)`): the time now, a str
   e.g. `#now() > 0` is `True`
 - `pack(x)` (the core's `._pack(x)`): the bytes a template t{…} writes of a value
@@ -180,8 +178,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `unpack(t{n:$uint "," s:$uint}, b"12,34")` is `[n:12,b",",s:34]`
 - `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
-- `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure (AQJ)
-  e.g. `[timer(0.01)._await(), timer(steps: 2)._await()]` is `[True,True]`
+- `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
+  e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
 - `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
   e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
 - `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
@@ -194,7 +192,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `cmp(1, 2)` is `-1`
 - `col(x)` (the core's `._col(x)`): the column of v: a list of one-element rows (spec §7)
   e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
-- `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
+- `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or a [byte], the result a [byte]
   e.g. `my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)` is `b"31/2026"`
 - `dict(x)` (the core's `._dict(x)`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
@@ -222,7 +220,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -289,8 +287,8 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
-- `opt(a, s, o)` (the core's `._opt(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
-  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,args:["x"]]`
+- `opt(a, s, o)` (the core's `._opt(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,arg:["x"]]`
 - `opt.usage(s, o)` (the core's `._opt.usage(s, o)`): the usage line of a spec of opt
   e.g. `opt.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the core's `._split(s, x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
@@ -298,13 +296,13 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 ### bare_005: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
-- `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
+- `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
-- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
+- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or [byte] s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on a [byte]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
   e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
 - `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
   e.g. `[m.text | m <- matchall(re"a+", "caaba")]` is `["aa","a"]`
-- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
   e.g. `subst(re"(\w+)@", "ann@ bob@", q"[\1]")` is `"[ann] [bob]"`
 
 ## Idioms
@@ -510,9 +508,9 @@ $ rud1 -e 'for(x <- [1, 2], x * 2);'
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters
-(`#bytes(s)` its UTF-8 bytes):
+(`#[byte](s)` its UTF-8 bytes):
 
 ```sh
-$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", #bytes("naïve"));'
+$ rud1 -e 'say(10 / 4, " ", 10 // 4, " ", 10 % 4, " ", #"naïve", " ", #[byte]("naïve"));'
 2.5 2 2 5 6
 ```

@@ -624,7 +624,7 @@ by its position.
 A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 .IP
 .EX
-? my(p= [name: \(dqAda\(dq, born: 1815]); [p.name, p[1], names(p)]
+? my(p= [name: \(dqAda\(dq, born: 1815]); [p.name, p[1], [key](p)]
 > [\(dqAda\(dq,1815, [\(dqname\(dq,\(dqborn\(dq]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
@@ -667,7 +667,7 @@ The functions on strings carry the type\(aqs name in front, the
 ? [grapheme(\(dqh\('e\(dq), codepoint(\(dqh\('e\(dq)]
 > [[\(dqh\(dq,\(dq\('e\(dq], [\(rsx{68},\(rsx{e9}]]
 
-? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(\(dqNFC\(dq), #s._bytes()]
+? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(\(dqNFC\(dq), #[byte](s)]
 > [1,2,1,3]
 
 ? [str([104, 233]), str.to_titlecase_first(\(dqada\(dq)]
@@ -688,18 +688,17 @@ The family, in full: \f[CR]str.eq_canonical_caseless\f[R],
 Two more names exist and give an \f[CR]error\f[R] that says \(dqnot
 built yet\(dq: \f[CR]str.is_titlecase\f[R], \f[CR]str.to_titlecase\f[R].
 The views of a \f[CR]str\f[R] are named by what they give (AQP):
-\f[CR]codepoint(s)\f[R], \f[CR]grapheme(s)\f[R], \f[CR]bytes(s)\f[R],
+\f[CR]codepoint(s)\f[R], \f[CR]grapheme(s)\f[R], \f[CR][byte](s)\f[R],
 \f[CR]NFC(s)\f[R], \f[CR]NFD(s)\f[R], \f[CR]NFKC(s)\f[R],
 \f[CR]NFKD(s)\f[R], \f[CR]NF1C(s)\f[R].
 .PP
-\f[CR]bytes\f[R] is the type of raw bytes, written
+\f[CR][byte]\f[R] is the type of raw bytes, written
 \f[CR]b\(dq\&...\(dq\f[R], with \f[CR]\(rsx{89}\f[R] for a byte in hex.
 \f[CR]#b\f[R] counts bytes, \f[CR]b[i]\f[R] is one byte, a number
 (\f[CR]uint(b)\f[R] the numbers of all the bytes), \f[CR]b[1..2]\f[R] is
-a \f[CR]bytes\f[R] value of two, and \f[CR]str(b)\f[R] is the text when
-the bytes are well\-formed UTF\-8 (an \f[CR]error\f[R] when they are
-not).
-A \f[CR]str\f[R] and a \f[CR]bytes\f[R] value do not mix under
+a \f[CR][byte]\f[R] of two, and \f[CR]str(b)\f[R] is the text when the
+bytes are well\-formed UTF\-8 (an \f[CR]error\f[R] when they are not).
+A \f[CR]str\f[R] and a \f[CR][byte]\f[R] do not mix under
 \f[CR]\(ti\f[R] or a comparison.
 .IP
 .EX
@@ -873,9 +872,9 @@ reads.
 .SH Templates and \f[CB]unpack\f[B]
 Binary data and text formats are read with a template: a description of
 the data, in a language of its own, written \f[CR]t{\&...}\f[R].
-\f[CR]unpack(t, b)\f[R] reads the \f[CR]bytes\f[R] value \f[CR]b\f[R] by
-the template \f[CR]t\f[R] and gives a list in which each named field is
-a named element.
+\f[CR]unpack(t, b)\f[R] reads the \f[CR][byte]\f[R] \f[CR]b\f[R] by the
+template \f[CR]t\f[R] and gives a list in which each named field is a
+named element.
 In the author\(aqs words, the templates are \(dqa
 language\-within\-a\-language, PCRE\-on\-steroids\(dq, with no regular
 expression underneath.
@@ -896,7 +895,7 @@ A text with its length in front.
 count is part of the result.
 A quoted text has to be there as it is written, and \f[CR]x*\f[R] skips
 what is left.
-A text field is \f[CR]bytes\f[R], to be cast when it is text.
+A text field is \f[CR][byte]\f[R], to be cast when it is text.
 .IP
 .EX
 ? my(r= unpack(t{\(dqID\(dq name:C/a age:C x*}, b\(dqID\(rsx{03}Ada\(rsx{24}rest\(dq));

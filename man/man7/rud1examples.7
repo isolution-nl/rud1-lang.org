@@ -299,7 +299,7 @@ and as positions: every second element, the reverse.
 \f[B]Named lists.\f[R] A record is a list with names on its elements.
 .IP
 .EX
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \(rs\(rs> [1,2,2, [\(dqx\(dq,\(dqy\(dq]]
+[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, [key](p)]  \(rs\(rs> [1,2,2, [\(dqx\(dq,\(dqy\(dq]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \(rs\(rs> [x:11,y:2]
 [rud1] [x: 1] \(ti [2, y: 3]  \(rs\(rs> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <\- L]  \(rs\(rs> [2,12]
@@ -471,14 +471,14 @@ A function of the family is also called on the value, with
 [rud1] [\(dq\(rsu{e9}\(dq == \(dq\('e\(dq, #\(dqe\(rsu{301}\(dq, \(dqa\(rstb\(dq]  \(rs\(rs> [True,1,\(dqa\(rsu{09}b\(dq]
 .EE
 .PP
-\f[B]\f[CB]bytes\f[B].\f[R] Written \f[CR]b\(dq\&...\(dq\f[R];
+\f[B]\f[CB][byte]\f[B].\f[R] Written \f[CR]b\(dq\&...\(dq\f[R];
 \f[CR]str(b)\f[R] decodes it as UTF\-8, or is an \f[CR]error\f[R].
-A slice of it is a \f[CR]bytes\f[R] value, and a slice can be replaced
-(\f[CR]b[0..0]= b\(dqzz\(dq\f[R]); \f[CR]bytes(s)\f[R] encodes a
+A slice of it is a \f[CR][byte]\f[R], and a slice can be replaced
+(\f[CR]b[0..0]= b\(dqzz\(dq\f[R]); \f[CR][byte](s)\f[R] encodes a
 \f[CR]str\f[R] as UTF\-8; an index gives one byte, a number, as a walk
 does, and a fold goes over them (\f[CR]sum(b)\f[R],
 \f[CR]int.sum(b)\f[R] for the bytes as \f[CR]sint\f[R]);
-\f[CR]bytes(L)\f[R] makes one of numbers from 0 to 255.
+\f[CR][byte](L)\f[R] makes one of numbers from 0 to 255.
 .IP
 .EX
 [rud1] [#\(dqh\('e\(dq, #b\(dqh\(rsx{c3}\(rsx{a9}\(dq, str(b\(dqh\(rsx{c3}\(rsx{a9}\(dq)]  \(rs\(rs> [2,3,\(dqh\('e\(dq]
@@ -615,10 +615,10 @@ Output:
 4 lines, total 50
 .EE
 .SH Templates and \f[CB]unpack\f[B]
-\f[CR]unpack(t, b)\f[R] reads a \f[CR]bytes\f[R] value by a template
+\f[CR]unpack(t, b)\f[R] reads a \f[CR][byte]\f[R] by a template
 \f[CR]t{\&...}\f[R] and gives a list, with names where the template has
 them.
-It has to cover the data; a text field is \f[CR]bytes\f[R].
+It has to cover the data; a text field is \f[CR][byte]\f[R].
 Every template is given a name, \f[CR]tpl_\&...\f[R]; the table at the
 end of the section lists them, with what each one reads.
 The examples are sessions, as the REPL shows them: \f[CR]? \f[R] starts

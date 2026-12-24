@@ -731,12 +731,12 @@ total  \(rs\(rs> 12
 .EE
 .SH Templates (spec \(sc5d)
 Built: \f[CR]unpack(t, b)\f[R] and \f[CR]unpack(t, b, given: g)\f[R] on
-a \f[CR]bytes\f[R] value, with every form that the template parser
-reads; \f[CR]pack(t, r)\f[R], the simple version (generation 41, spec
-\(sc5d \(dqThe writer\(aqs rules\(dq); the template parser reads, and
-the \f[CR]template\f[R] value (\f[CR]t{\&...}\f[R],
-\f[CR]template(s)\f[R], the join \f[CR]t{[t, u]}\f[R]; \f[CR]\(ti\f[R]
-and \f[CR]\(ti*\f[R] of templates are an error, spec \(sc5d).
+a \f[CR][byte]\f[R], with every form that the template parser reads;
+\f[CR]pack(t, r)\f[R], the simple version (generation 41, spec \(sc5d
+\(dqThe writer\(aqs rules\(dq); the template parser reads, and the
+\f[CR]template\f[R] value (\f[CR]t{\&...}\f[R], \f[CR]template(s)\f[R],
+the join \f[CR]t{[t, u]}\f[R]; \f[CR]\(ti\f[R] and \f[CR]\(ti*\f[R] of
+templates are an error, spec \(sc5d).
 Sentences of the spec that still say \(dq\f[CR]unpack\f[R] is not
 built\(dq are older than that build.
 .PP
@@ -789,7 +789,7 @@ T}@T{
 decided
 T}@T{
 \f[CR]we exited <error(\(dqunpack(b\(rs\(dqC n\(rs\(dq, b\(rs\(dqA\(rs\(rsx{00}\(rs\(rsx{01}\(rs\(dq): the first argument is not a template (template(s) makes one of a str)\(dq)> at 1:1\f[R]
-(a template in a \f[CR]bytes\f[R] value)
+(a template in a \f[CR][byte]\f[R])
 T}@T{
 \f[CR]unpack(template(b\(dqC n\(dq), b\(dqA\(rsx{00}\(rsx{01}\(dq) \(rs\(rs [65,1]\f[R]
 T}
@@ -1188,8 +1188,8 @@ The same name twice in one destructuring declaration is a compile error
 .br
 \f[CR][rud1] my([q, q]= [1, 2]); q \(rs\(rs 1:1 error duplicate declaration \(aqq\(aq\f[R]
 .IP \(bu 2
-A template can be made of a \f[CR]bytes\f[R] value (spec \(sc5d: the way
-to names that are not UTF\-8).
+A template can be made of a \f[CR][byte]\f[R] (spec \(sc5d: the way to
+names that are not UTF\-8).
 .br
 \f[CR][rud1] template(b\(dqC n\(dq) \(rs\(rs t{C n}\f[R]
 .IP \(bu 2

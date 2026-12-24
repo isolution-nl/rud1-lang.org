@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -36,17 +36,17 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
 - **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`names`](#names), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`env.names`](#env.names), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **sql**: [`sql`](#sql), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.misses`](#.misses), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.tries`](#.tries), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`ber`](#ber), [`bool`](#bool), [`bytes`](#bytes), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
@@ -69,7 +69,7 @@ whether a and b are not identical, the negation of ===; it does not chain
 <a id="op-23"></a>
 ### `#v` (operators)
 
-the length of v, len(v): the elements of a list (oo for an endless one), the characters (grapheme clusters) of a str, the bytes of a bytes value
+the length of v, len(v): the elements of a list (oo for an endless one), the characters (grapheme clusters) of a str, the bytes of a \[byte\]
 
 <a id="op-25"></a>
 ### `a % b` (operators)
@@ -231,8 +231,8 @@ the seconds before the nearest deadline, oo with none
 
 one item of the handle h, up to and including the next match of its separator ("\\n" by default) or of sep for this call, without it when h.\_does\_chomp() is True; eod at the end; undef when nothing came within timeout seconds; line() standard input's; all the items to the end, a list: \[str\](h), \[x \| x \<- h\] (ASH 87)
 
-<a id=".misses"></a>
-### `t._misses()` (tasks)
+<a id=".miss"></a>
+### `t._miss()` (tasks)
 
 the heartbeats the child-process t has missed
 
@@ -376,8 +376,8 @@ the id of the task t, a list of ints; .\_tid, the noun, the id of the task that 
 
 e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own
 
-<a id=".tries"></a>
-### `t._tries()` (tasks)
+<a id=".try"></a>
+### `t._try()` (tasks)
 
 the tries of the child-process t so far, its retries counted
 
@@ -595,6 +595,11 @@ the aspect of bytes as the code points of UTF-8, strict: a byte sequence that is
 
 the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; a str by characters; its value form \_\[\_\], (v, i) -\> v\[i\]
 
+<a id="op-5b-62-79-74-65-5d"></a>
+### `[byte](x[, form])` (types)
+
+the UTF-8 bytes of the str x (of its form), \#\[byte\]("é") is 2; of a list its numbers from -128 to 255; a list of byte, printed b"…", kept as small as the bytes are; str(b) the str of the bytes b, well-formed UTF-8
+
 <a id="op-5c"></a>
 ### `M\` (operators)
 
@@ -776,7 +781,6 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 - error(x) → .\_error(x)
 - errorf(x) → .\_errorf(x)
 - len(x) → .\_len(x)
-- names(x) → .\_names(x)
 - now(x) → .\_now(x)
 - pack(x) → .\_pack(x)
 - open(x) → .\_open(x)
@@ -791,7 +795,7 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 - today(x) → .\_today(x)
 - unpack(x) → .\_unpack(x)
 - task(x) → .\_task(x)
-- timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(steps: n).\_await() n rounds of the tasks (pure)
+- timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(step: n).\_await() n rounds of the tasks (pure)
 - apply(f, L) → L.\_apply(f) -- the list is the receiver (the author, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
 - await(x) → .\_await(x)
 - call(f, L) → L.\_call(f)
@@ -840,7 +844,7 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 - round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
 - mark\_once(x) → .\_mark\_once(x) -- mark\_once, field and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's
 - field(r, k) → .\_field(r, k)
-- env.get(k) → .\_env.get(k) -- as env.names()
+- env.get(k) → .\_env.get(k) -- as \[key\](.\_env)
 - fs.read(p) → .\_fs.read(p) -- as the other fs. functions
 - process.start\_time() → .\_process.start\_time()
 
@@ -851,7 +855,7 @@ reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK
 
 The startup module has `reverse(L)`, `opt(args, spec)` and `str.split(s, x)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
-A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])` gives the options by name and the operands as `args:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
+A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])` gives the options by name and the operands as `arg:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
 Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
 
@@ -865,7 +869,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 
 regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 
-The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on bytes by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
+The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on a \[byte\] by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
 
 Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(match(s)= s)`.
 
@@ -1061,17 +1065,12 @@ x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("F
 
 what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
 
-The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or bytes value), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or bytes literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or \[byte\]), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or \[byte\] literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
 
 ```
 ? use("bool_mode").lax(); my(f(L)= if(L, "y", "n")); f([0])
 > "y"
 ```
-
-<a id="bytes"></a>
-### `bytes(x[, form])` (types)
-
-the UTF-8 bytes of the str x (of its form), \#bytes("é") is 2; of a list its numbers from -128 to 255; bytes() the type; str(b) the str of the bytes b, well-formed UTF-8
 
 <a id="call"></a>
 ### `call(f, L)` (lists)
@@ -1164,14 +1163,14 @@ the continued fraction of the nearest of x's convergents: contfrac.nearest(1/3) 
 <a id="convert"></a>
 ### `convert(p, x)` (data)
 
-x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or bytes, the result bytes
+x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or a \[byte\], the result a \[byte\]
 
 ```
 ? my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)
 > b"31/2026"
 ```
 
-Calls: [`bytes`](#bytes), [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
+Calls: [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
 
 <a id="csv"></a>
 ### `csv` (csv)
@@ -1319,17 +1318,12 @@ the files of the folder at path, read when compiled: a list of \[name, bytes\]
 <a id="env"></a>
 ### `env` (program)
 
-the name space of the process's environment: env.get(name), env.names(); .\_env the whole record
+the name space of the process's environment: env.get(name); .\_env the whole record, \[key\](.\_env) its names
 
 <a id="env.get"></a>
 ### `env.get(name)` (program)
 
 the value of the environment variable name, a str; undef where it is not set
-
-<a id="env.names"></a>
-### `env.names()` (program)
-
-the names of the process's environment variables, sorted
 
 <a id="err"></a>
 ### `err(@v)` (program)
@@ -1548,7 +1542,7 @@ Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`if`](#if)
 
 the paths the pattern p names, sorted: in each part between / a \* any
 
-characters, ? one, \[…\] one of a set, \[!…\] one not in it, and a part \*\* any number of folders (none too), each path below there when it ends p; a name with a dot first only where the part has one (the shell's rule): fs.tree.glob("doc/fpov/\*.tex")
+characters, ? one, \[…\] one of a set, \[a-f\] a range too, \[!…\] one not in it, and a part \*\* any number of folders (none too), each path below there when it ends p; a name with a dot first only where the part has one (the shell's rule): fs.tree.glob("doc/fpov/\*.tex")
 
 Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set), [`split`](#split)
 
@@ -1609,7 +1603,7 @@ the value of e, or, where e is an error (or another state), h applied to it: gua
 <a id="hash"></a>
 ### `hash` (hash)
 
-the hashes of a str or bytes (queue 328, batch 67), each the runtime's own behind a \_\_CORE\_\_
+the hashes of a str or a \[byte\] (queue 328, batch 67), each the runtime's own behind a \_\_CORE\_\_
 
 function (ANP.2): use("hash"); hash.sha256\_hex("abc"). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, its 32 bytes; [`hash.sha256_hex`](#hash.sha256_hex)(x) the same as 64 lower-case hex digits, as sha256sum writes it.
 
@@ -1625,7 +1619,7 @@ Calls: [`__CORE__.sha256`](#__CORE__.sha256)
 <a id="hash.sha256_hex"></a>
 ### `hash.sha256_hex(x)` (hash)
 
-the SHA-256 of the str or bytes x as 64 lower-case hex digits, as sha256sum
+the SHA-256 of the str or \[byte\] x as 64 lower-case hex digits, as sha256sum
 
 writes it: hash.sha256\_hex("abc") starts "ba7816bf"
 
@@ -1821,6 +1815,11 @@ whether x holds a value, no state (undef, unset, inf): a bool, the error passed 
 
 whether the optional parameter p was left out of the call
 
+<a id="key"></a>
+### `key(x)` (types)
+
+another name of str, for the name of an element: \[key\](d) is the names of the elements of the list d, "" for one without: \[key\](\[a: 1, 2\]) is \["a",""\]
+
 <a id="lcm"></a>
 ### `lcm(x, @y[...1])` (numbers)
 
@@ -1863,7 +1862,7 @@ leave counting while loops only: leave.while() ends the nearest while, leave.whi
 <a id="len"></a>
 ### `len(v)` (lists)
 
-the length of v, as \#v: the elements of a list, the characters (grapheme clusters) of a str, the bytes of a bytes value; inside v\[ … \] a bare \# is that of v, v\[\# - 1\] its last element
+the length of v, as \#v: the elements of a list, the characters (grapheme clusters) of a str, the bytes of a \[byte\]; inside v\[ … \] a bare \# is that of v, v\[\# - 1\] its last element
 
 <a id="lift"></a>
 ### `lift(m)` (numbers)
@@ -1920,7 +1919,7 @@ mark\_once when the bool c is True; once the flag is set c is not evaluated
 <a id="match"></a>
 ### `match(r, s)` (text)
 
-whether the regex r matches in the str or bytes s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each \[pos:, len:, text:, kids:\] (pos and len in grapheme clusters on a str, in bytes on bytes; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; \[\] when there is none
+whether the regex r matches in the str or \[byte\] s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each \[pos:, len:, text:, kids:\] (pos and len in grapheme clusters on a str, in bytes on a \[byte\]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; \[\] when there is none
 
 ```
 ? my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]
@@ -1977,11 +1976,6 @@ declares names for the rest of the block: my(x= 1), my(f(x)= x + 1), my.mut(i= 0
 ### `named(p)` (lists)
 
 the named elements of the list p only: named(\[1, b: 2\]) is \[b:2\]
-
-<a id="names"></a>
-### `names(p)` (lists)
-
-the names of the elements of the list p, "" for an unnamed one: names(\[a: 1, 2\]) is \["a",""\]
 
 <a id="nat"></a>
 ### `nat(x)` (types)
@@ -2086,15 +2080,15 @@ a handle on the file at path, for reading; open(path).\_mode(k) another kind, a 
 <a id="opt"></a>
 ### `opt(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and args: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; args: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
 
 ```
 ? opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
-> [n:5,args:["x"]]
+> [n:5,arg:["x"]]
 ? opt(["-n", "5"], [n: 3, count: 7])
-> [n:5,count:7,args:[,]]
+> [n:5,count:7,arg:[,]]
 ? opt(["-lw", "a", "b"], [l: [short: "l", type: bool()], w: [short: "w", type: bool()]], ["FILE..."])
-> [l:True,w:True,args:["a","b"]]
+> [l:True,w:True,arg:["a","b"]]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_prog), [`__CORE__.opt_spec`](#__CORE__.opt_spec), [`__CORE__.opt_usage_line`](#__CORE__.opt_usage_line), [`__CORE__.opt_value`](#__CORE__.opt_value), [`__CORE__.opt_word`](#__CORE__.opt_word), [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`split`](#split), [`while`](#while)
@@ -2230,7 +2224,7 @@ the number x, checked to have a real value
 <a id="regex"></a>
 ### `regex(s)` (text)
 
-the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on bytes by bytes
+the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes
 
 ```
 ? regex("[0..9]+")
@@ -2240,7 +2234,7 @@ the str s as a regular expression, compiled at run time, an invalid one an error
 <a id="repeat"></a>
 ### `repeat(s, n)` (lists)
 
-s repeated n times, a str, a list or a bytes value, as s \~\* n
+s repeated n times, a str, a list or a \[byte\], as s \~\* n
 
 <a id="return"></a>
 ### `return(v)` (control)
@@ -2257,7 +2251,7 @@ the elements of the list L last first, or the characters of the str L
 > [[3,2,1],"cba", [,]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if)
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -2504,7 +2498,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, bytes, lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
 
 ```
 ? sort([3, 1, 2])
@@ -2805,7 +2799,7 @@ the version of Unicode the text functions follow, \[major, minor, update\]
 <a id="subst"></a>
 ### `subst(r, s, t, count= oo)` (text)
 
-s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or bytes; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
 
 ```
 ? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
@@ -2883,7 +2877,7 @@ the seconds since 1970-01-01 UTC, a real
 <a id="timer"></a>
 ### `timer(s)` (tasks)
 
-a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(steps: n) after n rounds of the tasks, pure; awaited as any task (AQJ)
+a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step: n) after n rounds of the tasks, pure; awaited as any task (AQJ)
 
 <a id="today"></a>
 ### `today()` (program)
@@ -3286,12 +3280,12 @@ the aspect of bytes as protobuf's zigzag varints
 <a id="op-7e"></a>
 ### `a ~ b` (operators)
 
-the concatenation of a and b: two str, two lists or two bytes values
+the concatenation of a and b: two str, two lists or two \[byte\]
 
 <a id="op-7e-2a"></a>
 ### `s ~* n` (operators)
 
-s repeated n times, a str, a list or a bytes value: "ab" \~\* 3 is "ababab", as repeat(s, n)
+s repeated n times, a str, a list or a \[byte\]: "ab" \~\* 3 is "ababab", as repeat(s, n)
 
 <a id="op-7e-2a-3d"></a>
 ### `x~*= e` (operators)
@@ -3451,7 +3445,7 @@ Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.ha
 <a id="__CORE__.elements"></a>
 ### `__CORE__.elements(v)` (__CORE__)
 
-the arguments, or the elements of a single list, str or bytes argument
+the arguments, or the elements of a single list or str argument
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
@@ -3465,7 +3459,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elemen
 <a id="__CORE__.fits"></a>
 ### `__CORE__.fits(ty, x, v, c)` (__CORE__)
 
-c = \[t, L\]: of a bytes value its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
+c = \[t, L\]: of a \[byte\] its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
 
 Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
 
@@ -3544,7 +3538,7 @@ Calls: [`__CORE__.h_chomping`](#__CORE__.h_chomping), [`__CORE__.h_line`](#__COR
 
 whether the list r has a part named s
 
-Calls: [`and`](#and), [`names`](#names)
+Calls: [`and`](#and)
 
 <a id="__CORE__.heartbeat_in"></a>
 ### `__CORE__.heartbeat_in(h)` (__CORE__)
@@ -3568,9 +3562,9 @@ the hook points of a task (A121)
 <a id="__CORE__.hooks_check"></a>
 ### `__CORE__.hooks_check(h)` (__CORE__)
 
-h, a hooks: record whose parts are named by hook points (A121); else an error naming the first other
+h, a hook: record whose parts are named by hook points (A121); else an error naming the first other
 
-Calls: [`__CORE__.hook_names`](#__CORE__.hook_names), [`error`](#error), [`if`](#if), [`names`](#names)
+Calls: [`__CORE__.hook_names`](#__CORE__.hook_names), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.hyper"></a>
 ### `__CORE__.hyper(op, f, a, b, side)` (__CORE__)
@@ -3650,7 +3644,7 @@ Calls: [`sint`](#sint), [`sum`](#sum)
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
-the kind of x as a message names it: "a bool", "a str", "a list", "a bytes value", "a number" (oo and -oo too, decision 717); "" if not defined
+the kind of x as a message names it: "a bool", "a str", "a list", "a \[byte\]", "a number" (oo and -oo too, decision 717); "" if not defined
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
@@ -3721,7 +3715,7 @@ Calls: [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while
 
 the last part of r named s; d when none
 
-Calls: [`for`](#for), [`if`](#if), [`names`](#names)
+Calls: [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.nat_max"></a>
 ### `__CORE__.nat_max(@v[1...])` (__CORE__)
@@ -3805,7 +3799,7 @@ Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`
 
 a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
-Calls: [`and`](#and), [`if`](#if), [`names`](#names), [`or`](#or)
+Calls: [`and`](#and), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.opt_given"></a>
 ### `__CORE__.opt_given(op, n, o)` (__CORE__)
@@ -3833,7 +3827,7 @@ Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [
 
 the option n of opt's spec, its record o checked: \[name, short or "", type, not required, default\]
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`names`](#names), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
 
 <a id="__CORE__.opt_prog"></a>
 ### `__CORE__.opt_prog()` (__CORE__)
@@ -3847,7 +3841,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
 
 opt's spec and operands checked: \[the options, each as opt\_option gives it, the operands, each as opt\_operand gives it\]
 
-Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__CORE__.opt_operand), [`__CORE__.opt_option`](#__CORE__.opt_option), [`and`](#and), [`error`](#error), [`if`](#if), [`names`](#names), [`or`](#or)
+Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__CORE__.opt_operand), [`__CORE__.opt_option`](#__CORE__.opt_option), [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.opt_usage"></a>
 ### `__CORE__.opt_usage(spec, @operands[...1])` (__CORE__)
@@ -3897,7 +3891,7 @@ Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.t
 <a id="__CORE__.part"></a>
 ### `__CORE__.part(v, i, n)` (__CORE__)
 
-the n elements of v from i on, a bytes value of a bytes value, a str of a str
+the n elements of v from i on, a \[byte\] of a \[byte\], a str of a str
 
 Calls: [`if`](#if)
 
@@ -3991,7 +3985,7 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 <a id="__CORE__.read_on"></a>
 ### `__CORE__.read_on(t, f)` (__CORE__)
 
-the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself never gives a list
+the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself gives no list but the \[byte\] of a raw one
 
 Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`and`](#and), [`field`](#field), [`is_defined`](#is_defined), [`while`](#while)
 
@@ -4075,7 +4069,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`if
 <a id="__CORE__.seq"></a>
 ### `__CORE__.seq(x)` (__CORE__)
 
-the elements of a str or a bytes value as a list (spec §7a.1, VQ), else x
+the elements of a str or a \[byte\] as a list (spec §7a.1, VQ), else x
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
@@ -4122,7 +4116,7 @@ Calls: [`sint`](#sint), [`sum`](#sum)
 <a id="__CORE__.slice"></a>
 ### `__CORE__.slice(op, v, a, b, x)` (__CORE__)
 
-v with v\[a..b\] replaced by x, a list or a bytes value as v is (spec §5)
+v with v\[a..b\] replaced by x, a list as v is (spec §5)
 
 Calls: [`__CORE__.as_part`](#__CORE__.as_part), [`__CORE__.part`](#__CORE__.part), [`__CORE__.slice_why`](#__CORE__.slice_why), [`__CORE__.value_why`](#__CORE__.value_why), [`error`](#error), [`if`](#if)
 
@@ -4453,6 +4447,13 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
 Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
+<a id="__CORE__.two_cases"></a>
+### `__CORE__.two_cases(f, why, v)` (__CORE__)
+
+the error of a call of f with the arguments v that two of its definitions take, neither the nearer up the type tree (ASM, batch 119)
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error)
+
 <a id="__CORE__.typed_rest"></a>
 ### `__CORE__.typed_rest(f, v)` (__CORE__)
 
@@ -4561,7 +4562,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`]
 
 L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
-Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.white_space"></a>
 ### `__CORE__.white_space(ch)` (__CORE__)
@@ -4743,7 +4744,7 @@ Calls: [`format.fmt_limits`](#format.fmt_limits), [`if`](#if), [`max`](#max), [`
 
 the parts and, for each, how the tree takes its value (none: \[\])
 
-Calls: [`for`](#for), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_percent`](#format.fmt_percent), [`if`](#if), [`names`](#names), [`pack`](#pack), [`str`](#str), [`template`](#template), [`unpack`](#unpack)
+Calls: [`for`](#for), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_percent`](#format.fmt_percent), [`if`](#if), [`pack`](#pack), [`str`](#str), [`template`](#template), [`unpack`](#unpack)
 
 <a id="format.fmt_plain"></a>
 ### `format.fmt_plain(cv, f, c, prec, left, sharp)` (format)
@@ -4810,14 +4811,14 @@ Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_
 
 AQE (queue 449, batch 79): the format with each field's index %N$ taken out and the values in the fields' order, a value as often as its fields take it; a field past the values, fields with and without an index together: an error each; a value no field takes is none (AQE addition 3)
 
-Calls: [`error`](#error), [`for`](#for), [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+Calls: [`error`](#error), [`for`](#for), [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
 
 <a id="format.fmt_unstar"></a>
 ### `format.fmt_unstar(s, v)` (format)
 
 the format with each \* replaced by its value, and the other values
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_index`](#format.fmt_index), [`format.fmt_is_number`](#format.fmt_is_number), [`if`](#if), [`names`](#names), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_index`](#format.fmt_index), [`format.fmt_is_number`](#format.fmt_is_number), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
 
 <a id="format.fmt_vector"></a>
 ### `format.fmt_vector(cv, c)` (format)
@@ -4852,7 +4853,7 @@ the regex of one part of a pattern, a name of a folder: \* any characters, ?
 
 one, \[…\] one of a set (\[!…\] one not in it), the rest as written
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`regex`](#regex)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`fs.tree.tree_set_re`](#fs.tree.tree_set_re), [`grapheme`](#grapheme), [`if`](#if), [`regex`](#regex)
 
 <a id="fs.tree.tree_runs"></a>
 ### `fs.tree.tree_runs(p)` (fs.tree)
@@ -4862,6 +4863,15 @@ whether p is a file this process may run (access(2) with X\_OK: its owner,
 its group and the rest as the system reads them)
 
 Calls: [`and`](#and)
+
+<a id="fs.tree.tree_set_re"></a>
+### `fs.tree.tree_set_re(cs)` (fs.tree)
+
+the regex class of the text cs that a pattern has between \[ and \]: a-f a range, ! first none of
+
+them, any other character itself
+
+Calls: [`subst`](#subst)
 
 <a id="fs.tree.tree_shown"></a>
 ### `fs.tree.tree_shown(d)` (fs.tree)
@@ -4999,7 +5009,7 @@ Calls: [`if`](#if), [`split`](#split)
 
 the str s, each character of it not in the str ok nor unreserved as its bytes (UTF-8), each %XX
 
-Calls: [`and`](#and), [`bytes`](#bytes), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
+Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
 
 <a id="url.scheme_of"></a>
 ### `url.scheme_of(s)` (url)

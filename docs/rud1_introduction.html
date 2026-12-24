@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -542,7 +542,7 @@ A list is a value: a copy does not change with the original.</p>
 and assigned as <code>p.name</code>, and is still reached by its position. A matrix is a list of rows,
 written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], names(p)]</code></td><td class="r"><code>[&quot;Ada&quot;,1815, [&quot;name&quot;,&quot;born&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], [key](p)]</code></td><td class="r"><code>[&quot;Ada&quot;,1815, [&quot;name&quot;,&quot;born&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
@@ -562,7 +562,7 @@ family:</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.split(&quot;a,b,c&quot;, &quot;,&quot;), str.join(&quot;-&quot;, [&quot;a&quot;, &quot;b&quot;])]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;a-b&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.substr(&quot;héllo&quot;, 1, 3), str.substr(&quot;héllo&quot;, -2)]</code></td><td class="r"><code>[&quot;éll&quot;,&quot;lo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[grapheme(&quot;hé&quot;), codepoint(&quot;hé&quot;)]</code></td><td class="r"><code>[[&quot;h&quot;,&quot;é&quot;], [\x{68},\x{e9}]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(&quot;NFC&quot;), #s._bytes()]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(&quot;NFC&quot;), #[byte](s)]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str([104, 233]), str.to_titlecase_first(&quot;ada&quot;)]</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ABC&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;abc&quot;]</code></td></tr>
 </table></div>
@@ -573,11 +573,11 @@ family:</p>
 <code>str.to_lowercase_first</code>, <code>str.to_titlecase_first</code>, <code>str.to_uppercase</code>,
 <code>str.unicode_version</code>. Two more names exist and give an <code>error</code> that says "not built
 yet": <code>str.is_titlecase</code>, <code>str.to_titlecase</code>. The views of a <code>str</code> are named by
-what they give (AQP): <code>codepoint(s)</code>, <code>grapheme(s)</code>, <code>bytes(s)</code>, <code>NFC(s)</code>, <code>NFD(s)</code>,
+what they give (AQP): <code>codepoint(s)</code>, <code>grapheme(s)</code>, <code>[byte](s)</code>, <code>NFC(s)</code>, <code>NFD(s)</code>,
 <code>NFKC(s)</code>, <code>NFKD(s)</code>, <code>NF1C(s)</code>.</p>
-<p><code>bytes</code> is the type of raw bytes, written <code>b"…"</code>, with <code>\x{89}</code> for a byte in hex. <code>#b</code> counts
-bytes, <code>b[i]</code> is one byte, a number (<code>uint(b)</code> the numbers of all the bytes), <code>b[1..2]</code> is a <code>bytes</code> value of two, and <code>str(b)</code> is the text when the bytes are well-formed
-UTF-8 (an <code>error</code> when they are not). A <code>str</code> and a <code>bytes</code> value do not mix under <code>~</code> or a
+<p><code>[byte]</code> is the type of raw bytes, written <code>b"…"</code>, with <code>\x{89}</code> for a byte in hex. <code>#b</code> counts
+bytes, <code>b[i]</code> is one byte, a number (<code>uint(b)</code> the numbers of all the bytes), <code>b[1..2]</code> is a <code>[byte]</code> of two, and <code>str(b)</code> is the text when the bytes are well-formed
+UTF-8 (an <code>error</code> when they are not). A <code>str</code> and a <code>[byte]</code> do not mix under <code>~</code> or a
 comparison.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(b= b&quot;\x{c3}\x{a9}t&quot;);</code></td><td class="r"></td></tr>
@@ -666,7 +666,7 @@ while
 designed yet: standard input is all a program reads.</p>
 <h2 id="templates-and-unpack">Templates and <code>unpack</code></h2>
 <p>Binary data and text formats are read with a template: a description of the data, in a
-language of its own, written <code>t{…}</code>. <code>unpack(t, b)</code> reads the <code>bytes</code> value <code>b</code> by the
+language of its own, written <code>t{…}</code>. <code>unpack(t, b)</code> reads the <code>[byte]</code> <code>b</code> by the
 template <code>t</code> and gives a list in which each named field is a named element. In the
 author's words, the templates are "a language-within-a-language, PCRE-on-steroids", with no
 regular expression underneath.</p>
@@ -678,7 +678,7 @@ regular expression underneath.</p>
 </table></div>
 <p>A text with its length in front. <code>C/a</code> is a count in one byte, then that many bytes of
 text; the count is part of the result. A quoted text has to be there as it is written, and
-<code>x*</code> skips what is left. A text field is <code>bytes</code>, to be cast when it is text.</p>
+<code>x*</code> skips what is left. A text field is <code>[byte]</code>, to be cast when it is text.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(t{&quot;ID&quot; name:C/a age:C x*}, b&quot;ID\x{03}Ada\x{24}rest&quot;));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[b&quot;ID&quot;,3,name:b&quot;Ada&quot;,age:36,b&quot;rest&quot;]</code></td></tr>

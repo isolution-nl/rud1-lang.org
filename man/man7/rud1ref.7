@@ -133,7 +133,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]col\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
 \f[CR]fold\f[R], \f[CR]int.max\f[R], \f[CR]int.min\f[R],
 \f[CR]int.prod\f[R], \f[CR]int.sort\f[R], \f[CR]int.sum\f[R],
-\f[CR]len\f[R], \f[CR]named\f[R], \f[CR]names\f[R], \f[CR]nat.max\f[R],
+\f[CR]len\f[R], \f[CR]named\f[R], \f[CR]nat.max\f[R],
 \f[CR]nat.min\f[R], \f[CR]nat.prod\f[R], \f[CR]nat.sort\f[R],
 \f[CR]nat.sum\f[R], \f[CR]random.stream\f[R], \f[CR]rat.max\f[R],
 \f[CR]rat.min\f[R], \f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R],
@@ -178,13 +178,13 @@ A name never lands on one you have, nor on a bare one such as
 \f[B]program\f[R]: \f[CR].default.task\f[R], \f[CR].env\f[R],
 \f[CR].id2msg\f[R], \f[CR].sys\f[R], \f[CR]abort\f[R], \f[CR]alert\f[R],
 \f[CR]dbg\f[R], \f[CR]embed\f[R], \f[CR]embed.dir\f[R], \f[CR]env\f[R],
-\f[CR]env.get\f[R], \f[CR]env.names\f[R], \f[CR]err\f[R],
-\f[CR]error\f[R], \f[CR]errorf\f[R], \f[CR]exit\f[R],
-\f[CR]exit_status\f[R], \f[CR]info\f[R], \f[CR]mark\f[R],
-\f[CR]mark_once\f[R], \f[CR]mark_once_if\f[R], \f[CR]notice\f[R],
-\f[CR]now\f[R], \f[CR]opt\f[R], \f[CR]opt.usage\f[R], \f[CR]panic\f[R],
-\f[CR]process\f[R], \f[CR]process.start_time\f[R], \f[CR]time\f[R],
-\f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R], \f[CR]warn\f[R]
+\f[CR]env.get\f[R], \f[CR]err\f[R], \f[CR]error\f[R], \f[CR]errorf\f[R],
+\f[CR]exit\f[R], \f[CR]exit_status\f[R], \f[CR]info\f[R],
+\f[CR]mark\f[R], \f[CR]mark_once\f[R], \f[CR]mark_once_if\f[R],
+\f[CR]notice\f[R], \f[CR]now\f[R], \f[CR]opt\f[R], \f[CR]opt.usage\f[R],
+\f[CR]panic\f[R], \f[CR]process\f[R], \f[CR]process.start_time\f[R],
+\f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R],
+\f[CR]warn\f[R]
 .IP \(bu 2
 \f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.sql\f[R], \f[CR]sql.str\f[R]
 .IP \(bu 2
@@ -197,13 +197,13 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]tasks\f[R]: \f[CR].alarm\f[R], \f[CR].alive\f[R],
 \f[CR].await\f[R], \f[CR].deadline\f[R], \f[CR].heritage\f[R],
-\f[CR].job\f[R], \f[CR].left\f[R], \f[CR].misses\f[R], \f[CR].now\f[R],
+\f[CR].job\f[R], \f[CR].left\f[R], \f[CR].miss\f[R], \f[CR].now\f[R],
 \f[CR].pipe\f[R], \f[CR].report\f[R], \f[CR].run\f[R],
 \f[CR].signal\f[R], \f[CR].signal.clear\f[R], \f[CR].signal.hup\f[R],
 \f[CR].signal.int\f[R], \f[CR].signal.term\f[R],
 \f[CR].signal.usr1\f[R], \f[CR].signal.usr2\f[R],
 \f[CR].signal.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
-\f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].tries\f[R],
+\f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].try\f[R],
 \f[CR].yield_every\f[R], \f[CR]pipe\f[R], \f[CR]signal\f[R],
 \f[CR]task\f[R], \f[CR]timer\f[R]
 .IP \(bu 2
@@ -226,30 +226,30 @@ A name never lands on one you have, nor on a bare one such as
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
 \f[CR]UTF_32BE\f[R], \f[CR]UTF_32LE\f[R], \f[CR]UTF_8\f[R],
-\f[CR]ber\f[R], \f[CR]bool\f[R], \f[CR]bytes\f[R], \f[CR]decimal\f[R],
+\f[CR][byte]\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R], \f[CR]decimal\f[R],
 \f[CR]f64\f[R], \f[CR]int\f[R], \f[CR]int16\f[R], \f[CR]int16be\f[R],
 \f[CR]int16le\f[R], \f[CR]int24\f[R], \f[CR]int24be\f[R],
 \f[CR]int24le\f[R], \f[CR]int32\f[R], \f[CR]int32be\f[R],
 \f[CR]int32le\f[R], \f[CR]int64\f[R], \f[CR]int64be\f[R],
-\f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]is_T\f[R], \f[CR]list\f[R],
-\f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R], \f[CR]real\f[R],
-\f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R], \f[CR]s16le\f[R],
-\f[CR]s24\f[R], \f[CR]s24be\f[R], \f[CR]s24le\f[R], \f[CR]s32\f[R],
-\f[CR]s32be\f[R], \f[CR]s32le\f[R], \f[CR]s64\f[R], \f[CR]s64be\f[R],
-\f[CR]s64le\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]sleb128\f[R],
-\f[CR]srat\f[R], \f[CR]str\f[R], \f[CR]u1\f[R], \f[CR]u128\f[R],
-\f[CR]u16\f[R], \f[CR]u16be\f[R], \f[CR]u16le\f[R], \f[CR]u24\f[R],
-\f[CR]u24be\f[R], \f[CR]u24le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R],
-\f[CR]u32le\f[R], \f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R],
-\f[CR]u8\f[R], \f[CR]uint\f[R], \f[CR]uint1\f[R], \f[CR]uint16\f[R],
-\f[CR]uint16be\f[R], \f[CR]uint16le\f[R], \f[CR]uint2\f[R],
-\f[CR]uint24\f[R], \f[CR]uint24be\f[R], \f[CR]uint24le\f[R],
-\f[CR]uint32\f[R], \f[CR]uint32be\f[R], \f[CR]uint32le\f[R],
-\f[CR]uint4\f[R], \f[CR]uint64\f[R], \f[CR]uint64be\f[R],
-\f[CR]uint64le\f[R], \f[CR]uint8\f[R], \f[CR]uleb128\f[R],
-\f[CR]urat\f[R], \f[CR]utf16\f[R], \f[CR]utf16be\f[R],
-\f[CR]utf16le\f[R], \f[CR]utf32\f[R], \f[CR]utf8\f[R],
-\f[CR]varint\f[R], \f[CR]zigzag\f[R]
+\f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]is_T\f[R], \f[CR]key\f[R],
+\f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R],
+\f[CR]real\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
+\f[CR]s16le\f[R], \f[CR]s24\f[R], \f[CR]s24be\f[R], \f[CR]s24le\f[R],
+\f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R], \f[CR]s64\f[R],
+\f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R],
+\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R], \f[CR]u1\f[R],
+\f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R], \f[CR]u16le\f[R],
+\f[CR]u24\f[R], \f[CR]u24be\f[R], \f[CR]u24le\f[R], \f[CR]u32\f[R],
+\f[CR]u32be\f[R], \f[CR]u32le\f[R], \f[CR]u64\f[R], \f[CR]u64be\f[R],
+\f[CR]u64le\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R], \f[CR]uint1\f[R],
+\f[CR]uint16\f[R], \f[CR]uint16be\f[R], \f[CR]uint16le\f[R],
+\f[CR]uint2\f[R], \f[CR]uint24\f[R], \f[CR]uint24be\f[R],
+\f[CR]uint24le\f[R], \f[CR]uint32\f[R], \f[CR]uint32be\f[R],
+\f[CR]uint32le\f[R], \f[CR]uint4\f[R], \f[CR]uint64\f[R],
+\f[CR]uint64be\f[R], \f[CR]uint64le\f[R], \f[CR]uint8\f[R],
+\f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
+\f[CR]utf16be\f[R], \f[CR]utf16le\f[R], \f[CR]utf32\f[R],
+\f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .IP \(bu 2
 \f[B]url\f[R]: \f[CR]url\f[R], \f[CR]url.fragment\f[R],
 \f[CR]url.query\f[R], \f[CR]url.str\f[R], \f[CR]url.url\f[R]
@@ -264,7 +264,7 @@ whether a and b are not identical, the negation of ===; it does not
 chain
 .SS \f[CB]#v\f[B] (operators)
 the length of v, len(v): the elements of a list (oo for an endless one),
-the characters (grapheme clusters) of a str, the bytes of a bytes value
+the characters (grapheme clusters) of a str, the bytes of a [byte]
 .SS \f[CB]a % b\f[B] (operators)
 the Euclidean remainder of whole numbers, from 0 to below |b|, as
 gp\(aqs %: \-7 % 3 is 2; in the REPL %N, % and %\(ga name its values
@@ -364,7 +364,7 @@ separator (\(dq\(rsn\(dq by default) or of sep for this call, without it
 when h._does_chomp() is True; eod at the end; undef when nothing came
 within timeout seconds; line() standard input\(aqs; all the items to the
 end, a list: [str](h), [x | x <\- h] (ASH 87)
-.SS \f[CB]t._misses()\f[B] (tasks)
+.SS \f[CB]t._miss()\f[B] (tasks)
 the heartbeats the child\-process t has missed
 .SS \f[CB]._now\f[B] (tasks)
 a reading of the nearest ticker, which moves it (\-p.ticker=count: the
@@ -462,7 +462,7 @@ task that runs
 .SS \f[CB]._timeout(s, e)\f[B] (tasks)
 e under a deadline s seconds on, never later than an outer one; past it
 the error [timeout.expired]; oo no deadline of its own
-.SS \f[CB]t._tries()\f[B] (tasks)
+.SS \f[CB]t._try()\f[B] (tasks)
 the tries of the child\-process t so far, its retries counted
 .SS \f[CB]h._write(x)\f[B] (io)
 the bytes (or the text) x to the handle h as they are; ._write(x)
@@ -596,6 +596,11 @@ the element i of v, from 0, a negative i from the end: [1,2,3][\-1] is
 3; v[i ..
 j] the elements i to j; a str by characters; its value form _[_], (v, i)
 \-> v[i]
+.SS \f[CB][byte](x[, form])\f[B] (types)
+the UTF\-8 bytes of the str x (of its form), #[byte](\(dq\('e\(dq) is 2;
+of a list its numbers from \-128 to 255; a list of byte, printed
+b\(dq\&...\(dq, kept as small as the bytes are; str(b) the str of the
+bytes b, well\-formed UTF\-8
 .SS \f[CB]M\(rs\f[B] (operators)
 the transpose of the matrix M (a list of rows), as transpose(M):
 [1,2,3]\(rs is [[1], [2], [3]]; its value form _\(rs
@@ -896,8 +901,6 @@ errorf(x) \(-> ._errorf(x)
 .IP \(bu 2
 len(x) \(-> ._len(x)
 .IP \(bu 2
-names(x) \(-> ._names(x)
-.IP \(bu 2
 now(x) \(-> ._now(x)
 .IP \(bu 2
 pack(x) \(-> ._pack(x)
@@ -927,7 +930,7 @@ unpack(x) \(-> ._unpack(x)
 task(x) \(-> ._task(x)
 .IP \(bu 2
 timer(s) \(-> ._timer(s) \-\- a wait, a task that is awaited (AQJ, batch
-84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds
 of the tasks (pure)
 .IP \(bu 2
 apply(f, L) \(-> L._apply(f) \-\- the list is the receiver (the author,
@@ -1036,7 +1039,7 @@ core\(aqs
 .IP \(bu 2
 field(r, k) \(-> ._field(r, k)
 .IP \(bu 2
-env.get(k) \(-> ._env.get(k) \-\- as env.names()
+env.get(k) \(-> ._env.get(k) \-\- as [key](._env)
 .IP \(bu 2
 fs.read(p) \(-> ._fs.read(p) \-\- as the other fs.
 functions
@@ -1059,7 +1062,7 @@ its end, walked by \f[CR]for(line <\- stdin, \&...)\f[R] and
 \f[CR]while(stdin, \&...)\f[R]; \f[CR]str.chomp(line)\f[R] takes the LF
 off.
 \f[CR]opt(.\(rs_sys.arg, \(rs[n: \(rs[short: \(dqn\(dq, type: uint(), default: 10\(rs]\(rs], \(rs[\(dqWORD\(dq\(rs])\f[R]
-gives the options by name and the operands as \f[CR]args:\f[R]; a wrong
+gives the options by name and the operands as \f[CR]arg:\f[R]; a wrong
 argument writes the usage line on standard error and ends the program
 with status 2.
 .PP
@@ -1086,7 +1089,7 @@ The startup module has the regular expressions of the spec:
 \f[CR]regex(s)\f[R] and the literal \f[CR]re\(dq\&...\(dq\f[R],
 \f[CR]match(r, s)\f[R], \f[CR]matchall(r, s)\f[R] and
 \f[CR]subst(r, s, t)\f[R], RE2\(aqs syntax and semantics on a str by
-grapheme clusters, on bytes by bytes; this module gives their bare
+grapheme clusters, on a [byte] by bytes; this module gives their bare
 spellings, each another way of writing its core name, as
 \f[CR]bare_003\f[R] does.
 A split by a regex is no function of its own (queue 173, 2026\-12\-02):
@@ -1263,7 +1266,7 @@ default), strict (1), lax (2).
 Under dflt and lax a condition (of if, while, !, and, or, a guard) takes
 a value of any type by that type\(aqs view bool(x) (AQP: a view named by
 its target type): False for the type\(aqs zero or empty (0, \(dq\(dq,
-[], an empty record, set or bytes value), True for everything else
+[], an empty record, set or [byte]), True for everything else
 (\(dq0\(dq, [0], [[]] are True); a type of the program\(aqs by the
 caster its block gives, .bool.
 { T= \&...
@@ -1276,7 +1279,7 @@ company policy (a file of an overlay\(aqs __h/init_leave/ with
 use(\(dqbool_mode\(dq).strict();) moved the default to strict.
 The normalized code shows each condition under
 use(\(dqbool_mode\(dq).lax() as its comparison (n != 0, #L != 0), or as
-bool(x) where the type is not seen in the code; a text or bytes literal
+bool(x) where the type is not seen in the code; a text or [byte] literal
 as written.
 A literal condition is fixed when compiled, the compile error \(dqthis
 branch never runs\(dq (ALU), and so is a list written out (479).
@@ -1287,10 +1290,6 @@ it.
 ? use(\(dqbool_mode\(dq).lax(); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
 > \(dqy\(dq
 .EE
-.SS \f[CB]bytes(x[, form])\f[B] (types)
-the UTF\-8 bytes of the str x (of its form), #bytes(\(dq\('e\(dq) is 2;
-of a list its numbers from \-128 to 255; bytes() the type; str(b) the
-str of the bytes b, well\-formed UTF\-8
 .SS \f[CB]call(f, L)\f[B] (lists)
 f with the elements of L as its arguments, f(\(atL)
 .IP
@@ -1384,15 +1383,15 @@ the continued fraction of the nearest of x\(aqs convergents:
 contfrac.nearest(1/3) is [0,3]
 .SS \f[CB]convert(p, x)\f[B] (data)
 x through the pair p= [r, w]: read by r, written by w, its named fields
-passed on (A05.8); x a str or bytes, the result bytes
+passed on (A05.8); x a str or a [byte], the result a [byte]
 .IP
 .EX
 ? my(s= \(dq2026\-31\(dq); convert([t{y:$uint \(dq\-\(dq d:$uint}, t{d:$uint \(dq/\(dq y:$uint}], s)
 > b\(dq31/2026\(dq
 .EE
 .PP
-Calls: \f[CR]bytes\f[R], \f[CR]if\f[R], \f[CR]named\f[R],
-\f[CR]pack\f[R], \f[CR]unpack\f[R]
+Calls: \f[CR]if\f[R], \f[CR]named\f[R], \f[CR]pack\f[R],
+\f[CR]unpack\f[R]
 .SS \f[CB]csv\f[B] (csv)
 CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author,
 2026\-12\-01: \(dqA, an then ask the community\-to\-be, to deliver
@@ -1546,13 +1545,11 @@ run needs no file
 the files of the folder at path, read when compiled: a list of [name,
 bytes]
 .SS \f[CB]env\f[B] (program)
-the name space of the process\(aqs environment: env.get(name),
-env.names(); ._env the whole record
+the name space of the process\(aqs environment: env.get(name); ._env the
+whole record, [key](._env) its names
 .SS \f[CB]env.get(name)\f[B] (program)
 the value of the environment variable name, a str; undef where it is not
 set
-.SS \f[CB]env.names()\f[B] (program)
-the names of the process\(aqs environment variables, sorted
 .SS \f[CB]err(\(atv)\f[B] (program)
 writes the line of the level err to standard error: the time, the level,
 the place, the text; its value the last argument
@@ -1729,7 +1726,7 @@ the paths the pattern p names, sorted: in each part between / a * any
 .PP
 characters, ?
 one, [\&...]
-one of a set, [!\&...]
+one of a set, [a\-f] a range too, [!\&...]
 one not in it, and a part ** any number of folders (none too), each path
 below there when it ends p; a name with a dot first only where the part
 has one (the shell\(aqs rule): fs.tree.glob(\(dqdoc/fpov/*.tex\(dq)
@@ -1787,7 +1784,7 @@ the characters (grapheme clusters) of the str s, a list of str;
 the value of e, or, where e is an error (or another state), h applied to
 it: guard(1/x, e \-> 0)
 .SS \f[CB]hash\f[B] (hash)
-the hashes of a str or bytes (queue 328, batch 67), each the
+the hashes of a str or a [byte] (queue 328, batch 67), each the
 runtime\(aqs own behind a __CORE__
 .PP
 function (ANP.2): use(\(dqhash\(dq); hash.sha256_hex(\(dqabc\(dq).
@@ -1802,7 +1799,7 @@ bytes: #hash.sha256(\(dqabc\(dq) is 32
 .PP
 Calls: \f[CR]__CORE__.sha256\f[R]
 .SS \f[CB]hash.sha256_hex(x)\f[B] (hash)
-the SHA\-256 of the str or bytes x as 64 lower\-case hex digits, as
+the SHA\-256 of the str or [byte] x as 64 lower\-case hex digits, as
 sha256sum
 .PP
 writes it: hash.sha256_hex(\(dqabc\(dq) starts \(dqba7816bf\(dq
@@ -1962,6 +1959,10 @@ whether x holds a value, no state (undef, unset, inf): a bool, the error
 passed on (is_defined(1/0) is the error)
 .SS \f[CB]is_missing(p)\f[B] (states)
 whether the optional parameter p was left out of the call
+.SS \f[CB]key(x)\f[B] (types)
+another name of str, for the name of an element: [key](d) is the names
+of the elements of the list d, \(dq\(dq for one without: [key]([a: 1,
+2]) is [\(dqa\(dq,\(dq\(dq]
 .SS \f[CB]lcm(x, \(aty[...1])\f[B] (numbers)
 the least common multiple of whole numbers, of two or of a list\(aqs
 elements, never negative, 0 with a 0 (gp\(aqs lcm; AHO)
@@ -1992,7 +1993,7 @@ leave counting while loops only: leave.while() ends the nearest while,
 leave.while(, v) with the value v; no while around it is a compile error
 .SS \f[CB]len(v)\f[B] (lists)
 the length of v, as #v: the elements of a list, the characters (grapheme
-clusters) of a str, the bytes of a bytes value; inside v[ \&...
+clusters) of a str, the bytes of a [byte]; inside v[ \&...
 ] a bare # is that of v, v[# \- 1] its last element
 .SS \f[CB]lift(m)\f[B] (numbers)
 the residue of the Mod m, in [0, n); a whole number as it is; of a list
@@ -2030,13 +2031,13 @@ later ones nothing: it flags the unexpected without stopping
 mark_once when the bool c is True; once the flag is set c is not
 evaluated
 .SS \f[CB]match(r, s)\f[B] (text)
-whether the regex r matches in the str or bytes s, a normal answer, no
+whether the regex r matches in the str or [byte] s, a normal answer, no
 state (AQK): without groups True or False, so match(re\(dqa$\(dq, s) &&
 \&...
 is a guard; with groups the leftmost match as its tree (AQM): node 0 the
 whole match, then a node for each group by the number of its (, a named
 one by its name, each [pos:, len:, text:, kids:] (pos and len in
-grapheme clusters on a str, in bytes on bytes; kids the groups right
+grapheme clusters on a str, in bytes on a [byte]; kids the groups right
 inside), a group that took no part with pos, len and text undef; then
 re, subject and the views text, pre, post and capture (the groups\(aq
 texts); a repeated group keeps its last round; [] when there is none
@@ -2085,9 +2086,6 @@ declares names for the rest of the block: my(x= 1), my(f(x)= x + 1),
 my.mut(i= 0) a name that changes; the words mut, once, alias
 .SS \f[CB]named(p)\f[B] (lists)
 the named elements of the list p only: named([1, b: 2]) is [b:2]
-.SS \f[CB]names(p)\f[B] (lists)
-the names of the elements of the list p, \(dq\(dq for an unnamed one:
-names([a: 1, 2]) is [\(dqa\(dq,\(dq\(dq]
 .SS \f[CB]nat(x)\f[B] (types)
 an alias of uint (spec \(sc7a): nat(x) is uint(x)
 .SS \f[CB]nat.max(\(atv[1...])\f[B] (lists)
@@ -2162,7 +2160,7 @@ may be left out, type: is a type as a value (queue 158), str() (when
 left out), uint(), sint() or bool(), or a native type, s8() to u128() (a
 value outside its range is a wrong argument); one without default: is
 required, a bool() one takes no value and is False when not given.
-The value: spec\(aqs names with their values, and args: the operands.
+The value: spec\(aqs names with their values, and arg: the operands.
 Written \-n V, \-nV, \-\-name V, \-\-name=V, a bool() one \-v or
 \-\-name, bool() ones bundled, \-lw for \-l \-w (queue 166);
 \(dq\-\-\(dq ends the options, and so does the first operand (\(dq\-\(dq
@@ -2170,7 +2168,7 @@ is one).
 operands: the names of the operands the program takes, NAME one, NAME?
 one or none, NAME...
 any number, NAME+...
-one or more (queue 166), in that order; none when left out; args: gives
+one or more (queue 166), in that order; none when left out; arg: gives
 them as one list.
 A wrong argument (an unknown option, one given twice, one without its
 value, a value not of its type, a valued one in a bundle, a required one
@@ -2180,11 +2178,11 @@ and the program ends with status 2 (queue 155)
 .IP
 .EX
 ? opt([\(dq\-n\(dq, \(dq5\(dq, \(dqx\(dq], [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])
-> [n:5,args:[\(dqx\(dq]]
+> [n:5,arg:[\(dqx\(dq]]
 ? opt([\(dq\-n\(dq, \(dq5\(dq], [n: 3, count: 7])
-> [n:5,count:7,args:[,]]
+> [n:5,count:7,arg:[,]]
 ? opt([\(dq\-lw\(dq, \(dqa\(dq, \(dqb\(dq], [l: [short: \(dql\(dq, type: bool()], w: [short: \(dqw\(dq, type: bool()]], [\(dqFILE...\(dq])
-> [l:True,w:True,args:[\(dqa\(dq,\(dqb\(dq]]
+> [l:True,w:True,arg:[\(dqa\(dq,\(dqb\(dq]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.opt_prog\f[R],
@@ -2287,14 +2285,14 @@ an error; re\(dq\&...\(dq is one compiled when compiled.
 RE2\(aqs syntax and semantics (AFW A, 2026\-12\-01): no backreferences,
 no lookaround, linear time, leftmost\-first; on a str by grapheme
 clusters (.
-is one cluster, a class takes one), on bytes by bytes
+is one cluster, a class takes one), on a [byte] by bytes
 .IP
 .EX
 ? regex(\(dq[0..9]+\(dq)
 > re\(dq[0..9]+\(dq
 .EE
 .SS \f[CB]repeat(s, n)\f[B] (lists)
-s repeated n times, a str, a list or a bytes value, as s \(ti* n
+s repeated n times, a str, a list or a [byte], as s \(ti* n
 .SS \f[CB]return(v)\f[B] (control)
 ends the function that runs, its value v
 .SS \f[CB]reverse(L)\f[B] (lists)
@@ -2306,7 +2304,7 @@ the elements of the list L last first, or the characters of the str L
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
-\f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]names\f[R]
+\f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R]
 .SS \f[CB]round(x, \(atstep[...1])\f[B] (numbers)
 to the nearest whole number, a half to the even one; with a step, to the
 nearest multiple of it (UF, VA)
@@ -2475,7 +2473,7 @@ the aspect of bytes as the signed LEB128, two\(aqs complement, the low
 group first
 .SS \f[CB]sort(L, \(atf[...1])\f[B] (lists)
 L in order; without a comparison any values in one line: null, bool,
-numbers, str, bytes, lists, records, functions, handles, each kind by
+numbers, str, [byte], lists, records, functions, handles, each kind by
 its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
 value, the keys kept; f gets its elements, .k and .v; L._sort() on a
@@ -2726,7 +2724,7 @@ the version of Unicode the text functions follow, [major, minor, update]
 s with each match of the regex r (the first count of them) replaced by
 the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
 groups and \(rs\(rs a backslash (RE2\(aqs); t is of s\(aqs kind, str or
-bytes; or t a function, called with each match as its tree (AQM: m.text
+[byte]; or t a function, called with each match as its tree (AQM: m.text
 the whole match, m[1].text a group\(aqs text, m.y.text the group named
 y), its value, of s\(aqs kind, put in as it is (queue 384, as
 Python\(aqs re.sub with a function)
@@ -2801,9 +2799,8 @@ writes it: template(\(dqC*\(dq) is t{C*}
 the seconds since 1970\-01\-01 UTC, a real
 .SS \f[CB]timer(s)\f[B] (tasks)
 a task that waits: timer(s)._await() ends True after s seconds, any
-number 0 or more (timer(0.25)), the corner asleep meanwhile;
-timer(steps: n) after n rounds of the tasks, pure; awaited as any task
-(AQJ)
+number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
+n) after n rounds of the tasks, pure; awaited as any task (AQJ)
 .SS \f[CB]today()\f[B] (program)
 today\(aqs date in UTC, a str, 2026\-12\-12
 .SS \f[CB]transpose(M)\f[B] (lists)
@@ -3074,10 +3071,10 @@ True when exactly one of the bools a and b is True
 .SS \f[CB]zigzag\f[B] (types)
 the aspect of bytes as protobuf\(aqs zigzag varints
 .SS \f[CB]a \(ti b\f[B] (operators)
-the concatenation of a and b: two str, two lists or two bytes values
+the concatenation of a and b: two str, two lists or two [byte]
 .SS \f[CB]s \(ti* n\f[B] (operators)
-s repeated n times, a str, a list or a bytes value: \(dqab\(dq \(ti* 3
-is \(dqababab\(dq, as repeat(s, n)
+s repeated n times, a str, a list or a [byte]: \(dqab\(dq \(ti* 3 is
+\(dqababab\(dq, as repeat(s, n)
 .SS \f[CB]x\(ti*= e\f[B] (operators)
 x= x \(ti* e: x a mut name or a place, evaluated once
 .SS \f[CB]x\(ti= e\f[B] (operators)
@@ -3241,7 +3238,7 @@ another\(aqs (handle.not_owner), a value with no descriptor: my(old=
 Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.has_name\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.elements(v)\f[B] (\f[B]CORE\f[B])
-the arguments, or the elements of a single list, str or bytes argument
+the arguments, or the elements of a single list or str argument
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.seq\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R], \f[CR]or\f[R]
@@ -3254,9 +3251,9 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.elements\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.others\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.fits(ty, x, v, c)\f[B] (\f[B]CORE\f[B])
-c = [t, L]: of a bytes value its aspect (spec \(sc7a.1, WE); else v, a
-value the template t of one element packs, checked by L (WH); of a list
-each element
+c = [t, L]: of a [byte] its aspect (spec \(sc7a.1, WE); else v, a value
+the template t of one element packs, checked by L (WH); of a list each
+element
 .PP
 Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]pack\f[R]
@@ -3352,7 +3349,7 @@ Calls: \f[CR]__CORE__.h_chomping\f[R], \f[CR]__CORE__.h_line\f[R],
 .SS \f[CB]__CORE__.has_name(r, s)\f[B] (\f[B]CORE\f[B])
 whether the list r has a part named s
 .PP
-Calls: \f[CR]and\f[R], \f[CR]names\f[R]
+Calls: \f[CR]and\f[R]
 .SS \f[CB]__CORE__.heartbeat_in(h)\f[B] (\f[B]CORE\f[B])
 a heartbeat: value as the host takes it (decision 715): oo none, as 0; a
 record whose miss: is oo ends by no number of misses ([True, \&...],
@@ -3368,11 +3365,10 @@ Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.hook_names()\f[B] (\f[B]CORE\f[B])
 the hook points of a task (A121)
 .SS \f[CB]__CORE__.hooks_check(h)\f[B] (\f[B]CORE\f[B])
-h, a hooks: record whose parts are named by hook points (A121); else an
+h, a hook: record whose parts are named by hook points (A121); else an
 error naming the first other
 .PP
-Calls: \f[CR]__CORE__.hook_names\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]names\f[R]
+Calls: \f[CR]__CORE__.hook_names\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.hyper(op, f, a, b, side)\f[B] (\f[B]CORE\f[B])
 the hyper operators (spec \(sc7): a >>op<< b by place (\(dqboth\(dq), a
 >>op s (\(dqleft\(dq), s op<< a (\(dqright\(dq); recursive on nested
@@ -3426,8 +3422,8 @@ int.sum: the sum of the list L cast to int, sum(sint(L), \(atf) (spec
 Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
 .SS \f[CB]__CORE__.kind(x)\f[B] (\f[B]CORE\f[B])
 the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
-\(dqa list\(dq, \(dqa bytes value\(dq, \(dqa number\(dq (oo and \-oo
-too, decision 717); \(dq\(dq if not defined
+\(dqa list\(dq, \(dqa [byte]\(dq, \(dqa number\(dq (oo and \-oo too,
+decision 717); \(dq\(dq if not defined
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.level(lv, place, on, v)\f[B] (\f[B]CORE\f[B])
@@ -3483,7 +3479,7 @@ Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
 .SS \f[CB]__CORE__.named_last(r, s, d)\f[B] (\f[B]CORE\f[B])
 the last part of r named s; d when none
 .PP
-Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]names\f[R]
+Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.nat_max(\(atv[1...])\f[B] (\f[B]CORE\f[B])
 nat.max: the greatest of v (or of the one list v) cast to nat,
 max(uint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3548,7 +3544,7 @@ no list; for a list [ever, names, values, flags], such a part that is oo
 0 among the values and True among the flags (a message shows oo where it
 was written), ever whether the last such part is oo
 .PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]names\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.opt_given(op, n, o)\f[B] (\f[B]CORE\f[B])
 an option of opt\(aqs spec given by its default alone (ASI 2, batch
 109), [n: 3], as its record: the type from the value (a whole number 0
@@ -3581,11 +3577,11 @@ the option n of opt\(aqs spec, its record o checked: [name, short or
 .PP
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.named_last\f[R],
 \f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]names\f[R], \f[CR]or\f[R], \f[CR]s128\f[R],
-\f[CR]s16\f[R], \f[CR]s24\f[R], \f[CR]s32\f[R], \f[CR]s64\f[R],
-\f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]str\f[R], \f[CR]u128\f[R],
-\f[CR]u16\f[R], \f[CR]u24\f[R], \f[CR]u32\f[R], \f[CR]u64\f[R],
-\f[CR]u8\f[R], \f[CR]uint\f[R]
+\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
+\f[CR]s24\f[R], \f[CR]s32\f[R], \f[CR]s64\f[R], \f[CR]s8\f[R],
+\f[CR]sint\f[R], \f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
+\f[CR]u24\f[R], \f[CR]u32\f[R], \f[CR]u64\f[R], \f[CR]u8\f[R],
+\f[CR]uint\f[R]
 .SS \f[CB]__CORE__.opt_prog()\f[B] (\f[B]CORE\f[B])
 the program\(aqs name as opt writes it, the last part of its path; \-e
 for \-e (read only when needed: a core without ._sys.program reads the
@@ -3598,7 +3594,7 @@ gives it, the operands, each as opt_operand gives it]
 .PP
 Calls: \f[CR]__CORE__.opt_given\f[R], \f[CR]__CORE__.opt_operand\f[R],
 \f[CR]__CORE__.opt_option\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]names\f[R], \f[CR]or\f[R]
+\f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.opt_usage(spec, \(atoperands[...1])\f[B] (\f[B]CORE\f[B])
 opt.usage: the usage line opt writes for spec and operands, for a
 program\(aqs own checks of its arguments, which then write it on
@@ -3642,8 +3638,7 @@ state
 Calls: \f[CR]__CORE__.texts\f[R], \f[CR]__CORE__.texts_faced\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.part(v, i, n)\f[B] (\f[B]CORE\f[B])
-the n elements of v from i on, a bytes value of a bytes value, a str of
-a str
+the n elements of v from i on, a [byte] of a [byte], a str of a str
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.parts_in(ty, x, v, P)\f[B] (\f[B]CORE\f[B])
@@ -3723,8 +3718,8 @@ Calls: \f[CR]srat\f[R], \f[CR]sum\f[R]
 .SS \f[CB]__CORE__.read_on(t, f)\f[B] (\f[B]CORE\f[B])
 the read f(t), t its seconds (516, batch 91): where it stopped for
 children past their timeout, [children:, left:], their before_stop, then
-the read again with the time that is left; a read itself never gives a
-list
+the read again with the time that is left; a read itself gives no list
+but the [byte] of a raw one
 .PP
 Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]and\f[R],
 \f[CR]field\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
@@ -3795,8 +3790,7 @@ starts is not taken
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]if\f[R]
 .SS \f[CB]__CORE__.seq(x)\f[B] (\f[B]CORE\f[B])
-the elements of a str or a bytes value as a list (spec \(sc7a.1, VQ),
-else x
+the elements of a str or a [byte] as a list (spec \(sc7a.1, VQ), else x
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.sha256(x)\f[B] (\f[B]CORE\f[B])
@@ -3829,8 +3823,7 @@ sint.sum: the sum of the list L cast to sint, sum(sint(L), \(atf) (spec
 .PP
 Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
 .SS \f[CB]__CORE__.slice(op, v, a, b, x)\f[B] (\f[B]CORE\f[B])
-v with v[a..b] replaced by x, a list or a bytes value as v is (spec
-\(sc5)
+v with v[a..b] replaced by x, a list as v is (spec \(sc5)
 .PP
 Calls: \f[CR]__CORE__.as_part\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.slice_why\f[R], \f[CR]__CORE__.value_why\f[R],
@@ -4122,6 +4115,11 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
 Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.two_cases(f, why, v)\f[B] (\f[B]CORE\f[B])
+the error of a call of f with the arguments v that two of its
+definitions take, neither the nearer up the type tree (ASM, batch 119)
+.PP
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R]
 .SS \f[CB]__CORE__.typed_rest(f, v)\f[B] (\f[B]CORE\f[B])
 the arguments v of a typed rest parameter (sint \(atv), each cast by f;
 the first that fails is the result (521, batch 92)
@@ -4214,8 +4212,8 @@ stream of its items, no list, so apply, fold, scan, select and transpose
 do not walk its record; its part handle_id looked up by name, which
 walks no lazy list
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.white_space(ch)\f[B] (\f[B]CORE\f[B])
 whether every code point of the character ch is White_Space
 (Unicode\(aqs property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to
@@ -4353,8 +4351,8 @@ the parts and, for each, how the tree takes its value (none: [])
 .PP
 Calls: \f[CR]for\f[R], \f[CR]format.fmt_conv\f[R],
 \f[CR]format.fmt_mark\f[R], \f[CR]format.fmt_percent\f[R],
-\f[CR]if\f[R], \f[CR]names\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
-\f[CR]template\f[R], \f[CR]unpack\f[R]
+\f[CR]if\f[R], \f[CR]pack\f[R], \f[CR]str\f[R], \f[CR]template\f[R],
+\f[CR]unpack\f[R]
 .SS \f[CB]format.fmt_plain(cv, f, c, prec, left, sharp)\f[B] (format)
 %s %c %u %x %X %o %b %B: [text, value]
 .PP
@@ -4421,16 +4419,15 @@ addition 3)
 .PP
 Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]format.fmt_index\f[R],
 \f[CR]format.fmt_mark\f[R], \f[CR]format.fmt_text\f[R], \f[CR]if\f[R],
-\f[CR]names\f[R], \f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
-\f[CR]sum\f[R], \f[CR]unpack\f[R]
+\f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R], \f[CR]sum\f[R],
+\f[CR]unpack\f[R]
 .SS \f[CB]format.fmt_unstar(s, v)\f[B] (format)
 the format with each * replaced by its value, and the other values
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
 \f[CR]format.fmt_exact\f[R], \f[CR]format.fmt_index\f[R],
-\f[CR]format.fmt_is_number\f[R], \f[CR]if\f[R], \f[CR]names\f[R],
-\f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R], \f[CR]sum\f[R],
-\f[CR]unpack\f[R]
+\f[CR]format.fmt_is_number\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
+\f[CR]pack\f[R], \f[CR]str\f[R], \f[CR]sum\f[R], \f[CR]unpack\f[R]
 .SS \f[CB]format.fmt_vector(cv, c)\f[B] (format)
 %vd and its kin: the ordinals of the characters, joined by \(dq.\(dq
 .PP
@@ -4458,7 +4455,8 @@ one of a set ([!\&...]
 one not in it), the rest as written
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
-\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]regex\f[R]
+\f[CR]fs.tree.tree_set_re\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]regex\f[R]
 .SS \f[CB]fs.tree.tree_runs(p)\f[B] (fs.tree)
 whether p is a file this process may run (access(2) with X_OK: its
 owner,
@@ -4466,6 +4464,14 @@ owner,
 its group and the rest as the system reads them)
 .PP
 Calls: \f[CR]and\f[R]
+.SS \f[CB]fs.tree.tree_set_re(cs)\f[B] (fs.tree)
+the regex class of the text cs that a pattern has between [ and ]: a\-f
+a range, !
+first none of
+.PP
+them, any other character itself
+.PP
+Calls: \f[CR]subst\f[R]
 .SS \f[CB]fs.tree.tree_shown(d)\f[B] (fs.tree)
 the paths below the folder d a ** names: none below a name with a dot
 first
@@ -4566,8 +4572,8 @@ Calls: \f[CR]if\f[R], \f[CR]split\f[R]
 the str s, each character of it not in the str ok nor unreserved as its
 bytes (UTF\-8), each %XX
 .PP
-Calls: \f[CR]and\f[R], \f[CR]bytes\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]uint\f[R]
+Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]uint\f[R]
 .SS \f[CB]url.scheme_of(s)\f[B] (url)
 [the scheme lowercased, the rest] of s when s starts with one (a letter,
 then letters, digits, + \- .), else [\(dq\(dq, s]

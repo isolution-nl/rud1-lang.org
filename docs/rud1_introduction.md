@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -414,7 +414,7 @@ and assigned as `p.name`, and is still reached by its position. A matrix is a li
 written with `;` between the rows.
 
 ```text
-? my(p= [name: "Ada", born: 1815]); [p.name, p[1], names(p)]
+? my(p= [name: "Ada", born: 1815]); [p.name, p[1], [key](p)]
 > ["Ada",1815, ["name","born"]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
@@ -453,7 +453,7 @@ family:
 ? [grapheme("hé"), codepoint("hé")]
 > [["h","é"], [\x{68},\x{e9}]]
 
-? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint("NFC"), #s._bytes()]
+? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint("NFC"), #[byte](s)]
 > [1,2,1,3]
 
 ? [str([104, 233]), str.to_titlecase_first("ada")]
@@ -470,12 +470,12 @@ The family, in full: `str.eq_canonical_caseless`, `str.eq_caseless`,
 `str.to_lowercase_first`, `str.to_titlecase_first`, `str.to_uppercase`,
 `str.unicode_version`. Two more names exist and give an `error` that says "not built
 yet": `str.is_titlecase`, `str.to_titlecase`. The views of a `str` are named by
-what they give (AQP): `codepoint(s)`, `grapheme(s)`, `bytes(s)`, `NFC(s)`, `NFD(s)`,
+what they give (AQP): `codepoint(s)`, `grapheme(s)`, `[byte](s)`, `NFC(s)`, `NFD(s)`,
 `NFKC(s)`, `NFKD(s)`, `NF1C(s)`.
 
-`bytes` is the type of raw bytes, written `b"…"`, with `\x{89}` for a byte in hex. `#b` counts
-bytes, `b[i]` is one byte, a number (`uint(b)` the numbers of all the bytes), `b[1..2]` is a `bytes` value of two, and `str(b)` is the text when the bytes are well-formed
-UTF-8 (an `error` when they are not). A `str` and a `bytes` value do not mix under `~` or a
+`[byte]` is the type of raw bytes, written `b"…"`, with `\x{89}` for a byte in hex. `#b` counts
+bytes, `b[i]` is one byte, a number (`uint(b)` the numbers of all the bytes), `b[1..2]` is a `[byte]` of two, and `str(b)` is the text when the bytes are well-formed
+UTF-8 (an `error` when they are not). A `str` and a `[byte]` do not mix under `~` or a
 comparison.
 
 ```text
@@ -626,7 +626,7 @@ designed yet: standard input is all a program reads.
 ## Templates and `unpack`
 
 Binary data and text formats are read with a template: a description of the data, in a
-language of its own, written `t{…}`. `unpack(t, b)` reads the `bytes` value `b` by the
+language of its own, written `t{…}`. `unpack(t, b)` reads the `[byte]` `b` by the
 template `t` and gives a list in which each named field is a named element. In the
 author's words, the templates are "a language-within-a-language, PCRE-on-steroids", with no
 regular expression underneath.
@@ -642,7 +642,7 @@ A few fixed fields. `n` is a 16-bit number with the high byte first, `C` one byt
 
 A text with its length in front. `C/a` is a count in one byte, then that many bytes of
 text; the count is part of the result. A quoted text has to be there as it is written, and
-`x*` skips what is left. A text field is `bytes`, to be cast when it is text.
+`x*` skips what is left. A text field is `[byte]`, to be cast when it is text.
 
 ```text
 ? my(r= unpack(t{"ID" name:C/a age:C x*}, b"ID\x{03}Ada\x{24}rest"));

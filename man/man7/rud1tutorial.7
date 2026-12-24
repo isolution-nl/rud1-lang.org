@@ -115,7 +115,7 @@ Cas signs her messages with a family emoji:
 .EX
 [rud1]
 my(f= \(dq\C'u1F468'\(rsu{200d}\C'u1F469'\(rsu{200d}\C'u1F467'\(dq);
-say([#f, #f._codepoint(), #f._bytes()]);
+say([#f, #f._codepoint(), #[byte](f)]);
 .EE
 .IP
 .EX
@@ -203,7 +203,7 @@ my
   )
 , meets(r, here)=
   if
-  ( names(r) == [\(dqwho\(dq]
+  ( [key](r) == [\(dqwho\(dq]
   , has(here, r.who)
   , #[1 | p <\- r.of, ._self(p, here)] >= r.any
   )
@@ -242,7 +242,7 @@ my
   )
 , meets(r, here)=
   if
-  ( names(r) == [\(dqwho\(dq]
+  ( [key](r) == [\(dqwho\(dq]
   , has(here, r.who)
   , #[1 | p <\- r.of, ._self(p, here)] >= r.any
   )
@@ -275,7 +275,7 @@ my
   )
 , meets(r, here)=
   if
-  ( names(r) == [\(dqwho\(dq]
+  ( [key](r) == [\(dqwho\(dq]
   , has(here, r.who)
   , #[1 | p <\- r.of, ._self(p, here)] >= r.any
   )
@@ -587,9 +587,9 @@ say(html(\(dqCas\(dq).tag(\(dqa\(dq).href(home));
 Standard error:
 .IP
 .EX
-we exited <error(\(dqhtml.address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:244:34
-  in html.address at lib/___0/__m/html.rud:244:34
-  in at at lib/___0/__m/html.rud:244:20
+we exited <error(\(dqhtml.address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:245:34
+  in html.address at lib/___0/__m/html.rud:245:34
+  in at at lib/___0/__m/html.rud:245:20
   in 020.rud:3:5
   in say at 020.rud:3:1
 .EE

@@ -380,11 +380,6 @@ T}@T{
 \f[CR]._len(x)\f[R]
 T}
 T{
-\f[CR]names(x)\f[R]
-T}@T{
-\f[CR]._names(x)\f[R]
-T}
-T{
 \f[CR]now(x)\f[R]
 T}@T{
 \f[CR]._now(x)\f[R]
@@ -458,7 +453,7 @@ T{
 \f[CR]timer(s)\f[R]
 T}@T{
 \f[CR]._timer(s)\f[R] (a wait, a task that is awaited (AQJ, batch 84):
-\&._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds of
+\&._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds of
 the tasks (pure))
 T}
 T{
@@ -712,7 +707,7 @@ T}
 T{
 \f[CR]env.get(k)\f[R]
 T}@T{
-\f[CR]._env.get(k)\f[R] (as env.names())
+\f[CR]._env.get(k)\f[R] (as key)
 T}
 T{
 \f[CR]fs.read(p)\f[R]
@@ -740,7 +735,7 @@ its end, walked by \f[CR]for(line <\- stdin, \&...)\f[R] and
 \f[CR]while(stdin, \&...)\f[R]; \f[CR]str.chomp(line)\f[R] takes the LF
 off.
 \f[CR]opt(._sys.arg, [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])\f[R]
-gives the options by name and the operands as \f[CR]args:\f[R]; a wrong
+gives the options by name and the operands as \f[CR]arg:\f[R]; a wrong
 argument writes the usage line on standard error and ends the program
 with status 2.
 .PP
@@ -785,7 +780,7 @@ The startup module has the regular expressions of the spec:
 \f[CR]regex(s)\f[R] and the literal \f[CR]re\(dq\&...\(dq\f[R],
 \f[CR]match(r, s)\f[R], \f[CR]matchall(r, s)\f[R] and
 \f[CR]subst(r, s, t)\f[R], RE2\(aqs syntax and semantics on a str by
-grapheme clusters, on bytes by bytes; this module gives their bare
+grapheme clusters, on a [byte] by bytes; this module gives their bare
 spellings, each another way of writing its core name, as
 \f[CR]bare_003\f[R] does.
 A split by a regex is no function of its own (queue 173, 2026\-12\-02):

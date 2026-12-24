@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -62,7 +62,7 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | `[a-z]` | `"-"` | | | an error that names `..`: a range is `[a..z]`, as rud1's `[1 .. 6]`; a `-` only as `\-`; a lone `.` a member (AOC addition 11) |
 | `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | X | by its base `3`; the whole keycap is the match |
 | `[[:digit:]]` | the same | X | | a POSIX class takes exactly one ASCII character |
-| `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `bytes` the classes are ASCII only |
+| `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `[byte]` the classes are ASCII only |
 | `[]a]` | `"]"` | X | | an error: a `]` or `[` in a set only escaped, `[\]a]` (AOC addition 9) |
 | `(?[ [a-z] - [aeiou] ])`, rud1 `[[a..z] - [aeiou]]` | `"e"` | | | set operations inside `[…]`: `-` difference, `&` intersection, `+` union; operands a set, `[:name:]` or a class escape; plain members only inside a nested set, `[\w - [_]]` (AOI addition 1, queue 374) |
 | `(?[ \w - \d & [:ascii:] ])`, rud1 `[\w - \d & [:ascii:]]` | `"a"` | X | | Perl's `&` binds closer; rud1 takes one kind of operator per level, the mix an error that says to nest: `[[\w - \d] & [:ascii:]]` |
@@ -323,7 +323,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     piece and used in the next (`t{ a[=n]}` alone is a compile error). A join that is no
     template is an `error` at run time, a compile error when every part is a literal.
 
-48. **A text field is `bytes`, not a `str`.** `unpack(t{name:C/a}, b"\x{02}hi")` is
+48. **A text field is `[byte]`, not a `str`.** `unpack(t{name:C/a}, b"\x{02}hi")` is
     `[2, name:b"hi"]`: what was read is bytes, and nothing says they are UTF-8.
     `str(r.name)` is the checked way to a `str` (an `error` when they are not). Hex digits
     (`h`, `H`) are a `str`. On a `str`, `unpack(t{a2}, "hi")`, it is a `str`:

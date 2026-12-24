@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -381,7 +381,6 @@ href="#int.sort"><code>int.sort</code></a>, <a
 href="#int.sum"><code>int.sum</code></a>, <a
 href="#len"><code>len</code></a>, <a
 href="#named"><code>named</code></a>, <a
-href="#names"><code>names</code></a>, <a
 href="#nat.max"><code>nat.max</code></a>, <a
 href="#nat.min"><code>nat.min</code></a>, <a
 href="#nat.prod"><code>nat.prod</code></a>, <a
@@ -508,7 +507,6 @@ href="#embed"><code>embed</code></a>, <a
 href="#embed.dir"><code>embed.dir</code></a>, <a
 href="#env"><code>env</code></a>, <a
 href="#env.get"><code>env.get</code></a>, <a
-href="#env.names"><code>env.names</code></a>, <a
 href="#err"><code>err</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#errorf"><code>errorf</code></a>, <a
@@ -551,7 +549,7 @@ href="#.deadline"><code>.deadline</code></a>, <a
 href="#.heritage"><code>.heritage</code></a>, <a
 href="#.job"><code>.job</code></a>, <a
 href="#.left"><code>.left</code></a>, <a
-href="#.misses"><code>.misses</code></a>, <a
+href="#.miss"><code>.miss</code></a>, <a
 href="#.now"><code>.now</code></a>, <a
 href="#.pipe"><code>.pipe</code></a>, <a
 href="#.report"><code>.report</code></a>, <a
@@ -568,7 +566,7 @@ href="#.task"><code>.task</code></a>, <a
 href="#.ticker"><code>.ticker</code></a>, <a
 href="#.tid"><code>.tid</code></a>, <a
 href="#.timeout"><code>.timeout</code></a>, <a
-href="#.tries"><code>.tries</code></a>, <a
+href="#.try"><code>.try</code></a>, <a
 href="#.yield_every"><code>.yield_every</code></a>, <a
 href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
@@ -621,9 +619,9 @@ href="#UTF_32"><code>UTF_32</code></a>, <a
 href="#UTF_32BE"><code>UTF_32BE</code></a>, <a
 href="#UTF_32LE"><code>UTF_32LE</code></a>, <a
 href="#UTF_8"><code>UTF_8</code></a>, <a
+href="#op-5b-62-79-74-65-5d"><code>[byte]</code></a>, <a
 href="#ber"><code>ber</code></a>, <a href="#bool"><code>bool</code></a>,
-<a href="#bytes"><code>bytes</code></a>, <a
-href="#decimal"><code>decimal</code></a>, <a
+<a href="#decimal"><code>decimal</code></a>, <a
 href="#f64"><code>f64</code></a>, <a href="#int"><code>int</code></a>,
 <a href="#int16"><code>int16</code></a>, <a
 href="#int16be"><code>int16be</code></a>, <a
@@ -638,13 +636,13 @@ href="#int64"><code>int64</code></a>, <a
 href="#int64be"><code>int64be</code></a>, <a
 href="#int64le"><code>int64le</code></a>, <a
 href="#int8"><code>int8</code></a>, <a
-href="#is_T"><code>is_T</code></a>, <a
-href="#list"><code>list</code></a>, <a href="#nat"><code>nat</code></a>,
-<a href="#num"><code>num</code></a>, <a
-href="#rat"><code>rat</code></a>, <a href="#real"><code>real</code></a>,
-<a href="#s128"><code>s128</code></a>, <a
-href="#s16"><code>s16</code></a>, <a
-href="#s16be"><code>s16be</code></a>, <a
+href="#is_T"><code>is_T</code></a>, <a href="#key"><code>key</code></a>,
+<a href="#list"><code>list</code></a>, <a
+href="#nat"><code>nat</code></a>, <a href="#num"><code>num</code></a>,
+<a href="#rat"><code>rat</code></a>, <a
+href="#real"><code>real</code></a>, <a
+href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
+<a href="#s16be"><code>s16be</code></a>, <a
 href="#s16le"><code>s16le</code></a>, <a
 href="#s24"><code>s24</code></a>, <a
 href="#s24be"><code>s24be</code></a>, <a
@@ -718,8 +716,8 @@ chain</p>
 <p><a id="op-23"></a></p>
 <h3 id="v-operators"><code>#v</code> (operators)</h3>
 <p>the length of v, len(v): the elements of a list (oo for an endless
-one), the characters (grapheme clusters) of a str, the bytes of a bytes
-value</p>
+one), the characters (grapheme clusters) of a str, the bytes of a
+[byte]</p>
 <p><a id="op-25"></a></p>
 <h3 id="a--b-operators-2"><code>a % b</code> (operators)</h3>
 <p>the Euclidean remainder of whole numbers, from 0 to below |b|, as
@@ -853,8 +851,8 @@ separator ("\n" by default) or of sep for this call, without it when
 h._does_chomp() is True; eod at the end; undef when nothing came within
 timeout seconds; line() standard input's; all the items to the end, a
 list: [str](h), [x | x &lt;- h] (ASH 87)</p>
-<p><a id=".misses"></a></p>
-<h3 id="t_misses-tasks"><code>t._misses()</code> (tasks)</h3>
+<p><a id=".miss"></a></p>
+<h3 id="t_miss-tasks"><code>t._miss()</code> (tasks)</h3>
 <p>the heartbeats the child-process t has missed</p>
 <p><a id=".now"></a></p>
 <h3 id="_now-tasks"><code>._now</code> (tasks)</h3>
@@ -979,8 +977,8 @@ task that runs</p>
 <h3 id="_timeouts-e-tasks"><code>._timeout(s, e)</code> (tasks)</h3>
 <p>e under a deadline s seconds on, never later than an outer one; past
 it the error [timeout.expired]; oo no deadline of its own</p>
-<p><a id=".tries"></a></p>
-<h3 id="t_tries-tasks"><code>t._tries()</code> (tasks)</h3>
+<p><a id=".try"></a></p>
+<h3 id="t_try-tasks"><code>t._try()</code> (tasks)</h3>
 <p>the tries of the child-process t so far, its retries counted</p>
 <p><a id=".write"></a></p>
 <h3 id="h_writex-io"><code>h._write(x)</code> (io)</h3>
@@ -1156,6 +1154,12 @@ sequence that is no scalar value refused</p>
 <p>the element i of v, from 0, a negative i from the end: [1,2,3][-1] is
 3; v[i .. j] the elements i to j; a str by characters; its value form
 _[_], (v, i) -&gt; v[i]</p>
+<p><a id="op-5b-62-79-74-65-5d"></a></p>
+<h3 id="bytex-form-types"><code>[byte](x[, form])</code> (types)</h3>
+<p>the UTF-8 bytes of the str x (of its form), #[byte]("é") is 2; of a
+list its numbers from -128 to 255; a list of byte, printed b"…", kept as
+small as the bytes are; str(b) the str of the bytes b, well-formed
+UTF-8</p>
 <p><a id="op-5c"></a></p>
 <h3 id="m-operators"><code>M\</code> (operators)</h3>
 <p>the transpose of the matrix M (a list of rows), as transpose(M):
@@ -1411,7 +1415,6 @@ additions 5, 18, 35, 36): written bare, never called, with no
 <li>error(x) → ._error(x)</li>
 <li>errorf(x) → ._errorf(x)</li>
 <li>len(x) → ._len(x)</li>
-<li>names(x) → ._names(x)</li>
 <li>now(x) → ._now(x)</li>
 <li>pack(x) → ._pack(x)</li>
 <li>open(x) → ._open(x)</li>
@@ -1427,7 +1430,7 @@ additions 5, 18, 35, 36): written bare, never called, with no
 <li>unpack(x) → ._unpack(x)</li>
 <li>task(x) → ._task(x)</li>
 <li>timer(s) → ._timer(s) -- a wait, a task that is awaited (AQJ, batch
-84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds
 of the tasks (pure)</li>
 <li>apply(f, L) → L._apply(f) -- the list is the receiver (the author,
 2026-11-28: "The dot-underscore-names should be their base form.");
@@ -1487,7 +1490,7 @@ space, as the other round.half_…</li>
 spaces env, fs, process (queue 175, the author, 2026-12-02), the
 core's</li>
 <li>field(r, k) → ._field(r, k)</li>
-<li>env.get(k) → ._env.get(k) -- as env.names()</li>
+<li>env.get(k) → ._env.get(k) -- as [key](._env)</li>
 <li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
 <li>process.start_time() → ._process.start_time()</li>
 </ul>
@@ -1507,9 +1510,9 @@ its end, walked by <code>for(line &lt;- stdin, …)</code> and
 <code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
 off.
 <code class="long">opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])</code>
-gives the options by name and the operands as <code>args:</code>; a
-wrong argument writes the usage line on standard error and ends the
-program with status 2.</p>
+gives the options by name and the operands as <code>arg:</code>; a wrong
+argument writes the usage line on standard error and ends the program
+with status 2.</p>
 <p>Skipped, <code>reverse(L)</code> gives "undeclared 'reverse'";
 <code>._reverse(L)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
@@ -1530,7 +1533,7 @@ we postponing having regex-functionality? grep has -E.")</p>
 <code>regex(s)</code> and the literal <code>re"…"</code>,
 <code>match(r, s)</code>, <code>matchall(r, s)</code> and
 <code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
-grapheme clusters, on bytes by bytes; this module gives their bare
+grapheme clusters, on a [byte] by bytes; this module gives their bare
 spellings, each another way of writing its core name, as
 <code>bare_003</code> does. A split by a regex is no function of its own
 (queue 173, 2026-12-02): <code>str.split(s, r)</code>,
@@ -1684,29 +1687,24 @@ writes, bool("False") is False (AQP)</p>
 default), strict (1), lax (2). Under dflt and lax a condition (of if,
 while, !, and, or, a guard) takes a value of any type by that type's
 view bool(x) (AQP: a view named by its target type): False for the
-type's zero or empty (0, "", [], an empty record, set or bytes value),
-True for everything else ("0", [0], [[]] are True); a type of the
-program's by the caster its block gives, .bool. { T= … } (ASH 96); under
-strict a condition takes a bool only (decision 521), and bool(x) is
-written. From outside, -p.bool_mode=strict, it binds the code; in code
+type's zero or empty (0, "", [], an empty record, set or [byte]), True
+for everything else ("0", [0], [[]] are True); a type of the program's
+by the caster its block gives, .bool. { T= … } (ASH 96); under strict a
+condition takes a bool only (decision 521), and bool(x) is written. From
+outside, -p.bool_mode=strict, it binds the code; in code
 use("bool_mode").strict() asks strict conditions to the end of the
 block, and use("bool_mode").lax() lax ones, written out where a company
 policy (a file of an overlay's __h/init_leave/ with
 use("bool_mode").strict();) moved the default to strict. The normalized
 code shows each condition under use("bool_mode").lax() as its comparison
 (n != 0, #L != 0), or as bool(x) where the type is not seen in the code;
-a text or bytes literal as written. A literal condition is fixed when
+a text or [byte] literal as written. A literal condition is fixed when
 compiled, the compile error "this branch never runs" (ALU), and so is a
 list written out (479). The module itself binds nothing: the two
 switches are all there is to it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bool_mode&quot;).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
-<p><a id="bytes"></a></p>
-<h3 id="bytesx-form-types"><code>bytes(x[, form])</code> (types)</h3>
-<p>the UTF-8 bytes of the str x (of its form), #bytes("é") is 2; of a
-list its numbers from -128 to 255; bytes() the type; str(b) the str of
-the bytes b, well-formed UTF-8</p>
 <p><a id="call"></a></p>
 <h3 id="callf-l-lists"><code>call(f, L)</code> (lists)</h3>
 <p>f with the elements of L as its arguments, f(@L)</p>
@@ -1792,13 +1790,13 @@ contfrac.nearest(1/3) is [0,3]</p>
 <p><a id="convert"></a></p>
 <h3 id="convertp-x-data"><code>convert(p, x)</code> (data)</h3>
 <p>x through the pair p= [r, w]: read by r, written by w, its named
-fields passed on (A05.8); x a str or bytes, the result bytes</p>
+fields passed on (A05.8); x a str or a [byte], the result a [byte]</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)</code></td><td class="r"><code>b&quot;31/2026&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#bytes"><code>bytes</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#named"><code>named</code></a>,
-<a href="#pack"><code>pack</code></a>, <a
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#named"><code>named</code></a>, <a
+href="#pack"><code>pack</code></a>, <a
 href="#unpack"><code>unpack</code></a></p>
 <p><a id="csv"></a></p>
 <h3 id="csv-csv"><code>csv</code> (csv)</h3>
@@ -1963,15 +1961,12 @@ the run needs no file</p>
 bytes]</p>
 <p><a id="env"></a></p>
 <h3 id="env-program"><code>env</code> (program)</h3>
-<p>the name space of the process's environment: env.get(name),
-env.names(); ._env the whole record</p>
+<p>the name space of the process's environment: env.get(name); ._env the
+whole record, [key](._env) its names</p>
 <p><a id="env.get"></a></p>
 <h3 id="envgetname-program"><code>env.get(name)</code> (program)</h3>
 <p>the value of the environment variable name, a str; undef where it is
 not set</p>
-<p><a id="env.names"></a></p>
-<h3 id="envnames-program"><code>env.names()</code> (program)</h3>
-<p>the names of the process's environment variables, sorted</p>
 <p><a id="err"></a></p>
 <h3 id="errv-program"><code>err(@v)</code> (program)</h3>
 <p>writes the line of the level err to standard error: the time, the
@@ -2170,10 +2165,10 @@ href="#if"><code>if</code></a></p>
 <h3 id="fstreeglobp-fstree"><code>fs.tree.glob(p)</code> (fs.tree)</h3>
 <p>the paths the pattern p names, sorted: in each part between / a *
 any</p>
-<p>characters, ? one, […] one of a set, [!…] one not in it, and a part
-** any number of folders (none too), each path below there when it ends
-p; a name with a dot first only where the part has one (the shell's
-rule): fs.tree.glob("doc/fpov/*.tex")</p>
+<p>characters, ? one, […] one of a set, [a-f] a range too, [!…] one not
+in it, and a part ** any number of folders (none too), each path below
+there when it ends p; a name with a dot first only where the part has
+one (the shell's rule): fs.tree.glob("doc/fpov/*.tex")</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
@@ -2244,7 +2239,7 @@ href="#if"><code>if</code></a></p>
 to it: guard(1/x, e -&gt; 0)</p>
 <p><a id="hash"></a></p>
 <h3 id="hash-hash"><code>hash</code> (hash)</h3>
-<p>the hashes of a str or bytes (queue 328, batch 67), each the
+<p>the hashes of a str or a [byte] (queue 328, batch 67), each the
 runtime's own behind a __CORE__</p>
 <p>function (ANP.2): use("hash"); hash.sha256_hex("abc"). <a
 href="#hash.sha256"><code>hash.sha256</code></a>(x) the SHA-256 of x,
@@ -2261,7 +2256,7 @@ href="#__CORE__.sha256"><code>__CORE__.sha256</code></a></p>
 <p><a id="hash.sha256_hex"></a></p>
 <h3 id="hashsha256_hexx-hash"><code>hash.sha256_hex(x)</code>
 (hash)</h3>
-<p>the SHA-256 of the str or bytes x as 64 lower-case hex digits, as
+<p>the SHA-256 of the str or [byte] x as 64 lower-case hex digits, as
 sha256sum</p>
 <p>writes it: hash.sha256_hex("abc") starts "ba7816bf"</p>
 <p>Calls: <a href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>,
@@ -2445,6 +2440,11 @@ error passed on (is_defined(1/0) is the error)</p>
 <p><a id="is_missing"></a></p>
 <h3 id="is_missingp-states"><code>is_missing(p)</code> (states)</h3>
 <p>whether the optional parameter p was left out of the call</p>
+<p><a id="key"></a></p>
+<h3 id="keyx-types"><code>key(x)</code> (types)</h3>
+<p>another name of str, for the name of an element: [key](d) is the
+names of the elements of the list d, "" for one without: [key]([a: 1,
+2]) is ["a",""]</p>
 <p><a id="lcm"></a></p>
 <h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
 <p>the least common multiple of whole numbers, of two or of a list's
@@ -2483,8 +2483,8 @@ compile error</p>
 <p><a id="len"></a></p>
 <h3 id="lenv-lists"><code>len(v)</code> (lists)</h3>
 <p>the length of v, as #v: the elements of a list, the characters
-(grapheme clusters) of a str, the bytes of a bytes value; inside v[ … ]
-a bare # is that of v, v[# - 1] its last element</p>
+(grapheme clusters) of a str, the bytes of a [byte]; inside v[ … ] a
+bare # is that of v, v[# - 1] its last element</p>
 <p><a id="lift"></a></p>
 <h3 id="liftm-numbers"><code>lift(m)</code> (numbers)</h3>
 <p>the residue of the Mod m, in [0, n); a whole number as it is; of a
@@ -2529,12 +2529,12 @@ id="mark_once_ifc-key-v-program"><code>mark_once_if(c, "key", @v)</code>
 evaluated</p>
 <p><a id="match"></a></p>
 <h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
-<p>whether the regex r matches in the str or bytes s, a normal answer,
+<p>whether the regex r matches in the str or [byte] s, a normal answer,
 no state (AQK): without groups True or False, so match(re"a$", s)
 &amp;&amp; … is a guard; with groups the leftmost match as its tree
 (AQM): node 0 the whole match, then a node for each group by the number
 of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos
-and len in grapheme clusters on a str, in bytes on bytes; kids the
+and len in grapheme clusters on a str, in bytes on a [byte]; kids the
 groups right inside), a group that took no part with pos, len and text
 undef; then re, subject and the views text, pre, post and capture (the
 groups' texts); a repeated group keeps its last round; [] when there is
@@ -2583,10 +2583,6 @@ my.mut(i= 0) a name that changes; the words mut, once, alias</p>
 <p><a id="named"></a></p>
 <h3 id="namedp-lists"><code>named(p)</code> (lists)</h3>
 <p>the named elements of the list p only: named([1, b: 2]) is [b:2]</p>
-<p><a id="names"></a></p>
-<h3 id="namesp-lists"><code>names(p)</code> (lists)</h3>
-<p>the names of the elements of the list p, "" for an unnamed one:
-names([a: 1, 2]) is ["a",""]</p>
 <p><a id="nat"></a></p>
 <h3 id="natx-types"><code>nat(x)</code> (types)</h3>
 <p>an alias of uint (spec §7a): nat(x) is uint(x)</p>
@@ -2685,21 +2681,21 @@ out, type: is a type as a value (queue 158), str() (when left out),
 uint(), sint() or bool(), or a native type, s8() to u128() (a value
 outside its range is a wrong argument); one without default: is
 required, a bool() one takes no value and is False when not given. The
-value: spec's names with their values, and args: the operands. Written
--n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones
+value: spec's names with their values, and arg: the operands. Written -n
+V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones
 bundled, -lw for -l -w (queue 166); "--" ends the options, and so does
 the first operand ("-" is one). operands: the names of the operands the
 program takes, NAME one, NAME? one or none, NAME... any number, NAME+...
-one or more (queue 166), in that order; none when left out; args: gives
+one or more (queue 166), in that order; none when left out; arg: gives
 them as one list. A wrong argument (an unknown option, one given twice,
 one without its value, a value not of its type, a valued one in a
 bundle, a required one missing, an operand too many or too few): on
 standard error the program's name and what is wrong, then the usage line
 (opt.usage), and the program ends with status 2 (queue 155)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,args:[&quot;x&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;], [n: 3, count: 7])</code></td><td class="r"><code>[n:5,count:7,args:[,]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,args:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,arg:[&quot;x&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;], [n: 3, count: 7])</code></td><td class="r"><code>[n:5,count:7,arg:[,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,arg:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opt_prog"><code>__CORE__.opt_prog</code></a>, <a
@@ -2827,13 +2823,13 @@ T.f(x) is f(T(x)))</p>
 one an error; re"…" is one compiled when compiled. RE2's syntax and
 semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear
 time, leftmost-first; on a str by grapheme clusters (. is one cluster, a
-class takes one), on bytes by bytes</p>
+class takes one), on a [byte] by bytes</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;[0..9]+&quot;)</code></td><td class="r"><code>re&quot;[0..9]+&quot;</code></td></tr>
 </table></div>
 <p><a id="repeat"></a></p>
 <h3 id="repeats-n-lists"><code>repeat(s, n)</code> (lists)</h3>
-<p>s repeated n times, a str, a list or a bytes value, as s ~* n</p>
+<p>s repeated n times, a str, a list or a [byte], as s ~* n</p>
 <p><a id="return"></a></p>
 <h3 id="returnv-control"><code>return(v)</code> (control)</h3>
 <p>ends the function that runs, its value v</p>
@@ -2848,8 +2844,7 @@ L</p>
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#names"><code>names</code></a></p>
+href="#if"><code>if</code></a></p>
 <p><a id="round"></a></p>
 <h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
 (numbers)</h3>
@@ -3057,7 +3052,7 @@ group first</p>
 <p><a id="sort"></a></p>
 <h3 id="sortl-f1-lists"><code>sort(L, @f[...1])</code> (lists)</h3>
 <p>L in order; without a comparison any values in one line: null, bool,
-numbers, str, bytes, lists, records, functions, handles, each kind by
+numbers, str, [byte], lists, records, functions, handles, each kind by
 its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
 value, the keys kept; f gets its elements, .k and .v; L._sort() on a
@@ -3340,7 +3335,7 @@ update]</p>
 (text)</h3>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
-and \\ a backslash (RE2's); t is of s's kind, str or bytes; or t a
+and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a
 function, called with each match as its tree (AQM: m.text the whole
 match, m[1].text a group's text, m.y.text the group named y), its value,
 of s's kind, put in as it is (queue 384, as Python's re.sub with a
@@ -3410,9 +3405,8 @@ writes it: template("C*") is t{C*}</p>
 <p><a id="timer"></a></p>
 <h3 id="timers-tasks"><code>timer(s)</code> (tasks)</h3>
 <p>a task that waits: timer(s)._await() ends True after s seconds, any
-number 0 or more (timer(0.25)), the corner asleep meanwhile;
-timer(steps: n) after n rounds of the tasks, pure; awaited as any task
-(AQJ)</p>
+number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
+n) after n rounds of the tasks, pure; awaited as any task (AQJ)</p>
 <p><a id="today"></a></p>
 <h3 id="today-program"><code>today()</code> (program)</h3>
 <p>today's date in UTC, a str, 2026-12-12</p>
@@ -3737,12 +3731,11 @@ stdout._write(…)</p>
 <p>the aspect of bytes as protobuf's zigzag varints</p>
 <p><a id="op-7e"></a></p>
 <h3 id="a--b-operators-16"><code>a ~ b</code> (operators)</h3>
-<p>the concatenation of a and b: two str, two lists or two bytes
-values</p>
+<p>the concatenation of a and b: two str, two lists or two [byte]</p>
 <p><a id="op-7e-2a"></a></p>
 <h3 id="s--n-operators"><code>s ~* n</code> (operators)</h3>
-<p>s repeated n times, a str, a list or a bytes value: "ab" ~* 3 is
-"ababab", as repeat(s, n)</p>
+<p>s repeated n times, a str, a list or a [byte]: "ab" ~* 3 is "ababab",
+as repeat(s, n)</p>
 <p><a id="op-7e-2a-3d"></a></p>
 <h3 id="x-e-operators-9"><code>x~*= e</code> (operators)</h3>
 <p>x= x ~* e: x a mut name or a place, evaluated once</p>
@@ -3984,8 +3977,7 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.elements"></a></p>
 <h3 id="__core__elementsv-core"><code>__CORE__.elements(v)</code>
 (<strong>CORE</strong>)</h3>
-<p>the arguments, or the elements of a single list, str or bytes
-argument</p>
+<p>the arguments, or the elements of a single list or str argument</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
 href="#if"><code>if</code></a>, <a
@@ -4010,9 +4002,9 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <h3
 id="__core__fitsty-x-v-c-core"><code>__CORE__.fits(ty, x, v, c)</code>
 (<strong>CORE</strong>)</h3>
-<p>c = [t, L]: of a bytes value its aspect (spec §7a.1, WE); else v, a
-value the template t of one element packs, checked by L (WH); of a list
-each element</p>
+<p>c = [t, L]: of a [byte] its aspect (spec §7a.1, WE); else v, a value
+the template t of one element packs, checked by L (WH); of a list each
+element</p>
 <p>Calls: <a href="#__CORE__.slot"><code>__CORE__.slot</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
@@ -4153,8 +4145,7 @@ href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a></p>
 <h3 id="__core__has_namer-s-core"><code>__CORE__.has_name(r, s)</code>
 (<strong>CORE</strong>)</h3>
 <p>whether the list r has a part named s</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#names"><code>names</code></a></p>
+<p>Calls: <a href="#and"><code>and</code></a></p>
 <p><a id="__CORE__.heartbeat_in"></a></p>
 <h3
 id="__core__heartbeat_inh-core"><code>__CORE__.heartbeat_in(h)</code>
@@ -4182,12 +4173,12 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.hooks_check"></a></p>
 <h3 id="__core__hooks_checkh-core"><code>__CORE__.hooks_check(h)</code>
 (<strong>CORE</strong>)</h3>
-<p>h, a hooks: record whose parts are named by hook points (A121); else
+<p>h, a hook: record whose parts are named by hook points (A121); else
 an error naming the first other</p>
 <p>Calls: <a
 href="#__CORE__.hook_names"><code>__CORE__.hook_names</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#names"><code>names</code></a></p>
+href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.hyper"></a></p>
 <h3
 id="__core__hyperop-f-a-b-side-core"><code class="long">__CORE__.hyper(op, f, a, b, side)</code>
@@ -4280,7 +4271,7 @@ href="#sum"><code>sum</code></a></p>
 <h3 id="__core__kindx-core"><code>__CORE__.kind(x)</code>
 (<strong>CORE</strong>)</h3>
 <p>the kind of x as a message names it: "a bool", "a str", "a list", "a
-bytes value", "a number" (oo and -oo too, decision 717); "" if not
+[byte]", "a number" (oo and -oo too, decision 717); "" if not
 defined</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
@@ -4371,8 +4362,7 @@ id="__core__named_lastr-s-d-core"><code>__CORE__.named_last(r, s, d)</code>
 (<strong>CORE</strong>)</h3>
 <p>the last part of r named s; d when none</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#names"><code>names</code></a></p>
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.nat_max"></a></p>
 <h3 id="__core__nat_maxv1-core"><code>__CORE__.nat_max(@v[1...])</code>
 (<strong>CORE</strong>)</h3>
@@ -4476,8 +4466,7 @@ no list; for a list [ever, names, values, flags], such a part that is oo
 0 among the values and True among the flags (a message shows oo where it
 was written), ever whether the last such part is oo</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
-<a href="#or"><code>or</code></a></p>
+href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.opt_given"></a></p>
 <h3
 id="__core__opt_givenop-n-o-core"><code>__CORE__.opt_given(op, n, o)</code>
@@ -4533,8 +4522,7 @@ href="#__CORE__.named_last"><code>__CORE__.named_last</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#bool"><code>bool</code></a>,
 <a href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
-<a href="#or"><code>or</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
 <a href="#s24"><code>s24</code></a>, <a
 href="#s32"><code>s32</code></a>, <a href="#s64"><code>s64</code></a>,
@@ -4566,8 +4554,7 @@ href="#__CORE__.opt_operand"><code>__CORE__.opt_operand</code></a>, <a
 href="#__CORE__.opt_option"><code>__CORE__.opt_option</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#names"><code>names</code></a>, <a
-href="#or"><code>or</code></a></p>
+<a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.opt_usage"></a></p>
 <h3
 id="__core__opt_usagespec-operands1-core"><code class="long">__CORE__.opt_usage(spec, @operands[...1])</code>
@@ -4631,8 +4618,8 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.part"></a></p>
 <h3 id="__core__partv-i-n-core"><code>__CORE__.part(v, i, n)</code>
 (<strong>CORE</strong>)</h3>
-<p>the n elements of v from i on, a bytes value of a bytes value, a str
-of a str</p>
+<p>the n elements of v from i on, a [byte] of a [byte], a str of a
+str</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.parts_in"></a></p>
 <h3
@@ -4751,8 +4738,8 @@ href="#sum"><code>sum</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>the read f(t), t its seconds (516, batch 91): where it stopped for
 children past their timeout, [children:, left:], their before_stop, then
-the read again with the time that is left; a read itself never gives a
-list</p>
+the read again with the time that is left; a read itself gives no list
+but the [byte] of a raw one</p>
 <p>Calls: <a
 href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
 <a href="#and"><code>and</code></a>, <a
@@ -4869,8 +4856,8 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.seq"></a></p>
 <h3 id="__core__seqx-core"><code>__CORE__.seq(x)</code>
 (<strong>CORE</strong>)</h3>
-<p>the elements of a str or a bytes value as a list (spec §7a.1, VQ),
-else x</p>
+<p>the elements of a str or a [byte] as a list (spec §7a.1, VQ), else
+x</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.sha256"></a></p>
@@ -4925,8 +4912,7 @@ href="#sum"><code>sum</code></a></p>
 <h3
 id="__core__sliceop-v-a-b-x-core"><code>__CORE__.slice(op, v, a, b, x)</code>
 (<strong>CORE</strong>)</h3>
-<p>v with v[a..b] replaced by x, a list or a bytes value as v is (spec
-§5)</p>
+<p>v with v[a..b] replaced by x, a list as v is (spec §5)</p>
 <p>Calls: <a href="#__CORE__.as_part"><code>__CORE__.as_part</code></a>,
 <a href="#__CORE__.part"><code>__CORE__.part</code></a>, <a
 href="#__CORE__.slice_why"><code>__CORE__.slice_why</code></a>, <a
@@ -5358,6 +5344,15 @@ transpose</p>
 <p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
 <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.two_cases"></a></p>
+<h3
+id="__core__two_casesf-why-v-core"><code>__CORE__.two_cases(f, why, v)</code>
+(<strong>CORE</strong>)</h3>
+<p>the error of a call of f with the arguments v that two of its
+definitions take, neither the nearer up the type tree (ASM, batch
+119)</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#error"><code>error</code></a></p>
 <p><a id="__CORE__.typed_rest"></a></p>
 <h3
 id="__core__typed_restf-v-core"><code>__CORE__.typed_rest(f, v)</code>
@@ -5497,7 +5492,8 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 a stream of its items, no list, so apply, fold, scan, select and
 transpose do not walk its record; its part handle_id looked up by name,
 which walks no lazy list</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
+<p>Calls: <a href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
+href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
@@ -5717,9 +5713,8 @@ href="#str"><code>str</code></a></p>
 href="#format.fmt_conv"><code>format.fmt_conv</code></a>, <a
 href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_percent"><code>format.fmt_percent</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
-<a href="#pack"><code>pack</code></a>, <a
-href="#str"><code>str</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#pack"><code>pack</code></a>,
+<a href="#str"><code>str</code></a>, <a
 href="#template"><code>template</code></a>, <a
 href="#unpack"><code>unpack</code></a></p>
 <p><a id="format.fmt_plain"></a></p>
@@ -5824,8 +5819,7 @@ href="#for"><code>for</code></a>, <a
 href="#format.fmt_index"><code>format.fmt_index</code></a>, <a
 href="#format.fmt_mark"><code>format.fmt_mark</code></a>, <a
 href="#format.fmt_text"><code>format.fmt_text</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
-<a href="#or"><code>or</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#pack"><code>pack</code></a>, <a href="#str"><code>str</code></a>,
 <a href="#sum"><code>sum</code></a>, <a
 href="#unpack"><code>unpack</code></a></p>
@@ -5840,8 +5834,7 @@ href="#for"><code>for</code></a>, <a
 href="#format.fmt_exact"><code>format.fmt_exact</code></a>, <a
 href="#format.fmt_index"><code>format.fmt_index</code></a>, <a
 href="#format.fmt_is_number"><code>format.fmt_is_number</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#names"><code>names</code></a>,
-<a href="#or"><code>or</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#pack"><code>pack</code></a>, <a href="#str"><code>str</code></a>,
 <a href="#sum"><code>sum</code></a>, <a
 href="#unpack"><code>unpack</code></a></p>
@@ -5886,6 +5879,7 @@ characters, ?</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a
+href="#fs.tree.tree_set_re"><code>fs.tree.tree_set_re</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#regex"><code>regex</code></a></p>
@@ -5896,6 +5890,13 @@ href="#regex"><code>regex</code></a></p>
 owner,</p>
 <p>its group and the rest as the system reads them)</p>
 <p>Calls: <a href="#and"><code>and</code></a></p>
+<p><a id="fs.tree.tree_set_re"></a></p>
+<h3 id="fstreetree_set_recs-fstree"><code>fs.tree.tree_set_re(cs)</code>
+(fs.tree)</h3>
+<p>the regex class of the text cs that a pattern has between [ and ]:
+a-f a range, ! first none of</p>
+<p>them, any other character itself</p>
+<p>Calls: <a href="#subst"><code>subst</code></a></p>
 <p><a id="fs.tree.tree_shown"></a></p>
 <h3 id="fstreetree_shownd-fstree"><code>fs.tree.tree_shown(d)</code>
 (fs.tree)</h3>
@@ -6032,7 +6033,6 @@ href="#split"><code>split</code></a></p>
 <p>the str s, each character of it not in the str ok nor unreserved as
 its bytes (UTF-8), each %XX</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#bytes"><code>bytes</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#uint"><code>uint</code></a></p>

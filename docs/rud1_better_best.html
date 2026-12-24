@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -368,7 +368,7 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 </tr>
 <tr>
 <td style="text-align: left;">21</td>
-<td style="text-align: left;">a <code>str</code> is characters (extended grapheme clusters): <code>#s</code>, <code>s[i]</code> and <code>s[a..b]</code> by character; <code>bytes</code> apart</td>
+<td style="text-align: left;">a <code>str</code> is characters (extended grapheme clusters): <code>#s</code>, <code>s[i]</code> and <code>s[a..b]</code> by character; <code>[byte]</code> apart</td>
 <td style="text-align: left;">Swift 6.4 (<code>s.count</code>; no <code>s[i]</code> by number)</td>
 <td style="text-align: left;">Python (code points), C++, Perl, gp (bytes), Java (UTF-16), Rust (no <code>s[i]</code>, slices by byte)</td>
 <td style="text-align: left;">built</td>
@@ -834,13 +834,13 @@ send the message more, that it doesn't change in-place"; "shortnames leave the <
 an <code>alias.perl</code> module, or such, can bring perlish shortnames." Status: the names are
 built. Modules are not: today a script gives its own short names with <code>my(.alias …)</code>, as in
 the last line, a dotted one too (<code class="long">my(.alias uc= to_uppercase); str.uc("abc")</code> is <code>"ABC"</code>).</p>
-<h2 id="21-a-str-is-code-points-bytes-is-another-type-no-si">21. A <code>str</code> is characters; <code>bytes</code> is another type; <code>s[i]</code> is a character</h2>
+<h2 id="21-a-str-is-code-points-bytes-is-another-type-no-si">21. A <code>str</code> is characters; <code>[byte]</code> is another type; <code>s[i]</code> is a character</h2>
 <p>A <code>str</code> is always well-formed UTF-8, and its length counts characters as Unicode defines
 them, the extended grapheme clusters (UAX #29): <code>é</code> written as <code>e</code> and a combining accent, a flag,
-an emoji with its skin tone each count one. <code>bytes</code> is raw, with
+an emoji with its skin tone each count one. <code>[byte]</code> is raw, with
 its own literal <code>b"…"</code>. <code>s[i]</code> is a character, a <code>str</code>, and a slice <code>s[a..b]</code> takes characters and is a <code>str</code>,
-to read and to assign; the code points are <code>codepoint(s)</code>; <code>b[i]</code> of a <code>bytes</code> value is one byte, a number, so a <code>str</code> and a
-<code>bytes</code> value act as lists of their elements, <code>max</code> and <code>sort</code> included (<code>sum</code> of the bytes).
+to read and to assign; the code points are <code>codepoint(s)</code>; <code>b[i]</code> of a <code>[byte]</code> is one byte, a number, so a <code>str</code> and a
+<code>[byte]</code> act as lists of their elements, <code>max</code> and <code>sort</code> included (<code>sum</code> of the bytes).
 Text is joined with <code>~</code>; <code>+</code> is never defined for it, and no text turns into a number by
 itself (<code>uint("42")</code>, <code>str(42)</code>; <code>codepoint("42")</code> is the code points <code>[52,50]</code>). A <code>str</code> is never normalized unasked.</p>
 <div class="ex"><table class="ex">
@@ -855,9 +855,9 @@ itself (<code>uint("42")</code>, <code>str(42)</code>; <code>codepoint("42")</co
 <code>"héllo"</code> is <code>hé</code>, <code>&amp;s[1..2]</code> panics inside the <code>é</code>; Python's <code>"héllo"[1:3]</code> is <code>él</code>; Java's <code>length()</code> counts UTF-16
 units, 2 for one code point above FFFF.</p>
 <p>Reason: for <code>s[i]</code> the spec gives the rule only; for <code>+</code> it names the trap of one operator
-that adds and joins. Status: built: <code>str</code> and its <code>str.</code> family; of <code>bytes</code> the literal,
-<code>#</code>, the index, <code>~</code>, the comparisons and <code>str(b)</code>, the checked way to a <code>str</code>. <code>grapheme</code> and <code>bytes(s)</code> (<code>bytes("é")</code> is <code>b"\x{c3}\x{a9}"</code>) are built
-as well. Not built: the compile error for a <code>str</code> joined with <code>bytes</code> (an <code>error</code> when run, today).</p>
+that adds and joins. Status: built: <code>str</code> and its <code>str.</code> family; of <code>[byte]</code> the literal,
+<code>#</code>, the index, <code>~</code>, the comparisons and <code>str(b)</code>, the checked way to a <code>str</code>. <code>grapheme</code> and <code>[byte](s)</code> (<code>[byte]("é")</code> is <code>b"\x{c3}\x{a9}"</code>) are built
+as well. Not built: the compile error for a <code>str</code> joined with <code>[byte]</code> (an <code>error</code> when run, today).</p>
 <h2 id="22-case-mapping-is-the-unicode-standards-full-one">22. Case mapping is the Unicode Standard's full one</h2>
 <p><code>str.to_uppercase</code>, <code>str.to_lowercase</code> and <code>str.to_casefold</code> use the full mappings of the
 Standard (data of Unicode 18.0.0): a result can be longer than its input, and lowercasing
@@ -921,7 +921,7 @@ refused, with the shortest such text in the message; <code>||</code> ("or else")
 <p>Reason (history): a template in a cooked <code>"…"</code> was unreadable (<code>a["\n"]</code> became
 <code>"a[\"\\n\"]"</code>), hence the raw literal; the check on variants has to hold for every input,
 as a search over short texts "would leave a silent hole". Status: built: the literal, the
-parser and its checks (generations 23 to 28), <code>unpack(t, b)</code> on a <code>bytes</code> value (generation
+parser and its checks (generations 23 to 28), <code>unpack(t, b)</code> on a <code>[byte]</code> (generation
 29). Built since: <code>unpack(t)</code> on standard input (generation 40), <code>pack</code> (generation 41). How strict the check on variants is, is
 proposed.</p>
 <h2 id="26-unpack-never-tries-again">26. <code>unpack</code> never tries again</h2>

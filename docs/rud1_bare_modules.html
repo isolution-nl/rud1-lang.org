@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80q; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80r; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -527,10 +527,6 @@ additions 5, 18, 35, 36): written bare, never called, with no
 <td><code>._len(x)</code></td>
 </tr>
 <tr>
-<td><code>names(x)</code></td>
-<td><code>._names(x)</code></td>
-</tr>
-<tr>
 <td><code>now(x)</code></td>
 <td><code>._now(x)</code></td>
 </tr>
@@ -589,7 +585,7 @@ additions 5, 18, 35, 36): written bare, never called, with no
 <tr>
 <td><code>timer(s)</code></td>
 <td><code>._timer(s)</code> (a wait, a task that is awaited (AQJ, batch
-84): ._timer(s)._await() s seconds, ._timer(steps: n)._await() n rounds
+84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds
 of the tasks (pure))</td>
 </tr>
 <tr>
@@ -795,7 +791,7 @@ env, fs, process (queue 175, the author, 2026-12-02), the core's)</td>
 </tr>
 <tr>
 <td><code>env.get(k)</code></td>
-<td><code>._env.get(k)</code> (as env.names())</td>
+<td><code>._env.get(k)</code> (as <a href="._env">key</a>)</td>
 </tr>
 <tr>
 <td><code>fs.read(p)</code></td>
@@ -823,9 +819,9 @@ its end, walked by <code>for(line &lt;- stdin, …)</code> and
 <code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
 off.
 <code class="long">opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
-gives the options by name and the operands as <code>args:</code>; a
-wrong argument writes the usage line on standard error and ends the
-program with status 2.</p>
+gives the options by name and the operands as <code>arg:</code>; a wrong
+argument writes the usage line on standard error and ends the program
+with status 2.</p>
 <p>Skipped, <code>reverse(L)</code> gives "undeclared 'reverse'";
 <code>._reverse(L)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
@@ -867,7 +863,7 @@ postponing having regex-functionality? grep has -E.")</h2>
 <code>regex(s)</code> and the literal <code>re"…"</code>,
 <code>match(r, s)</code>, <code>matchall(r, s)</code> and
 <code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
-grapheme clusters, on bytes by bytes; this module gives their bare
+grapheme clusters, on a [byte] by bytes; this module gives their bare
 spellings, each another way of writing its core name, as
 <code>bare_003</code> does. A split by a regex is no function of its own
 (queue 173, 2026-12-02): <code>str.split(s, r)</code>,

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80q; released: 0.4.0)</small>
+<small>(v0.5.80r; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -257,7 +257,7 @@ second element, the reverse.
 **Named lists.** A record is a list with names on its elements.
 
 ```text
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, names(p)]  \\> [1,2,2, ["x","y"]]
+[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <- L]  \\> [2,12]
@@ -416,9 +416,9 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\u{09}b"]
 ```
 
-**`bytes`.** Written `b"…"`; `str(b)` decodes it as UTF-8, or is an `error`. A slice of it is a `bytes` value, and a slice can be replaced
-(`b[0..0]= b"zz"`); `bytes(s)` encodes a `str` as UTF-8; an index gives one byte, a number, as a walk does, and a fold goes over them
-(`sum(b)`, `int.sum(b)` for the bytes as `sint`); `bytes(L)` makes one of numbers from 0 to 255.
+**`[byte]`.** Written `b"…"`; `str(b)` decodes it as UTF-8, or is an `error`. A slice of it is a `[byte]`, and a slice can be replaced
+(`b[0..0]= b"zz"`); `[byte](s)` encodes a `str` as UTF-8; an index gives one byte, a number, as a walk does, and a fold goes over them
+(`sum(b)`, `int.sum(b)` for the bytes as `sint`); `[byte](L)` makes one of numbers from 0 to 255.
 
 ```text
 [rud1] [#"hé", #b"h\x{c3}\x{a9}", str(b"h\x{c3}\x{a9}")]  \\> [2,3,"hé"]
@@ -552,8 +552,8 @@ Output:
 
 ## Templates and `unpack`
 
-`unpack(t, b)` reads a `bytes` value by a template `t{…}` and gives a list, with names where
-the template has them. It has to cover the data; a text field is `bytes`. Every template is
+`unpack(t, b)` reads a `[byte]` by a template `t{…}` and gives a list, with names where
+the template has them. It has to cover the data; a text field is `[byte]`. Every template is
 given a name, `tpl_…`; the table at the end of the section lists them, with what each one
 reads.
 The examples are sessions, as the REPL shows them: `? ` starts what is typed, `> `
