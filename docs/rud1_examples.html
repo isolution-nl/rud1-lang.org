@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -704,6 +704,19 @@ used by its name.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_number_or_word, b&quot;abc&quot;)</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)</code></td><td class="r"><code>[tag:2, [2,text:b&quot;hi&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_typed_values, b&quot;I\x{05}S\x{02}hi&quot;)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]], [str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
+</table></div>
+<p><strong>A template used in another.</strong> A template bound to a name is a pattern in the templates after it, <code>&amp;name</code>,
+and one of a module is <code>&amp;module.name</code>. So a part that comes back often is written, and tried, once. A pattern of
+texts gives the text it read, one with names gives its record.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
+( ip=   t{%[0-9]+ (&quot;.&quot; %[0-9]+)[3]}
+, peer= t{from:&amp;ip &quot;:&quot; port:$dec+}
+, pair= t{a:&amp;peer &quot; &gt; &quot; b:&amp;peer}
+);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(peer, &quot;10.0.0.2:80&quot;)</code></td><td class="r"><code>[from:&quot;10.0.0.2&quot;,&quot;:&quot;,port:80]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(pair, &quot;10.0.0.2:80 &gt; 10.0.0.7:443&quot;).b.port</code></td><td class="r"><code>443</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>pack(peer, unpack(peer, &quot;10.0.0.2:80&quot;))</code></td><td class="r"><code>b&quot;10.0.0.2:80&quot;</code></td></tr>
 </table></div>
 <h3 id="a-png-signature-and-chunks">A PNG: signature and chunks</h3>
 <p>The bytes are a PNG of 2 by 1 pixels, made with python 3.12.3 (<code>zlib</code>, <code>struct</code>). A template

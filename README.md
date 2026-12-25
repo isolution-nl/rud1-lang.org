@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80v; released: 0.4.0)</small>
+<small>(v0.5.80w; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -30,6 +30,7 @@ reads and writes binary and text formats.
 **Templates**
 
 - one `t{…}` describes a format, for reading (`unpack`) and for writing (`pack`)
+- a template bound to a name is a part of another by that name, `&host`
 - compiled with the program: two variants that can read the same text are refused
 - `pack` reads back what it wrote, or it is an error
 

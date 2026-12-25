@@ -486,8 +486,8 @@ never: an operator never converts); it chains, 1 < x < 9
 .SS \f[CB]x <\- L\f[B] (operators)
 a generator: x takes each element of L in turn, in for(x <\- L, \&...)
 and [f(x) | x <\- L]; of a dictionary an element is key and value
-together, x.k and x.v: [x.v | x <\- [a: 1, b: 2]] is [1,2]; x<\-1 lexes
-as one, x < \-1 is the comparison
+together, x.k and x.v: [x.v | x <\- [a: 1, b: 2]] is [1,2], and [k, v]
+<\- d names both; x<\-1 lexes as one, x < \-1 is the comparison
 .SS \f[CB]x << n\f[B] (operators)
 x shifted left by n bits, x * 2\(han as gp\(aqs shift(x, n); << ends a
 hyper operator too, >>+<<
@@ -2200,10 +2200,14 @@ with status 2 (queue 166)
 > \(dqusage: \-e [\-n uint] [\-v] [FILE...]\(dq
 .EE
 .SS \f[CB]or(a, b)\f[B] (control)
-True when either bool is, b evaluated only when a is False
+True when either bool is, b evaluated only when a is False; int._or(a,
+b, \&...)
+is the first of the numbers that is not 0, else 0, for an order by more
+than one thing: int._or(cmp(b.v, a.v), cmp(a.k, b.k))
 .SS \f[CB]pack(t, v)\f[B] (data)
 the bytes the template t writes of the value v (Perl\(aqs pack, as a
-tree): pack(t{C*}, [[65, 66]])
+tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
+texts as they were read
 .SS \f[CB]panic(\(atv)\f[B] (program)
 writes the line of the level panic to standard error (time, level,
 place, text), then ends the run, status 70, the defers running
@@ -2832,7 +2836,14 @@ declares a type: type id= new uint one of its own, type point= new [x:
 int, y: int] a record, type name= int | str either of two; type port=
 u16 [http: 80, https: 443] an enum, names for values, a value left out
 the next one: my(port p= http) takes a name where a port is asked for,
-[port] a list of them
+port.http is it anywhere, [port] a list of them, p <\- port() walks all;
+a text is no name of an enum, a program that reads names writes the
+caster
+.IP
+.EX
+? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <\- port(), str(p) == _1][0] }; my(s= \(dqhttp\(dq); [port(s), uint(port(s))]
+> [http,80]
+.EE
 .SS \f[CB]u1(x)\f[B] (types)
 the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool\(aqs
 one cast to a number, 0 or 1; u1(True) + 1 is overflow
@@ -2939,8 +2950,11 @@ point named so
 the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b\(dqA\(dq) is [65]; from a str by its grapheme clusters,
 its text fields str (AOC addition 7): unpack(t{a1 a*},
-\(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]; a repeat that took
-too much gives back by itself: unpack(t{%[a\-z]* \(dqa\(dq x*},
+\(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]; a template bound to
+a name is a pattern in another, &name (&module.name): with my(ip=
+t{%[0\-9]+ \(dq.\(dq %[0\-9]+}), unpack(t{at:&ip}, \(dq10.2\(dq) is [at:
+\(dq10.2\(dq], a pattern of texts gives the text it read; a repeat that
+took too much gives back by itself: unpack(t{%[a\-z]* \(dqa\(dq x*},
 \(dqbanal\(dq) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq];
 unpack.stats(True)(t, b) is the list of that value and what each item
 did (its tries, misses, bytes read, characters given back)
@@ -4022,8 +4036,7 @@ than a common helper.\(dq)
 > [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq], [\(dq1\(dq,\(dq2\(dq]]
 .EE
 .PP
-Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]__CORE__.white_space\f[R],
-\f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.str_args\f[R]
 .SS \f[CB]__CORE__.str_substr(s, i, \(atn[...1])\f[B] (\f[B]CORE\f[B])
 str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 .PP
@@ -4226,12 +4239,6 @@ walks no lazy list
 .PP
 Calls: \f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.white_space(ch)\f[B] (\f[B]CORE\f[B])
-whether every code point of the character ch is White_Space
-(Unicode\(aqs property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to
-U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
-.PP
-Calls: \f[CR]and\f[R], \f[CR]codepoint\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.write_on(id, w)\f[B] (\f[B]CORE\f[B])
 what a write to the stream id gave, w (516, batch 91): where it stopped
 for children past their timeout, [children:, written:, left:], their

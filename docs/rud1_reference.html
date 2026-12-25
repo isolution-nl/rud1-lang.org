@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1013,8 +1013,9 @@ never: an operator never converts); it chains, 1 &lt; x &lt; 9</p>
 <h3 id="x---l-operators"><code>x &lt;- L</code> (operators)</h3>
 <p>a generator: x takes each element of L in turn, in for(x &lt;- L, …)
 and [f(x) | x &lt;- L]; of a dictionary an element is key and value
-together, x.k and x.v: [x.v | x &lt;- [a: 1, b: 2]] is [1,2]; x&lt;-1
-lexes as one, x &lt; -1 is the comparison</p>
+together, x.k and x.v: [x.v | x &lt;- [a: 1, b: 2]] is [1,2], and [k, v]
+&lt;- d names both; x&lt;-1 lexes as one, x &lt; -1 is the
+comparison</p>
 <p><a id="op-3c-3c"></a></p>
 <h3 id="x--n-operators"><code>x &lt;&lt; n</code> (operators)</h3>
 <p>x shifted left by n bits, x * 2^n as gp's shift(x, n); &lt;&lt; ends
@@ -2723,11 +2724,15 @@ with status 2 (queue 166)</p>
 </table></div>
 <p><a id="or"></a></p>
 <h3 id="ora-b-control"><code>or(a, b)</code> (control)</h3>
-<p>True when either bool is, b evaluated only when a is False</p>
+<p>True when either bool is, b evaluated only when a is False;
+int._or(a, b, …) is the first of the numbers that is not 0, else 0, for
+an order by more than one thing: int._or(cmp(b.v, a.v), cmp(a.k,
+b.k))</p>
 <p><a id="pack"></a></p>
 <h3 id="packt-v-data"><code>pack(t, v)</code> (data)</h3>
 <p>the bytes the template t writes of the value v (Perl's pack, as a
-tree): pack(t{C*}, [[65, 66]])</p>
+tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
+texts as they were read</p>
 <p><a id="panic"></a></p>
 <h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
 <p>writes the line of the level panic to standard error (time, level,
@@ -3443,7 +3448,12 @@ href="#if"><code>if</code></a></p>
 [x: int, y: int] a record, type name= int | str either of two; type
 port= u16 [http: 80, https: 443] an enum, names for values, a value left
 out the next one: my(port p= http) takes a name where a port is asked
-for, [port] a list of them</p>
+for, port.http is it anywhere, [port] a list of them, p &lt;- port()
+walks all; a text is no name of an enum, a program that reads names
+writes the caster</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; .port. { str= [p | p &lt;- port(), str(p) == _1][0] }; my(s= &quot;http&quot;); [port(s), uint(port(s))]</code></td><td class="r"><code>[http,80]</code></td></tr>
+</table></div>
 <p><a id="u1"></a></p>
 <h3 id="u1x-types"><code>u1(x)</code> (types)</h3>
 <p>the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's
@@ -3593,10 +3603,13 @@ point named so</p>
 <p>the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b"A") is [65]; from a str by its grapheme clusters, its
 text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
-"x"]; a repeat that took too much gives back by itself: unpack(t{%[a-z]*
-"a" x*}, "banal") is ["ban", "a", b"l"]; unpack.stats(True)(t, b) is the
-list of that value and what each item did (its tries, misses, bytes
-read, characters given back)</p>
+"x"]; a template bound to a name is a pattern in another, &amp;name
+(&amp;module.name): with my(ip= t{%[0-9]+ "." %[0-9]+}),
+unpack(t{at:&amp;ip}, "10.2") is [at: "10.2"], a pattern of texts gives
+the text it read; a repeat that took too much gives back by itself:
+unpack(t{%[a-z]* "a" x*}, "banal") is ["ban", "a", b"l"];
+unpack.stats(True)(t, b) is the list of that value and what each item
+did (its tries, misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -5195,11 +5208,7 @@ common helper.")</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;], [&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
-href="#__CORE__.white_space"><code>__CORE__.white_space</code></a>, <a
-href="#for"><code>for</code></a>, <a
-href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a></p>
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.str_substr"></a></p>
 <h3
 id="__core__str_substrs-i-n1-core"><code class="long">__CORE__.str_substr(s, i, @n[...1])</code>
@@ -5511,17 +5520,6 @@ href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="__CORE__.white_space"></a></p>
-<h3
-id="__core__white_spacech-core"><code>__CORE__.white_space(ch)</code>
-(<strong>CORE</strong>)</h3>
-<p>whether every code point of the character ch is White_Space
-(Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to
-U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue
-207)</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#codepoint"><code>codepoint</code></a>, <a
-href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.write_on"></a></p>
 <h3 id="__core__write_onid-w-core"><code>__CORE__.write_on(id, w)</code>
 (<strong>CORE</strong>)</h3>

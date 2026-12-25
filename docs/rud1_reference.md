@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80v; released: 0.4.0)</small>
+<small>(v0.5.80w; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -419,7 +419,7 @@ whether a is less than b, comparable items only (a str and a number never: an op
 <a id="op-3c-2d"></a>
 ### `x <- L` (operators)
 
-a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; of a dictionary an element is key and value together, x.k and x.v: \[x.v \| x \<- \[a: 1, b: 2\]\] is \[1,2\]; x\<-1 lexes as one, x \< -1 is the comparison
+a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; of a dictionary an element is key and value together, x.k and x.v: \[x.v \| x \<- \[a: 1, b: 2\]\] is \[1,2\], and \[k, v\] \<- d names both; x\<-1 lexes as one, x \< -1 is the comparison
 
 <a id="op-3c-3c"></a>
 ### `x << n` (operators)
@@ -2106,12 +2106,12 @@ the usage line opt writes for spec and operands, for a program's own checks of i
 <a id="or"></a>
 ### `or(a, b)` (control)
 
-True when either bool is, b evaluated only when a is False
+True when either bool is, b evaluated only when a is False; int.\_or(a, b, …) is the first of the numbers that is not 0, else 0, for an order by more than one thing: int.\_or(cmp(b.v, a.v), cmp(a.k, b.k))
 
 <a id="pack"></a>
 ### `pack(t, v)` (data)
 
-the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\])
+the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read
 
 <a id="panic"></a>
 ### `panic(@v)` (program)
@@ -2913,7 +2913,12 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floo
 <a id="type"></a>
 ### `type T= …` (types)
 
-declares a type: type id= new uint one of its own, type point= new \[x: int, y: int\] a record, type name= int \| str either of two; type port= u16 \[http: 80, https: 443\] an enum, names for values, a value left out the next one: my(port p= http) takes a name where a port is asked for, \[port\] a list of them
+declares a type: type id= new uint one of its own, type point= new \[x: int, y: int\] a record, type name= int \| str either of two; type port= u16 \[http: 80, https: 443\] an enum, names for values, a value left out the next one: my(port p= http) takes a name where a port is asked for, port.http is it anywhere, \[port\] a list of them, p \<- port() walks all; a text is no name of an enum, a program that reads names writes the caster
+
+```
+? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <- port(), str(p) == _1][0] }; my(s= "http"); [port(s), uint(port(s))]
+> [http,80]
+```
 
 <a id="u1"></a>
 ### `u1(x)` (types)
@@ -3113,7 +3118,7 @@ the record of the code point x (its name:, …); of a str, the code point named 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a repeat that took too much gives back by itself: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -4340,7 +4345,7 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 > [["one","two","three"], ["1","2"]]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`__CORE__.white_space`](#__CORE__.white_space), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args)
 
 <a id="__CORE__.str_substr"></a>
 ### `__CORE__.str_substr(s, i, @n[...1])` (__CORE__)
@@ -4568,13 +4573,6 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`]
 L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
 Calls: [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
-
-<a id="__CORE__.white_space"></a>
-### `__CORE__.white_space(ch)` (__CORE__)
-
-whether every code point of the character ch is White\_Space (Unicode's property: TAB to CR, space, NEL, NBSP, U+1680, U+2000 to U+200A, LS, PS, U+202F, U+205F, U+3000), so a CR LF is one (queue 207)
-
-Calls: [`and`](#and), [`codepoint`](#codepoint), [`or`](#or)
 
 <a id="__CORE__.write_on"></a>
 ### `__CORE__.write_on(id, w)` (__CORE__)

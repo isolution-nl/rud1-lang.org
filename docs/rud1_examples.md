@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80v; released: 0.4.0)</small>
+<small>(v0.5.80w; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -758,6 +758,26 @@ used by its name.
 
 ? unpack(tpl_typed_values, b"I\x{05}S\x{02}hi")
 > [[[int:[b"I",n:5]], [str:[b"S",2,s:b"hi"]]]]
+```
+
+**A template used in another.** A template bound to a name is a pattern in the templates after it, `&name`,
+and one of a module is `&module.name`. So a part that comes back often is written, and tried, once. A pattern of
+texts gives the text it read, one with names gives its record.
+
+```text
+? my
+  ( ip=   t{%[0-9]+ ("." %[0-9]+)[3]}
+  , peer= t{from:&ip ":" port:$dec+}
+  , pair= t{a:&peer " > " b:&peer}
+  );
+? unpack(peer, "10.0.0.2:80")
+> [from:"10.0.0.2",":",port:80]
+
+? unpack(pair, "10.0.0.2:80 > 10.0.0.7:443").b.port
+> 443
+
+? pack(peer, unpack(peer, "10.0.0.2:80"))
+> b"10.0.0.2:80"
 ```
 
 ### A PNG: signature and chunks

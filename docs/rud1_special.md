@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80v; released: 0.4.0)</small>
+<small>(v0.5.80w; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -168,17 +168,20 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     shows as one number, the count of bytes: `a2 &K C` on `abc` is `[2,99]`, where `(x2 C)`
     is `[[b"ab",99]]`. It is the one place where the condensed result and the template do not
     give the data back; the uncondensed tree does. An `x` skip keeps its bytes.
-18. **Inside `(?u: … )` a count counts code points; a size counts bytes, always.** A zip's
+18. **A pattern of texts gives one text.** With `&ip ::= %[0-9]+ "." %[0-9]+ ;` the item
+    `at:&ip` on `10.2` gives `at:"10.2"`, not its pieces: the parts of an address are seldom wanted, the
+    address is. Where they are, a name gives them: `&ip ::= net:%[0-9]+ "." host:%[0-9]+ ;` gives a record.
+19. **Inside `(?u: … )` a count counts code points; a size counts bytes, always.** A zip's
     name length is in bytes: `([=nlen] (?u: name:a*))`, not `(?u: name:a[=nlen])`. With
     `=nlen:C` before each, on the byte 3 and `h\x{c3}\x{a9}` the first is
     `[nlen:3, [name:"hé"]]`, the second an `error`.
-19. **`U` is not Perl's `U`.** It reads one code point of UTF-8 and gives its number, in
+20. **`U` is not Perl's `U`.** It reads one code point of UTF-8 and gives its number, in
     every mode: `unpack(t{U*}, b"\x{c3}\x{a9}")` is `[[\x{e9}]]`. Perl's `unpack("U*")` on the
     bytes `c3 a9` gives 195 169; 233 comes only as `C0U*` (run).
-20. **Three `N`s.** `&N` is any byte but LF (it reads `5` and refuses a line feed),
+21. **Three `N`s.** `&N` is any byte but LF (it reads `5` and refuses a line feed),
     `\N{name}` a character by its name, `\p{N}` the numbers (2247 code points at Unicode
     18.0.0; `(?u: %[\p{N}])` reads `½`).
-21. **A setting has three values, and 0 is not "off".** 0 = strict, refuse any overrides;
+22. **A setting has three values, and 0 is not "off".** 0 = strict, refuse any overrides;
     1 = strict, allow overrides to 2 or 0; 2 = lax, allow overrides to 1 or 0. Asking for 1
     or 2 where something outside says 0 is a compile error. Ranking is on at 2, not at 1.
     Through `rud1_template -p.NAME=N`: `punctuation.bare` 0 from outside refuses a header

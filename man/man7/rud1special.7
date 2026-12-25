@@ -733,6 +733,15 @@ It is the one place where the condensed result and the template do not
 give the data back; the uncondensed tree does.
 An \f[CR]x\f[R] skip keeps its bytes.
 .IP "18." 4
+\f[B]A pattern of texts gives one text.\f[R] With
+\f[CR]&ip ::= %[0\-9]+ \(dq.\(dq %[0\-9]+ ;\f[R] the item
+\f[CR]at:&ip\f[R] on \f[CR]10.2\f[R] gives \f[CR]at:\(dq10.2\(dq\f[R],
+not its pieces: the parts of an address are seldom wanted, the address
+is.
+Where they are, a name gives them:
+\f[CR]&ip ::= net:%[0\-9]+ \(dq.\(dq host:%[0\-9]+ ;\f[R] gives a
+record.
+.IP "19." 4
 \f[B]Inside \f[CB](?u: \&... )\f[B] a count counts code points; a size
 counts bytes, always.\f[R] A zip\(aqs name length is in bytes:
 \f[CR]([=nlen] (?u: name:a*))\f[R], not \f[CR](?u: name:a[=nlen])\f[R].
@@ -740,19 +749,19 @@ With \f[CR]=nlen:C\f[R] before each, on the byte 3 and
 \f[CR]h\(rsx{c3}\(rsx{a9}\f[R] the first is
 \f[CR][nlen:3, [name:\(dqh\('e\(dq]]\f[R], the second an
 \f[CR]error\f[R].
-.IP "19." 4
+.IP "20." 4
 \f[B]\f[CB]U\f[B] is not Perl\(aqs \f[CB]U\f[B].\f[R] It reads one code
 point of UTF\-8 and gives its number, in every mode:
 \f[CR]unpack(t{U*}, b\(dq\(rsx{c3}\(rsx{a9}\(dq)\f[R] is
 \f[CR][[\(rsx{e9}]]\f[R].
 Perl\(aqs \f[CR]unpack(\(dqU*\(dq)\f[R] on the bytes \f[CR]c3 a9\f[R]
 gives 195 169; 233 comes only as \f[CR]C0U*\f[R] (run).
-.IP "20." 4
+.IP "21." 4
 \f[B]Three \f[CB]N\f[B]s.\f[R] \f[CR]&N\f[R] is any byte but LF (it
 reads \f[CR]5\f[R] and refuses a line feed), \f[CR]\(rsN{name}\f[R] a
 character by its name, \f[CR]\(rsp{N}\f[R] the numbers (2247 code points
 at Unicode 18.0.0; \f[CR](?u: %[\(rsp{N}])\f[R] reads \f[CR]\(12\f[R]).
-.IP "21." 4
+.IP "22." 4
 \f[B]A setting has three values, and 0 is not \(dqoff\(dq.\f[R] 0 =
 strict, refuse any overrides; 1 = strict, allow overrides to 2 or 0; 2 =
 lax, allow overrides to 1 or 0.

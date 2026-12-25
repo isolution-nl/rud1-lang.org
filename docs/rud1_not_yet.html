@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -657,7 +657,7 @@ the template parser reads, and the <code>template</code> value (<code>t{…}</co
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).
 Sentences of the spec that still say "<code>unpack</code> is not built" are older than that build.</p>
 <div class="tw"><table>
-<colgroup><col style="width:21.4%"><col style="width:8.8%"><col style="width:48.6%"><col style="width:21.3%"></colgroup>
+<colgroup><col style="width:21.2%"><col style="width:9.3%"><col style="width:48.4%"><col style="width:21.1%"></colgroup>
 
 <thead>
 <tr>
@@ -700,8 +700,8 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 </tr>
 <tr>
 <td style="text-align: left;"><code class="long">my(hex= t{%[0-9a-f]}); unpack(t{&amp;hex}, b"a")</code></td>
-<td style="text-align: left;">proposed</td>
-<td style="text-align: left;"><code class="long">1:31 error template 1:1: the pattern &amp;hex is not defined</code></td>
+<td style="text-align: left;">built (2026-12-25)</td>
+<td style="text-align: left;"><code>[b"a"]</code> (a template bound to a name is a pattern in another)</td>
 <td style="text-align: left;"><code class="long">unpack(t{&amp;hex ::= %[0-9a-f] ; &amp;hex}, b"a") \\ [b"a"]</code></td>
 </tr>
 <tr>
@@ -959,7 +959,7 @@ UTF-8).<br />
 <li>A pattern that is recursive through another pattern can be a variant.<br />
 <code class="long">[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
 <li>A repeat of a pattern inside itself ends.<br />
-<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"(", [],b")"]</code></li>
+<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"()"]</code></li>
 <li>A failure deep inside a recursive pattern is final: once a variant or a round has read
 bytes and then enters a recursive pattern, nothing else takes over.<br />
 <code class="long">[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />

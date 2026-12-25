@@ -839,6 +839,29 @@ name.
 ? unpack(tpl_typed_values, b\(dqI\(rsx{05}S\(rsx{02}hi\(dq)
 > [[[int:[b\(dqI\(dq,n:5]], [str:[b\(dqS\(dq,2,s:b\(dqhi\(dq]]]]
 .EE
+.PP
+\f[B]A template used in another.\f[R] A template bound to a name is a
+pattern in the templates after it, \f[CR]&name\f[R], and one of a module
+is \f[CR]&module.name\f[R].
+So a part that comes back often is written, and tried, once.
+A pattern of texts gives the text it read, one with names gives its
+record.
+.IP
+.EX
+? my
+  ( ip=   t{%[0\-9]+ (\(dq.\(dq %[0\-9]+)[3]}
+  , peer= t{from:&ip \(dq:\(dq port:$dec+}
+  , pair= t{a:&peer \(dq > \(dq b:&peer}
+  );
+? unpack(peer, \(dq10.0.0.2:80\(dq)
+> [from:\(dq10.0.0.2\(dq,\(dq:\(dq,port:80]
+
+? unpack(pair, \(dq10.0.0.2:80 > 10.0.0.7:443\(dq).b.port
+> 443
+
+? pack(peer, unpack(peer, \(dq10.0.0.2:80\(dq))
+> b\(dq10.0.0.2:80\(dq
+.EE
 .SS A PNG: signature and chunks
 The bytes are a PNG of 2 by 1 pixels, made with python 3.12.3
 (\f[CR]zlib\f[R], \f[CR]struct\f[R]).

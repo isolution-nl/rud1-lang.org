@@ -806,9 +806,10 @@ T}
 T{
 \f[CR]my(hex= t{%[0\-9a\-f]}); unpack(t{&hex}, b\(dqa\(dq)\f[R]
 T}@T{
-proposed
+built (2026\-12\-25)
 T}@T{
-\f[CR]1:31 error template 1:1: the pattern &hex is not defined\f[R]
+\f[CR][b\(dqa\(dq]\f[R] (a template bound to a name is a pattern in
+another)
 T}@T{
 \f[CR]unpack(t{&hex ::= %[0\-9a\-f] ; &hex}, b\(dqa\(dq) \(rs\(rs [b\(dqa\(dq]\f[R]
 T}
@@ -1200,7 +1201,7 @@ A pattern that is recursive through another pattern can be a variant.
 .IP \(bu 2
 A repeat of a pattern inside itself ends.
 .br
-\f[CR][rud1] unpack(t{&p ::= \(dq(\(dq &p* \(dq)\(dq ; &p}, b\(dq()\(dq) \(rs\(rs [b\(dq(\(dq, [],b\(dq)\(dq]\f[R]
+\f[CR][rud1] unpack(t{&p ::= \(dq(\(dq &p* \(dq)\(dq ; &p}, b\(dq()\(dq) \(rs\(rs [b\(dq()\(dq]\f[R]
 .IP \(bu 2
 A failure deep inside a recursive pattern is final: once a variant or a
 round has read bytes and then enters a recursive pattern, nothing else
