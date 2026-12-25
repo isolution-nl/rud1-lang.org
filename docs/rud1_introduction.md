@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80u; released: 0.4.0)</small>
+<small>(v0.5.80v; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -660,8 +660,8 @@ or data that ends too early, are an `error` whose message says where.
 The template language is large: repeats, counts taken from earlier fields, alternatives,
 sets of bytes, patterns that call each other, text and caseless groups. `pack(t, r)` is the
 way back from a list to bytes; it reads back what it wrote, and refuses bytes that would read
-as another list. The reader never tries again (it races the variants of an alternative
-instead), and a template gives one reading of its data.
+as another list. A repeat that took too much gives back by itself, in a time that grows
+as the data, and a template gives one reading of its data.
 
 Much is checked when the program is compiled. In the author's words, "It refuses hostile
 input early": a template that hostile input could make slow is refused when compiled (built;

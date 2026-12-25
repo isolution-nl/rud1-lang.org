@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80u; released: 0.4.0)</small>
+<small>(v0.5.80v; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -52,7 +52,7 @@ means C++, Rust, Java, Perl, Python and gp.
 | 23 | `\x{89}`, braces required | Perl's `\x{…}` | C++, Java, Python | built |
 | 24 | reading changes nothing: CR, LF, BOM kept | Perl on Unix | Python | built |
 | 25 | a template `t{…}` is a checked literal | — | Perl's `pack` and regexes | built |
-| 26 | `unpack` never tries again | PEG parsers | Perl's regexes | built |
+| 26 | `unpack` gives back in linear time | RE2 | Perl's regexes | built |
 | 27 | no silent limits | — | everyone | decided |
 | 28 | every message has an id; `--explain` | `rustc --explain` | the rest | built |
 | 29 | types settled when compiled, `auto` specialized per call | C++ templates, Julia | Python, Perl, gp | decided |
@@ -627,10 +627,11 @@ parser and its checks (generations 23 to 28), `unpack(t, b)` on a `[byte]` (gene
 29). Built since: `unpack(t)` on standard input (generation 40), `pack` (generation 41). How strict the check on variants is, is
 proposed.
 
-## 26. `unpack` never tries again
+## 26. `unpack` gives back in linear time
 
-The reader goes through the data once. A `|` takes the variant that reads furthest, not the
-first listed. A repeat takes what it can and gives nothing back. The template has to cover
+A `|` takes the variant that reads furthest, not the
+first listed. A repeat takes what it can, and gives back what it took too much where the rest
+could not be read otherwise. The template has to cover
 the data: bytes left over are an `error`, unless it ends in `x*`, which takes them.
 
 ```text
@@ -646,12 +647,7 @@ unpack(t{%[a-z]* "z"}, b"abz")
 Output:
 
 ```text
-```
-
-Standard error:
-
-```text
-we exited <error("unpack(t{%[a-z]* \"z\"}, b\"abz\"): template 1:9: the data ends inside the literal \"z\": 1 wanted at byte 3, 0 left")> at 1:1
+[b"ab",b"z"]
 ```
 
 In Perl: `perl -e '"foot" =~ /foo|foot/; print $&'` gives `foo`;
@@ -659,10 +655,11 @@ In Perl: `perl -e '"foot" =~ /foo|foot/; print $&'` gives `foo`;
 `perl -e 'print "abz" =~ /^[a-z]*z$/ ? "match" : "no match"'` gives `match`.
 
 Reason (history, generation 25): a model of a reader that tries variants showed "the cost
-doubling per nesting level"; a reader that never tries again is a function of the input,
-which makes the check of section 25 possible. The price: a grammar written for a parser
-that tries again may need rewording. Status: built (generation 29); parts of the rules are
-proposed.
+doubling per nesting level". So for long nothing was given back, and a grammar written for a
+parser that tries again needed rewording. Batch 123 gives back without trying: each item is
+looked at once at each byte, so the time grows as the data, where the time of Perl's
+`/^a*a*a*[bc]/` on n letters a grows as the cube of n (0.6 seconds at 800). Status: built (generation 29, giving back in batch 123);
+parts of the rules are proposed.
 
 ## 27. No silent limits
 

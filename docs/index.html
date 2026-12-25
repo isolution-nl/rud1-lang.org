@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80u; released: 0.4.0)</small></p>
+<p><small>(v0.5.80v; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -337,8 +337,8 @@ block it stands in (a format handler can turn its text into data).</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]</code></td><td class="r"><code>[&quot;id:n flags:C&quot;,t{id:n flags:C V}]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(help()= { /*{ prints help }*/ ._doc }); help()</code></td><td class="r"><code>&quot; prints help &quot;</code></td></tr>
 </table></div>
-<p><strong>No silent ambiguity.</strong> <code>unpack</code> never tries
-again: two variants that can read the same text are refused when the
+<p><strong>No silent ambiguity.</strong> <code>unpack</code> gives one
+reading: two variants that can read the same text are refused when the
 template is compiled, before any data is read, unless <code>||</code>
 says which one wins. And <code>pack</code> reads back what it wrote:
 bytes that would not read back as the same tree are an error, not a file

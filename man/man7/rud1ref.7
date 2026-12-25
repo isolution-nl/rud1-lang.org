@@ -2939,7 +2939,11 @@ point named so
 the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b\(dqA\(dq) is [65]; from a str by its grapheme clusters,
 its text fields str (AOC addition 7): unpack(t{a1 a*},
-\(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]
+\(dqe\(rsu{301}x\(dq) is [\(dq\('e\(dq, \(dqx\(dq]; a repeat that took
+too much gives back by itself: unpack(t{%[a\-z]* \(dqa\(dq x*},
+\(dqbanal\(dq) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq];
+unpack.stats(True)(t, b) is the list of that value and what each item
+did (its tries, misses, bytes read, characters given back)
 .SS \f[CB]unset()\f[B] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CB]urat(x)\f[B] (types)
@@ -4305,9 +4309,11 @@ Calls: \f[CR]if\f[R]
 a real with a decimal text as the exact rational it is (A21.6); another
 number, a
 .PP
-surd among them, as is (item 176, 2026\-12\-02)
+surd among them, as is (item 176, 2026\-12\-02); a native whole number,
+u8(200), as the int it is (batch 123)
 .PP
-Calls: \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]srat\f[R]
+Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]guard\f[R],
+\f[CR]if\f[R], \f[CR]int\f[R], \f[CR]srat\f[R]
 .SS \f[CB]format.fmt_exp10(a)\f[B] (format)
 e with 10\(hae <= a < 10\(ha(e + 1), a > 0
 .PP

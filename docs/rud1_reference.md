@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80u; released: 0.4.0)</small>
+<small>(v0.5.80v; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -3113,7 +3113,7 @@ the record of the code point x (its name:, …); of a str, the code point named 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a repeat that took too much gives back by itself: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -4677,9 +4677,9 @@ Calls: [`if`](#if)
 
 a real with a decimal text as the exact rational it is (A21.6); another number, a
 
-surd among them, as is (item 176, 2026-12-02)
+surd among them, as is (item 176, 2026-12-02); a native whole number, u8(200), as the int it is (batch 123)
 
-Calls: [`guard`](#guard), [`if`](#if), [`srat`](#srat)
+Calls: [`and`](#and), [`grapheme`](#grapheme), [`guard`](#guard), [`if`](#if), [`int`](#int), [`srat`](#srat)
 
 <a id="format.fmt_exp10"></a>
 ### `format.fmt_exp10(a)` (format)

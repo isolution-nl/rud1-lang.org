@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80u; released: 0.4.0)</small>
+<small>(v0.5.80v; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -136,14 +136,13 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `&kw ::= (?i: "select") ;` reads `SELECT`. Perl's modifiers behave so too (run).
 8.  **`&h` and `&v` are ASCII only.** `&h` refuses `\x{a0}`, `&v` refuses `\x{85}`.
     Perl's `\h` also holds `\x{a0}` and its `\v` `\x{85}`, even under `/a` (run).
-9.  **A repeat does not look at what follows it.** `(&h16 ":")[..5] &h16 "::"` refuses
-    `1:2::3`: the second round takes `2:`. Reworded as `&h16 (":" &h16)[..5] "::"` it reads
-    (a model run on 729951 addresses). With `&h16 ::= %[0-9a-f]+ ;` before each and `x*` after
-    each for the `3`, the first is an `error` at byte 4, the second is
-    `[[b"1"], [[b":", [b"2"]]],b"::",b"3"]`. Perl's possessive `a++a` fails the same way (run).
-10. **A star leaves room for a tail only on a code.** `data:a* crc:V isize:V` works and gives
-    `[data:b"hello",crc:1,isize:2]`; a set's run (`%[…]*`) and a group's repeat stay local:
-    `%[a-z]* "o"` on `hello` and `("a")* "a"` on `aaa` are an `error` (entry 52).
+9.  **A repeat gives back what it took too much.** It takes as many rounds as it can, and gives back
+    whole rounds, the last first, where the rest could not be read otherwise: `(&h16 ":")[..5] &h16 "::"`
+    reads `1:2::` (entry 51), `%[a-z]* "o"` reads `hello` as `hell` and `o`, and
+    `("a")* "a"` reads `aaa` (entry 52). There is no mark for it, as there is in Perl for the
+    contrary (`*+`), and the time grows as the data.
+10. **A star leaves room for a tail.** `data:a* crc:V isize:V` works and gives
+    `[data:b"hello",crc:1,isize:2]`. A stepped repeat and `$uint` give nothing back.
 11. **`$uint` is not `$dec`.** `$uint` follows the number rule of the language and refuses
     `0177`; `$dec+` reads it as 177, `$oct+` as 127. `$dec` and `$oct` alone read one digit:
     of `0177` the `0`, and the three bytes left over are an `error` (entry 50). How many

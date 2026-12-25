@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80u; released: 0.4.0)</small>
+<small>(v0.5.80v; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -152,7 +152,7 @@ can turn its text into data).
 [rud1] my(help()= { /*{ prints help }*/ ._doc }); help()  \\ " prints help "
 ```
 
-**No silent ambiguity.** `unpack` never tries again: two variants that can read the same
+**No silent ambiguity.** `unpack` gives one reading: two variants that can read the same
 text are refused when the template is compiled, before any data is read, unless `||` says
 which one wins. And `pack` reads back what it wrote: bytes that would not read back as the
 same tree are an error, not a file that some other reader takes differently.

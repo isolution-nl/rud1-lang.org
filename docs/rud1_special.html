@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80u; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -636,14 +636,13 @@ program is strict unless its header asks.</li>
 <code>&amp;kw ::= (?i: "select") ;</code> reads <code>SELECT</code>. Perl's modifiers behave so too (run).</li>
 <li><strong><code>&amp;h</code> and <code>&amp;v</code> are ASCII only.</strong> <code>&amp;h</code> refuses <code>\x{a0}</code>, <code>&amp;v</code> refuses <code>\x{85}</code>.
 Perl's <code>\h</code> also holds <code>\x{a0}</code> and its <code>\v</code> <code>\x{85}</code>, even under <code>/a</code> (run).</li>
-<li><strong>A repeat does not look at what follows it.</strong> <code class="long">(&amp;h16 ":")[..5] &amp;h16 "::"</code> refuses
-<code>1:2::3</code>: the second round takes <code>2:</code>. Reworded as <code class="long">&amp;h16 (":" &amp;h16)[..5] "::"</code> it reads
-(a model run on 729951 addresses). With <code>&amp;h16 ::= %[0-9a-f]+ ;</code> before each and <code>x*</code> after
-each for the <code>3</code>, the first is an <code>error</code> at byte 4, the second is
-<code class="long">[[b"1"], [[b":", [b"2"]]],b"::",b"3"]</code>. Perl's possessive <code>a++a</code> fails the same way (run).</li>
-<li><strong>A star leaves room for a tail only on a code.</strong> <code>data:a* crc:V isize:V</code> works and gives
-<code>[data:b"hello",crc:1,isize:2]</code>; a set's run (<code>%[…]*</code>) and a group's repeat stay local:
-<code>%[a-z]* "o"</code> on <code>hello</code> and <code>("a")* "a"</code> on <code>aaa</code> are an <code>error</code> (entry 52).</li>
+<li><strong>A repeat gives back what it took too much.</strong> It takes as many rounds as it can, and gives back
+whole rounds, the last first, where the rest could not be read otherwise: <code class="long">(&amp;h16 ":")[..5] &amp;h16 "::"</code>
+reads <code>1:2::</code> (entry 51), <code>%[a-z]* "o"</code> reads <code>hello</code> as <code>hell</code> and <code>o</code>, and
+<code>("a")* "a"</code> reads <code>aaa</code> (entry 52). There is no mark for it, as there is in Perl for the
+contrary (<code>*+</code>), and the time grows as the data.</li>
+<li><strong>A star leaves room for a tail.</strong> <code>data:a* crc:V isize:V</code> works and gives
+<code>[data:b"hello",crc:1,isize:2]</code>. A stepped repeat and <code>$uint</code> give nothing back.</li>
 <li><strong><code>$uint</code> is not <code>$dec</code>.</strong> <code>$uint</code> follows the number rule of the language and refuses
 <code>0177</code>; <code>$dec+</code> reads it as 177, <code>$oct+</code> as 127. <code>$dec</code> and <code>$oct</code> alone read one digit:
 of <code>0177</code> the <code>0</code>, and the three bytes left over are an <code>error</code> (entry 50). How many

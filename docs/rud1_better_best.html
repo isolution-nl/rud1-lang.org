@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80u; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -214,7 +214,7 @@ A language not run is not named.</p>
 <p>One row a section: what rud1 chose, where others choose alike, and where they don't. "The rest"
 means C++, Rust, Java, Perl, Python and gp.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:3.3%"><col style="width:44.2%"><col style="width:18.8%"><col style="width:24.8%"><col style="width:8.9%"></colgroup>
+<colgroup><col style="width:3.3%"><col style="width:44.4%"><col style="width:18.6%"><col style="width:24.8%"><col style="width:8.9%"></colgroup>
 
 <thead>
 <tr>
@@ -403,8 +403,8 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 </tr>
 <tr>
 <td style="text-align: left;">26</td>
-<td style="text-align: left;"><code>unpack</code> never tries again</td>
-<td style="text-align: left;">PEG parsers</td>
+<td style="text-align: left;"><code>unpack</code> gives back in linear time</td>
+<td style="text-align: left;">RE2</td>
 <td style="text-align: left;">Perl's regexes</td>
 <td style="text-align: left;">built</td>
 </tr>
@@ -924,9 +924,10 @@ as a search over short texts "would leave a silent hole". Status: built: the lit
 parser and its checks (generations 23 to 28), <code>unpack(t, b)</code> on a <code>[byte]</code> (generation
 29). Built since: <code>unpack(t)</code> on standard input (generation 40), <code>pack</code> (generation 41). How strict the check on variants is, is
 proposed.</p>
-<h2 id="26-unpack-never-tries-again">26. <code>unpack</code> never tries again</h2>
-<p>The reader goes through the data once. A <code>|</code> takes the variant that reads furthest, not the
-first listed. A repeat takes what it can and gives nothing back. The template has to cover
+<h2 id="26-unpack-gives-back">26. <code>unpack</code> gives back in linear time</h2>
+<p>A <code>|</code> takes the variant that reads furthest, not the
+first listed. A repeat takes what it can, and gives back what it took too much where the rest
+could not be read otherwise. The template has to cover
 the data: bytes left over are an <code>error</code>, unless it ends in <code>x*</code>, which takes them.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&quot;foo&quot; | &quot;foot&quot;}, b&quot;foot&quot;)</code></td><td class="r"><code>[b&quot;foot&quot;]</code></td></tr>
@@ -934,16 +935,17 @@ the data: bytes left over are an <code>error</code>, unless it ends in <code>x*<
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[a-z]* &quot;z&quot;}, b&quot;abz&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;unpack(t{%[a-z]* \&quot;z\&quot;}, b\&quot;abz\&quot;): template 1:9: the data ends inside the literal \&quot;z\&quot;: 1 wanted at byte 3, 0 left&quot;)&gt; at 1:1</code></td></tr>
+<tr><td class="o" title="standard output"><code>[b&quot;ab&quot;,b&quot;z&quot;]</code></td></tr>
 </table></div>
 <p>In Perl: <code class="long">perl -e '"foot" =~ /<wbr>foo|foot/<wbr>; print $&amp;'</code> gives <code>foo</code>;
 <code class="long">perl -e 'print unpack("C", "AB")'</code> gives <code>65</code>, the <code>B</code> ignored;
 <code class="long">perl -e 'print "abz" =~ /<wbr>^[a-z]*z$/<wbr> ? "match" : "no match"'</code> gives <code>match</code>.</p>
 <p>Reason (history, generation 25): a model of a reader that tries variants showed "the cost
-doubling per nesting level"; a reader that never tries again is a function of the input,
-which makes the check of section 25 possible. The price: a grammar written for a parser
-that tries again may need rewording. Status: built (generation 29); parts of the rules are
-proposed.</p>
+doubling per nesting level". So for long nothing was given back, and a grammar written for a
+parser that tries again needed rewording. Batch 123 gives back without trying: each item is
+looked at once at each byte, so the time grows as the data, where the time of Perl's
+<code>/^a*a*a*[bc]/</code> on n letters a grows as the cube of n (0.6 seconds at 800). Status: built (generation 29, giving back in batch 123);
+parts of the rules are proposed.</p>
 <h2 id="27-no-silent-limits">27. No silent limits</h2>
 <p>Decided in generation 29, as a first principle. The author: "It is one of the reason why
 Lean 4 is the primary host-language: to catch such things. Will lead to interesting

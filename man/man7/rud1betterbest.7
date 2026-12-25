@@ -342,9 +342,9 @@ T}
 T{
 26
 T}@T{
-\f[CR]unpack\f[R] never tries again
+\f[CR]unpack\f[R] gives back in linear time
 T}@T{
-PEG parsers
+RE2
 T}@T{
 Perl\(aqs regexes
 T}@T{
@@ -1248,11 +1248,11 @@ Status: built: the literal, the parser and its checks (generations 23 to
 Built since: \f[CR]unpack(t)\f[R] on standard input (generation 40),
 \f[CR]pack\f[R] (generation 41).
 How strict the check on variants is, is proposed.
-.SS 26. \f[CB]unpack\f[B] never tries again
-The reader goes through the data once.
+.SS 26. \f[CB]unpack\f[B] gives back in linear time
 A \f[CR]|\f[R] takes the variant that reads furthest, not the first
 listed.
-A repeat takes what it can and gives nothing back.
+A repeat takes what it can, and gives back what it took too much where
+the rest could not be read otherwise.
 The template has to cover the data: bytes left over are an
 \f[CR]error\f[R], unless it ends in \f[CR]x*\f[R], which takes them.
 .IP
@@ -1269,12 +1269,7 @@ unpack(t{%[a\-z]* \(dqz\(dq}, b\(dqabz\(dq)
 Output:
 .IP
 .EX
-.EE
-.PP
-Standard error:
-.IP
-.EX
-we exited <error(\(dqunpack(t{%[a\-z]* \(rs\(dqz\(rs\(dq}, b\(rs\(dqabz\(rs\(dq): template 1:9: the data ends inside the literal \(rs\(dqz\(rs\(dq: 1 wanted at byte 3, 0 left\(dq)> at 1:1
+[b\(dqab\(dq,b\(dqz\(dq]
 .EE
 .PP
 In Perl:
@@ -1286,12 +1281,15 @@ gives \f[CR]foo\f[R];
 gives \f[CR]match\f[R].
 .PP
 Reason (history, generation 25): a model of a reader that tries variants
-showed \(dqthe cost doubling per nesting level\(dq; a reader that never
-tries again is a function of the input, which makes the check of section
-25 possible.
-The price: a grammar written for a parser that tries again may need
-rewording.
-Status: built (generation 29); parts of the rules are proposed.
+showed \(dqthe cost doubling per nesting level\(dq.
+So for long nothing was given back, and a grammar written for a parser
+that tries again needed rewording.
+Batch 123 gives back without trying: each item is looked at once at each
+byte, so the time grows as the data, where the time of Perl\(aqs
+\f[CR]/\(haa*a*a*[bc]/\f[R] on n letters a grows as the cube of n (0.6
+seconds at 800).
+Status: built (generation 29, giving back in batch 123); parts of the
+rules are proposed.
 .SS 27. No silent limits
 Decided in generation 29, as a first principle.
 The author: \(dqIt is one of the reason why Lean 4 is the primary

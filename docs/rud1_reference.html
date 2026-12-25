@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80u; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80v; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -3593,7 +3593,10 @@ point named so</p>
 <p>the value the template t reads from the bytes b, all it read kept:
 unpack(t{C}, b"A") is [65]; from a str by its grapheme clusters, its
 text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
-"x"]</p>
+"x"]; a repeat that took too much gives back by itself: unpack(t{%[a-z]*
+"a" x*}, "banal") is ["ban", "a", b"l"]; unpack.stats(True)(t, b) is the
+list of that value and what each item did (its tries, misses, bytes
+read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -5642,9 +5645,12 @@ id="formatfmt_digits_ofn-j-format"><code>format.fmt_digits_of(n, j)</code>
 (format)</h3>
 <p>a real with a decimal text as the exact rational it is (A21.6);
 another number, a</p>
-<p>surd among them, as is (item 176, 2026-12-02)</p>
-<p>Calls: <a href="#guard"><code>guard</code></a>, <a
-href="#if"><code>if</code></a>, <a
+<p>surd among them, as is (item 176, 2026-12-02); a native whole number,
+u8(200), as the int it is (batch 123)</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#int"><code>int</code></a>, <a
 href="#srat"><code>srat</code></a></p>
 <p><a id="format.fmt_exp10"></a></p>
 <h3 id="formatfmt_exp10a-format"><code>format.fmt_exp10(a)</code>

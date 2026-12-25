@@ -664,24 +664,20 @@ refuses \f[CR]\(rsx{a0}\f[R], \f[CR]&v\f[R] refuses
 Perl\(aqs \f[CR]\(rsh\f[R] also holds \f[CR]\(rsx{a0}\f[R] and its
 \f[CR]\(rsv\f[R] \f[CR]\(rsx{85}\f[R], even under \f[CR]/a\f[R] (run).
 .IP " 9." 4
-\f[B]A repeat does not look at what follows it.\f[R]
-\f[CR](&h16 \(dq:\(dq)[..5] &h16 \(dq::\(dq\f[R] refuses
-\f[CR]1:2::3\f[R]: the second round takes \f[CR]2:\f[R].
-Reworded as \f[CR]&h16 (\(dq:\(dq &h16)[..5] \(dq::\(dq\f[R] it reads (a
-model run on 729951 addresses).
-With \f[CR]&h16 ::= %[0\-9a\-f]+ ;\f[R] before each and \f[CR]x*\f[R]
-after each for the \f[CR]3\f[R], the first is an \f[CR]error\f[R] at
-byte 4, the second is
-\f[CR][[b\(dq1\(dq], [[b\(dq:\(dq, [b\(dq2\(dq]]],b\(dq::\(dq,b\(dq3\(dq]\f[R].
-Perl\(aqs possessive \f[CR]a++a\f[R] fails the same way (run).
+\f[B]A repeat gives back what it took too much.\f[R] It takes as many
+rounds as it can, and gives back whole rounds, the last first, where the
+rest could not be read otherwise:
+\f[CR](&h16 \(dq:\(dq)[..5] &h16 \(dq::\(dq\f[R] reads \f[CR]1:2::\f[R]
+(entry 51), \f[CR]%[a\-z]* \(dqo\(dq\f[R] reads \f[CR]hello\f[R] as
+\f[CR]hell\f[R] and \f[CR]o\f[R], and \f[CR](\(dqa\(dq)* \(dqa\(dq\f[R]
+reads \f[CR]aaa\f[R] (entry 52).
+There is no mark for it, as there is in Perl for the contrary
+(\f[CR]*+\f[R]), and the time grows as the data.
 .IP "10." 4
-\f[B]A star leaves room for a tail only on a code.\f[R]
+\f[B]A star leaves room for a tail.\f[R]
 \f[CR]data:a* crc:V isize:V\f[R] works and gives
-\f[CR][data:b\(dqhello\(dq,crc:1,isize:2]\f[R]; a set\(aqs run
-(\f[CR]%[\&...]*\f[R]) and a group\(aqs repeat stay local:
-\f[CR]%[a\-z]* \(dqo\(dq\f[R] on \f[CR]hello\f[R] and
-\f[CR](\(dqa\(dq)* \(dqa\(dq\f[R] on \f[CR]aaa\f[R] are an
-\f[CR]error\f[R] (entry 52).
+\f[CR][data:b\(dqhello\(dq,crc:1,isize:2]\f[R].
+A stepped repeat and \f[CR]$uint\f[R] give nothing back.
 .IP "11." 4
 \f[B]\f[CB]$uint\f[B] is not \f[CB]$dec\f[B].\f[R] \f[CR]$uint\f[R]
 follows the number rule of the language and refuses \f[CR]0177\f[R];
