@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80s; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80t; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -656,9 +656,10 @@ href="#s64le"><code>s64le</code></a>, <a href="#s8"><code>s8</code></a>,
 <a href="#sint"><code>sint</code></a>, <a
 href="#sleb128"><code>sleb128</code></a>, <a
 href="#srat"><code>srat</code></a>, <a href="#str"><code>str</code></a>,
-<a href="#u1"><code>u1</code></a>, <a
-href="#u128"><code>u128</code></a>, <a href="#u16"><code>u16</code></a>,
-<a href="#u16be"><code>u16be</code></a>, <a
+<a href="#type"><code>type</code></a>, <a
+href="#u1"><code>u1</code></a>, <a href="#u128"><code>u128</code></a>,
+<a href="#u16"><code>u16</code></a>, <a
+href="#u16be"><code>u16be</code></a>, <a
 href="#u16le"><code>u16le</code></a>, <a
 href="#u24"><code>u24</code></a>, <a
 href="#u24be"><code>u24be</code></a>, <a
@@ -3436,6 +3437,13 @@ towards 0 (UF, VA)</p>
 <a href="#ceil"><code>ceil</code></a>, <a
 href="#floor"><code>floor</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="type"></a></p>
+<h3 id="type-t--types"><code>type T= …</code> (types)</h3>
+<p>declares a type: type id= new uint one of its own, type point= new
+[x: int, y: int] a record, type name= int | str either of two; type
+port= u16 [http: 80, https: 443] an enum, names for values, a value left
+out the next one: my(port p= http) takes a name where a port is asked
+for, [port] a list of them</p>
 <p><a id="u1"></a></p>
 <h3 id="u1x-types"><code>u1(x)</code> (types)</h3>
 <p>the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's

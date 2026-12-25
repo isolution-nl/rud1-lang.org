@@ -237,17 +237,17 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]s16le\f[R], \f[CR]s24\f[R], \f[CR]s24be\f[R], \f[CR]s24le\f[R],
 \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R], \f[CR]s64\f[R],
 \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R],
-\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R], \f[CR]u1\f[R],
-\f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R], \f[CR]u16le\f[R],
-\f[CR]u24\f[R], \f[CR]u24be\f[R], \f[CR]u24le\f[R], \f[CR]u32\f[R],
-\f[CR]u32be\f[R], \f[CR]u32le\f[R], \f[CR]u64\f[R], \f[CR]u64be\f[R],
-\f[CR]u64le\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R], \f[CR]uint1\f[R],
-\f[CR]uint16\f[R], \f[CR]uint16be\f[R], \f[CR]uint16le\f[R],
-\f[CR]uint2\f[R], \f[CR]uint24\f[R], \f[CR]uint24be\f[R],
-\f[CR]uint24le\f[R], \f[CR]uint32\f[R], \f[CR]uint32be\f[R],
-\f[CR]uint32le\f[R], \f[CR]uint4\f[R], \f[CR]uint64\f[R],
-\f[CR]uint64be\f[R], \f[CR]uint64le\f[R], \f[CR]uint8\f[R],
-\f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
+\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R], \f[CR]type\f[R],
+\f[CR]u1\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R],
+\f[CR]u16le\f[R], \f[CR]u24\f[R], \f[CR]u24be\f[R], \f[CR]u24le\f[R],
+\f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R], \f[CR]u64\f[R],
+\f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R],
+\f[CR]uint1\f[R], \f[CR]uint16\f[R], \f[CR]uint16be\f[R],
+\f[CR]uint16le\f[R], \f[CR]uint2\f[R], \f[CR]uint24\f[R],
+\f[CR]uint24be\f[R], \f[CR]uint24le\f[R], \f[CR]uint32\f[R],
+\f[CR]uint32be\f[R], \f[CR]uint32le\f[R], \f[CR]uint4\f[R],
+\f[CR]uint64\f[R], \f[CR]uint64be\f[R], \f[CR]uint64le\f[R],
+\f[CR]uint8\f[R], \f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
 \f[CR]utf16be\f[R], \f[CR]utf16le\f[R], \f[CR]utf32\f[R],
 \f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .IP \(bu 2
@@ -2827,6 +2827,12 @@ towards 0 (UF, VA)
 .PP
 Calls: \f[CR]__CORE__.stepped\f[R], \f[CR]ceil\f[R], \f[CR]floor\f[R],
 \f[CR]if\f[R]
+.SS \f[CB]type T= \&...\f[B] (types)
+declares a type: type id= new uint one of its own, type point= new [x:
+int, y: int] a record, type name= int | str either of two; type port=
+u16 [http: 80, https: 443] an enum, names for values, a value left out
+the next one: my(port p= http) takes a name where a port is asked for,
+[port] a list of them
 .SS \f[CB]u1(x)\f[B] (types)
 the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool\(aqs
 one cast to a number, 0 or 1; u1(True) + 1 is overflow

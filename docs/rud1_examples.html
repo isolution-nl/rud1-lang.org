@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80s; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80t; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -352,6 +352,25 @@ say(tags);
 sayf(&quot;%s, then %s&quot;, tags[0], tags[1]);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[&lt;b&gt;,&lt;i&gt;]
 &lt;b&gt;, then &lt;i&gt;</code></td></tr>
+</table></div>
+<p><strong>Names for numbers.</strong> An <em>enum</em> gives names to values: a list of jobs with its 1s and 3s tells little
+a week later, <code>high</code> and <code>low</code> still do. A name is known where such a value is asked for, one left
+out gets the next number, and <code>&lt;</code> follows the order of the line. Names that are each one bit go in a list,
+<code>[perm]</code>: the number and its names are two ways to write the same thing.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type priority= u8 [high: 1, normal, low];
+type perm= u8 [read: 4, write: 2, exec: 1];
+
+my(job(str what, priority p= normal)= [p: p, what: what]);
+my(jobs= [job(&quot;water the plants&quot;), job(&quot;put out the fire&quot;, high), job(&quot;sort the stamps&quot;, low)]);
+for(j &lt;- jobs._sort((a, b) -&gt; cmp(a.p, b.p)), ._sayf(&quot;%s: %s&quot;, j.p, j.what));
+
+my([perm] mine= [read, write]);
+._sayf(&quot;%s is %d, and 5 is %s&quot;, mine, uint(mine), [perm](5));</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>high: put out the fire
+normal: water the plants
+low: sort the stamps
+[read,write] is 6, and 5 is [read,exec]</code></td></tr>
 </table></div>
 <h2 id="lists-and-records">Lists and records</h2>
 <p><strong>Indexing.</strong> Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is

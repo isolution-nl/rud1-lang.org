@@ -267,6 +267,36 @@ Output:
 [<b>,<i>]
 <b>, then <i>
 .EE
+.PP
+\f[B]Names for numbers.\f[R] An \f[I]enum\f[R] gives names to values: a
+list of jobs with its 1s and 3s tells little a week later,
+\f[CR]high\f[R] and \f[CR]low\f[R] still do.
+A name is known where such a value is asked for, one left out gets the
+next number, and \f[CR]<\f[R] follows the order of the line.
+Names that are each one bit go in a list, \f[CR][perm]\f[R]: the number
+and its names are two ways to write the same thing.
+.IP
+.EX
+[rud1]
+type priority= u8 [high: 1, normal, low];
+type perm= u8 [read: 4, write: 2, exec: 1];
+
+my(job(str what, priority p= normal)= [p: p, what: what]);
+my(jobs= [job(\(dqwater the plants\(dq), job(\(dqput out the fire\(dq, high), job(\(dqsort the stamps\(dq, low)]);
+for(j <\- jobs._sort((a, b) \-> cmp(a.p, b.p)), ._sayf(\(dq%s: %s\(dq, j.p, j.what));
+
+my([perm] mine= [read, write]);
+\&._sayf(\(dq%s is %d, and 5 is %s\(dq, mine, uint(mine), [perm](5));
+.EE
+.PP
+Output:
+.IP
+.EX
+high: put out the fire
+normal: water the plants
+low: sort the stamps
+[read,write] is 6, and 5 is [read,exec]
+.EE
 .SH Lists and records
 \f[B]Indexing.\f[R] Positions count from 0; a literal negative one
 counts from the end (\f[CR]v[\-1]\f[R] is \f[CR]v[#__ \- 1]\f[R],

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80s; released: 0.4.0)</small>
+<small>(v0.5.80t; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -225,6 +225,33 @@ Output:
 ```text
 [<b>,<i>]
 <b>, then <i>
+```
+
+**Names for numbers.** An *enum* gives names to values: a list of jobs with its 1s and 3s tells little
+a week later, `high` and `low` still do. A name is known where such a value is asked for, one left
+out gets the next number, and `<` follows the order of the line. Names that are each one bit go in a list,
+`[perm]`: the number and its names are two ways to write the same thing.
+
+```text
+[rud1]
+type priority= u8 [high: 1, normal, low];
+type perm= u8 [read: 4, write: 2, exec: 1];
+
+my(job(str what, priority p= normal)= [p: p, what: what]);
+my(jobs= [job("water the plants"), job("put out the fire", high), job("sort the stamps", low)]);
+for(j <- jobs._sort((a, b) -> cmp(a.p, b.p)), ._sayf("%s: %s", j.p, j.what));
+
+my([perm] mine= [read, write]);
+._sayf("%s is %d, and 5 is %s", mine, uint(mine), [perm](5));
+```
+
+Output:
+
+```text
+high: put out the fire
+normal: water the plants
+low: sort the stamps
+[read,write] is 6, and 5 is [read,exec]
 ```
 
 ## Lists and records
