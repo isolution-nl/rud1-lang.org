@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -358,15 +358,15 @@ list type for translated gp code, `vector`, is proposed.
 
 ## 14. Ranges hold both ends, take a step after `;`, and splice
 
-`[a..b]` runs from `a` to `b`, both included; one that runs backwards is empty when its bounds are known only at run time, and a compile error that names `[]` and the step `-1` when they are known when compiled (the author, 2026-12-02). A step follows a `;`
-and its sign is the direction: `[a..b;s]`. A range among the other elements of a list is
+`[a..b]` runs from `a` to `b`, both included; one that runs backwards is empty when its bounds are known only at run time, and a compile error that names `[,]` and the step `-=1` when they are known when compiled (the author, 2026-12-02). A step follows a `;`
+and is an update, done until the end is passed: `[1..9;+=2]`, `[10..1;-=3]`, `[1..100;*=2]`. A range among the other elements of a list is
 spliced in when it stands in parentheses, so `[1, (3..9)]` is 1, then 3 to 9; a bare `[1, 3..9]`, which a reader of gp takes for the odd numbers, is a compile error that names the stepped form (2026-11-28). The same forms work
 as an index; a stepped range stands alone in its brackets.
 
 ```text
-[rud1] [[1..4], [4..1; -1], [1, (3..5), 9]]  \\> [[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]
-[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
-[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-2]]  \\> [[20,30,40], [50,30,10]]
+[rud1] [[1..4], [4..1; -=1], [1, (3..5), 9]]  \\> [[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]
+[rud1] [[1..9;+=2], [10..1;-=3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
+[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;-=2]]  \\> [[20,30,40], [50,30,10]]
 ```
 
 `python3.12 -c '.print(list(range(1, 4)))'` prints `[1, 2, 3]`.

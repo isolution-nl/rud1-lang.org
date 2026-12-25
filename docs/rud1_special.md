@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -249,21 +249,21 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     a TAB in none of the four: the digit `9` with a warning in Perl and C, an invalid
     escape in Python, a backslash and a `9` in `printf`. A TAB is `\t`, `\x{9}` or `\o{11}`.
 
-36. **`v[k..0;-1]` with `k= -1` is empty, not the reverse.** A literal negative bound counts
-    from the end (`v[-1..0;-1]` is the reverse, as `v[#v-1..0;-1]`), a computed one does not: the range is
+36. **`v[k..0;-=1]` with `k= -1` is empty, not the reverse.** A literal negative bound counts
+    from the end (`v[-1..0;-=1]` is the reverse, as `v[#v-1..0;-=1]`), a computed one does not: the range is
     a range of numbers first, and from −1 down to 0 there is nothing. The last three are
     `v[-3..-1]`.
 
 37. **`[1, 3 .. 9]` is not the odd numbers.** A range among the elements of a list is
     spliced in, as in an index: `[1, 3 .. 9]` is `[1,3,4,5,6,7,8,9]`. The step of a range
-    follows a `;`: `[1..9;2]`, `[10..1;-3]`, as gp's `forstep(i=10, 1, -3, …)`, and a stepped
-    range stands alone in its brackets (`v[0, 5..1;-2]` is an error). Haskell's form with a
+    follows a `;`: `[1..9;+=2]`, `[10..1;-=3]`, as gp's `forstep(i=10, 1, -3, …)`, and a stepped
+    range stands alone in its brackets (`v[0, 5..1;-=2]` is an error). Haskell's form with a
     second element does not carry over: `[10, 7 .. 1]` is `[10]`, with a compile-time warning
     since `7 .. 1` is empty; `[1, 3 .. 99]` gets none.
 
-38. **A list of steps goes one way.** `[1..20;[2,4]]` is gp's `forstep(i=1, 20, [2, 4], …)`.
+38. **A list of steps goes one way.** `[1..20;+=[2,4]]` is gp's `forstep(i=1, 20, [2, 4], …)`.
     gp takes the direction from the sum of the vector, so `[3, -1]` from 1 to 10 walks
-    1, 4, 3, 6, 5, 8, 7, 10, 9 (run); here the first step is the direction, and a 0 or a
+    1, 4, 3, 6, 5, 8, 7, 10, 9 (run); here the first step is the direction, and a
     step against it is an `error` at the element where it is met.
 
 39. **`(?i: … )` and `(?u: … )` are a mode, no group of the result.** The items in one are

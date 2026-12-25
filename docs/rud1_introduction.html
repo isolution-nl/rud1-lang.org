@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80t; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80u; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -511,10 +511,11 @@ compiler warns on every run:</p>
 <h2 id="lists">Lists</h2>
 <p>A list is written <code>[a, b, c]</code> and can hold anything. <code>#v</code> is its length, <code>~</code> joins two
 lists, <code>~*</code> repeats one. <code>[a..b]</code> is the range from <code>a</code> to <code>b</code>, both included, and it is
-empty when <code>b</code> is below <code>a</code>. A step follows a <code>;</code>: <code>[a..b;s]</code>. A range written backwards
-without a step, <code>[5..1]</code>, is a warning: it is empty, and a step of <code>-1</code> may have been meant.</p>
+empty when <code>b</code> is below <code>a</code>. A step follows a <code>;</code>, written as the update a loop would do:
+<code>[1..10;+=3]</code>, <code>[10..1;-=3]</code>, <code>[1..100;*=2]</code>. A range written backwards
+without a step, <code>[5..1]</code>, is an error: it is empty, and the step <code>-=1</code> may have been meant.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1..5], [1..10;3], [10..1;-3], [5..1;1]]</code></td><td class="r"><code>[[1,2,3,4,5], [1,4,7,10], [10,7,4,1], [,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1..5], [1..10;+=3], [10..1;-=3], [5..1;+=1]]</code></td><td class="r"><code>[[1,2,3,4,5], [1,4,7,10], [10,7,4,1], [,]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]</code></td><td class="r"><code>[3, [1,2,3], [0,0,0]]</code></td></tr>
 </table></div>
 <p>A comprehension builds a list from another: <code class="long">[expression | name &lt;- list, condition]</code>.
@@ -531,7 +532,7 @@ be a range or a list of positions, and then gives a list. A position outside the
 <code>error</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40, 50]);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[v[0], v[-1], v[1..3], v[0, -1], v[#v-1..0;-1]]</code></td><td class="r"><code>[10,50, [20,30,40], [10,50], [50,40,30,20,10]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[v[0], v[-1], v[1..3], v[0, -1], v[#v-1..0;-=1]]</code></td><td class="r"><code>[10,50, [20,30,40], [10,50], [50,40,30,20,10]]</code></td></tr>
 </table></div>
 <p>Assigning an element needs a <code>mut</code> name, and cannot make the list longer; <code>~=</code> does that.
 A list is a value: a copy does not change with the original.</p>

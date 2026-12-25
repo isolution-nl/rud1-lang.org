@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -364,11 +364,12 @@ End such a script with `0;`, or write the values: `for(i <- [1, 2, 3], say(i^2))
 
 A list is written `[a, b, c]` and can hold anything. `#v` is its length, `~` joins two
 lists, `~*` repeats one. `[a..b]` is the range from `a` to `b`, both included, and it is
-empty when `b` is below `a`. A step follows a `;`: `[a..b;s]`. A range written backwards
-without a step, `[5..1]`, is a warning: it is empty, and a step of `-1` may have been meant.
+empty when `b` is below `a`. A step follows a `;`, written as the update a loop would do:
+`[1..10;+=3]`, `[10..1;-=3]`, `[1..100;*=2]`. A range written backwards
+without a step, `[5..1]`, is an error: it is empty, and the step `-=1` may have been meant.
 
 ```text
-? [[1..5], [1..10;3], [10..1;-3], [5..1;1]]
+? [[1..5], [1..10;+=3], [10..1;-=3], [5..1;+=1]]
 > [[1,2,3,4,5], [1,4,7,10], [10,7,4,1], [,]]
 
 ? [#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]
@@ -397,7 +398,7 @@ be a range or a list of positions, and then gives a list. A position outside the
 
 ```text
 ? my(v= [10, 20, 30, 40, 50]);
-? [v[0], v[-1], v[1..3], v[0, -1], v[#v-1..0;-1]]
+? [v[0], v[-1], v[1..3], v[0, -1], v[#v-1..0;-=1]]
 > [10,50, [20,30,40], [10,50], [50,40,30,20,10]]
 ```
 

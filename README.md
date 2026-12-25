@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -204,7 +204,7 @@ $ printf 'a b\nc d\n' | rud1 -n -e 'say(str.splitw(_1)[1])'  \\ b, then d
 otherwise, is an error that names rud1's form.
 
 ```
-[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -1] to count down [E067632]
+[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -=1] to count down [E067632]
 [rud1] my(a= 1, b= 0); a && b  \\ 1:19 error '&&' is C's and JavaScript's; rud1 writes and(a, b) [E03cd7e]
 ```
 

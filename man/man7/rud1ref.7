@@ -291,7 +291,7 @@ a lambda, a function without a name: ((x) \-> x * 2)(3) is 6
 the whole numbers from a to b, as an element of a list or an index only:
 [1 ..
 4] is [1,2,3,4]; [a ..
-b; s] by steps s, [1 ..
+b; +=s] by steps s, [1 ..
 oo] endless
 .SS \f[CB]._alarm(s)\f[B] (tasks)
 a SIGTERM to the process itself s seconds on; a later one replaces it
@@ -4128,11 +4128,6 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
 Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.two_cases(f, why, v)\f[B] (\f[B]CORE\f[B])
-the error of a call of f with the arguments v that two of its
-definitions take, neither the nearer up the type tree (ASM, batch 119)
-.PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R]
 .SS \f[CB]__CORE__.typed_rest(f, v)\f[B] (\f[B]CORE\f[B])
 the arguments v of a typed rest parameter (sint \(atv), each cast by f;
 the first that fails is the result (521, batch 92)
@@ -4337,9 +4332,11 @@ a field\(aqs index as written, its subscripts too (AQE addition 5):
 .PP
 Calls: \f[CR]str\f[R]
 .SS \f[CB]format.fmt_is_number(x)\f[B] (format)
-until the type pass
+until the type pass; a value of a new type, which takes no operator, is
+none
 .PP
-Calls: \f[CR]__CORE__.kind\f[R]
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]guard\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]format.fmt_limits(cv, prec)\f[B] (format)
 a width and a precision at most 2\(ha31 \- 1, printf\(aqs limit (queue
 406, batch 75): never a wrap, an abort or a padding past what a process

@@ -69,7 +69,7 @@ elements is spliced in, in parentheses after a lone element
 .IP
 .EX
 [rud1] [1..10]  \(rs\(rs> [1,2,3,4,5,6,7,8,9,10]
-[rud1] [[1..9;2], [10..1;\-3]]  \(rs\(rs> [[1,3,5,7,9], [10,7,4,1]]
+[rud1] [[1..9;+=2], [10..1;\-=3]]  \(rs\(rs> [[1,3,5,7,9], [10,7,4,1]]
 [rud1] [1, (5..7), 9]  \(rs\(rs> [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \(rs\(rs> [1,2,3,4,5]
 .EE
@@ -321,9 +321,9 @@ to, they take a list.
 and as positions: every second element, the reverse.
 .IP
 .EX
-[rud1] [[0..20;5], [20..0;\-5]]  \(rs\(rs> [[0,5,10,15,20], [20,15,10,5,0]]
-[rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]  \(rs\(rs> [7,11,13,17,19,23,29,31,37]
-[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v \- 1; 2], v[#v \- 1 .. 0; \-1]]  \(rs\(rs> [[0,2,4], [4,3,2,1,0]]
+[rud1] [[0..20;+=5], [20..0;\-=5]]  \(rs\(rs> [[0,5,10,15,20], [20,15,10,5,0]]
+[rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;+=w]  \(rs\(rs> [7,11,13,17,19,23,29,31,37]
+[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v \- 1; +=2], v[#v \- 1 .. 0; \-=1]]  \(rs\(rs> [[0,2,4], [4,3,2,1,0]]
 .EE
 .PP
 \f[B]Named lists.\f[R] A record is a list with names on its elements.
@@ -474,7 +474,7 @@ A function of the family is also called on the value, with
 [rud1] grapheme(\(dqh\('ello\(dq)  \(rs\(rs> [\(dqh\(dq,\(dq\('e\(dq,\(dql\(dq,\(dql\(dq,\(dqo\(dq]
 [rud1] [str.substr(\(dqhello\(dq, 1, 3), \(dqhello\(dq._substr(\-3)]  \(rs\(rs> [\(dqell\(dq,\(dqllo\(dq]
 [rud1] [str.split(\(dqa,,b\(dq, \(dq,\(dq), str.split(\(dqh\('e\('e\(dq, \(dq\(dq)]  \(rs\(rs> [[\(dqa\(dq,\(dq\(dq,\(dqb\(dq], [\(dqh\(dq,\(dq\('e\(dq,\(dq\('e\(dq]]
-[rud1] my(c= grapheme(\(dqhello\(dq)); c[#c \- 1 .. 0; \-1]._join(\(dq\(dq)  \(rs\(rs> \(dqolleh\(dq
+[rud1] my(c= grapheme(\(dqhello\(dq)); c[#c \- 1 .. 0; \-=1]._join(\(dq\(dq)  \(rs\(rs> \(dqolleh\(dq
 [rud1] str.join(\(dq \(dq, [str.to_titlecase_first(w) | w <\- str.split(\(dqa red fox\(dq, \(dq \(dq)])  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] \(dq \(dq._join([_1._to_titlecase_first() | \(dqa red fox\(dq._splitw()])  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] \(dq \(dq._join([._to_titlecase_first() | \(dqa red fox\(dq._splitw()])  \(rs\(rs> \(dqA Red Fox\(dq
@@ -1338,7 +1338,7 @@ my
     ( p <\- [2 .. N]
     , if
       ( and(p * p <= N, bittest(V, p))
-      , for(j <\- [2 * p .. N; p], V= bitclear(V, j))
+      , for(j <\- [2 * p .. N; +=p], V= bitclear(V, j))
       )
     );
     [j | j <\- [0 .. N], bittest(V, j)]
@@ -1452,7 +1452,7 @@ my
   { my.mut(s= [True] \(ti* (n + 1), p= 2);
     while
     ( p * p <= n
-    , if(s[p], for(m <\- [p * p .. n; p], s[m]= False));
+    , if(s[p], for(m <\- [p * p .. n; +=p], s[m]= False));
       p+= 1
     );
     [k | k <\- [2..n], s[k]]

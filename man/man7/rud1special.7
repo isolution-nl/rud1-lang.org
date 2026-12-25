@@ -886,29 +886,29 @@ with a warning in Perl and C, an invalid escape in Python, a backslash
 and a \f[CR]9\f[R] in \f[CR]printf\f[R].
 A TAB is \f[CR]\(rst\f[R], \f[CR]\(rsx{9}\f[R] or \f[CR]\(rso{11}\f[R].
 .IP "36." 4
-\f[B]\f[CB]v[k..0;\-1]\f[B] with \f[CB]k= \-1\f[B] is empty, not the
+\f[B]\f[CB]v[k..0;\-=1]\f[B] with \f[CB]k= \-1\f[B] is empty, not the
 reverse.\f[R] A literal negative bound counts from the end
-(\f[CR]v[\-1..0;\-1]\f[R] is the reverse, as
-\f[CR]v[#v\-1..0;\-1]\f[R]), a computed one does not: the range is a
+(\f[CR]v[\-1..0;\-=1]\f[R] is the reverse, as
+\f[CR]v[#v\-1..0;\-=1]\f[R]), a computed one does not: the range is a
 range of numbers first, and from \(mi1 down to 0 there is nothing.
 The last three are \f[CR]v[\-3..\-1]\f[R].
 .IP "37." 4
 \f[B]\f[CB][1, 3 .. 9]\f[B] is not the odd numbers.\f[R] A range among
 the elements of a list is spliced in, as in an index:
 \f[CR][1, 3 .. 9]\f[R] is \f[CR][1,3,4,5,6,7,8,9]\f[R].
-The step of a range follows a \f[CR];\f[R]: \f[CR][1..9;2]\f[R],
-\f[CR][10..1;\-3]\f[R], as gp\(aqs
+The step of a range follows a \f[CR];\f[R]: \f[CR][1..9;+=2]\f[R],
+\f[CR][10..1;\-=3]\f[R], as gp\(aqs
 \f[CR]forstep(i=10, 1, \-3, \&...)\f[R], and a stepped range stands
-alone in its brackets (\f[CR]v[0, 5..1;\-2]\f[R] is an error).
+alone in its brackets (\f[CR]v[0, 5..1;\-=2]\f[R] is an error).
 Haskell\(aqs form with a second element does not carry over:
 \f[CR][10, 7 .. 1]\f[R] is \f[CR][10]\f[R], with a compile\-time warning
 since \f[CR]7 .. 1\f[R] is empty; \f[CR][1, 3 .. 99]\f[R] gets none.
 .IP "38." 4
-\f[B]A list of steps goes one way.\f[R] \f[CR][1..20;[2,4]]\f[R] is
+\f[B]A list of steps goes one way.\f[R] \f[CR][1..20;+=[2,4]]\f[R] is
 gp\(aqs \f[CR]forstep(i=1, 20, [2, 4], \&...)\f[R].
 gp takes the direction from the sum of the vector, so
 \f[CR][3, \-1]\f[R] from 1 to 10 walks 1, 4, 3, 6, 5, 8, 7, 10, 9 (run);
-here the first step is the direction, and a 0 or a step against it is an
+here the first step is the direction, and a step against it is an
 \f[CR]error\f[R] at the element where it is met.
 .IP "39." 4
 \f[B]\f[CB](?i: \&... )\f[B] and \f[CB](?u: \&... )\f[B] are a mode, no

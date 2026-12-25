@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -78,7 +78,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `my(sq(x)= x^2); sq` | decided | `<function sq(x) at 1:4>` (decided by TE, 2026-11-26: a function shows its name, parameters and place) | — |
 | `x -> x^2` | decided | `<function (x) at 1:1>` (TE, 2026-11-26: a lambda shows its parameters and place) | — |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` |
-| `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:33 error sint n: a str is no sint` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` |
+| `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:39 error f(2): a uint is no str by itself: write "2" or str(2)` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` |
 | `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — |
 | `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error '_' is the sink, _= e: it is never bound and never read` (AAE) | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — |

@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80t; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80u; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -227,7 +227,7 @@ A value is kept exact; it is written as a short decimal where it has one (<code>
 <p><strong>Ranges.</strong> A step follows <code>;</code>; a range among other elements is spliced in, in parentheses after a lone element (<code>[1, 3..9]</code> is a compile error that names the step).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1..10]</code></td><td class="r"><code>[1,2,3,4,5,6,7,8,9,10]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;2], [10..1;-3]]</code></td><td class="r"><code>[[1,3,5,7,9], [10,7,4,1]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[1..9;+=2], [10..1;-=3]]</code></td><td class="r"><code>[[1,3,5,7,9], [10,7,4,1]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[1, (5..7), 9]</code></td><td class="r"><code>[1,5,6,7,9]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..oo]); L[0..4]</code></td><td class="r"><code>[1,2,3,4,5]</code></td></tr>
 </table></div>
@@ -388,9 +388,9 @@ low: sort the stamps
 <p><strong>Stepped ranges.</strong> As a list (a list of steps is taken in turn), and as positions: every
 second element, the reverse.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[0..20;5], [20..0;-5]]</code></td><td class="r"><code>[[0,5,10,15,20], [20,15,10,5,0]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]</code></td><td class="r"><code>[7,11,13,17,19,23,29,31,37]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]</code></td><td class="r"><code>[[0,2,4], [4,3,2,1,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[0..20;+=5], [20..0;-=5]]</code></td><td class="r"><code>[[0,5,10,15,20], [20,15,10,5,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;+=w]</code></td><td class="r"><code>[7,11,13,17,19,23,29,31,37]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; +=2], v[#v - 1 .. 0; -=1]]</code></td><td class="r"><code>[[0,2,4], [4,3,2,1,0]]</code></td></tr>
 </table></div>
 <p><strong>Named lists.</strong> A record is a list with names on its elements.</p>
 <div class="ex"><table class="ex">
@@ -491,7 +491,7 @@ two code points. A function of the family is also called on the value, with <cod
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>grapheme(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;], [&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= grapheme(&quot;hello&quot;)); c[#c - 1 .. 0; -1]._join(&quot;&quot;)</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= grapheme(&quot;hello&quot;)); c[#c - 1 .. 0; -=1]._join(&quot;&quot;)</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join(&quot; &quot;, [str.to_titlecase_first(w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([_1._to_titlecase_first() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([._to_titlecase_first() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
@@ -1061,7 +1061,7 @@ my
     ( p &lt;- [2 .. N]
     , if
       ( and(p * p &lt;= N, bittest(V, p))
-      , for(j &lt;- [2 * p .. N; p], V= bitclear(V, j))
+      , for(j &lt;- [2 * p .. N; +=p], V= bitclear(V, j))
       )
     );
     [j | j &lt;- [0 .. N], bittest(V, j)]
@@ -1142,7 +1142,7 @@ my
   { my.mut(s= [True] ~* (n + 1), p= 2);
     while
     ( p * p &lt;= n
-    , if(s[p], for(m &lt;- [p * p .. n; p], s[m]= False));
+    , if(s[p], for(m &lt;- [p * p .. n; +=p], s[m]= False));
       p+= 1
     );
     [k | k &lt;- [2..n], s[k]]

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -47,7 +47,7 @@ A value is kept exact; it is written as a short decimal where it has one (`7 / 2
 
 ```text
 [rud1] [1..10]  \\> [1,2,3,4,5,6,7,8,9,10]
-[rud1] [[1..9;2], [10..1;-3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
+[rud1] [[1..9;+=2], [10..1;-=3]]  \\> [[1,3,5,7,9], [10,7,4,1]]
 [rud1] [1, (5..7), 9]  \\> [1,5,6,7,9]
 [rud1] my(L= [1..oo]); L[0..4]  \\> [1,2,3,4,5]
 ```
@@ -276,9 +276,9 @@ low: sort the stamps
 second element, the reverse.
 
 ```text
-[rud1] [[0..20;5], [20..0;-5]]  \\> [[0,5,10,15,20], [20,15,10,5,0]]
-[rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;w]  \\> [7,11,13,17,19,23,29,31,37]
-[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; 2], v[#v - 1 .. 0; -1]]  \\> [[0,2,4], [4,3,2,1,0]]
+[rud1] [[0..20;+=5], [20..0;-=5]]  \\> [[0,5,10,15,20], [20,15,10,5,0]]
+[rud1] my(w= [4, 2, 4, 2, 4, 6, 2, 6]); [7..40;+=w]  \\> [7,11,13,17,19,23,29,31,37]
+[rud1] my(v= [0, 1, 2, 3, 4]); [v[0 .. #v - 1; +=2], v[#v - 1 .. 0; -=1]]  \\> [[0,2,4], [4,3,2,1,0]]
 ```
 
 **Named lists.** A record is a list with names on its elements.
@@ -416,7 +416,7 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] grapheme("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
-[rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -1]._join("")  \\> "olleh"
+[rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -=1]._join("")  \\> "olleh"
 [rud1] str.join(" ", [str.to_titlecase_first(w) | w <- str.split("a red fox", " ")])  \\> "A Red Fox"
 [rud1] " "._join([_1._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join([._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
@@ -1060,7 +1060,7 @@ my
     ( p <- [2 .. N]
     , if
       ( and(p * p <= N, bittest(V, p))
-      , for(j <- [2 * p .. N; p], V= bitclear(V, j))
+      , for(j <- [2 * p .. N; +=p], V= bitclear(V, j))
       )
     );
     [j | j <- [0 .. N], bittest(V, j)]
@@ -1175,7 +1175,7 @@ my
   { my.mut(s= [True] ~* (n + 1), p= 2);
     while
     ( p * p <= n
-    , if(s[p], for(m <- [p * p .. n; p], s[m]= False));
+    , if(s[p], for(m <- [p * p .. n; +=p], s[m]= False));
       p+= 1
     );
     [k | k <- [2..n], s[k]]

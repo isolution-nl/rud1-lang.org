@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80t; released: 0.4.0)</small>
+<small>(v0.5.80u; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -119,7 +119,7 @@ a lambda, a function without a name: ((x) -\> x \* 2)(3) is 6
 <a id=".."></a>
 ### `[a .. b]` (operators)
 
-the whole numbers from a to b, as an element of a list or an index only: \[1 .. 4\] is \[1,2,3,4\]; \[a .. b; s\] by steps s, \[1 .. oo\] endless
+the whole numbers from a to b, as an element of a list or an index only: \[1 .. 4\] is \[1,2,3,4\]; \[a .. b; +=s\] by steps s, \[1 .. oo\] endless
 
 <a id=".alarm"></a>
 ### `._alarm(s)` (tasks)
@@ -4459,13 +4459,6 @@ A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
 Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
-<a id="__CORE__.two_cases"></a>
-### `__CORE__.two_cases(f, why, v)` (__CORE__)
-
-the error of a call of f with the arguments v that two of its definitions take, neither the nearer up the type tree (ASM, batch 119)
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error)
-
 <a id="__CORE__.typed_rest"></a>
 ### `__CORE__.typed_rest(f, v)` (__CORE__)
 
@@ -4721,9 +4714,9 @@ Calls: [`str`](#str)
 <a id="format.fmt_is_number"></a>
 ### `format.fmt_is_number(x)` (format)
 
-until the type pass
+until the type pass; a value of a new type, which takes no operator, is none
 
-Calls: [`__CORE__.kind`](#__CORE__.kind)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`guard`](#guard), [`is_defined`](#is_defined)
 
 <a id="format.fmt_limits"></a>
 ### `format.fmt_limits(cv, prec)` (format)

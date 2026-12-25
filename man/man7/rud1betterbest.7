@@ -901,11 +901,12 @@ proposed.
 .SS 14. Ranges hold both ends, take a step after \f[CB];\f[B], and splice
 \f[CR][a..b]\f[R] runs from \f[CR]a\f[R] to \f[CR]b\f[R], both included;
 one that runs backwards is empty when its bounds are known only at run
-time, and a compile error that names \f[CR][]\f[R] and the step
-\f[CR]\-1\f[R] when they are known when compiled (the author,
+time, and a compile error that names \f[CR][,]\f[R] and the step
+\f[CR]\-=1\f[R] when they are known when compiled (the author,
 2026\-12\-02).
-A step follows a \f[CR];\f[R] and its sign is the direction:
-\f[CR][a..b;s]\f[R].
+A step follows a \f[CR];\f[R] and is an update, done until the end is
+passed: \f[CR][1..9;+=2]\f[R], \f[CR][10..1;\-=3]\f[R],
+\f[CR][1..100;*=2]\f[R].
 A range among the other elements of a list is spliced in when it stands
 in parentheses, so \f[CR][1, (3..9)]\f[R] is 1, then 3 to 9; a bare
 \f[CR][1, 3..9]\f[R], which a reader of gp takes for the odd numbers, is
@@ -914,9 +915,9 @@ The same forms work as an index; a stepped range stands alone in its
 brackets.
 .IP
 .EX
-[rud1] [[1..4], [4..1; \-1], [1, (3..5), 9]]  \(rs\(rs> [[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]
-[rud1] [[1..9;2], [10..1;\-3]]  \(rs\(rs> [[1,3,5,7,9], [10,7,4,1]]
-[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;\-2]]  \(rs\(rs> [[20,30,40], [50,30,10]]
+[rud1] [[1..4], [4..1; \-=1], [1, (3..5), 9]]  \(rs\(rs> [[1,2,3,4], [4,3,2,1], [1,3,4,5,9]]
+[rud1] [[1..9;+=2], [10..1;\-=3]]  \(rs\(rs> [[1,3,5,7,9], [10,7,4,1]]
+[rud1] my(v= [10, 20, 30, 40, 50]); [v[1..3], v[4..0;\-=2]]  \(rs\(rs> [[20,30,40], [50,30,10]]
 .EE
 .PP
 \f[CR]python3.12 \-c \(aq.print(list(range(1, 4)))\(aq\f[R] prints
