@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -941,7 +941,7 @@ quotient. The quotient is <code>//</code>: <code>[3,9,27] // 2</code>.</li>
 <li><strong>A str that holds a number is no number.</strong> An order is of comparable items, and an operator never
 converts (2026-12-09): <code>my(s= "8"); s &lt; 9</code> is the compile error <code class="long">'s &lt; 9': a str and a uint are not compared: an operator never converts; write the read, num(s) &lt; 9</code>, and <code>sort</code>, <code>min</code>, <code>max</code>, <code>cmp</code> and
 <code>set</code> refuse a <code>str</code> among numbers the same way. The read is written: <code>my(s= "8"); num(s) &lt; 9</code> is <code>True</code>.
-A line read from input ends in its line end, which is no part of a number: <code>num(stdin._line()._chomp())</code>.</li>
+A line read from input ends in its line end, which is no part of a number: <code>num(stdin._str.chomp())</code>.</li>
 <li><strong>A function reads no <code>mut</code> around it.</strong> It would hold the value the name has where the function
 is written, never a later one, so <code class="long">my.mut(c= 0); my(f()= c); c= 2; f()</code> is the compile error <code class="long">a function reads the mut 'c' of an enclosing block: … pass it as an argument</code> (2026-12-09); the value comes in as an argument, <code class="long">my.mut(c= 0); my(f(k)= k); c= 2; f(c)</code> is 2.
 A block written in place (<code>if</code>, <code>while</code>, <code>do {…} until</code>, <code>for</code>, <code>._defer</code>, a comprehension) runs

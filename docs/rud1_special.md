@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -458,7 +458,7 @@ manual's.
 69. **A str that holds a number is no number.** An order is of comparable items, and an operator never
     converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num(s) < 9`, and `sort`, `min`, `max`, `cmp` and
     `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num(s) < 9` is `True`.
-    A line read from input ends in its line end, which is no part of a number: `num(stdin._line()._chomp())`.
+    A line read from input ends in its line end, which is no part of a number: `num(stdin._str.chomp())`.
 70. **A function reads no `mut` around it.** It would hold the value the name has where the function
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs

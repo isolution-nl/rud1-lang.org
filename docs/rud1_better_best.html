@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -891,10 +891,10 @@ which a <code>t{…}</code> literal needs (section 25). <code>"\012"</code> woul
 byte elsewhere, so it is refused. Status: built.</p>
 <h2 id="24-reading-changes-nothing">24. Reading changes nothing</h2>
 <p>A read gives what came: no line end taken off, no CR dropped, no signature removed, nothing
-substituted. <code>stdin._line()</code> gives the text up to and including the next LF, <code>undef</code> at the
+substituted. <code>str(stdin)</code> gives the text up to and including the next LF, <code>&lt;eod&gt;</code> at the
 end of input, and an <code>error</code> for a piece that is not well-formed UTF-8.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= str(stdin), b= str(stdin), c= str(stdin)); [a, b, is_defined(c)]</code></td><td class="r"></td></tr>
 </table></div>
 <p>Run as <code class="long">printf 'quit\r\nlast' | rud1 file.rud</code>. Output:</p>
 <pre class="text"><code class="long">[&quot;quit\u{0d}\u{0a}&quot;,&quot;last&quot;,False]</code></pre>
@@ -902,7 +902,7 @@ end of input, and an <code>error</code> for a piece that is not well-formed UTF-
 <code class="long">python3.12 -c '.print(repr(open("f.txt").readline()))'</code> prints <code>'quit\n'</code>.</p>
 <p>Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
-CRLF and NEL alike on input. Status: the principle is decided; <code>stdin._line()</code> on standard
+CRLF and NEL alike on input. Status: the principle is decided; <code>str(stdin)</code> on standard
 input is built; the reader in sends cut by time, the other verbs and files are not.</p>
 <h2 id="25-a-template-is-a-checked-literal">25. A template is a checked literal</h2>
 <p><code>unpack</code> reads bytes by a template: Perl's <code>pack</code> codes, extended with sets, repeats,

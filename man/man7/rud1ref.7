@@ -115,20 +115,19 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]html.tag\f[R]
 .IP \(bu 2
 \f[B]io\f[R]: \f[CR].buffer.bytes\f[R], \f[CR].buffer.mode\f[R],
-\f[CR].buffer.size\f[R], \f[CR].close\f[R], \f[CR].default\f[R],
-\f[CR].does_chomp\f[R], \f[CR].dup2\f[R], \f[CR].flush\f[R],
-\f[CR].line\f[R], \f[CR].print\f[R], \f[CR].read\f[R],
+\f[CR].buffer.size\f[R], \f[CR].chunks\f[R], \f[CR].close\f[R],
+\f[CR].default\f[R], \f[CR].does_chomp\f[R], \f[CR].dup2\f[R],
+\f[CR].flush\f[R], \f[CR].print\f[R], \f[CR].read\f[R],
 \f[CR].read.bytes.max\f[R], \f[CR].say\f[R], \f[CR].sep\f[R],
 \f[CR].write\f[R], \f[CR]fs\f[R], \f[CR]fs.can_read\f[R],
 \f[CR]fs.can_run\f[R], \f[CR]fs.can_write\f[R], \f[CR]fs.cat\f[R],
 \f[CR]fs.chmod\f[R], \f[CR]fs.cwd\f[R], \f[CR]fs.exists\f[R],
 \f[CR]fs.list\f[R], \f[CR]fs.mkdir\f[R], \f[CR]fs.read\f[R],
 \f[CR]fs.remove\f[R], \f[CR]fs.rename\f[R], \f[CR]fs.stat\f[R],
-\f[CR]fs.temp\f[R], \f[CR]fs.write\f[R], \f[CR]line\f[R],
-\f[CR]open\f[R], \f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R],
-\f[CR]say\f[R], \f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R],
-\f[CR]stdout\f[R], \f[CR]str._print\f[R], \f[CR]str._say\f[R],
-\f[CR]write\f[R]
+\f[CR]fs.temp\f[R], \f[CR]fs.write\f[R], \f[CR]open\f[R],
+\f[CR]print\f[R], \f[CR]printf\f[R], \f[CR]read\f[R], \f[CR]say\f[R],
+\f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
+\f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]write\f[R]
 .IP \(bu 2
 \f[B]lists\f[R]: \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R],
 \f[CR]col\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
@@ -317,6 +316,11 @@ reads it; with one a new handle on the same stream with it, h unchanged
 the bytes of a block of the handle h, 8192 for stdout and stderr, the
 read ahead (65536) for stdin; without an argument reads it; with one a
 new handle on the same stream with it, h unchanged (stdout and stderr)
+.SS \f[CB]h._chunks(n)\f[B] (io)
+the handle h with items of n characters each, the last one shorter, for
+input without lines: for(c <\- h._chunks(65536), \&...); a new handle on
+the same stream, h unchanged; an h._read.bytes.max(m) given bounds what
+the chunks give together
 .SS \f[CB]h._close()\f[B] (io)
 closes the handle h; L._close() each handle of the list L; ._close()
 with no handle is refused
@@ -360,12 +364,6 @@ gives the task t new work: its job\-record replaced whole, its HUP bit
 set, so its ._signal.hup() finds ._task.job new
 .SS \f[CB]._left\f[B] (tasks)
 the seconds before the nearest deadline, oo with none
-.SS \f[CB]h._line(sep, timeout)\f[B] (io)
-one item of the handle h, up to and including the next match of its
-separator (\(dq\(rsn\(dq by default) or of sep for this call, without it
-when h._does_chomp() is True; eod at the end; undef when nothing came
-within timeout seconds; line() standard input\(aqs; all the items to the
-end, a list: [str](h), [x | x <\- h] (ASH 87)
 .SS \f[CB]t._miss()\f[B] (tasks)
 the heartbeats the child\-process t has missed
 .SS \f[CB]._now\f[B] (tasks)
@@ -384,10 +382,11 @@ the rest of the handle h, read to its end, at most h._read.bytes.max()
 bytes (past it an error, never a cut); ._read() standard input\(aqs;
 undef when nothing came within timeout seconds
 .SS \f[CB]h._read.bytes.max(n)\f[B] (io)
-the most bytes h._read() and [str](h) take, 4 MiB (4194304) by default,
-past it an error naming the way out (read in parts, while(h, \&...)
-or h._line()); without an argument reads it; with one a new handle on
-the same stream with it, h unchanged
+the most bytes h._read(), [str](h) and str(h._sep(null)) take, 4 MiB
+(4194304) by default, past it an error naming the way out (read in
+parts, for(x <\- h, \&...)
+or for(c <\- h._chunks(n), \&...)); without an argument reads it; with
+one a new handle on the same stream with it, h unchanged
 .SS \f[CB]._report(v)\f[B] (tasks)
 a report v in the queue of the task\(aqs starter; without v, ._report(),
 whether a report of a task this one started waits; ._report.take() the
@@ -403,9 +402,11 @@ standard output\(aqs (inside DEBUG the debug handle\(aqs)
 .SS \f[CB]._self\f[B] (control)
 the function (or the lambda) that runs, for a recursion without a name
 .SS \f[CB]h._sep(sep)\f[B] (io)
-the separator of the items of the handle h, \(dq\(rsn\(dq by default, a
-str or a regex (one that matches empty too: re\(dq(?m)\(ha\(dq; no item
-is empty); without an argument reads it; with one a new handle on the
+the separator of the items of the handle h, \(dq\(rsn\(dq by default:
+str(h) reads up to and including its next match; a str or a regex (one
+that matches empty too: re\(dq(?m)\(ha\(dq; no item is empty), or null:
+no separator, one item, all the rest, so that str(h._sep(null)) is a
+whole file; without an argument reads it; with one a new handle on the
 same stream with it, h unchanged, also for the same sep:
 stdin._sep(re\(dq(?m)\(ha\(dq)
 .SS \f[CB]r._shift(n)\f[B] (numbers)
@@ -463,7 +464,9 @@ the id of the task t, a list of ints; ._tid, the noun, the id of the
 task that runs
 .SS \f[CB]._timeout(s, e)\f[B] (tasks)
 e under a deadline s seconds on, never later than an outer one; past it
-the error [timeout.expired]; oo no deadline of its own
+the error [timeout.expired]; oo no deadline of its own; of a handle,
+h._timeout(s), a new handle on the same stream whose reads are undef
+when nothing came within s seconds: str(stdin._timeout(5))
 .SS \f[CB]t._try()\f[B] (tasks)
 the tries of the child\-process t so far, its retries counted
 .SS \f[CB]h._write(x)\f[B] (io)
@@ -750,7 +753,7 @@ the bare I/O on the standard handles (A105)
 The core has the standard handles\(aq methods only:
 \f[CR]._stdout._say(\&...)\f[R], \f[CR]._stdout._print(\&...)\f[R],
 \f[CR]._stdout._write(s)\f[R], \f[CR]._stdin._read()\f[R],
-\f[CR]._stdin._line()\f[R] (one item, AJD; the items to the end are
+\f[CR]str(stdin)\f[R] (its next item, ASH 97; the items to the end are
 \f[CR][str](stdin)\f[R], ASH 87), and \f[CR]._stdout._flush()\f[R]; this
 module gives the bare spellings, each another way of writing its method;
 \f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
@@ -791,9 +794,6 @@ printf(f, a) \(-> ._stdout._printf(f, a)
 write(s) \(-> ._stdout._write(s)
 .IP \(bu 2
 read() \(-> ._stdin._read()
-.IP \(bu 2
-line() \(-> ._stdin._line() \-\- one item, its separator kept unless
-does_chomp is set (ANS, batch 65)
 .IP \(bu 2
 stdout \(-> ._stdout \-\- the standard handles, as stdin, stderr
 .IP \(bu 2
@@ -2044,10 +2044,6 @@ each element (gp\(aqs lift; AHP)
 ? lift(Mod(\-1, 7))
 > 6
 .EE
-.SS \f[CB]line()\f[B] (io)
-the next item of standard input, stdin._line(): one line with its
-\(dq\(rsn\(dq (stdin\(aqs settings are the defaults:
-stdin._sep(p)._line() reads by another)
 .SS \f[CB]list(\&...)\f[B] (types)
 the type of lists, list(); the cast list(x) is not built yet
 .SS \f[CB]log(x)\f[B] (numbers)
@@ -2686,9 +2682,10 @@ T.f(x) is f(T(x)))
 .SS \f[CB]stderr\f[B] (io)
 the handle of standard error: stderr._say(\&...)
 .SS \f[CB]stdin\f[B] (io)
-the handle of standard input: stdin._read(), stdin._line(),
-[str](stdin), for(line <\- stdin, \&...); where a str is wanted its next
-item, str.splitw(stdin)
+the handle of standard input: str(stdin) its next item, a line with its
+\(dq\(rsn\(dq, also where a str is wanted, my(str s= stdin), \(dq<\(dq
+\(ti stdin; [str](stdin) all of them, for(line <\- stdin, \&...)
+one a round; stdin._read() the rest
 .SS \f[CB]stdout\f[B] (io)
 the handle of standard output: stdout._say(\&...), stdout._flush()
 .SS \f[CB]str(x)\f[B] (types)
@@ -3192,6 +3189,10 @@ x when a list, else [] (a hook\(aqs value that is no record changes
 nothing)
 .PP
 Calls: \f[CR]if\f[R]
+.SS \f[CB]__CORE__.at_eod(r)\f[B] (\f[B]CORE\f[B])
+whether r is the end of the input
+.PP
+Calls: \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.bit(op, n)\f[B] (\f[B]CORE\f[B])
 2\(han, n a bit number
 .PP
@@ -3304,6 +3305,11 @@ gate, 2026\-12\-01: a cancelled clone left them running), whose failure
 fail
 .PP
 Calls: \f[CR]__CORE__.children_end\f[R], \f[CR]and\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.cut_at(x, p)\f[B] (\f[B]CORE\f[B])
+the parts of the text x as __CORE__.h_split asks for them
+.PP
+Calls: \f[CR]__CORE__.str_splitw\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]split\f[R]
 .SS \f[CB]__CORE__.debug(id, v)\f[B] (\f[B]CORE\f[B])
 a DEBUG line (A17)
 .SS \f[CB]__CORE__.decimals(ty, x, v, d)\f[B] (\f[B]CORE\f[B])
@@ -3387,16 +3393,20 @@ Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 f over the values of v, the startup module\(aqs own f known to be pure
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.h_all(h)\f[B] (\f[B]CORE\f[B])
+.SS \f[CB]__CORE__.h_all(h, chomped= False, f= False)\f[B] (\f[B]CORE\f[B])
 the items of the handle h to its end as a list, [str](h) and [x | x <\-
 h] (ASH 19, 87; batch 113, where h._lines() went): the rest read as
 h._read() gives it (at most h._read.bytes.max() bytes), then cut into
-its items by its separator, each as h._line() gives it; [,] at the end
-of input, no item left (batch 113)
+its items by its separator, each as str(h) gives it; [,] at the end of
+input, no item left (batch 113); chomped True each without its line end,
+which is no part of a number, [uint](h); f, where given, of each: a [T]
+slot\(aqs cast T(x) (batch 127)
 .PP
-Calls: \f[CR]__CORE__.lines_handle\f[R], \f[CR]for\f[R],
-\f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.h_chomping(id, k, name, on)\f[B] (\f[B]CORE\f[B])
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.lines_handle\f[R],
+\f[CR]__CORE__.str_chomp\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
+\f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R],
+\f[CR]str\f[R]
+.SS \f[CB]__CORE__.h_chomping(id, k, name, t, on)\f[B] (\f[B]CORE\f[B])
 h._does_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new
 handle on the stream id with the settings of the key k, its items
 without their separator when on is True, k as it was; h._does_chomp()
@@ -3404,18 +3414,75 @@ reads it
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
 \f[CR]error\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.h_line(id, k, sep, timeout)\f[B] (\f[B]CORE\f[B])
-h._line(sep, timeout) (AJD, 2026\-12\-06): one item of the handle id, up
-to and including the next match of its separator (the one of the key k),
-or of sep for this call (h._line(\(dq\(rsn\(dq) reads a #!
-line whatever the separator is); without it when the does_chomp of k is
-set (ANS addition 4, batch 65); one read of the system asks for at most
-the _buffer.size() of k (356, batch 68)
+.SS \f[CB]__CORE__.h_chunk(id, k, name, t, c)\f[B] (\f[B]CORE\f[B])
+the next chunk of a handle whose read maximum was given,
+h._read.bytes.max(m)._chunks(n) (T10, batch 127), c [n, m]: the chunks
+together give at most m bytes, past that an error, as a read to the end
+gives it
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.children_stop\f[R],
-\f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.read_on\f[R],
-\f[CR]__CORE__.sep_checked\f[R], \f[CR]__CORE__.wait_time\f[R],
-\f[CR]and\f[R], \f[CR]field\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_chunks(id, k, name, t, n)\f[B] (\f[B]CORE\f[B])
+h._chunks(n) (T10, batch 127): a new handle on the stream id whose items
+are n characters each, the last what is left, for a file too large to
+hold: for(c <\- h._chunks(65536), \&...); a read maximum given to h
+limits what the chunks give in all (its default, 4 MiB, holds for a read
+of all the rest at once)
+.PP
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
+\f[CR]__CORE__.kind\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]uint\f[R]
+.SS \f[CB]__CORE__.h_connection(id, name, timeout)\f[B] (\f[B]CORE\f[B])
+the next connection of the listening socket id, waited for at most
+timeout seconds (AOH, queue 369, batch 73)
+.PP
+Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.wait_time\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_cut(x, p)\f[B] (\f[B]CORE\f[B])
+x.str.split(p) of a value x that is no handle
+.PP
+Calls: \f[CR]__CORE__.cut_at\f[R], \f[CR]str\f[R]
+.SS \f[CB]__CORE__.h_ended(id, how)\f[B] (\f[B]CORE\f[B])
+the state of a part past the last one, how the reading of its item ended
+(__CORE__.h_part)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.h_fill(id, v, name, t, p, x0, n0)\f[B] (\f[B]CORE\f[B])
+what __CORE__.h_part keeps, with new parts: x0 the text after the last
+whole part, n0 the bytes read so far; read on until there is a part, as
+much again as was there each time, at most the read maximum in all
+.PP
+Calls: \f[CR]__CORE__.cut_at\f[R], \f[CR]__CORE__.read_on\f[R],
+\f[CR]__CORE__.str_splitw\f[R], \f[CR]and\f[R], \f[CR]guard\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]str\f[R],
+\f[CR]while\f[R]
+.SS \f[CB]__CORE__.h_first(h, p, k, count)\f[B] (\f[B]CORE\f[B])
+the parts of h.str.split(p) up to the position k, or k of them where
+count is True, all where there are fewer (ASL 2, batch 127), the rest of
+the item left unread and counted as taken; all of them where k is no
+position counted from the start
+.PP
+Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]__CORE__.h_split\f[R],
+\f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
+.SS \f[CB]__CORE__.h_item(id, k, name, t)\f[B] (\f[B]CORE\f[B])
+the next item of the handle id, what str(h) gives (AJD, 2026\-12\-06;
+ASH 97, batch 127): up to and including the next match of its separator
+(the one of the key k); without it when the does_chomp of k is set (ANS
+addition 4, batch 65); waited for at most t seconds (oo: for ever),
+undefined when nothing came in time; one read of the system asks for at
+most the _buffer.size() of k (356, batch 68)
+.PP
+Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.h_chunk\f[R],
+\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.has_name\f[R],
+\f[CR]__CORE__.read_on\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_number(h)\f[B] (\f[B]CORE\f[B])
+the text of the next item of the handle h for a number, uint(h) (queue
+352, batch 66): without its line end, which is no part of a number
+.PP
+Calls: \f[CR]__CORE__.h_text\f[R], \f[CR]__CORE__.str_chomp\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.h_output(id, v, end, k= id)\f[B] (\f[B]CORE\f[B])
 a handle\(aqs say and print: one write; value: the last of v, or what
 failed; a list with an element in a bad state (R3 [U], the author:
@@ -3424,6 +3491,25 @@ in place, and its value is that state
 .PP
 Calls: \f[CR]__CORE__.h_put\f[R], \f[CR]__CORE__.texts\f[R],
 \f[CR]__CORE__.texts_faced\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_part(id, v, name, t, p)\f[B] (\f[B]CORE\f[B])
+the next part of __CORE__.h_parts, kept by its key v: [the parts cut,
+the text after them, the bytes read so far, how the reading ended:
+\(dq\(dq not yet, \(dqeod\(dq with the input, \(dqundef\(dq when nothing
+came in time, else the text of its error]
+.PP
+Calls: \f[CR]__CORE__.h_ended\f[R], \f[CR]__CORE__.h_fill\f[R],
+\f[CR]if\f[R]
+.SS \f[CB]__CORE__.h_parts(id, k, name, t, p)\f[B] (\f[B]CORE\f[B])
+the parts of the item of a handle without a separator,
+h._sep(null).str.split(p) (ASL 2, batch 127), a part a round, as a
+handle of them: only what the parts asked for need is read.
+p: a str, False where splitw cuts, True for the characters.
+The item is all the rest and counts as taken from here on (ASL 2 f.);
+one that is not there gives its state
+.PP
+Calls: \f[CR]__CORE__.h_ended\f[R], \f[CR]__CORE__.h_fill\f[R],
+\f[CR]__CORE__.h_part\f[R], \f[CR]__CORE__.h_read_all\f[R],
+\f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_put(id, k, x)\f[B] (\f[B]CORE\f[B])
 the write of x to the stream id by the handle of the key k (AOB, batch
 66): held as the buffer mode and size of k say, the stream\(aqs own (the
@@ -3443,14 +3529,15 @@ maximum at most (the host gives \-1)
 Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]__CORE__.wait_time\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
 \f[CR]or\f[R]
-.SS \f[CB]__CORE__.h_separator(id, k, name, sep)\f[B] (\f[B]CORE\f[B])
+.SS \f[CB]__CORE__.h_sep(id, k, name, t, sep)\f[B] (\f[B]CORE\f[B])
 h._sep(sep) (AJD, 2026\-12\-06; AOB, batch 66): a new handle on the
 stream id with the settings of the key k and the separator sep, k as it
-was, also for the same sep; h._sep() reads it
+was, also for the same sep; null, no separator, one item that is all the
+rest (AUH b., batch 127); h._sep() reads it, of h._chunks(n) the n
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
 \f[CR]__CORE__.sep_checked\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.h_setting(id, k, name, n, x)\f[B] (\f[B]CORE\f[B])
+.SS \f[CB]__CORE__.h_setting(id, k, name, t, n, x)\f[B] (\f[B]CORE\f[B])
 a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none
 0, line 1, block 2), 3 its buffer size in bytes (a block written, or the
 most bytes one read of the system asks for: 356, batch 68), 4 the most
@@ -3461,7 +3548,30 @@ buffer mode is set on stdout and stderr only, the size on any handle
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.handle(id, name= \(dq\(dq, k= id)\f[B] (\f[B]CORE\f[B])
+.SS \f[CB]__CORE__.h_split(h, p)\f[B] (\f[B]CORE\f[B])
+h.str.split(p) where a loop walks it or a part of it is taken (ASL 2,
+batch 127), p False for splitw, True for the characters: of a handle
+whose item is all the rest its parts one by one (__CORE__.h_parts); of
+any other the parts of its item
+.PP
+Calls: \f[CR]__CORE__.cut_at\f[R], \f[CR]__CORE__.h_cut\f[R],
+\f[CR]__CORE__.h_text\f[R], \f[CR]__CORE__.has_name\f[R],
+\f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
+.SS \f[CB]__CORE__.h_text(h)\f[B] (\f[B]CORE\f[B])
+the caster of a handle into a str, str(h), a str slot, h._str in a chain
+(ASH 1, 97; batch 127): its next item; of open(\&..., raw: True), whose
+items are bytes, their text
+.PP
+Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]str\f[R]
+.SS \f[CB]__CORE__.h_timeout(id, k, name, t, s)\f[B] (\f[B]CORE\f[B])
+h._timeout(s) (ARD, batch 127): a new handle on the stream id whose
+reads wait at most s seconds, undefined when nothing came in time, oo
+for ever; h._timeout() reads it
+.PP
+Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.wait_time\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.handle(id, name= \(dq\(dq, k= id, t= oo)\f[B] (\f[B]CORE\f[B])
 a handle (A59.4): a record of functions over the host\(aqs number id: 0
 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as,
 <handle stdin> (ANS addition 1, batch 65); k the key of its settings
@@ -3470,10 +3580,11 @@ itself, or one __CORE__.h_view gave for a handle made from another on
 the same stream (ANV.5): one fd, one buffer, one position for all of
 them; a setting given gives a new handle (AOB, batch 66)
 .PP
-Calls: \f[CR]__CORE__.h_chomping\f[R], \f[CR]__CORE__.h_line\f[R],
-\f[CR]__CORE__.h_output\f[R], \f[CR]__CORE__.h_put\f[R],
-\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.h_separator\f[R],
-\f[CR]__CORE__.h_setting\f[R]
+Calls: \f[CR]__CORE__.h_chomping\f[R], \f[CR]__CORE__.h_chunks\f[R],
+\f[CR]__CORE__.h_item\f[R], \f[CR]__CORE__.h_output\f[R],
+\f[CR]__CORE__.h_parts\f[R], \f[CR]__CORE__.h_put\f[R],
+\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.h_sep\f[R],
+\f[CR]__CORE__.h_setting\f[R], \f[CR]__CORE__.h_timeout\f[R]
 .SS \f[CB]__CORE__.has_at(L, i)\f[B] (\f[B]CORE\f[B])
 whether L has the position i, an endless or lazy list walked no further
 than there (ATE, batch 125)
@@ -3577,17 +3688,18 @@ or while(h, \&...)
 .PP
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.lines_next(h)\f[B] (\f[B]CORE\f[B])
-the next line of the handle h for a round of a loop over it, for(x <\-
+the next item of the handle h for a round of a loop over it, for(x <\-
 h, \&...)
-or while(h, \&...): h._line() (AHU, AJD)
+or while(h, \&...)
+(AHU, AJD)
 .SS \f[CB]__CORE__.listen_handle(id, name)\f[B] (\f[B]CORE\f[B])
 a listening socket, open(listen: [port: n]) (AOH, queue 369, batch 73):
-a handle whose reads are connections, each a handle given once
-(h._line() waits for the next, h._line(timeout: s) at most s seconds,
-undefined when none came); in a dry run none comes
+a handle whose items are connections, each a handle given once, for(c
+<\- srv, \&...); srv._read() waits for the next one, srv._read(timeout:
+s) at most s seconds, undefined when none came (batch 127); in a dry run
+none comes
 .PP
-Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.wait_time\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.h_connection\f[R], \f[CR]error\f[R]
 .SS \f[CB]__CORE__.main(r)\f[B] (\f[B]CORE\f[B])
 __MAIN__, the program\(aqs process (A75.38): the descriptors of 0, 1, 2
 found closed at start ([] as a rule; each got /dev/null), its standard
@@ -3650,8 +3762,7 @@ is oo (Audit 04 q49), at once, never the endless walk
 Calls: \f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.next_items(h)\f[B] (\f[B]CORE\f[B])
 the next items of the handle h, a list of one at least, for a walk that
-takes them all (batch 125): waited for as h._line() waits, eod at the
-end
+takes them all (batch 125): waited for as str(h) waits, eod at the end
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.no_number(op, x)\f[B] (\f[B]CORE\f[B])
@@ -3662,13 +3773,6 @@ Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]if\f[R]
 \(dq\(dq for a number or a value not defined, else what x is
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.num_in(x)\f[B] (\f[B]CORE\f[B])
-x where a number reader wants its text (queue 352, batch 66): a handle
-gives its next item without its line end, a line end being no part of a
-number; any other value as it is
-.PP
-Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.str_chomp\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.number(name, x)\f[B] (\f[B]CORE\f[B])
 x, if a number; else an error that names the call name(x)
 .PP
@@ -4115,8 +4219,8 @@ Calls: \f[CR]__CORE__.texts\f[R]
 .SS \f[CB]__CORE__.str_args(name, L)\f[B] (\f[B]CORE\f[B])
 the error of a call of str.NAME whose arguments are not all str, else
 True; a state among them named as what came (queue 294, 2026\-12\-10:
-stdin._line()._chomp() at the end of input is \(dqstr.chomp(\&...): a
-str was asked, the end of input came (\f[CR]eod\f[R] from 1:1)\(dq), an
+stdin._str.chomp() at the end of input is \(dqstr.chomp(\&...): a str
+was asked, the end of input came (\f[CR]eod\f[R] from 1:1)\(dq), an
 error spread as it is
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
@@ -4146,12 +4250,6 @@ Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]is_defined\f[R]
 str.eq_caseless: a and b the same but for case
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.str_in(x)\f[B] (\f[B]CORE\f[B])
-x where a str is wanted (ANS addition 1, batch 65): a handle gives its
-next item, x._line(); any other value as it is
-.PP
-Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.str_index(s, t)\f[B] (\f[B]CORE\f[B])
 str.index: the position of the first t in s, counted in characters as
 str.substr counts them, a match being whole characters each == its own

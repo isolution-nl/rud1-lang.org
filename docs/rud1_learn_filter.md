@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -82,6 +82,42 @@ $ printf '' | rud1 topn.rud
 ```
 
 Nothing to count, nothing written, status 0.
+
+## What comes in, by its type
+
+Standard input is a source of lines, and you read by saying which type you want. There is no
+read function to look up: the cast you already know does it.
+
+| You write | You get |
+|---|---|
+| `str(stdin)` | the next line, with its line end |
+| `uint(stdin)` | the number on the next line |
+| `my(str name= stdin)` | the same, by the type of the name |
+| `[uint](stdin)` | the numbers on all the lines that are left |
+| `for(line <- stdin, …)` | the lines, one at a time |
+| `str(stdin._sep(null))` | all that is left, as one text |
+
+```
+$ printf '3\n4\n5\n' | rud1 -e 'sum([uint](stdin))'
+```
+
+Output:
+
+```text
+12
+```
+
+```
+$ printf 'Ann\n42\n' | rud1 -e 'my(str name= stdin, uint age= uint(stdin)); [str.chomp(name), age]'
+```
+
+Output:
+
+```text
+["Ann",42]
+```
+
+A file reads the same way: put `open("poem.txt")` where `stdin` stands.
 
 ## The same, tighter
 

@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -257,6 +257,56 @@ of its last statement.</li>
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;&#39; | rud1 topn.rud</code></td><td class="r"></td></tr>
 </table></div>
 <p>Nothing to count, nothing written, status 0.</p>
+<h2 id="what-comes-in-by-its-type">What comes in, by its type</h2>
+<p>Standard input is a source of lines, and you read by saying which
+type you want. There is no read function to look up: the cast you
+already know does it.</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:36.0%"><col style="width:64.0%"></colgroup>
+
+<thead>
+<tr>
+<th>You write</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str(stdin)</code></td>
+<td>the next line, with its line end</td>
+</tr>
+<tr>
+<td><code>uint(stdin)</code></td>
+<td>the number on the next line</td>
+</tr>
+<tr>
+<td><code>my(str name= stdin)</code></td>
+<td>the same, by the type of the name</td>
+</tr>
+<tr>
+<td><code>[uint](stdin)</code></td>
+<td>the numbers on all the lines that are left</td>
+</tr>
+<tr>
+<td><code>for(line &lt;- stdin, …)</code></td>
+<td>the lines, one at a time</td>
+</tr>
+<tr>
+<td><code>str(stdin._sep(null))</code></td>
+<td>all that is left, as one text</td>
+</tr>
+</tbody>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;3\n4\n5\n&#39; | rud1 -e &#39;sum([uint](stdin))&#39;</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>12</code></td></tr>
+</table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;Ann\n42\n&#39; | rud1 -e &#39;my(str name= stdin, uint age= uint(stdin)); [str.chomp(name), age]&#39;</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>[&quot;Ann&quot;,42]</code></td></tr>
+</table></div>
+<p>A file reads the same way: put <code>open("poem.txt")</code> where
+<code>stdin</code> stands.</p>
 <h2 id="the-same-tighter">The same, tighter</h2>
 <p>The script works, so now it can lose some weight, and learn a trick.
 Here is <code>topn.rud</code> again, as the front page has it.</p>

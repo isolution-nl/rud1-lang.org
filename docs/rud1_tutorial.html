@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -552,7 +552,7 @@ my
 ( ask(name)=
   { my(c= open(tcp: [host: &quot;127.0.0.1&quot;, port: 8765]));
     c._say(name);
-    my(share= c._line());
+    my(share= str(c));
     c._close();  \\ superfluous explicit close
     share
   }
@@ -561,8 +561,8 @@ my
 
 \\ Dee&#39;s side: one request, a holder&#39;s name, answered with that holder&#39;s share
 my
-( c= srv._line(timeout: 5)
-, name= c._line()._chomp()
+( c= srv._read(timeout: 5)
+, name= c._str.chomp()
 );
 c._print(fs.read(name ~ &quot;.share&quot;));
 c._close();  \\ close early, because we should
@@ -574,7 +574,7 @@ print(bob._await());
 <pre class="text"><code>2 2247221382196992558</code></pre>
 <p>The listener belongs to the code that opened it: a task cannot read another's handle
 (<code>handle.not_owner</code>), so Dee serves from the main program and Bob connects from his task.
-<code>srv._line(timeout: 5)</code> waits at most five seconds for a connection.</p>
+<code>srv._read(timeout: 5)</code> waits at most five seconds for a connection.</p>
 <h2 id="a-page-of-holders-raw-inside-escaped-when-rendered">A page of holders: raw inside, escaped when rendered</h2>
 <p>Dee puts the list of holders on a small web page for the family. Cas, fond of a flourish, is on
 file as <code>Cas &lt;the brave&gt;</code>. Pasted into HTML as it is, <code>&lt;the brave&gt;</code> would be read as a

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -274,7 +274,7 @@ the bare I/O on the standard handles (A105)</h2>
 <p>The core has the standard handles' methods only:
 <code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
-<code>._stdin._line()</code> (one item, AJD; the items to the end are
+<code>str(stdin)</code> (its next item, ASH 97; the items to the end are
 <code>[str](stdin)</code>, ASH 87), and <code>._stdout._flush()</code>;
 this module gives the bare spellings, each another way of writing its
 method; <code>sayf</code> and <code>printf</code> too, for
@@ -300,7 +300,7 @@ program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 bind one of the names itself:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:15.0%"><col style="width:85.0%"></colgroup>
+<colgroup><col style="width:15.9%"><col style="width:84.1%"></colgroup>
 
 <thead>
 <tr>
@@ -332,11 +332,6 @@ bind one of the names itself:
 <tr>
 <td><code>read()</code></td>
 <td><code>._stdin._read()</code></td>
-</tr>
-<tr>
-<td><code>line()</code></td>
-<td><code>._stdin._line()</code> (one item, its separator kept unless
-does_chomp is set (ANS, batch 65))</td>
 </tr>
 <tr>
 <td><code>stdout</code></td>

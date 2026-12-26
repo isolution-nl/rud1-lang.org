@@ -1179,13 +1179,13 @@ Status: built.
 .SS 24. Reading changes nothing
 A read gives what came: no line end taken off, no CR dropped, no
 signature removed, nothing substituted.
-\f[CR]stdin._line()\f[R] gives the text up to and including the next LF,
-\f[CR]undef\f[R] at the end of input, and an \f[CR]error\f[R] for a
+\f[CR]str(stdin)\f[R] gives the text up to and including the next LF,
+\f[CR]<eod>\f[R] at the end of input, and an \f[CR]error\f[R] for a
 piece that is not well\-formed UTF\-8.
 .IP
 .EX
 [rud1]
-my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]
+my(a= str(stdin), b= str(stdin), c= str(stdin)); [a, b, is_defined(c)]
 .EE
 .PP
 Run as \f[CR]printf \(aqquit\(rsr\(rsnlast\(aq | rud1 file.rud\f[R].
@@ -1203,7 +1203,7 @@ Reason (the author, generation 20): \(dqNever change any data, that is
 for the user to decide.\(dq It departs, knowingly, from the Unicode
 Standard\(aqs recommendation to treat CR, LF, CRLF and NEL alike on
 input.
-Status: the principle is decided; \f[CR]stdin._line()\f[R] on standard
+Status: the principle is decided; \f[CR]str(stdin)\f[R] on standard
 input is built; the reader in sends cut by time, the other verbs and
 files are not.
 .SS 25. A template is a checked literal

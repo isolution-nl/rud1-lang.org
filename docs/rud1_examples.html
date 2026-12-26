@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -543,11 +543,11 @@ say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
   in (half at 091.rud:3:5, say at 091.rud:3:1)</code></td></tr>
 </table></div>
 <p>Exit status: 1.</p>
-<p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>stdin._line()</code>
+<p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>str(stdin)</code>
 at the end of input are not defined (the second line: run with an empty standard input).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); [is_defined(r), is_defined(1), is_defined(max([]))]</code></td><td class="r"><code>[False,True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>is_defined(stdin._line())</code></td><td class="r"><code>False</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>is_defined(str(stdin))</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p><strong><code>defer</code> and <code>exit</code>.</strong> What a block defers runs when the block ends, the last deferred
 first. <code>exit(n, msg)</code> ends the program with status <code>n</code>; the message of a status other than 0
@@ -565,10 +565,10 @@ d1</code></td></tr>
 </table></div>
 <p>Exit status: 2.</p>
 <h2 id="reading-standard-input">Reading standard input</h2>
-<p><code>stdin._line()</code> gives the input up to and including the next line feed, unchanged, and is not
+<p><code>str(stdin)</code> gives the input up to and including the next line feed, unchanged, and is not
 defined at the end of input; <code>str.chomp</code> takes the line feed off. Run as <code>rud1 FILE &lt; input</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(stdin._line()));
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(str(stdin)));
 sayf(&quot;Hello, %s.&quot;, name);</code></td><td class="r"></td></tr>
 <tr><td class="i" title="standard input"><code>Ada</code></td></tr>
 <tr><td class="o" title="standard output"><code>Hello, Ada.</code></td></tr>
@@ -1217,7 +1217,7 @@ esøøm</code></td></tr>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
 my(numbers(s)= [int(w) | w &lt;- str.splitw(s)]);
-say(numbers(line()).sum());</code></td><td class="r"></td></tr>
+say(numbers(str(stdin)).sum());</code></td><td class="r"></td></tr>
 <tr><td class="i" title="standard input"><code> 2  -3 </code></td></tr>
 <tr><td class="o" title="standard output"><code>-1</code></td></tr>
 </table></div>

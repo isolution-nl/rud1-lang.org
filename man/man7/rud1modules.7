@@ -95,7 +95,7 @@ T}
 The core has the standard handles\(aq methods only:
 \f[CR]._stdout._say(\&...)\f[R], \f[CR]._stdout._print(\&...)\f[R],
 \f[CR]._stdout._write(s)\f[R], \f[CR]._stdin._read()\f[R],
-\f[CR]._stdin._line()\f[R] (one item, AJD; the items to the end are
+\f[CR]str(stdin)\f[R] (its next item, ASH 97; the items to the end are
 \f[CR][str](stdin)\f[R], ASH 87), and \f[CR]._stdout._flush()\f[R]; this
 module gives the bare spellings, each another way of writing its method;
 \f[CR]sayf\f[R] and \f[CR]printf\f[R] too, for
@@ -164,12 +164,6 @@ T{
 \f[CR]read()\f[R]
 T}@T{
 \f[CR]._stdin._read()\f[R]
-T}
-T{
-\f[CR]line()\f[R]
-T}@T{
-\f[CR]._stdin._line()\f[R] (one item, its separator kept unless
-does_chomp is set (ANS, batch 65))
 T}
 T{
 \f[CR]stdout\f[R]

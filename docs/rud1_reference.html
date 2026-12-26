@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -329,12 +329,12 @@ href="#html.tag"><code>html.tag</code></a></li>
 href="#.buffer.bytes"><code>.buffer.bytes</code></a>, <a
 href="#.buffer.mode"><code>.buffer.mode</code></a>, <a
 href="#.buffer.size"><code>.buffer.size</code></a>, <a
+href="#.chunks"><code>.chunks</code></a>, <a
 href="#.close"><code>.close</code></a>, <a
 href="#.default"><code>.default</code></a>, <a
 href="#.does_chomp"><code>.does_chomp</code></a>, <a
 href="#.dup2"><code>.dup2</code></a>, <a
 href="#.flush"><code>.flush</code></a>, <a
-href="#.line"><code>.line</code></a>, <a
 href="#.print"><code>.print</code></a>, <a
 href="#.read"><code>.read</code></a>, <a
 href="#.read.bytes.max"><code>.read.bytes.max</code></a>, <a
@@ -357,7 +357,6 @@ href="#fs.rename"><code>fs.rename</code></a>, <a
 href="#fs.stat"><code>fs.stat</code></a>, <a
 href="#fs.temp"><code>fs.temp</code></a>, <a
 href="#fs.write"><code>fs.write</code></a>, <a
-href="#line"><code>line</code></a>, <a
 href="#open"><code>open</code></a>, <a
 href="#print"><code>print</code></a>, <a
 href="#printf"><code>printf</code></a>, <a
@@ -787,6 +786,12 @@ it; with one a new handle on the same stream with it, h unchanged
 read ahead (65536) for stdin; without an argument reads it; with one a
 new handle on the same stream with it, h unchanged (stdout and
 stderr)</p>
+<p><a id=".chunks"></a></p>
+<h3 id="h_chunksn-io"><code>h._chunks(n)</code> (io)</h3>
+<p>the handle h with items of n characters each, the last one shorter,
+for input without lines: for(c &lt;- h._chunks(65536), …); a new handle
+on the same stream, h unchanged; an h._read.bytes.max(m) given bounds
+what the chunks give together</p>
 <p><a id=".close"></a></p>
 <h3 id="h_close-io"><code>h._close()</code> (io)</h3>
 <p>closes the handle h; L._close() each handle of the list L; ._close()
@@ -846,14 +851,6 @@ set, so its ._signal.hup() finds ._task.job new</p>
 <p><a id=".left"></a></p>
 <h3 id="_left-tasks"><code>._left</code> (tasks)</h3>
 <p>the seconds before the nearest deadline, oo with none</p>
-<p><a id=".line"></a></p>
-<h3 id="h_linesep-timeout-io"><code>h._line(sep, timeout)</code>
-(io)</h3>
-<p>one item of the handle h, up to and including the next match of its
-separator ("\n" by default) or of sep for this call, without it when
-h._does_chomp() is True; eod at the end; undef when nothing came within
-timeout seconds; line() standard input's; all the items to the end, a
-list: [str](h), [x | x &lt;- h] (ASH 87)</p>
 <p><a id=".miss"></a></p>
 <h3 id="t_miss-tasks"><code>t._miss()</code> (tasks)</h3>
 <p>the heartbeats the child-process t has missed</p>
@@ -879,10 +876,11 @@ h._read.bytes.max() bytes (past it an error, never a cut); ._read()
 standard input's; undef when nothing came within timeout seconds</p>
 <p><a id=".read.bytes.max"></a></p>
 <h3 id="h_readbytesmaxn-io"><code>h._read.bytes.max(n)</code> (io)</h3>
-<p>the most bytes h._read() and [str](h) take, 4 MiB (4194304) by
-default, past it an error naming the way out (read in parts, while(h, …)
-or h._line()); without an argument reads it; with one a new handle on
-the same stream with it, h unchanged</p>
+<p>the most bytes h._read(), [str](h) and str(h._sep(null)) take, 4 MiB
+(4194304) by default, past it an error naming the way out (read in
+parts, for(x &lt;- h, …) or for(c &lt;- h._chunks(n), …)); without an
+argument reads it; with one a new handle on the same stream with it, h
+unchanged</p>
 <p><a id=".report"></a></p>
 <h3 id="_reportv-tasks"><code>._report(v)</code> (tasks)</h3>
 <p>a report v in the queue of the task's starter; without v, ._report(),
@@ -904,8 +902,10 @@ output's (inside DEBUG the debug handle's)</p>
 name</p>
 <p><a id=".sep"></a></p>
 <h3 id="h_sepsep-io"><code>h._sep(sep)</code> (io)</h3>
-<p>the separator of the items of the handle h, "\n" by default, a str or
-a regex (one that matches empty too: re"(?m)^"; no item is empty);
+<p>the separator of the items of the handle h, "\n" by default: str(h)
+reads up to and including its next match; a str or a regex (one that
+matches empty too: re"(?m)^"; no item is empty), or null: no separator,
+one item, all the rest, so that str(h._sep(null)) is a whole file;
 without an argument reads it; with one a new handle on the same stream
 with it, h unchanged, also for the same sep: stdin._sep(re"(?m)^")</p>
 <p><a id=".shift"></a></p>
@@ -979,7 +979,9 @@ task that runs</p>
 <p><a id=".timeout"></a></p>
 <h3 id="_timeouts-e-tasks"><code>._timeout(s, e)</code> (tasks)</h3>
 <p>e under a deadline s seconds on, never later than an outer one; past
-it the error [timeout.expired]; oo no deadline of its own</p>
+it the error [timeout.expired]; oo no deadline of its own; of a handle,
+h._timeout(s), a new handle on the same stream whose reads are undef
+when nothing came within s seconds: str(stdin._timeout(5))</p>
 <p><a id=".try"></a></p>
 <h3 id="t_try-tasks"><code>t._try()</code> (tasks)</h3>
 <p>the tries of the child-process t so far, its retries counted</p>
@@ -1299,7 +1301,7 @@ to a site's style check outside the compiler,
 <p>The core has the standard handles' methods only:
 <code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
-<code>._stdin._line()</code> (one item, AJD; the items to the end are
+<code>str(stdin)</code> (its next item, ASH 97; the items to the end are
 <code>[str](stdin)</code>, ASH 87), and <code>._stdout._flush()</code>;
 this module gives the bare spellings, each another way of writing its
 method; <code>sayf</code> and <code>printf</code> too, for
@@ -1331,8 +1333,6 @@ bind one of the names itself:
 <li>printf(f, a) → ._stdout._printf(f, a)</li>
 <li>write(s) → ._stdout._write(s)</li>
 <li>read() → ._stdin._read()</li>
-<li>line() → ._stdin._line() -- one item, its separator kept unless
-does_chomp is set (ANS, batch 65)</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 <li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
 start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
@@ -2529,11 +2529,6 @@ list each element (gp's lift; AHP)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lift(Mod(-1, 7))</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
-<p><a id="line"></a></p>
-<h3 id="line-io"><code>line()</code> (io)</h3>
-<p>the next item of standard input, stdin._line(): one line with its
-"\n" (stdin's settings are the defaults: stdin._sep(p)._line() reads by
-another)</p>
 <p><a id="list"></a></p>
 <h3 id="list-types"><code>list(…)</code> (types)</h3>
 <p>the type of lists, list(); the cast list(x) is not built yet</p>
@@ -3255,9 +3250,10 @@ T.f(x) is f(T(x)))</p>
 <p>the handle of standard error: stderr._say(…)</p>
 <p><a id="stdin"></a></p>
 <h3 id="stdin-io"><code>stdin</code> (io)</h3>
-<p>the handle of standard input: stdin._read(), stdin._line(),
-[str](stdin), for(line &lt;- stdin, …); where a str is wanted its next
-item, str.splitw(stdin)</p>
+<p>the handle of standard input: str(stdin) its next item, a line with
+its "\n", also where a str is wanted, my(str s= stdin), "&lt;" ~ stdin;
+[str](stdin) all of them, for(line &lt;- stdin, …) one a round;
+stdin._read() the rest</p>
 <p><a id="stdout"></a></p>
 <h3 id="stdout-io"><code>stdout</code> (io)</h3>
 <p>the handle of standard output: stdout._say(…), stdout._flush()</p>
@@ -3855,6 +3851,13 @@ WF)</p>
 <p>x when a list, else [] (a hook's value that is no record changes
 nothing)</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.at_eod"></a></p>
+<h3 id="__core__at_eodr-core"><code>__CORE__.at_eod(r)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether r is the end of the input</p>
+<p>Calls: <a href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.bit"></a></p>
 <h3 id="__core__bitop-n-core"><code>__CORE__.bit(op, n)</code>
 (<strong>CORE</strong>)</h3>
@@ -4027,6 +4030,16 @@ fail</p>
 <p>Calls: <a
 href="#__CORE__.children_end"><code>__CORE__.children_end</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.cut_at"></a></p>
+<h3 id="__core__cut_atx-p-core"><code>__CORE__.cut_at(x, p)</code>
+(<strong>CORE</strong>)</h3>
+<p>the parts of the text x as __CORE__.h_split asks for them</p>
+<p>Calls: <a
+href="#__CORE__.str_splitw"><code>__CORE__.str_splitw</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#split"><code>split</code></a></p>
 <p><a id="__CORE__.debug"></a></p>
 <h3 id="__core__debugid-v-core"><code>__CORE__.debug(id, v)</code>
 (<strong>CORE</strong>)</h3>
@@ -4150,21 +4163,28 @@ pure</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_all"></a></p>
-<h3 id="__core__h_allh-core"><code>__CORE__.h_all(h)</code>
+<h3
+id="__core__h_allh-chomped-false-f-false-core"><code class="long">__CORE__.h_all(h, chomped= False, f= False)</code>
 (<strong>CORE</strong>)</h3>
 <p>the items of the handle h to its end as a list, [str](h) and [x | x
 &lt;- h] (ASH 19, 87; batch 113, where h._lines() went): the rest read
 as h._read() gives it (at most h._read.bytes.max() bytes), then cut into
-its items by its separator, each as h._line() gives it; [,] at the end
-of input, no item left (batch 113)</p>
+its items by its separator, each as str(h) gives it; [,] at the end of
+input, no item left (batch 113); chomped True each without its line end,
+which is no part of a number, [uint](h); f, where given, of each: a [T]
+slot's cast T(x) (batch 127)</p>
 <p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.lines_handle"><code>__CORE__.lines_handle</code></a>, <a
-href="#for"><code>for</code></a>, <a
-href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
+<a href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.h_chomping"></a></p>
 <h3
-id="__core__h_chompingid-k-name-on-core"><code class="long">__CORE__.h_chomping(id, k, name, on)</code>
+id="__core__h_chompingid-k-name-t-on-core"><code class="long">__CORE__.h_chomping(id, k, name, t, on)</code>
 (<strong>CORE</strong>)</h3>
 <p>h._does_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new
 handle on the stream id with the settings of the key k, its items
@@ -4174,25 +4194,118 @@ reads it</p>
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.h_line"></a></p>
+<p><a id="__CORE__.h_chunk"></a></p>
 <h3
-id="__core__h_lineid-k-sep-timeout-core"><code class="long">__CORE__.h_line(id, k, sep, timeout)</code>
+id="__core__h_chunkid-k-name-t-c-core"><code class="long">__CORE__.h_chunk(id, k, name, t, c)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._line(sep, timeout) (AJD, 2026-12-06): one item of the handle id,
-up to and including the next match of its separator (the one of the key
-k), or of sep for this call (h._line("\n") reads a #! line whatever the
-separator is); without it when the does_chomp of k is set (ANS addition
-4, batch 65); one read of the system asks for at most the _buffer.size()
-of k (356, batch 68)</p>
+<p>the next chunk of a handle whose read maximum was given,
+h._read.bytes.max(m)._chunks(n) (T10, batch 127), c [n, m]: the chunks
+together give at most m bytes, past that an error, as a read to the end
+gives it</p>
+<p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
+<a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_chunks"></a></p>
+<h3
+id="__core__h_chunksid-k-name-t-n-core"><code class="long">__CORE__.h_chunks(id, k, name, t, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>h._chunks(n) (T10, batch 127): a new handle on the stream id whose
+items are n characters each, the last what is left, for a file too large
+to hold: for(c &lt;- h._chunks(65536), …); a read maximum given to h
+limits what the chunks give in all (its default, 4 MiB, holds for a read
+of all the rest at once)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
-<a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
-href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
-href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
+href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a
+href="#uint"><code>uint</code></a></p>
+<p><a id="__CORE__.h_connection"></a></p>
+<h3
+id="__core__h_connectionid-name-timeout-core"><code class="long">__CORE__.h_connection(id, name, timeout)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next connection of the listening socket id, waited for at most
+timeout seconds (AOH, queue 369, batch 73)</p>
+<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
+<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_cut"></a></p>
+<h3 id="__core__h_cutx-p-core"><code>__CORE__.h_cut(x, p)</code>
+(<strong>CORE</strong>)</h3>
+<p>x.str.split(p) of a value x that is no handle</p>
+<p>Calls: <a href="#__CORE__.cut_at"><code>__CORE__.cut_at</code></a>,
+<a href="#str"><code>str</code></a></p>
+<p><a id="__CORE__.h_ended"></a></p>
+<h3
+id="__core__h_endedid-how-core"><code>__CORE__.h_ended(id, how)</code>
+(<strong>CORE</strong>)</h3>
+<p>the state of a part past the last one, how the reading of its item
+ended (__CORE__.h_part)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_fill"></a></p>
+<h3
+id="__core__h_fillid-v-name-t-p-x0-n0-core"><code class="long">__CORE__.h_fill(id, v, name, t, p, x0, n0)</code>
+(<strong>CORE</strong>)</h3>
+<p>what __CORE__.h_part keeps, with new parts: x0 the text after the
+last whole part, n0 the bytes read so far; read on until there is a
+part, as much again as was there each time, at most the read maximum in
+all</p>
+<p>Calls: <a href="#__CORE__.cut_at"><code>__CORE__.cut_at</code></a>,
+<a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
+href="#__CORE__.str_splitw"><code>__CORE__.str_splitw</code></a>, <a
 href="#and"><code>and</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a>, <a
+href="#while"><code>while</code></a></p>
+<p><a id="__CORE__.h_first"></a></p>
+<h3
+id="__core__h_firsth-p-k-count-core"><code class="long">__CORE__.h_first(h, p, k, count)</code>
+(<strong>CORE</strong>)</h3>
+<p>the parts of h.str.split(p) up to the position k, or k of them where
+count is True, all where there are fewer (ASL 2, batch 127), the rest of
+the item left unread and counted as taken; all of them where k is no
+position counted from the start</p>
+<p>Calls: <a href="#__CORE__.at_eod"><code>__CORE__.at_eod</code></a>,
+<a href="#__CORE__.h_split"><code>__CORE__.h_split</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a
+href="#while"><code>while</code></a></p>
+<p><a id="__CORE__.h_item"></a></p>
+<h3
+id="__core__h_itemid-k-name-t-core"><code class="long">__CORE__.h_item(id, k, name, t)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next item of the handle id, what str(h) gives (AJD, 2026-12-06;
+ASH 97, batch 127): up to and including the next match of its separator
+(the one of the key k); without it when the does_chomp of k is set (ANS
+addition 4, batch 65); waited for at most t seconds (oo: for ever),
+undefined when nothing came in time; one read of the system asks for at
+most the _buffer.size() of k (356, batch 68)</p>
+<p>Calls: <a
+href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
+<a href="#__CORE__.h_chunk"><code>__CORE__.h_chunk</code></a>, <a
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
 href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_number"></a></p>
+<h3 id="__core__h_numberh-core"><code>__CORE__.h_number(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>the text of the next item of the handle h for a number, uint(h)
+(queue 352, batch 66): without its line end, which is no part of a
+number</p>
+<p>Calls: <a href="#__CORE__.h_text"><code>__CORE__.h_text</code></a>,
+<a href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
 id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
@@ -4206,6 +4319,32 @@ href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
 href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_part"></a></p>
+<h3
+id="__core__h_partid-v-name-t-p-core"><code class="long">__CORE__.h_part(id, v, name, t, p)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next part of __CORE__.h_parts, kept by its key v: [the parts cut,
+the text after them, the bytes read so far, how the reading ended: ""
+not yet, "eod" with the input, "undef" when nothing came in time, else
+the text of its error]</p>
+<p>Calls: <a href="#__CORE__.h_ended"><code>__CORE__.h_ended</code></a>,
+<a href="#__CORE__.h_fill"><code>__CORE__.h_fill</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_parts"></a></p>
+<h3
+id="__core__h_partsid-k-name-t-p-core"><code class="long">__CORE__.h_parts(id, k, name, t, p)</code>
+(<strong>CORE</strong>)</h3>
+<p>the parts of the item of a handle without a separator,
+h._sep(null).str.split(p) (ASL 2, batch 127), a part a round, as a
+handle of them: only what the parts asked for need is read. p: a str,
+False where splitw cuts, True for the characters. The item is all the
+rest and counts as taken from here on (ASL 2 f.); one that is not there
+gives its state</p>
+<p>Calls: <a href="#__CORE__.h_ended"><code>__CORE__.h_ended</code></a>,
+<a href="#__CORE__.h_fill"><code>__CORE__.h_fill</code></a>, <a
+href="#__CORE__.h_part"><code>__CORE__.h_part</code></a>, <a
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_put"></a></p>
 <h3 id="__core__h_putid-k-x-core"><code>__CORE__.h_put(id, k, x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4233,13 +4372,14 @@ href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>
-<p><a id="__CORE__.h_separator"></a></p>
+<p><a id="__CORE__.h_sep"></a></p>
 <h3
-id="__core__h_separatorid-k-name-sep-core"><code class="long">__CORE__.h_separator(id, k, name, sep)</code>
+id="__core__h_sepid-k-name-t-sep-core"><code class="long">__CORE__.h_sep(id, k, name, t, sep)</code>
 (<strong>CORE</strong>)</h3>
 <p>h._sep(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on the
 stream id with the settings of the key k and the separator sep, k as it
-was, also for the same sep; h._sep() reads it</p>
+was, also for the same sep; null, no separator, one item that is all the
+rest (AUH b., batch 127); h._sep() reads it, of h._chunks(n) the n</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
@@ -4247,7 +4387,7 @@ href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_setting"></a></p>
 <h3
-id="__core__h_settingid-k-name-n-x-core"><code class="long">__CORE__.h_setting(id, k, name, n, x)</code>
+id="__core__h_settingid-k-name-t-n-x-core"><code class="long">__CORE__.h_setting(id, k, name, t, n, x)</code>
 (<strong>CORE</strong>)</h3>
 <p>a setting of the handle key k (AOB, batch 66): n 2 its buffer mode
 (none 0, line 1, block 2), 3 its buffer size in bytes (a block written,
@@ -4261,9 +4401,44 @@ href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_split"></a></p>
+<h3 id="__core__h_splith-p-core"><code>__CORE__.h_split(h, p)</code>
+(<strong>CORE</strong>)</h3>
+<p>h.str.split(p) where a loop walks it or a part of it is taken (ASL 2,
+batch 127), p False for splitw, True for the characters: of a handle
+whose item is all the rest its parts one by one (__CORE__.h_parts); of
+any other the parts of its item</p>
+<p>Calls: <a href="#__CORE__.cut_at"><code>__CORE__.cut_at</code></a>,
+<a href="#__CORE__.h_cut"><code>__CORE__.h_cut</code></a>, <a
+href="#__CORE__.h_text"><code>__CORE__.h_text</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.h_text"></a></p>
+<h3 id="__core__h_texth-core"><code>__CORE__.h_text(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>the caster of a handle into a str, str(h), a str slot, h._str in a
+chain (ASH 1, 97; batch 127): its next item; of open(…, raw: True),
+whose items are bytes, their text</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#str"><code>str</code></a></p>
+<p><a id="__CORE__.h_timeout"></a></p>
+<h3
+id="__core__h_timeoutid-k-name-t-s-core"><code class="long">__CORE__.h_timeout(id, k, name, t, s)</code>
+(<strong>CORE</strong>)</h3>
+<p>h._timeout(s) (ARD, batch 127): a new handle on the stream id whose
+reads wait at most s seconds, undefined when nothing came in time, oo
+for ever; h._timeout() reads it</p>
+<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
+<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.handle"></a></p>
 <h3
-id="__core__handleid-name--k-id-core"><code class="long">__CORE__.handle(id, name= "", k= id)</code>
+id="__core__handleid-name--k-id-t-oo-core"><code class="long">__CORE__.handle(id, name= "", k= id, t= oo)</code>
 (<strong>CORE</strong>)</h3>
 <p>a handle (A59.4): a record of functions over the host's number id: 0
 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as,
@@ -4274,12 +4449,15 @@ another on the same stream (ANV.5): one fd, one buffer, one position for
 all of them; a setting given gives a new handle (AOB, batch 66)</p>
 <p>Calls: <a
 href="#__CORE__.h_chomping"><code>__CORE__.h_chomping</code></a>, <a
-href="#__CORE__.h_line"><code>__CORE__.h_line</code></a>, <a
+href="#__CORE__.h_chunks"><code>__CORE__.h_chunks</code></a>, <a
+href="#__CORE__.h_item"><code>__CORE__.h_item</code></a>, <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
+href="#__CORE__.h_parts"><code>__CORE__.h_parts</code></a>, <a
 href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
-href="#__CORE__.h_separator"><code>__CORE__.h_separator</code></a>, <a
-href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a></p>
+href="#__CORE__.h_sep"><code>__CORE__.h_sep</code></a>, <a
+href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a>, <a
+href="#__CORE__.h_timeout"><code>__CORE__.h_timeout</code></a></p>
 <p><a id="__CORE__.has_at"></a></p>
 <h3 id="__core__has_atl-i-core"><code>__CORE__.has_at(L, i)</code>
 (<strong>CORE</strong>)</h3>
@@ -4452,20 +4630,20 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.lines_next"></a></p>
 <h3 id="__core__lines_nexth-core"><code>__CORE__.lines_next(h)</code>
 (<strong>CORE</strong>)</h3>
-<p>the next line of the handle h for a round of a loop over it, for(x
-&lt;- h, …) or while(h, …): h._line() (AHU, AJD)</p>
+<p>the next item of the handle h for a round of a loop over it, for(x
+&lt;- h, …) or while(h, …) (AHU, AJD)</p>
 <p><a id="__CORE__.listen_handle"></a></p>
 <h3
 id="__core__listen_handleid-name-core"><code class="long">__CORE__.listen_handle(id, name)</code>
 (<strong>CORE</strong>)</h3>
 <p>a listening socket, open(listen: [port: n]) (AOH, queue 369, batch
-73): a handle whose reads are connections, each a handle given once
-(h._line() waits for the next, h._line(timeout: s) at most s seconds,
-undefined when none came); in a dry run none comes</p>
-<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
-<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
+73): a handle whose items are connections, each a handle given once,
+for(c &lt;- srv, …); srv._read() waits for the next one,
+srv._read(timeout: s) at most s seconds, undefined when none came (batch
+127); in a dry run none comes</p>
+<p>Calls: <a
+href="#__CORE__.h_connection"><code>__CORE__.h_connection</code></a>, <a
+href="#error"><code>error</code></a></p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr-core"><code>__CORE__.main(r)</code>
 (<strong>CORE</strong>)</h3>
@@ -4568,8 +4746,8 @@ href="#if"><code>if</code></a></p>
 <h3 id="__core__next_itemsh-core"><code>__CORE__.next_items(h)</code>
 (<strong>CORE</strong>)</h3>
 <p>the next items of the handle h, a list of one at least, for a walk
-that takes them all (batch 125): waited for as h._line() waits, eod at
-the end</p>
+that takes them all (batch 125): waited for as str(h) waits, eod at the
+end</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.no_number"></a></p>
@@ -4586,17 +4764,6 @@ href="#if"><code>if</code></a></p>
 <p>"" for a number or a value not defined, else what x is</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.num_in"></a></p>
-<h3 id="__core__num_inx-core"><code>__CORE__.num_in(x)</code>
-(<strong>CORE</strong>)</h3>
-<p>x where a number reader wants its text (queue 352, batch 66): a
-handle gives its next item without its line end, a line end being no
-part of a number; any other value as it is</p>
-<p>Calls: <a
-href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.number"></a></p>
 <h3 id="__core__numbername-x-core"><code>__CORE__.number(name, x)</code>
 (<strong>CORE</strong>)</h3>
@@ -5301,7 +5468,7 @@ id="__core__str_argsname-l-core"><code>__CORE__.str_args(name, L)</code>
 (<strong>CORE</strong>)</h3>
 <p>the error of a call of str.NAME whose arguments are not all str, else
 True; a state among them named as what came (queue 294, 2026-12-10:
-stdin._line()._chomp() at the end of input is "str.chomp(…): a str was
+stdin._str.chomp() at the end of input is "str.chomp(…): a str was
 asked, the end of input came (<code>eod</code> from 1:1)"), an error
 spread as it is</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
@@ -5340,15 +5507,6 @@ id="__core__str_eq_caselessa-b-core"><code>__CORE__.str_eq_caseless(a, b)</code>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.str_in"></a></p>
-<h3 id="__core__str_inx-core"><code>__CORE__.str_in(x)</code>
-(<strong>CORE</strong>)</h3>
-<p>x where a str is wanted (ANS addition 1, batch 65): a handle gives
-its next item, x._line(); any other value as it is</p>
-<p>Calls: <a
-href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_index"></a></p>
 <h3 id="__core__str_indexs-t-core"><code>__CORE__.str_index(s, t)</code>
 (<strong>CORE</strong>)</h3>

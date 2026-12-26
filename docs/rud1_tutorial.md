@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -489,7 +489,7 @@ my
 ( ask(name)=
   { my(c= open(tcp: [host: "127.0.0.1", port: 8765]));
     c._say(name);
-    my(share= c._line());
+    my(share= str(c));
     c._close();  \\ superfluous explicit close
     share
   }
@@ -498,8 +498,8 @@ my
 
 \\ Dee's side: one request, a holder's name, answered with that holder's share
 my
-( c= srv._line(timeout: 5)
-, name= c._line()._chomp()
+( c= srv._read(timeout: 5)
+, name= c._str.chomp()
 );
 c._print(fs.read(name ~ ".share"));
 c._close();  \\ close early, because we should
@@ -516,7 +516,7 @@ With `-w=1`:
 
 The listener belongs to the code that opened it: a task cannot read another's handle
 (`handle.not_owner`), so Dee serves from the main program and Bob connects from his task.
-`srv._line(timeout: 5)` waits at most five seconds for a connection.
+`srv._read(timeout: 5)` waits at most five seconds for a connection.
 
 ## A page of holders: raw inside, escaped when rendered
 

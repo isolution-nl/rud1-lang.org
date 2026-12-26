@@ -1268,7 +1268,7 @@ and \f[CR]sort\f[R], \f[CR]min\f[R], \f[CR]max\f[R], \f[CR]cmp\f[R] and
 The read is written: \f[CR]my(s= \(dq8\(dq); num(s) < 9\f[R] is
 \f[CR]True\f[R].
 A line read from input ends in its line end, which is no part of a
-number: \f[CR]num(stdin._line()._chomp())\f[R].
+number: \f[CR]num(stdin._str.chomp())\f[R].
 .IP "70." 4
 \f[B]A function reads no \f[CB]mut\f[B] around it.\f[R] It would hold
 the value the name has where the function is written, never a later one,

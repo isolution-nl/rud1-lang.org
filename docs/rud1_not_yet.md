@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -138,7 +138,7 @@ digits(91)  \\> [1,0,1,1,0,1,1]
 
 ## Input and output (spec §5a, §5c)
 
-Built: `stdin._line()` on standard input, `say` and `print` on standard output, `exit(n)` and
+Built: `str(stdin)` on standard input, `say` and `print` on standard output, `exit(n)` and
 `exit(n, msg)` (the message goes to standard error); `unpack(t)` on standard input (spec §5d);
 `._mark(v)`, a line (node, process id, value) on the file descriptor that `rud1 -p.mark.fd=N`
 names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B"]`.
@@ -147,21 +147,15 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 |---|---|---|---|
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` |
 | `my(f= open("data.txt")); read(f)` | — | `131.rud:1:26 error 'read(f)': the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
-| `stdin._line("\n", 1, 2)` | open | `1:1 error call of 'stdin._line': too many arguments` (`h._line(p, timeout)` takes a separator and a timeout, AJD; the other read verbs and the layers: their names are open; a read's `timeout:` is built, A72.6) | — |
+| `str(stdin._sep("\n", 1))` | open | `1:5 error call of 'stdin._sep': too many arguments` (`str(h._sep(p).timeout(s))` reads by a separator and with a time limit; the other ways to read and the layers: their names are open) | — |
+| `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h._chunks(65536), …)` for a file larger than the read maximum |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
-\(a\) Every line of standard input, here the three lines `3`, `4`, `5`:
+\(a\) Every line of standard input as a number, here the three lines `3`, `4`, `5`:
 
 ```text
 [rud1]
-my.mut(int total= 0);
-my.mut(line= stdin._line());
-while
-( is_defined(line)
-, total+= sint(str.split(line, "\n")[0]);
-  line= stdin._line()
-);
-total  \\> 12
+sum([uint](stdin))  \\> 12
 ```
 
 ## Templates (spec §5d)
@@ -343,10 +337,10 @@ each with what it prints now:
   `[rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x <- L, s+= x); s \\ 2001000`\
   On the machine of this run, beyond the startup of 0.14 s, the first took 0.04 s and the
   second 0.02 s; with `N= 4000` the first took 0.09 s (22 s before the memo).
-- `stdin._line()` in a loop is quadratic in the number of lines. On 4000 lines
+- `str(stdin)` in a loop is linear too. On 4000 lines
   `abcdefghij` (`yes abcdefghij | head -4000`):\
-  `[rud1] my.mut(n= 0, l= stdin._line()); while(is_defined(l), n+= 1; l= stdin._line()); n \\ 4000`\
-  That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.
+  `[rud1] my.mut(n= 0, l= str(stdin)); while(is_defined(l), n+= 1; l= str(stdin)); n \\ 4000`\
+  That took 0.6 s beyond the startup with the Lean runtime; 16000 lines took 2.6 s (batch 127).
 - Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
   `b"…"` literal of 240000 bytes. From the Handover: the Lean prototype writes its output after
   the run and fetches standard input whole at the first read, so it is not interactive.
@@ -365,4 +359,4 @@ each with what it prints now:
   it whole: no word forces one where it is made (decisions 625 and 711). The REPL's prompt is not read while tasks run (CZ). The outside's part of a
   start's defaults (A123, decision 713) is not built: no configuration locks, blocks or limits a line of `._default`;
   the settings `task.NAME` tune from outside.\
-  `[rud1] my(h= open("data.txt")); my(t= task((c) -> h._line())._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`
+  `[rud1] my(h= open("data.txt")); my(t= task((c) -> str(h))._run()); \\ 1:47 violation 'handle.not_owner' (nothing after it ran, nothing written)`

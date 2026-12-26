@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -569,12 +569,12 @@ byte elsewhere, so it is refused. Status: built.
 ## 24. Reading changes nothing
 
 A read gives what came: no line end taken off, no CR dropped, no signature removed, nothing
-substituted. `stdin._line()` gives the text up to and including the next LF, `undef` at the
+substituted. `str(stdin)` gives the text up to and including the next LF, `<eod>` at the
 end of input, and an `error` for a piece that is not well-formed UTF-8.
 
 ```text
 [rud1]
-my(a= stdin._line(), b= stdin._line(), c= stdin._line()); [a, b, is_defined(c)]
+my(a= str(stdin), b= str(stdin), c= str(stdin)); [a, b, is_defined(c)]
 ```
 
 Run as `printf 'quit\r\nlast' | rud1 file.rud`. Output:
@@ -588,7 +588,7 @@ With the bytes `quit` CR LF in a file `f.txt`,
 
 Reason (the author, generation 20): "Never change any data, that is for the user to
 decide." It departs, knowingly, from the Unicode Standard's recommendation to treat CR, LF,
-CRLF and NEL alike on input. Status: the principle is decided; `stdin._line()` on standard
+CRLF and NEL alike on input. Status: the principle is decided; `str(stdin)` on standard
 input is built; the reader in sends cut by time, the other verbs and files are not.
 
 ## 25. A template is a checked literal

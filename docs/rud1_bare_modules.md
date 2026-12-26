@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -24,7 +24,7 @@ Skipped, `exit(1)` gives "undeclared 'exit'"; `._exit(1)` names it for sure.
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `._stdin._line()` (one item, AJD; the items to the end are `[str](stdin)`, ASH 87), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `str(stdin)` (its next item, ASH 97; the items to the end are `[str](stdin)`, ASH 87), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
 
 A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
 
@@ -40,7 +40,6 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `printf(f, a)` | `._stdout._printf(f, a)` |
 | `write(s)` | `._stdout._write(s)` |
 | `read()` | `._stdin._read()` |
-| `line()` | `._stdin._line()` (one item, its separator kept unless does_chomp is set (ANS, batch 65)) |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
 | `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, ._pipe.writer() one the child writes, ._pipe.reader() the default written out (APP, queue 431)) |
 

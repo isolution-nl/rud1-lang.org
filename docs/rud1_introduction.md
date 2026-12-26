@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -521,7 +521,7 @@ function of the `str` family, is decided.
 Every result has a state. A value is a result in the state `def`. The states met first:
 
 - `undef`: there is no value. An `if` without "else" whose condition was false, a loop
-  without a round, `max([])`, `stdin._line()` at the end of the input.
+  without a round, `max([])`, `str(stdin)` at the end of the input.
 - `underflow`: a `uint` that would go below 0, or a read that runs short at the end of
   the input.
 - `error`: something went wrong. `1/0`, a position outside a list, a text
@@ -598,19 +598,23 @@ an overview of which object can carry which state and how each spreads.
 
 ## Reading
 
-`stdin._line()` gives the next line of standard input as a `str`, its line feed included, and
-`undef` when the input has ended. A program takes the line feed off and converts the text
-itself. With the input `12 30`, a line feed, `7 -8 1` and a line feed:
+Standard input is a source of items, lines unless you say otherwise, and a cast reads them: one way
+to ask for a type, whether the value comes from a variable or from outside.
+
+| | |
+|---|---|
+| `str(stdin)` | the next line, its line feed included; `<eod>` when the input has ended |
+| `uint(stdin)`, `rat(stdin)` | the number on the next line |
+| `[str](stdin)`, `[uint](stdin)` | all the lines that are left, a list |
+| `for(line <- stdin, …)` | the lines one a round |
+| `str(stdin._sep(null))` | all the rest as one text |
+
+With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 
 ```text
 [rud1]
-my(numbers(s)= [sint(w) | w <- str.split(str.split(s, "\n")[0], " "), "" != w]);
-my.mut(line= stdin._line());
-while
-( is_defined(line)
-, say(numbers(line), " sum ", sum(numbers(line)));
-  line= stdin._line()
-);
+my(numbers(s)= [sint(w) | w <- str.splitw(s)]);
+for(line <- stdin, say(numbers(line), " sum ", sum(numbers(line))));
 0;
 ```
 

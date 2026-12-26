@@ -752,8 +752,8 @@ The states met first:
 .IP \(bu 2
 \f[CR]undef\f[R]: there is no value.
 An \f[CR]if\f[R] without \(dqelse\(dq whose condition was false, a loop
-without a round, \f[CR]max([])\f[R], \f[CR]stdin._line()\f[R] at the end
-of the input.
+without a round, \f[CR]max([])\f[R], \f[CR]str(stdin)\f[R] at the end of
+the input.
 .IP \(bu 2
 \f[CR]underflow\f[R]: a \f[CR]uint\f[R] that would go below 0, or a read
 that runs short at the end of the input.
@@ -842,22 +842,48 @@ The spec\(aqs section 8 has every state (also \f[CR]missing\f[R],
 \f[CR]inf\f[R], \f[CR]overflow\f[R] and \f[CR]pending\f[R]), and an
 overview of which object can carry which state and how each spreads.
 .SH Reading
-\f[CR]stdin._line()\f[R] gives the next line of standard input as a
-\f[CR]str\f[R], its line feed included, and \f[CR]undef\f[R] when the
-input has ended.
-A program takes the line feed off and converts the text itself.
+Standard input is a source of items, lines unless you say otherwise, and
+a cast reads them: one way to ask for a type, whether the value comes
+from a variable or from outside.
+.PP
+.TS
+tab(@);
+l l.
+T{
+\f[CR]str(stdin)\f[R]
+T}@T{
+the next line, its line feed included; \f[CR]<eod>\f[R] when the input
+has ended
+T}
+T{
+\f[CR]uint(stdin)\f[R], \f[CR]rat(stdin)\f[R]
+T}@T{
+the number on the next line
+T}
+T{
+\f[CR][str](stdin)\f[R], \f[CR][uint](stdin)\f[R]
+T}@T{
+all the lines that are left, a list
+T}
+T{
+\f[CR]for(line <\- stdin, \&...)\f[R]
+T}@T{
+the lines one a round
+T}
+T{
+\f[CR]str(stdin._sep(null))\f[R]
+T}@T{
+all the rest as one text
+T}
+.TE
+.PP
 With the input \f[CR]12 30\f[R], a line feed, \f[CR]7 \-8 1\f[R] and a
 line feed:
 .IP
 .EX
 [rud1]
-my(numbers(s)= [sint(w) | w <\- str.split(str.split(s, \(dq\(rsn\(dq)[0], \(dq \(dq), \(dq\(dq != w]);
-my.mut(line= stdin._line());
-while
-( is_defined(line)
-, say(numbers(line), \(dq sum \(dq, sum(numbers(line)));
-  line= stdin._line()
-);
+my(numbers(s)= [sint(w) | w <\- str.splitw(s)]);
+for(line <\- stdin, say(numbers(line), \(dq sum \(dq, sum(numbers(line))));
 0;
 .EE
 .PP

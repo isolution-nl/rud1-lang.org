@@ -1,6 +1,6 @@
 # Learn rud1, step 3: hello
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 The shortest program is a one-liner. `-e` runs the code given on the command line:
 

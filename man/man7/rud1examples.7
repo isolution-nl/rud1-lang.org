@@ -557,13 +557,13 @@ we exited <error(\(dqodd: 7 [E00eb94]\(dq)> at 091.rud:1:23
 Exit status: 1.
 .PP
 \f[B]\f[CB]is_defined\f[B].\f[R] A name declared without a value,
-\f[CR]max\f[R] of an empty list and \f[CR]stdin._line()\f[R] at the end
-of input are not defined (the second line: run with an empty standard
+\f[CR]max\f[R] of an empty list and \f[CR]str(stdin)\f[R] at the end of
+input are not defined (the second line: run with an empty standard
 input).
 .IP
 .EX
 [rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \(rs\(rs> [False,True,False]
-[rud1] is_defined(stdin._line())  \(rs\(rs> False
+[rud1] is_defined(str(stdin))  \(rs\(rs> False
 .EE
 .PP
 \f[B]\f[CB]defer\f[B] and \f[CB]exit\f[B].\f[R] What a block defers runs
@@ -592,14 +592,14 @@ d1
 .PP
 Exit status: 2.
 .SH Reading standard input
-\f[CR]stdin._line()\f[R] gives the input up to and including the next
-line feed, unchanged, and is not defined at the end of input;
+\f[CR]str(stdin)\f[R] gives the input up to and including the next line
+feed, unchanged, and is not defined at the end of input;
 \f[CR]str.chomp\f[R] takes the line feed off.
 Run as \f[CR]rud1 FILE < input\f[R].
 .IP
 .EX
 [rud1]
-my(name= str.chomp(stdin._line()));
+my(name= str.chomp(str(stdin)));
 sayf(\(dqHello, %s.\(dq, name);
 .EE
 .PP
@@ -1572,7 +1572,7 @@ Its standard input is \f[CR]rosetta/in/A+B.in\f[R].
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int(w) | w <\- str.splitw(s)]);
-say(numbers(line()).sum());
+say(numbers(str(stdin)).sum());
 .EE
 .PP
 Input:

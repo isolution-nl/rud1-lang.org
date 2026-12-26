@@ -646,7 +646,7 @@ my(BASE= 2, digits(n)= if(n < BASE, [n], ._self(n // BASE) \(ti [n % BASE]));
 digits(91)  \(rs\(rs> [1,0,1,1,0,1,1]
 .EE
 .SH Input and output (spec \(sc5a, \(sc5c)
-Built: \f[CR]stdin._line()\f[R] on standard input, \f[CR]say\f[R] and
+Built: \f[CR]str(stdin)\f[R] on standard input, \f[CR]say\f[R] and
 \f[CR]print\f[R] on standard output, \f[CR]exit(n)\f[R] and
 \f[CR]exit(n, msg)\f[R] (the message goes to standard error);
 \f[CR]unpack(t)\f[R] on standard input (spec \(sc5d);
@@ -691,16 +691,30 @@ T}@T{
 \f[CR]rud1 file.rud < data.txt > out.txt\f[R], and (a) below
 T}
 T{
-\f[CR]stdin._line(\(dq\(rsn\(dq, 1, 2)\f[R]
+\f[CR]str(stdin._sep(\(dq\(rsn\(dq, 1))\f[R]
 T}@T{
 open
 T}@T{
-\f[CR]1:1 error call of \(aqstdin._line\(aq: too many arguments\f[R]
-(\f[CR]h._line(p, timeout)\f[R] takes a separator and a timeout, AJD;
-the other read verbs and the layers: their names are open; a read\(aqs
-\f[CR]timeout:\f[R] is built, A72.6)
+\f[CR]1:5 error call of \(aqstdin._sep\(aq: too many arguments\f[R]
+(\f[CR]str(h._sep(p).timeout(s))\f[R] reads by a separator and with a
+time limit; the other ways to read and the layers: their names are open)
 T}@T{
 \(em
+T}
+T{
+\f[CR]x._f.T.g()\f[R], a cast in the middle of a chain
+T}@T{
+partly
+T}@T{
+(the answer is right; only what \f[CR]g\f[R] needs of the \f[CR]T\f[R]
+is made for \f[CR].str\f[R] followed by \f[CR].split(p)\f[R] with a
+\f[CR]str\f[R] \f[CR]p\f[R], \f[CR].split()\f[R] or
+\f[CR].splitw()\f[R], of a handle with \f[CR]sep\f[R] null, walked by a
+loop or taken by \f[CR][k]\f[R], \f[CR][<n]\f[R], \f[CR][a .. b]\f[R];
+elsewhere the whole \f[CR]T\f[R] is made)
+T}@T{
+\f[CR]for(c <\- h._chunks(65536), \&...)\f[R] for a file larger than the
+read maximum
 T}
 T{
 \f[CR]now()\f[R], \f[CR]today()\f[R], \f[CR]time()\f[R],
@@ -716,19 +730,12 @@ T}@T{
 T}
 .TE
 .PP
-(a) Every line of standard input, here the three lines \f[CR]3\f[R],
-\f[CR]4\f[R], \f[CR]5\f[R]:
+(a) Every line of standard input as a number, here the three lines
+\f[CR]3\f[R], \f[CR]4\f[R], \f[CR]5\f[R]:
 .IP
 .EX
 [rud1]
-my.mut(int total= 0);
-my.mut(line= stdin._line());
-while
-( is_defined(line)
-, total+= sint(str.split(line, \(dq\(rsn\(dq)[0]);
-  line= stdin._line()
-);
-total  \(rs\(rs> 12
+sum([uint](stdin))  \(rs\(rs> 12
 .EE
 .SH Templates (spec \(sc5d)
 Built: \f[CR]unpack(t, b)\f[R] and \f[CR]unpack(t, b, given: g)\f[R] on
@@ -1275,13 +1282,14 @@ On the machine of this run, beyond the startup of 0.14 s, the first took
 0.04 s and the second 0.02 s; with \f[CR]N= 4000\f[R] the first took
 0.09 s (22 s before the memo).
 .IP \(bu 2
-\f[CR]stdin._line()\f[R] in a loop is quadratic in the number of lines.
+\f[CR]str(stdin)\f[R] in a loop is linear too.
 On 4000 lines \f[CR]abcdefghij\f[R]
 (\f[CR]yes abcdefghij | head \-4000\f[R]):
 .br
-\f[CR][rud1] my.mut(n= 0, l= stdin._line()); while(is_defined(l), n+= 1; l= stdin._line()); n \(rs\(rs 4000\f[R]
+\f[CR][rud1] my.mut(n= 0, l= str(stdin)); while(is_defined(l), n+= 1; l= str(stdin)); n \(rs\(rs 4000\f[R]
 .br
-That took 0.17 s; 8000 lines 0.60 s, 16000 lines 2.16 s.
+That took 0.6 s beyond the startup with the Lean runtime; 16000 lines
+took 2.6 s (batch 127).
 .IP \(bu 2
 Not run again here, from the audit: no end within 20 s for 200000 lines;
 35 s for a \f[CR]b\(dq\&...\(dq\f[R] literal of 240000 bytes.
@@ -1322,4 +1330,4 @@ not built: no configuration locks, blocks or limits a line of
 \f[CR]._default\f[R]; the settings \f[CR]task.NAME\f[R] tune from
 outside.
 .br
-\f[CR][rud1] my(h= open(\(dqdata.txt\(dq)); my(t= task((c) \-> h._line())._run()); \(rs\(rs 1:47 violation \(aqhandle.not_owner\(aq (nothing after it ran, nothing written)\f[R]
+\f[CR][rud1] my(h= open(\(dqdata.txt\(dq)); my(t= task((c) \-> str(h))._run()); \(rs\(rs 1:47 violation \(aqhandle.not_owner\(aq (nothing after it ran, nothing written)\f[R]

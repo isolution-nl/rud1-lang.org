@@ -91,8 +91,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `write("no line end")` is `11`
 - `read()` (the core's `._stdin._read()`): the rest of standard input as a str
   (it reads standard input: see the idioms)
-- `line()` (the core's `._stdin._line()`): the next line of standard input, with its LF; <eod> at the end
-  (it reads standard input: see the idioms)
 - `stdout` (the core's `._stdout`): the standard handles stdout, stdin and stderr, as values
   e.g. `my(r= stderr._say("to standard error")); r` is `"to standard error"`
 - `pipe()` (the core's `._pipe()`): a fresh anonymous pipe at a child-process's start, the starter's end in its handle (c.out)
@@ -316,6 +314,17 @@ Read standard input line by line (each line keeps its line end; `str.chomp(l)` d
 $ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.to_uppercase(line))); 0;'
 ONE
 TWO
+```
+
+A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
+numbers on all the lines left. `h._sep(p)` is the handle `h` with items that end in `p`, a str or a regex;
+`h._sep(null)` has one item, all the rest; `h._chunks(n)` items of `n` characters:
+
+```sh
+$ printf 'Ann\n3\n4\n5' | rud1 -e 'my(str name= stdin, uint first= uint(stdin)); say([name, first, [uint](stdin)])'
+["Ann\u{0a}",3, [4,5]]
+$ printf 'a;b;c' | rud1 -e 'my(h= stdin._sep(";").does_chomp(True)); say([str(h), str(h._sep(null))])'
+["a","b;c"]
 ```
 
 The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:

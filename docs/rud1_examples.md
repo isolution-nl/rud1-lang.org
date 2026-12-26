@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80y; released: 0.4.0)</small>
+<small>(v0.5.80z; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -493,12 +493,12 @@ we exited <error("odd: 7 [E00eb94]")> at 091.rud:1:23
 
 Exit status: 1.
 
-**`is_defined`.** A name declared without a value, `max` of an empty list and `stdin._line()`
+**`is_defined`.** A name declared without a value, `max` of an empty list and `str(stdin)`
 at the end of input are not defined (the second line: run with an empty standard input).
 
 ```text
 [rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,False]
-[rud1] is_defined(stdin._line())  \\> False
+[rud1] is_defined(str(stdin))  \\> False
 ```
 
 **`defer` and `exit`.** What a block defers runs when the block ends, the last deferred
@@ -527,12 +527,12 @@ Exit status: 2.
 
 ## Reading standard input
 
-`stdin._line()` gives the input up to and including the next line feed, unchanged, and is not
+`str(stdin)` gives the input up to and including the next line feed, unchanged, and is not
 defined at the end of input; `str.chomp` takes the line feed off. Run as `rud1 FILE < input`.
 
 ```text
 [rud1]
-my(name= str.chomp(stdin._line()));
+my(name= str.chomp(str(stdin)));
 sayf("Hello, %s.", name);
 ```
 
@@ -1298,7 +1298,7 @@ Its standard input is `rosetta/in/A+B.in`.
 [rud1]
 /* Rosetta Code: A+B */
 my(numbers(s)= [int(w) | w <- str.splitw(s)]);
-say(numbers(line()).sum());
+say(numbers(str(stdin)).sum());
 ```
 
 Input:

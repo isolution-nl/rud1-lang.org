@@ -513,7 +513,7 @@ my
 ( ask(name)=
   { my(c= open(tcp: [host: \(dq127.0.0.1\(dq, port: 8765]));
     c._say(name);
-    my(share= c._line());
+    my(share= str(c));
     c._close();  \(rs\(rs superfluous explicit close
     share
   }
@@ -522,8 +522,8 @@ my
 
 \(rs\(rs Dee\(aqs side: one request, a holder\(aqs name, answered with that holder\(aqs share
 my
-( c= srv._line(timeout: 5)
-, name= c._line()._chomp()
+( c= srv._read(timeout: 5)
+, name= c._str.chomp()
 );
 c._print(fs.read(name \(ti \(dq.share\(dq));
 c._close();  \(rs\(rs close early, because we should
@@ -541,7 +541,7 @@ With \f[CR]\-w=1\f[R]:
 The listener belongs to the code that opened it: a task cannot read
 another\(aqs handle (\f[CR]handle.not_owner\f[R]), so Dee serves from
 the main program and Bob connects from his task.
-\f[CR]srv._line(timeout: 5)\f[R] waits at most five seconds for a
+\f[CR]srv._read(timeout: 5)\f[R] waits at most five seconds for a
 connection.
 .SH A page of holders: raw inside, escaped when rendered
 Dee puts the list of holders on a small web page for the family.
