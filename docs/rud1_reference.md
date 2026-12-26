@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -22,9 +22,6 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bare_000**: [`bare_000`](#bare_000)
 - **bare_001**: [`bare_001`](#bare_001)
 - **bare_002**: [`bare_002`](#bare_002)
-- **bare_003**: [`bare_003`](#bare_003)
-- **bare_004**: [`bare_004`](#bare_004)
-- **bare_005**: [`bare_005`](#bare_005)
 - **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bits`](#bits), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **bool_mode**: [`bool_mode`](#bool_mode)
 - **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
@@ -681,16 +678,16 @@ a word of a declaration: my(.alias a= b), a is another name of b (gp's alias(a, 
 True when both bools are, b evaluated only when a is True
 
 <a id="apply"></a>
-### `apply(f, L)` (lists)
+### `apply(L, f)` (lists)
 
 f of each element of L, lazily, as \[f(x) \| x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
 
 ```
-? my(L= [1, 2, 3]); apply((x) -> x^2, L)
+? my(L= [1, 2, 3]); apply(L, (x) -> x^2)
 > [1,4,9]
 ? my(L= [1, 2, 3]); [x^2 | x <- L]
 > [1,4,9]
-? my(d= [b: 2, a: 1]); apply((e) -> e.v + 1, d)
+? my(d= [b: 2, a: 1]); apply(d, (e) -> e.v + 1)
 > [b:3,a:2]
 ? my(d= [b: 2, a: 1]); [e.v + 1 | e <- d]
 > [3,2]
@@ -715,21 +712,19 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
-the program's end, embed, decimal, contfrac (A98.1; queue 175)
+embed and the name spaces env, fs, process (A98.1; queue 175)
 
-The core has `._exit(n)`, also written `__CORE__.exit(n)`; this module gives its short spelling, `exit(n)`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
-
-The core keeps few other bare names (the author, 2026-12-02: "Even use can be created (early) in bare\_000, etc. Yes, get rid of anything feasible."): this module gives early `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`; `decimal(x, d)` and `contfrac(x)`, no types, are `._decimal(x, d)` and `._contfrac(x)`.
+Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs` and `process`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
-Skipped, `exit(1)` gives "undeclared 'exit'"; `._exit(1)` names it for sure.
+Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for sure.
 
-- exit(n) → .\_exit(n)
 - embed("data.txt") → .\_embed("data.txt")
 - embed.dir("data") → .\_embed.dir("data")
-- decimal(x, d) → .\_decimal(x, d) -- decimal(s, d) reads a str (AQP)
-- contfrac(x) → .\_contfrac(x) -- as contfrac.nearest(x)
+- env.get(k) → .\_env.get(k) -- as \[key\](.\_env)
+- fs.read(p) → .\_fs.read(p) -- as the other fs. functions
+- process.start\_time() → .\_process.start\_time()
 
 <a id="bare_001"></a>
 ### `bare_001` (bare_001)
@@ -756,24 +751,16 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
 
-the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
+the loops and the jumps (A87.1, A87.6, A87.7, A105)
 
-The core has the methods only; this module gives their bare spellings, each another way of writing its method, read by the compiler with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
+The core has the methods only; this module gives the bare spellings no definition of a method says: `for(x <- L, s)` binds a name, `while(c, s)` takes its condition again each round, and a jump belongs to no value. The other forms, `if(c, a, b)`, `and(a, b)`, `guard(x, h)`, `is_defined(x)`, are methods and have their bare names by themselves (ASH addition 104), with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
+Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
 
-- if(c, a, b) → c.\_if(a, b)
-- if(c1, a, c2, b, e) → c1.\_if(a, c2, b, e) -- flat, as `elsif`; AQ
 - while(c, s) → {c}.\_while(s)
 - do {e} until c → {e}.\_do.until(c) -- the block first, its own scope, then the stop condition c, outside it (APY); gp's until(c, s) went
 - for(x \<- L, s) → L.\_for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
 - for(i= a, b, s) → \[a .. b\].\_for((i) -\> s)
-- and(a, b, c) → a.\_and(b, c) -- short-circuit on the first
-- or(a, b, c) → a.\_or(b, c) -- short-circuit on the first
-- not(a) → a.\_not() -- or `!a`
-- xor(a, b) → a.\_xor(b)
-- guard(x, h) → x.\_guard(h)
-- is\_defined(x) → x.\_is\_defined() -- the tests of a state, lazy as guard (the author, 2026-11-28); is\_assigned and is\_missing are not bare (ARN, 2026-12-20): .\_is\_assigned(x), x a variable, and .\_is\_missing(p), p a parameter with a default, also written x.\_is\_assigned(), p.\_is\_missing()
 - defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the author, 2026-12-02), the core's
 - leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
 - next(n) → .\_next(n) -- the n-th loop out goes to its next round
@@ -781,122 +768,6 @@ Skipped, `if(c, a, b)` gives "undeclared 'if'", `defer(e)` "undeclared 'defer'";
 - leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")
 - next.for(n) → .\_next.for(n) -- for loops only; next.while, next.until the same
 - return(v) → .\_return(v) -- the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)
-
-<a id="bare_003"></a>
-### `bare_003` (bare_003)
-
-the eager builtins (the author, 2026-11-28: "let's move those to the bare-modules-side as well.")
-
-The core keeps no bare name: this module gives the bare spellings of the eager builtins, of the core's and of the startup module's, each another way of writing its core name, `._abs(x)`; the arguments are evaluated before the call, as the core's are.
-
-Skipped, `abs(-2)` gives "undeclared 'abs'"; `._abs(-2)` names it for sure (VY), and a program may still bind one of the names itself: `my(abs(x)= if(x < 0, -x, x))`. `repeat(s, n)` is the eager repetition `s ~* n`, no keyword.
-
-Not bare (ARN, 2026-12-20), their full forms stay: `._mark(x)`, `._mark_once_if(c, x)`, `._violation(x)`, `._unset()`, `._near(x, y, e)`; the bit functions, `._bitand(a, b)` and the rest, bare by `use("bits", __MAIN__)`; the levels `._alert(x)`, `._err(x)`, `._notice(x)`, `._info(x)`, `._dbg(x)`, `._panic(x)`, `._abort(x)`, bare by `use("syslog", __MAIN__)`. The bare modules are loaded by themselves, so they stay small.
-
-Not here either: the reserved constants True, False, Pi, Euler, null (written ∅ too) and oo live directly under `__CORE__` (ASH additions 5, 18, 35, 36): written bare, never called, with no `._` form, and no binding takes one.
-
-- abs(x) → .\_abs(x)
-- warn(x) → .\_warn(x)
-- error(x) → .\_error(x)
-- errorf(x) → .\_errorf(x)
-- len(x) → .\_len(x)
-- now(x) → .\_now(x)
-- pack(x) → .\_pack(x)
-- open(x) → .\_open(x)
-- signal(x) → .\_signal(x)
-- repeat(x) → .\_repeat(x)
-- sqrt(x) → .\_sqrt(x)
-- exp(x) → .\_exp(x)
-- log(x) → .\_log(x)
-- named(x) → .\_named(x)
-- template(x) → .\_template(x)
-- time(x) → .\_time(x)
-- today(x) → .\_today(x)
-- unpack(x) → .\_unpack(x)
-- task(x) → .\_task(x)
-- timer(s) → .\_timer(s) -- a wait, a task that is awaited (AQJ, batch 84): .\_timer(s).\_await() s seconds, .\_timer(step: n).\_await() n rounds of the tasks (pure)
-- apply(f, L) → L.\_apply(f) -- the list is the receiver (the author, 2026-11-28: "The dot-underscore-names should be their base form."); `._apply(f, L)` keeps gp's order
-- await(x) → .\_await(x)
-- call(f, L) → L.\_call(f)
-- ceil(x) → .\_ceil(x)
-- cmp(x) → .\_cmp(x)
-- col(x) → .\_col(x)
-- convert(x) → .\_convert(x)
-- dict(x) → .\_dict(x)
-- dot(x) → .\_dot(x)
-- exit\_status(x) → .\_exit\_status(x)
-- floor(x) → .\_floor(x)
-- fold(f, a, L) → L.\_fold(f, a)
-- max(x) → .\_max(x)
-- min(x) → .\_min(x)
-- prod(x) → .\_prod(x)
-- round(x) → .\_round(x)
-- scan(f, a, L) → L.\_scan(f, a)
-- select(p, L) → L.\_select(p)
-- set(x) → .\_set(x)
-- shift(x) → .\_shift(x)
-- sort(L, f) → L.\_sort(f)
-- sum(x) → .\_sum(x)
-- swap(x) → .\_swap(x)
-- t(x) → .\_t(x)
-- transpose(x) → .\_transpose(x)
-- truncate(x) → .\_truncate(x)
-- gcd(x, y) → .\_gcd(x, y) -- the number theory of gp, AHO (the author, 2026-12-03), and Mod with lift and centerlift, AHP
-- lcm(x, y) → .\_lcm(x, y)
-- valuation(x, p) → .\_valuation(x, p)
-- logint(x, b) → .\_logint(x, b)
-- sqrtint(x) → .\_sqrtint(x)
-- sqrtnint(x, k) → .\_sqrtnint(x, k)
-- binomial(n, k) → .\_binomial(n, k)
-- Mod(a, n) → .\_Mod(a, n)
-- lift(m) → .\_lift(m)
-- centerlift(m) → .\_centerlift(m)
-- num(s) → .\_num(s) -- the views named by their target type (AQP, batch 86): the number a str writes, a number as it is
-- real(x) → .\_real(x) -- a number with a real value, as it is
-- grapheme(s) → .\_grapheme(s) -- the characters of a str, a list of str
-- unicode(c) → .\_unicode(c) -- what Unicode says of a code point; the code point of a name
-- NFC(s) → .\_NFC(s) -- s in a Unicode normalization form, as NFD, NFKC, NFKD, NF1C
-- NFD(s) → .\_NFD(s)
-- NFKC(s) → .\_NFKC(s)
-- NFKD(s) → .\_NFKD(s)
-- NF1C(s) → .\_NF1C(s)
-- round.half\_to\_even(x) → .\_round.half\_to\_even(x) -- round's name space, as the other round.half\_…
-- mark\_once(x) → .\_mark\_once(x) -- mark\_once, field and the name spaces env, fs, process (queue 175, the author, 2026-12-02), the core's
-- field(r, k) → .\_field(r, k)
-- env.get(k) → .\_env.get(k) -- as \[key\](.\_env)
-- fs.read(p) → .\_fs.read(p) -- as the other fs. functions
-- process.start\_time() → .\_process.start\_time()
-
-<a id="bare_004"></a>
-### `bare_004` (bare_004)
-
-reverse, opt, split and cat, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
-
-The startup module has `reverse(L)`, `opt(args, spec)`, `str.split(s, x)` and `cat(L)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
-
-A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])` gives the options by name and the operands as `arg:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
-
-Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for sure, and a program may still bind one of the names itself: `my(reverse(s)= s)`.
-
-- reverse(L) → .\_reverse(L)
-- opt(a, s, o) → .\_opt(a, s, o)
-- opt.usage(s, o) → .\_opt.usage(s, o) -- opt's name space (queue 175)
-- split(s, x) → .\_split(s, x) -- str.split(s, x), s.\_split(x): x a separator, a regex, a length (with rest: True or False); split(s) the characters
-- cat(L) → .\_cat(L) -- fs.cat(L), one handle over the files L names (batch 125)
-
-<a id="bare_005"></a>
-### `bare_005` (bare_005)
-
-regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
-
-The startup module has the regular expressions of the spec: `regex(s)` and the literal `re"…"`, `match(r, s)`, `matchall(r, s)` and `subst(r, s, t)`, RE2's syntax and semantics on a str by grapheme clusters, on a \[byte\] by bytes; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. A split by a regex is no function of its own (queue 173, 2026-12-02): `str.split(s, r)`, `s._split(r)`, the pieces and each match's groups between them.
-
-Skipped, `match(re"a", "a")` gives "undeclared 'match'"; `._match(re"a", "a")` names it for sure, and a program may still bind one of the names itself: `my(match(s)= s)`.
-
-- regex(s) → .\_regex(s)
-- match(r, s) → .\_match(r, s)
-- matchall(r, s) → .\_matchall(r, s)
-- subst(r, s, t) → .\_subst(r, s, t)
 
 <a id="ber"></a>
 ### `ber` (types)
@@ -1193,12 +1064,12 @@ the regular continued fraction of x: contfrac(1/3) is \[0,3\]
 the continued fraction of the nearest of x's convergents: contfrac.nearest(1/3) is \[0,3\]
 
 <a id="convert"></a>
-### `convert(p, x)` (data)
+### `convert(x, p)` (data)
 
 x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or a \[byte\], the result a \[byte\]
 
 ```
-? my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)
+? my(s= "2026-31"); convert(s, [t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}])
 > b"31/2026"
 ```
 
@@ -1419,16 +1290,16 @@ the greatest whole number not above x; with a step, the greatest multiple of it 
 Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="fold"></a>
-### `fold(f, @a[...1], L)` (lists)
+### `fold(L, f, @a[...1])` (lists)
 
-f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(f, L) of an empty list: undef; of a record an element is its key and value together, .k and .v
+f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: undef; of a record an element is its key and value together, .k and .v
 
 ```
-? my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)
+? my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)
 > 10
-? my(L= [1, 2]); fold((a, b) -> a - b, 10, L)
+? my(L= [1, 2]); fold(L, (a, b) -> a - b, 10)
 > 7
-? my(d= [b: 2, a: 1]); fold((s, e) -> s + e.v, 0, d)
+? my(d= [b: 2, a: 1]); fold(d, (s, e) -> s + e.v, 0)
 > 3
 ```
 
@@ -1457,11 +1328,11 @@ it reads too, and its tree holds the padding: plain values go through sprintf (A
 ? use("format");
 ? format.format("%s|%s")
 > t{(*policy.pack.unverified: 2) a* "|" a*}
-? str(pack(format.format("%s|%s"), ["ab", "cd"]))
+? str(pack(["ab", "cd"], format.format("%s|%s")))
 > "ab|cd"
-? unpack(format.format("%5d|%s"), b"   42|ab")
+? unpack(b"   42|ab", format.format("%5d|%s"))
 > [[b"   ", [[42]]],b"|",b"ab"]
-? str(pack(format.format("%5d|%s"), [[b"   ", [[42]]], "ab"]))
+? str(pack([[b"   ", [[42]]], "ab"], format.format("%5d|%s")))
 > "   42|ab"
 ```
 
@@ -1954,24 +1825,24 @@ the first call at this place writes its mark and sets its flag, the later ones n
 mark\_once when the bool c is True; once the flag is set c is not evaluated
 
 <a id="match"></a>
-### `match(r, s)` (text)
+### `match(s, r)` (text)
 
-whether the regex r matches in the str or \[byte\] s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each \[pos:, len:, text:, kids:\] (pos and len in grapheme clusters on a str, in bytes on a \[byte\]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; \[\] when there is none
+whether the regex r matches in the str or \[byte\] s, a normal answer, no state (AQK): without groups True or False, so match(s, re"a$") && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each \[pos:, len:, text:, kids:\] (pos and len in grapheme clusters on a str, in bytes on a \[byte\]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; \[\] when there is none
 
 ```
-? my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]
+? my(m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]
 > ["2024-12","2024",8,"on ", ["2024","12"]]
-? [match(re"a$", "ba"), match(re"a$", "ab"), match(re"(a)$", "ab")]
+? [match("ba", re"a$"), match("ab", re"a$"), match("ab", re"(a)$")]
 > [True,False, [,]]
 ```
 
 <a id="matchall"></a>
-### `matchall(r, s)` (text)
+### `matchall(s, r)` (text)
 
 every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
 
 ```
-? [m.text | m <- matchall(re"a+", "caaba")]
+? [m.text | m <- matchall("caaba", re"a+")]
 > ["aa","a"]
 ```
 
@@ -2146,9 +2017,9 @@ the usage line opt writes for spec and operands, for a program's own checks of i
 True when either bool is, b evaluated only when a is False; int.\_or(a, b, …) is the first of the numbers that is not 0, else 0, for an order by more than one thing: int.\_or(cmp(b.v, a.v), cmp(a.k, b.k))
 
 <a id="pack"></a>
-### `pack(t, v)` (data)
+### `pack(v, t)` (data)
 
-the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read; a template that reads text only writes a str as one: pack(t{a}, \["é"\]), its counts and padding in characters: pack(t{a\[3\]}, \["é"\]) is b"\\x{c3}\\x{a9}\\x{00}\\x{00}"
+the bytes the template t writes of the value v (Perl's pack, as a tree): pack(\[\[65, 66\]\], t{C\*}); it takes what unpack(b, t) gave back, texts as they were read; a template that reads text only writes a str as one: pack(\["é"\], t{a}), its counts and padding in characters: pack(\["é"\], t{a\[3\]}) is b"\\x{c3}\\x{a9}\\x{00}\\x{00}"
 
 <a id="panic"></a>
 ### `panic(@v)` (program)
@@ -2431,34 +2302,34 @@ Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 the text of fmt filled in by v and a newline to standard output, as Perl's printf with \\n: sayf("%d items", n); sayf(@L) takes the format out of L too, its first element
 
 <a id="scan"></a>
-### `scan(f, @a[...1], L)` (lists)
+### `scan(L, f, @a[...1])` (lists)
 
 the values a [`fold`](#fold) passes through, one per element of L
 
 ```
-? scan((a, b) -> a + b, [1, 2, 3])
+? scan([1, 2, 3], (a, b) -> a + b)
 > [1,3,6]
-? my(d= [b: 2, a: 1]); scan((s, e) -> s + e.v, 0, d)
+? my(d= [b: 2, a: 1]); scan(d, (s, e) -> s + e.v, 0)
 > [b:2,a:3]
 ```
 
 Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
 
 <a id="select"></a>
-### `select(f, L)` (lists)
+### `select(L, f)` (lists)
 
-the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(g, select(f, L)) as \[g(x) \| x \<- L, f(x)\] (gp's select; ZN; queue 594)
+the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(select(L, f), g) as \[g(x) \| x \<- L, f(x)\] (gp's select; ZN; queue 594)
 
 ```
-? my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)
+? my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)
 > [2,4]
 ? my(L= [1, 2, 3, 4]); [x | x <- L, 0 == x % 2]
 > [2,4]
-? my(L= [1, 2, 3, 4]); apply((x) -> x^2, select((x) -> 0 == x % 2, L))
+? my(L= [1, 2, 3, 4]); apply(select(L, (x) -> 0 == x % 2), (x) -> x^2)
 > [4,16]
 ? my(L= [1, 2, 3, 4]); [x^2 | x <- L, 0 == x % 2]
 > [4,16]
-? my(d= [a: 1, b: 2]); select((e) -> 1 < e.v, d)
+? my(d= [a: 1, b: 2]); select(d, (e) -> 1 < e.v)
 > [b:2]
 ? my(d= [a: 1, b: 2]); [e | e <- d, 1 < e.v]
 > [b:2]
@@ -2820,14 +2691,14 @@ after use("\_perlish"): an alias of str.\[case.first: title\] (spec §7a)
 the version of Unicode the text functions follow, \[major, minor, update\]
 
 <a id="subst"></a>
-### `subst(r, s, t, count= oo)` (text)
+### `subst(s, r, t, count= oo)` (text)
 
 s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
 
 ```
-? subst(re"(\w+)@", "ann@ bob@", q"[\1]")
+? subst("ann@ bob@", re"(\w+)@", q"[\1]")
 > "[ann] [bob]"
-? subst(re"(?P<first>\w+) (?P<last>\w+)", "Ada Lovelace", (m) -> m.last.text ~ ", " ~ m.first.text)
+? subst("Ada Lovelace", re"(?P<first>\w+) (?P<last>\w+)", (m) -> m.last.text ~ ", " ~ m.first.text)
 > "Lovelace, Ada"
 ```
 
@@ -3139,9 +3010,9 @@ the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the low group 
 the record of the code point x (its name:, …); of a str, the code point named so
 
 <a id="unpack"></a>
-### `unpack(t, b)` (data)
+### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a-z\]\* "a" x\*}) is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)

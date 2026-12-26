@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -572,10 +572,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code class="long">my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>match(re"a+", "caab")</code></td>
+<td style="text-align: left;"><code>match("caab", re"a+")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>True</code> (built 2026-12-01: <code>re"…"</code>, <code>regex</code>, <code>match</code>, <code>matchall</code>, <code>subst</code>, <code>split</code>, RE2's semantics by grapheme clusters; not in the core; without groups <code>match</code> gives a bool, AQK)</td>
-<td style="text-align: left;"><code class="long">unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c", [b"a",b"a"],b"b"]</code> (a template)</td>
+<td style="text-align: left;"><code class="long">unpack(b"caab", t{%[^a]* "a"+ x*}) \\ [b"c", [b"a",b"a"],b"b"]</code> (a template)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>"ab"._grapheme()</code></td>
@@ -650,13 +650,13 @@ names, none without it. <code class="long">printf 'AB' | rud1 -e 'unpack(t{C x*}
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sum([uint](stdin))</code></td><td class="r"><code>12</code></td></tr>
 </table></div>
 <h2 id="templates-spec-5d">Templates (spec §5d)</h2>
-<p>Built: <code>unpack(t, b)</code> and <code>unpack(t, b, given: g)</code> on a <code>[byte]</code>, with every form that
-the template parser reads; <code>pack(t, r)</code>, the simple version (generation 41, spec §5d "The writer's rules");
+<p>Built: <code>unpack(b, t)</code> and <code>unpack(b, t, given: g)</code> on a <code>[byte]</code>, with every form that
+the template parser reads; <code>pack(r, t)</code>, the simple version (generation 41, spec §5d "The writer's rules");
 the template parser reads, and the <code>template</code> value (<code>t{…}</code>, <code>template(s)</code>, the join <code>t{[t, u]}</code>;
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).
 Sentences of the spec that still say "<code>unpack</code> is not built" are older than that build.</p>
 <div class="tw"><table>
-<colgroup><col style="width:21.2%"><col style="width:9.3%"><col style="width:48.4%"><col style="width:21.1%"></colgroup>
+<colgroup><col style="width:22.2%"><col style="width:9.8%"><col style="width:45.9%"><col style="width:22.1%"></colgroup>
 
 <thead>
 <tr>
@@ -674,34 +674,34 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">unpack(t{"\N{DIGIT ONE}"}, b"1")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"1", t{"\N{DIGIT ONE}"})</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">1:8 error template 1:1: \N{name} is not built yet (it waits for the table of names)</code></td>
-<td style="text-align: left;"><code class="long">unpack(t{"\x{31}"}, b"1") \\ [b"1"]</code></td>
+<td style="text-align: left;"><code class="long">1:14 error template 1:1: \N{name} is not built yet (it waits for the table of names)</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"1", t{"\x{31}"}) \\ [b"1"]</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">unpack(t{&amp;X}, b"e\x{cc}\x{81}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"e\x{cc}\x{81}", t{&amp;X})</code></td>
 <td style="text-align: left;">built (2026-12-12)</td>
 <td style="text-align: left;"><code>["é"]</code></td>
-<td style="text-align: left;"><code class="long">unpack(t{(?u: a)}, b"e\x{cc}\x{81}") \\ ["é"]</code> (<code>(?u: … )</code> counts grapheme clusters too; <code>(?uc: … )</code> code points)</td>
+<td style="text-align: left;"><code class="long">unpack(b"e\x{cc}\x{81}", t{(?u: a)}) \\ ["é"]</code> (<code>(?u: … )</code> counts grapheme clusters too; <code>(?uc: … )</code> code points)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">unpack(b"C n", b"A\x{00}\x{01}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"A\x{00}\x{01}", b"C n")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code> (a template in a <code>[byte]</code>)</td>
-<td style="text-align: left;"><code class="long">unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]</code></td>
+<td style="text-align: left;"><code class="long">1:1 error unpack(…, b"C n"): a [byte] is not a template (template(s) makes one of a str)</code> (a template in a <code>[byte]</code>)</td>
+<td style="text-align: left;"><code class="long">unpack(b"A\x{00}\x{01}", template(b"C n")) \\ [65,1]</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">unpack(q{C n}, b"A\x{00}\x{01}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"A\x{00}\x{01}", q{C n})</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")&gt; at 1:1</code></td>
-<td style="text-align: left;"><code class="long">unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]</code></td>
+<td style="text-align: left;"><code class="long">1:1 error unpack(…, q{C n}): a str is not a template (template(s) makes one of a str)</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"A\x{00}\x{01}", template(q{C n})) \\ [65,1]</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">my(hex= t{%[0-9a-f]}); unpack(t{&amp;hex}, b"a")</code></td>
+<td style="text-align: left;"><code class="long">my(hex= t{%[0-9a-f]}); unpack(b"a", t{&amp;hex})</code></td>
 <td style="text-align: left;">built (2026-12-25)</td>
 <td style="text-align: left;"><code>[b"a"]</code> (a template bound to a name is a pattern in another)</td>
-<td style="text-align: left;"><code class="long">unpack(t{&amp;hex ::= %[0-9a-f] ; &amp;hex}, b"a") \\ [b"a"]</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"a", t{&amp;hex ::= %[0-9a-f] ; &amp;hex}) \\ [b"a"]</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>template(t{C}, ranking: 2)</code></td>
@@ -710,9 +710,9 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <td style="text-align: left;">"or else" between the variants: (a) below</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">unpack(t{f}, b"\x{00}\x{00}\x{80}\x{7f}")</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"\x{00}\x{00}\x{80}\x{7f}", t{f})</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(t{f}, b\"\\x{00}\\x{00}\\x{80}\\x{7f}\"): template 1:1: 'f' on an infinity or a NaN: not read yet")&gt; at 1:1</code> (a float that is an infinity or a NaN)</td>
+<td style="text-align: left;"><code class="long">we exited &lt;error("unpack(b\"\\x{00}\\x{00}\\x{80}\\x{7f}\", t{f}): template 1:1: 'f' on an infinity or a NaN: not read yet")&gt; at 1:1</code> (a float that is an infinity or a NaN)</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
@@ -732,11 +732,11 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <p>(a) Two variants that can read the same text are a compile error while ranking is
 strict; <code>||</code> ("or else") says that the first one wins:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec}, b&quot;15&quot;)
-\\ 1:8 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec})
+\\ 1:15 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td><td class="r"></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec}, b&quot;15&quot;)</code></td><td class="r"><code>[b&quot;15&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec})</code></td><td class="r"><code>[b&quot;15&quot;]</code></td></tr>
 </table></div>
 <h2 id="modules-spec-9a-9b">Modules (spec §9a, §9b)</h2>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
@@ -818,11 +818,11 @@ made a compile error), <code>-p.underflow.trace=1</code>, <code>-p.debug.fd=N</c
 form in a program that sets a policy. The one policy that a program can ask for today stands in the
 header of a template:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{%[.]}, b&quot;.&quot;)
-\\ 1:8 error template 1:3: the byte &#39;.&#39; of a set is escaped (\.) or stands in an inner bracket ([.])</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;.&quot;, t{%[.]})
+\\ 1:14 error template 1:3: the byte &#39;.&#39; of a set is escaped (\.) or stands in an inner bracket ([.])</code></td><td class="r"></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{(*policy.punctuation.bare: 2) %[.]}, b&quot;.&quot;)</code></td><td class="r"><code>[b&quot;.&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;.&quot;, t{(*policy.punctuation.bare: 2) %[.]})</code></td><td class="r"><code>[b&quot;.&quot;]</code></td></tr>
 </table></div>
 <h2 id="concurrency-spec-9a">Concurrency (spec §9a)</h2>
 <p>Built: <code>task(…)</code>, <code>t._run()</code> and <code>t._await()</code>. Gone (2026-12-20): <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code>, gp's names, built in A19, to keep the bare names few. Not built: <code>parfor</code>, the state <code>pending</code>.</p>
@@ -956,25 +956,25 @@ each with what it prints now:</p>
 UTF-8).<br />
 <code class="long">[rud1] template(b"C n") \\ t{C n}</code></li>
 <li>A pattern that is recursive through another pattern can be a variant.<br />
-<code class="long">[rud1] unpack(t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}, b"7") \\ [7]</code></li>
+<code class="long">[rud1] unpack(b"7", t{&amp;val ::= &amp;arr | $dec+ ; &amp;arr ::= "[" &amp;val "]" ; &amp;val}) \\ [7]</code></li>
 <li>A repeat of a pattern inside itself ends.<br />
-<code class="long">[rud1] unpack(t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}, b"()") \\ [b"()"]</code></li>
+<code class="long">[rud1] unpack(b"()", t{&amp;p ::= "(" &amp;p* ")" ; &amp;p}) \\ [b"()"]</code></li>
 <li>A failure deep inside a recursive pattern is final: once a variant or a round has read
 bytes and then enters a recursive pattern, nothing else takes over.<br />
-<code class="long">[rud1] unpack(t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*}, b"((a")</code><br />
-<code class="long">\\ we exited &lt;error("unpack(t{&amp;r ::= \"(\" &amp;r \")\" | \"a\" ; &amp;r || x*}, b\"((a\"): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(b"((a", t{&amp;r ::= "(" &amp;r ")" | "a" ; &amp;r || x*})</code><br />
+<code class="long">\\ we exited &lt;error("unpack(b\"((a\", t{&amp;r ::= \"(\" &amp;r \")\" | \"a\" ; &amp;r || x*}): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")&gt; at 1:1</code></li>
 <li>A failure after <code>(*commit)</code> is final out of alternatives and repeats too.<br />
-<code class="long">[rud1] unpack(t{"a" (*commit) ("b" | "c") || x*}, b"ad")</code><br />
-<code class="long">\\ we exited &lt;error("unpack(t{\"a\" (*commit) (\"b\" | \"c\") || x*}, b\"ad\"): template 1:16: the literal \"b\" is not at byte 1: \"d\"")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(b"ad", t{"a" (*commit) ("b" | "c") || x*})</code><br />
+<code class="long">\\ we exited &lt;error("unpack(b\"ad\", t{\"a\" (*commit) (\"b\" | \"c\") || x*}): template 1:16: the literal \"b\" is not at byte 1: \"d\"")&gt; at 1:1</code></li>
 <li>A size on a pattern that is one set is applied.<br />
-<code class="long">[rud1] unpack(t{&amp;[3]d}, b"1")</code><br />
-<code class="long">\\ we exited &lt;error("unpack(t{&amp;[3]d}, b\"1\"): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(b"1", t{&amp;[3]d})</code><br />
+<code class="long">\\ we exited &lt;error("unpack(b\"1\", t{&amp;[3]d}): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")&gt; at 1:1</code></li>
 <li>A value of the call used as a count is a whole number.<br />
-<code class="long">[rud1] unpack(t{(*given: at) @[=at] x*}, b"hello", given: [at: "abc"])</code><br />
-<code class="long">\\ we exited &lt;error("unpack(t{(*given: at) @[=at] x*}, b\"hello\", given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")&gt; at 1:1</code></li>
+<code class="long">[rud1] unpack(b"hello", t{(*given: at) @[=at] x*}, given: [at: "abc"])</code><br />
+<code class="long">\\ we exited &lt;error("unpack(b\"hello\", t{(*given: at) @[=at] x*}, given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")&gt; at 1:1</code></li>
 <li>Inside <code>(?u: … )</code> the room that <code>*</code> leaves for what follows is counted in code points
 where the items count them.<br />
-<code class="long">[rud1] unpack(t{(?u: s:a* t:a2)}, b"ab\x{c3}\x{a9}\x{c3}\x{a9}") \\ [s:"ab",t:"éé"]</code></li>
+<code class="long">[rud1] unpack(b"ab\x{c3}\x{a9}\x{c3}\x{a9}", t{(?u: s:a* t:a2)}) \\ [s:"ab",t:"éé"]</code></li>
 </ul>
 <h2 id="known-limits-of-the-prototype">Known limits of the prototype</h2>
 <ul>

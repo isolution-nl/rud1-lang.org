@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -264,12 +264,12 @@ item per line.
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
 first argument, `_2` the second) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
-only (`max(apply(f, v))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
+only (`max(apply(v, f))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
 nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.
 
 ```text
 ? my(v= [3, 1, 2]);
-? [fold(_*_, v), fold((a, b) -> a + b, v), scan(_+_, v)]
+? [fold(v, _*_), fold(v, (a, b) -> a + b), scan(v, _+_)]
 > [6,6, [3,4,6]]
 
 ? [sum(v), sum(v, _1^2), sum(v, x -> 2 * x), max(v)]
@@ -651,7 +651,7 @@ designed yet: standard input is all a program reads.
 ## Templates and `unpack`
 
 Binary data and text formats are read with a template: a description of the data, in a
-language of its own, written `t{…}`. `unpack(t, b)` reads the `[byte]` `b` by the
+language of its own, written `t{…}`. `unpack(b, t)` reads the `[byte]` `b` by the
 template `t` and gives a list in which each named field is a named element. In the
 author's words, the templates are "a language-within-a-language, PCRE-on-steroids", with no
 regular expression underneath.
@@ -661,7 +661,7 @@ A few fixed fields. `n` is a 16-bit number with the high byte first, `C` one byt
 
 ```text
 ? my(tpl_header= t{id:n flags:C size:V});
-? unpack(tpl_header, b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}")
+? unpack(b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}", tpl_header)
 > [id:258,flags:7,size:16]
 ```
 
@@ -670,7 +670,7 @@ text; the count is part of the result. A quoted text has to be there as it is wr
 `x*` skips what is left. A text field is `[byte]`, to be cast when it is text.
 
 ```text
-? my(r= unpack(t{"ID" name:C/a age:C x*}, b"ID\x{03}Ada\x{24}rest"));
+? my(r= unpack(b"ID\x{03}Ada\x{24}rest", t{"ID" name:C/a age:C x*}));
 ? r
 > [b"ID",3,name:b"Ada",age:36,b"rest"]
 
@@ -682,7 +682,7 @@ text; the count is part of the result. A quoted text has to be there as it is wr
 or data that ends too early, are an `error` whose message says where.
 
 The template language is large: repeats, counts taken from earlier fields, alternatives,
-sets of bytes, patterns that call each other, text and caseless groups. `pack(t, r)` is the
+sets of bytes, patterns that call each other, text and caseless groups. `pack(r, t)` is the
 way back from a list to bytes; it reads back what it wrote, and refuses bytes that would read
 as another list. A repeat that took too much gives back by itself, in a time that grows
 as the data, and a template gives one reading of its data.
@@ -694,7 +694,7 @@ under way that reads on beyond the round would take time that grows faster than 
 
 ```text
 [rud1]
-unpack(t{("a"* "b" || "a")* "!"}, b"aaa!")
+unpack(b"aaa!", t{("a"* "b" || "a")* "!"})
 ```
 
 Output:
@@ -705,13 +705,13 @@ Output:
 Standard error:
 
 ```text
-035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on "aaaaaaaaaaaa"…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends
+035.rud:1:17 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on "aaaaaaaaaaaa"…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends
 ```
 
 Written so that each round needs its own first byte, the same template passes:
 
 ```text
-? unpack(t{("x" ("a"* "b" || "a"))* "!"}, b"xaxab!")
+? unpack(b"xaxab!", t{("x" ("a"* "b" || "a"))* "!"})
 > [[[b"x", [b"a"]], [b"x", [[b"a"],b"b"]]],b"!"]
 ```
 

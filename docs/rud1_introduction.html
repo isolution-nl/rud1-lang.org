@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -446,11 +446,11 @@ item per line.</p>
 <p>A function that takes a function is called with a lambda, with a placeholder (<code>_1</code> is the
 first argument, <code>_2</code> the second) or with an operator's name (<code>_+_</code>, <code>_*_</code>). The startup
 functions <code>fold</code>, <code>prod</code>, <code>scan</code> and <code>sum</code> work so; <code>max</code> and <code>min</code> take the elements
-only (<code>max(apply(f, v))</code>, the same as <code>max([f(x) | x &lt;- v])</code>, for a function). A lambda neither reads
+only (<code>max(apply(v, f))</code>, the same as <code>max([f(x) | x &lt;- v])</code>, for a function). A lambda neither reads
 nor assigns a <code>mut</code> of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [3, 1, 2]);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fold(_*_, v), fold((a, b) -&gt; a + b, v), scan(_+_, v)]</code></td><td class="r"><code>[6,6, [3,4,6]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fold(v, _*_), fold(v, (a, b) -&gt; a + b), scan(v, _+_)]</code></td><td class="r"><code>[6,6, [3,4,6]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[sum(v), sum(v, _1^2), sum(v, x -&gt; 2 * x), max(v)]</code></td><td class="r"><code>[6,14,12,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(n= 1); my(f= (m) -&gt; m + 1); n= 2; [f(n), n]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
@@ -700,7 +700,7 @@ for(line &lt;- stdin, say(numbers(line), &quot; sum &quot;, sum(numbers(line))))
 designed yet: standard input is all a program reads.</p>
 <h2 id="templates-and-unpack">Templates and <code>unpack</code></h2>
 <p>Binary data and text formats are read with a template: a description of the data, in a
-language of its own, written <code>t{…}</code>. <code>unpack(t, b)</code> reads the <code>[byte]</code> <code>b</code> by the
+language of its own, written <code>t{…}</code>. <code>unpack(b, t)</code> reads the <code>[byte]</code> <code>b</code> by the
 template <code>t</code> and gives a list in which each named field is a named element. In the
 author's words, the templates are "a language-within-a-language, PCRE-on-steroids", with no
 regular expression underneath.</p>
@@ -708,20 +708,20 @@ regular expression underneath.</p>
 32-bit number with the low byte first; <code>name:</code> in front names the field.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(tpl_header= t{id:n flags:C size:V});</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_header, b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;)</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;, tpl_header)</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
 </table></div>
 <p>A text with its length in front. <code>C/a</code> is a count in one byte, then that many bytes of
 text; the count is part of the result. A quoted text has to be there as it is written, and
 <code>x*</code> skips what is left. A text field is <code>[byte]</code>, to be cast when it is text.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(t{&quot;ID&quot; name:C/a age:C x*}, b&quot;ID\x{03}Ada\x{24}rest&quot;));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(b&quot;ID\x{03}Ada\x{24}rest&quot;, t{&quot;ID&quot; name:C/a age:C x*}));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[b&quot;ID&quot;,3,name:b&quot;Ada&quot;,age:36,b&quot;rest&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name) ~ &quot; is &quot; ~ str(r.age)</code></td><td class="r"><code>&quot;Ada is 36&quot;</code></td></tr>
 </table></div>
 <p><code>unpack</code> has to cover its data, and the data has to cover the template: bytes left over,
 or data that ends too early, are an <code>error</code> whose message says where.</p>
 <p>The template language is large: repeats, counts taken from earlier fields, alternatives,
-sets of bytes, patterns that call each other, text and caseless groups. <code>pack(t, r)</code> is the
+sets of bytes, patterns that call each other, text and caseless groups. <code>pack(r, t)</code> is the
 way back from a list to bytes; it reads back what it wrote, and refuses bytes that would read
 as another list. A repeat that took too much gives back by itself, in a time that grows
 as the data, and a template gives one reading of its data.</p>
@@ -730,12 +730,12 @@ input early": a template that hostile input could make slow is refused when comp
 the rule proposed): a repeat whose rounds each leave a trial
 under way that reads on beyond the round would take time that grows faster than the data.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{(&quot;a&quot;* &quot;b&quot; || &quot;a&quot;)* &quot;!&quot;}, b&quot;aaa!&quot;)</code></td><td class="r"></td></tr>
-<tr><td class="e" title="standard error"><code>035.rud:1:8 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;aaa!&quot;, t{(&quot;a&quot;* &quot;b&quot; || &quot;a&quot;)* &quot;!&quot;})</code></td><td class="r"></td></tr>
+<tr><td class="e" title="standard error"><code>035.rud:1:17 error template 1:1: each round of this repeat leaves a trial under way that reads on beyond the round, one more each round, as on &quot;aaaaaaaaaaaa&quot;…: reading would take time that grows faster than the data; let the variant or the look-ahead that reads on end where the round ends</code></td></tr>
 </table></div>
 <p>Written so that each round needs its own first byte, the same template passes:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(t{(&quot;x&quot; (&quot;a&quot;* &quot;b&quot; || &quot;a&quot;))* &quot;!&quot;}, b&quot;xaxab!&quot;)</code></td><td class="r"><code>[[[b&quot;x&quot;, [b&quot;a&quot;]], [b&quot;x&quot;, [[b&quot;a&quot;],b&quot;b&quot;]]],b&quot;!&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;xaxab!&quot;, t{(&quot;x&quot; (&quot;a&quot;* &quot;b&quot; || &quot;a&quot;))* &quot;!&quot;})</code></td><td class="r"><code>[[[b&quot;x&quot;, [b&quot;a&quot;]], [b&quot;x&quot;, [[b&quot;a&quot;],b&quot;b&quot;]]],b&quot;!&quot;]</code></td></tr>
 </table></div>
 <p>This check covers repeats; a bound for every template, as RE2 gives one for its regular
 expressions, is not claimed. For the repeats the check cannot see into, the reader keeps

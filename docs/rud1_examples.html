@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -240,12 +240,12 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[a, b] | [a &lt;- [1..3], b &lt;- [a..3]]]</code></td><td class="r"><code>[[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[i * j | j &lt;- [1..4]] | i &lt;- [1..3]]</code></td><td class="r"><code>[[1,2,3,4], [2,4,6,8], [3,6,9,12]]</code></td></tr>
 </table></div>
-<p><strong>Sums and folds.</strong> <code>fold(f, L)</code> combines the elements from the left, <code>f(f(L[0], L[1]), L[2])</code> and so on; <code>fold(f, a, L)</code> starts from <code>a</code>. <code>scan</code> gives every value the fold passes through.</p>
+<p><strong>Sums and folds.</strong> <code>fold(L, f)</code> combines the elements from the left, <code>f(f(L[0], L[1]), L[2])</code> and so on; <code>fold(L, f, a)</code> starts from <code>a</code>. <code>scan</code> gives every value the fold passes through.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sum([1..10], _1^2)</code></td><td class="r"><code>385</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[fold(_+_, [1, 2, 3, 4]), fold(_*_, 1, [1..6])]</code></td><td class="r"><code>[10,720]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>scan(_+_, [1, 2, 3, 4])</code></td><td class="r"><code>[1,3,6,10]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[max(3, 9, 4), min([5, 2, 8]), fold(max, [3, 9, 4])]</code></td><td class="r"><code>[9,2,9]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[fold([1, 2, 3, 4], _+_), fold([1..6], _*_, 1)]</code></td><td class="r"><code>[10,720]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>scan([1, 2, 3, 4], _+_)</code></td><td class="r"><code>[1,3,6,10]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[max(3, 9, 4), min([5, 2, 8]), fold([3, 9, 4], max)]</code></td><td class="r"><code>[9,2,9]</code></td></tr>
 </table></div>
 <p><strong>Strings.</strong> <code>~</code> joins, <code>~*</code> repeats, <code>#</code> counts characters (extended grapheme clusters); <code>str</code> gives the text of a number, <code>uint(s)</code> (any number type <code>T(s)</code>) reads one.</p>
 <div class="ex"><table class="ex">
@@ -310,13 +310,13 @@ one; <code>@L</code> spreads a list over the parameters.</p>
 </table></div>
 <p><strong>Operators as values.</strong> An operator between two <code>_</code> is a function.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fold(_~_, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])</code></td><td class="r"><code>&quot;abc&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fold([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], _~_)</code></td><td class="r"><code>&quot;abc&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_&lt;=&gt;_(1, 2), _^_(2, 10)]</code></td><td class="r"><code>[-1,1024]</code></td></tr>
 </table></div>
 <p><strong>Placeholders.</strong> <code>_1</code>, <code>_2</code> in an argument make that argument a function of them.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(twice(f, x)= f(f(x))); twice(_1 * 3, 5)</code></td><td class="r"><code>45</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fold(_1 + 2 * _2, [1, 2, 3])</code></td><td class="r"><code>11</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fold([1, 2, 3], _1 + 2 * _2)</code></td><td class="r"><code>11</code></td></tr>
 </table></div>
 <p><strong>A type shown its own way.</strong> How a value is shown is its type's caster to <code>str</code>, in the
 block <code>.str. { … }</code>, its value <code>_1</code>. A difference between two counts wants its
@@ -590,7 +590,7 @@ say(n, &quot; lines, total &quot;, total);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>4 lines, total 50</code></td></tr>
 </table></div>
 <h2 id="templates-and-unpack">Templates and <code>unpack</code></h2>
-<p><code>unpack(t, b)</code> reads a <code>[byte]</code> by a template <code>t{…}</code> and gives a list, with names where
+<p><code>unpack(b, t)</code> reads a <code>[byte]</code> by a template <code>t{…}</code> and gives a list, with names where
 the template has them. It has to cover the data; a text field is <code>[byte]</code>. Every template is
 given a name, <code>tpl_…</code>; the table at the end of the section lists them, with what each one
 reads.
@@ -605,10 +605,10 @@ little-endian; <code>c s l</code> are signed, little-endian; <code>a4</code> is 
 , tpl_riff_head=      t{magic:a4 size:V}
 , tpl_byte_be16=      t{C n}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_byte_be16_le16, b&quot;\x{ff}\x{01}\x{02}\x{03}\x{00}&quot;)</code></td><td class="r"><code>[255,258,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_signed_8_16_32, b&quot;\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}&quot;)</code></td><td class="r"><code>[-1,-2,-3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_riff_head, b&quot;RIFF\x{24}\x{00}\x{00}\x{00}&quot;)</code></td><td class="r"><code>[magic:b&quot;RIFF&quot;,size:36]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>guard(unpack(tpl_byte_be16, b&quot;\x{01}&quot;), &quot;too short&quot;)</code></td><td class="r"><code>&quot;too short&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{ff}\x{01}\x{02}\x{03}\x{00}&quot;, tpl_byte_be16_le16)</code></td><td class="r"><code>[255,258,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}&quot;, tpl_signed_8_16_32)</code></td><td class="r"><code>[-1,-2,-3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;RIFF\x{24}\x{00}\x{00}\x{00}&quot;, tpl_riff_head)</code></td><td class="r"><code>[magic:b&quot;RIFF&quot;,size:36]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>guard(unpack(b&quot;\x{01}&quot;, tpl_byte_be16), &quot;too short&quot;)</code></td><td class="r"><code>&quot;too short&quot;</code></td></tr>
 </table></div>
 <p><strong>Counts.</strong> A number after a number code gives a list, <code>*</code> runs to the end, <code>x*</code> takes the rest as
 skipped bytes.</p>
@@ -617,8 +617,8 @@ skipped bytes.</p>
 ( tpl_three_bytes_be16s= t{C3 n*}
 , tpl_two_pairs_rest=    t{(n C)2 x*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_three_bytes_be16s, b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;)</code></td><td class="r"><code>[[1,2,3], [4,5]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_pairs_rest, b&quot;\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz&quot;)</code></td><td class="r"><code>[[[1,2], [3,4]],b&quot;zz&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}&quot;, tpl_three_bytes_be16s)</code></td><td class="r"><code>[[1,2,3], [4,5]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz&quot;, tpl_two_pairs_rest)</code></td><td class="r"><code>[[[1,2], [3,4]],b&quot;zz&quot;]</code></td></tr>
 </table></div>
 <p><strong>A length-prefixed text.</strong> <code>C/a</code> is a count byte and that many bytes; the count is an item
 of the result too. The other two end a text at a mark.</p>
@@ -628,17 +628,17 @@ of the result too. The other two end a text at a mark.</p>
 , tpl_cstring_byte=   t{name:a* &quot;\x{0}&quot; n:C}
 , tpl_two_lines_rest= t{a[&quot;\n&quot;] a[&quot;\n&quot;] a*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(tpl_name_age, b&quot;\x{03}Ada\x{24}&quot;));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(b&quot;\x{03}Ada\x{24}&quot;, tpl_name_age));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[3,name:b&quot;Ada&quot;,age:36]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(r.name), r.age]</code></td><td class="r"><code>[&quot;Ada&quot;,36]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_cstring_byte, b&quot;abc\x{00}\x{07}&quot;)</code></td><td class="r"><code>[name:b&quot;abc&quot;,b&quot;\x{00}&quot;,n:7]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_two_lines_rest, b&quot;one\ntwo\nlast&quot;)</code></td><td class="r"><code>[b&quot;one\x{0a}&quot;,b&quot;two\x{0a}&quot;,b&quot;last&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;abc\x{00}\x{07}&quot;, tpl_cstring_byte)</code></td><td class="r"><code>[name:b&quot;abc&quot;,b&quot;\x{00}&quot;,n:7]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;one\ntwo\nlast&quot;, tpl_two_lines_rest)</code></td><td class="r"><code>[b&quot;one\x{0a}&quot;,b&quot;two\x{0a}&quot;,b&quot;last&quot;]</code></td></tr>
 </table></div>
 <p><strong>A repeated group.</strong> <code>=n:C</code> names a count, <code>[=n]</code> uses it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(tpl_pk_files= t{&quot;PK&quot; =n:C files:(name:C/a size:v)[=n]});</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(bytes_pk= b&quot;PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}&quot;);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(f= unpack(tpl_pk_files, bytes_pk));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(f= unpack(bytes_pk, tpl_pk_files));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.n</code></td><td class="r"><code>2</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(e.name) | e &lt;- f.files]</code></td><td class="r"><code>[&quot;a&quot;,&quot;bc&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.files[1]</code></td><td class="r"><code>[2,name:b&quot;bc&quot;,size:7]</code></td></tr>
@@ -650,8 +650,8 @@ the names.</p>
 ( tpl_struct_id_flags= t{{id:n flags:C}}
 , tpl_head_rest=       t{head:{id:n flags:C} x*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_struct_id_flags, b&quot;\x{00}\x{07}\x{01}&quot;)</code></td><td class="r"><code>[[flags:1,id:7]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_head_rest, b&quot;\x{00}\x{07}\x{01}abc&quot;).head.id</code></td><td class="r"><code>7</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{07}\x{01}&quot;, tpl_struct_id_flags)</code></td><td class="r"><code>[[flags:1,id:7]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{07}\x{01}abc&quot;, tpl_head_rest).head.id</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
 <p><strong>Bit fields.</strong> <code>B4</code> takes the high bits of a byte first, <code>b4</code> the low bits; bit fields in a
 row share bytes.</p>
@@ -661,9 +661,9 @@ row share bytes.</p>
 , tpl_nibbles=        t{low:b4 high:b4}
 , tpl_dos_date=       t{day:b5 month:b4 year:b7}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_ip_version_ihl, b&quot;\x{45}&quot;)</code></td><td class="r"><code>[version:4,ihl:5]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_nibbles, b&quot;\x{45}&quot;)</code></td><td class="r"><code>[low:5,high:4]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_dos_date, b&quot;\x{4c}\x{5d}&quot;)</code></td><td class="r"><code>[day:12,month:10,year:46]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{45}&quot;, tpl_ip_version_ihl)</code></td><td class="r"><code>[version:4,ihl:5]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{45}&quot;, tpl_nibbles)</code></td><td class="r"><code>[low:5,high:4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{4c}\x{5d}&quot;, tpl_dos_date)</code></td><td class="r"><code>[day:12,month:10,year:46]</code></td></tr>
 </table></div>
 <p><strong>A search or jump.</strong> <code>@"PK"</code> searches forward; <code>.</code> marks the start, <code>@[=at]</code> jumps to that
 many bytes after it. A jump leaves the count of bytes passed.</p>
@@ -672,8 +672,8 @@ many bytes after it. A jump leaves the count of bytes passed.</p>
 ( tpl_find_pk= t{@&quot;PK&quot; sig:a2 x*}
 , tpl_jump_at= t{. =at:C @[=at] v:C @*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_find_pk, b&quot;xxPKab&quot;)</code></td><td class="r"><code>[2,sig:b&quot;PK&quot;,b&quot;ab&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_jump_at, b&quot;\x{03}\x{00}\x{00}\x{09}\x{08}&quot;)</code></td><td class="r"><code>[at:3,2,v:9,1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;xxPKab&quot;, tpl_find_pk)</code></td><td class="r"><code>[2,sig:b&quot;PK&quot;,b&quot;ab&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{03}\x{00}\x{00}\x{09}\x{08}&quot;, tpl_jump_at)</code></td><td class="r"><code>[at:3,2,v:9,1]</code></td></tr>
 </table></div>
 <p><strong>A text pattern with a set.</strong> <code>%[a-z]</code> is one byte of the set, with <code>+</code> or <code>*</code> a run; <code>$dec</code>
 and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white space byte, <code>&amp;w</code> a word byte.</p>
@@ -684,10 +684,10 @@ and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white sp
 , tpl_host_header=     t{(?i: &quot;host:&quot;) &amp;s* name:&amp;w+}
 , tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ &quot;=&quot; value:$dec+ &quot;;&quot;)*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(kv= unpack(tpl_key_value_pairs, b&quot;max_w=640;h=480;&quot;));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_key_digits, b&quot;width=640&quot;)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_rgb_hex, b&quot;#ff8000&quot;)</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_host_header, b&quot;HOST: example&quot;)</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(kv= unpack(b&quot;max_w=640;h=480;&quot;, tpl_key_value_pairs));</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;width=640&quot;, tpl_key_digits)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;#ff8000&quot;, tpl_rgb_hex)</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;HOST: example&quot;, tpl_host_header)</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p.key), p.value] | p &lt;- kv.pairs]</code></td><td class="r"><code>[[&quot;max_w&quot;,640], [&quot;h&quot;,480]]</code></td></tr>
 </table></div>
 <p><strong>Alternatives.</strong> <code>|</code> reads the variant that fits; <code>||</code> is "or else"; a test <code>??[…]</code> at the head
@@ -700,10 +700,10 @@ used by its name.</p>
 , tpl_tagged_value=   t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}
 , tpl_typed_values=   t{&amp;val ::= int:(&quot;I&quot; n:C) | str:(&quot;S&quot; s:C/a) ; &amp;val*}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_gif_head, b&quot;GIF89a\x{10}\x{00}&quot;)</code></td><td class="r"><code>[kind:[b&quot;GIF89a&quot;],w:16]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_number_or_word, b&quot;abc&quot;)</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_tagged_value, b&quot;\x{02}\x{02}hi&quot;)</code></td><td class="r"><code>[tag:2, [2,text:b&quot;hi&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(tpl_typed_values, b&quot;I\x{05}S\x{02}hi&quot;)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]], [str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;GIF89a\x{10}\x{00}&quot;, tpl_gif_head)</code></td><td class="r"><code>[kind:[b&quot;GIF89a&quot;],w:16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;abc&quot;, tpl_number_or_word)</code></td><td class="r"><code>[[word:b&quot;abc&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{02}\x{02}hi&quot;, tpl_tagged_value)</code></td><td class="r"><code>[tag:2, [2,text:b&quot;hi&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;I\x{05}S\x{02}hi&quot;, tpl_typed_values)</code></td><td class="r"><code>[[[int:[b&quot;I&quot;,n:5]], [str:[b&quot;S&quot;,2,s:b&quot;hi&quot;]]]]</code></td></tr>
 </table></div>
 <p><strong>A template used in another.</strong> A template bound to a name is a pattern in the templates after it, <code>&amp;name</code>,
 and one of a module is <code>&amp;module.name</code>. So a part that comes back often is written, and tried, once. A pattern of
@@ -714,9 +714,9 @@ texts gives the text it read, one with names gives its record.</p>
 , peer= t{from:&amp;ip &quot;:&quot; port:$dec+}
 , pair= t{a:&amp;peer &quot; &gt; &quot; b:&amp;peer}
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(peer, &quot;10.0.0.2:80&quot;)</code></td><td class="r"><code>[from:&quot;10.0.0.2&quot;,&quot;:&quot;,port:80]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(pair, &quot;10.0.0.2:80 &gt; 10.0.0.7:443&quot;).b.port</code></td><td class="r"><code>443</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>pack(peer, unpack(peer, &quot;10.0.0.2:80&quot;))</code></td><td class="r"><code>b&quot;10.0.0.2:80&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;10.0.0.2:80&quot;, peer)</code></td><td class="r"><code>[from:&quot;10.0.0.2&quot;,&quot;:&quot;,port:80]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;10.0.0.2:80 &gt; 10.0.0.7:443&quot;, pair).b.port</code></td><td class="r"><code>443</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>pack(unpack(&quot;10.0.0.2:80&quot;, peer), peer)</code></td><td class="r"><code>b&quot;10.0.0.2:80&quot;</code></td></tr>
 </table></div>
 <h3 id="a-png-signature-and-chunks">A PNG: signature and chunks</h3>
 <p>The bytes are a PNG of 2 by 1 pixels, made with python 3.12.3 (<code>zlib</code>, <code>struct</code>). A template
@@ -740,7 +740,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
        crc:N
        chunks:(=len:N type:a4 data:a[=len] crc:N)*
      }
-, r= unpack(tpl_png, PNG)
+, r= unpack(PNG, tpl_png)
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.ihdr.width, r.ihdr.height, r.ihdr.depth]</code></td><td class="r"><code>[2,1,8]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(c.type) | c &lt;- r.chunks]</code></td><td class="r"><code>[&quot;tEXt&quot;,&quot;IDAT&quot;,&quot;IEND&quot;]</code></td></tr>
@@ -770,7 +770,7 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
        hcrc:(v)[=fhcrc]
        data:a* crc:V isize:V
      }
-, r= unpack(tpl_gzip_member, GZ)
+, r= unpack(GZ, tpl_gzip_member)
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.method, r.mtime, r.os]</code></td><td class="r"><code>[8,1,255]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name[0][0])</code></td><td class="r"><code>&quot;hi.txt&quot;</code></td></tr>
@@ -913,7 +913,7 @@ pieces in the order of the target. A text of bytes is written <code>b"…"</code
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
 ( tpl_read=  t{p0:a p1:a p2:a p3:a4 p7:a p8:a p9:a p10:a p11:a p12:a p13:a}
 , tpl_write= t{p10:a p13:a p0:a p11:a p1:a p7:a p3:a4 p8:a p2:a p9:a p12:a}
-, anagram(b)= str(pack(tpl_write, unpack(tpl_read, b)))
+, anagram(b)= str(pack(unpack(b, tpl_read), tpl_write))
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>anagram(b&quot;piet mondrian &quot;)</code></td><td class="r"><code>&quot;i paint modern&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>anagram(b&quot;abcdefghijklmn&quot;)</code></td><td class="r"><code>&quot;knalbhdefgicjm&quot;</code></td></tr>
@@ -957,7 +957,7 @@ my
 ( run(prog, buf)=
   { my(len= #buf);
     my.mut(s= buf, int c= 0, hand= b&quot;&quot;);
-    my(p= unpack(tpl_program, prog));
+    my(p= unpack(prog, tpl_program));
     for
     ( o &lt;- p.ops
     , my(k= count(o.n), op= str(o.op));
@@ -967,23 +967,23 @@ my
       , &quot;-&quot; == op
       , if
         ( c + k &lt;= len
-        , my(r= unpack(tpl_cut3, s, given: [at: c, k: k]));
+        , my(r= unpack(s, tpl_cut3, given: [at: c, k: k]));
           hand= r.blk;
           s= r.head ~ r.tail;
           c= c % (len - k)
         , my(m= c + k - len);
-          my(r= unpack(tpl_cut3, s, given: [at: m, k: c - m]));
+          my(r= unpack(s, tpl_cut3, given: [at: m, k: c - m]));
           hand= r.tail ~ r.head;
           s= r.blk;
           c= 0
         )
-      , my(r= unpack(tpl_cut, s, given: [at: c]));
+      , my(r= unpack(s, tpl_cut, given: [at: c]));
         s= r.head ~ hand ~ r.tail;
         c= (c + #hand) % len;
         hand= b&quot;&quot;
       )
     );
-    my(r= unpack(tpl_cut, s, given: [at: p.end]));
+    my(r= unpack(s, tpl_cut, given: [at: p.end]));
     str(r.tail ~ r.head)
   }
 );
@@ -1050,7 +1050,7 @@ my(ways=
 , v -&gt; 1 == v - 2 * (v &gt;&gt; 1)            /* the bit a shift by 1 drops */
 , v -&gt; v != (v &gt;&gt; 1) &lt;&lt; 1
 , v -&gt; v != v // 2 * 2
-, v -&gt; 1 == uint1(pack(t{C}, [v]))[0]   /* bit 0 of its byte, v &lt; 256 */
+, v -&gt; 1 == uint1(pack([v], t{C}))[0]   /* bit 0 of its byte, v &lt; 256 */
 , v -&gt; -1 == (-1)^v                     /* the sign of a power */
 , v -&gt; odd(v)                           /* by recursion, with even */
 , v -&gt; !even(v)

@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -22,8 +22,8 @@ backslash form exists only inside a quote or a set.
 | Perl | rud1 | Mind |
 |---|---|---|
 | `\d \D \s \S \w \W` | `&d &D &s &S &w &W` | ASCII only, always (Perl: 680 digits without `/a` at Unicode 15.0.0, 770 at 17.0.0; run) |
-| `unpack "A3", $s` on a decoded string | `unpack(t{a3}, s)` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a-z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a-z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
-| `pack "A5", $s` on a decoded string | `pack(t{A5}, ["é"])` | five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a `[byte]` that is no text, or the template has more than text in it |
+| `unpack "A3", $s` on a decoded string | `unpack(s, t{a3})` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a-z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a-z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
+| `pack "A5", $s` on a decoded string | `pack(["é"], t{A5})` | five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a `[byte]` that is no text, or the template has more than text in it |
 | `\h \H \v \V` | `&h &H &v &V` | ASCII only (entry 8) |
 | `\N` | `&N` | any byte but LF |
 | `\N{name}` | `\N{name}` | inside a quote or a set; a character by its name |
@@ -115,11 +115,11 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     only goes toward strict: `-p.ranking=lax` is an error that names that form, `-p.ranking=strict` binds the code (`template(t, ranking: 2)` then a compile error), and a
     template's header can't ask for it ("policy.ranking comes from outside a template").
 2.  **`|` takes the longest variant; Perl's takes the first listed.** `"foo" | "foot"` on
-    `foot` reads `foot`: `unpack(t{"foo" | "foot"}, b"foot")` is `[b"foot"]`. Perl's
+    `foot` reads `foot`: `unpack(b"foot", t{"foo" | "foot"})` is `[b"foot"]`. Perl's
     `foo|foot` on `barefoot` gives `foo` (run). The compile-time checks go by the same rule.
 3.  **`X??[e]` is `X`, then a test.** In Perl `X??` is the non-greedy optional (run). An
-    optional `X` before a test is `X???[e]`. `unpack(t{"a"??[1 == 1]}, b"a")` is `[b"a"]`,
-    `unpack(t{"a"???[1 == 1]}, b"")` is `[[,]]`.
+    optional `X` before a test is `X???[e]`. `unpack(b"a", t{"a"??[1 == 1]})` is `[b"a"]`,
+    `unpack(b"", t{"a"???[1 == 1]})` is `[[,]]`.
 4.  **Blanks inside a set are ignored.** `%[ \t]` holds the tab only; a space is `\x{20}` or
     `\ `. Perl's `/xx` does the same (run).
 5.  **A `^` in the middle of a set is "but not".** `%[&w ^ _ &d]` is the letters, and
@@ -178,7 +178,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `=nlen:C` before each, on the byte 3 and `h\x{c3}\x{a9}` the first is
     `[nlen:3, [name:"hé"]]`, the second an `error`.
 20. **`U` is not Perl's `U`.** It reads one code point of UTF-8 and gives its number, in
-    every mode: `unpack(t{U*}, b"\x{c3}\x{a9}")` is `[[\x{e9}]]`. Perl's `unpack("U*")` on the
+    every mode: `unpack(b"\x{c3}\x{a9}", t{U*})` is `[[\x{e9}]]`. Perl's `unpack("U*")` on the
     bytes `c3 a9` gives 195 169; 233 comes only as `C0U*` (run).
 21. **Three `N`s.** `&N` is any byte but LF (it reads `5` and refuses a line feed),
     `\N{name}` a character by its name, `\p{N}` the numbers (2247 code points at Unicode
@@ -198,19 +198,19 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 23. **`b` and `B` give a number of that many bits**, not Perl's text of `0`s and `1`s; `b`
     takes the low bits of a byte first. Bit fields in a row share bytes: on the byte `0d`,
     `b3 b5` is `[5,1]` and `B3 B5` is `[0,13]`.
-24. **`s S l L q Q` are little-endian without a mark**, never the machine's order; `i I j J`, `p P` and `!` are gone. `unpack(t{s S}, b"\x{01}\x{00}\x{01}\x{00}")` is `[1,1]`.
+24. **`s S l L q Q` are little-endian without a mark**, never the machine's order; `i I j J`, `p P` and `!` are gone. `unpack(b"\x{01}\x{00}\x{01}\x{00}", t{s S})` is `[1,1]`.
 25. **`W` is the varint with the low group first** (300 is `AC 02`); Perl's `w` has the
-    high group first and stays; Perl's own `W` is gone. `unpack(t{W}, b"\x{ac}\x{02}")` and
-    `unpack(t{w}, b"\x{82}\x{2c}")` are both `[300]`. A varint written longer than
+    high group first and stays; Perl's own `W` is gone. `unpack(b"\x{ac}\x{02}", t{W})` and
+    `unpack(b"\x{82}\x{2c}", t{w})` are both `[300]`. A varint written longer than
     needed (`AC 82 00`) is an `error`, where Perl's `w` reads it; the template's header
     `(*policy.varint.overlong: 2)` reads it too:
-    `unpack(t{(*policy.varint.overlong: 2) W}, b"\x{ac}\x{82}\x{00}")` is `[300]`.
+    `unpack(b"\x{ac}\x{82}\x{00}", t{(*policy.varint.overlong: 2) W})` is `[300]`.
 26. **`.` is the start mark, `@` counts from it**; a group that starts with a jump comes
     back when it closes (a visit); `=here:@` reads nothing and holds the offset; a bare `@`
     is a compile error. `(@2 C) C x*` on the bytes 1, 2, 3 is `[[2,3],1,b"\x{02}\x{03}"]`:
     the group read at offset 2 and the `C` after it at 0; `C =here:@ C` is `[1,here:1,2]`.
 27. **`/` is short for a count read before its field.** `t:C/a` reads a `C`, then that many
-    bytes as `a`: `unpack(t{t:C/a}, b"\x{02}hi")` is `[2,t:b"hi"]`. The name goes to the
+    bytes as `a`: `unpack(b"\x{02}hi", t{t:C/a})` is `[2,t:b"hi"]`. The name goes to the
     field; the count stands before it without a name, and is an item of the result too. With
     a name for the count it is `=t:C u:a[=t]` (`[t:2,u:b"hi"]`); `=t:C t:a[=t]` is a compile
     error ("the name t is used twice in one bracket pair: a count stands once"). Nothing read
@@ -327,10 +327,10 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     piece and used in the next (`t{ a[=n]}` alone is a compile error). A join that is no
     template is an `error` at run time, a compile error when every part is a literal.
 
-48. **A text field is `[byte]`, not a `str`.** `unpack(t{name:C/a}, b"\x{02}hi")` is
+48. **A text field is `[byte]`, not a `str`.** `unpack(b"\x{02}hi", t{name:C/a})` is
     `[2, name:b"hi"]`: what was read is bytes, and nothing says they are UTF-8.
     `str(r.name)` is the checked way to a `str` (an `error` when they are not). Hex digits
-    (`h`, `H`) are a `str`. On a `str`, `unpack(t{a2}, "hi")`, it is a `str`:
+    (`h`, `H`) are a `str`. On a `str`, `unpack("hi", t{a2})`, it is a `str`:
     the data is read by grapheme clusters (AOC addition 7).
 
 49. **`C3` is a list, and so is `C1`.** A count on a number code gives a list of that many
@@ -402,13 +402,13 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     belongs in a block: `defer(say(exit_status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
     bytes `:`, `a`, `l`, `p`, `h`: its normalized form is `%[\: alpha\:]`,
-    `unpack(t{%[[:alpha:]]+}, b"alpha:")` is `[b"alpha:"]`, and `xyz` is refused, with the
+    `unpack(b"alpha:", t{%[[:alpha:]]+})` is `[b"alpha:"]`, and `xyz` is refused, with the
     compile warning "'\[:alpha:\]' is POSIX's class, not a set of its bytes: the pattern is &alpha,
     in a set %\[&alpha\]" (for the 14 names). The letters are `&alpha` (`&alpha+` reads
     `xyz`), inside a set `%[&alpha _]`.
 60. **An end mark that is missing takes the rest of the data.** `a["\x{0}"]` reads up to
-    a zero byte and takes it: `unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")` is
-    `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(t{a["\x{0}"]}, b"abc")`
+    a zero byte and takes it: `unpack(b"ab\x{00}c", t{a["\x{0}"] x*})` is
+    `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(b"abc", t{a["\x{0}"]})`
     is `[b"abc"]`, no `error`.
 61. **A run-time error of an operator says what and why.** `my(inv(z)= 1/z); inv(0)` ends the program with
     `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the author, 2026-11-28: "What the compiler can catch, it should.'').

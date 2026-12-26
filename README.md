@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -140,8 +140,8 @@ its parts.
 compiled with the program, and `unpack` reads bytes by it, `pack` writes them.
 
 ```
-[rud1] unpack(t{id:n flags:C size:V}, b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}")  \\ [id:258,flags:7,size:16]
-[rud1] pack(t{id:n flags:C size:V}, [id:258, flags:7, size:16])  \\ b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}"
+[rud1] unpack(b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}", t{id:n flags:C size:V})  \\ [id:258,flags:7,size:16]
+[rud1] pack([id:258, flags:7, size:16], t{id:n flags:C size:V})  \\ b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}"
 ```
 
 **Templates and comments are first-class.** A template is a value of its own type, as an
@@ -160,8 +160,8 @@ which one wins. And `pack` reads back what it wrote: bytes that would not read b
 same tree are an error, not a file that some other reader takes differently.
 
 ```
-[rud1] unpack(t{$dec+ | $hex[2]}, b"15")  \\ 1:8 error template 1:1: variants 1 and 2 can read the same text, "11": make one of them narrower, or write '||' where the first is to win
-[rud1] unpack(t{$dec+ || $hex[2]}, b"15")  \\ [15]
+[rud1] unpack(b"15", t{$dec+ | $hex[2]})  \\ 1:15 error template 1:1: variants 1 and 2 can read the same text, "11": make one of them narrower, or write '||' where the first is to win
+[rud1] unpack(b"15", t{$dec+ || $hex[2]})  \\ [15]
 ```
 
 **Unicode as the Standard has it.** A `str` is characters (extended grapheme clusters), `[byte]` is
@@ -177,6 +177,15 @@ named arguments, lazy lists.
 
 ```
 [rud1] [x^2 | x <- [1..10], !(x % 3)]  \\ [9,36,81]
+```
+
+**One rule for calls.** `f(x, …)` is `x._f(…)`, for every method, the language's and the program's own: the value comes
+first, so there is no order to look up. `()` means "do it now": a chain says what to do, and its last `(…)` does it.
+
+```
+[rud1] my(L= [3, 1, 2]); [sort(L), L._sort(), L._sort.reverse()]  \\ [[1,2,3], [1,2,3], [3,2,1]]
+[rud1] my(L= [3, 1, 2]); [select(L, _1 > 1), L._select(_1 > 1), [x | x <- L, x > 1]]  \\ [[3,2], [3,2], [3,2]]
+[rud1] my(L= [3, 1, 2]); L._sort; say(L)  \\ 1:19 error 'L._sort' says what to do and does nothing, its value a function that goes nowhere: L._sort() does it
 ```
 
 **Type the values.** Text bound for HTML, a URL or SQL gets a type of its context, much higher
@@ -199,7 +208,7 @@ such as writing a file is held and reported, and `-p.dry_run.held=strict` makes 
 quiet); `-n` runs it once for each line of the input, `_1` the line with its line end.
 
 ```
-$ printf 'a b\nc d\n' | rud1 -n -e 'say(str.splitw(_1)[1])'  \\ b, then d
+$ printf 'a b\nc d\n' | rud1 -n -e 'say(splitw(_1)[1])'  \\ b, then d
 ```
 
 **Spellings from other languages.** A form that another language has, and rud1 writes
@@ -280,7 +289,7 @@ Homebrew checks the formula's sha256 itself.
 | [Examples](docs/rud1_examples.md) | programs, each with the output it gives |
 | [The language](docs/rud1_spec.pdf) | the specification, written as of the first full release (PDF, 190+ pages) |
 | [Good, better, best](docs/rud1_better_best.md) | rud1's choices beside other languages |
-| [Bare modules](docs/rud1_bare_modules.md) | the modules that give the short spellings (`my`, `say`, `if`, …), each form beside the code it stands for; made from their doc comments |
+| [Bare modules](docs/rud1_bare_modules.md) | the modules that give the short spellings no method says (`say`, `for`, `next`, …), each form beside the code it stands for; made from their doc comments |
 | [Reference](docs/rud1_reference.md) | every documented function, alphabetical, with an index by area and its checked examples; made from the doc comments, as the REPL's help (`?NAME`) |
 | [What is special in rud1](docs/rud1_special.md) | where rud1 does what a coder may not expect, and why, each with the smallest case |
 | [Not yet](docs/rud1_not_yet.md) | what is decided or proposed and not yet built |

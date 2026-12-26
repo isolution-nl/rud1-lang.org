@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -224,12 +224,12 @@ backslash form exists only inside a quote or a set.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>unpack "A3", $s</code> on a decoded string</td>
-<td style="text-align: left;"><code>unpack(t{a3}, s)</code> on a <code>str</code></td>
+<td style="text-align: left;"><code>unpack(s, t{a3})</code> on a <code>str</code></td>
 <td style="text-align: left;">three clusters, not code points: <code>"cafe\u{301}s"</code> gives <code>"caf"</code>, then <code>a*</code> <code>"és"</code>; a set or <code>&amp;d</code> compares a cluster exactly, as <code>re"…"</code> does (<code>%[a-z]</code> misses é), and by its base in NFD only inside <code>(?b: … )</code> (<code>(?b: %[a-z])</code> takes é both ways, <code>(?b: &amp;d)</code> the keycap 3; APK, queue 422, batch 77); values are <code>str</code> (AOC addition 7)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>pack "A5", $s</code> on a decoded string</td>
-<td style="text-align: left;"><code>pack(t{A5}, ["é"])</code></td>
+<td style="text-align: left;"><code>pack(["é"], t{A5})</code></td>
 <td style="text-align: left;">five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a <code>[byte]</code> that is no text, or the template has more than text in it</td>
 </tr>
 <tr>
@@ -619,11 +619,11 @@ hex. Write <code>||</code> where one variant is meant to win (<code>&amp;hex || 
 only goes toward strict: <code>-p.ranking=lax</code> is an error that names that form, <code>-p.ranking=strict</code> binds the code (<code>template(t, ranking: 2)</code> then a compile error), and a
 template's header can't ask for it ("policy.ranking comes from outside a template").</li>
 <li><strong><code>|</code> takes the longest variant; Perl's takes the first listed.</strong> <code>"foo" | "foot"</code> on
-<code>foot</code> reads <code>foot</code>: <code class="long">unpack(t{"foo" | "foot"}, b"foot")</code> is <code>[b"foot"]</code>. Perl's
+<code>foot</code> reads <code>foot</code>: <code class="long">unpack(b"foot", t{"foo" | "foot"})</code> is <code>[b"foot"]</code>. Perl's
 <code>foo|foot</code> on <code>barefoot</code> gives <code>foo</code> (run). The compile-time checks go by the same rule.</li>
 <li><strong><code>X??[e]</code> is <code>X</code>, then a test.</strong> In Perl <code>X??</code> is the non-greedy optional (run). An
-optional <code>X</code> before a test is <code>X???[e]</code>. <code>unpack(t{"a"??[1 == 1]}, b"a")</code> is <code>[b"a"]</code>,
-<code>unpack(t{"a"???[1 == 1]}, b"")</code> is <code>[[,]]</code>.</li>
+optional <code>X</code> before a test is <code>X???[e]</code>. <code>unpack(b"a", t{"a"??[1 == 1]})</code> is <code>[b"a"]</code>,
+<code>unpack(b"", t{"a"???[1 == 1]})</code> is <code>[[,]]</code>.</li>
 <li><strong>Blanks inside a set are ignored.</strong> <code>%[ \t]</code> holds the tab only; a space is <code>\x{20}</code> or
 <code>\ </code>. Perl's <code>/xx</code> does the same (run).</li>
 <li><strong>A <code>^</code> in the middle of a set is "but not".</strong> <code>%[&amp;w ^ _ &amp;d]</code> is the letters, and
@@ -682,7 +682,7 @@ name length is in bytes: <code>([=nlen] (?u: name:a*))</code>, not <code>(?u: na
 <code>=nlen:C</code> before each, on the byte 3 and <code>h\x{c3}\x{a9}</code> the first is
 <code>[nlen:3, [name:"hé"]]</code>, the second an <code>error</code>.</li>
 <li><strong><code>U</code> is not Perl's <code>U</code>.</strong> It reads one code point of UTF-8 and gives its number, in
-every mode: <code>unpack(t{U*}, b"\x{c3}\x{a9}")</code> is <code>[[\x{e9}]]</code>. Perl's <code>unpack("U*")</code> on the
+every mode: <code>unpack(b"\x{c3}\x{a9}", t{U*})</code> is <code>[[\x{e9}]]</code>. Perl's <code>unpack("U*")</code> on the
 bytes <code>c3 a9</code> gives 195 169; 233 comes only as <code>C0U*</code> (run).</li>
 <li><strong>Three <code>N</code>s.</strong> <code>&amp;N</code> is any byte but LF (it reads <code>5</code> and refuses a line feed),
 <code>\N{name}</code> a character by its name, <code>\p{N}</code> the numbers (2247 code points at Unicode
@@ -702,19 +702,19 @@ backspace in a class.</li>
 <li><strong><code>b</code> and <code>B</code> give a number of that many bits</strong>, not Perl's text of <code>0</code>s and <code>1</code>s; <code>b</code>
 takes the low bits of a byte first. Bit fields in a row share bytes: on the byte <code>0d</code>,
 <code>b3 b5</code> is <code>[5,1]</code> and <code>B3 B5</code> is <code>[0,13]</code>.</li>
-<li><strong><code>s S l L q Q</code> are little-endian without a mark</strong>, never the machine's order; <code>i I j J</code>, <code>p P</code> and <code>!</code> are gone. <code class="long">unpack(t{s S}, b"\x{01}\x{00}\x{01}\x{00}")</code> is <code>[1,1]</code>.</li>
+<li><strong><code>s S l L q Q</code> are little-endian without a mark</strong>, never the machine's order; <code>i I j J</code>, <code>p P</code> and <code>!</code> are gone. <code class="long">unpack(b"\x{01}\x{00}\x{01}\x{00}", t{s S})</code> is <code>[1,1]</code>.</li>
 <li><strong><code>W</code> is the varint with the low group first</strong> (300 is <code>AC 02</code>); Perl's <code>w</code> has the
-high group first and stays; Perl's own <code>W</code> is gone. <code>unpack(t{W}, b"\x{ac}\x{02}")</code> and
-<code>unpack(t{w}, b"\x{82}\x{2c}")</code> are both <code>[300]</code>. A varint written longer than
+high group first and stays; Perl's own <code>W</code> is gone. <code>unpack(b"\x{ac}\x{02}", t{W})</code> and
+<code>unpack(b"\x{82}\x{2c}", t{w})</code> are both <code>[300]</code>. A varint written longer than
 needed (<code>AC 82 00</code>) is an <code>error</code>, where Perl's <code>w</code> reads it; the template's header
 <code>(*policy.varint.overlong: 2)</code> reads it too:
-<code class="long">unpack(t{(*policy.varint.overlong: 2) W}, b"\x{ac}\x{82}\x{00}")</code> is <code>[300]</code>.</li>
+<code class="long">unpack(b"\x{ac}\x{82}\x{00}", t{(*policy.varint.overlong: 2) W})</code> is <code>[300]</code>.</li>
 <li><strong><code>.</code> is the start mark, <code>@</code> counts from it</strong>; a group that starts with a jump comes
 back when it closes (a visit); <code>=here:@</code> reads nothing and holds the offset; a bare <code>@</code>
 is a compile error. <code>(@2 C) C x*</code> on the bytes 1, 2, 3 is <code>[[2,3],1,b"\x{02}\x{03}"]</code>:
 the group read at offset 2 and the <code>C</code> after it at 0; <code>C =here:@ C</code> is <code>[1,here:1,2]</code>.</li>
 <li><strong><code>/</code> is short for a count read before its field.</strong> <code>t:C/a</code> reads a <code>C</code>, then that many
-bytes as <code>a</code>: <code>unpack(t{t:C/a}, b"\x{02}hi")</code> is <code>[2,t:b"hi"]</code>. The name goes to the
+bytes as <code>a</code>: <code>unpack(b"\x{02}hi", t{t:C/a})</code> is <code>[2,t:b"hi"]</code>. The name goes to the
 field; the count stands before it without a name, and is an item of the result too. With
 a name for the count it is <code>=t:C u:a[=t]</code> (<code>[t:2,u:b"hi"]</code>); <code>=t:C t:a[=t]</code> is a compile
 error ("the name t is used twice in one bracket pair: a count stands once"). Nothing read
@@ -815,10 +815,10 @@ patterns of both pieces are pooled (one defined in both, differently, is an <cod
 are the headers. Each piece has to be a template by itself: a count can't be named in one
 piece and used in the next (<code>t{ a[=n]}</code> alone is a compile error). A join that is no
 template is an <code>error</code> at run time, a compile error when every part is a literal.</li>
-<li><strong>A text field is <code>[byte]</code>, not a <code>str</code>.</strong> <code class="long">unpack(t{name:C/<wbr>a}, b"\x{02}hi")</code> is
+<li><strong>A text field is <code>[byte]</code>, not a <code>str</code>.</strong> <code class="long">unpack(b"\x{02}hi", t{name:C/<wbr>a})</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
 <code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
-(<code>h</code>, <code>H</code>) are a <code>str</code>. On a <code>str</code>, <code>unpack(t{a2}, "hi")</code>, it is a <code>str</code>:
+(<code>h</code>, <code>H</code>) are a <code>str</code>. On a <code>str</code>, <code>unpack("hi", t{a2})</code>, it is a <code>str</code>:
 the data is read by grapheme clusters (AOC addition 7).</li>
 <li><strong><code>C3</code> is a list, and so is <code>C1</code>.</strong> A count on a number code gives a list of that many
 numbers (<code>[1,2,3]</code>, <code>[1]</code>); without a count it is the number itself. Perl gives a flat
@@ -886,13 +886,13 @@ is read at the exit: <code>defer({ sayf("defer %s", a) })</code> writes <code>de
 belongs in a block: <code>defer(say(exit_status()))</code> is a compile error that says so.</li>
 <li><strong><code>%[[:alpha:]]</code> is not Perl's class.</strong> It is a set with an inner bracket that holds the
 bytes <code>:</code>, <code>a</code>, <code>l</code>, <code>p</code>, <code>h</code>: its normalized form is <code>%[\: alpha\:]</code>,
-<code class="long">unpack(t{%[[:alpha:]]+}, b"alpha:")</code> is <code>[b"alpha:"]</code>, and <code>xyz</code> is refused, with the
+<code class="long">unpack(b"alpha:", t{%[[:alpha:]]+})</code> is <code>[b"alpha:"]</code>, and <code>xyz</code> is refused, with the
 compile warning "'[:alpha:]' is POSIX's class, not a set of its bytes: the pattern is &amp;alpha,
 in a set %[&amp;alpha]" (for the 14 names). The letters are <code>&amp;alpha</code> (<code>&amp;alpha+</code> reads
 <code>xyz</code>), inside a set <code>%[&amp;alpha _]</code>.</li>
 <li><strong>An end mark that is missing takes the rest of the data.</strong> <code>a["\x{0}"]</code> reads up to
-a zero byte and takes it: <code class="long">unpack(t{a["\x{0}"] x*}, b"ab\x{00}c")</code> is
-<code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(t{a["\x{0}"]}, b"abc")</code>
+a zero byte and takes it: <code class="long">unpack(b"ab\x{00}c", t{a["\x{0}"] x*})</code> is
+<code>[b"ab\x{00}",b"c"]</code>. On <code>abc</code>, where no zero byte comes, <code>unpack(b"abc", t{a["\x{0}"]})</code>
 is <code>[b"abc"]</code>, no <code>error</code>.</li>
 <li><strong>A run-time error of an operator says what and why.</strong> <code>my(inv(z)= 1/z); inv(0)</code> ends the program with
 <code class="long">we exited &lt;error("1 /<wbr> 0: division by zero")&gt; at FILE:1:12</code>, <code class="long">my(join(a, b)= a ~ b); join("a", 1)</code> with <code class="long">"a" ~ 1: no '~' for a str and a uint</code>; a cast too: <code>my(cast(n)= uint(n)); cast(-1)</code> ends with <code>uint(-1): -1 is negative</code>. Of constants, <code>1/0</code>, <code>uint(-1)</code>, <code>my(z= 0); 1/z</code>, the same message is a compile error, <code>known when compiled</code> (YR, the author, 2026-11-28: “What the compiler can catch, it should.'').

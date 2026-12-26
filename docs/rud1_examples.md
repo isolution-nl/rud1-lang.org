@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -63,13 +63,13 @@ A generator without a name gives its element as `_1`.
 [rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
 ```
 
-**Sums and folds.** `fold(f, L)` combines the elements from the left, `f(f(L[0], L[1]), L[2])` and so on; `fold(f, a, L)` starts from `a`. `scan` gives every value the fold passes through.
+**Sums and folds.** `fold(L, f)` combines the elements from the left, `f(f(L[0], L[1]), L[2])` and so on; `fold(L, f, a)` starts from `a`. `scan` gives every value the fold passes through.
 
 ```text
 [rud1] sum([1..10], _1^2)  \\> 385
-[rud1] [fold(_+_, [1, 2, 3, 4]), fold(_*_, 1, [1..6])]  \\> [10,720]
-[rud1] scan(_+_, [1, 2, 3, 4])  \\> [1,3,6,10]
-[rud1] [max(3, 9, 4), min([5, 2, 8]), fold(max, [3, 9, 4])]  \\> [9,2,9]
+[rud1] [fold([1, 2, 3, 4], _+_), fold([1..6], _*_, 1)]  \\> [10,720]
+[rud1] scan([1, 2, 3, 4], _+_)  \\> [1,3,6,10]
+[rud1] [max(3, 9, 4), min([5, 2, 8]), fold([3, 9, 4], max)]  \\> [9,2,9]
 ```
 
 **Strings.** `~` joins, `~*` repeats, `#` counts characters (extended grapheme clusters); `str` gives the text of a number, `uint(s)` (any number type `T(s)`) reads one.
@@ -157,7 +157,7 @@ one; `@L` spreads a list over the parameters.
 **Operators as values.** An operator between two `_` is a function.
 
 ```text
-[rud1] fold(_~_, ["a", "b", "c"])  \\> "abc"
+[rud1] fold(["a", "b", "c"], _~_)  \\> "abc"
 [rud1] [_<=>_(1, 2), _^_(2, 10)]  \\> [-1,1024]
 ```
 
@@ -165,7 +165,7 @@ one; `@L` spreads a list over the parameters.
 
 ```text
 [rud1] my(twice(f, x)= f(f(x))); twice(_1 * 3, 5)  \\> 45
-[rud1] fold(_1 + 2 * _2, [1, 2, 3])  \\> 11
+[rud1] fold([1, 2, 3], _1 + 2 * _2)  \\> 11
 ```
 
 **A type shown its own way.** How a value is shown is its type's caster to `str`, in the
@@ -579,7 +579,7 @@ Output:
 
 ## Templates and `unpack`
 
-`unpack(t, b)` reads a `[byte]` by a template `t{…}` and gives a list, with names where
+`unpack(b, t)` reads a `[byte]` by a template `t{…}` and gives a list, with names where
 the template has them. It has to cover the data; a text field is `[byte]`. Every template is
 given a name, `tpl_…`; the table at the end of the section lists them, with what each one
 reads.
@@ -596,16 +596,16 @@ little-endian; `c s l` are signed, little-endian; `a4` is four bytes of text.
   , tpl_riff_head=      t{magic:a4 size:V}
   , tpl_byte_be16=      t{C n}
   );
-? unpack(tpl_byte_be16_le16, b"\x{ff}\x{01}\x{02}\x{03}\x{00}")
+? unpack(b"\x{ff}\x{01}\x{02}\x{03}\x{00}", tpl_byte_be16_le16)
 > [255,258,3]
 
-? unpack(tpl_signed_8_16_32, b"\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}")
+? unpack(b"\x{ff}\x{fe}\x{ff}\x{fd}\x{ff}\x{ff}\x{ff}", tpl_signed_8_16_32)
 > [-1,-2,-3]
 
-? unpack(tpl_riff_head, b"RIFF\x{24}\x{00}\x{00}\x{00}")
+? unpack(b"RIFF\x{24}\x{00}\x{00}\x{00}", tpl_riff_head)
 > [magic:b"RIFF",size:36]
 
-? guard(unpack(tpl_byte_be16, b"\x{01}"), "too short")
+? guard(unpack(b"\x{01}", tpl_byte_be16), "too short")
 > "too short"
 ```
 
@@ -617,10 +617,10 @@ skipped bytes.
   ( tpl_three_bytes_be16s= t{C3 n*}
   , tpl_two_pairs_rest=    t{(n C)2 x*}
   );
-? unpack(tpl_three_bytes_be16s, b"\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}")
+? unpack(b"\x{01}\x{02}\x{03}\x{00}\x{04}\x{00}\x{05}", tpl_three_bytes_be16s)
 > [[1,2,3], [4,5]]
 
-? unpack(tpl_two_pairs_rest, b"\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz")
+? unpack(b"\x{00}\x{01}\x{02}\x{00}\x{03}\x{04}zz", tpl_two_pairs_rest)
 > [[[1,2], [3,4]],b"zz"]
 ```
 
@@ -633,17 +633,17 @@ of the result too. The other two end a text at a mark.
   , tpl_cstring_byte=   t{name:a* "\x{0}" n:C}
   , tpl_two_lines_rest= t{a["\n"] a["\n"] a*}
   );
-? my(r= unpack(tpl_name_age, b"\x{03}Ada\x{24}"));
+? my(r= unpack(b"\x{03}Ada\x{24}", tpl_name_age));
 ? r
 > [3,name:b"Ada",age:36]
 
 ? [str(r.name), r.age]
 > ["Ada",36]
 
-? unpack(tpl_cstring_byte, b"abc\x{00}\x{07}")
+? unpack(b"abc\x{00}\x{07}", tpl_cstring_byte)
 > [name:b"abc",b"\x{00}",n:7]
 
-? unpack(tpl_two_lines_rest, b"one\ntwo\nlast")
+? unpack(b"one\ntwo\nlast", tpl_two_lines_rest)
 > [b"one\x{0a}",b"two\x{0a}",b"last"]
 ```
 
@@ -652,7 +652,7 @@ of the result too. The other two end a text at a mark.
 ```text
 ? my(tpl_pk_files= t{"PK" =n:C files:(name:C/a size:v)[=n]});
 ? my(bytes_pk= b"PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}");
-? my(f= unpack(tpl_pk_files, bytes_pk));
+? my(f= unpack(bytes_pk, tpl_pk_files));
 ? f.n
 > 2
 
@@ -671,10 +671,10 @@ the names.
   ( tpl_struct_id_flags= t{{id:n flags:C}}
   , tpl_head_rest=       t{head:{id:n flags:C} x*}
   );
-? unpack(tpl_struct_id_flags, b"\x{00}\x{07}\x{01}")
+? unpack(b"\x{00}\x{07}\x{01}", tpl_struct_id_flags)
 > [[flags:1,id:7]]
 
-? unpack(tpl_head_rest, b"\x{00}\x{07}\x{01}abc").head.id
+? unpack(b"\x{00}\x{07}\x{01}abc", tpl_head_rest).head.id
 > 7
 ```
 
@@ -687,13 +687,13 @@ row share bytes.
   , tpl_nibbles=        t{low:b4 high:b4}
   , tpl_dos_date=       t{day:b5 month:b4 year:b7}
   );
-? unpack(tpl_ip_version_ihl, b"\x{45}")
+? unpack(b"\x{45}", tpl_ip_version_ihl)
 > [version:4,ihl:5]
 
-? unpack(tpl_nibbles, b"\x{45}")
+? unpack(b"\x{45}", tpl_nibbles)
 > [low:5,high:4]
 
-? unpack(tpl_dos_date, b"\x{4c}\x{5d}")
+? unpack(b"\x{4c}\x{5d}", tpl_dos_date)
 > [day:12,month:10,year:46]
 ```
 
@@ -705,10 +705,10 @@ many bytes after it. A jump leaves the count of bytes passed.
   ( tpl_find_pk= t{@"PK" sig:a2 x*}
   , tpl_jump_at= t{. =at:C @[=at] v:C @*}
   );
-? unpack(tpl_find_pk, b"xxPKab")
+? unpack(b"xxPKab", tpl_find_pk)
 > [2,sig:b"PK",b"ab"]
 
-? unpack(tpl_jump_at, b"\x{03}\x{00}\x{00}\x{09}\x{08}")
+? unpack(b"\x{03}\x{00}\x{00}\x{09}\x{08}", tpl_jump_at)
 > [at:3,2,v:9,1]
 ```
 
@@ -722,14 +722,14 @@ and `$hex` read digits as a number; `&s` is a white space byte, `&w` a word byte
   , tpl_host_header=     t{(?i: "host:") &s* name:&w+}
   , tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ "=" value:$dec+ ";")*}
   );
-? my(kv= unpack(tpl_key_value_pairs, b"max_w=640;h=480;"));
-? unpack(tpl_key_digits, b"width=640")
+? my(kv= unpack(b"max_w=640;h=480;", tpl_key_value_pairs));
+? unpack(b"width=640", tpl_key_digits)
 > [key:b"width",b"=",value:b"640"]
 
-? unpack(tpl_rgb_hex, b"#ff8000")
+? unpack(b"#ff8000", tpl_rgb_hex)
 > [b"#",r:255,g:128,b:0]
 
-? unpack(tpl_host_header, b"HOST: example")
+? unpack(b"HOST: example", tpl_host_header)
 > [b"HOST:",b" ",name:b"example"]
 
 ? [[str(p.key), p.value] | p <- kv.pairs]
@@ -747,16 +747,16 @@ used by its name.
   , tpl_tagged_value=   t{=tag:C (??[=tag == 1] num:n | ??[=tag == 2] text:C/a)}
   , tpl_typed_values=   t{&val ::= int:("I" n:C) | str:("S" s:C/a) ; &val*}
   );
-? unpack(tpl_gif_head, b"GIF89a\x{10}\x{00}")
+? unpack(b"GIF89a\x{10}\x{00}", tpl_gif_head)
 > [kind:[b"GIF89a"],w:16]
 
-? unpack(tpl_number_or_word, b"abc")
+? unpack(b"abc", tpl_number_or_word)
 > [[word:b"abc"]]
 
-? unpack(tpl_tagged_value, b"\x{02}\x{02}hi")
+? unpack(b"\x{02}\x{02}hi", tpl_tagged_value)
 > [tag:2, [2,text:b"hi"]]
 
-? unpack(tpl_typed_values, b"I\x{05}S\x{02}hi")
+? unpack(b"I\x{05}S\x{02}hi", tpl_typed_values)
 > [[[int:[b"I",n:5]], [str:[b"S",2,s:b"hi"]]]]
 ```
 
@@ -770,13 +770,13 @@ texts gives the text it read, one with names gives its record.
   , peer= t{from:&ip ":" port:$dec+}
   , pair= t{a:&peer " > " b:&peer}
   );
-? unpack(peer, "10.0.0.2:80")
+? unpack("10.0.0.2:80", peer)
 > [from:"10.0.0.2",":",port:80]
 
-? unpack(pair, "10.0.0.2:80 > 10.0.0.7:443").b.port
+? unpack("10.0.0.2:80 > 10.0.0.7:443", pair).b.port
 > 443
 
-? pack(peer, unpack(peer, "10.0.0.2:80"))
+? pack(unpack("10.0.0.2:80", peer), peer)
 > b"10.0.0.2:80"
 ```
 
@@ -804,7 +804,7 @@ may span lines and hold comments, `\\` as in rud1 code (Perl's `#` with a blank 
          crc:N
          chunks:(=len:N type:a4 data:a[=len] crc:N)*
        }
-  , r= unpack(tpl_png, PNG)
+  , r= unpack(PNG, tpl_png)
   );
 ? [r.ihdr.width, r.ihdr.height, r.ihdr.depth]
 > [2,1,8]
@@ -846,7 +846,7 @@ The bytes are `hello hello hello` and a line feed, 18 bytes, compressed with pyt
          hcrc:(v)[=fhcrc]
          data:a* crc:V isize:V
        }
-  , r= unpack(tpl_gzip_member, GZ)
+  , r= unpack(GZ, tpl_gzip_member)
   );
 ? [r.method, r.mtime, r.os]
 > [8,1,255]
@@ -913,7 +913,7 @@ pieces in the order of the target. A text of bytes is written `b"…"`.
 ? my
   ( tpl_read=  t{p0:a p1:a p2:a p3:a4 p7:a p8:a p9:a p10:a p11:a p12:a p13:a}
   , tpl_write= t{p10:a p13:a p0:a p11:a p1:a p7:a p3:a4 p8:a p2:a p9:a p12:a}
-  , anagram(b)= str(pack(tpl_write, unpack(tpl_read, b)))
+  , anagram(b)= str(pack(unpack(b, tpl_read), tpl_write))
   );
 ? anagram(b"piet mondrian ")
 > "i paint modern"
@@ -969,7 +969,7 @@ my
 ( run(prog, buf)=
   { my(len= #buf);
     my.mut(s= buf, int c= 0, hand= b"");
-    my(p= unpack(tpl_program, prog));
+    my(p= unpack(prog, tpl_program));
     for
     ( o <- p.ops
     , my(k= count(o.n), op= str(o.op));
@@ -979,23 +979,23 @@ my
       , "-" == op
       , if
         ( c + k <= len
-        , my(r= unpack(tpl_cut3, s, given: [at: c, k: k]));
+        , my(r= unpack(s, tpl_cut3, given: [at: c, k: k]));
           hand= r.blk;
           s= r.head ~ r.tail;
           c= c % (len - k)
         , my(m= c + k - len);
-          my(r= unpack(tpl_cut3, s, given: [at: m, k: c - m]));
+          my(r= unpack(s, tpl_cut3, given: [at: m, k: c - m]));
           hand= r.tail ~ r.head;
           s= r.blk;
           c= 0
         )
-      , my(r= unpack(tpl_cut, s, given: [at: c]));
+      , my(r= unpack(s, tpl_cut, given: [at: c]));
         s= r.head ~ hand ~ r.tail;
         c= (c + #hand) % len;
         hand= b""
       )
     );
-    my(r= unpack(tpl_cut, s, given: [at: p.end]));
+    my(r= unpack(s, tpl_cut, given: [at: p.end]));
     str(r.tail ~ r.head)
   }
 );
@@ -1048,7 +1048,7 @@ my(ways=
 , v -> 1 == v - 2 * (v >> 1)            /* the bit a shift by 1 drops */
 , v -> v != (v >> 1) << 1
 , v -> v != v // 2 * 2
-, v -> 1 == uint1(pack(t{C}, [v]))[0]   /* bit 0 of its byte, v < 256 */
+, v -> 1 == uint1(pack([v], t{C}))[0]   /* bit 0 of its byte, v < 256 */
 , v -> -1 == (-1)^v                     /* the sign of a power */
 , v -> odd(v)                           /* by recursion, with even */
 , v -> !even(v)

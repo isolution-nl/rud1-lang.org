@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -322,8 +322,8 @@ parts.</p>
 and <code>unpack</code> reads bytes by it, <code>pack</code> writes
 them.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{id:n flags:C size:V}, b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;)</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack(t{id:n flags:C size:V}, [id:258, flags:7, size:16])</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;, t{id:n flags:C size:V})</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack([id:258, flags:7, size:16], t{id:n flags:C size:V})</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
 </table></div>
 <p><strong>Templates and comments are first-class.</strong> A template
 is a value of its own type, as an integer is: it is bound to a name,
@@ -341,8 +341,8 @@ says which one wins. And <code>pack</code> reads back what it wrote:
 bytes that would not read back as the same tree are an error, not a file
 that some other reader takes differently.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{$dec+ | $hex[2]}, b&quot;15&quot;)</code></td><td class="r"><code>1:8 error template 1:1: variants 1 and 2 can read the same text, &quot;11&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{$dec+ || $hex[2]}, b&quot;15&quot;)</code></td><td class="r"><code>[15]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{$dec+ | $hex[2]})</code></td><td class="r"><code>1:15 error template 1:1: variants 1 and 2 can read the same text, &quot;11&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{$dec+ || $hex[2]})</code></td><td class="r"><code>[15]</code></td></tr>
 </table></div>
 <p><strong>Unicode as the Standard has it.</strong> A <code>str</code>
 is characters (extended grapheme clusters), <code>[byte]</code> is
@@ -356,6 +356,16 @@ hold both ends, placeholders, <code>defer</code>, named arguments, lazy
 lists.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 3)]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
+</table></div>
+<p><strong>One rule for calls.</strong> <code>f(x, …)</code> is
+<code>x._f(…)</code>, for every method, the language's and the program's
+own: the value comes first, so there is no order to look up.
+<code>()</code> means "do it now": a chain says what to do, and its last
+<code>(…)</code> does it.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [sort(L), L._sort(), L._sort.reverse()]</code></td><td class="r"><code>[[1,2,3], [1,2,3], [3,2,1]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [select(L, _1 &gt; 1), L._select(_1 &gt; 1), [x | x &lt;- L, x &gt; 1]]</code></td><td class="r"><code>[[3,2], [3,2], [3,2]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); L._sort; say(L)</code></td><td class="r"><code>1:19 error &#39;L._sort&#39; says what to do and does nothing, its value a function that goes nowhere: L._sort() does it</code></td></tr>
 </table></div>
 <p><strong>Type the values.</strong> Text bound for HTML, a URL or SQL
 gets a type of its context, much higher quality code: raw inside,
@@ -378,7 +388,7 @@ the command line and writes its value (a final <code>;</code> keeps it
 quiet); <code>-n</code> runs it once for each line of the input,
 <code>_1</code> the line with its line end.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n -e &#39;say(str.splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n -e &#39;say(splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
 </table></div>
 <p><strong>Spellings from other languages.</strong> A form that another
 language has, and rud1 writes otherwise, is an error that names rud1's
@@ -451,7 +461,7 @@ shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
 <p>Homebrew checks the formula's sha256 itself.</p>
 <h2 id="documents">Documents</h2>
 <div class="tw"><table class="key">
-<colgroup><col style="width:15.4%"><col style="width:84.6%"></colgroup>
+<colgroup><col style="width:15.2%"><col style="width:84.8%"></colgroup>
 
 <thead>
 <tr>
@@ -485,9 +495,9 @@ pages)</td>
 </tr>
 <tr>
 <td><a href="rud1_bare_modules.html">Bare modules</a></td>
-<td>the modules that give the short spellings (<code>my</code>,
-<code>say</code>, <code>if</code>, …), each form beside the code it
-stands for; made from their doc comments</td>
+<td>the modules that give the short spellings no method says
+(<code>say</code>, <code>for</code>, <code>next</code>, …), each form
+beside the code it stands for; made from their doc comments</td>
 </tr>
 <tr>
 <td><a href="rud1_reference.html">Reference</a></td>

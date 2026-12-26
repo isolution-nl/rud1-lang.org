@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -246,12 +246,6 @@ href="#bare_000"><code>bare_000</code></a></li>
 href="#bare_001"><code>bare_001</code></a></li>
 <li><strong>bare_002</strong>: <a
 href="#bare_002"><code>bare_002</code></a></li>
-<li><strong>bare_003</strong>: <a
-href="#bare_003"><code>bare_003</code></a></li>
-<li><strong>bare_004</strong>: <a
-href="#bare_004"><code>bare_004</code></a></li>
-<li><strong>bare_005</strong>: <a
-href="#bare_005"><code>bare_005</code></a></li>
 <li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -1251,14 +1245,14 @@ level, the place, the text; its value the last argument</p>
 <h3 id="anda-b-control"><code>and(a, b)</code> (control)</h3>
 <p>True when both bools are, b evaluated only when a is True</p>
 <p><a id="apply"></a></p>
-<h3 id="applyf-l-lists"><code>apply(f, L)</code> (lists)</h3>
+<h3 id="applyl-f-lists"><code>apply(L, f)</code> (lists)</h3>
 <p>f of each element of L, lazily, as [f(x) | x &lt;- L]; of a record an
 element is its key and value together, .k and .v, and the result keeps
 the keys (gp's apply; generation 68, ZN; queue 594)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply((x) -&gt; x^2, L)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply(L, (x) -&gt; x^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 | x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); apply((e) -&gt; e.v + 1, d)</code></td><td class="r"><code>[b:3,a:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); apply(d, (e) -&gt; e.v + 1)</code></td><td class="r"><code>[b:3,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); [e.v + 1 | e &lt;- d]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
 <p>Calls: <a
@@ -1280,23 +1274,23 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#str"><code>str</code></a></p>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
-<p>the program's end, embed, decimal, contfrac (A98.1; queue 175)</p>
-<p>The core has <code>._exit(n)</code>, also written
-<code>__CORE__.exit(n)</code>; this module gives its short spelling,
-<code>exit(n)</code>. <code>my(…)</code>, with its chain
-(<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
+<p>embed and the name spaces env, fs, process (A98.1; queue 175)</p>
+<p>Every method of the language has its bare name by itself (ASH
+addition 104): <code>f(x, …)</code> is <code>x._f(…)</code>, the value
+first, <code>sort(L)</code> is <code>L._sort()</code>,
+<code>fold(L, f, a)</code> is <code>L._fold(f, a)</code>,
+<code>exit(n)</code> ends the program. No list says so, the definitions
+do. The bare modules give only what no method of a value says: this one
+<code>embed(…)</code> (with <code>embed.dir(…)</code>), the core's
+<code>._embed(…)</code>, and the name spaces <code>env</code>,
+<code>fs</code> and <code>process</code>. <code>my(…)</code>, with its
+chain (<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
 <code>use(…)</code> and <code>no(…)</code> are the core's own names
 (T04, batch 111): reserved, one fixed meaning, there whether this module
 is loaded or not. So are the types, <code>str</code>, <code>uint</code>,
 <code>list</code>, the short <code>int</code>, <code>nat</code>,
 <code>rat</code>, the native <code>s8</code> to <code>s128</code> and
 <code>u1</code> to <code>u128</code> (batch 117).</p>
-<p>The core keeps few other bare names (the author, 2026-12-02: "Even
-use can be created (early) in bare_000, etc. Yes, get rid of anything
-feasible."): this module gives early <code>embed(…)</code> (with
-<code>embed.dir(…)</code>), the core's <code>._embed(…)</code>;
-<code>decimal(x, d)</code> and <code>contfrac(x)</code>, no types, are
-<code>._decimal(x, d)</code> and <code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -1312,15 +1306,14 @@ wants. rud1's own startup and modules are not bound by a program's
 rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
-<p>Skipped, <code>exit(1)</code> gives "undeclared 'exit'";
-<code>._exit(1)</code> names it for sure.</p>
+<p>Skipped, <code>embed("f")</code> gives "undeclared 'embed'";
+<code>._embed("f")</code> names it for sure.</p>
 <ul>
-<li>exit(n) → ._exit(n)</li>
 <li>embed("data.txt") → ._embed("data.txt")</li>
 <li>embed.dir("data") → ._embed.dir("data")</li>
-<li>decimal(x, d) → ._decimal(x, d) -- decimal(s, d) reads a str
-(AQP)</li>
-<li>contfrac(x) → ._contfrac(x) -- as contfrac.nearest(x)</li>
+<li>env.get(k) → ._env.get(k) -- as [key](._env)</li>
+<li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
+<li>process.start_time() → ._process.start_time()</li>
 </ul>
 <p><a id="bare_001"></a></p>
 <h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
@@ -1369,20 +1362,21 @@ reads, the starter writing, ._pipe.writer() one the child writes,
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
-<p>the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
-A105)</p>
-<p>The core has the methods only; this module gives their bare
-spellings, each another way of writing its method, read by the compiler
-with the method's laziness (<code>and(a, b)</code> evaluates
-<code>b</code> only where <code>a</code> is True).</p>
-<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
+<p>the loops and the jumps (A87.1, A87.6, A87.7, A105)</p>
+<p>The core has the methods only; this module gives the bare spellings
+no definition of a method says: <code>for(x &lt;- L, s)</code> binds a
+name, <code>while(c, s)</code> takes its condition again each round, and
+a jump belongs to no value. The other forms, <code>if(c, a, b)</code>,
+<code>and(a, b)</code>, <code>guard(x, h)</code>,
+<code>is_defined(x)</code>, are methods and have their bare names by
+themselves (ASH addition 104), with the method's laziness
+(<code>and(a, b)</code> evaluates <code>b</code> only where
+<code>a</code> is True).</p>
+<p>Skipped, <code>while(c, s)</code> gives "undeclared 'while'",
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
 <code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <ul>
-<li>if(c, a, b) → c._if(a, b)</li>
-<li>if(c1, a, c2, b, e) → c1._if(a, c2, b, e) -- flat, as
-<code>elsif</code>; AQ</li>
 <li>while(c, s) → {c}._while(s)</li>
 <li>do {e} until c → {e}._do.until(c) -- the block first, its own scope,
 then the stop condition c, outside it (APY); gp's until(c, s) went</li>
@@ -1390,16 +1384,6 @@ then the stop condition c, outside it (APY); gp's until(c, s) went</li>
 <code>mut</code>: a loop that does is a <code>{…}.while</code> or a
 fold</li>
 <li>for(i= a, b, s) → [a .. b]._for((i) -&gt; s)</li>
-<li>and(a, b, c) → a._and(b, c) -- short-circuit on the first</li>
-<li>or(a, b, c) → a._or(b, c) -- short-circuit on the first</li>
-<li>not(a) → a._not() -- or <code>!a</code></li>
-<li>xor(a, b) → a._xor(b)</li>
-<li>guard(x, h) → x._guard(h)</li>
-<li>is_defined(x) → x._is_defined() -- the tests of a state, lazy as
-guard (the author, 2026-11-28); is_assigned and is_missing are not bare
-(ARN, 2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p),
-p a parameter with a default, also written x._is_assigned(),
-p._is_missing()</li>
 <li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
 the author, 2026-12-02), the core's</li>
 <li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
@@ -1415,175 +1399,6 @@ leave.until the same (AHF: "mentions the (type of) loop")</li>
 next.until the same</li>
 <li>return(v) → ._return(v) -- the function's end with v (AID,
 2026-12-04): a leave never crosses a function boundary (AIB)</li>
-</ul>
-<p><a id="bare_003"></a></p>
-<h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
-<p>the eager builtins (the author, 2026-11-28: "let's move those to the
-bare-modules-side as well.")</p>
-<p>The core keeps no bare name: this module gives the bare spellings of
-the eager builtins, of the core's and of the startup module's, each
-another way of writing its core name, <code>._abs(x)</code>; the
-arguments are evaluated before the call, as the core's are.</p>
-<p>Skipped, <code>abs(-2)</code> gives "undeclared 'abs'";
-<code>._abs(-2)</code> names it for sure (VY), and a program may still
-bind one of the names itself:
-<code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
-is the eager repetition <code>s ~* n</code>, no keyword.</p>
-<p>Not bare (ARN, 2026-12-20), their full forms stay:
-<code>._mark(x)</code>, <code>._mark_once_if(c, x)</code>,
-<code>._violation(x)</code>, <code>._unset()</code>,
-<code>._near(x, y, e)</code>; the bit functions,
-<code>._bitand(a, b)</code> and the rest, bare by
-<code>use("bits", __MAIN__)</code>; the levels <code>._alert(x)</code>,
-<code>._err(x)</code>, <code>._notice(x)</code>, <code>._info(x)</code>,
-<code>._dbg(x)</code>, <code>._panic(x)</code>, <code>._abort(x)</code>,
-bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
-loaded by themselves, so they stay small.</p>
-<p>Not here either: the reserved constants True, False, Pi, Euler, null
-(written ∅ too) and oo live directly under <code>__CORE__</code> (ASH
-additions 5, 18, 35, 36): written bare, never called, with no
-<code>._</code> form, and no binding takes one.</p>
-<ul>
-<li>abs(x) → ._abs(x)</li>
-<li>warn(x) → ._warn(x)</li>
-<li>error(x) → ._error(x)</li>
-<li>errorf(x) → ._errorf(x)</li>
-<li>len(x) → ._len(x)</li>
-<li>now(x) → ._now(x)</li>
-<li>pack(x) → ._pack(x)</li>
-<li>open(x) → ._open(x)</li>
-<li>signal(x) → ._signal(x)</li>
-<li>repeat(x) → ._repeat(x)</li>
-<li>sqrt(x) → ._sqrt(x)</li>
-<li>exp(x) → ._exp(x)</li>
-<li>log(x) → ._log(x)</li>
-<li>named(x) → ._named(x)</li>
-<li>template(x) → ._template(x)</li>
-<li>time(x) → ._time(x)</li>
-<li>today(x) → ._today(x)</li>
-<li>unpack(x) → ._unpack(x)</li>
-<li>task(x) → ._task(x)</li>
-<li>timer(s) → ._timer(s) -- a wait, a task that is awaited (AQJ, batch
-84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds
-of the tasks (pure)</li>
-<li>apply(f, L) → L._apply(f) -- the list is the receiver (the author,
-2026-11-28: "The dot-underscore-names should be their base form.");
-<code>._apply(f, L)</code> keeps gp's order</li>
-<li>await(x) → ._await(x)</li>
-<li>call(f, L) → L._call(f)</li>
-<li>ceil(x) → ._ceil(x)</li>
-<li>cmp(x) → ._cmp(x)</li>
-<li>col(x) → ._col(x)</li>
-<li>convert(x) → ._convert(x)</li>
-<li>dict(x) → ._dict(x)</li>
-<li>dot(x) → ._dot(x)</li>
-<li>exit_status(x) → ._exit_status(x)</li>
-<li>floor(x) → ._floor(x)</li>
-<li>fold(f, a, L) → L._fold(f, a)</li>
-<li>max(x) → ._max(x)</li>
-<li>min(x) → ._min(x)</li>
-<li>prod(x) → ._prod(x)</li>
-<li>round(x) → ._round(x)</li>
-<li>scan(f, a, L) → L._scan(f, a)</li>
-<li>select(p, L) → L._select(p)</li>
-<li>set(x) → ._set(x)</li>
-<li>shift(x) → ._shift(x)</li>
-<li>sort(L, f) → L._sort(f)</li>
-<li>sum(x) → ._sum(x)</li>
-<li>swap(x) → ._swap(x)</li>
-<li>t(x) → ._t(x)</li>
-<li>transpose(x) → ._transpose(x)</li>
-<li>truncate(x) → ._truncate(x)</li>
-<li>gcd(x, y) → ._gcd(x, y) -- the number theory of gp, AHO (the author,
-2026-12-03), and Mod with lift and centerlift, AHP</li>
-<li>lcm(x, y) → ._lcm(x, y)</li>
-<li>valuation(x, p) → ._valuation(x, p)</li>
-<li>logint(x, b) → ._logint(x, b)</li>
-<li>sqrtint(x) → ._sqrtint(x)</li>
-<li>sqrtnint(x, k) → ._sqrtnint(x, k)</li>
-<li>binomial(n, k) → ._binomial(n, k)</li>
-<li>Mod(a, n) → ._Mod(a, n)</li>
-<li>lift(m) → ._lift(m)</li>
-<li>centerlift(m) → ._centerlift(m)</li>
-<li>num(s) → ._num(s) -- the views named by their target type (AQP,
-batch 86): the number a str writes, a number as it is</li>
-<li>real(x) → ._real(x) -- a number with a real value, as it is</li>
-<li>grapheme(s) → ._grapheme(s) -- the characters of a str, a list of
-str</li>
-<li>unicode(c) → ._unicode(c) -- what Unicode says of a code point; the
-code point of a name</li>
-<li>NFC(s) → ._NFC(s) -- s in a Unicode normalization form, as NFD,
-NFKC, NFKD, NF1C</li>
-<li>NFD(s) → ._NFD(s)</li>
-<li>NFKC(s) → ._NFKC(s)</li>
-<li>NFKD(s) → ._NFKD(s)</li>
-<li>NF1C(s) → ._NF1C(s)</li>
-<li>round.half_to_even(x) → ._round.half_to_even(x) -- round's name
-space, as the other round.half_…</li>
-<li>mark_once(x) → ._mark_once(x) -- mark_once, field and the name
-spaces env, fs, process (queue 175, the author, 2026-12-02), the
-core's</li>
-<li>field(r, k) → ._field(r, k)</li>
-<li>env.get(k) → ._env.get(k) -- as [key](._env)</li>
-<li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
-<li>process.start_time() → ._process.start_time()</li>
-</ul>
-<p><a id="bare_004"></a></p>
-<h3 id="bare_004-bare_004"><code>bare_004</code> (bare_004)</h3>
-<p>reverse, opt, split and cat, for filters (queue 155; the author,
-2026-12-01: "AFO: OK")</p>
-<p>The startup module has <code>reverse(L)</code>,
-<code>opt(args, spec)</code>, <code>str.split(s, x)</code> and
-<code>cat(L)</code>; this module gives their bare spellings, each
-another way of writing its core name, as <code>bare_003</code> does.
-Beside them the startup module has <code>str.contains(s, t)</code>,
-<code>str.index(s, t)</code>, <code>str.splitw(s)</code> and
-<code>str.chomp(s)</code>, in the name space <code>str</code>, which no
-bare module gives.</p>
-<p>A handle is a stream of its items (AHU, 2026-12-03), each line with
-its end, walked by <code>for(line &lt;- stdin, …)</code> and
-<code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
-off.
-<code class="long">opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])</code>
-gives the options by name and the operands as <code>arg:</code>; a wrong
-argument writes the usage line on standard error and ends the program
-with status 2.</p>
-<p>Skipped, <code>reverse(L)</code> gives "undeclared 'reverse'";
-<code>._reverse(L)</code> names it for sure, and a program may still
-bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
-<ul>
-<li>reverse(L) → ._reverse(L)</li>
-<li>opt(a, s, o) → ._opt(a, s, o)</li>
-<li>opt.usage(s, o) → ._opt.usage(s, o) -- opt's name space (queue
-175)</li>
-<li>split(s, x) → ._split(s, x) -- str.split(s, x), s._split(x): x a
-separator, a regex, a length (with rest: True or False); split(s) the
-characters</li>
-<li>cat(L) → ._cat(L) -- fs.cat(L), one handle over the files L names
-(batch 125)</li>
-</ul>
-<p><a id="bare_005"></a></p>
-<h3 id="bare_005-bare_005"><code>bare_005</code> (bare_005)</h3>
-<p>regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are
-we postponing having regex-functionality? grep has -E.")</p>
-<p>The startup module has the regular expressions of the spec:
-<code>regex(s)</code> and the literal <code>re"…"</code>,
-<code>match(r, s)</code>, <code>matchall(r, s)</code> and
-<code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
-grapheme clusters, on a [byte] by bytes; this module gives their bare
-spellings, each another way of writing its core name, as
-<code>bare_003</code> does. A split by a regex is no function of its own
-(queue 173, 2026-12-02): <code>str.split(s, r)</code>,
-<code>s._split(r)</code>, the pieces and each match's groups between
-them.</p>
-<p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
-<code>._match(re"a", "a")</code> names it for sure, and a program may
-still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
-<ul>
-<li>regex(s) → ._regex(s)</li>
-<li>match(r, s) → ._match(r, s)</li>
-<li>matchall(r, s) → ._matchall(r, s)</li>
-<li>subst(r, s, t) → ._subst(r, s, t)</li>
 </ul>
 <p><a id="ber"></a></p>
 <h3 id="ber-types"><code>ber</code> (types)</h3>
@@ -1847,11 +1662,11 @@ str of the code points L, str([65]) is "A"</p>
 <p>the continued fraction of the nearest of x's convergents:
 contfrac.nearest(1/3) is [0,3]</p>
 <p><a id="convert"></a></p>
-<h3 id="convertp-x-data"><code>convert(p, x)</code> (data)</h3>
+<h3 id="convertx-p-data"><code>convert(x, p)</code> (data)</h3>
 <p>x through the pair p= [r, w]: read by r, written by w, its named
 fields passed on (A05.8); x a str or a [byte], the result a [byte]</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;2026-31&quot;); convert([t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}], s)</code></td><td class="r"><code>b&quot;31/2026&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= &quot;2026-31&quot;); convert(s, [t{y:$uint &quot;-&quot; d:$uint}, t{d:$uint &quot;/&quot; y:$uint}])</code></td><td class="r"><code>b&quot;31/2026&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#named"><code>named</code></a>, <a
@@ -2075,14 +1890,14 @@ multiple of it (UF, VA)</p>
 <p>Calls: <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="fold"></a></p>
-<h3 id="foldf-a1-l-lists"><code>fold(f, @a[...1], L)</code> (lists)</h3>
+<h3 id="foldl-f-a1-lists"><code>fold(L, f, @a[...1])</code> (lists)</h3>
 <p>f of the result so far and each element of L in turn, from the first
-element's value or from the start a; fold(f, L) of an empty list: undef;
+element's value or from the start a; fold(L, f) of an empty list: undef;
 of a record an element is its key and value together, .k and .v</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); fold((a, b) -&gt; a + b, L)</code></td><td class="r"><code>10</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); fold((a, b) -&gt; a - b, 10, L)</code></td><td class="r"><code>7</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); fold((s, e) -&gt; s + e.v, 0, d)</code></td><td class="r"><code>3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); fold(L, (a, b) -&gt; a + b)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2]); fold(L, (a, b) -&gt; a - b, 10)</code></td><td class="r"><code>7</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); fold(d, (s, e) -&gt; s + e.v, 0)</code></td><td class="r"><code>3</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -2115,9 +1930,9 @@ sprintf (A117)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%s|%s&quot;), [&quot;ab&quot;, &quot;cd&quot;]))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(format.format(&quot;%5d|%s&quot;), b&quot;   42|ab&quot;)</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack(format.format(&quot;%5d|%s&quot;), [[b&quot;   &quot;, [[42]]], &quot;ab&quot;]))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([&quot;ab&quot;, &quot;cd&quot;], format.format(&quot;%s|%s&quot;)))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;   42|ab&quot;, format.format(&quot;%5d|%s&quot;))</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([[b&quot;   &quot;, [[42]]], &quot;ab&quot;], format.format(&quot;%5d|%s&quot;)))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
@@ -2593,9 +2408,9 @@ id="mark_once_ifc-key-v-program"><code>mark_once_if(c, "key", @v)</code>
 <p>mark_once when the bool c is True; once the flag is set c is not
 evaluated</p>
 <p><a id="match"></a></p>
-<h3 id="matchr-s-text"><code>match(r, s)</code> (text)</h3>
+<h3 id="matchs-r-text"><code>match(s, r)</code> (text)</h3>
 <p>whether the regex r matches in the str or [byte] s, a normal answer,
-no state (AQK): without groups True or False, so match(re"a$", s)
+no state (AQK): without groups True or False, so match(s, re"a$")
 &amp;&amp; … is a guard; with groups the leftmost match as its tree
 (AQM): node 0 the whole match, then a node for each group by the number
 of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos
@@ -2605,17 +2420,17 @@ undef; then re, subject and the views text, pre, post and capture (the
 groups' texts); a repeated group keeps its last round; [] when there is
 none</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(re&quot;(\d+)-(\d+)&quot;, &quot;on 2024-12&quot;)); [m.text, m[1].text, m[2].pos, m.pre, m.capture]</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,8,&quot;on &quot;, [&quot;2024&quot;,&quot;12&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(re&quot;a$&quot;, &quot;ba&quot;), match(re&quot;a$&quot;, &quot;ab&quot;), match(re&quot;(a)$&quot;, &quot;ab&quot;)]</code></td><td class="r"><code>[True,False, [,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(&quot;on 2024-12&quot;, re&quot;(\d+)-(\d+)&quot;)); [m.text, m[1].text, m[2].pos, m.pre, m.capture]</code></td><td class="r"><code>[&quot;2024-12&quot;,&quot;2024&quot;,8,&quot;on &quot;, [&quot;2024&quot;,&quot;12&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[match(&quot;ba&quot;, re&quot;a$&quot;), match(&quot;ab&quot;, re&quot;a$&quot;), match(&quot;ab&quot;, re&quot;(a)$&quot;)]</code></td><td class="r"><code>[True,False, [,]]</code></td></tr>
 </table></div>
 <p><a id="matchall"></a></p>
-<h3 id="matchallr-s-text"><code>matchall(r, s)</code> (text)</h3>
+<h3 id="matchalls-r-text"><code>matchall(s, r)</code> (text)</h3>
 <p>every match of the regex r in s, left to right, each as its tree (as
 match gives one with groups; AQM), a lazy list: a tree is made when it
 is read, the next match looked for when the walk gets there; an empty
 match right after a match is none (RE2's rule)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[m.text | m &lt;- matchall(re&quot;a+&quot;, &quot;caaba&quot;)]</code></td><td class="r"><code>[&quot;aa&quot;,&quot;a&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[m.text | m &lt;- matchall(&quot;caaba&quot;, re&quot;a+&quot;)]</code></td><td class="r"><code>[&quot;aa&quot;,&quot;a&quot;]</code></td></tr>
 </table></div>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
@@ -2792,12 +2607,12 @@ int._or(a, b, …) is the first of the numbers that is not 0, else 0, for
 an order by more than one thing: int._or(cmp(b.v, a.v), cmp(a.k,
 b.k))</p>
 <p><a id="pack"></a></p>
-<h3 id="packt-v-data"><code>pack(t, v)</code> (data)</h3>
+<h3 id="packv-t-data"><code>pack(v, t)</code> (data)</h3>
 <p>the bytes the template t writes of the value v (Perl's pack, as a
-tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
+tree): pack([[65, 66]], t{C*}); it takes what unpack(b, t) gave back,
 texts as they were read; a template that reads text only writes a str as
-one: pack(t{a}, ["é"]), its counts and padding in characters:
-pack(t{a[3]}, ["é"]) is b"\x{c3}\x{a9}\x{00}\x{00}"</p>
+one: pack(["é"], t{a}), its counts and padding in characters:
+pack(["é"], t{a[3]}) is b"\x{c3}\x{a9}\x{00}\x{00}"</p>
 <p><a id="panic"></a></p>
 <h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
 <p>writes the line of the level panic to standard error (time, level,
@@ -3038,12 +2853,12 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 Perl's printf with \n: sayf("%d items", n); sayf(@L) takes the format
 out of L too, its first element</p>
 <p><a id="scan"></a></p>
-<h3 id="scanf-a1-l-lists"><code>scan(f, @a[...1], L)</code> (lists)</h3>
+<h3 id="scanl-f-a1-lists"><code>scan(L, f, @a[...1])</code> (lists)</h3>
 <p>the values a <a href="#fold"><code>fold</code></a> passes through,
 one per element of L</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>scan((a, b) -&gt; a + b, [1, 2, 3])</code></td><td class="r"><code>[1,3,6]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); scan((s, e) -&gt; s + e.v, 0, d)</code></td><td class="r"><code>[b:2,a:3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>scan([1, 2, 3], (a, b) -&gt; a + b)</code></td><td class="r"><code>[1,3,6]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); scan(d, (s, e) -&gt; s + e.v, 0)</code></td><td class="r"><code>[b:2,a:3]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -3052,16 +2867,16 @@ href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a></p>
 <p><a id="select"></a></p>
-<h3 id="selectf-l-lists"><code>select(f, L)</code> (lists)</h3>
+<h3 id="selectl-f-lists"><code>select(L, f)</code> (lists)</h3>
 <p>the elements of L for which f holds, lazily, as [x | x &lt;- L,
-f(x)]; apply(g, select(f, L)) as [g(x) | x &lt;- L, f(x)] (gp's select;
+f(x)]; apply(select(L, f), g) as [g(x) | x &lt;- L, f(x)] (gp's select;
 ZN; queue 594)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select((x) -&gt; 0 == x % 2, L)</code></td><td class="r"><code>[2,4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select(L, (x) -&gt; 0 == x % 2)</code></td><td class="r"><code>[2,4]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[2,4]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); apply((x) -&gt; x^2, select((x) -&gt; 0 == x % 2, L))</code></td><td class="r"><code>[4,16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); apply(select(L, (x) -&gt; 0 == x % 2), (x) -&gt; x^2)</code></td><td class="r"><code>[4,16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); select((e) -&gt; 1 &lt; e.v, d)</code></td><td class="r"><code>[b:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); select(d, (e) -&gt; 1 &lt; e.v)</code></td><td class="r"><code>[b:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); [e | e &lt;- d, 1 &lt; e.v]</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.packed"><code>__CORE__.packed</code></a>,
@@ -3404,7 +3219,7 @@ common helper.")</p>
 <p>the version of Unicode the text functions follow, [major, minor,
 update]</p>
 <p><a id="subst"></a></p>
-<h3 id="substr-s-t-count-oo-text"><code>subst(r, s, t, count= oo)</code>
+<h3 id="substs-r-t-count-oo-text"><code>subst(s, r, t, count= oo)</code>
 (text)</h3>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
@@ -3414,8 +3229,8 @@ match, m[1].text a group's text, m.y.text the group named y), its value,
 of s's kind, put in as it is (queue 384, as Python's re.sub with a
 function)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(\w+)@&quot;, &quot;ann@ bob@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, &quot;Ada Lovelace&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;ann@ bob@&quot;, re&quot;(\w+)@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;Ada Lovelace&quot;, re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#t"><code>t</code></a></p>
@@ -3661,18 +3476,18 @@ low group first</p>
 <p>the record of the code point x (its name:, …); of a str, the code
 point named so</p>
 <p><a id="unpack"></a></p>
-<h3 id="unpackt-b-data"><code>unpack(t, b)</code> (data)</h3>
+<h3 id="unpackb-t-data"><code>unpack(b, t)</code> (data)</h3>
 <p>the value the template t reads from the bytes b, all it read kept:
-unpack(t{C}, b"A") is [65]; from a str by its grapheme clusters, its
-text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
+unpack(b"A", t{C}) is [65]; from a str by its grapheme clusters, its
+text fields str (AOC addition 7): unpack("e\u{301}x", t{a1 a*}) is ["é",
 "x"]; a template bound to a name is a pattern in another, &amp;name
-(&amp;module.name): with my(ip= t{%[0-9]+ "." %[0-9]+}),
-unpack(t{at:&amp;ip}, "10.2") is [at: "10.2"], a pattern of texts gives
-the text it read; a repeat that took too much gives back by itself, and
-of the ways that fit the first comes out, more rounds before fewer:
-unpack(t{%[a-z]* "a" x*}, "banal") is ["ban", "a", b"l"]; unpack.[stats:
-True](t, b) is the list of that value and what each item did (its tries,
-misses, bytes read, characters given back)</p>
+(&amp;module.name): with my(ip= t{%[0-9]+ "." %[0-9]+}), unpack("10.2",
+t{at:&amp;ip}) is [at: "10.2"], a pattern of texts gives the text it
+read; a repeat that took too much gives back by itself, and of the ways
+that fit the first comes out, more rounds before fewer: unpack("banal",
+t{%[a-z]* "a" x*}) is ["ban", "a", b"l"]; unpack.[stats: True](t, b) is
+the list of that value and what each item did (its tries, misses, bytes
+read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>

@@ -191,34 +191,36 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
-<code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
-own, give the short spellings over them. Each is loaded by default, so
-every other document is written with them; a program skips one with
+<code>__CORE__</code> ones, and every method its bare name, made from
+its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
+modules <code>bare_0*</code>, rud1's own, give the few short names no
+definition of a method says. Each is loaded by default, so every other
+document is written with them; a program skips one with
 <code>no("bare_002")</code>, to the end of its block, or with
 <code>-p.bare.skip=bare_002</code> for its source. Trudi loads every
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-the-programs-end-embed-decimal-contfrac-a981-queue-175"><code>bare_000</code>:
-the program's end, embed, decimal, contfrac (A98.1; queue 175)</h2>
-<p>The core has <code>._exit(n)</code>, also written
-<code>__CORE__.exit(n)</code>; this module gives its short spelling,
-<code>exit(n)</code>. <code>my(…)</code>, with its chain
-(<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
+id="bare_000-embed-and-the-name-spaces-env-fs-process-a981-queue-175"><code>bare_000</code>:
+embed and the name spaces env, fs, process (A98.1; queue 175)</h2>
+<p>Every method of the language has its bare name by itself (ASH
+addition 104): <code>f(x, …)</code> is <code>x._f(…)</code>, the value
+first, <code>sort(L)</code> is <code>L._sort()</code>,
+<code>fold(L, f, a)</code> is <code>L._fold(f, a)</code>,
+<code>exit(n)</code> ends the program. No list says so, the definitions
+do. The bare modules give only what no method of a value says: this one
+<code>embed(…)</code> (with <code>embed.dir(…)</code>), the core's
+<code>._embed(…)</code>, and the name spaces <code>env</code>,
+<code>fs</code> and <code>process</code>. <code>my(…)</code>, with its
+chain (<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
 <code>use(…)</code> and <code>no(…)</code> are the core's own names
 (T04, batch 111): reserved, one fixed meaning, there whether this module
 is loaded or not. So are the types, <code>str</code>, <code>uint</code>,
 <code>list</code>, the short <code>int</code>, <code>nat</code>,
 <code>rat</code>, the native <code>s8</code> to <code>s128</code> and
 <code>u1</code> to <code>u128</code> (batch 117).</p>
-<p>The core keeps few other bare names (the author, 2026-12-02: "Even
-use can be created (early) in bare_000, etc. Yes, get rid of anything
-feasible."): this module gives early <code>embed(…)</code> (with
-<code>embed.dir(…)</code>), the core's <code>._embed(…)</code>;
-<code>decimal(x, d)</code> and <code>contfrac(x)</code>, no types, are
-<code>._decimal(x, d)</code> and <code>._contfrac(x)</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -234,10 +236,10 @@ wants. rud1's own startup and modules are not bound by a program's
 rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
 <code>rud1 --check-style</code> (A98.2).</p>
-<p>Skipped, <code>exit(1)</code> gives "undeclared 'exit'";
-<code>._exit(1)</code> names it for sure.</p>
+<p>Skipped, <code>embed("f")</code> gives "undeclared 'embed'";
+<code>._embed("f")</code> names it for sure.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:35.1%"><col style="width:64.9%"></colgroup>
+<colgroup><col style="width:39.5%"><col style="width:60.5%"></colgroup>
 
 <thead>
 <tr>
@@ -247,10 +249,6 @@ to a site's style check outside the compiler,
 </thead>
 <tbody>
 <tr>
-<td><code>exit(n)</code></td>
-<td><code>._exit(n)</code></td>
-</tr>
-<tr>
 <td><code>embed("data.txt")</code></td>
 <td><code>._embed("data.txt")</code></td>
 </tr>
@@ -259,12 +257,16 @@ to a site's style check outside the compiler,
 <td><code>._embed.dir("data")</code></td>
 </tr>
 <tr>
-<td><code>decimal(x, d)</code></td>
-<td><code>._decimal(x, d)</code> (decimal(s, d) reads a str (AQP))</td>
+<td><code>env.get(k)</code></td>
+<td><code>._env.get(k)</code> (as <a href="._env">key</a>)</td>
 </tr>
 <tr>
-<td><code>contfrac(x)</code></td>
-<td><code>._contfrac(x)</code> (as contfrac.nearest(x))</td>
+<td><code>fs.read(p)</code></td>
+<td><code>._fs.read(p)</code> (as the other fs. functions)</td>
+</tr>
+<tr>
+<td><code>process.start_time()</code></td>
+<td><code>._process.start_time()</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -348,19 +350,23 @@ reads, the starter writing, ._pipe.writer() one the child writes,
 </tbody>
 </table></div>
 <h2
-id="bare_002-the-bare-control-forms-and-the-tests-of-a-state-a871-a876-a877-a105"><code>bare_002</code>:
-the bare control forms and the tests of a state (A87.1, A87.6, A87.7,
-A105)</h2>
-<p>The core has the methods only; this module gives their bare
-spellings, each another way of writing its method, read by the compiler
-with the method's laziness (<code>and(a, b)</code> evaluates
-<code>b</code> only where <code>a</code> is True).</p>
-<p>Skipped, <code>if(c, a, b)</code> gives "undeclared 'if'",
+id="bare_002-the-loops-and-the-jumps-a871-a876-a877-a105"><code>bare_002</code>:
+the loops and the jumps (A87.1, A87.6, A87.7, A105)</h2>
+<p>The core has the methods only; this module gives the bare spellings
+no definition of a method says: <code>for(x &lt;- L, s)</code> binds a
+name, <code>while(c, s)</code> takes its condition again each round, and
+a jump belongs to no value. The other forms, <code>if(c, a, b)</code>,
+<code>and(a, b)</code>, <code>guard(x, h)</code>,
+<code>is_defined(x)</code>, are methods and have their bare names by
+themselves (ASH addition 104), with the method's laziness
+(<code>and(a, b)</code> evaluates <code>b</code> only where
+<code>a</code> is True).</p>
+<p>Skipped, <code>while(c, s)</code> gives "undeclared 'while'",
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
 <code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:17.3%"><col style="width:82.7%"></colgroup>
+<colgroup><col style="width:15.5%"><col style="width:84.5%"></colgroup>
 
 <thead>
 <tr>
@@ -369,15 +375,6 @@ of the names itself:
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>if(c, a, b)</code></td>
-<td><code>c._if(a, b)</code></td>
-</tr>
-<tr>
-<td><code>if(c1, a, c2, b, e)</code></td>
-<td><code>c1._if(a, c2, b, e)</code> (flat, as <code>elsif</code>;
-AQ)</td>
-</tr>
 <tr>
 <td><code>while(c, s)</code></td>
 <td><code>{c}._while(s)</code></td>
@@ -396,34 +393,6 @@ fold)</td>
 <tr>
 <td><code>for(i= a, b, s)</code></td>
 <td><code>[a .. b]._for((i) -&gt; s)</code></td>
-</tr>
-<tr>
-<td><code>and(a, b, c)</code></td>
-<td><code>a._and(b, c)</code> (short-circuit on the first)</td>
-</tr>
-<tr>
-<td><code>or(a, b, c)</code></td>
-<td><code>a._or(b, c)</code> (short-circuit on the first)</td>
-</tr>
-<tr>
-<td><code>not(a)</code></td>
-<td><code>a._not()</code> (or <code>!a</code>)</td>
-</tr>
-<tr>
-<td><code>xor(a, b)</code></td>
-<td><code>a._xor(b)</code></td>
-</tr>
-<tr>
-<td><code>guard(x, h)</code></td>
-<td><code>x._guard(h)</code></td>
-</tr>
-<tr>
-<td><code>is_defined(x)</code></td>
-<td><code>x._is_defined()</code> (the tests of a state, lazy as guard
-(the author, 2026-11-28); is_assigned and is_missing are not bare (ARN,
-2026-12-20): ._is_assigned(x), x a variable, and ._is_missing(p), p a
-parameter with a default, also written x._is_assigned(),
-p._is_missing())</td>
 </tr>
 <tr>
 <td><code>defer(e)</code></td>
@@ -461,443 +430,6 @@ the same)</td>
 <td><code>return(v)</code></td>
 <td><code>._return(v)</code> (the function's end with v (AID,
 2026-12-04): a leave never crosses a function boundary (AIB))</td>
-</tr>
-</tbody>
-</table></div>
-<h2
-id="bare_003-the-eager-builtins-the-author-2026-11-28-lets-move-those-to-the-bare-modules-side-as-well"><code>bare_003</code>:
-the eager builtins (the author, 2026-11-28: "let's move those to the
-bare-modules-side as well.")</h2>
-<p>The core keeps no bare name: this module gives the bare spellings of
-the eager builtins, of the core's and of the startup module's, each
-another way of writing its core name, <code>._abs(x)</code>; the
-arguments are evaluated before the call, as the core's are.</p>
-<p>Skipped, <code>abs(-2)</code> gives "undeclared 'abs'";
-<code>._abs(-2)</code> names it for sure (VY), and a program may still
-bind one of the names itself:
-<code class="long">my(abs(x)= if(x &lt; 0, -x, x))</code>. <code>repeat(s, n)</code>
-is the eager repetition <code>s ~* n</code>, no keyword.</p>
-<p>Not bare (ARN, 2026-12-20), their full forms stay:
-<code>._mark(x)</code>, <code>._mark_once_if(c, x)</code>,
-<code>._violation(x)</code>, <code>._unset()</code>,
-<code>._near(x, y, e)</code>; the bit functions,
-<code>._bitand(a, b)</code> and the rest, bare by
-<code>use("bits", __MAIN__)</code>; the levels <code>._alert(x)</code>,
-<code>._err(x)</code>, <code>._notice(x)</code>, <code>._info(x)</code>,
-<code>._dbg(x)</code>, <code>._panic(x)</code>, <code>._abort(x)</code>,
-bare by <code>use("syslog", __MAIN__)</code>. The bare modules are
-loaded by themselves, so they stay small.</p>
-<p>Not here either: the reserved constants True, False, Pi, Euler, null
-(written ∅ too) and oo live directly under <code>__CORE__</code> (ASH
-additions 5, 18, 35, 36): written bare, never called, with no
-<code>._</code> form, and no binding takes one.</p>
-<div class="tw"><table class="key">
-<colgroup><col style="width:31.0%"><col style="width:69.0%"></colgroup>
-
-<thead>
-<tr>
-<th>With <code>bare_003</code></th>
-<th>Without</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>abs(x)</code></td>
-<td><code>._abs(x)</code></td>
-</tr>
-<tr>
-<td><code>warn(x)</code></td>
-<td><code>._warn(x)</code></td>
-</tr>
-<tr>
-<td><code>error(x)</code></td>
-<td><code>._error(x)</code></td>
-</tr>
-<tr>
-<td><code>errorf(x)</code></td>
-<td><code>._errorf(x)</code></td>
-</tr>
-<tr>
-<td><code>len(x)</code></td>
-<td><code>._len(x)</code></td>
-</tr>
-<tr>
-<td><code>now(x)</code></td>
-<td><code>._now(x)</code></td>
-</tr>
-<tr>
-<td><code>pack(x)</code></td>
-<td><code>._pack(x)</code></td>
-</tr>
-<tr>
-<td><code>open(x)</code></td>
-<td><code>._open(x)</code></td>
-</tr>
-<tr>
-<td><code>signal(x)</code></td>
-<td><code>._signal(x)</code></td>
-</tr>
-<tr>
-<td><code>repeat(x)</code></td>
-<td><code>._repeat(x)</code></td>
-</tr>
-<tr>
-<td><code>sqrt(x)</code></td>
-<td><code>._sqrt(x)</code></td>
-</tr>
-<tr>
-<td><code>exp(x)</code></td>
-<td><code>._exp(x)</code></td>
-</tr>
-<tr>
-<td><code>log(x)</code></td>
-<td><code>._log(x)</code></td>
-</tr>
-<tr>
-<td><code>named(x)</code></td>
-<td><code>._named(x)</code></td>
-</tr>
-<tr>
-<td><code>template(x)</code></td>
-<td><code>._template(x)</code></td>
-</tr>
-<tr>
-<td><code>time(x)</code></td>
-<td><code>._time(x)</code></td>
-</tr>
-<tr>
-<td><code>today(x)</code></td>
-<td><code>._today(x)</code></td>
-</tr>
-<tr>
-<td><code>unpack(x)</code></td>
-<td><code>._unpack(x)</code></td>
-</tr>
-<tr>
-<td><code>task(x)</code></td>
-<td><code>._task(x)</code></td>
-</tr>
-<tr>
-<td><code>timer(s)</code></td>
-<td><code>._timer(s)</code> (a wait, a task that is awaited (AQJ, batch
-84): ._timer(s)._await() s seconds, ._timer(step: n)._await() n rounds
-of the tasks (pure))</td>
-</tr>
-<tr>
-<td><code>apply(f, L)</code></td>
-<td><code>L._apply(f)</code> (the list is the receiver (the author,
-2026-11-28: "The dot-underscore-names should be their base form.");
-<code>._apply(f, L)</code> keeps gp's order)</td>
-</tr>
-<tr>
-<td><code>await(x)</code></td>
-<td><code>._await(x)</code></td>
-</tr>
-<tr>
-<td><code>call(f, L)</code></td>
-<td><code>L._call(f)</code></td>
-</tr>
-<tr>
-<td><code>ceil(x)</code></td>
-<td><code>._ceil(x)</code></td>
-</tr>
-<tr>
-<td><code>cmp(x)</code></td>
-<td><code>._cmp(x)</code></td>
-</tr>
-<tr>
-<td><code>col(x)</code></td>
-<td><code>._col(x)</code></td>
-</tr>
-<tr>
-<td><code>convert(x)</code></td>
-<td><code>._convert(x)</code></td>
-</tr>
-<tr>
-<td><code>dict(x)</code></td>
-<td><code>._dict(x)</code></td>
-</tr>
-<tr>
-<td><code>dot(x)</code></td>
-<td><code>._dot(x)</code></td>
-</tr>
-<tr>
-<td><code>exit_status(x)</code></td>
-<td><code>._exit_status(x)</code></td>
-</tr>
-<tr>
-<td><code>floor(x)</code></td>
-<td><code>._floor(x)</code></td>
-</tr>
-<tr>
-<td><code>fold(f, a, L)</code></td>
-<td><code>L._fold(f, a)</code></td>
-</tr>
-<tr>
-<td><code>max(x)</code></td>
-<td><code>._max(x)</code></td>
-</tr>
-<tr>
-<td><code>min(x)</code></td>
-<td><code>._min(x)</code></td>
-</tr>
-<tr>
-<td><code>prod(x)</code></td>
-<td><code>._prod(x)</code></td>
-</tr>
-<tr>
-<td><code>round(x)</code></td>
-<td><code>._round(x)</code></td>
-</tr>
-<tr>
-<td><code>scan(f, a, L)</code></td>
-<td><code>L._scan(f, a)</code></td>
-</tr>
-<tr>
-<td><code>select(p, L)</code></td>
-<td><code>L._select(p)</code></td>
-</tr>
-<tr>
-<td><code>set(x)</code></td>
-<td><code>._set(x)</code></td>
-</tr>
-<tr>
-<td><code>shift(x)</code></td>
-<td><code>._shift(x)</code></td>
-</tr>
-<tr>
-<td><code>sort(L, f)</code></td>
-<td><code>L._sort(f)</code></td>
-</tr>
-<tr>
-<td><code>sum(x)</code></td>
-<td><code>._sum(x)</code></td>
-</tr>
-<tr>
-<td><code>swap(x)</code></td>
-<td><code>._swap(x)</code></td>
-</tr>
-<tr>
-<td><code>t(x)</code></td>
-<td><code>._t(x)</code></td>
-</tr>
-<tr>
-<td><code>transpose(x)</code></td>
-<td><code>._transpose(x)</code></td>
-</tr>
-<tr>
-<td><code>truncate(x)</code></td>
-<td><code>._truncate(x)</code></td>
-</tr>
-<tr>
-<td><code>gcd(x, y)</code></td>
-<td><code>._gcd(x, y)</code> (the number theory of gp, AHO (the author,
-2026-12-03), and Mod with lift and centerlift, AHP)</td>
-</tr>
-<tr>
-<td><code>lcm(x, y)</code></td>
-<td><code>._lcm(x, y)</code></td>
-</tr>
-<tr>
-<td><code>valuation(x, p)</code></td>
-<td><code>._valuation(x, p)</code></td>
-</tr>
-<tr>
-<td><code>logint(x, b)</code></td>
-<td><code>._logint(x, b)</code></td>
-</tr>
-<tr>
-<td><code>sqrtint(x)</code></td>
-<td><code>._sqrtint(x)</code></td>
-</tr>
-<tr>
-<td><code>sqrtnint(x, k)</code></td>
-<td><code>._sqrtnint(x, k)</code></td>
-</tr>
-<tr>
-<td><code>binomial(n, k)</code></td>
-<td><code>._binomial(n, k)</code></td>
-</tr>
-<tr>
-<td><code>Mod(a, n)</code></td>
-<td><code>._Mod(a, n)</code></td>
-</tr>
-<tr>
-<td><code>lift(m)</code></td>
-<td><code>._lift(m)</code></td>
-</tr>
-<tr>
-<td><code>centerlift(m)</code></td>
-<td><code>._centerlift(m)</code></td>
-</tr>
-<tr>
-<td><code>num(s)</code></td>
-<td><code>._num(s)</code> (the views named by their target type (AQP,
-batch 86): the number a str writes, a number as it is)</td>
-</tr>
-<tr>
-<td><code>real(x)</code></td>
-<td><code>._real(x)</code> (a number with a real value, as it is)</td>
-</tr>
-<tr>
-<td><code>grapheme(s)</code></td>
-<td><code>._grapheme(s)</code> (the characters of a str, a list of
-str)</td>
-</tr>
-<tr>
-<td><code>unicode(c)</code></td>
-<td><code>._unicode(c)</code> (what Unicode says of a code point; the
-code point of a name)</td>
-</tr>
-<tr>
-<td><code>NFC(s)</code></td>
-<td><code>._NFC(s)</code> (s in a Unicode normalization form, as NFD,
-NFKC, NFKD, NF1C)</td>
-</tr>
-<tr>
-<td><code>NFD(s)</code></td>
-<td><code>._NFD(s)</code></td>
-</tr>
-<tr>
-<td><code>NFKC(s)</code></td>
-<td><code>._NFKC(s)</code></td>
-</tr>
-<tr>
-<td><code>NFKD(s)</code></td>
-<td><code>._NFKD(s)</code></td>
-</tr>
-<tr>
-<td><code>NF1C(s)</code></td>
-<td><code>._NF1C(s)</code></td>
-</tr>
-<tr>
-<td><code>round.half_to_even(x)</code></td>
-<td><code>._round.half_to_even(x)</code> (round's name space, as the
-other round.half_…)</td>
-</tr>
-<tr>
-<td><code>mark_once(x)</code></td>
-<td><code>._mark_once(x)</code> (mark_once, field and the name spaces
-env, fs, process (queue 175, the author, 2026-12-02), the core's)</td>
-</tr>
-<tr>
-<td><code>field(r, k)</code></td>
-<td><code>._field(r, k)</code></td>
-</tr>
-<tr>
-<td><code>env.get(k)</code></td>
-<td><code>._env.get(k)</code> (as <a href="._env">key</a>)</td>
-</tr>
-<tr>
-<td><code>fs.read(p)</code></td>
-<td><code>._fs.read(p)</code> (as the other fs. functions)</td>
-</tr>
-<tr>
-<td><code>process.start_time()</code></td>
-<td><code>._process.start_time()</code></td>
-</tr>
-</tbody>
-</table></div>
-<h2
-id="bare_004-reverse-opt-split-and-cat-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
-reverse, opt, split and cat, for filters (queue 155; the author,
-2026-12-01: "AFO: OK")</h2>
-<p>The startup module has <code>reverse(L)</code>,
-<code>opt(args, spec)</code>, <code>str.split(s, x)</code> and
-<code>cat(L)</code>; this module gives their bare spellings, each
-another way of writing its core name, as <code>bare_003</code> does.
-Beside them the startup module has <code>str.contains(s, t)</code>,
-<code>str.index(s, t)</code>, <code>str.splitw(s)</code> and
-<code>str.chomp(s)</code>, in the name space <code>str</code>, which no
-bare module gives.</p>
-<p>A handle is a stream of its items (AHU, 2026-12-03), each line with
-its end, walked by <code>for(line &lt;- stdin, …)</code> and
-<code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
-off.
-<code class="long">opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])</code>
-gives the options by name and the operands as <code>arg:</code>; a wrong
-argument writes the usage line on standard error and ends the program
-with status 2.</p>
-<p>Skipped, <code>reverse(L)</code> gives "undeclared 'reverse'";
-<code>._reverse(L)</code> names it for sure, and a program may still
-bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
-<div class="tw"><table class="key">
-<colgroup><col style="width:20.2%"><col style="width:79.8%"></colgroup>
-
-<thead>
-<tr>
-<th>With <code>bare_004</code></th>
-<th>Without</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>reverse(L)</code></td>
-<td><code>._reverse(L)</code></td>
-</tr>
-<tr>
-<td><code>opt(a, s, o)</code></td>
-<td><code>._opt(a, s, o)</code></td>
-</tr>
-<tr>
-<td><code>opt.usage(s, o)</code></td>
-<td><code>._opt.usage(s, o)</code> (opt's name space (queue 175))</td>
-</tr>
-<tr>
-<td><code>split(s, x)</code></td>
-<td><code>._split(s, x)</code> (str.split(s, x), s._split(x): x a
-separator, a regex, a length (with rest: True or False); split(s) the
-characters)</td>
-</tr>
-<tr>
-<td><code>cat(L)</code></td>
-<td><code>._cat(L)</code> (fs.cat(L), one handle over the files L names
-(batch 125))</td>
-</tr>
-</tbody>
-</table></div>
-<h2
-id="bare_005-regex-match-matchall-and-subst-afw-a-the-author-2026-12-01-are-we-postponing-having-regex-functionality-grep-has--e"><code>bare_005</code>:
-regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we
-postponing having regex-functionality? grep has -E.")</h2>
-<p>The startup module has the regular expressions of the spec:
-<code>regex(s)</code> and the literal <code>re"…"</code>,
-<code>match(r, s)</code>, <code>matchall(r, s)</code> and
-<code>subst(r, s, t)</code>, RE2's syntax and semantics on a str by
-grapheme clusters, on a [byte] by bytes; this module gives their bare
-spellings, each another way of writing its core name, as
-<code>bare_003</code> does. A split by a regex is no function of its own
-(queue 173, 2026-12-02): <code>str.split(s, r)</code>,
-<code>s._split(r)</code>, the pieces and each match's groups between
-them.</p>
-<p>Skipped, <code>match(re"a", "a")</code> gives "undeclared 'match'";
-<code>._match(re"a", "a")</code> names it for sure, and a program may
-still bind one of the names itself: <code>my(match(s)= s)</code>.</p>
-<div class="tw"><table class="key">
-<colgroup><col style="width:46.7%"><col style="width:53.3%"></colgroup>
-
-<thead>
-<tr>
-<th>With <code>bare_005</code></th>
-<th>Without</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>regex(s)</code></td>
-<td><code>._regex(s)</code></td>
-</tr>
-<tr>
-<td><code>match(r, s)</code></td>
-<td><code>._match(r, s)</code></td>
-</tr>
-<tr>
-<td><code>matchall(r, s)</code></td>
-<td><code>._matchall(r, s)</code></td>
-</tr>
-<tr>
-<td><code>subst(r, s, t)</code></td>
-<td><code>._subst(r, s, t)</code></td>
 </tr>
 </tbody>
 </table></div>

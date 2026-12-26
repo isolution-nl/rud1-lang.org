@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -395,7 +395,7 @@ A binary operator has the name `_op_`, one token without spaces, and the name is
 function as a value. The names are sealed: a script can't rebind `_+_`.
 
 ```text
-[rud1] [fold(_+_, [1..10]), _*_(6, 7), scan(_+_, [3, 1, 2])]  \\> [55,42, [3,4,6]]
+[rud1] [fold([1..10], _+_), _*_(6, 7), scan([3, 1, 2], _+_)]  \\> [55,42, [3,4,6]]
 [rud1] my(_+_= 5); 1  \\> 1:4 error '_+_': names starting with '_' belong to the language
 ```
 
@@ -415,7 +415,7 @@ argument is seldom meant so. Scala's `List(1, 2, 3).map(_ * 10)` gives
 `List(10, 20, 30)`, Elixir's `Enum.map([1,2,3], &(&1 * 10))` gives `[10, 20, 30]`.
 
 ```text
-[rud1] [sum([1..10], _1^2), fold(_1 + 2 * _2, [1, 2, 3])]  \\> [385,11]
+[rud1] [sum([1..10], _1^2), fold([1, 2, 3], _1 + 2 * _2)]  \\> [385,11]
 [rud1] my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\> [2,2]
 1:29 warning: '_1' alone makes the argument of 'h' the function x -> x: for a function of the whole, write 'x -> …' around the call [W0e88ef]
 ```
@@ -599,13 +599,13 @@ error. The check goes beyond syntax: two variants of a `|` that can read the sam
 refused, with the shortest such text in the message; `||` ("or else") lets the first win.
 
 ```text
-[rud1] unpack(t{magic:a4 w:n}, b"\x{89}PNG\x{00}\x{10}")  \\> [magic:b"\x{89}PNG",w:16]
-[rud1] unpack(t{n a[=k]}, b"A")  \\> 1:8 error template 1:5: the count =k is not named before its use
+[rud1] unpack(b"\x{89}PNG\x{00}\x{10}", t{magic:a4 w:n})  \\> [magic:b"\x{89}PNG",w:16]
+[rud1] unpack(b"A", t{n a[=k]})  \\> 1:14 error template 1:5: the count =k is not named before its use
 ```
 
 ```text
 [rud1]
-unpack(t{%[0-9A-Fa-f]+ | %[0-9]+}, b"15")
+unpack(b"15", t{%[0-9A-Fa-f]+ | %[0-9]+})
 ```
 
 Output:
@@ -616,13 +616,13 @@ Output:
 Standard error:
 
 ```text
-1:8 error template 1:1: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
+1:15 error template 1:1: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
 ```
 
 Reason (history): a template in a cooked `"…"` was unreadable (`a["\n"]` became
 `"a[\"\\n\"]"`), hence the raw literal; the check on variants has to hold for every input,
 as a search over short texts "would leave a silent hole". Status: built: the literal, the
-parser and its checks (generations 23 to 28), `unpack(t, b)` on a `[byte]` (generation
+parser and its checks (generations 23 to 28), `unpack(b, t)` on a `[byte]` (generation
 29). Built since: `unpack(t)` on standard input (generation 40), `pack` (generation 41). How strict the check on variants is, is
 proposed.
 
@@ -635,13 +635,13 @@ answer, however far the reader had to look for it. The template has to cover
 the data: bytes left over are an `error`, unless it ends in `x*`, which takes them.
 
 ```text
-[rud1] unpack(t{"foo" | "foot"}, b"foot")  \\> [b"foot"]
-[rud1] unpack(t{C x*}, b"AB")  \\> [65,b"B"]
+[rud1] unpack(b"foot", t{"foo" | "foot"})  \\> [b"foot"]
+[rud1] unpack(b"AB", t{C x*})  \\> [65,b"B"]
 ```
 
 ```text
 [rud1]
-unpack(t{%[a-z]* "z"}, b"abz")
+unpack(b"abz", t{%[a-z]* "z"})
 ```
 
 Output:
@@ -651,7 +651,7 @@ Output:
 ```
 
 In Perl: `perl -e '"foot" =~ /foo|foot/; print $&'` gives `foo`;
-`perl -e 'print unpack("C", "AB")'` gives `65`, the `B` ignored;
+`perl -e 'print unpack("AB", "C")'` gives `65`, the `B` ignored;
 `perl -e 'print "abz" =~ /^[a-z]*z$/ ? "match" : "no match"'` gives `match`.
 
 Reason (history, generation 25): a model of a reader that tries variants showed "the cost

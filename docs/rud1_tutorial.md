@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -143,13 +143,13 @@ my
 , shares= [[x, f(x)] | x <- [1, 2, 3]]
 , at_zero(pts)=
   fold
-  ( (s, p) -> s + p[1] * fold
-    ( (a, q) -> if(q[0] == p[0], a, a * q[0] / (int(q[0]) - p[0]))
+  ( pts
+  , (s, p) -> s + p[1] * fold
+    ( pts
+    , (a, q) -> if(q[0] == p[0], a, a * q[0] / (int(q[0]) - p[0]))
     , 1
-    , pts
     )
   , 0
-  , pts
   )
 );
 say(at_zero(shares));
@@ -289,13 +289,13 @@ my
 , shares= [[x, f(x)] | x <- [1, 2, 3]]
 , at_zero(pts)=
   fold
-  ( (s, q) -> s + q[1] * fold
-    ( (m, r) -> if(r[0] == q[0], m, m * r[0] / (Mod(r[0], p) - q[0]))
+  ( pts
+  , (s, q) -> s + q[1] * fold
+    ( pts
+    , (m, r) -> if(r[0] == q[0], m, m * r[0] / (Mod(r[0], p) - q[0]))
     , 1
-    , pts
     )
   , 0
-  , pts
   )
 );
 say(shares[0]);

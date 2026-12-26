@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80aa; released: 0.4.0)</small>
+<small>(v0.5.80ab; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -124,7 +124,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"` |
-| `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
+| `match("caab", re"a+")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(b"caab", t{%[^a]* "a"+ x*}) \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
 | `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
 
@@ -160,8 +160,8 @@ sum([uint](stdin))  \\> 12
 
 ## Templates (spec §5d)
 
-Built: `unpack(t, b)` and `unpack(t, b, given: g)` on a `[byte]`, with every form that
-the template parser reads; `pack(t, r)`, the simple version (generation 41, spec §5d "The writer's rules");
+Built: `unpack(b, t)` and `unpack(b, t, given: g)` on a `[byte]`, with every form that
+the template parser reads; `pack(r, t)`, the simple version (generation 41, spec §5d "The writer's rules");
 the template parser reads, and the `template` value (`t{…}`, `template(s)`, the join `t{[t, u]}`;
 `~` and `~*` of templates are an error, spec §5d).
 Sentences of the spec that still say "`unpack` is not built" are older than that build.
@@ -169,13 +169,13 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|
 | the uncondensed tree (every item with position and length) | decided; how it is asked for: open | no form to try | — |
-| `unpack(t{"\N{DIGIT ONE}"}, b"1")` | decided | `1:8 error template 1:1: \N{name} is not built yet (it waits for the table of names)` | `unpack(t{"\x{31}"}, b"1") \\ [b"1"]` |
-| `unpack(t{&X}, b"e\x{cc}\x{81}")` | built (2026-12-12) | `["é"]` | `unpack(t{(?u: a)}, b"e\x{cc}\x{81}") \\ ["é"]` (`(?u: … )` counts grapheme clusters too; `(?uc: … )` code points) |
-| `unpack(b"C n", b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(b\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` (a template in a `[byte]`) | `unpack(template(b"C n"), b"A\x{00}\x{01}") \\ [65,1]` |
-| `unpack(q{C n}, b"A\x{00}\x{01}")` | decided | `we exited <error("unpack(\"C n\", b\"A\\x{00}\\x{01}\"): the first argument is not a template (template(s) makes one of a str)")> at 1:1` | `unpack(template(q{C n}), b"A\x{00}\x{01}") \\ [65,1]` |
-| `my(hex= t{%[0-9a-f]}); unpack(t{&hex}, b"a")` | built (2026-12-25) | `[b"a"]` (a template bound to a name is a pattern in another) | `unpack(t{&hex ::= %[0-9a-f] ; &hex}, b"a") \\ [b"a"]` |
+| `unpack(b"1", t{"\N{DIGIT ONE}"})` | decided | `1:14 error template 1:1: \N{name} is not built yet (it waits for the table of names)` | `unpack(b"1", t{"\x{31}"}) \\ [b"1"]` |
+| `unpack(b"e\x{cc}\x{81}", t{&X})` | built (2026-12-12) | `["é"]` | `unpack(b"e\x{cc}\x{81}", t{(?u: a)}) \\ ["é"]` (`(?u: … )` counts grapheme clusters too; `(?uc: … )` code points) |
+| `unpack(b"A\x{00}\x{01}", b"C n")` | decided | `1:1 error unpack(…, b"C n"): a [byte] is not a template (template(s) makes one of a str)` (a template in a `[byte]`) | `unpack(b"A\x{00}\x{01}", template(b"C n")) \\ [65,1]` |
+| `unpack(b"A\x{00}\x{01}", q{C n})` | decided | `1:1 error unpack(…, q{C n}): a str is not a template (template(s) makes one of a str)` | `unpack(b"A\x{00}\x{01}", template(q{C n})) \\ [65,1]` |
+| `my(hex= t{%[0-9a-f]}); unpack(b"a", t{&hex})` | built (2026-12-25) | `[b"a"]` (a template bound to a name is a pattern in another) | `unpack(b"a", t{&hex ::= %[0-9a-f] ; &hex}) \\ [b"a"]` |
 | `template(t{C}, ranking: 2)` | built (2026-12-01) | `template("C", ranking: 2)` (a setting from a program: `ranking: 2` lets a tie through; from outside the ranking only goes down; `use template(…)`, a configuration, is not built) | "or else" between the variants: (a) below |
-| `unpack(t{f}, b"\x{00}\x{00}\x{80}\x{7f}")` | — | `we exited <error("unpack(t{f}, b\"\\x{00}\\x{00}\\x{80}\\x{7f}\"): template 1:1: 'f' on an infinity or a NaN: not read yet")> at 1:1` (a float that is an infinity or a NaN) | — |
+| `unpack(b"\x{00}\x{00}\x{80}\x{7f}", t{f})` | — | `we exited <error("unpack(b\"\\x{00}\\x{00}\\x{80}\\x{7f}\", t{f}): template 1:1: 'f' on an infinity or a NaN: not read yet")> at 1:1` (a float that is an infinity or a NaN) | — |
 | hooks (a function on a group or a brace pair) | open: not designed | no form to try | — |
 | `P"%d"` | open | `1:1 error not in the core yet: prefixed literal 'P"…"'` (formats as templates: ideas, not decided) | — |
 
@@ -183,12 +183,12 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 strict; `||` ("or else") says that the first one wins:
 
 ```text
-[rud1] unpack(t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex | &dec}, b"15")
-\\ 1:8 error template 1:45: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
+[rud1] unpack(b"15", t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex | &dec})
+\\ 1:15 error template 1:45: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
 ```
 
 ```text
-[rud1] unpack(t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex || &dec}, b"15")  \\> [b"15"]
+[rud1] unpack(b"15", t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex || &dec})  \\> [b"15"]
 ```
 
 ## Modules (spec §9a, §9b)
@@ -224,12 +224,12 @@ form in a program that sets a policy. The one policy that a program can ask for 
 header of a template:
 
 ```text
-[rud1] unpack(t{%[.]}, b".")
-\\ 1:8 error template 1:3: the byte '.' of a set is escaped (\.) or stands in an inner bracket ([.])
+[rud1] unpack(b".", t{%[.]})
+\\ 1:14 error template 1:3: the byte '.' of a set is escaped (\.) or stands in an inner bracket ([.])
 ```
 
 ```text
-[rud1] unpack(t{(*policy.punctuation.bare: 2) %[.]}, b".")  \\> [b"."]
+[rud1] unpack(b".", t{(*policy.punctuation.bare: 2) %[.]})  \\> [b"."]
 ```
 
 ## Concurrency (spec §9a)
@@ -297,25 +297,25 @@ each with what it prints now:
   UTF-8).\
   `[rud1] template(b"C n") \\ t{C n}`
 - A pattern that is recursive through another pattern can be a variant.\
-  `[rud1] unpack(t{&val ::= &arr | $dec+ ; &arr ::= "[" &val "]" ; &val}, b"7") \\ [7]`
+  `[rud1] unpack(b"7", t{&val ::= &arr | $dec+ ; &arr ::= "[" &val "]" ; &val}) \\ [7]`
 - A repeat of a pattern inside itself ends.\
-  `[rud1] unpack(t{&p ::= "(" &p* ")" ; &p}, b"()") \\ [b"()"]`
+  `[rud1] unpack(b"()", t{&p ::= "(" &p* ")" ; &p}) \\ [b"()"]`
 - A failure deep inside a recursive pattern is final: once a variant or a round has read
   bytes and then enters a recursive pattern, nothing else takes over.\
-  `[rud1] unpack(t{&r ::= "(" &r ")" | "a" ; &r || x*}, b"((a")`\
-  `\\ we exited <error("unpack(t{&r ::= \"(\" &r \")\" | \"a\" ; &r || x*}, b\"((a\"): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")> at 1:1`
+  `[rud1] unpack(b"((a", t{&r ::= "(" &r ")" | "a" ; &r || x*})`\
+  `\\ we exited <error("unpack(b\"((a\", t{&r ::= \"(\" &r \")\" | \"a\" ; &r || x*}): template 1:15: the data ends inside the literal \")\": 1 wanted at byte 3, 0 left")> at 1:1`
 - A failure after `(*commit)` is final out of alternatives and repeats too.\
-  `[rud1] unpack(t{"a" (*commit) ("b" | "c") || x*}, b"ad")`\
-  `\\ we exited <error("unpack(t{\"a\" (*commit) (\"b\" | \"c\") || x*}, b\"ad\"): template 1:16: the literal \"b\" is not at byte 1: \"d\"")> at 1:1`
+  `[rud1] unpack(b"ad", t{"a" (*commit) ("b" | "c") || x*})`\
+  `\\ we exited <error("unpack(b\"ad\", t{\"a\" (*commit) (\"b\" | \"c\") || x*}): template 1:16: the literal \"b\" is not at byte 1: \"d\"")> at 1:1`
 - A size on a pattern that is one set is applied.\
-  `[rud1] unpack(t{&[3]d}, b"1")`\
-  `\\ we exited <error("unpack(t{&[3]d}, b\"1\"): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")> at 1:1`
+  `[rud1] unpack(b"1", t{&[3]d})`\
+  `\\ we exited <error("unpack(b\"1\", t{&[3]d}): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left")> at 1:1`
 - A value of the call used as a count is a whole number.\
-  `[rud1] unpack(t{(*given: at) @[=at] x*}, b"hello", given: [at: "abc"])`\
-  `\\ we exited <error("unpack(t{(*given: at) @[=at] x*}, b\"hello\", given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")> at 1:1`
+  `[rud1] unpack(b"hello", t{(*given: at) @[=at] x*}, given: [at: "abc"])`\
+  `\\ we exited <error("unpack(b\"hello\", t{(*given: at) @[=at] x*}, given: [at: \"abc\"]): template 1:14: =at is a value of the call that is no whole number")> at 1:1`
 - Inside `(?u: … )` the room that `*` leaves for what follows is counted in code points
   where the items count them.\
-  `[rud1] unpack(t{(?u: s:a* t:a2)}, b"ab\x{c3}\x{a9}\x{c3}\x{a9}") \\ [s:"ab",t:"éé"]`
+  `[rud1] unpack(b"ab\x{c3}\x{a9}\x{c3}\x{a9}", t{(?u: s:a* t:a2)}) \\ [s:"ab",t:"éé"]`
 
 ## Known limits of the prototype
 

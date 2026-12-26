@@ -47,13 +47,34 @@ hi
   same way; `(x) -> x + 1` a lambda,
   `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
-  `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`; most bare
-  names below are another way of writing one.
+  `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`, and
+  every method has its bare name, the value first: `f(x, …)` is `x._f(…)`, always.
 
-## Bare names by module
+## Bare names
 
-The names a program has without declaring them, from the modules `bare_000` to `bare_005` that
-every run loads; each row is a form and the core's form it is another way of writing.
+One rule, so that no order has to be learned: `f(x, …)` is `x._f(…)`, the value comes first. A method of the
+program's own, in a block `.str. { … }`, has its bare name too:
+
+| Bare | Method | Comprehension |
+|---|---|---|
+| `apply(L, f)` | `L._apply(f)` | `[f(x) \| x <- L]` |
+| `select(L, p)` | `L._select(p)` | `[x \| x <- L, p(x)]` |
+| `fold(L, f, a)`, `scan(L, f, a)` | `L._fold(f, a)`, `L._scan(f, a)` | |
+| `match(s, re)`, `matchall(s, re)`, `subst(s, re, t)` | `s._match(re)`, `s._matchall(re)`, `s._subst(re, t)` | |
+| `unpack(b, t)`, `pack(r, t)` | `b._unpack(t)`, `r._pack(t)` | |
+| `sort.[by: f](L)` | `L._sort.[by: f]()` | |
+
+`()` means "do it now". The links of a chain say what to do, and the last `(…)` does it:
+
+```sh
+$ rud1 -e 'my(L= [3, 1, 2]); say(L._sort._reverse._apply(_1 * 10));'
+[30,20,10]
+$ rud1 -e 'my(L= [3, 1, 2]); say(apply(["b a", "c"], str.splitw)); L._sort; say("done");'
+1:57 error 'L._sort' says what to do and does nothing, its value a function that goes nowhere: L._sort() does it
+```
+
+Three modules, `bare_000` to `bare_002`, that every run loads, give the few short names no method of a value says; each
+row is a form and the core's form it is another way of writing.
 
 ### the types: reserved words, the core's, always there
 
@@ -64,18 +85,18 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `s128()`: a native type (s8 to s128, u8 to u128), as a value
   e.g. `s128()` is `s128()`
 
-### bare_000: the program's end, embed, decimal, contfrac (A98.1; queue 175)
+### bare_000: embed and the name spaces env, fs, process (A98.1; queue 175)
 
-- `exit(n)` (the core's `._exit(n)`): ends the program with the status n (after its defers)
-  (the run ends: see Exit statuses below)
 - `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
   (it reads a file beside the program)
 - `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
   (it reads a folder beside the program)
-- `decimal(x, d)` (the core's `._decimal(x, d)`): the exact decimal text of x / 10^d, d places at least
-  e.g. `decimal(1200, 2)` is `"12.00"`
-- `contfrac(x)` (the core's `._contfrac(x)`): the regular continued fraction of x
-  (trud1 refuses it: not in the core)
+- `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; undef when it is not set
+  e.g. `is_defined(env.get("HOME"))` is `True`
+- `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
+  e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
+- `process.start_time()` (the core's `._process.start_time()`): when the run started
+  e.g. `is_defined(process.start_time())` is `True`
 
 ### bare_001: the bare I/O on the standard handles (A105)
 
@@ -96,12 +117,8 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `pipe()` (the core's `._pipe()`): a fresh anonymous pipe at a child-process's start, the starter's end in its handle (c.out)
   (it starts a child-process: see the idioms)
 
-### bare_002: the bare control forms and the tests of a state (A87.1, A87.6, A87.7, A105)
+### bare_002: the loops and the jumps (A87.1, A87.6, A87.7, A105)
 
-- `if(c, a, b)` (the core's `c._if(a, b)`): a when c is True, else b (only the one taken is evaluated)
-  e.g. `my(big(n)= if(n > 9, "big", "small")); big(12)` is `"big"`
-- `if(c1, a, c2, b, e)` (the core's `c1._if(a, c2, b, e)`): flat: a when c1, else b when c2, else e
-  e.g. `my(sgn(n)= if(n < 0, "neg", n == 0, "zero", "pos")); sgn(-2)` is `"neg"`
 - `while(c, s)` (the core's `{c}._while(s)`): runs s as long as c is True
   e.g. `my.mut(i= 1); while(i < 100, i*= 2); i` is `128`
 - `do {e} until c` (the core's `{e}._do.until(c)`): runs e, then again until c is True; {e} its own scope, c outside it; normal form {e}._do.until(c)
@@ -110,18 +127,6 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3], s+= x); s` is `6`
 - `for(i= a, b, s)` (the core's `[a .. b]._for((i) -> s)`): runs s for i from a to b
   e.g. `my.mut(s= 0); for(i= 1, 4, s+= i); s` is `10`
-- `and(a, b, c)` (the core's `a._and(b, c)`): True when all are True, stopping at the first that is not
-  e.g. `and(1 < 2, 2 < 3)` is `True`
-- `or(a, b, c)` (the core's `a._or(b, c)`): True when one is True, stopping at the first that is
-  e.g. `or(1 > 2, 2 < 3)` is `True`
-- `not(a)` (the core's `a._not()`): the other bool
-  e.g. `not(1 > 2)` is `True`
-- `xor(a, b)` (the core's `a._xor(b)`): True when exactly one is True
-  e.g. `xor(True, False)` is `True`
-- `guard(x, h)` (the core's `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
-  e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
-- `is_defined(x)` (the core's `x._is_defined()`): whether x is a value (not undef)
-  e.g. `is_defined(str.index("banana", "x"))` is `False`
 - `defer(e)` (the core's `._defer(e)`): runs e when the block ends
   e.g. `my(f()= { defer(say("bye")); say("hi"); 1 }); f()` is `1`
 - `leave(n, v)` (the core's `._leave(n, v)`): leaves the loop, its value v; n loops out when given (n first, as next(n)): leave(2), leave(, v), leave(2, v)
@@ -137,174 +142,208 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `return(v)` (the core's `._return(v)`): ends the function with v; a leave never crosses a function boundary
   e.g. `my(f(L)= { for(x <- L, if(x > 2, return(x))); 0 }); f([1, 5, 9])` is `5`
 
-### bare_003: the eager builtins (the author, 2026-11-28: "let's move those to the bare-modules-side as well.")
+### the bare names of the methods: `f(x, …)` is `x._f(…)`
 
-- `abs(x)` (the core's `._abs(x)`): the absolute value
-  e.g. `abs(-7/2)` is `3.5`
-- `warn(x)` (the core's `._warn(x)`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use("syslog", __MAIN__), the bit functions with use("bits", __MAIN__)
-  e.g. `warn("careful")` is `"careful"`
-- `error(x)` (the core's `._error(x)`): an error with the message x, which a guard catches
-  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
-- `errorf(x)` (the core's `._errorf(x)`): an error with a message by a format, as str._printf
-  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
-- `len(x)` (the core's `._len(x)`): the length, as #x: a str's in grapheme clusters
-  e.g. `len("née")` is `3`
-- `now(x)` (the core's `._now(x)`): the time now, a str
-  e.g. `#now() > 0` is `True`
-- `pack(x)` (the core's `._pack(x)`): the bytes a template t{…} writes of a value
-  e.g. `pack(t{n:$uint "," m:$uint}, [n: 12, m: 34])` is `b"12,34"`
-- `open(x)` (the core's `._open(x)`): a file opened for reading (a handle); an error when it is not there
-  e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
-- `signal(x)` (the core's `._signal(x)`): the signals by name, as numbers
-  e.g. `signal.term` is `15`
-- `repeat(x)` (the core's `._repeat(x)`): s repeated k times, as s ~* k
-  e.g. `repeat("ab", 3)` is `"ababab"`
-- `sqrt(x)` (the core's `._sqrt(x)`): the exact square root: a rational where it is one, else a surd as sqrt(2)
-  e.g. `sqrt(16/9)` is `4/3`
-- `exp(x)` (the core's `._exp(x)`): the exponential, an exact lazy real; exp(1) is e
-  e.g. `exp(0) + 1` is `2`
-- `log(x)` (the core's `._log(x)`): the natural logarithm, an exact lazy real
-  e.g. `log(1)` is `0`
-- `named(x)` (the core's `._named(x)`): the fields of a record that have a name
-  e.g. `named([a: 1, 2, b: 3])` is `[a:1,b:3]`
-- `template(x)` (the core's `._template(x)`): a binary template of its text, as t{…} is one when compiled
-  e.g. `template("n:$uint")` is `t{n:$uint}`
-- `time(x)` (the core's `._time(x)`): seconds since the Unix epoch
-  e.g. `time() > 1700000000` is `True`
-- `today(x)` (the core's `._today(x)`): today's date
-  e.g. `#str(today()) == 10` is `True`
-- `unpack(x)` (the core's `._unpack(x)`): the value a template t{…} reads of bytes
-  e.g. `unpack(t{n:$uint "," s:$uint}, b"12,34")` is `[n:12,b",",s:34]`
-- `task(x)` (the core's `._task(x)`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
-  e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
-- `timer(s)` (the core's `._timer(s)`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
-  e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
-- `apply(f, L)` (the core's `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
-  e.g. `my(L= [1, 2, 3]); apply((x) -> x^2, L)` is `[1,4,9]`
-- `await(x)` (the core's `._await(x)`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
-  e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
-- `call(f, L)` (the core's `L._call(f)`): f with the elements of L as its arguments, f(@L)
-  e.g. `call(max, [2, 9])` is `9`
-- `ceil(x)` (the core's `._ceil(x)`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
-  e.g. `ceil(-1/2)` is `0`
-- `cmp(x)` (the core's `._cmp(x)`): -1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
-  e.g. `cmp(1, 2)` is `-1`
-- `col(x)` (the core's `._col(x)`): the column of v: a list of one-element rows (spec §7)
-  e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
-- `convert(x)` (the core's `._convert(x)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or a [byte], the result a [byte]
-  e.g. `my(s= "2026-31"); convert([t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}], s)` is `b"31/2026"`
-- `dict(x)` (the core's `._dict(x)`): a [:: …] as a dict, a key with one value each
-  e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
-- `dot(x)` (the core's `._dot(x)`): the sum of the products of the elements of v and w at each place
-  e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
-- `exit_status(x)` (the core's `._exit_status(x)`): the status of the exit under way, in a defer; undef while none
-  (it is read while the run ends)
-- `floor(x)` (the core's `._floor(x)`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
-  e.g. `floor(-1/2)` is `-1`
-- `fold(f, a, L)` (the core's `L._fold(f, a)`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(f, L) of an empty list: undef; of a record an element is its key and value together, .k and .v
-  e.g. `my(L= [1, 2, 3, 4]); fold((a, b) -> a + b, L)` is `10`
-- `max(x)` (the core's `._max(x)`): the greatest of the arguments, or of the elements of a single list, all of one kind
-  e.g. `max(3, 7, 5)` is `7`
-- `min(x)` (the core's `._min(x)`): the least of the arguments, or of the elements of a single list, all of one kind
-  e.g. `min([3, 7, 5])` is `3`
-- `prod(x)` (the core's `._prod(x)`): the product of the elements of L, or of f[0] of each; 1 for none
-  e.g. `prod([1, 2, 3, 4])` is `24`
-- `round(x)` (the core's `._round(x)`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
-  e.g. `round(5/2)` is `2`
-- `scan(f, a, L)` (the core's `L._scan(f, a)`): the values a fold passes through, one per element of L
-  e.g. `scan((a, b) -> a + b, [1, 2, 3])` is `[1,3,6]`
-- `select(p, L)` (the core's `L._select(p)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(g, select(f, L)) as [g(x) | x <- L, f(x)] (gp's select; ZN; queue 594)
-  e.g. `my(L= [1, 2, 3, 4]); select((x) -> 0 == x % 2, L)` is `[2,4]`
-- `set(x)` (the core's `._set(x)`): L sorted by cmp, each element once
-  e.g. `set([2, 1, 2])` is `set([1,2])`
-- `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
-  e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
-  e.g. `sort([3, 1, 2])` is `[1,2,3]`
-- `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
-  e.g. `sum([1, 2, 3])` is `6`
-- `swap(x)` (the core's `._swap(x)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
-  e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
-- `t(x)` (the core's `._t(x)`): M._t() is M\, as transpose (A94.8)
-  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
-- `transpose(x)` (the core's `._transpose(x)`): M\ by name (gp mattranspose)
-  e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
-- `truncate(x)` (the core's `._truncate(x)`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
-  e.g. `truncate(-7/2)` is `-3`
-- `gcd(x, y)` (the core's `._gcd(x, y)`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
-  e.g. `gcd(12, 18)` is `6`
-- `lcm(x, y)` (the core's `._lcm(x, y)`): the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
-  e.g. `lcm(4, 6)` is `12`
-- `valuation(x, p)` (the core's `._valuation(x, p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
-  e.g. `valuation(48, 2)` is `4`
-- `logint(x, b)` (the core's `._logint(x, b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
-  e.g. `logint(1000, 10)` is `3`
-- `sqrtint(x)` (the core's `._sqrtint(x)`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
-  e.g. `sqrtint(99)` is `9`
-- `sqrtnint(x, k)` (the core's `._sqrtnint(x, k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
-  e.g. `sqrtnint(1000, 3)` is `10`
-- `binomial(n, k)` (the core's `._binomial(n, k)`): the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
-  e.g. `binomial(5, 2)` is `10`
-- `Mod(a, n)` (the core's `._Mod(a, n)`): a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - * / and ^ stay modular (Mod(3, 7)^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) < 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
-  e.g. `Mod(3, 7)^200` is `Mod(2, 7)`
-- `lift(m)` (the core's `._lift(m)`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
-  e.g. `lift(Mod(-1, 7))` is `6`
-- `centerlift(m)` (the core's `._centerlift(m)`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift; AHP)
-  e.g. `centerlift(Mod(6, 7))` is `-1`
-- `num(s)` (the core's `._num(s)`): the number the str s writes, of the kind it writes; of a number, the number itself
+- `exit(n)` (the same as `n._exit()`): ends the program with the status n (after its defers)
+  (the run ends: see Exit statuses below)
+- `num(s)` (the same as `s._num()`): the number the str s writes, of the kind it writes; of a number, the number itself
   e.g. `num("1/3") + num("7")` is `22/3`
-- `real(x)` (the core's `._real(x)`): a number with a real value, as it is; a str is no real (num(s) reads one)
+- `real(x)` (the same as `x._real()`): a number with a real value, as it is; a str is no real (num(s) reads one)
   e.g. `real(3/4)` is `0.75`
-- `grapheme(s)` (the core's `._grapheme(s)`): the characters (grapheme clusters) of the str s, a list of str; L._join("") joins them back
+- `grapheme(s)` (the same as `s._grapheme()`): the characters (grapheme clusters) of the str s, a list of str; L._join("") joins them back
   e.g. `grapheme("née")` is `["n","é","e"]`
-- `unicode(c)` (the core's `._unicode(c)`): what Unicode says of the code point c, a record (name, category, decomposition); the code point of a name
+- `unicode(c)` (the same as `c._unicode()`): what Unicode says of the code point c, a record (name, category, decomposition); the code point of a name
   e.g. `unicode(65).name` is `"LATIN CAPITAL LETTER A"`
-- `NFC(s)` (the core's `._NFC(s)`): s in Unicode normalization form C, composed
+- `NFC(s)` (the same as `s._NFC()`): s in Unicode normalization form C, composed
   e.g. `NFC("e\u{301}") == "é"` is `True`
-- `NFD(s)` (the core's `._NFD(s)`): s in Unicode normalization form D, decomposed
+- `NFD(s)` (the same as `s._NFD()`): s in Unicode normalization form D, decomposed
   e.g. `#codepoint(NFD("é"))` is `2`
-- `NFKC(s)` (the core's `._NFKC(s)`): s in Unicode normalization form KC, compatibility composed
+- `NFKC(s)` (the same as `s._NFKC()`): s in Unicode normalization form KC, compatibility composed
   e.g. `codepoint(NFKC("ﬁ"))` is `[\x{66},\x{69}]`
-- `NFKD(s)` (the core's `._NFKD(s)`): s in Unicode normalization form KD, compatibility decomposed
+- `NFKD(s)` (the same as `s._NFKD()`): s in Unicode normalization form KD, compatibility decomposed
   e.g. `NFKD("ﬁ")` is `"fi"`
-- `NF1C(s)` (the core's `._NF1C(s)`): s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
+- `NF1C(s)` (the same as `s._NF1C()`): s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
   e.g. `#codepoint(NF1C("e\u{301}"))` is `1`
-- `round.half_to_even(x)` (the core's `._round.half_to_even(x)`): round's name space: a half to the even one
+- `decimal(x, d)` (the same as `x._decimal(d)`): the exact decimal text of x / 10^d, d places at least
+  e.g. `decimal(1200, 2)` is `"12.00"`
+- `contfrac(x)` (the same as `x._contfrac()`): the regular continued fraction of x
+  (trud1 refuses it: not in the core)
+- `if(c, a, b)` (the same as `c._if(a, b)`): a when c is True, else b (only the one taken is evaluated)
+  e.g. `my(big(n)= if(n > 9, "big", "small")); big(12)` is `"big"`
+- `if(c1, a, c2, b, e)` (the same as `c1._if(a, c2, b, e)`): flat: a when c1, else b when c2, else e
+  e.g. `my(sgn(n)= if(n < 0, "neg", n == 0, "zero", "pos")); sgn(-2)` is `"neg"`
+- `and(a, b, c)` (the same as `a._and(b, c)`): True when all are True, stopping at the first that is not
+  e.g. `and(1 < 2, 2 < 3)` is `True`
+- `or(a, b, c)` (the same as `a._or(b, c)`): True when one is True, stopping at the first that is
+  e.g. `or(1 > 2, 2 < 3)` is `True`
+- `not(a)` (the same as `a._not()`): the other bool
+  e.g. `not(1 > 2)` is `True`
+- `xor(a, b)` (the same as `a._xor(b)`): True when exactly one is True
+  e.g. `xor(True, False)` is `True`
+- `guard(x, h)` (the same as `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
+  e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
+- `is_defined(x)` (the same as `x._is_defined()`): whether x is a value (not undef)
+  e.g. `is_defined(str.index("banana", "x"))` is `False`
+- `abs(x)` (the same as `x._abs()`): the absolute value
+  e.g. `abs(-7/2)` is `3.5`
+- `warn(x)` (the same as `x._warn()`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use("syslog", __MAIN__), the bit functions with use("bits", __MAIN__)
+  e.g. `warn("careful")` is `"careful"`
+- `error(x)` (the same as `x._error()`): an error with the message x, which a guard catches
+  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
+- `errorf(f, a)` (the same as `f._errorf(a)`): an error with a message by a format, as str._printf
+  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
+- `len(x)` (the same as `x._len()`): the length, as #x: a str's in grapheme clusters
+  e.g. `len("née")` is `3`
+- `now()`: the time now, a str
+  e.g. `#now() > 0` is `True`
+- `pack(x, t)` (the same as `x._pack(t)`): the bytes a template t{…} writes of a value
+  e.g. `pack([n: 12, m: 34], t{n:$uint "," m:$uint})` is `b"12,34"`
+- `open(p)` (the same as `p._open()`): a file opened for reading (a handle); an error when it is not there
+  e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
+- `signal()`: the signals by name, as numbers
+  e.g. `signal.term` is `15`
+- `repeat(s, k)` (the same as `s._repeat(k)`): s repeated k times, as s ~* k
+  e.g. `repeat("ab", 3)` is `"ababab"`
+- `sqrt(x)` (the same as `x._sqrt()`): the exact square root: a rational where it is one, else a surd as sqrt(2)
+  e.g. `sqrt(16/9)` is `4/3`
+- `exp(x)` (the same as `x._exp()`): the exponential, an exact lazy real; exp(1) is e
+  e.g. `exp(0) + 1` is `2`
+- `log(x)` (the same as `x._log()`): the natural logarithm, an exact lazy real
+  e.g. `log(1)` is `0`
+- `max(a, b)` (the same as `a._max(b)`): the greatest of its arguments, or of the elements of a single list
+  e.g. `max([2, 7/2, 3])` is `3.5`
+- `min(a, b)` (the same as `a._min(b)`): the least of its arguments, or of the elements of a single list
+  e.g. `min(2, 1/3)` is `1/3`
+- `named(x)` (the same as `x._named()`): the fields of a record that have a name
+  e.g. `named([a: 1, 2, b: 3])` is `[a:1,b:3]`
+- `template(x)` (the same as `x._template()`): a binary template of its text, as t{…} is one when compiled
+  e.g. `template("n:$uint")` is `t{n:$uint}`
+- `time()`: seconds since the Unix epoch
+  e.g. `time() > 1700000000` is `True`
+- `today()`: today's date
+  e.g. `#str(today()) == 10` is `True`
+- `unpack(b, t)` (the same as `b._unpack(t)`): the value a template t{…} reads of bytes
+  e.g. `unpack(b"12,34", t{n:$uint "," s:$uint})` is `[n:12,b",",s:34]`
+- `task(x)` (the same as `x._task()`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
+  e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
+- `timer(s)` (the same as `s._timer()`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
+  e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
+- `exit_status()`: the status of the exit under way, in a defer; undef while none
+  (it is read while the run ends)
+- `round.half_to_even(x)`: round's name space: a half to the even one
   e.g. `round.half_to_even(5/2)` is `2`
-- `mark_once(x)` (the core's `._mark_once(x)`): a mark by a literal key, written once
+- `mark_once(k, x)` (the same as `k._mark_once(x)`): a mark by a literal key, written once
   (its value is only compared with 0)
-- `field(r, k)` (the core's `._field(r, k)`): the field of the record r by the name k, a str
+- `field(r, k)` (the same as `r._field(k)`): the field of the record r by the name k, a str
   e.g. `field([a: 1, b: 2], "b")` is `2`
-- `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; undef when it is not set
-  e.g. `is_defined(env.get("HOME"))` is `True`
-- `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
-  e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
-- `process.start_time()` (the core's `._process.start_time()`): when the run started
-  e.g. `is_defined(process.start_time())` is `True`
-
-### bare_004: reverse, opt, split and cat, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
-
-- `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
-  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
-- `opt(a, s, o)` (the core's `._opt(a, s, o)`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
-  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,arg:["x"]]`
-- `opt.usage(s, o)` (the core's `._opt.usage(s, o)`): the usage line of a spec of opt
+- `dict(x)` (the same as `x._dict()`): a [:: …] as a dict, a key with one value each
+  e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
+- `set(x)` (the same as `x._set()`): L sorted by cmp, each element once
+  e.g. `set([2, 1, 2])` is `set([1,2])`
+- `opt.usage(s, o)`: the usage line of a spec of opt
   e.g. `opt.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
-- `split(s, x)` (the core's `._split(s, x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
+- `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
-- `cat(L)` (the core's `._cat(L)`): one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
+- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
+  e.g. `my(L= [1, 2, 3]); apply(L, (x) -> x^2)` is `[1,4,9]`
+- `await(L, @mode[...1])` (the same as `L._await(@mode[...1])`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
+  e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
+- `binand(a, b)` (the same as `a._binand(b)`): the bits of a and b both set; a negative number as in two's complement
+  e.g. `._binand(12, 10)` is `8`
+- `binnot(a)` (the same as `a._binnot()`): every bit flipped, two's complement
+  e.g. `._binnot(5)` is `-6`
+- `binomial(n, k)` (the same as `n._binomial(k)`): the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
+  e.g. `binomial(5, 2)` is `10`
+- `binor(a, b)` (the same as `a._binor(b)`): the bits of a or b set
+  e.g. `._binor(12, 10)` is `14`
+- `binxor(a, b)` (the same as `a._binxor(b)`): the bits set in one of a and b
+  e.g. `._binxor(12, 10)` is `6`
+- `bitand(a, b)` (the same as `a._bitand(b)`): the same as binand (gp's name)
+  e.g. `._bitand(12, 10)` is `8`
+- `bitclear(x, n)` (the same as `x._bitclear(n)`): x with bit n off; binxor, for no number of all but one bit (A03)
+  e.g. `._bitclear(15, 1)` is `13`
+- `bitflip(x, n)` (the same as `x._bitflip(n)`): x with bit n the other way
+  e.g. `._bitflip(8, 0)` is `9`
+- `bitneg(x, @n[...1])` (the same as `x._bitneg(@n[...1])`): every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
+  e.g. `._bitneg(5, 4)` is `10`
+- `bitnegimply(x, y)` (the same as `x._bitnegimply(y)`): the bits of x not in y
+  e.g. `._bitnegimply(12, 10)` is `4`
+- `bitor(a, b)` (the same as `a._bitor(b)`): the same as binor (gp's name)
+  e.g. `._bitor(12, 10)` is `14`
+- `bitset(x, n)` (the same as `x._bitset(n)`): x with bit n on
+  e.g. `._bitset(8, 1)` is `10`
+- `bittest(x, n)` (the same as `x._bittest(n)`): whether bit n of x is on
+  e.g. `[._bittest(5, 0), ._bittest(5, 1)]` is `[True,False]`
+- `bitxor(a, b)` (the same as `a._bitxor(b)`): the same as binxor (gp's name)
+  e.g. `._bitxor(12, 10)` is `6`
+- `call(f, L)` (the same as `f._call(L)`): f with the elements of L as its arguments, f(@L)
+  e.g. `call(max, [2, 9])` is `9`
+- `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
   e.g. `#[str](cat([,]))` is `0`
-
-### bare_005: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
-
-- `regex(s)` (the core's `._regex(s)`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
+- `ceil(x, @step[...1])` (the same as `x._ceil(@step[...1])`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
+  e.g. `ceil(-1/2)` is `0`
+- `centerlift(m)` (the same as `m._centerlift()`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift; AHP)
+  e.g. `centerlift(Mod(6, 7))` is `-1`
+- `cmp(a, b)` (the same as `a._cmp(b)`): -1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
+  e.g. `cmp(1, 2)` is `-1`
+- `col(v)` (the same as `v._col()`): the column of v: a list of one-element rows (spec §7)
+  e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
+- `convert(x, p)` (the same as `x._convert(p)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or a [byte], the result a [byte]
+  e.g. `my(s= "2026-31"); convert(s, [t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}])` is `b"31/2026"`
+- `dot(v, w)` (the same as `v._dot(w)`): the sum of the products of the elements of v and w at each place
+  e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
+- `floor(x, @step[...1])` (the same as `x._floor(@step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
+  e.g. `floor(-1/2)` is `-1`
+- `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: undef; of a record an element is its key and value together, .k and .v
+  e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
+- `gcd(x, @y[...1])` (the same as `x._gcd(@y[...1])`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+  e.g. `gcd(12, 18)` is `6`
+- `lcm(x, @y[...1])` (the same as `x._lcm(@y[...1])`): the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
+  e.g. `lcm(4, 6)` is `12`
+- `lift(m)` (the same as `m._lift()`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
+  e.g. `lift(Mod(-1, 7))` is `6`
+- `logint(x, b)` (the same as `x._logint(b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
+  e.g. `logint(1000, 10)` is `3`
+- `match(s, r)` (the same as `s._match(r)`): whether the regex r matches in the str or [byte] s, a normal answer, no state (AQK): without groups True or False, so match(s, re"a$") && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on a [byte]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
+  e.g. `my(m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
+- `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
+  e.g. `[m.text | m <- matchall("caaba", re"a+")]` is `["aa","a"]`
+- `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,arg:["x"]]`
+- `prod(L, @f[...1])` (the same as `L._prod(@f[...1])`): the product of the elements of L, or of f[0] of each; 1 for none
+  e.g. `prod([1, 2, 3, 4])` is `24`
+- `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
-- `match(r, s)` (the core's `._match(r, s)`): whether the regex r matches in the str or [byte] s, a normal answer, no state (AQK): without groups True or False, so match(re"a$", s) && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on a [byte]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
-  e.g. `my(m= match(re"(\d+)-(\d+)", "on 2024-12")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
-- `matchall(r, s)` (the core's `._matchall(r, s)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
-  e.g. `[m.text | m <- matchall(re"a+", "caaba")]` is `["aa","a"]`
-- `subst(r, s, t)` (the core's `._subst(r, s, t)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
-  e.g. `subst(re"(\w+)@", "ann@ bob@", q"[\1]")` is `"[ann] [bob]"`
+- `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
+  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
+- `round(x, @step[...1])` (the same as `x._round(@step[...1])`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
+  e.g. `round(5/2)` is `2`
+- `scan(L, f, @a[...1])` (the same as `L._scan(f, @a[...1])`): the values a fold passes through, one per element of L
+  e.g. `scan([1, 2, 3], (a, b) -> a + b)` is `[1,3,6]`
+- `select(L, f)` (the same as `L._select(f)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(select(L, f), g) as [g(x) | x <- L, f(x)] (gp's select; ZN; queue 594)
+  e.g. `my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)` is `[2,4]`
+- `shift(x, n)` (the same as `x._shift(n)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
+  e.g. `shift(5, 2)` is `20`
+- `sort(L, @f[...1])` (the same as `L._sort(@f[...1])`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
+  e.g. `sort([3, 1, 2])` is `[1,2,3]`
+- `sqrtint(x)` (the same as `x._sqrtint()`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
+  e.g. `sqrtint(99)` is `9`
+- `sqrtnint(x, k)` (the same as `x._sqrtnint(k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
+  e.g. `sqrtnint(1000, 3)` is `10`
+- `subst(s, r, t, count= oo)` (the same as `s._subst(r, t, count= oo)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+  e.g. `subst("ann@ bob@", re"(\w+)@", q"[\1]")` is `"[ann] [bob]"`
+- `sum(L, @f[...1])` (the same as `L._sum(@f[...1])`): the sum of the elements of L, or of f[0] of each; 0 for none
+  e.g. `sum([1, 2, 3])` is `6`
+- `swap(v, r1, r2)` (the same as `v._swap(r1, r2)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
+  e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
+- `t(M)` (the same as `M._t()`): M._t() is M\, as transpose (A94.8)
+  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
+- `transpose(M)` (the same as `M._transpose()`): M\ by name (gp mattranspose)
+  e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
+- `truncate(x, @step[...1])` (the same as `x._truncate(@step[...1])`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
+  e.g. `truncate(-7/2)` is `-3`
+- `valuation(x, p)` (the same as `x._valuation(p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
+  e.g. `valuation(48, 2)` is `4`
 
 ## Idioms
 
@@ -341,7 +380,7 @@ TWO
 Split a string, by a separator or into words:
 
 ```sh
-$ rud1 -e 'say(split("a,b,,c", ",")); say(str.splitw("  two  words "));'
+$ rud1 -e 'say(split("a,b,,c", ",")); say(splitw("  two  words "));'
 ["a","b","","c"]
 ["two","words"]
 ```
@@ -353,7 +392,7 @@ take one ASCII character, and on bytes every class is ASCII; a range is `[a..z]`
 `[…]` by `-`, `&` and `+`, one kind per level (`[[a..z] - [aeiou]]` the consonants, `[\w - \d]`):
 
 ```sh
-$ rud1 -e 'my(m= match(re"(\d+)-(\d+)", "on 2024-12")); say(m[1].text, " ", m[2].text); say(subst(re"o+", "foo boo", "0"));'
+$ rud1 -e 'my(m= match("on 2024-12", re"(\d+)-(\d+)")); say(m[1].text, " ", m[2].text); say(subst("foo boo", re"o+", "0"));'
 2024 12
 f0 b0
 ```
