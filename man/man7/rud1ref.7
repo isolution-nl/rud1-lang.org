@@ -2249,7 +2249,9 @@ than one thing: int._or(cmp(b.v, a.v), cmp(a.k, b.k))
 the bytes the template t writes of the value v (Perl\(aqs pack, as a
 tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
 texts as they were read; a template that reads text only writes a str as
-one: pack(t{a}, [\(dq\('e\(dq])
+one: pack(t{a}, [\(dq\('e\(dq]), its counts and padding in characters:
+pack(t{a[3]}, [\(dq\('e\(dq]) is
+b\(dq\(rsx{c3}\(rsx{a9}\(rsx{00}\(rsx{00}\(dq
 .SS \f[CB]panic(\(atv)\f[B] (program)
 writes the line of the level panic to standard error (time, level,
 place, text), then ends the run, status 70, the defers running
@@ -3020,7 +3022,8 @@ its text fields str (AOC addition 7): unpack(t{a1 a*},
 a name is a pattern in another, &name (&module.name): with my(ip=
 t{%[0\-9]+ \(dq.\(dq %[0\-9]+}), unpack(t{at:&ip}, \(dq10.2\(dq) is [at:
 \(dq10.2\(dq], a pattern of texts gives the text it read; a repeat that
-took too much gives back by itself: unpack(t{%[a\-z]* \(dqa\(dq x*},
+took too much gives back by itself, and of the ways that fit the first
+comes out, more rounds before fewer: unpack(t{%[a\-z]* \(dqa\(dq x*},
 \(dqbanal\(dq) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq];
 unpack.stats(True)(t, b) is the list of that value and what each item
 did (its tries, misses, bytes read, characters given back)

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -2768,7 +2768,8 @@ b.k))</p>
 <p>the bytes the template t writes of the value v (Perl's pack, as a
 tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
 texts as they were read; a template that reads text only writes a str as
-one: pack(t{a}, ["é"])</p>
+one: pack(t{a}, ["é"]), its counts and padding in characters:
+pack(t{a[3]}, ["é"]) is b"\x{c3}\x{a9}\x{00}\x{00}"</p>
 <p><a id="panic"></a></p>
 <h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
 <p>writes the line of the level panic to standard error (time, level,
@@ -3666,7 +3667,8 @@ text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
 "x"]; a template bound to a name is a pattern in another, &amp;name
 (&amp;module.name): with my(ip= t{%[0-9]+ "." %[0-9]+}),
 unpack(t{at:&amp;ip}, "10.2") is [at: "10.2"], a pattern of texts gives
-the text it read; a repeat that took too much gives back by itself:
+the text it read; a repeat that took too much gives back by itself, and
+of the ways that fit the first comes out, more rounds before fewer:
 unpack(t{%[a-z]* "a" x*}, "banal") is ["ban", "a", b"l"];
 unpack.stats(True)(t, b) is the list of that value and what each item
 did (its tries, misses, bytes read, characters given back)</p>

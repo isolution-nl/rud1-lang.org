@@ -1253,6 +1253,8 @@ A \f[CR]|\f[R] takes the variant that reads furthest, not the first
 listed.
 A repeat takes what it can, and gives back what it took too much where
 the rest could not be read otherwise.
+The ways to read stand in one order, and the first that fits is the
+answer, however far the reader had to look for it.
 The template has to cover the data: bytes left over are an
 \f[CR]error\f[R], unless it ends in \f[CR]x*\f[R], which takes them.
 .IP
@@ -1284,12 +1286,14 @@ Reason (history, generation 25): a model of a reader that tries variants
 showed \(dqthe cost doubling per nesting level\(dq.
 So for long nothing was given back, and a grammar written for a parser
 that tries again needed rewording.
-Batch 123 gives back without trying: each item is looked at once at each
-byte, so the time grows as the data, where the time of Perl\(aqs
-\f[CR]/\(haa*a*a*[bc]/\f[R] on n letters a grows as the cube of n (0.6
-seconds at 800).
-Status: built (generation 29, giving back in batch 123); parts of the
-rules are proposed.
+Since batch 123 it is given back without trying: each item is looked at
+once at each byte, so the time grows as the data, where the time of
+Perl\(aqs \f[CR]/\(haa*a*a*[bc]/\f[R] on n letters a grows as the cube
+of n (0.6 seconds at 800).
+Where a bound of the engine is reached, the error names the bound and
+does not blame the data.
+Status: built (generation 29, giving back in batch 123, one order for
+all in 126); parts of the rules are proposed.
 .SS 27. No silent limits
 Decided in generation 29, as a first principle.
 The author: \(dqIt is one of the reason why Lean 4 is the primary

@@ -60,6 +60,16 @@ keycap 3; APK, queue 422, batch 77); values are \f[CR]str\f[R] (AOC
 addition 7)
 T}
 T{
+\f[CR]pack \(dqA5\(dq, $s\f[R] on a decoded string
+T}@T{
+\f[CR]pack(t{A5}, [\(dq\('e\(dq])\f[R]
+T}@T{
+five characters, one and four blanks, as UTF\-8: six bytes; so it reads
+back as it was.
+By bytes where the list holds a \f[CR][byte]\f[R] that is no text, or
+the template has more than text in it
+T}
+T{
 \f[CR]\(rsh \(rsH \(rsv \(rsV\f[R]
 T}@T{
 \f[CR]&h &H &v &V\f[R]
@@ -673,6 +683,9 @@ rest could not be read otherwise:
 reads \f[CR]aaa\f[R] (entry 52).
 There is no mark for it, as there is in Perl for the contrary
 (\f[CR]*+\f[R]), and the time grows as the data.
+Of the ways that fit, the one with more rounds in the earlier repeat
+comes out, as in Perl; \f[CR]|\f[R] takes the variant that reads the
+farthest (entry 1).
 .IP "10." 4
 \f[B]A star leaves room for a tail.\f[R]
 \f[CR]data:a* crc:V isize:V\f[R] works and gives

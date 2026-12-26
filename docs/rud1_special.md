@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80x; released: 0.4.0)</small>
+<small>(v0.5.80y; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -23,6 +23,7 @@ backslash form exists only inside a quote or a set.
 |---|---|---|
 | `\d \D \s \S \w \W` | `&d &D &s &S &w &W` | ASCII only, always (Perl: 680 digits without `/a` at Unicode 15.0.0, 770 at 17.0.0; run) |
 | `unpack "A3", $s` on a decoded string | `unpack(t{a3}, s)` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a-z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a-z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
+| `pack "A5", $s` on a decoded string | `pack(t{A5}, ["é"])` | five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a `[byte]` that is no text, or the template has more than text in it |
 | `\h \H \v \V` | `&h &H &v &V` | ASCII only (entry 8) |
 | `\N` | `&N` | any byte but LF |
 | `\N{name}` | `\N{name}` | inside a quote or a set; a character by its name |
@@ -140,7 +141,8 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     whole rounds, the last first, where the rest could not be read otherwise: `(&h16 ":")[..5] &h16 "::"`
     reads `1:2::` (entry 51), `%[a-z]* "o"` reads `hello` as `hell` and `o`, and
     `("a")* "a"` reads `aaa` (entry 52). There is no mark for it, as there is in Perl for the
-    contrary (`*+`), and the time grows as the data.
+    contrary (`*+`), and the time grows as the data. Of the ways that fit, the one with more rounds in the earlier repeat comes out, as in Perl;
+    `|` takes the variant that reads the farthest (entry 1).
 10. **A star leaves room for a tail.** `data:a* crc:V isize:V` works and gives
     `[data:b"hello",crc:1,isize:2]`. A stepped repeat and `$uint` give nothing back.
 11. **`$uint` is not `$dec`.** `$uint` follows the number rule of the language and refuses

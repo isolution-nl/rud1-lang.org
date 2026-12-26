@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80x; released: 0.4.0)</small>
+<small>(v0.5.80y; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -631,7 +631,8 @@ proposed.
 
 A `|` takes the variant that reads furthest, not the
 first listed. A repeat takes what it can, and gives back what it took too much where the rest
-could not be read otherwise. The template has to cover
+could not be read otherwise. The ways to read stand in one order, and the first that fits is the
+answer, however far the reader had to look for it. The template has to cover
 the data: bytes left over are an `error`, unless it ends in `x*`, which takes them.
 
 ```text
@@ -656,9 +657,9 @@ In Perl: `perl -e '"foot" =~ /foo|foot/; print $&'` gives `foo`;
 
 Reason (history, generation 25): a model of a reader that tries variants showed "the cost
 doubling per nesting level". So for long nothing was given back, and a grammar written for a
-parser that tries again needed rewording. Batch 123 gives back without trying: each item is
+parser that tries again needed rewording. Since batch 123 it is given back without trying: each item is
 looked at once at each byte, so the time grows as the data, where the time of Perl's
-`/^a*a*a*[bc]/` on n letters a grows as the cube of n (0.6 seconds at 800). Status: built (generation 29, giving back in batch 123);
+`/^a*a*a*[bc]/` on n letters a grows as the cube of n (0.6 seconds at 800). Where a bound of the engine is reached, the error names the bound and does not blame the data. Status: built (generation 29, giving back in batch 123, one order for all in 126);
 parts of the rules are proposed.
 
 ## 27. No silent limits

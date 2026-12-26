@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -207,7 +207,7 @@ they were used.</p>
 <p>A backslash letter that stands outside a quote in Perl is <code>&amp;</code> and the same letter here. A
 backslash form exists only inside a quote or a set.</p>
 <div class="tw"><table>
-<colgroup><col style="width:17.5%"><col style="width:14.7%"><col style="width:67.8%"></colgroup>
+<colgroup><col style="width:17.4%"><col style="width:14.2%"><col style="width:68.4%"></colgroup>
 
 <thead>
 <tr>
@@ -226,6 +226,11 @@ backslash form exists only inside a quote or a set.</p>
 <td style="text-align: left;"><code>unpack "A3", $s</code> on a decoded string</td>
 <td style="text-align: left;"><code>unpack(t{a3}, s)</code> on a <code>str</code></td>
 <td style="text-align: left;">three clusters, not code points: <code>"cafe\u{301}s"</code> gives <code>"caf"</code>, then <code>a*</code> <code>"és"</code>; a set or <code>&amp;d</code> compares a cluster exactly, as <code>re"…"</code> does (<code>%[a-z]</code> misses é), and by its base in NFD only inside <code>(?b: … )</code> (<code>(?b: %[a-z])</code> takes é both ways, <code>(?b: &amp;d)</code> the keycap 3; APK, queue 422, batch 77); values are <code>str</code> (AOC addition 7)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pack "A5", $s</code> on a decoded string</td>
+<td style="text-align: left;"><code>pack(t{A5}, ["é"])</code></td>
+<td style="text-align: left;">five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a <code>[byte]</code> that is no text, or the template has more than text in it</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>\h \H \v \V</code></td>
@@ -640,7 +645,8 @@ Perl's <code>\h</code> also holds <code>\x{a0}</code> and its <code>\v</code> <c
 whole rounds, the last first, where the rest could not be read otherwise: <code class="long">(&amp;h16 ":")[..5] &amp;h16 "::"</code>
 reads <code>1:2::</code> (entry 51), <code>%[a-z]* "o"</code> reads <code>hello</code> as <code>hell</code> and <code>o</code>, and
 <code>("a")* "a"</code> reads <code>aaa</code> (entry 52). There is no mark for it, as there is in Perl for the
-contrary (<code>*+</code>), and the time grows as the data.</li>
+contrary (<code>*+</code>), and the time grows as the data. Of the ways that fit, the one with more rounds in the earlier repeat comes out, as in Perl;
+<code>|</code> takes the variant that reads the farthest (entry 1).</li>
 <li><strong>A star leaves room for a tail.</strong> <code>data:a* crc:V isize:V</code> works and gives
 <code>[data:b"hello",crc:1,isize:2]</code>. A stepped repeat and <code>$uint</code> give nothing back.</li>
 <li><strong><code>$uint</code> is not <code>$dec</code>.</strong> <code>$uint</code> follows the number rule of the language and refuses

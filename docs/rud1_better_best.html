@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80y; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -927,7 +927,8 @@ proposed.</p>
 <h2 id="26-unpack-gives-back">26. <code>unpack</code> gives back in linear time</h2>
 <p>A <code>|</code> takes the variant that reads furthest, not the
 first listed. A repeat takes what it can, and gives back what it took too much where the rest
-could not be read otherwise. The template has to cover
+could not be read otherwise. The ways to read stand in one order, and the first that fits is the
+answer, however far the reader had to look for it. The template has to cover
 the data: bytes left over are an <code>error</code>, unless it ends in <code>x*</code>, which takes them.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(t{&quot;foo&quot; | &quot;foot&quot;}, b&quot;foot&quot;)</code></td><td class="r"><code>[b&quot;foot&quot;]</code></td></tr>
@@ -942,9 +943,9 @@ the data: bytes left over are an <code>error</code>, unless it ends in <code>x*<
 <code class="long">perl -e 'print "abz" =~ /<wbr>^[a-z]*z$/<wbr> ? "match" : "no match"'</code> gives <code>match</code>.</p>
 <p>Reason (history, generation 25): a model of a reader that tries variants showed "the cost
 doubling per nesting level". So for long nothing was given back, and a grammar written for a
-parser that tries again needed rewording. Batch 123 gives back without trying: each item is
+parser that tries again needed rewording. Since batch 123 it is given back without trying: each item is
 looked at once at each byte, so the time grows as the data, where the time of Perl's
-<code>/^a*a*a*[bc]/</code> on n letters a grows as the cube of n (0.6 seconds at 800). Status: built (generation 29, giving back in batch 123);
+<code>/^a*a*a*[bc]/</code> on n letters a grows as the cube of n (0.6 seconds at 800). Where a bound of the engine is reached, the error names the bound and does not blame the data. Status: built (generation 29, giving back in batch 123, one order for all in 126);
 parts of the rules are proposed.</p>
 <h2 id="27-no-silent-limits">27. No silent limits</h2>
 <p>Decided in generation 29, as a first principle. The author: "It is one of the reason why

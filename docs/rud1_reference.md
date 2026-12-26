@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80x; released: 0.4.0)</small>
+<small>(v0.5.80y; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -2129,7 +2129,7 @@ True when either bool is, b evaluated only when a is False; int.\_or(a, b, …) 
 <a id="pack"></a>
 ### `pack(t, v)` (data)
 
-the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read; a template that reads text only writes a str as one: pack(t{a}, \["é"\])
+the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read; a template that reads text only writes a str as one: pack(t{a}, \["é"\]), its counts and padding in characters: pack(t{a\[3\]}, \["é"\]) is b"\\x{c3}\\x{a9}\\x{00}\\x{00}"
 
 <a id="panic"></a>
 ### `panic(@v)` (program)
@@ -3152,7 +3152,7 @@ the record of the code point x (its name:, …); of a str, the code point named 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
