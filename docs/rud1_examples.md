@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -1260,10 +1260,10 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-    fold((a, b) -> if(b[1] > a[1], b, a), [[n, #hailstone(n)] | n <- [1..N]])
+    [[x.n, x.size] | x <- sort.by(-_1.size).size(1)([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
 , h= hailstone(27)
 );
-say(#h, " elements: ", h[0..3], " ... ", h[-4 .. -1]);
+say(#h, " elements: ", h[<4], " ... ", h[-4 .. -1]);
 say(longest(703));
 ```
 
@@ -1279,7 +1279,6 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Reverse a string (by characters) */
-my(reverse(s)= fold((r, c) -> c ~ r, "", grapheme(s)));
 say(reverse("asdf"));
 say(reverse("møøse"));
 ```

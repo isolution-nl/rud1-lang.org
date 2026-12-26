@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -948,9 +948,9 @@ destructuring assignment is a compile error (spec §2):<br />
 <p>Repaired in generation 31 (the other ten items of this list as it stood after the audit),
 each with what it prints now:</p>
 <ul>
-<li>Two spreads in one call are a compile error (spec §4a).<br />
+<li>Two spreads in one call: a compile error from generation 31 on, one list since batch 125, as in a list literal (spec §4a).<br />
 <code class="long">[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])</code><br />
-<code class="long">\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))</code></li>
+<code>\\ [1,0,3]</code></li>
 <li>The same name twice in one destructuring declaration is a compile error (spec §4).<br />
 <code class="long">[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'</code></li>
 <li>A template can be made of a <code>[byte]</code> (spec §5d: the way to names that are not

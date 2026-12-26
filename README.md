@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -41,25 +41,12 @@ A small Unix filter, `topn.rud`: the words that come most often.
 
 ```
 #!/usr/bin/env rud1
-\\ topn (filter)
+\\ topn (filter); --ties: appends the words with the same count
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
-
-for
-( line <- stdin
-, [seen[w]+= 1 |w <- line._to_lowercase.splitw()]
-);
-
-my
-( counted= [[word: e.k, count: e.v] | e <- seen]
-, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
-, shown= min(o.n, #counted)
-);
-
-for
-( x <- sort(counted, by_count)[<shown]
-, ._sayf("%3d %s", x.count, x.word)
-);
+[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
+seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[sayf("%2$3d %1$s", @_1) | seen];
 0; \\ exit
 ```
 
@@ -72,6 +59,20 @@ the dog sat on the log
 
 ```
 $ rud1 topn.rud < poem.txt
+```
+
+Output:
+
+```text
+  4 the
+  2 on
+  2 sat
+```
+
+With `--ties` also the words that come as often as the last one, here a third one where two are asked for:
+
+```
+$ rud1 topn.rud -n 2 --ties < poem.txt
 ```
 
 Output:

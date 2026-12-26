@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones; the modules <code>bare_0*</code>, rud1's
 own, give the short spellings over them. Each is loaded by default, so
@@ -804,16 +804,17 @@ env, fs, process (queue 175, the author, 2026-12-02), the core's)</td>
 </tbody>
 </table></div>
 <h2
-id="bare_004-reverse-opt-and-split-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
-reverse, opt and split, for filters (queue 155; the author, 2026-12-01:
-"AFO: OK")</h2>
+id="bare_004-reverse-opt-split-and-cat-for-filters-queue-155-the-author-2026-12-01-afo-ok"><code>bare_004</code>:
+reverse, opt, split and cat, for filters (queue 155; the author,
+2026-12-01: "AFO: OK")</h2>
 <p>The startup module has <code>reverse(L)</code>,
-<code>opt(args, spec)</code> and <code>str.split(s, x)</code>; this
-module gives their bare spellings, each another way of writing its core
-name, as <code>bare_003</code> does. Beside them the startup module has
-<code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
-<code>str.splitw(s)</code> and <code>str.chomp(s)</code>, in the name
-space <code>str</code>, which no bare module gives.</p>
+<code>opt(args, spec)</code>, <code>str.split(s, x)</code> and
+<code>cat(L)</code>; this module gives their bare spellings, each
+another way of writing its core name, as <code>bare_003</code> does.
+Beside them the startup module has <code>str.contains(s, t)</code>,
+<code>str.index(s, t)</code>, <code>str.splitw(s)</code> and
+<code>str.chomp(s)</code>, in the name space <code>str</code>, which no
+bare module gives.</p>
 <p>A handle is a stream of its items (AHU, 2026-12-03), each line with
 its end, walked by <code>for(line &lt;- stdin, …)</code> and
 <code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
@@ -826,7 +827,7 @@ with status 2.</p>
 <code>._reverse(L)</code> names it for sure, and a program may still
 bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:22.6%"><col style="width:77.4%"></colgroup>
+<colgroup><col style="width:20.2%"><col style="width:79.8%"></colgroup>
 
 <thead>
 <tr>
@@ -852,6 +853,11 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <td><code>._split(s, x)</code> (str.split(s, x), s._split(x): x a
 separator, a regex, a length (with rest: True or False); split(s) the
 characters)</td>
+</tr>
+<tr>
+<td><code>cat(L)</code></td>
+<td><code>._cat(L)</code> (fs.cat(L), one handle over the files L names
+(batch 125))</td>
 </tr>
 </tbody>
 </table></div>

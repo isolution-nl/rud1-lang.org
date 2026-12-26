@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones; the modules `bare_0*`, rud1's own, give the short spellings over them. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -156,9 +156,9 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.start_time()` | `._process.start_time()` |
 
-## `bare_004`: reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
+## `bare_004`: reverse, opt, split and cat, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
-The startup module has `reverse(L)`, `opt(args, spec)` and `str.split(s, x)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `reverse(L)`, `opt(args, spec)`, `str.split(s, x)` and `cat(L)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
 A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(._sys.arg, [n: [short: "n", type: uint(), default: 10]], ["WORD"])` gives the options by name and the operands as `arg:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
@@ -170,6 +170,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 | `opt(a, s, o)` | `._opt(a, s, o)` |
 | `opt.usage(s, o)` | `._opt.usage(s, o)` (opt's name space (queue 175)) |
 | `split(s, x)` | `._split(s, x)` (str.split(s, x), s._split(x): x a separator, a regex, a length (with rest: True or False); split(s) the characters) |
+| `cat(L)` | `._cat(L)` (fs.cat(L), one handle over the files L names (batch 125)) |
 
 ## `bare_005`: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 

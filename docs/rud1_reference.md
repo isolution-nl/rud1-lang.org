@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -35,13 +35,13 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
 - **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.line`](#.line), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`line`](#line), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
-- **sql**: [`sql`](#sql), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`cat`](#cat), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
@@ -593,7 +593,7 @@ the aspect of bytes as the code points of UTF-8, strict: a byte sequence that is
 <a id="op-5b-5d"></a>
 ### `v[i]` (operators)
 
-the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; a str by characters; its value form \_\[\_\], (v, i) -\> v\[i\]
+the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; v\[\<n\] the first n, an error where there are fewer; v\[\<n?\] at most n, a ? after a limit taking what is there, so a short list needs no test: \[1,2\]\[\<5?\] is \[1,2\], v\[(\# - n)? .. \# - 1\] the last n; a str by characters; its value form \_\[\_\], (v, i) -\> v\[i\]
 
 <a id="op-5b-62-79-74-65-5d"></a>
 ### `[byte](x[, form])` (types)
@@ -851,9 +851,9 @@ Not here either: the reserved constants True, False, Pi, Euler, null (written �
 <a id="bare_004"></a>
 ### `bare_004` (bare_004)
 
-reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
+reverse, opt, split and cat, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
-The startup module has `reverse(L)`, `opt(args, spec)` and `str.split(s, x)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
+The startup module has `reverse(L)`, `opt(args, spec)`, `str.split(s, x)` and `cat(L)`; this module gives their bare spellings, each another way of writing its core name, as `bare_003` does. Beside them the startup module has `str.contains(s, t)`, `str.index(s, t)`, `str.splitw(s)` and `str.chomp(s)`, in the name space `str`, which no bare module gives.
 
 A handle is a stream of its items (AHU, 2026-12-03), each line with its end, walked by `for(line <- stdin, …)` and `while(stdin, …)`; `str.chomp(line)` takes the LF off. `opt(.\_sys.arg, \[n: \[short: "n", type: uint(), default: 10\]\], \["WORD"\])` gives the options by name and the operands as `arg:`; a wrong argument writes the usage line on standard error and ends the program with status 2.
 
@@ -863,6 +863,7 @@ Skipped, `reverse(L)` gives "undeclared 'reverse'"; `._reverse(L)` names it for 
 - opt(a, s, o) → .\_opt(a, s, o)
 - opt.usage(s, o) → .\_opt.usage(s, o) -- opt's name space (queue 175)
 - split(s, x) → .\_split(s, x) -- str.split(s, x), s.\_split(x): x a separator, a regex, a length (with rest: True or False); split(s) the characters
+- cat(L) → .\_cat(L) -- fs.cat(L), one handle over the files L names (batch 125)
 
 <a id="bare_005"></a>
 ### `bare_005` (bare_005)
@@ -1081,6 +1082,18 @@ f with the elements of L as its arguments, f(@L)
 ? call(max, [2, 9])
 > 9
 ```
+
+<a id="cat"></a>
+### `cat(L)` (program)
+
+one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat(\[,\]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: \[h \<- \[open(p) \| p \<- L\], line \<- h\]
+
+```
+? #[str](cat([,]))
+> 0
+```
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
 
 <a id="ccy"></a>
 ### `ccy` (ccy)
@@ -1470,6 +1483,11 @@ whether this process may run path (a folder: enter it), access(2)
 ### `fs.can_write(path)` (io)
 
 whether this process may write path, access(2)
+
+<a id="fs.cat"></a>
+### `fs.cat(L)` (io)
+
+one handle over the files the list L names, read one after the other, cat(L): "-" is standard input, a file that does not open is told on standard error and passed over, the status 1 at the end
 
 <a id="fs.chmod"></a>
 ### `fs.chmod(path, mode)` (io)
@@ -2111,7 +2129,7 @@ True when either bool is, b evaluated only when a is False; int.\_or(a, b, …) 
 <a id="pack"></a>
 ### `pack(t, v)` (data)
 
-the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read
+the bytes the template t writes of the value v (Perl's pack, as a tree): pack(t{C\*}, \[\[65, 66\]\]); it takes what unpack(t, b) gave back, texts as they were read; a template that reads text only writes a str as one: pack(t{a}, \["é"\])
 
 <a id="panic"></a>
 ### `panic(@v)` (program)
@@ -2391,7 +2409,7 @@ Calls: [`__CORE__.h_output`](#__CORE__.h_output)
 <a id="sayf"></a>
 ### `sayf(fmt, @v)` (io)
 
-the text of fmt filled in by v and a newline to standard output, as Perl's printf with \\n: sayf("%d items", n)
+the text of fmt filled in by v and a newline to standard output, as Perl's printf with \\n: sayf("%d items", n); sayf(@L) takes the format out of L too, its first element
 
 <a id="scan"></a>
 ### `scan(f, @a[...1], L)` (lists)
@@ -2498,7 +2516,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.by(-\_1.v)(L) by what each element gives, computed once, sort.size(n)(L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.size(n).ties(True)(L) also those equal to the last one, so that nothing is left out by chance (.ties(True, k): equal in the first k things of .by, -k: in all but the last k); also L.\_sort.by(…)
 
 ```
 ? sort([3, 1, 2])
@@ -2511,9 +2529,11 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); L._sort(); L
 > [1,2,3]
+? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.by(-_1.v).size(1)(d), sort.by(-_1.v).size(1).ties(True)(d)]
+> [[b:3], [b:3,c:3]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="split"></a>
 ### `split(…)` (text)
@@ -2526,6 +2546,20 @@ an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with
 a statement of SQL, each value beside its text at a ?, never in it (ARM): type the values, much higher quality code
 
 A module: use("sql") gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.values its values.   ? use("sql"); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.values\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use("sql"); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
+
+<a id="sql.join"></a>
+### `sql.join(sql word, list parts)` (sql)
+
+one statement of the parts, each a name (sql.table, sql.column) or a sql, word between them; the values of each stay beside it, in their order; L.\_join(", ") of such a list is it
+
+```
+? use("sql"); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q.values]
+> ["id = ? OR id = ?", [7,9]]
+? use("sql"); str(sql.join(sql(", "), [sql.column("id"), sql.column("name")]))
+> "\"id\", \"name\""
+```
+
+Calls: [`error`](#error), [`for`](#for), [`if`](#if), [`sql.made`](#sql.made), [`sql.part`](#sql.part)
 
 <a id="sql.sql"></a>
 ### `sql.sql(x, list values)` (sql)
@@ -3466,12 +3500,47 @@ max and min: g over the elements, all of one kind (one compared with another)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="__CORE__.far_down"></a>
+### `__CORE__.far_down(L, i, s)` (__CORE__)
+
+the first limit i of L\[i? .. b; -=s\]: i, or where L ends before it the last position the steps of the range come to (ATE, batch 125)
+
+Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.far_first"></a>
+### `__CORE__.far_first(i)` (__CORE__)
+
+the last limit i of L\[a .. i?; -=s\], a range that goes down: i, or 0 where i is before the first position (ATE, batch 125)
+
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.far_last"></a>
+### `__CORE__.far_last(L, i)` (__CORE__)
+
+the last limit i of L\[a .. i?\], a range that goes up: i, or the last position where L ends before it (ATE, batch 125)
+
+Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.far_up"></a>
+### `__CORE__.far_up(i, s)` (__CORE__)
+
+the first limit i of L\[i? .. b; +=s\]: i, or where it is before the first position the first one the steps of the range come to (ATE, batch 125)
+
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.fits"></a>
 ### `__CORE__.fits(ty, x, v, c)` (__CORE__)
 
 c = \[t, L\]: of a \[byte\] its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
 
 Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
+
+<a id="__CORE__.fmt_parts"></a>
+### `__CORE__.fmt_parts(L, what)` (__CORE__)
+
+the format, the first element of L, and the values after it, for a format spread out of a list: sayf(@L) (batch 125)
+
+Calls: [`and`](#and), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.fold"></a>
 ### `__CORE__.fold(f, v)` (__CORE__)
@@ -3485,7 +3554,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\_read.bytes.max() bytes), then cut into its items by its separator, each as h.\_line() gives it; \[,\] at the end of input, no item left (batch 113)
 
-Calls: [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_chomping"></a>
 ### `__CORE__.h_chomping(id, k, name, on)` (__CORE__)
@@ -3499,7 +3568,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 
 h.\_line(sep, timeout) (AJD, 2026-12-06): one item of the handle id, up to and including the next match of its separator (the one of the key k), or of sep for this call (h.\_line("\\n") reads a \#! line whatever the separator is); without it when the does\_chomp of k is set (ANS addition 4, batch 65); one read of the system asks for at most the \_buffer.size() of k (356, batch 68)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end, k= id)` (__CORE__)
@@ -3520,7 +3589,7 @@ Calls: [`__CORE__.write_on`](#__CORE__.write_on), [`if`](#if), [`is_defined`](#i
 
 h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.bytes.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
-Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.h_separator"></a>
 ### `__CORE__.h_separator(id, k, name, sep)` (__CORE__)
@@ -3543,6 +3612,13 @@ a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 st
 
 Calls: [`__CORE__.h_chomping`](#__CORE__.h_chomping), [`__CORE__.h_line`](#__CORE__.h_line), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.h_separator`](#__CORE__.h_separator), [`__CORE__.h_setting`](#__CORE__.h_setting)
 
+<a id="__CORE__.has_at"></a>
+### `__CORE__.has_at(L, i)` (__CORE__)
+
+whether L has the position i, an endless or lazy list walked no further than there (ATE, batch 125)
+
+Calls: [`guard`](#guard)
+
 <a id="__CORE__.has_name"></a>
 ### `__CORE__.has_name(r, s)` (__CORE__)
 
@@ -3556,6 +3632,13 @@ Calls: [`and`](#and)
 a heartbeat: value as the host takes it (decision 715): oo none, as 0; a record whose miss: is oo ends by no number of misses (\[True, …\], \_\_CORE\_\_.oo\_parts)
 
 Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts), [`if`](#if)
+
+<a id="__CORE__.holds_sql"></a>
+### `__CORE__.holds_sql(L)` (__CORE__)
+
+whether the list L begins with a statement or a name of the module sql, so that L.\_join(", ") is one too (batch 125)
+
+Calls: [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.hook_default"></a>
 ### `__CORE__.hook_default(st)` (__CORE__)
@@ -3769,6 +3852,13 @@ the error of a whole-list function on a list made endless whose length is oo (Au
 
 Calls: [`error`](#error), [`guard`](#guard), [`if`](#if)
 
+<a id="__CORE__.next_items"></a>
+### `__CORE__.next_items(h)` (__CORE__)
+
+the next items of the handle h, a list of one at least, for a walk that takes them all (batch 125): waited for as h.\_line() waits, eod at the end
+
+Calls: [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)` (__CORE__)
 
@@ -3924,6 +4014,13 @@ Calls: [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for)
 
 f of a and b, as a lazy element: an effect there is an error (YO.3)
 
+<a id="__CORE__.put_null"></a>
+### `__CORE__.put_null(L, k, v)` (__CORE__)
+
+L\[k\]= v where v, or another element of L, is null, which a list and a record keep as \[a: null\] does (batch 125)
+
+Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+
 <a id="__CORE__.rand_count"></a>
 ### `__CORE__.rand_count(label, n)` (__CORE__)
 
@@ -4004,7 +4101,7 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 
 the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself gives no list but the \[byte\] of a raw one
 
-Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`and`](#and), [`field`](#field), [`is_defined`](#is_defined), [`while`](#while)
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`field`](#field), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.refine"></a>
 ### `__CORE__.refine(ty, x, v, R)` (__CORE__)
@@ -4165,12 +4262,38 @@ a slot of the type ty as a message names it: Pct(150), Pct p= 150
 
 Calls: [`if`](#if)
 
+<a id="__CORE__.sort_done"></a>
+### `__CORE__.sort_done(b, s)` (__CORE__)
+
+what the sort s of a stream gives where b came in place of items: at the end of the stream (eod) its list, else b, an error
+
+Calls: [`guard`](#guard), [`if`](#if)
+
 <a id="__CORE__.sort_le"></a>
 ### `__CORE__.sort_le(op, a, b, r)` (__CORE__)
 
 whether a goes before b, by r, what the comparison of a and b gave; op() the call as a message shows it
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.sort_size"></a>
+### `__CORE__.sort_size(uint n)` (__CORE__)
+
+the n of sort.size(n), at most how many
+
+Calls: [`error`](#error), [`if`](#if)
+
+<a id="__CORE__.sort_ties"></a>
+### `__CORE__.sort_ties(bool yes, int k= 0)` (__CORE__)
+
+what sort.ties(yes, k) says: whether those that equal the last one stay too, and in which columns of .by: 0 all, k the first k, -k all but the last k
+
+<a id="__CORE__.sort_with"></a>
+### `__CORE__.sort_with(L, n, t, @f[...1])` (__CORE__)
+
+sort with options (ATG, batch 125), sort.by(f).size(n).ties(yes, k)(L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
+
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.next_items`](#__CORE__.next_items), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_done`](#__CORE__.sort_done), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.sorted"></a>
 ### `__CORE__.sorted(L, le)` (__CORE__)

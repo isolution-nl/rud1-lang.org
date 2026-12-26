@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -345,6 +345,7 @@ href="#fs"><code>fs</code></a>, <a
 href="#fs.can_read"><code>fs.can_read</code></a>, <a
 href="#fs.can_run"><code>fs.can_run</code></a>, <a
 href="#fs.can_write"><code>fs.can_write</code></a>, <a
+href="#fs.cat"><code>fs.cat</code></a>, <a
 href="#fs.chmod"><code>fs.chmod</code></a>, <a
 href="#fs.cwd"><code>fs.cwd</code></a>, <a
 href="#fs.exists"><code>fs.exists</code></a>, <a
@@ -502,8 +503,8 @@ href="#.id2msg"><code>.id2msg</code></a>, <a
 href="#.sys"><code>.sys</code></a>, <a
 href="#abort"><code>abort</code></a>, <a
 href="#alert"><code>alert</code></a>, <a
-href="#dbg"><code>dbg</code></a>, <a
-href="#embed"><code>embed</code></a>, <a
+href="#cat"><code>cat</code></a>, <a href="#dbg"><code>dbg</code></a>,
+<a href="#embed"><code>embed</code></a>, <a
 href="#embed.dir"><code>embed.dir</code></a>, <a
 href="#env"><code>env</code></a>, <a
 href="#env.get"><code>env.get</code></a>, <a
@@ -528,6 +529,7 @@ href="#use"><code>use</code></a>, <a
 href="#violation"><code>violation</code></a>, <a
 href="#warn"><code>warn</code></a></li>
 <li><strong>sql</strong>: <a href="#sql"><code>sql</code></a>, <a
+href="#sql.join"><code>sql.join</code></a>, <a
 href="#sql.sql"><code>sql.sql</code></a>, <a
 href="#sql.str"><code>sql.str</code></a></li>
 <li><strong>states</strong>: <a href="#.data"><code>.data</code></a>, <a
@@ -1154,8 +1156,11 @@ sequence that is no scalar value refused</p>
 <p><a id="op-5b-5d"></a></p>
 <h3 id="vi-operators"><code>v[i]</code> (operators)</h3>
 <p>the element i of v, from 0, a negative i from the end: [1,2,3][-1] is
-3; v[i .. j] the elements i to j; a str by characters; its value form
-_[_], (v, i) -&gt; v[i]</p>
+3; v[i .. j] the elements i to j; v[&lt;n] the first n, an error where
+there are fewer; v[&lt;n?] at most n, a ? after a limit taking what is
+there, so a short list needs no test: [1,2][&lt;5?] is [1,2], v[(# - n)?
+.. # - 1] the last n; a str by characters; its value form _[_], (v, i)
+-&gt; v[i]</p>
 <p><a id="op-5b-62-79-74-65-5d"></a></p>
 <h3 id="bytex-form-types"><code>[byte](x[, form])</code> (types)</h3>
 <p>the UTF-8 bytes of the str x (of its form), #[byte]("é") is 2; of a
@@ -1498,15 +1503,16 @@ core's</li>
 </ul>
 <p><a id="bare_004"></a></p>
 <h3 id="bare_004-bare_004"><code>bare_004</code> (bare_004)</h3>
-<p>reverse, opt and split, for filters (queue 155; the author,
+<p>reverse, opt, split and cat, for filters (queue 155; the author,
 2026-12-01: "AFO: OK")</p>
 <p>The startup module has <code>reverse(L)</code>,
-<code>opt(args, spec)</code> and <code>str.split(s, x)</code>; this
-module gives their bare spellings, each another way of writing its core
-name, as <code>bare_003</code> does. Beside them the startup module has
-<code>str.contains(s, t)</code>, <code>str.index(s, t)</code>,
-<code>str.splitw(s)</code> and <code>str.chomp(s)</code>, in the name
-space <code>str</code>, which no bare module gives.</p>
+<code>opt(args, spec)</code>, <code>str.split(s, x)</code> and
+<code>cat(L)</code>; this module gives their bare spellings, each
+another way of writing its core name, as <code>bare_003</code> does.
+Beside them the startup module has <code>str.contains(s, t)</code>,
+<code>str.index(s, t)</code>, <code>str.splitw(s)</code> and
+<code>str.chomp(s)</code>, in the name space <code>str</code>, which no
+bare module gives.</p>
 <p>A handle is a stream of its items (AHU, 2026-12-03), each line with
 its end, walked by <code>for(line &lt;- stdin, …)</code> and
 <code>while(stdin, …)</code>; <code>str.chomp(line)</code> takes the LF
@@ -1526,6 +1532,8 @@ bind one of the names itself: <code>my(reverse(s)= s)</code>.</p>
 <li>split(s, x) → ._split(s, x) -- str.split(s, x), s._split(x): x a
 separator, a regex, a length (with rest: True or False); split(s) the
 characters</li>
+<li>cat(L) → ._cat(L) -- fs.cat(L), one handle over the files L names
+(batch 125)</li>
 </ul>
 <p><a id="bare_005"></a></p>
 <h3 id="bare_005-bare_005"><code>bare_005</code> (bare_005)</h3>
@@ -1713,6 +1721,28 @@ switches are all there is to it.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>call(max, [2, 9])</code></td><td class="r"><code>9</code></td></tr>
 </table></div>
+<p><a id="cat"></a></p>
+<h3 id="catl-program"><code>cat(L)</code> (program)</h3>
+<p>one handle over the files the list L names, read one after the other,
+as the shells' cat reads them (ATH, batch 125): "-" is standard input,
+cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file
+is opened when its turn comes, so an endless one before it is no harm;
+its last line stays a line of its own, with or without a line end, and a
+read to the end joins the files as they are. A file that does not open
+is told on standard error, the program's name before the error's own
+text, the others are read all the same, and the program's status is then
+1 where it would have been 0 (exit(0) written out stays 0): a filter
+need not write that out each time. Who handles a missing file otherwise
+opens each one: [h &lt;- [open(p) | p &lt;- L], line &lt;- h]</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#[str](cat([,]))</code></td><td class="r"><code>0</code></td></tr>
+</table></div>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#split"><code>split</code></a></p>
 <p><a id="ccy"></a></p>
 <h3 id="ccy-ccy"><code>ccy</code> (ccy)</h3>
 <p>currencies of ISO 4217, each a type of decimals of its own (AGM; the
@@ -2101,6 +2131,11 @@ fs.stat, fs.exists, …</p>
 <p><a id="fs.can_write"></a></p>
 <h3 id="fscan_writepath-io"><code>fs.can_write(path)</code> (io)</h3>
 <p>whether this process may write path, access(2)</p>
+<p><a id="fs.cat"></a></p>
+<h3 id="fscatl-io"><code>fs.cat(L)</code> (io)</h3>
+<p>one handle over the files the list L names, read one after the other,
+cat(L): "-" is standard input, a file that does not open is told on
+standard error and passed over, the status 1 at the end</p>
 <p><a id="fs.chmod"></a></p>
 <h3 id="fschmodpath-mode-io"><code>fs.chmod(path, mode)</code> (io)</h3>
 <p>sets the permission bits of path to mode (0 .. \o{7777}),
@@ -2732,7 +2767,8 @@ b.k))</p>
 <h3 id="packt-v-data"><code>pack(t, v)</code> (data)</h3>
 <p>the bytes the template t writes of the value v (Perl's pack, as a
 tree): pack(t{C*}, [[65, 66]]); it takes what unpack(t, b) gave back,
-texts as they were read</p>
+texts as they were read; a template that reads text only writes a str as
+one: pack(t{a}, ["é"])</p>
 <p><a id="panic"></a></p>
 <h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
 <p>writes the line of the level panic to standard error (time, level,
@@ -2970,7 +3006,8 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 <p><a id="sayf"></a></p>
 <h3 id="sayffmt-v-io"><code>sayf(fmt, @v)</code> (io)</h3>
 <p>the text of fmt filled in by v and a newline to standard output, as
-Perl's printf with \n: sayf("%d items", n)</p>
+Perl's printf with \n: sayf("%d items", n); sayf(@L) takes the format
+out of L too, its first element</p>
 <p><a id="scan"></a></p>
 <h3 id="scanf-a1-l-lists"><code>scan(f, @a[...1], L)</code> (lists)</h3>
 <p>the values a <a href="#fold"><code>fold</code></a> passes through,
@@ -3066,15 +3103,23 @@ its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
 value, the keys kept; f gets its elements, .k and .v; L._sort() on a
 my.mut name sorts L itself and gives it, a copy taken before keeps its
-order</p>
+order. Options stand before the list (ATG, batch 125): sort.by(-_1.v)(L)
+by what each element gives, computed once, sort.size(n)(L) the first n
+at most, which costs less than sorting all and of a stream keeps only
+those in memory, sort.size(n).ties(True)(L) also those equal to the last
+one, so that nothing is left out by chance (.ties(True, k): equal in the
+first k things of .by, -k: in all but the last k); also
+L._sort.by(…)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [3, &quot;a&quot;, True, 2.5]); sort(L)</code></td><td class="r"><code>[True,2.5,3,&quot;a&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 2, b: 1]); sort(d, (x, y) -&gt; x.v &lt;=&gt; y.v)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); L._sort(); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.by(-_1.v).size(1)(d), sort.by(-_1.v).size(1).ties(True)(d)]</code></td><td class="r"><code>[[b:3], [b:3,c:3]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.h_all"><code>__CORE__.h_all</code></a>, <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.packed"><code>__CORE__.packed</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
@@ -3116,6 +3161,21 @@ order), and its text is made only when rendered, by the module of the
 database: the conditions and the chains come with that higher-level
 module. Not here yet: a module per database (its own quoting of names,
 LIMIT and the like).</p>
+<p><a id="sql.join"></a></p>
+<h3
+id="sqljoinsql-word-list-parts-sql"><code>sql.join(sql word, list parts)</code>
+(sql)</h3>
+<p>one statement of the parts, each a name (sql.table, sql.column) or a
+sql, word between them; the values of each stay beside it, in their
+order; L._join(", ") of such a list is it</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= [sql(&quot;id = ?&quot;, [x]) | x &lt;- [7, 9]]._join(&quot; OR &quot;)); [str(q), q.values]</code></td><td class="r"><code>[&quot;id = ? OR id = ?&quot;, [7,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.join(sql(&quot;, &quot;), [sql.column(&quot;id&quot;), sql.column(&quot;name&quot;)]))</code></td><td class="r"><code>&quot;\&quot;id\&quot;, \&quot;name\&quot;&quot;</code></td></tr>
+</table></div>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#sql.made"><code>sql.made</code></a>, <a
+href="#sql.part"><code>sql.part</code></a></p>
 <p><a id="sql.sql"></a></p>
 <h3 id="sqlsqlx-list-values-sql"><code>sql.sql(x, list values)</code>
 (sql)</h3>
@@ -4027,6 +4087,38 @@ href="#__CORE__.others"><code>__CORE__.others</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.far_down"></a></p>
+<h3
+id="__core__far_downl-i-s-core"><code>__CORE__.far_down(L, i, s)</code>
+(<strong>CORE</strong>)</h3>
+<p>the first limit i of L[i? .. b; -=s]: i, or where L ends before it
+the last position the steps of the range come to (ATE, batch 125)</p>
+<p>Calls: <a href="#__CORE__.has_at"><code>__CORE__.has_at</code></a>,
+<a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.far_first"></a></p>
+<h3 id="__core__far_firsti-core"><code>__CORE__.far_first(i)</code>
+(<strong>CORE</strong>)</h3>
+<p>the last limit i of L[a .. i?; -=s], a range that goes down: i, or 0
+where i is before the first position (ATE, batch 125)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.far_last"></a></p>
+<h3 id="__core__far_lastl-i-core"><code>__CORE__.far_last(L, i)</code>
+(<strong>CORE</strong>)</h3>
+<p>the last limit i of L[a .. i?], a range that goes up: i, or the last
+position where L ends before it (ATE, batch 125)</p>
+<p>Calls: <a href="#__CORE__.has_at"><code>__CORE__.has_at</code></a>,
+<a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.far_up"></a></p>
+<h3 id="__core__far_upi-s-core"><code>__CORE__.far_up(i, s)</code>
+(<strong>CORE</strong>)</h3>
+<p>the first limit i of L[i? .. b; +=s]: i, or where it is before the
+first position the first one the steps of the range come to (ATE, batch
+125)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.fits"></a></p>
 <h3
 id="__core__fitsty-x-v-c-core"><code>__CORE__.fits(ty, x, v, c)</code>
@@ -4039,6 +4131,15 @@ href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#or"><code>or</code></a>, <a
 href="#pack"><code>pack</code></a></p>
+<p><a id="__CORE__.fmt_parts"></a></p>
+<h3
+id="__core__fmt_partsl-what-core"><code>__CORE__.fmt_parts(L, what)</code>
+(<strong>CORE</strong>)</h3>
+<p>the format, the first element of L, and the values after it, for a
+format spread out of a list: sayf(@L) (batch 125)</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.fold"></a></p>
 <h3 id="__core__foldf-v-core"><code>__CORE__.fold(f, v)</code>
 (<strong>CORE</strong>)</h3>
@@ -4056,6 +4157,7 @@ its items by its separator, each as h._line() gives it; [,] at the end
 of input, no item left (batch 113)</p>
 <p>Calls: <a
 href="#__CORE__.lines_handle"><code>__CORE__.lines_handle</code></a>, <a
+href="#for"><code>for</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_chomping"></a></p>
@@ -4081,10 +4183,14 @@ separator is); without it when the does_chomp of k is set (ANS addition
 4, batch 65); one read of the system asks for at most the _buffer.size()
 of k (356, batch 68)</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
+<a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
 href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
 href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
-href="#if"><code>if</code></a></p>
+href="#and"><code>and</code></a>, <a
+href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
 id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
@@ -4121,8 +4227,10 @@ gives the size, a nat), another (a pipe, a terminal) is read to one byte
 past the maximum at most (the host gives -1)</p>
 <p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
 <a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.h_separator"></a></p>
 <h3
 id="__core__h_separatorid-k-name-sep-core"><code class="long">__CORE__.h_separator(id, k, name, sep)</code>
@@ -4170,6 +4278,12 @@ href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
 href="#__CORE__.h_separator"><code>__CORE__.h_separator</code></a>, <a
 href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a></p>
+<p><a id="__CORE__.has_at"></a></p>
+<h3 id="__core__has_atl-i-core"><code>__CORE__.has_at(L, i)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether L has the position i, an endless or lazy list walked no
+further than there (ATE, batch 125)</p>
+<p>Calls: <a href="#guard"><code>guard</code></a></p>
 <p><a id="__CORE__.has_name"></a></p>
 <h3 id="__core__has_namer-s-core"><code>__CORE__.has_name(r, s)</code>
 (<strong>CORE</strong>)</h3>
@@ -4185,6 +4299,13 @@ __CORE__.oo_parts)</p>
 <p>Calls: <a
 href="#__CORE__.oo_parts"><code>__CORE__.oo_parts</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.holds_sql"></a></p>
+<h3 id="__core__holds_sqll-core"><code>__CORE__.holds_sql(L)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether the list L begins with a statement or a name of the module
+sql, so that L._join(", ") is one too (batch 125)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.hook_default"></a></p>
 <h3
 id="__core__hook_defaultst-core"><code>__CORE__.hook_default(st)</code>
@@ -4441,6 +4562,14 @@ length is oo (Audit 04 q49), at once, never the endless walk</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.next_items"></a></p>
+<h3 id="__core__next_itemsh-core"><code>__CORE__.next_items(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next items of the handle h, a list of one at least, for a walk
+that takes them all (batch 125): waited for as h._line() waits, eod at
+the end</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.no_number"></a></p>
 <h3
 id="__core__no_numberop-x-core"><code>__CORE__.no_number(op, x)</code>
@@ -4670,6 +4799,20 @@ href="#for"><code>for</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>f of a and b, as a lazy element: an effect there is an error
 (YO.3)</p>
+<p><a id="__CORE__.put_null"></a></p>
+<h3
+id="__core__put_nulll-k-v-core"><code>__CORE__.put_null(L, k, v)</code>
+(<strong>CORE</strong>)</h3>
+<p>L[k]= v where v, or another element of L, is null, which a list and a
+record keep as [a: null] does (batch 125)</p>
+<p>Calls: <a href="#__CORE__.has_at"><code>__CORE__.has_at</code></a>,
+<a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.rand_count"></a></p>
 <h3
 id="__core__rand_countlabel-n-core"><code>__CORE__.rand_count(label, n)</code>
@@ -4778,7 +4921,8 @@ the read again with the time that is left; a read itself gives no list
 but the [byte] of a raw one</p>
 <p>Calls: <a
 href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
-<a href="#and"><code>and</code></a>, <a
+<a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#and"><code>and</code></a>, <a
 href="#field"><code>field</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#while"><code>while</code></a></p>
@@ -4988,6 +5132,13 @@ href="#str"><code>str</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>a slot of the type ty as a message names it: Pct(150), Pct p= 150</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.sort_done"></a></p>
+<h3 id="__core__sort_doneb-s-core"><code>__CORE__.sort_done(b, s)</code>
+(<strong>CORE</strong>)</h3>
+<p>what the sort s of a stream gives where b came in place of items: at
+the end of the stream (eod) its list, else b, an error</p>
+<p>Calls: <a href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.sort_le"></a></p>
 <h3
 id="__core__sort_leop-a-b-r-core"><code>__CORE__.sort_le(op, a, b, r)</code>
@@ -4998,6 +5149,39 @@ op() the call as a message shows it</p>
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.sort_size"></a></p>
+<h3
+id="__core__sort_sizeuint-n-core"><code>__CORE__.sort_size(uint n)</code>
+(<strong>CORE</strong>)</h3>
+<p>the n of sort.size(n), at most how many</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.sort_ties"></a></p>
+<h3
+id="__core__sort_tiesbool-yes-int-k-0-core"><code class="long">__CORE__.sort_ties(bool yes, int k= 0)</code>
+(<strong>CORE</strong>)</h3>
+<p>what sort.ties(yes, k) says: whether those that equal the last one
+stay too, and in which columns of .by: 0 all, k the first k, -k all but
+the last k</p>
+<p><a id="__CORE__.sort_with"></a></p>
+<h3
+id="__core__sort_withl-n-t-f1-core"><code class="long">__CORE__.sort_with(L, n, t, @f[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>sort with options (ATG, batch 125), sort.by(f).size(n).ties(yes,
+k)(L): L by f[0] of each element, computed once, by the element where
+none is given; n the most it keeps (False: all), t [yes, k]; L a handle:
+its items, only those kept in memory</p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#__CORE__.h_all"><code>__CORE__.h_all</code></a>, <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
+href="#__CORE__.next_items"><code>__CORE__.next_items</code></a>, <a
+href="#__CORE__.packed"><code>__CORE__.packed</code></a>, <a
+href="#__CORE__.seq"><code>__CORE__.seq</code></a>, <a
+href="#__CORE__.sort_done"><code>__CORE__.sort_done</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.sorted"></a></p>
 <h3 id="__core__sortedl-le-core"><code>__CORE__.sorted(L, le)</code>
 (<strong>CORE</strong>)</h3>

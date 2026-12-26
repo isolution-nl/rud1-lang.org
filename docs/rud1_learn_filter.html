@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80w; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80x; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -208,13 +208,11 @@ the dog sat on the log</code></pre>
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s &#39; &#39; &#39;\n&#39; | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opt(._sys.arg, [n: [short: &quot;n&quot;, type: uint(), default: 3]]));
+my(o= opt(._sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line &lt;- stdin, for(word &lt;- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
-my(counted= [[word: e.k, count: e.v] | e &lt;- seen]);
-my(.pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
-my(shown= min(o.n, #counted));
-for(x &lt;- sort(counted, by_count)[&lt;shown], ._sayf(&quot;%3d %s&quot;, x.count, x.word));
+my(best= sort.by((e) -&gt; [-e.v, e.k]).size(o.n)(seen));
+for([word, count] &lt;- best, sayf(&quot;%3d %s&quot;, count, word));
 0;</code></pre>
 <p>Run it:</p>
 <div class="ex"><table class="ex">
@@ -233,25 +231,24 @@ for(x &lt;- sort(counted, by_count)[&lt;shown], ._sayf(&quot;%3d %s&quot;, x.cou
 </table></div>
 <p>Line by line:</p>
 <ul>
-<li><code>opt</code> reads the options: <code>-n 5</code> gives
-<code>o.n</code> the value 5; without it, 3.</li>
+<li><code>opt</code> reads the options: <code>[n: 3]</code> is an option
+given by its default, a whole number as 3 is; <code>-n 5</code> gives
+<code>o.n</code> the value 5.</li>
 <li><code>seen</code> is a dictionary from a word to its count;
 <code>[:0]</code> makes it read 0 for a word not seen yet, so counting
 is just <code>+= 1</code>.</li>
-<li><code class="long">[[word: e.k, count: e.v] | e &lt;- seen]</code> is a list
-comprehension: one element for each entry of <code>seen</code>, its key
-<code>k</code> and value <code>v</code> given names.</li>
-<li><code>sort</code> takes a comparison;
-<code>cmp(b.count, a.count)</code> puts the larger count first.
-<code>.pure</code> promises that <code>by_count</code> gives the same
-answer for the same pair, every time, which is what <code>sort</code>
-counts on; the compiler keeps the promise checked, and blames the
-function the day it reads the clock or writes a line.</li>
-<li><code>[&lt;shown]</code> is the first <code>shown</code> places,
-<code>[0 .. shown - 1]</code> without the <code>- 1</code>.
-<code>min</code> keeps <code>shown</code> within the list, since reading
-past its end is an error; with no input <code>shown</code> is 0,
-<code>[&lt;0]</code> holds nothing, and the loop has nothing to do.</li>
+<li><code>sort.by(…)</code> sorts by what the function gives for each
+entry <code>e</code>, its key <code>e.k</code> and its value
+<code>e.v</code>: first the count, the larger one first (that is the
+<code>-</code>), then the word.</li>
+<li><code>.size(o.n)</code> says how many are wanted, at most. It is
+known before the sort starts, so <code>sort</code> keeps only the best
+few while it reads, instead of putting all the words of a library in
+order for three of them. Fewer words than that is fine too.</li>
+<li><code>[word, count] &lt;- best</code> gives the key and the value of
+each entry a name.</li>
+<li>Writing comes last: until then everything is data, to be looked at,
+counted or tested.</li>
 <li>The last <code>0;</code> is the status: a script ends with the value
 of its last statement.</li>
 </ul>
@@ -261,90 +258,58 @@ of its last statement.</li>
 </table></div>
 <p>Nothing to count, nothing written, status 0.</p>
 <h2 id="the-same-tighter">The same, tighter</h2>
-<p>The script works, so now it can lose some weight. Here is
-<code>topn.rud</code> again, as the front page has it: the same job in
-fewer moves.</p>
+<p>The script works, so now it can lose some weight, and learn a trick.
+Here is <code>topn.rud</code> again, as the front page has it.</p>
 <p><code>topn.rud</code>:</p>
 <pre><code>#!/usr/bin/env rud1
-\\ topn (filter)
+\\ topn (filter); --ties: appends the words with the same count
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
-
-for
-( line &lt;- stdin
-, [seen[w]+= 1 |w &lt;- line._to_lowercase.splitw()]
-);
-
-my
-( counted= [[word: e.k, count: e.v] | e &lt;- seen]
-, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
-, shown= min(o.n, #counted)
-);
-
-for
-( x &lt;- sort(counted, by_count)[&lt;shown]
-, ._sayf(&quot;%3d %s&quot;, x.count, x.word)
-);
+[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
+seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];
 0; \\ exit</code></pre>
-<p>It answers as before:</p>
+<p>It answers as before, and with <code>--ties</code> it also shows the
+words that come as often as the last one:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn.rud &lt; poem.txt</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>  4 the
   2 on
   2 sat</code></td></tr>
 </table></div>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn.rud -n 2 --ties &lt; poem.txt</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>  4 the
+  2 on
+  2 sat</code></td></tr>
+</table></div>
 <p>What changed:</p>
 <ul>
-<li><code>[n: 3]</code>: an option given just its default; the type
-comes from the 3, and <code>-n</code> from the name.</li>
+<li><code>ties: False</code>: a default that is <code>False</code> makes
+an option without a value, <code>--ties</code>.</li>
 <li><code>.mut seen</code> inside the one <code>my(…)</code>: a single
 word marks the one name that changes, the rest stay fixed.</li>
-<li><code>[seen[w]+= 1 | w &lt;- …]</code> walks the words of a line as
-a comprehension does; here only the counting matters.</li>
-<li><code>line._to_lowercase.splitw()</code> reads left to right: the
+<li><code>[… | stdin]</code> walks standard input as a comprehension
+does, each line being <code>_1</code>; the one inside it walks the words
+of that line, its own <code>_1</code>.</li>
+<li><code>_1._to_lowercase.splitw()</code> reads left to right: the
 line, in lower case, split into words.</li>
+<li><code>seen._sort.by(…)…;</code> sorts <code>seen</code> itself and
+keeps in it what is left.</li>
+<li><code>.ties(o.ties, -1)</code>: "cat" and "log" may come equally
+often, and then the alphabet alone decides which one is shown. With
+<code>--ties</code> nobody is left out: all that equal the last one
+stay, by everything <code>.by</code> gives but the last thing, the
+word.</li>
+<li><code>@_1</code> hands the key and the value of an entry to the
+format, which takes them by number: <code>%2$3d</code> the second,
+<code>%1$s</code> the first.</li>
 <li><code>\\ exit</code> is a comment: the <code>0;</code> at the end is
 still the status.</li>
 </ul>
 <p>Neither form is the right one: the first says each step out loud, the
 second trusts you with the shortcuts. Write the first until the second
 reads as easily.</p>
-<h2 id="the-same-in-the-fewest-lines">The same, in the fewest lines</h2>
-<p>One more squeeze, for the fun of it. <code>topn_short.rud</code> does
-the same job and fits on a postcard:</p>
-<p><code>topn_short.rud</code>:</p>
-<pre><code>#!/usr/bin/env rud1
-my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
-[[seen[w]+= 1 |w &lt;- _1._to_lowercase.splitw()] | stdin];
-my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
-, shown= min(o.n, #seen)
-);
-[sayf(&quot;%3d %s&quot;, _1.v, _1.k) | sort([[k: _1.k, v: _1.v] | seen], by_count)[&lt;shown]];
-0; \\ exit</code></pre>
-<p>Same answers, and an empty input still ends quietly with status
-0:</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn_short.rud &lt; poem.txt</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>  4 the
-  2 on
-  2 sat</code></td></tr>
-</table></div>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;&#39; | rud1 topn_short.rud</code></td><td class="r"></td></tr>
-</table></div>
-<p>What changed:</p>
-<ul>
-<li><code>[… | stdin]</code> is a comprehension over standard input
-itself: each line is <code>_1</code>, so the loop needs no name for
-it.</li>
-<li><code>[k: _1.k, v: _1.v]</code> builds a small record per entry
-first, because sorting the record <code>seen</code> itself would sort
-its values and leave the words behind.</li>
-<li><code>[sayf(…) | …]</code> prints from a comprehension; the list it
-makes is never used, only the lines it writes.</li>
-</ul>
-<p>Handy for a one-off; for a script someone else will read next year,
-the first form is the kinder one.</p>
 <p>That is the learning path. From here: the <a
 href="rud1_tutorial.html">tutorial</a> walks through rud1 in 13 steps,
 the <a href="rud1_introduction.html">introduction</a> shows what the

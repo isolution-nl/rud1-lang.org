@@ -221,7 +221,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order
+- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.by(-_1.v)(L) by what each element gives, computed once, sort.size(n)(L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.size(n).ties(True)(L) also those equal to the last one, so that nothing is left out by chance (.ties(True, k): equal in the first k things of .by, -k: in all but the last k); also L._sort.by(…)
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -284,7 +284,7 @@ every run loads; each row is a form and the core's form it is another way of wri
 - `process.start_time()` (the core's `._process.start_time()`): when the run started
   e.g. `is_defined(process.start_time())` is `True`
 
-### bare_004: reverse, opt and split, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
+### bare_004: reverse, opt, split and cat, for filters (queue 155; the author, 2026-12-01: "AFO: OK")
 
 - `reverse(L)` (the core's `._reverse(L)`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
@@ -294,6 +294,8 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `opt.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the core's `._split(s, x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
+- `cat(L)` (the core's `._cat(L)`): one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
+  e.g. `#[str](cat([,]))` is `0`
 
 ### bare_005: regex, match, matchall and subst (AFW A; the author, 2026-12-01: "Are we postponing having regex-functionality? grep has -E.")
 

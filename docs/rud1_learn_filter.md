@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -24,13 +24,11 @@ The script:
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s ' ' '\n' | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opt(._sys.arg, [n: [short: "n", type: uint(), default: 3]]));
+my(o= opt(._sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <- stdin, for(word <- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
-my(counted= [[word: e.k, count: e.v] | e <- seen]);
-my(.pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word)));
-my(shown= min(o.n, #counted));
-for(x <- sort(counted, by_count)[<shown], ._sayf("%3d %s", x.count, x.word));
+my(best= sort.by((e) -> [-e.v, e.k]).size(o.n)(seen));
+for([word, count] <- best, sayf("%3d %s", count, word));
 0;
 ```
 
@@ -64,18 +62,17 @@ Output:
 
 Line by line:
 
-- `opt` reads the options: `-n 5` gives `o.n` the value 5; without it, 3.
+- `opt` reads the options: `[n: 3]` is an option given by its default, a whole number as 3 is;
+  `-n 5` gives `o.n` the value 5.
 - `seen` is a dictionary from a word to its count; `[:0]` makes it read 0 for a word not seen
   yet, so counting is just `+= 1`.
-- `[[word: e.k, count: e.v] | e <- seen]` is a list comprehension: one element for each entry
-  of `seen`, its key `k` and value `v` given names.
-- `sort` takes a comparison; `cmp(b.count, a.count)` puts the larger count first. `.pure`
-  promises that `by_count` gives the same answer for the same pair, every time, which is what
-  `sort` counts on; the compiler keeps the promise checked, and blames the function the day it
-  reads the clock or writes a line.
-- `[<shown]` is the first `shown` places, `[0 .. shown - 1]` without the `- 1`. `min` keeps
-  `shown` within the list, since reading past its end is an error; with no input `shown` is 0,
-  `[<0]` holds nothing, and the loop has nothing to do.
+- `sort.by(…)` sorts by what the function gives for each entry `e`, its key `e.k` and its
+  value `e.v`: first the count, the larger one first (that is the `-`), then the word.
+- `.size(o.n)` says how many are wanted, at most. It is known before the sort starts, so `sort`
+  keeps only the best few while it reads, instead of putting all the words of a library in
+  order for three of them. Fewer words than that is fine too.
+- `[word, count] <- best` gives the key and the value of each entry a name.
+- Writing comes last: until then everything is data, to be looked at, counted or tested.
 - The last `0;` is the status: a script ends with the value of its last statement.
 
 No input at all is fine too:
@@ -88,36 +85,24 @@ Nothing to count, nothing written, status 0.
 
 ## The same, tighter
 
-The script works, so now it can lose some weight. Here is `topn.rud` again, as the front page
-has it: the same job in fewer moves.
+The script works, so now it can lose some weight, and learn a trick. Here is `topn.rud` again, as the
+front page has it.
 
 `topn.rud`:
 
 ```
 #!/usr/bin/env rud1
-\\ topn (filter)
+\\ topn (filter); --ties: appends the words with the same count
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
-
-for
-( line <- stdin
-, [seen[w]+= 1 |w <- line._to_lowercase.splitw()]
-);
-
-my
-( counted= [[word: e.k, count: e.v] | e <- seen]
-, .pure by_count(a, b)= if(a.count != b.count, cmp(b.count, a.count), cmp(a.word, b.word))
-, shown= min(o.n, #counted)
-);
-
-for
-( x <- sort(counted, by_count)[<shown]
-, ._sayf("%3d %s", x.count, x.word)
-);
+[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
+seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[sayf("%2$3d %1$s", @_1) | seen];
 0; \\ exit
 ```
 
-It answers as before:
+It answers as before, and with `--ties` it also shows the words that come as often as the last
+one:
 
 ```
 $ rud1 topn.rud < poem.txt
@@ -131,40 +116,8 @@ Output:
   2 sat
 ```
 
-What changed:
-
-- `[n: 3]`: an option given just its default; the type comes from the 3, and `-n` from the name.
-- `.mut seen` inside the one `my(…)`: a single word marks the one name that changes, the rest
-  stay fixed.
-- `[seen[w]+= 1 | w <- …]` walks the words of a line as a comprehension does; here only the
-  counting matters.
-- `line._to_lowercase.splitw()` reads left to right: the line, in lower case, split into words.
-- `\\ exit` is a comment: the `0;` at the end is still the status.
-
-Neither form is the right one: the first says each step out loud, the second trusts you with
-the shortcuts. Write the first until the second reads as easily.
-
-## The same, in the fewest lines
-
-One more squeeze, for the fun of it. `topn_short.rud` does the same job and fits on a postcard:
-
-`topn_short.rud`:
-
 ```
-#!/usr/bin/env rud1
-my(o= opt(._sys.arg, [n: 3]), .mut seen= [:0]);
-[[seen[w]+= 1 |w <- _1._to_lowercase.splitw()] | stdin];
-my(.pure by_count(a, b)= if(a.v != b.v, cmp(b.v, a.v), cmp(a.k, b.k))
-, shown= min(o.n, #seen)
-);
-[sayf("%3d %s", _1.v, _1.k) | sort([[k: _1.k, v: _1.v] | seen], by_count)[<shown]];
-0; \\ exit
-```
-
-Same answers, and an empty input still ends quietly with status 0:
-
-```
-$ rud1 topn_short.rud < poem.txt
+$ rud1 topn.rud -n 2 --ties < poem.txt
 ```
 
 Output:
@@ -175,21 +128,24 @@ Output:
   2 sat
 ```
 
-```
-$ printf '' | rud1 topn_short.rud
-```
-
 What changed:
 
-- `[… | stdin]` is a comprehension over standard input itself: each line is `_1`, so the loop
-  needs no name for it.
-- `[k: _1.k, v: _1.v]` builds a small record per entry first, because sorting the record
-  `seen` itself would sort its values and leave the words behind.
-- `[sayf(…) | …]` prints from a comprehension; the list it makes is never used, only the lines
-  it writes.
+- `ties: False`: a default that is `False` makes an option without a value, `--ties`.
+- `.mut seen` inside the one `my(…)`: a single word marks the one name that changes, the rest
+  stay fixed.
+- `[… | stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
+  it walks the words of that line, its own `_1`.
+- `_1._to_lowercase.splitw()` reads left to right: the line, in lower case, split into words.
+- `seen._sort.by(…)…;` sorts `seen` itself and keeps in it what is left.
+- `.ties(o.ties, -1)`: "cat" and "log" may come equally often, and then the alphabet alone decides
+  which one is shown. With `--ties` nobody is left out: all that equal the last one stay, by
+  everything `.by` gives but the last thing, the word.
+- `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`
+  the second, `%1$s` the first.
+- `\\ exit` is a comment: the `0;` at the end is still the status.
 
-Handy for a one-off; for a script someone else will read next year, the first form is the
-kinder one.
+Neither form is the right one: the first says each step out loud, the second trusts you with
+the shortcuts. Write the first until the second reads as easily.
 
 That is the learning path. From here: the [tutorial](rud1_tutorial.html) walks through rud1 in
 13 steps, the [introduction](rud1_introduction.html) shows what the first release holds, and

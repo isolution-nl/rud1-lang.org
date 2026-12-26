@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80w; released: 0.4.0)</small>
+<small>(v0.5.80x; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -294,9 +294,9 @@ Repaired in generation 32: `defer` evaluates the strict arguments of its call wh
 Repaired in generation 31 (the other ten items of this list as it stood after the audit),
 each with what it prints now:
 
-- Two spreads in one call are a compile error (spec §4a).\
+- Two spreads in one call: a compile error from generation 31 on, one list since batch 125, as in a list literal (spec §4a).\
   `[rud1] my(f(a, b, c)= [a, b, c]); f(@[1], 0, @[3])`\
-  `\\ 1:39 error a second spread in one call: at most one (a list takes any number: call(f, [@L, @M]))`
+  `\\ [1,0,3]`
 - The same name twice in one destructuring declaration is a compile error (spec §4).\
   `[rud1] my([q, q]= [1, 2]); q \\ 1:1 error duplicate declaration 'q'`
 - A template can be made of a `[byte]` (spec §5d: the way to names that are not
