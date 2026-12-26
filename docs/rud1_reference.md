@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -36,7 +36,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
 - **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
 - **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunks`](#.chunks), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lists**: [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
@@ -45,7 +45,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.to_casefold`](#str.to_casefold), [`str.to_lowercase`](#str.to_lowercase), [`str.to_lowercase_first`](#str.to_lowercase_first), [`str.to_titlecase`](#str.to_titlecase), [`str.to_titlecase_first`](#str.to_titlecase_first), [`str.to_uppercase`](#str.to_uppercase), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
+- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
@@ -121,6 +121,11 @@ a lambda, a function without a name: ((x) -\> x \* 2)(3) is 6
 
 the whole numbers from a to b, as an element of a list or an index only: \[1 .. 4\] is \[1,2,3,4\]; \[a .. b; +=s\] by steps s, \[1 .. oo\] endless
 
+<a id="op-2e-5b-2026-5d"></a>
+### `x.[name: v, …]` (lists)
+
+a link of a chain for parts, settings and options: x.\[city:\] a part, x.\[name:, city:\] the record of those two, x.\[(k):\] the part whose name is in k, x.\[2\] an element; x.\[city: "Rome"\] a new value with that part changed, x itself as it was, x.\[city:\]= "Rome" the name x changed; of a handle its settings, stdin.\[sep: null\]; before the (…) of a word of the language's its options, L.\_sort.\[by: -\_1.v, size: 10\](), str.\[case: upper\](s), open.\[mode: append\](p); cmd.\[mode: daemon\].run() the terms of a start
+
 <a id=".alarm"></a>
 ### `._alarm(s)` (tasks)
 
@@ -137,24 +142,34 @@ whether the task t still runs
 waits for the task t to end: of a do: task its value, of a child-process its exit value, the error \[child.signal\] when a signal ended it
 
 <a id=".buffer.bytes"></a>
-### `h._buffer.bytes()` (io)
+### `h.[buffer.bytes:]` (io)
 
 the bytes the handle h holds now: read ahead and not yet read (stdin), written and not yet written out (stdout, stderr)
 
 <a id=".buffer.mode"></a>
-### `h._buffer.mode(m)` (io)
+### `h.[buffer.mode: m]` (io)
 
-how the handle h holds what is written, by its name or number: none 0 (at once), line 1 (up to a line end), block 2 (until h.\_buffer.size() bytes), h.\_buffer.mode(line); the host's rule by default (a terminal by line, a pipe or file by block, stderr none); without an argument reads it; with one a new handle on the same stream with it, h unchanged (stdout and stderr)
+how the handle h holds what is written, by its name: none (at once), line (up to a line end), block (until buffer.size: bytes); the host's rule by default (a terminal by line, a pipe or file by block, stderr none); a new handle on the same stream, h unchanged (stdout and stderr): stdout.\[buffer.mode: line\]; h.\[buffer.mode:\] reads it
 
 <a id=".buffer.size"></a>
-### `h._buffer.size(n)` (io)
+### `h.[buffer.size: n]` (io)
 
-the bytes of a block of the handle h, 8192 for stdout and stderr, the read ahead (65536) for stdin; without an argument reads it; with one a new handle on the same stream with it, h unchanged (stdout and stderr)
+the bytes of a block of the handle h, 8192 for stdout and stderr, the read ahead (65536) for stdin; a new handle on the same stream, h unchanged (stdout and stderr); h.\[buffer.size:\] reads it
+
+<a id=".case"></a>
+### `str.[case: c](x)` (text)
+
+the text of x in the case c, by Unicode's full case mappings: upper ("ß" gives "SS"), lower, fold (for comparing without case: "Straße" gives "strasse"), title (waits for the word boundaries of UAX \#29, not built yet); s.\_str.\[case: upper\](); of a list of texts each one
+
+<a id=".case.first"></a>
+### `str.[case.first: c](x)` (text)
+
+the text of x with its first character alone in the case c, title (Perl's ucfirst) or lower (lcfirst), after a case: given beside it: str.\[case: lower, case.first: title\]("OSLO") is "Oslo"
 
 <a id=".chunks"></a>
-### `h._chunks(n)` (io)
+### `h.[chunks: n]` (io)
 
-the handle h with items of n characters each, the last one shorter, for input without lines: for(c \<- h.\_chunks(65536), …); a new handle on the same stream, h unchanged; an h.\_read.bytes.max(m) given bounds what the chunks give together
+the handle h with items of n characters each, the last one shorter, for input without lines: for(c \<- h.\[chunks: 65536\], …); a new handle on the same stream, h unchanged; a read.bytes.max: given bounds what the chunks give together; h.\[chunks:\] reads it, null where none is set
 
 <a id=".close"></a>
 ### `h._close()` (io)
@@ -167,7 +182,7 @@ closes the handle h; L.\_close() each handle of the list L; .\_close() with no h
 the number of values of the type T, as T.count()
 
 <a id=".data"></a>
-### `e._data()` (states)
+### `e.[data:]` (states)
 
 the payload of the state e, the values given with it
 
@@ -186,10 +201,15 @@ a handle on the same stream as h with the default settings (separator "\\n", no 
 
 the record of the defaults a start takes, .\_default.task.timeout and the rest; .\_default.task.timeout= 5 sets one to the end of the block; .\_default the record of the kinds
 
-<a id=".does_chomp"></a>
-### `h._does_chomp(on)` (io)
+<a id=".delete"></a>
+### `r.[city:].delete()` (lists)
 
-whether the items of the handle h come without their separator, False by default; without an argument reads it; with one a new handle on the same stream with it, h unchanged
+takes the part (or L.\[2\].delete() the element) out of the my.mut name it stands in and gives its value; delete(r.\[city:\]) the same; of a part that is not there the error, the name as it was
+
+<a id=".does_chomp"></a>
+### `h.[does_chomp: True]` (io)
+
+whether the items of the handle h come without their separator, False by default; a new handle on the same stream, h unchanged; h.\[does\_chomp:\] reads it
 
 <a id=".dup2"></a>
 ### `._dup2(h1, h2)` (io)
@@ -212,7 +232,7 @@ writes out what the handle h holds back; .\_flush() standard output's
 the head of the task id a detached child cut off, \[\] where nothing was cut; reading it is an effect
 
 <a id=".id"></a>
-### `e._id()` (states)
+### `e.[id:]` (states)
 
 the message id of the state e, as an error shows it, \[E08aec0\]
 
@@ -242,7 +262,7 @@ the heartbeats the child-process t has missed
 a reading of the nearest ticker, which moves it (-p.ticker=count: the same on every machine)
 
 <a id=".origin"></a>
-### `e._origin()` (states)
+### `e.[origin:]` (states)
 
 where the state e arose, its place
 
@@ -259,12 +279,12 @@ the texts of v to the handle h, no newline; .\_print(…) standard output's
 <a id=".read"></a>
 ### `h._read(timeout)` (io)
 
-the rest of the handle h, read to its end, at most h.\_read.bytes.max() bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
+the rest of the handle h, read to its end, at most h.\[read.bytes.max:\] bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
 
 <a id=".read.bytes.max"></a>
-### `h._read.bytes.max(n)` (io)
+### `h.[read.bytes.max: n]` (io)
 
-the most bytes h.\_read(), \[str\](h) and str(h.\_sep(null)) take, 4 MiB (4194304) by default, past it an error naming the way out (read in parts, for(x \<- h, …) or for(c \<- h.\_chunks(n), …)); without an argument reads it; with one a new handle on the same stream with it, h unchanged
+the most bytes h.\_read(), \[str\](h) and str(h.\[sep: null\]) take, 4 MiB (4194304) by default, past it an error naming the way out (read in parts, for(x \<- h, …) or for(c \<- h.\[chunks: n\], …)); a new handle on the same stream, h unchanged; h.\[read.bytes.max:\] reads it
 
 <a id=".report"></a>
 ### `._report(v)` (tasks)
@@ -287,9 +307,9 @@ the texts of v and a newline to the handle h; .\_say(…) standard output's (ins
 the function (or the lambda) that runs, for a recursion without a name
 
 <a id=".sep"></a>
-### `h._sep(sep)` (io)
+### `h.[sep: p]` (io)
 
-the separator of the items of the handle h, "\\n" by default: str(h) reads up to and including its next match; a str or a regex (one that matches empty too: re"(?m)\^"; no item is empty), or null: no separator, one item, all the rest, so that str(h.\_sep(null)) is a whole file; without an argument reads it; with one a new handle on the same stream with it, h unchanged, also for the same sep: stdin.\_sep(re"(?m)\^")
+the separator p of the items of the handle h, "\\n" by default: str(h) reads up to and including its next match; a str or a regex (one that matches empty too: re"(?m)\^"; no item is empty), or null: no separator, one item, all the rest, so that str(h.\[sep: null\]) is a whole file; a new handle on the same stream, h unchanged: stdin.\[sep: re"(?m)\^"\]; h.\[sep:\] reads it, h.\[sep:\]= p sets it on the name h; several settings at once, h.\[sep: "\\r\\n", does\_chomp: True\]
 
 <a id=".shift"></a>
 ### `r._shift(n)` (numbers)
@@ -342,9 +362,9 @@ sleeps until the signal n comes, n named where it is written (signal.hup, signal
 the text of the expression x as written, known when compiled
 
 <a id=".state"></a>
-### `e._state()` (states)
+### `e.[state:]` (states)
 
-the name of the state e (in a guard's handler, the state taken): "error", "undef", "inf", …
+the name of the state e (in a guard's handler, the state taken): "error", "undef", "inf", …; several parts at once, e.\[state:, text:\], a record
 
 <a id=".sys"></a>
 ### `._sys` (program)
@@ -357,7 +377,7 @@ what the system gives, read only: \[exit, signal, fd, arg, program\]; .\_sys.arg
 the record of the task that runs, its job among its parts
 
 <a id=".text"></a>
-### `e._text()` (states)
+### `e.[text:]` (states)
 
 the message of the state e
 
@@ -374,7 +394,7 @@ the id of the task t, a list of ints; .\_tid, the noun, the id of the task that 
 <a id=".timeout"></a>
 ### `._timeout(s, e)` (tasks)
 
-e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own; of a handle, h.\_timeout(s), a new handle on the same stream whose reads are undef when nothing came within s seconds: str(stdin.\_timeout(5))
+e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own; of a handle the setting h.\[timeout: s\], a new handle on the same stream whose reads are undef when nothing came within s seconds: str(stdin.\[timeout: 5\])
 
 <a id=".try"></a>
 ### `t._try()` (tasks)
@@ -387,9 +407,9 @@ the tries of the child-process t so far, its retries counted
 the bytes (or the text) x to the handle h as they are; .\_write(x) standard output's
 
 <a id=".yield_every"></a>
-### `t._yield_every(n)` (tasks)
+### `t.[yield_every: n]` (tasks)
 
-the steps the task t runs between its turns, given before its run (ARU): task(f).\_yield\_every(1).\_run() turns at every round; 250 by default, -p.task.yield\_every=N; its value t
+the task t with n steps between its turns, given before its run (ARU): task(f).\[yield\_every: 1\].run() turns at every round; 250 by default, -p.task.yield\_every=N
 
 <a id="op-2f"></a>
 ### `a / b` (operators)
@@ -618,15 +638,15 @@ x= x \^ e: x a mut name or a place, evaluated once
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
 
-Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._to_titlecase_first` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
+Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._str.[case.first: title]` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
 
 `use("_perlish")`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
 
-- uc → str.to\_uppercase
-- lc → str.to\_lowercase
-- ucfirst → str.to\_titlecase\_first -- Perl's ucfirst maps to titlecase too: "ǆemal" gives "ǅemal"
-- lcfirst → str.to\_lowercase\_first
-- fc → str.to\_casefold
+- uc → str.\[case: upper\]
+- lc → str.\[case: lower\]
+- ucfirst → str.\[case.first: title\] -- Perl's ucfirst maps to titlecase too: "ǆemal" gives "ǅemal"
+- lcfirst → str.\[case.first: lower\]
+- fc → str.\[case: fold\]
 
 ```
 ? use("_perlish"); [" "._join("a red fox"._splitw.ucfirst()), str.uc("ß"), "ABC"._lcfirst()]
@@ -1290,6 +1310,11 @@ x as a decimal, exact: decimal(1/4) is 0.25, decimal("0.25") the str read; decim
 
 e runs when the block ends, however it ends (an error, a leave, an exit too), the last deferred first; its arguments evaluated where it stands
 
+<a id="delete"></a>
+### `delete(p)` (lists)
+
+takes the part or the element p, r.\[city:\] or L.\[2\], out of the my.mut name it stands in and gives its value; r.\[city:\].delete() the same
+
 <a id="dict"></a>
 ### `dict(m)` (lists)
 
@@ -1591,7 +1616,7 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 <a id="fs.write"></a>
 ### `fs.write(path, b)` (io)
 
-writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write(path, b).\_mode(in\_place) writes the file itself, .\_mode(append) adds to its end; a new file 0660, cut by the umask (ARX), .\_mode(n) with n the permission bits, \\o{600}, in place of the old mode too (batch 107). Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
+writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask (ARX), permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
 ### `gcd(x, @y[...1])` (numbers)
@@ -1647,7 +1672,7 @@ Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`hash.hash_hex2`](#hash.hash_hex2
 
 HTML by types, each value kept as it is and written at its place when rendered (AQU, ARH): type the values, much higher quality code
 
-A module: use("html") gives the type html, an element (its tag, its attributes, its parts) or parts alone, and the types of the HTML Standard's tags and words. html(x) holds any value x as it is (a str, a number, an html, a url); html(\[a, b\]) holds the parts a and b, one after the other. Its steps make the markup, no function makes it: h.tag("b") puts the element b around h, h.tag(\["b", "p"\]) b inside and p around it; each attribute of the standard is a step, h.href(u), h.class("cast"), h.disabled(); h.attr("data-price", 12) an attribute of your own, its name starting with data-. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. say, str(x), %s and write give the rendering. There is no raw door (AQV): no step takes markup as text, and the tags script and style, whose text no place escapes, are none of it.   ? use("html"); my(name= "Tom & Jerry"); str(html(name).tag(\["b", "p"\]).class("cast"))   \> "\<p class=\\"cast\\"\>`b`Tom &amp; Jerry\</b\>\</p\>"   ? use("html"); use("url"); str(html("next").tag("a").href(url("/").query("page", 2).query("size", 10)))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
+A module: use("html") gives the type html, an element (its tag, its attributes, its parts) or parts alone, and the types of the HTML Standard's tags and words. html(x) holds any value x as it is (a str, a number, an html, a url); html(\[a, b\]) holds the parts a and b, one after the other. Its steps make the markup, no function makes it: h.tag("b") puts the element b around h, h.tag(\["b", "p"\]) b inside and p around it. Each attribute of the standard is set by its name, h.\[class: "cast", disabled: True\], or by a step where the chain goes on, h.class("cast").tag("p"); h.attr("data-price", 12) an attribute of your own, its name starting with data-. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. say, str(x), %s and write give the rendering. There is no raw door (AQV): no step takes markup as text, and the tags script and style, whose text no place escapes, are none of it.   ? use("html"); my(name= "Tom & Jerry"); str(html(name).tag(\["b", "p"\]).\[class: "cast"\])   \> "\<p class=\\"cast\\"\>`b`Tom &amp; Jerry\</b\>\</p\>"   ? use("html"); use("url"); str(html("next").tag("a").href(url("/").query("page", 2).query("size", 10)))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
 
 <a id="html.attr"></a>
 ### `html.attr(html h, str n, v)` (html)
@@ -2087,7 +2112,7 @@ op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op
 <a id="open"></a>
 ### `open(path)` (io)
 
-a handle on the file at path, for reading; open(path).\_mode(k) another kind, a file\_mode by its name: write, append, read\_write or new (batch 107), .\_mode(k, n) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
+a handle on the file at path, for reading; open.\[mode: k\](path) another kind, a file\_mode by its name: write, append, read\_write or new, open.\[mode: k, permission: n\](path) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
 
 <a id="opt"></a>
 ### `opt(args, spec, @operands[...1])` (program)
@@ -2510,7 +2535,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.by(-\_1.v)(L) by what each element gives, computed once, sort.size(n)(L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.size(n).ties(True)(L) also those equal to the last one, so that nothing is left out by chance (.ties(True, k): equal in the first k things of .by, -k: in all but the last k); also L.\_sort.by(…)
+L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L.\_sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.\[by: -\_1.v\](L) by what each element gives, computed once, sort.\[size: n\](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.\[size: n, tie: True\](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L.\_sort.\[by: …\]()
 
 ```
 ? sort([3, 1, 2])
@@ -2523,7 +2548,7 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); L._sort(); L
 > [1,2,3]
-? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.by(-_1.v).size(1)(d), sort.by(-_1.v).size(1).ties(True)(d)]
+? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: -_1.v, size: 1](d), sort.[by: -_1.v, size: 1, tie: True](d)]
 > [[b:3], [b:3,c:3]]
 ```
 
@@ -2707,7 +2732,7 @@ a and b the same but for case
 <a id="str.fc"></a>
 ### `str.fc` (text)
 
-after use("\_perlish"): an alias of str.to\_casefold (spec §7a)
+after use("\_perlish"): an alias of str.\[case: fold\] (spec §7a)
 
 <a id="str.index"></a>
 ### `str.index(s, t)` (text)
@@ -2732,7 +2757,7 @@ whether s is its own case fold
 <a id="str.is_lowercase"></a>
 ### `str.is_lowercase(s)` (text)
 
-whether s is its own lower case, str.to\_lowercase(s)
+whether s is its own lower case, str.\[case: lower\](s)
 
 <a id="str.is_titlecase"></a>
 ### `str.is_titlecase(s)` (text)
@@ -2742,7 +2767,7 @@ whether s is its own title case
 <a id="str.is_uppercase"></a>
 ### `str.is_uppercase(s)` (text)
 
-whether s is its own upper case, str.to\_uppercase(s)
+whether s is its own upper case, str.\[case: upper\](s)
 
 <a id="str.join"></a>
 ### `str.join(sep, L)` (text)
@@ -2752,12 +2777,12 @@ the str of the list L, each element through str(x), sep between each two: str.jo
 <a id="str.lc"></a>
 ### `str.lc` (text)
 
-after use("\_perlish"): an alias of str.to\_lowercase (spec §7a)
+after use("\_perlish"): an alias of str.\[case: lower\] (spec §7a)
 
 <a id="str.lcfirst"></a>
 ### `str.lcfirst` (text)
 
-after use("\_perlish"): an alias of str.to\_lowercase\_first (spec §7a)
+after use("\_perlish"): an alias of str.\[case.first: lower\] (spec §7a)
 
 <a id="str.split"></a>
 ### `str.split(s, x)` (text)
@@ -2779,45 +2804,15 @@ the parts of s between White\_Space characters (a line end one of them), none em
 
 Perl's rules: i \< 0 from the end; n clamped
 
-<a id="str.to_casefold"></a>
-### `str.to_casefold(s)` (text)
-
-s case-folded, for comparing without case: "Straße" gives "strasse"
-
-<a id="str.to_lowercase"></a>
-### `str.to_lowercase(s)` (text)
-
-s in lower case, by Unicode's full case mapping
-
-<a id="str.to_lowercase_first"></a>
-### `str.to_lowercase_first(s)` (text)
-
-s with its first character in lower case, Perl's lcfirst
-
-<a id="str.to_titlecase"></a>
-### `str.to_titlecase(s)` (text)
-
-s with each word in title case; waits for the word boundaries of UAX \#29, not built yet
-
-<a id="str.to_titlecase_first"></a>
-### `str.to_titlecase_first(s)` (text)
-
-s with its first character in title case, Perl's ucfirst
-
-<a id="str.to_uppercase"></a>
-### `str.to_uppercase(s)` (text)
-
-s in upper case, by Unicode's full case mapping: "ß" gives "SS"
-
 <a id="str.uc"></a>
 ### `str.uc` (text)
 
-after use("\_perlish"): an alias of str.to\_uppercase (spec §7a)
+after use("\_perlish"): an alias of str.\[case: upper\] (spec §7a)
 
 <a id="str.ucfirst"></a>
 ### `str.ucfirst` (text)
 
-after use("\_perlish"): an alias of str.to\_titlecase\_first (spec §7a)
+after use("\_perlish"): an alias of str.\[case.first: title\] (spec §7a)
 
 <a id="str.unicode_version"></a>
 ### `str.unicode_version()` (text)
@@ -3146,7 +3141,7 @@ the record of the code point x (its name:, …); of a str, the code point named 
 <a id="unpack"></a>
 ### `unpack(t, b)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.stats(True)(t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(t{C}, b"A") is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack(t{a1 a\*}, "e\\u{301}x") is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack(t{at:&ip}, "10.2") is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack(t{%\[a-z\]\* "a" x\*}, "banal") is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -3379,6 +3374,11 @@ where bit n of the whole number x lies above every bit that is not its sign (Aud
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`if`](#if)
 
+<a id="__CORE__.buffer_modes"></a>
+### `__CORE__.buffer_modes()` (__CORE__)
+
+how what is written is held, by the host's number of it: none, line up to a line end, block until buffer.size bytes (A75.38)
+
 <a id="__CORE__.call"></a>
 ### `__CORE__.call(name, L)` (__CORE__)
 
@@ -3560,30 +3560,16 @@ Calls: [`for`](#for), [`if`](#if)
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
 
-the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\_read.bytes.max() bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
+the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.bytes.max:\] bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`and`](#and), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
-
-<a id="__CORE__.h_chomping"></a>
-### `__CORE__.h_chomping(id, k, name, t, on)` (__CORE__)
-
-h.\_does\_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new handle on the stream id with the settings of the key k, its items without their separator when on is True, k as it was; h.\_does\_chomp() reads it
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
 
-the next chunk of a handle whose read maximum was given, h.\_read.bytes.max(m).\_chunks(n) (T10, batch 127), c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
+the next chunk of a handle whose read maximum was given, h.\[read.bytes.max: m, chunks: n\] (T10, batch 127), c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
-
-<a id="__CORE__.h_chunks"></a>
-### `__CORE__.h_chunks(id, k, name, t, n)` (__CORE__)
-
-h.\_chunks(n) (T10, batch 127): a new handle on the stream id whose items are n characters each, the last what is left, for a file too large to hold: for(c \<- h.\_chunks(65536), …); a read maximum given to h limits what the chunks give in all (its default, 4 MiB, holds for a read of all the rest at once)
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`uint`](#uint)
 
 <a id="__CORE__.h_connection"></a>
 ### `__CORE__.h_connection(id, name, timeout)` (__CORE__)
@@ -3620,12 +3606,26 @@ the parts of h.str.split(p) up to the position k, or k of them where count is Tr
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.h_split`](#__CORE__.h_split), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 
+<a id="__CORE__.h_has"></a>
+### `__CORE__.h_has(h, x)` (__CORE__)
+
+h.\[x:\], the setting x of the handle h read (AUA, batch 128), as \_\_CORE\_\_.h\_with sets it; chunks: null where its items are not cut by a number of characters, sep: null where they are not cut by a separator; buffer.bytes: the bytes held now: read ahead and not yet read, or written and not yet written out (AOB)
+
+Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_number_of`](#__CORE__.h_number_of), [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.h_item"></a>
 ### `__CORE__.h_item(id, k, name, t)` (__CORE__)
 
-the next item of the handle id, what str(h) gives (AJD, 2026-12-06; ASH 97, batch 127): up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set (ANS addition 4, batch 65); waited for at most t seconds (oo: for ever), undefined when nothing came in time; one read of the system asks for at most the \_buffer.size() of k (356, batch 68)
+the next item of the handle id, what str(h) gives (AJD, 2026-12-06; ASH 97, batch 127): up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set (ANS addition 4, batch 65); waited for at most t seconds (oo: for ever), undefined when nothing came in time; one read of the system asks for at most the buffer.size of k (356, batch 68)
 
-Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`](#__CORE__.h_chunk), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.h_read_on`](#__CORE__.h_read_on), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.h_no_setting"></a>
+### `__CORE__.h_no_setting(h, x)` (__CORE__)
+
+the message of a setting asked of what has none
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 
 <a id="__CORE__.h_number"></a>
 ### `__CORE__.h_number(h)` (__CORE__)
@@ -3633,6 +3633,13 @@ Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`]
 the text of the next item of the handle h for a number, uint(h) (queue 352, batch 66): without its line end, which is no part of a number
 
 Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.h_number_of"></a>
+### `__CORE__.h_number_of(x)` (__CORE__)
+
+the host's number of the setting x of a handle's key: buffer.size 3, read.bytes.max 4 (AOB, batch 66); buffer.mode is 2
+
+Calls: [`if`](#if)
 
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end, k= id)` (__CORE__)
@@ -3651,7 +3658,7 @@ Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_
 <a id="__CORE__.h_parts"></a>
 ### `__CORE__.h_parts(id, k, name, t, p)` (__CORE__)
 
-the parts of the item of a handle without a separator, h.\_sep(null).str.split(p) (ASL 2, batch 127), a part a round, as a handle of them: only what the parts asked for need is read. p: a str, False where splitw cuts, True for the characters. The item is all the rest and counts as taken from here on (ASL 2 f.); one that is not there gives its state
+the parts of the item of a handle without a separator, h.\[sep: null\].str.split(p) (ASL 2, batch 127), a part a round, as a handle of them: only what the parts asked for need is read. p: a str, False where splitw cuts, True for the characters. The item is all the rest and counts as taken from here on (ASL 2 f.); one that is not there gives its state
 
 Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_fill), [`__CORE__.h_part`](#__CORE__.h_part), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`if`](#if)
 
@@ -3665,23 +3672,21 @@ Calls: [`__CORE__.write_on`](#__CORE__.write_on), [`if`](#if), [`is_defined`](#i
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout, raw)` (__CORE__)
 
-h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\_read.bytes.max()) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
+h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\[read.bytes.max:\]) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
-<a id="__CORE__.h_sep"></a>
-### `__CORE__.h_sep(id, k, name, t, sep)` (__CORE__)
+<a id="__CORE__.h_read_on"></a>
+### `__CORE__.h_read_on(id, k, name, t, r)` (__CORE__)
 
-h.\_sep(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on the stream id with the settings of the key k and the separator sep, k as it was, also for the same sep; null, no separator, one item that is all the rest (AUH b., batch 127); h.\_sep() reads it, of h.\_chunks(n) the n
+the item of \_\_CORE\_\_.h\_item where its first read r of the host is no text and no state yet (batch 128: apart, so that str(stdin) asks the host straight)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`](#__CORE__.h_chunk), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`field`](#field), [`if`](#if)
 
-<a id="__CORE__.h_setting"></a>
-### `__CORE__.h_setting(id, k, name, t, n, x)` (__CORE__)
+<a id="__CORE__.h_said"></a>
+### `__CORE__.h_said(h, x, v)` (__CORE__)
 
-a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none 0, line 1, block 2), 3 its buffer size in bytes (a block written, or the most bytes one read of the system asks for: 356, batch 68), 4 the most bytes a read to the end takes (ANS addition 6, 4 MiB by default); x oo reads it, else a new handle on the stream id with it, k as it was; the buffer mode is set on stdout and stderr only, the size on any handle (input has a buffer too)
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+a setting of a handle as a message shows it: stdout.\[buffer.mode: 9\]
 
 <a id="__CORE__.h_split"></a>
 ### `__CORE__.h_split(h, p)` (__CORE__)
@@ -3697,19 +3702,26 @@ the caster of a handle into a str, str(h), a str slot, h.\_str in a chain (ASH 1
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`str`](#str)
 
-<a id="__CORE__.h_timeout"></a>
-### `__CORE__.h_timeout(id, k, name, t, s)` (__CORE__)
+<a id="__CORE__.h_view_with"></a>
+### `__CORE__.h_view_with(h, x, v)` (__CORE__)
 
-h.\_timeout(s) (ARD, batch 127): a new handle on the stream id whose reads wait at most s seconds, undefined when nothing came in time, oo for ever; h.\_timeout() reads it
+a new key of the settings of the handle h, with x given as v (\_\_CORE\_\_.h\_with)
 
-Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_number_of`](#__CORE__.h_number_of), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`uint`](#uint)
+
+<a id="__CORE__.h_with"></a>
+### `__CORE__.h_with(h, x, v)` (__CORE__)
+
+h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a regex, null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunks: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.bytes.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
+
+Calls: [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.h_view_with`](#__CORE__.h_view_with), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.handle"></a>
 ### `__CORE__.handle(id, name= "", k= id, t= oo)` (__CORE__)
 
 a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as, \<handle stdin\> (ANS addition 1, batch 65); k the key of its settings (its separator, does\_chomp, buffer mode and size, read maximum): id itself, or one \_\_CORE\_\_.h\_view gave for a handle made from another on the same stream (ANV.5): one fd, one buffer, one position for all of them; a setting given gives a new handle (AOB, batch 66)
 
-Calls: [`__CORE__.h_chomping`](#__CORE__.h_chomping), [`__CORE__.h_chunks`](#__CORE__.h_chunks), [`__CORE__.h_item`](#__CORE__.h_item), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_parts`](#__CORE__.h_parts), [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.h_sep`](#__CORE__.h_sep), [`__CORE__.h_setting`](#__CORE__.h_setting), [`__CORE__.h_timeout`](#__CORE__.h_timeout)
+Calls: [`__CORE__.h_item`](#__CORE__.h_item), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_parts`](#__CORE__.h_parts), [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.h_read_all`](#__CORE__.h_read_all)
 
 <a id="__CORE__.has_at"></a>
 ### `__CORE__.has_at(L, i)` (__CORE__)
@@ -3833,6 +3845,13 @@ int.sum: the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x
 
 Calls: [`sint`](#sint), [`sum`](#sum)
 
+<a id="__CORE__.key_of"></a>
+### `__CORE__.key_of(k)` (__CORE__)
+
+k as the key of r.\[(k):\] (ATM, batch 128): a str, never a position
+
+Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
@@ -3865,6 +3884,13 @@ the next item of the handle h for a round of a loop over it, for(x \<- h, …) o
 a listening socket, open(listen: \[port: n\]) (AOH, queue 369, batch 73): a handle whose items are connections, each a handle given once, for(c \<- srv, …); srv.\_read() waits for the next one, srv.\_read(timeout: s) at most s seconds, undefined when none came (batch 127); in a dry run none comes
 
 Calls: [`__CORE__.h_connection`](#__CORE__.h_connection), [`error`](#error)
+
+<a id="__CORE__.lists"></a>
+### `__CORE__.lists(x)` (__CORE__)
+
+whether str.\[case: c\](x) goes over the elements of x, a list of str (AUF, batch 128)
+
+Calls: [`if`](#if), [`is_defined`](#is_defined), [`not`](#not)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)` (__CORE__)
@@ -4279,6 +4305,13 @@ the elements of a str or a \[byte\] as a list (spec §7a.1, VQ), else x
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
+<a id="__CORE__.settable"></a>
+### `__CORE__.settable(x)` (__CORE__)
+
+x of x.\[name: v\] where its kind is known at run time only: a record or a list; any other value has no part to set
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.sha256"></a>
 ### `__CORE__.sha256(x)` (__CORE__)
 
@@ -4369,21 +4402,21 @@ whether a goes before b, by r, what the comparison of a and b gave; op() the cal
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.sort_size"></a>
-### `__CORE__.sort_size(uint n)` (__CORE__)
+### `__CORE__.sort_size(uint size)` (__CORE__)
 
-the n of sort.size(n), at most how many
+the n of sort.\[size: n\], at most how many
 
 Calls: [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.sort_ties"></a>
-### `__CORE__.sort_ties(bool yes, int k= 0)` (__CORE__)
+### `__CORE__.sort_ties(bool tie, int column= 0)` (__CORE__)
 
-what sort.ties(yes, k) says: whether those that equal the last one stay too, and in which columns of .by: 0 all, k the first k, -k all but the last k
+what sort.\[tie: yes, tie.column: k\] says: whether those that equal the last one stay too, and in which columns of by: 0 all, k the first k, -k all but the last k
 
 <a id="__CORE__.sort_with"></a>
 ### `__CORE__.sort_with(L, n, t, @f[...1])` (__CORE__)
 
-sort with options (ATG, batch 125), sort.by(f).size(n).ties(yes, k)(L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
+sort with options (ATG, batch 125), sort.\[by: f, size: n, tie: yes, tie.column: k\](L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.next_items`](#__CORE__.next_items), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_done`](#__CORE__.sort_done), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
@@ -4451,7 +4484,7 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 <a id="__CORE__.std_handle"></a>
 ### `__CORE__.std_handle(id, r)` (__CORE__)
 
-a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\]); the host's buffering is its .\_buffer.mode() (AOB, batch 66)
+a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\]); the host's buffering is its .\[buffer.mode:\] (AOB, batch 66)
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
 
@@ -4482,6 +4515,20 @@ Calls: [`__CORE__.texts`](#__CORE__.texts)
 the error of a call of str.NAME whose arguments are not all str, else True; a state among them named as what came (queue 294, 2026-12-10: stdin.\_str.chomp() at the end of input is "str.chomp(…): a str was asked, the end of input came (`eod` from 1:1)"), an error spread as it is
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.str_case"></a>
+### `__CORE__.str_case(t, c)` (__CORE__)
+
+str.\[case: c\](t) where the case c is known at run time only (AUF, batch 128)
+
+Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.str_case_first"></a>
+### `__CORE__.str_case_first(t, c)` (__CORE__)
+
+str.\[case.first: c\](t) where c is known at run time only (AUF, batch 128)
+
+Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_chomp"></a>
 ### `__CORE__.str_chomp(s)` (__CORE__)
@@ -4536,12 +4583,12 @@ Calls: [`and`](#and)
 <a id="__CORE__.str_is_lowercase"></a>
 ### `__CORE__.str_is_lowercase(s)` (__CORE__)
 
-str.is\_lowercase: whether s is its own lower case, str.to\_lowercase(s)
+str.is\_lowercase: whether s is its own lower case, str.\[case: lower\](s)
 
 <a id="__CORE__.str_is_uppercase"></a>
 ### `__CORE__.str_is_uppercase(s)` (__CORE__)
 
-str.is\_uppercase: whether s is its own upper case, str.to\_uppercase(s)
+str.is\_uppercase: whether s is its own upper case, str.\[case: upper\](s)
 
 <a id="__CORE__.str_splitw"></a>
 ### `__CORE__.str_splitw(s)` (__CORE__)
@@ -4781,6 +4828,13 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`]
 L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
 Calls: [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.without"></a>
+### `__CORE__.without(L, k)` (__CORE__)
+
+L without its part k, a position or a key, where one of its values is null, which stays (batch 128; the rest as the core has it)
+
+Calls: [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.write_on"></a>
 ### `__CORE__.write_on(id, w)` (__CORE__)

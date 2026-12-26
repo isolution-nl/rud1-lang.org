@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -368,9 +368,13 @@ href="#stdout"><code>stdout</code></a>, <a
 href="#str._print"><code>str._print</code></a>, <a
 href="#str._say"><code>str._say</code></a>, <a
 href="#write"><code>write</code></a></li>
-<li><strong>lists</strong>: <a href="#apply"><code>apply</code></a>, <a
+<li><strong>lists</strong>: <a
+href="#op-2e-5b-2026-5d"><code>.[…]</code></a>, <a
+href="#.delete"><code>.delete</code></a>, <a
+href="#apply"><code>apply</code></a>, <a
 href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
+href="#delete"><code>delete</code></a>, <a
 href="#dict"><code>dict</code></a>, <a href="#dot"><code>dot</code></a>,
 <a href="#field"><code>field</code></a>, <a
 href="#fold"><code>fold</code></a>, <a
@@ -573,9 +577,11 @@ href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
 href="#task"><code>task</code></a>, <a
 href="#timer"><code>timer</code></a></li>
-<li><strong>text</strong>: <a href="#NF1C"><code>NF1C</code></a>, <a
-href="#NFC"><code>NFC</code></a>, <a href="#NFD"><code>NFD</code></a>,
-<a href="#NFKC"><code>NFKC</code></a>, <a
+<li><strong>text</strong>: <a href="#.case"><code>.case</code></a>, <a
+href="#.case.first"><code>.case.first</code></a>, <a
+href="#NF1C"><code>NF1C</code></a>, <a href="#NFC"><code>NFC</code></a>,
+<a href="#NFD"><code>NFD</code></a>, <a
+href="#NFKC"><code>NFKC</code></a>, <a
 href="#NFKD"><code>NFKD</code></a>, <a
 href="#codepoint"><code>codepoint</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
@@ -600,12 +606,6 @@ href="#str.lcfirst"><code>str.lcfirst</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
 href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
-href="#str.to_casefold"><code>str.to_casefold</code></a>, <a
-href="#str.to_lowercase"><code>str.to_lowercase</code></a>, <a
-href="#str.to_lowercase_first"><code>str.to_lowercase_first</code></a>,
-<a href="#str.to_titlecase"><code>str.to_titlecase</code></a>, <a
-href="#str.to_titlecase_first"><code>str.to_titlecase_first</code></a>,
-<a href="#str.to_uppercase"><code>str.to_uppercase</code></a>, <a
 href="#str.uc"><code>str.uc</code></a>, <a
 href="#str.ucfirst"><code>str.ucfirst</code></a>, <a
 href="#str.unicode_version"><code>str.unicode_version</code></a>, <a
@@ -756,6 +756,16 @@ of a (below ^: -x^2 is -(x^2))</p>
 <p>the whole numbers from a to b, as an element of a list or an index
 only: [1 .. 4] is [1,2,3,4]; [a .. b; +=s] by steps s, [1 .. oo]
 endless</p>
+<p><a id="op-2e-5b-2026-5d"></a></p>
+<h3 id="xname-v--lists"><code>x.[name: v, …]</code> (lists)</h3>
+<p>a link of a chain for parts, settings and options: x.[city:] a part,
+x.[name:, city:] the record of those two, x.[(k):] the part whose name
+is in k, x.[2] an element; x.[city: "Rome"] a new value with that part
+changed, x itself as it was, x.[city:]= "Rome" the name x changed; of a
+handle its settings, stdin.[sep: null]; before the (…) of a word of the
+language's its options, L._sort.[by: -_1.v, size: 10](), str.[case:
+upper](s), open.[mode: append](p); cmd.[mode: daemon].run() the terms of
+a start</p>
 <p><a id=".alarm"></a></p>
 <h3 id="_alarms-tasks"><code>._alarm(s)</code> (tasks)</h3>
 <p>a SIGTERM to the process itself s seconds on; a later one replaces
@@ -769,29 +779,39 @@ it</p>
 child-process its exit value, the error [child.signal] when a signal
 ended it</p>
 <p><a id=".buffer.bytes"></a></p>
-<h3 id="h_bufferbytes-io"><code>h._buffer.bytes()</code> (io)</h3>
+<h3 id="hbufferbytes-io"><code>h.[buffer.bytes:]</code> (io)</h3>
 <p>the bytes the handle h holds now: read ahead and not yet read
 (stdin), written and not yet written out (stdout, stderr)</p>
 <p><a id=".buffer.mode"></a></p>
-<h3 id="h_buffermodem-io"><code>h._buffer.mode(m)</code> (io)</h3>
-<p>how the handle h holds what is written, by its name or number: none 0
-(at once), line 1 (up to a line end), block 2 (until h._buffer.size()
-bytes), h._buffer.mode(line); the host's rule by default (a terminal by
-line, a pipe or file by block, stderr none); without an argument reads
-it; with one a new handle on the same stream with it, h unchanged
-(stdout and stderr)</p>
+<h3 id="hbuffermode-m-io"><code>h.[buffer.mode: m]</code> (io)</h3>
+<p>how the handle h holds what is written, by its name: none (at once),
+line (up to a line end), block (until buffer.size: bytes); the host's
+rule by default (a terminal by line, a pipe or file by block, stderr
+none); a new handle on the same stream, h unchanged (stdout and stderr):
+stdout.[buffer.mode: line]; h.[buffer.mode:] reads it</p>
 <p><a id=".buffer.size"></a></p>
-<h3 id="h_buffersizen-io"><code>h._buffer.size(n)</code> (io)</h3>
+<h3 id="hbuffersize-n-io"><code>h.[buffer.size: n]</code> (io)</h3>
 <p>the bytes of a block of the handle h, 8192 for stdout and stderr, the
-read ahead (65536) for stdin; without an argument reads it; with one a
-new handle on the same stream with it, h unchanged (stdout and
-stderr)</p>
+read ahead (65536) for stdin; a new handle on the same stream, h
+unchanged (stdout and stderr); h.[buffer.size:] reads it</p>
+<p><a id=".case"></a></p>
+<h3 id="strcase-cx-text"><code>str.[case: c](x)</code> (text)</h3>
+<p>the text of x in the case c, by Unicode's full case mappings: upper
+("ß" gives "SS"), lower, fold (for comparing without case: "Straße"
+gives "strasse"), title (waits for the word boundaries of UAX #29, not
+built yet); s._str.[case: upper](); of a list of texts each one</p>
+<p><a id=".case.first"></a></p>
+<h3 id="strcasefirst-cx-text"><code>str.[case.first: c](x)</code>
+(text)</h3>
+<p>the text of x with its first character alone in the case c, title
+(Perl's ucfirst) or lower (lcfirst), after a case: given beside it:
+str.[case: lower, case.first: title]("OSLO") is "Oslo"</p>
 <p><a id=".chunks"></a></p>
-<h3 id="h_chunksn-io"><code>h._chunks(n)</code> (io)</h3>
+<h3 id="hchunks-n-io"><code>h.[chunks: n]</code> (io)</h3>
 <p>the handle h with items of n characters each, the last one shorter,
-for input without lines: for(c &lt;- h._chunks(65536), …); a new handle
-on the same stream, h unchanged; an h._read.bytes.max(m) given bounds
-what the chunks give together</p>
+for input without lines: for(c &lt;- h.[chunks: 65536], …); a new handle
+on the same stream, h unchanged; a read.bytes.max: given bounds what the
+chunks give together; h.[chunks:] reads it, null where none is set</p>
 <p><a id=".close"></a></p>
 <h3 id="h_close-io"><code>h._close()</code> (io)</h3>
 <p>closes the handle h; L._close() each handle of the list L; ._close()
@@ -800,7 +820,7 @@ with no handle is refused</p>
 <h3 id="t_count-types"><code>T._count()</code> (types)</h3>
 <p>the number of values of the type T, as T.count()</p>
 <p><a id=".data"></a></p>
-<h3 id="e_data-states"><code>e._data()</code> (states)</h3>
+<h3 id="edata-states"><code>e.[data:]</code> (states)</h3>
 <p>the payload of the state e, the values given with it</p>
 <p><a id=".deadline"></a></p>
 <h3 id="_deadline-tasks"><code>._deadline</code> (tasks)</h3>
@@ -816,11 +836,16 @@ the record of the defaults of a start, ?._default.task</p>
 <p>the record of the defaults a start takes, ._default.task.timeout and
 the rest; ._default.task.timeout= 5 sets one to the end of the block;
 ._default the record of the kinds</p>
+<p><a id=".delete"></a></p>
+<h3 id="rcitydelete-lists"><code>r.[city:].delete()</code> (lists)</h3>
+<p>takes the part (or L.[2].delete() the element) out of the my.mut name
+it stands in and gives its value; delete(r.[city:]) the same; of a part
+that is not there the error, the name as it was</p>
 <p><a id=".does_chomp"></a></p>
-<h3 id="h_does_chompon-io"><code>h._does_chomp(on)</code> (io)</h3>
+<h3 id="hdoes_chomp-true-io"><code>h.[does_chomp: True]</code> (io)</h3>
 <p>whether the items of the handle h come without their separator, False
-by default; without an argument reads it; with one a new handle on the
-same stream with it, h unchanged</p>
+by default; a new handle on the same stream, h unchanged;
+h.[does_chomp:] reads it</p>
 <p><a id=".dup2"></a></p>
 <h3 id="_dup2h1-h2-io"><code>._dup2(h1, h2)</code> (io)</h3>
 <p>h2 then reads or writes where h1 does (dup2), both flushed first; the
@@ -839,7 +864,7 @@ output's</p>
 <p>the head of the task id a detached child cut off, [] where nothing
 was cut; reading it is an effect</p>
 <p><a id=".id"></a></p>
-<h3 id="e_id-states"><code>e._id()</code> (states)</h3>
+<h3 id="eid-states"><code>e.[id:]</code> (states)</h3>
 <p>the message id of the state e, as an error shows it, [E08aec0]</p>
 <p><a id=".id2msg"></a></p>
 <h3 id="_id2msgid-program"><code>._id2msg(id)</code> (program)</h3>
@@ -859,7 +884,7 @@ set, so its ._signal.hup() finds ._task.job new</p>
 <p>a reading of the nearest ticker, which moves it (-p.ticker=count: the
 same on every machine)</p>
 <p><a id=".origin"></a></p>
-<h3 id="e_origin-states"><code>e._origin()</code> (states)</h3>
+<h3 id="eorigin-states"><code>e.[origin:]</code> (states)</h3>
 <p>where the state e arose, its place</p>
 <p><a id=".pipe"></a></p>
 <h3 id="_pipe-tasks"><code>._pipe()</code> (tasks)</h3>
@@ -872,15 +897,14 @@ output's</p>
 <p><a id=".read"></a></p>
 <h3 id="h_readtimeout-io"><code>h._read(timeout)</code> (io)</h3>
 <p>the rest of the handle h, read to its end, at most
-h._read.bytes.max() bytes (past it an error, never a cut); ._read()
+h.[read.bytes.max:] bytes (past it an error, never a cut); ._read()
 standard input's; undef when nothing came within timeout seconds</p>
 <p><a id=".read.bytes.max"></a></p>
-<h3 id="h_readbytesmaxn-io"><code>h._read.bytes.max(n)</code> (io)</h3>
-<p>the most bytes h._read(), [str](h) and str(h._sep(null)) take, 4 MiB
+<h3 id="hreadbytesmax-n-io"><code>h.[read.bytes.max: n]</code> (io)</h3>
+<p>the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
-parts, for(x &lt;- h, …) or for(c &lt;- h._chunks(n), …)); without an
-argument reads it; with one a new handle on the same stream with it, h
-unchanged</p>
+parts, for(x &lt;- h, …) or for(c &lt;- h.[chunks: n], …)); a new handle
+on the same stream, h unchanged; h.[read.bytes.max:] reads it</p>
 <p><a id=".report"></a></p>
 <h3 id="_reportv-tasks"><code>._report(v)</code> (tasks)</h3>
 <p>a report v in the queue of the task's starter; without v, ._report(),
@@ -901,13 +925,14 @@ output's (inside DEBUG the debug handle's)</p>
 <p>the function (or the lambda) that runs, for a recursion without a
 name</p>
 <p><a id=".sep"></a></p>
-<h3 id="h_sepsep-io"><code>h._sep(sep)</code> (io)</h3>
-<p>the separator of the items of the handle h, "\n" by default: str(h)
+<h3 id="hsep-p-io"><code>h.[sep: p]</code> (io)</h3>
+<p>the separator p of the items of the handle h, "\n" by default: str(h)
 reads up to and including its next match; a str or a regex (one that
 matches empty too: re"(?m)^"; no item is empty), or null: no separator,
-one item, all the rest, so that str(h._sep(null)) is a whole file;
-without an argument reads it; with one a new handle on the same stream
-with it, h unchanged, also for the same sep: stdin._sep(re"(?m)^")</p>
+one item, all the rest, so that str(h.[sep: null]) is a whole file; a
+new handle on the same stream, h unchanged: stdin.[sep: re"(?m)^"];
+h.[sep:] reads it, h.[sep:]= p sets it on the name h; several settings
+at once, h.[sep: "\r\n", does_chomp: True]</p>
 <p><a id=".shift"></a></p>
 <h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
 <p>the next n values of the random stream r, a list, each given once;
@@ -952,9 +977,10 @@ task</p>
 <h3 id="x_src-types"><code>x._src()</code> (types)</h3>
 <p>the text of the expression x as written, known when compiled</p>
 <p><a id=".state"></a></p>
-<h3 id="e_state-states"><code>e._state()</code> (states)</h3>
+<h3 id="estate-states"><code>e.[state:]</code> (states)</h3>
 <p>the name of the state e (in a guard's handler, the state taken):
-"error", "undef", "inf", …</p>
+"error", "undef", "inf", …; several parts at once, e.[state:, text:], a
+record</p>
 <p><a id=".sys"></a></p>
 <h3 id="_sys-program"><code>._sys</code> (program)</h3>
 <p>what the system gives, read only: [exit, signal, fd, arg, program];
@@ -966,7 +992,7 @@ kernel's most for a process), each read when asked (queue 377)</p>
 <h3 id="_task-tasks"><code>._task</code> (tasks)</h3>
 <p>the record of the task that runs, its job among its parts</p>
 <p><a id=".text"></a></p>
-<h3 id="e_text-states"><code>e._text()</code> (states)</h3>
+<h3 id="etext-states"><code>e.[text:]</code> (states)</h3>
 <p>the message of the state e</p>
 <p><a id=".ticker"></a></p>
 <h3 id="_tickere-tasks"><code>._ticker(e)</code> (tasks)</h3>
@@ -979,9 +1005,10 @@ task that runs</p>
 <p><a id=".timeout"></a></p>
 <h3 id="_timeouts-e-tasks"><code>._timeout(s, e)</code> (tasks)</h3>
 <p>e under a deadline s seconds on, never later than an outer one; past
-it the error [timeout.expired]; oo no deadline of its own; of a handle,
-h._timeout(s), a new handle on the same stream whose reads are undef
-when nothing came within s seconds: str(stdin._timeout(5))</p>
+it the error [timeout.expired]; oo no deadline of its own; of a handle
+the setting h.[timeout: s], a new handle on the same stream whose reads
+are undef when nothing came within s seconds: str(stdin.[timeout:
+5])</p>
 <p><a id=".try"></a></p>
 <h3 id="t_try-tasks"><code>t._try()</code> (tasks)</h3>
 <p>the tries of the child-process t so far, its retries counted</p>
@@ -990,11 +1017,11 @@ when nothing came within s seconds: str(stdin._timeout(5))</p>
 <p>the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output's</p>
 <p><a id=".yield_every"></a></p>
-<h3 id="t_yield_everyn-tasks"><code>t._yield_every(n)</code>
+<h3 id="tyield_every-n-tasks"><code>t.[yield_every: n]</code>
 (tasks)</h3>
-<p>the steps the task t runs between its turns, given before its run
-(ARU): task(f)._yield_every(1)._run() turns at every round; 250 by
-default, -p.task.yield_every=N; its value t</p>
+<p>the task t with n steps between its turns, given before its run
+(ARU): task(f).[yield_every: 1].run() turns at every round; 250 by
+default, -p.task.yield_every=N</p>
 <p><a id="op-2f"></a></p>
 <h3 id="a--b-operators-6"><code>a / b</code> (operators)</h3>
 <p>the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an
@@ -1184,7 +1211,7 @@ operand binds the prefix -: 2^-3/8 is (2^-3)/8</p>
 <h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
 <p>Perl's case names as aliases of rud1's (AHB A, AHE; the author,
 2026-12-03: "A, as (almost user-level) aliases. So
-<code>._to_titlecase_first</code> remains the canonical name.
+<code>._str.[case.first: title]</code> remains the canonical name.
 use("perlish")", then "Maybe make it <code>use("_perlish")</code>
 ?")</p>
 <p><code>use("_perlish")</code>, a statement, gives to the end of its
@@ -1194,12 +1221,12 @@ block each alias as a dot-underscore name, <code>s._ucfirst()</code> and
 and the normalized form shows them. Each takes a str or a list of str,
 as its canonical name does.</p>
 <ul>
-<li>uc → str.to_uppercase</li>
-<li>lc → str.to_lowercase</li>
-<li>ucfirst → str.to_titlecase_first -- Perl's ucfirst maps to titlecase
-too: "ǆemal" gives "ǅemal"</li>
-<li>lcfirst → str.to_lowercase_first</li>
-<li>fc → str.to_casefold</li>
+<li>uc → str.[case: upper]</li>
+<li>lc → str.[case: lower]</li>
+<li>ucfirst → str.[case.first: title] -- Perl's ucfirst maps to
+titlecase too: "ǆemal" gives "ǅemal"</li>
+<li>lcfirst → str.[case.first: lower]</li>
+<li>fc → str.[case: fold]</li>
 </ul>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [&quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst()), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
@@ -1962,6 +1989,11 @@ read; decimal(1/3, 2) is an error (no exact decimal)</p>
 <p>e runs when the block ends, however it ends (an error, a leave, an
 exit too), the last deferred first; its arguments evaluated where it
 stands</p>
+<p><a id="delete"></a></p>
+<h3 id="deletep-lists"><code>delete(p)</code> (lists)</h3>
+<p>takes the part or the element p, r.[city:] or L.[2], out of the
+my.mut name it stands in and gives its value; r.[city:].delete() the
+same</p>
 <p><a id="dict"></a></p>
 <h3 id="dictm-lists"><code>dict(m)</code> (lists)</h3>
 <p>a [:: …] as a dict, a key with one value each (A95.7)</p>
@@ -2250,12 +2282,12 @@ href="#split"><code>split</code></a></p>
 <h3 id="fswritepath-b-io"><code>fs.write(path, b)</code> (io)</h3>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
-fs.write(path, b)._mode(in_place) writes the file itself, ._mode(append)
-adds to its end; a new file 0660, cut by the umask (ARX), ._mode(n) with
-n the permission bits, \o{600}, in place of the old mode too (batch
-107). Replace / in_place: other symlinks see it X / X, other hard links
-see it - / X (in_place warns, [file.hard_links]), mode kept X / X, owner
-kept - / X, atomic X / -</p>
+fs.write.[mode: in_place](path, b) writes the file itself, mode: append
+adds to its end; a new file 0660, cut by the umask (ARX), permission: n
+the permission bits, \o{600}, in place of the old mode too. Replace /
+in_place: other symlinks see it X / X, other hard links see it - / X
+(in_place warns, [file.hard_links]), mode kept X / X, owner kept - / X,
+atomic X / -</p>
 <p><a id="gcd"></a></p>
 <h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
 <p>the greatest common divisor of whole numbers, of two or of a list's
@@ -2308,21 +2340,22 @@ attributes, its parts) or parts alone, and the types of the HTML
 Standard's tags and words. html(x) holds any value x as it is (a str, a
 number, an html, a url); html([a, b]) holds the parts a and b, one after
 the other. Its steps make the markup, no function makes it: h.tag("b")
-puts the element b around h, h.tag(["b", "p"]) b inside and p around it;
-each attribute of the standard is a step, h.href(u), h.class("cast"),
-h.disabled(); h.attr("data-price", 12) an attribute of your own, its
-name starting with data-. The places write each value once, when the
-page is rendered, from the inside out: between tags a value's text with
-&amp; and &lt; escaped (an html is rendered, never escaped twice); in an
-attribute in double quotes with &amp; &lt; " ' escaped; a name only when
-it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name:
-another is refused); an address only as an url whose scheme is http,
-https, mailto or none (a javascript: address is refused, however
-disguised). A 0 byte is refused at every place. say, str(x), %s and
-write give the rendering. There is no raw door (AQV): no step takes
+puts the element b around h, h.tag(["b", "p"]) b inside and p around it.
+Each attribute of the standard is set by its name, h.[class: "cast",
+disabled: True], or by a step where the chain goes on,
+h.class("cast").tag("p"); h.attr("data-price", 12) an attribute of your
+own, its name starting with data-. The places write each value once,
+when the page is rendered, from the inside out: between tags a value's
+text with &amp; and &lt; escaped (an html is rendered, never escaped
+twice); in an attribute in double quotes with &amp; &lt; " ' escaped; a
+name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped
+in a name: another is refused); an address only as an url whose scheme
+is http, https, mailto or none (a javascript: address is refused,
+however disguised). A 0 byte is refused at every place. say, str(x), %s
+and write give the rendering. There is no raw door (AQV): no step takes
 markup as text, and the tags script and style, whose text no place
 escapes, are none of it. ? use("html"); my(name= "Tom &amp; Jerry");
-str(html(name).tag(["b", "p"]).class("cast")) &gt; "&lt;p
+str(html(name).tag(["b", "p"]).[class: "cast"]) &gt; "&lt;p
 class=\"cast\"&gt;<code>b</code>Tom &amp; Jerry&lt;/b&gt;&lt;/p&gt;" ?
 use("html"); use("url");
 str(html("next").tag("a").href(url("/").query("page", 2).query("size",
@@ -2692,15 +2725,15 @@ of a range</p>
 [2,4]; recursive on nested lists</p>
 <p><a id="open"></a></p>
 <h3 id="openpath-io"><code>open(path)</code> (io)</h3>
-<p>a handle on the file at path, for reading; open(path)._mode(k)
-another kind, a file_mode by its name: write, append, read_write or new
-(batch 107), ._mode(k, n) with n the permission bits of a file it makes,
-\o{600}, cut by the umask (0660 by default); h._close() closes it;
-open(fd: n) a handle on the descriptor n the program was started with (3
-and up), its mode the descriptor's (AOD addition 6); open(tcp: [host: h,
-port: n]) a connection, open(listen: [port: n]) a listening socket on
-127.0.0.1 (host: for another address) whose reads are connections, each
-a handle (AOH)</p>
+<p>a handle on the file at path, for reading; open.[mode: k](path)
+another kind, a file_mode by its name: write, append, read_write or new,
+open.[mode: k, permission: n](path) with n the permission bits of a file
+it makes, \o{600}, cut by the umask (0660 by default); h._close() closes
+it; open(fd: n) a handle on the descriptor n the program was started
+with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp:
+[host: h, port: n]) a connection, open(listen: [port: n]) a listening
+socket on 127.0.0.1 (host: for another address) whose reads are
+connections, each a handle (AOH)</p>
 <p><a id="opt"></a></p>
 <h3
 id="optargs-spec-operands1-program"><code class="long">opt(args, spec, @operands[...1])</code>
@@ -3099,20 +3132,20 @@ its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
 value, the keys kept; f gets its elements, .k and .v; L._sort() on a
 my.mut name sorts L itself and gives it, a copy taken before keeps its
-order. Options stand before the list (ATG, batch 125): sort.by(-_1.v)(L)
-by what each element gives, computed once, sort.size(n)(L) the first n
-at most, which costs less than sorting all and of a stream keeps only
-those in memory, sort.size(n).ties(True)(L) also those equal to the last
-one, so that nothing is left out by chance (.ties(True, k): equal in the
-first k things of .by, -k: in all but the last k); also
-L._sort.by(…)</p>
+order. Options stand before the list (ATG, batch 125): sort.[by:
+-_1.v](L) by what each element gives, computed once, sort.[size: n](L)
+the first n at most, which costs less than sorting all and of a stream
+keeps only those in memory, sort.[size: n, tie: True](L) also those
+equal to the last one, so that nothing is left out by chance
+(tie.column: k, equal in the first k things of by:, -k: in all but the
+last k); also L._sort.[by: …]()</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [3, &quot;a&quot;, True, 2.5]); sort(L)</code></td><td class="r"><code>[True,2.5,3,&quot;a&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 2, b: 1]); sort(d, (x, y) -&gt; x.v &lt;=&gt; y.v)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); L._sort(); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.by(-_1.v).size(1)(d), sort.by(-_1.v).size(1).ties(True)(d)]</code></td><td class="r"><code>[[b:3], [b:3,c:3]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: -_1.v, size: 1](d), sort.[by: -_1.v, size: 1, tie: True](d)]</code></td><td class="r"><code>[[b:3], [b:3,c:3]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.h_all"><code>__CORE__.h_all</code></a>, <a
@@ -3295,7 +3328,7 @@ equivalence</p>
 <p>a and b the same but for case</p>
 <p><a id="str.fc"></a></p>
 <h3 id="strfc-text"><code>str.fc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.to_casefold (spec §7a)</p>
+<p>after use("_perlish"): an alias of str.[case: fold] (spec §7a)</p>
 <p><a id="str.index"></a></p>
 <h3 id="strindexs-t-text"><code>str.index(s, t)</code> (text)</h3>
 <p>the position of the first t in s, counted in characters as str.substr
@@ -3316,7 +3349,7 @@ own upper case</p>
 <p><a id="str.is_lowercase"></a></p>
 <h3 id="stris_lowercases-text"><code>str.is_lowercase(s)</code>
 (text)</h3>
-<p>whether s is its own lower case, str.to_lowercase(s)</p>
+<p>whether s is its own lower case, str.[case: lower](s)</p>
 <p><a id="str.is_titlecase"></a></p>
 <h3 id="stris_titlecases-text"><code>str.is_titlecase(s)</code>
 (text)</h3>
@@ -3324,7 +3357,7 @@ own upper case</p>
 <p><a id="str.is_uppercase"></a></p>
 <h3 id="stris_uppercases-text"><code>str.is_uppercase(s)</code>
 (text)</h3>
-<p>whether s is its own upper case, str.to_uppercase(s)</p>
+<p>whether s is its own upper case, str.[case: upper](s)</p>
 <p><a id="str.join"></a></p>
 <h3 id="strjoinsep-l-text"><code>str.join(sep, L)</code> (text)</h3>
 <p>the str of the list L, each element through str(x), sep between each
@@ -3332,10 +3365,10 @@ two: str.join("-", ["a", 1]) is "a-1"; "-"._join(L) and L._join("-") the
 same, L._join() L itself</p>
 <p><a id="str.lc"></a></p>
 <h3 id="strlc-text"><code>str.lc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.to_lowercase (spec §7a)</p>
+<p>after use("_perlish"): an alias of str.[case: lower] (spec §7a)</p>
 <p><a id="str.lcfirst"></a></p>
 <h3 id="strlcfirst-text"><code>str.lcfirst</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.to_lowercase_first (spec
+<p>after use("_perlish"): an alias of str.[case.first: lower] (spec
 §7a)</p>
 <p><a id="str.split"></a></p>
 <h3 id="strsplits-x-text"><code>str.split(s, x)</code> (text)</h3>
@@ -3358,40 +3391,12 @@ common helper.")</p>
 <h3 id="strsubstrs-i-n1-text"><code>str.substr(s, i, @n[...1])</code>
 (text)</h3>
 <p>Perl's rules: i &lt; 0 from the end; n clamped</p>
-<p><a id="str.to_casefold"></a></p>
-<h3 id="strto_casefolds-text"><code>str.to_casefold(s)</code>
-(text)</h3>
-<p>s case-folded, for comparing without case: "Straße" gives
-"strasse"</p>
-<p><a id="str.to_lowercase"></a></p>
-<h3 id="strto_lowercases-text"><code>str.to_lowercase(s)</code>
-(text)</h3>
-<p>s in lower case, by Unicode's full case mapping</p>
-<p><a id="str.to_lowercase_first"></a></p>
-<h3
-id="strto_lowercase_firsts-text"><code>str.to_lowercase_first(s)</code>
-(text)</h3>
-<p>s with its first character in lower case, Perl's lcfirst</p>
-<p><a id="str.to_titlecase"></a></p>
-<h3 id="strto_titlecases-text"><code>str.to_titlecase(s)</code>
-(text)</h3>
-<p>s with each word in title case; waits for the word boundaries of UAX
-#29, not built yet</p>
-<p><a id="str.to_titlecase_first"></a></p>
-<h3
-id="strto_titlecase_firsts-text"><code>str.to_titlecase_first(s)</code>
-(text)</h3>
-<p>s with its first character in title case, Perl's ucfirst</p>
-<p><a id="str.to_uppercase"></a></p>
-<h3 id="strto_uppercases-text"><code>str.to_uppercase(s)</code>
-(text)</h3>
-<p>s in upper case, by Unicode's full case mapping: "ß" gives "SS"</p>
 <p><a id="str.uc"></a></p>
 <h3 id="struc-text"><code>str.uc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.to_uppercase (spec §7a)</p>
+<p>after use("_perlish"): an alias of str.[case: upper] (spec §7a)</p>
 <p><a id="str.ucfirst"></a></p>
 <h3 id="strucfirst-text"><code>str.ucfirst</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.to_titlecase_first (spec
+<p>after use("_perlish"): an alias of str.[case.first: title] (spec
 §7a)</p>
 <p><a id="str.unicode_version"></a></p>
 <h3 id="strunicode_version-text"><code>str.unicode_version()</code>
@@ -3665,9 +3670,9 @@ text fields str (AOC addition 7): unpack(t{a1 a*}, "e\u{301}x") is ["é",
 unpack(t{at:&amp;ip}, "10.2") is [at: "10.2"], a pattern of texts gives
 the text it read; a repeat that took too much gives back by itself, and
 of the ways that fit the first comes out, more rounds before fewer:
-unpack(t{%[a-z]* "a" x*}, "banal") is ["ban", "a", b"l"];
-unpack.stats(True)(t, b) is the list of that value and what each item
-did (its tries, misses, bytes read, characters given back)</p>
+unpack(t{%[a-z]* "a" x*}, "banal") is ["ban", "a", b"l"]; unpack.[stats:
+True](t, b) is the list of that value and what each item did (its tries,
+misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -3874,6 +3879,11 @@ number past 2^64 has its answer</p>
 <p>Calls: <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#abs"><code>abs</code></a>, <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.buffer_modes"></a></p>
+<h3 id="__core__buffer_modes-core"><code>__CORE__.buffer_modes()</code>
+(<strong>CORE</strong>)</h3>
+<p>how what is written is held, by the host's number of it: none, line
+up to a line end, block until buffer.size bytes (A75.38)</p>
 <p><a id="__CORE__.call"></a></p>
 <h3 id="__core__callname-l-core"><code>__CORE__.call(name, L)</code>
 (<strong>CORE</strong>)</h3>
@@ -4168,7 +4178,7 @@ id="__core__h_allh-chomped-false-f-false-core"><code class="long">__CORE__.h_all
 (<strong>CORE</strong>)</h3>
 <p>the items of the handle h to its end as a list, [str](h) and [x | x
 &lt;- h] (ASH 19, 87; batch 113, where h._lines() went): the rest read
-as h._read() gives it (at most h._read.bytes.max() bytes), then cut into
+as h._read() gives it (at most h.[read.bytes.max:] bytes), then cut into
 its items by its separator, each as str(h) gives it; [,] at the end of
 input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
@@ -4182,46 +4192,18 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
-<p><a id="__CORE__.h_chomping"></a></p>
-<h3
-id="__core__h_chompingid-k-name-t-on-core"><code class="long">__CORE__.h_chomping(id, k, name, t, on)</code>
-(<strong>CORE</strong>)</h3>
-<p>h._does_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new
-handle on the stream id with the settings of the key k, its items
-without their separator when on is True, k as it was; h._does_chomp()
-reads it</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
-href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_chunk"></a></p>
 <h3
 id="__core__h_chunkid-k-name-t-c-core"><code class="long">__CORE__.h_chunk(id, k, name, t, c)</code>
 (<strong>CORE</strong>)</h3>
 <p>the next chunk of a handle whose read maximum was given,
-h._read.bytes.max(m)._chunks(n) (T10, batch 127), c [n, m]: the chunks
+h.[read.bytes.max: m, chunks: n] (T10, batch 127), c [n, m]: the chunks
 together give at most m bytes, past that an error, as a read to the end
 gives it</p>
 <p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
 <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="__CORE__.h_chunks"></a></p>
-<h3
-id="__core__h_chunksid-k-name-t-n-core"><code class="long">__CORE__.h_chunks(id, k, name, t, n)</code>
-(<strong>CORE</strong>)</h3>
-<p>h._chunks(n) (T10, batch 127): a new handle on the stream id whose
-items are n characters each, the last what is left, for a file too large
-to hold: for(c &lt;- h._chunks(65536), …); a read maximum given to h
-limits what the chunks give in all (its default, 4 MiB, holds for a read
-of all the rest at once)</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
-href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a>, <a
-href="#uint"><code>uint</code></a></p>
 <p><a id="__CORE__.h_connection"></a></p>
 <h3
 id="__core__h_connectionid-name-timeout-core"><code class="long">__CORE__.h_connection(id, name, timeout)</code>
@@ -4278,6 +4260,21 @@ href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a
 href="#while"><code>while</code></a></p>
+<p><a id="__CORE__.h_has"></a></p>
+<h3 id="__core__h_hash-x-core"><code>__CORE__.h_has(h, x)</code>
+(<strong>CORE</strong>)</h3>
+<p>h.[x:], the setting x of the handle h read (AUA, batch 128), as
+__CORE__.h_with sets it; chunks: null where its items are not cut by a
+number of characters, sep: null where they are not cut by a separator;
+buffer.bytes: the bytes held now: read ahead and not yet read, or
+written and not yet written out (AOB)</p>
+<p>Calls: <a
+href="#__CORE__.buffer_modes"><code>__CORE__.buffer_modes</code></a>, <a
+href="#__CORE__.h_no_setting"><code>__CORE__.h_no_setting</code></a>, <a
+href="#__CORE__.h_number_of"><code>__CORE__.h_number_of</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_item"></a></p>
 <h3
 id="__core__h_itemid-k-name-t-core"><code class="long">__CORE__.h_item(id, k, name, t)</code>
@@ -4287,15 +4284,20 @@ ASH 97, batch 127): up to and including the next match of its separator
 (the one of the key k); without it when the does_chomp of k is set (ANS
 addition 4, batch 65); waited for at most t seconds (oo: for ever),
 undefined when nothing came in time; one read of the system asks for at
-most the _buffer.size() of k (356, batch 68)</p>
+most the buffer.size of k (356, batch 68)</p>
 <p>Calls: <a
-href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
-<a href="#__CORE__.h_chunk"><code>__CORE__.h_chunk</code></a>, <a
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
+href="#__CORE__.h_read_on"><code>__CORE__.h_read_on</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_no_setting"></a></p>
+<h3
+id="__core__h_no_settingh-x-core"><code>__CORE__.h_no_setting(h, x)</code>
+(<strong>CORE</strong>)</h3>
+<p>the message of a setting asked of what has none</p>
+<p>Calls: <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
-href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_number"></a></p>
 <h3 id="__core__h_numberh-core"><code>__CORE__.h_number(h)</code>
 (<strong>CORE</strong>)</h3>
@@ -4306,6 +4308,12 @@ number</p>
 <a href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_number_of"></a></p>
+<h3 id="__core__h_number_ofx-core"><code>__CORE__.h_number_of(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>the host's number of the setting x of a handle's key: buffer.size 3,
+read.bytes.max 4 (AOB, batch 66); buffer.mode is 2</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
 id="__core__h_outputid-v-end-k-id-core"><code class="long">__CORE__.h_output(id, v, end, k= id)</code>
@@ -4334,12 +4342,12 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__h_partsid-k-name-t-p-core"><code class="long">__CORE__.h_parts(id, k, name, t, p)</code>
 (<strong>CORE</strong>)</h3>
-<p>the parts of the item of a handle without a separator,
-h._sep(null).str.split(p) (ASL 2, batch 127), a part a round, as a
-handle of them: only what the parts asked for need is read. p: a str,
-False where splitw cuts, True for the characters. The item is all the
-rest and counts as taken from here on (ASL 2 f.); one that is not there
-gives its state</p>
+<p>the parts of the item of a handle without a separator, h.[sep:
+null].str.split(p) (ASL 2, batch 127), a part a round, as a handle of
+them: only what the parts asked for need is read. p: a str, False where
+splitw cuts, True for the characters. The item is all the rest and
+counts as taken from here on (ASL 2 f.); one that is not there gives its
+state</p>
 <p>Calls: <a href="#__CORE__.h_ended"><code>__CORE__.h_ended</code></a>,
 <a href="#__CORE__.h_fill"><code>__CORE__.h_fill</code></a>, <a
 href="#__CORE__.h_part"><code>__CORE__.h_part</code></a>, <a
@@ -4361,7 +4369,7 @@ id="__core__h_read_allid-k-name-what-timeout-raw-core"><code class="long">__CORE
 (<strong>CORE</strong>)</h3>
 <p>h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read
 of [str](h), ASH 87): the rest of the handle id to its end; past the
-most bytes of the key k (h._read.bytes.max()) an error, never a cut,
+most bytes of the key k (h.[read.bytes.max:]) an error, never a cut,
 checked by the read as it goes: what it read stays for a later read; a
 source that knows its size (a file) tells it before reading (the host
 gives the size, a nat), another (a pipe, a terminal) is read to one byte
@@ -4372,35 +4380,26 @@ href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>
-<p><a id="__CORE__.h_sep"></a></p>
+<p><a id="__CORE__.h_read_on"></a></p>
 <h3
-id="__core__h_sepid-k-name-t-sep-core"><code class="long">__CORE__.h_sep(id, k, name, t, sep)</code>
+id="__core__h_read_onid-k-name-t-r-core"><code class="long">__CORE__.h_read_on(id, k, name, t, r)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._sep(sep) (AJD, 2026-12-06; AOB, batch 66): a new handle on the
-stream id with the settings of the key k and the separator sep, k as it
-was, also for the same sep; null, no separator, one item that is all the
-rest (AUH b., batch 127); h._sep() reads it, of h._chunks(n) the n</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
-href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="__CORE__.h_setting"></a></p>
-<h3
-id="__core__h_settingid-k-name-t-n-x-core"><code class="long">__CORE__.h_setting(id, k, name, t, n, x)</code>
+<p>the item of __CORE__.h_item where its first read r of the host is no
+text and no state yet (batch 128: apart, so that str(stdin) asks the
+host straight)</p>
+<p>Calls: <a
+href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
+<a href="#__CORE__.h_chunk"><code>__CORE__.h_chunk</code></a>, <a
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
+href="#field"><code>field</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_said"></a></p>
+<h3 id="__core__h_saidh-x-v-core"><code>__CORE__.h_said(h, x, v)</code>
 (<strong>CORE</strong>)</h3>
-<p>a setting of the handle key k (AOB, batch 66): n 2 its buffer mode
-(none 0, line 1, block 2), 3 its buffer size in bytes (a block written,
-or the most bytes one read of the system asks for: 356, batch 68), 4 the
-most bytes a read to the end takes (ANS addition 6, 4 MiB by default); x
-oo reads it, else a new handle on the stream id with it, k as it was;
-the buffer mode is set on stdout and stderr only, the size on any handle
-(input has a buffer too)</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
-href="#and"><code>and</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+<p>a setting of a handle as a message shows it: stdout.[buffer.mode:
+9]</p>
 <p><a id="__CORE__.h_split"></a></p>
 <h3 id="__core__h_splith-p-core"><code>__CORE__.h_split(h, p)</code>
 (<strong>CORE</strong>)</h3>
@@ -4425,17 +4424,49 @@ whose items are bytes, their text</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#str"><code>str</code></a></p>
-<p><a id="__CORE__.h_timeout"></a></p>
+<p><a id="__CORE__.h_view_with"></a></p>
 <h3
-id="__core__h_timeoutid-k-name-t-s-core"><code class="long">__CORE__.h_timeout(id, k, name, t, s)</code>
+id="__core__h_view_withh-x-v-core"><code>__CORE__.h_view_with(h, x, v)</code>
 (<strong>CORE</strong>)</h3>
-<p>h._timeout(s) (ARD, batch 127): a new handle on the stream id whose
-reads wait at most s seconds, undefined when nothing came in time, oo
-for ever; h._timeout() reads it</p>
-<p>Calls: <a href="#__CORE__.handle"><code>__CORE__.handle</code></a>,
-<a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
+<p>a new key of the settings of the handle h, with x given as v
+(__CORE__.h_with)</p>
+<p>Calls: <a
+href="#__CORE__.buffer_modes"><code>__CORE__.buffer_modes</code></a>, <a
+href="#__CORE__.h_number_of"><code>__CORE__.h_number_of</code></a>, <a
+href="#__CORE__.h_said"><code>__CORE__.h_said</code></a>, <a
+href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#__CORE__.sep_checked"><code>__CORE__.sep_checked</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a>, <a
+href="#uint"><code>uint</code></a></p>
+<p><a id="__CORE__.h_with"></a></p>
+<h3 id="__core__h_withh-x-v-core"><code>__CORE__.h_with(h, x, v)</code>
+(<strong>CORE</strong>)</h3>
+<p>h.[x: v] (AUA, batch 128; AOB, batch 66): a new handle on the stream
+of h, on its buffer and its position, with the setting x given as v, h
+as it was, also for the same v. sep: the separator of its items, a str
+or a regex, null for none, one item that is all the rest (AUH b.);
+does_chomp: whether an item comes without it; timeout: the most seconds
+a read waits, undefined when nothing came in time, oo for ever (ARD);
+chunks: items of so many characters each, the last what is left, a read
+maximum given to h the limit of them all (T10); read.bytes.max: the most
+bytes a read to the end takes, 4 MiB by default (ANS addition 6);
+buffer.mode: how what is written is held, none, line (up to a line end),
+block (until buffer.size bytes), on stdout and stderr (A75.38);
+buffer.size: the bytes of a block written, or the most bytes one read of
+the system asks for, 64 KiB by default (356)</p>
+<p>Calls: <a
+href="#__CORE__.h_no_setting"><code>__CORE__.h_no_setting</code></a>, <a
+href="#__CORE__.h_said"><code>__CORE__.h_said</code></a>, <a
+href="#__CORE__.h_view_with"><code>__CORE__.h_view_with</code></a>, <a
+href="#__CORE__.handle"><code>__CORE__.handle</code></a>, <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.handle"></a></p>
 <h3
 id="__core__handleid-name--k-id-t-oo-core"><code class="long">__CORE__.handle(id, name= "", k= id, t= oo)</code>
@@ -4447,17 +4478,11 @@ settings (its separator, does_chomp, buffer mode and size, read
 maximum): id itself, or one __CORE__.h_view gave for a handle made from
 another on the same stream (ANV.5): one fd, one buffer, one position for
 all of them; a setting given gives a new handle (AOB, batch 66)</p>
-<p>Calls: <a
-href="#__CORE__.h_chomping"><code>__CORE__.h_chomping</code></a>, <a
-href="#__CORE__.h_chunks"><code>__CORE__.h_chunks</code></a>, <a
-href="#__CORE__.h_item"><code>__CORE__.h_item</code></a>, <a
-href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
+<p>Calls: <a href="#__CORE__.h_item"><code>__CORE__.h_item</code></a>,
+<a href="#__CORE__.h_output"><code>__CORE__.h_output</code></a>, <a
 href="#__CORE__.h_parts"><code>__CORE__.h_parts</code></a>, <a
 href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
-href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
-href="#__CORE__.h_sep"><code>__CORE__.h_sep</code></a>, <a
-href="#__CORE__.h_setting"><code>__CORE__.h_setting</code></a>, <a
-href="#__CORE__.h_timeout"><code>__CORE__.h_timeout</code></a></p>
+href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a></p>
 <p><a id="__CORE__.has_at"></a></p>
 <h3 id="__core__has_atl-i-core"><code>__CORE__.has_at(L, i)</code>
 (<strong>CORE</strong>)</h3>
@@ -4597,6 +4622,14 @@ id="__core__int_suml-f1-core"><code>__CORE__.int_sum(L, @f[...1])</code>
 §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#sint"><code>sint</code></a>, <a
 href="#sum"><code>sum</code></a></p>
+<p><a id="__CORE__.key_of"></a></p>
+<h3 id="__core__key_ofk-core"><code>__CORE__.key_of(k)</code>
+(<strong>CORE</strong>)</h3>
+<p>k as the key of r.[(k):] (ATM, batch 128): a str, never a
+position</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx-core"><code>__CORE__.kind(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4644,6 +4677,14 @@ srv._read(timeout: s) at most s seconds, undefined when none came (batch
 <p>Calls: <a
 href="#__CORE__.h_connection"><code>__CORE__.h_connection</code></a>, <a
 href="#error"><code>error</code></a></p>
+<p><a id="__CORE__.lists"></a></p>
+<h3 id="__core__listsx-core"><code>__CORE__.lists(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether str.[case: c](x) goes over the elements of x, a list of str
+(AUF, batch 128)</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#not"><code>not</code></a></p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr-core"><code>__CORE__.main(r)</code>
 (<strong>CORE</strong>)</h3>
@@ -5209,6 +5250,16 @@ href="#if"><code>if</code></a></p>
 x</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.settable"></a></p>
+<h3 id="__core__settablex-core"><code>__CORE__.settable(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>x of x.[name: v] where its kind is known at run time only: a record
+or a list; any other value has no part to set</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.sha256"></a></p>
 <h3 id="__core__sha256x-core"><code>__CORE__.sha256(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -5320,26 +5371,26 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.sort_size"></a></p>
 <h3
-id="__core__sort_sizeuint-n-core"><code>__CORE__.sort_size(uint n)</code>
+id="__core__sort_sizeuint-size-core"><code>__CORE__.sort_size(uint size)</code>
 (<strong>CORE</strong>)</h3>
-<p>the n of sort.size(n), at most how many</p>
+<p>the n of sort.[size: n], at most how many</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.sort_ties"></a></p>
 <h3
-id="__core__sort_tiesbool-yes-int-k-0-core"><code class="long">__CORE__.sort_ties(bool yes, int k= 0)</code>
+id="__core__sort_tiesbool-tie-int-column-0-core"><code class="long">__CORE__.sort_ties(bool tie, int column= 0)</code>
 (<strong>CORE</strong>)</h3>
-<p>what sort.ties(yes, k) says: whether those that equal the last one
-stay too, and in which columns of .by: 0 all, k the first k, -k all but
-the last k</p>
+<p>what sort.[tie: yes, tie.column: k] says: whether those that equal
+the last one stay too, and in which columns of by: 0 all, k the first k,
+-k all but the last k</p>
 <p><a id="__CORE__.sort_with"></a></p>
 <h3
 id="__core__sort_withl-n-t-f1-core"><code class="long">__CORE__.sort_with(L, n, t, @f[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>sort with options (ATG, batch 125), sort.by(f).size(n).ties(yes,
-k)(L): L by f[0] of each element, computed once, by the element where
-none is given; n the most it keeps (False: all), t [yes, k]; L a handle:
-its items, only those kept in memory</p>
+<p>sort with options (ATG, batch 125), sort.[by: f, size: n, tie: yes,
+tie.column: k](L): L by f[0] of each element, computed once, by the
+element where none is given; n the most it keeps (False: all), t [yes,
+k]; L a handle: its items, only those kept in memory</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.h_all"><code>__CORE__.h_all</code></a>, <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
@@ -5431,7 +5482,7 @@ id="__core__std_handleid-r-core"><code>__CORE__.std_handle(id, r)</code>
 (<strong>CORE</strong>)</h3>
 <p>a standard handle (A59.4, A75.38): __CORE__.handle(id) with what the
 host told at start (r: __CORE__.std_info's [missing, tty, buffering]);
-the host's buffering is its ._buffer.mode() (AOB, batch 66)</p>
+the host's buffering is its .[buffer.mode:] (AOB, batch 66)</p>
 <p>Calls: <a
 href="#__CORE__.handle"><code>__CORE__.handle</code></a></p>
 <p><a id="__CORE__.stepped"></a></p>
@@ -5475,6 +5526,23 @@ spread as it is</p>
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.str_case"></a></p>
+<h3 id="__core__str_caset-c-core"><code>__CORE__.str_case(t, c)</code>
+(<strong>CORE</strong>)</h3>
+<p>str.[case: c](t) where the case c is known at run time only (AUF,
+batch 128)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.str_case_first"></a></p>
+<h3
+id="__core__str_case_firstt-c-core"><code>__CORE__.str_case_first(t, c)</code>
+(<strong>CORE</strong>)</h3>
+<p>str.[case.first: c](t) where c is known at run time only (AUF, batch
+128)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_chomp"></a></p>
 <h3 id="__core__str_chomps-core"><code>__CORE__.str_chomp(s)</code>
 (<strong>CORE</strong>)</h3>
@@ -5532,14 +5600,14 @@ lower and its own upper case</p>
 <h3
 id="__core__str_is_lowercases-core"><code>__CORE__.str_is_lowercase(s)</code>
 (<strong>CORE</strong>)</h3>
-<p>str.is_lowercase: whether s is its own lower case,
-str.to_lowercase(s)</p>
+<p>str.is_lowercase: whether s is its own lower case, str.[case:
+lower](s)</p>
 <p><a id="__CORE__.str_is_uppercase"></a></p>
 <h3
 id="__core__str_is_uppercases-core"><code>__CORE__.str_is_uppercase(s)</code>
 (<strong>CORE</strong>)</h3>
-<p>str.is_uppercase: whether s is its own upper case,
-str.to_uppercase(s)</p>
+<p>str.is_uppercase: whether s is its own upper case, str.[case:
+upper](s)</p>
 <p><a id="__CORE__.str_splitw"></a></p>
 <h3 id="__core__str_splitws-core"><code>__CORE__.str_splitw(s)</code>
 (<strong>CORE</strong>)</h3>
@@ -5864,6 +5932,13 @@ href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.without"></a></p>
+<h3 id="__core__withoutl-k-core"><code>__CORE__.without(L, k)</code>
+(<strong>CORE</strong>)</h3>
+<p>L without its part k, a position or a key, where one of its values is
+null, which stays (batch 128; the rest as the core has it)</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.write_on"></a></p>
 <h3 id="__core__write_onid-w-core"><code>__CORE__.write_on(id, w)</code>
 (<strong>CORE</strong>)</h3>

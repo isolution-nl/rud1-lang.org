@@ -42,7 +42,7 @@ hi
   strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
-  `my(.alias up= str.to_uppercase)` another name for a function), `use("csv")` (a module, its names under its
+  `my(.alias up= str.[case: upper])` another name for a function), `use("csv")` (a module, its names under its
   own name, `csv.number("-1.5")`), `no("bare_002")`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
   same way; `(x) -> x + 1` a lambda,
   `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
@@ -59,8 +59,8 @@ every run loads; each row is a form and the core's form it is another way of wri
 
 - `str(x)`: the text of a value (the cast); str() the type; the same for bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
   e.g. `str(3/4) ~ "!"` is `"0.75!"`
-- `str.to_uppercase(s)`: a str function by its type's name space; Unicode's full case mapping
-  e.g. `str.to_uppercase("straße")` is `"STRASSE"`
+- `str.[case: upper](s)`: a str function by its type's name space; Unicode's full case mapping
+  e.g. `str.[case: upper]("straße")` is `"STRASSE"`
 - `s128()`: a native type (s8 to s128, u8 to u128), as a value
   e.g. `s128()` is `s128()`
 
@@ -219,7 +219,7 @@ every run loads; each row is a form and the core's form it is another way of wri
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `shift(x)` (the core's `._shift(x)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.by(-_1.v)(L) by what each element gives, computed once, sort.size(n)(L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.size(n).ties(True)(L) also those equal to the last one, so that nothing is left out by chance (.ties(True, k): equal in the first k things of .by, -k: in all but the last k); also L._sort.by(…)
+- `sort(L, f)` (the core's `L._sort(f)`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sum(x)` (the core's `._sum(x)`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -311,26 +311,29 @@ every run loads; each row is a form and the core's form it is another way of wri
 Read standard input line by line (each line keeps its line end; `str.chomp(l)` drops it):
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.to_uppercase(line))); 0;'
+$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.[case: upper](line))); 0;'
 ONE
 TWO
 ```
 
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
-numbers on all the lines left. `h._sep(p)` is the handle `h` with items that end in `p`, a str or a regex;
-`h._sep(null)` has one item, all the rest; `h._chunks(n)` items of `n` characters:
+numbers on all the lines left.
+Brackets after a dot say what a thing has or how it is to be: `r.[city:]` a part, `r.[name:, city:]` several,
+`r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
+stand there too, `sort.[by: -_1, size: 10](L)`, `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str or a regex;
+`h.[sep: null]` has one item, all the rest; `h.[chunks: n]` items of `n` characters:
 
 ```sh
 $ printf 'Ann\n3\n4\n5' | rud1 -e 'my(str name= stdin, uint first= uint(stdin)); say([name, first, [uint](stdin)])'
 ["Ann\u{0a}",3, [4,5]]
-$ printf 'a;b;c' | rud1 -e 'my(h= stdin._sep(";").does_chomp(True)); say([str(h), str(h._sep(null))])'
+$ printf 'a;b;c' | rud1 -e 'my(h= stdin.[sep: ";", does_chomp: True]); say([str(h), str(h.[sep: null])])'
 ["a","b;c"]
 ```
 
 The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -n -e 'str.to_uppercase(_1)'
+$ printf 'one\ntwo\n' | rud1 -n -e 'str.[case: upper](_1)'
 ONE
 TWO
 ```

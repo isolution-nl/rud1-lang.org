@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -386,7 +386,7 @@ list may be endless (`oo` as a bound).
 ```
 
 gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
-then kept; `my(L= [._mark(x) | x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.mark.fd=2`
+then kept; `my(L= [._mark(x) x <- [1..3]]); [L[2], L[2], L[2]]` under `rud1 -p.mark.fd=2`
 writes one mark line.
 
 ## 16. An operator is a function with a name
@@ -479,21 +479,20 @@ proposed.
 ## 20. Long names are the names; short ones come from a module
 
 The names of the language are full words, taken from the standards where they have them
-(the Unicode Standard's toUppercase is `str.to_uppercase`). A function that makes a text
+(the Unicode Standard's toUppercase is `str.[case: upper]`). A function that makes a text
 has `str.` in front; `to_` marks a new value, `is_` a question.
 
 ```text
-[rud1] [str.to_uppercase("abc"), is_defined(max([]))]  \\> ["ABC",False]
+[rud1] [str.[case: upper]("abc"), is_defined(max([]))]  \\> ["ABC",False]
 [rud1] str.uc("abc")  \\> 1:1 error no function 'str.uc'
 [rud1] my(.alias isdef= is_defined); isdef(max([]))  \\> False
 ```
 
 Reason (the author, generation 18): "The long names are the main names, the ones that the
-compiler will put in a normalized transformation of a script"; "`str.to_uppercase` does
-send the message more, that it doesn't change in-place"; "shortnames leave the `core`, so
+compiler will put in a normalized transformation of a script"; "shortnames leave the `core`, so
 an `alias.perl` module, or such, can bring perlish shortnames." Status: the names are
-built. Modules are not: today a script gives its own short names with `my(.alias …)`, as in
-the last line, a dotted one too (`my(.alias uc= to_uppercase); str.uc("abc")` is `"ABC"`).
+built; the case of a text is an option of its cast, `str.[case: upper](s)`, since batch 128. Modules are not: today a script gives its own short names with `my(.alias …)`, as in
+the last line, a dotted one too (`my(.alias uc= str.[case: upper]); str.uc("abc")` is `"ABC"`).
 
 ## 21. A `str` is characters; `[byte]` is another type; `s[i]` is a character
 
@@ -527,12 +526,12 @@ as well. Not built: the compile error for a `str` joined with `[byte]` (an `erro
 
 ## 22. Case mapping is the Unicode Standard's full one
 
-`str.to_uppercase`, `str.to_lowercase` and `str.to_casefold` use the full mappings of the
+`str.[case: upper]`, `str.[case: lower]` and `str.[case: fold]` use the full mappings of the
 Standard (data of Unicode 18.0.0): a result can be longer than its input, and lowercasing
 follows Final_Sigma. No language or locale setting changes a result.
 
 ```text
-[rud1] [str.to_uppercase("straße"), str.to_lowercase("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
+[rud1] [str.[case: upper]("straße"), str.[case: lower]("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
 ```
 
 `perl -CS -Mutf8 -e 'print lc("ΟΔΟΣ")'` gives `οδοσ`;
@@ -544,7 +543,7 @@ Reason (history, generation 18): a simple uppercase leaves `straße` as `STRAßE
 lookup of an uppercased key misses"; without Final_Sigma "every Greek word ending in sigma
 is misspelled". The price: lowercasing no longer works piece by piece. On locale: "stay
 away from `locale` for now, just don't make it impossible". Status: built (generation 19).
-Not built: `str.to_titlecase` of a whole text (an `error` that says so), the rules of a
+Not built: `str.[case: title]` of a whole text (an `error` that says so), the rules of a
 language; `str.is_casefolded` is built since generation 67 (YN).
 
 ## 23. A byte escape has braces

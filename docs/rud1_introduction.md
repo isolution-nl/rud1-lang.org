@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -425,6 +425,26 @@ written with `;` between the rows.
 > [6, [4,5,6], [1,4]]
 ```
 
+Brackets after a dot say what a thing has, or how it is to be: `x.[name:]` reads a part,
+`x.[name: value]` gives a new value with that part changed, and the options of a call stand there too.
+A step that does something has `(…)`, so a reader sees at a glance which one acts.
+
+```text
+? my.mut(server= [host: "db", port: 5432, secure: True]);
+? server.[port:]
+> 5432
+? server.[host:, port:]
+> [host:"db",port:5432]
+? server.[port: 80]
+> [host:"db",port:80,secure:True]
+? server.[secure:].delete()
+> True
+? server
+> [host:"db",port:5432]
+? sort.[by: -_1, size: 2]([5, 3/2, 9])
+> [9,5]
+```
+
 ## Strings and bytes
 
 A `str` is text, always well-formed UTF-8, written between double quotes with the escapes
@@ -457,20 +477,20 @@ family:
 ? my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint("NFC"), #[byte](s)]
 > [1,2,1,3]
 
-? [str([104, 233]), str.to_titlecase_first("ada")]
+? [str([104, 233]), str.[case.first: title]("ada")]
 > ["hé","Ada"]
 
-? [str.to_uppercase("straße"), str.to_lowercase("ABC")]
+? [str.[case: upper]("straße"), str.[case: lower]("ABC")]
 > ["STRASSE","abc"]
 ```
 
 The family, in full: `str.eq_canonical_caseless`, `str.eq_caseless`,
 `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`,
-`str.split`, `str.substr`, `str.to_casefold`,
-`str.to_lowercase`,
-`str.to_lowercase_first`, `str.to_titlecase_first`, `str.to_uppercase`,
+`str.split`, `str.substr`, `str.[case: fold]`,
+`str.[case: lower]`,
+`str.[case.first: lower]`, `str.[case.first: title]`, `str.[case: upper]`,
 `str.unicode_version`. Two more names exist and give an `error` that says "not built
-yet": `str.is_titlecase`, `str.to_titlecase`. The views of a `str` are named by
+yet": `str.is_titlecase`, `str.[case: title]`. The views of a `str` are named by
 what they give (AQP): `codepoint(s)`, `grapheme(s)`, `[byte](s)`, `NFC(s)`, `NFD(s)`,
 `NFKC(s)`, `NFKD(s)`, `NF1C(s)`.
 
@@ -607,7 +627,7 @@ to ask for a type, whether the value comes from a variable or from outside.
 | `uint(stdin)`, `rat(stdin)` | the number on the next line |
 | `[str](stdin)`, `[uint](stdin)` | all the lines that are left, a list |
 | `for(line <- stdin, …)` | the lines one a round |
-| `str(stdin._sep(null))` | all the rest as one text |
+| `str(stdin.[sep: null])` | all the rest as one text |
 
 With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 

@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -243,8 +243,8 @@ often.</p>
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
-seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
+seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
 [sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];
 0; \\ exit</code></pre>
 <p>Its input, <code>poem.txt</code>:</p>
@@ -349,7 +349,7 @@ is characters (extended grapheme clusters), <code>[byte]</code> is
 another type, and case mapping is the Standard's full one.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>#&quot;he\u{301}llo&quot;</code></td><td class="r"><code>5</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.to_uppercase(&quot;straße&quot;)</code></td><td class="r"><code>&quot;STRASSE&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.[case: upper](&quot;straße&quot;)</code></td><td class="r"><code>&quot;STRASSE&quot;</code></td></tr>
 </table></div>
 <p><strong>Terse where it counts.</strong> Comprehensions, ranges that
 hold both ends, placeholders, <code>defer</code>, named arguments, lazy

@@ -3,9 +3,230 @@
 .\"
 .TH "RUD1GOALS" "7" "December 26, 2026" "rud1 0.5.80" "rud1 manual"
 .SH NAME
-rud1goals \- rud1: Goals and evidence
+rud1goals \- rud1: Goals
 .SH DESCRIPTION
-What rud1 aims for, and how far each aim is shown.
+What rud1 wants to be.
+How far each part is, and how that is shown, stands below, under
+Evidence; a \(ci marks what is not built yet.
+.SH In short
+.TS
+tab(@);
+lb lb
+l l.
+T{
+Goal
+T}@T{
+What it means
+T}
+_
+T{
+\f[B]Pure and proven, or a little less pure and faster\f[R] \(ci
+T}@T{
+Two modes.
+In the pure one every step is proven.
+The other is generally faster, and it says where it is less strict.
+You choose, and the program tells which one it ran in.
+T}
+T{
+\f[B]As little cultural bias as possible\f[R]
+T}@T{
+Nobody\(aqs habits are the standard ones.
+Adding metres to feet is safe, because a foot is exactly 0.3048 m \(ci.
+T}
+T{
+\f[B]As much Unicode as possible\f[R]
+T}@T{
+Every script, and characters as readers see them.
+A family emoji is one character, however many parts it is made of.
+T}
+T{
+\f[B]As much of the academic world as possible\f[R]
+T}@T{
+Not only mathematics and physics, but also language, history, music,
+ethics and the crafts.
+T}
+T{
+\f[B]Exact\f[R]
+T}@T{
+\f[CR]1/10 + 2/10 == 3/10\f[R].
+Rounding happens only where you ask for it.
+T}
+T{
+\f[B]Nothing goes wrong in silence\f[R]
+T}@T{
+A mistake is found before the run where that is possible.
+Otherwise the result carries what went wrong.
+T}
+T{
+\f[B]It takes work off your hands\f[R]
+T}@T{
+It should feel safe to develop with, for people and for AI tools alike.
+T}
+T{
+\f[B]From a one\-line script to a whole system\f[R]
+T}@T{
+Scripts first, then server programs, and one day an operating system.
+T}
+T{
+\f[B]Auditor\-friendly\f[R]
+T}@T{
+An auditor can read the source, run it without changing anything, and
+follow a value from where it came in to where it went out \(ci.
+T}
+T{
+\f[B]Quantum\-ready\f[R] \(ci
+T}@T{
+Encryption that a quantum computer cannot break, and the mathematics to
+work with one.
+T}
+T{
+\f[B]We aim for love\f[R]
+T}@T{
+People should enjoy using it, each in the notation of their own field.
+T}
+.TE
+.SH As little cultural bias as possible
+.TS
+tab(@);
+lb lb lb
+l l l.
+T{
+Subject
+T}@T{
+The bias
+T}@T{
+What rud1 wants
+T}
+_
+T{
+Measures
+T}@T{
+one system is \(dqnormal\(dq
+T}@T{
+all systems together, with exact factors: \f[CR]1_{m} + 1_{ft}\f[R] is
+\f[CR]1.3048 m\f[R] \(ci
+T}
+T{
+Names of measures
+T}@T{
+a gallon is a gallon
+T}@T{
+there is more than one gallon, so you say which: \f[CR]gal_imp\f[R] or
+\f[CR]gal_usc\f[R] \(ci
+T}
+T{
+Text
+T}@T{
+a letter is a byte, or A to Z
+T}@T{
+every script counts the same way
+T}
+T{
+Writing direction
+T}@T{
+left to right
+T}@T{
+both, also mixed within one text \(ci
+T}
+T{
+Sorting
+T}@T{
+the English order
+T}@T{
+the order of the language you name \(ci
+T}
+T{
+Dates
+T}@T{
+one calendar, one first day of the week
+T}@T{
+the calendar and the week you name \(ci
+T}
+T{
+Numbers
+T}@T{
+a point before the decimals
+T}@T{
+the notation of the reader, chosen when the number is written out \(ci
+T}
+.TE
+.PP
+One bias stays for now: the words of the language itself, and its
+messages, are English.
+.SH As much of the academic world as possible
+The branches as in \c
+.UR https://en.wikipedia.org/wiki/Branches_of_science
+Branches of science
+.UE \c
+, and beyond.
+.PP
+.TS
+tab(@);
+lb lb
+l l.
+T{
+Field
+T}@T{
+What it asks of a language
+T}
+_
+T{
+Mathematics, logic
+T}@T{
+exact numbers, sets, proofs
+T}
+T{
+Physics, chemistry
+T}@T{
+units, uncertainties (\f[CR]9.81 \C't+-' 0.02\f[R] \(ci), the constants
+of a named year
+T}
+T{
+Quantum physics
+T}@T{
+products whose order counts, exact \C'sqrt'2 and \f[I]i\f[R] \(ci
+T}
+T{
+Biology, medicine
+T}@T{
+long sequences, doses with units that can\(aqt be mixed up
+T}
+T{
+Language
+T}@T{
+every script, grammars, the reading and writing of old texts
+T}
+T{
+History
+T}@T{
+other calendars, dates that are only partly known \(ci
+T}
+T{
+Social sciences, law
+T}@T{
+tables in which \(dqunknown\(dq is something other than zero, and rules
+with the date from which they hold
+T}
+T{
+Philosophy, ethics
+T}@T{
+reasoning step by step, and seeing how a decision came about
+T}
+T{
+Music
+T}@T{
+exact intervals: twelve pure fifths are not seven octaves,
+\f[CR](3/2)\(ha12 / 2\(ha7\f[R] is exactly
+\f[CR]1.0136432647705078125\f[R], not 1
+T}
+T{
+Arts, crafts
+T}@T{
+colours, proportions, sizes with their tolerance
+T}
+.TE
+.SH Evidence
+How far each goal is shown.
 \f[B]verified\f[R]: a check of the gate (the full set of checks a change
 has to pass) or a proof in the Lean tree names it;
 \f[B]preliminary\f[R]: built in part, or built and not yet checked by
@@ -13,7 +234,7 @@ the gate; \f[B]stated goal\f[R]: written down, not built.
 The evidence is looked up when this page is made, so a renamed check or
 proof stops the build instead of leaving a stale claim here.
 .PP
-20 goals: 13 verified, 3 preliminary, 4 stated.
+25 goals: 13 verified, 3 preliminary, 9 stated.
 .PP
 .TS
 tab(@);
@@ -195,6 +416,49 @@ T}@T{
 T}
 T{
 For auditors: a value traced through a process and the systems it passes
+T}@T{
+stated goal
+T}@T{
+T}@T{
+T}
+T{
+Two modes: a pure one in which every step is proven, and one that is
+generally faster and says where it is less strict
+T}@T{
+stated goal
+T}@T{
+T}@T{
+T}
+T{
+As little cultural bias as possible: systems of units together with
+exact factors, sorting by the language you name, the calendar and the
+week you name
+T}@T{
+stated goal
+T}@T{
+T}@T{
+that every script counts the same way is verified, above
+T}
+T{
+The academic fields served, each in its own notation: from mathematics
+and physics to language, history, music, ethics and the crafts
+T}@T{
+stated goal
+T}@T{
+T}@T{
+T}
+T{
+From a one\-line script to server programs, and one day an operating
+system
+T}@T{
+stated goal
+T}@T{
+T}@T{
+scripts and filters are here today
+T}
+T{
+Quantum\-ready: encryption that a quantum computer cannot break, and the
+mathematics to work with one
 T}@T{
 stated goal
 T}@T{

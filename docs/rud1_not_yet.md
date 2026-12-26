@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -113,9 +113,9 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|
-| `str.to_titlecase("o'neil")` | decided | `we exited <error("str.to_titlecase(\"o'neil\"): not built yet (it waits for the word boundaries of UAX #29)")> at 1:1` | `str.to_titlecase_first("o'neil") \\ "O'neil"` |
+| `str.[case: title]("o'neil")` | decided | `1:12 error 'str.[case: title]' is not built yet (it waits for the word boundaries of UAX #29); case.first: title is, the first character alone` | `str.[case.first: title]("o'neil") \\ "O'neil"` |
 | `str.is_titlecase("A")` | decided | `we exited <error("str.is_titlecase(\"A\"): not built yet (it waits for the word boundaries of UAX #29)")> at 1:1` | — |
-| `str.is_casefolded("a")` | decided | `True` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.to_casefold("a") \\ True` (without normalization) |
+| `str.is_casefolded("a")` | decided | `True` (built in generation 67, YN: D142, on the NFD form) | `"a" == str.[case: fold]("a") \\ True` (without normalization) |
 | `"é" == str([101, 769])` | decided | `True` (built in generation 66, YA; `===` stays False) | — |
 | `grapheme("x")` | decided | `["x"]` (built in generation 67, YD, YG: `#s` and `s[i]` count these) | `grapheme("x") \\ ["x"]` (the same since YK) |
 | `str._printf("%5d", 42)` | decided | `" 42"` (built in stage 3: `format.sprintf`, found without a `use`) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) |
@@ -123,7 +123,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str._print([1, 2]) \\ "[1,2]"` |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
 | `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
-| `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= to_uppercase); str.uc("a") \\ "A"` |
+| `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"` |
 | `match(re"a+", "caab")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(t{%[^a]* "a"+ x*}, b"caab") \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
 | `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
@@ -147,8 +147,8 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 |---|---|---|---|
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` |
 | `my(f= open("data.txt")); read(f)` | — | `131.rud:1:26 error 'read(f)': the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
-| `str(stdin._sep("\n", 1))` | open | `1:5 error call of 'stdin._sep': too many arguments` (`str(h._sep(p).timeout(s))` reads by a separator and with a time limit; the other ways to read and the layers: their names are open) | — |
-| `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h._chunks(65536), …)` for a file larger than the read maximum |
+| `str(stdin.[sep: ";", timeout: 1])` | open | `"a;"`, of the input `a;b` (`str(h.[sep: p, timeout: s])` reads by a separator and with a time limit; the other ways to read and the layers: their names are open) | — |
+| `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h.[chunks: 65536], …)` for a file larger than the read maximum |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
 \(a\) Every line of standard input as a number, here the three lines `3`, `4`, `5`:

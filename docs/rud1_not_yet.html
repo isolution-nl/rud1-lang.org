@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -494,7 +494,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 §8.1 of the spec gives rules for <code>inf</code>; its §11 lists the <code>inf</code> algebra as open.</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:16.4%"><col style="width:6.4%"><col style="width:50.4%"><col style="width:26.8%"></colgroup>
+<colgroup><col style="width:16.3%"><col style="width:6.3%"><col style="width:50.7%"><col style="width:26.7%"></colgroup>
 
 <thead>
 <tr>
@@ -506,10 +506,10 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>str.to_titlecase("o'neil")</code></td>
+<td style="text-align: left;"><code>str.[case: title]("o'neil")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code class="long">we exited &lt;error("str.to_titlecase(\"o'neil\"): not built yet (it waits for the word boundaries of UAX #29)")&gt; at 1:1</code></td>
-<td style="text-align: left;"><code class="long">str.to_titlecase_first("o'neil") \\ "O'neil"</code></td>
+<td style="text-align: left;"><code class="long">1:12 error 'str.[case: title]' is not built yet (it waits for the word boundaries of UAX #29); case.first: title is, the first character alone</code></td>
+<td style="text-align: left;"><code class="long">str.[case.first: title]("o'neil") \\ "O'neil"</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>str.is_titlecase("A")</code></td>
@@ -521,7 +521,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>str.is_casefolded("a")</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>True</code> (built in generation 67, YN: D142, on the NFD form)</td>
-<td style="text-align: left;"><code class="long">"a" == str.to_casefold("a") \\ True</code> (without normalization)</td>
+<td style="text-align: left;"><code class="long">"a" == str.[case: fold]("a") \\ True</code> (without normalization)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>"é" == str([101, 769])</code></td>
@@ -569,7 +569,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>str.uc("a")</code></td>
 <td style="text-align: left;">proposed</td>
 <td style="text-align: left;"><code>1:1 error no function 'str.uc'</code> (short names: a module, which needs <code>use</code>)</td>
-<td style="text-align: left;"><code class="long">my(.alias uc= to_uppercase); str.uc("a") \\ "A"</code></td>
+<td style="text-align: left;"><code class="long">my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>match(re"a+", "caab")</code></td>
@@ -602,7 +602,7 @@ digits(91)</code></td><td class="r"><code>[1,0,1,1,0,1,1]</code></td></tr>
 <code>._mark(v)</code>, a line (node, process id, value) on the file descriptor that <code>rud1 -p.mark.fd=N</code>
 names, none without it. <code class="long">printf 'AB' | rud1 -e 'unpack(t{C x*})'</code> gives <code>[65,b"B"]</code>.</p>
 <div class="tw"><table>
-<colgroup><col style="width:18.3%"><col style="width:3.8%"><col style="width:61.8%"><col style="width:16.2%"></colgroup>
+<colgroup><col style="width:19.1%"><col style="width:3.8%"><col style="width:60.6%"><col style="width:16.5%"></colgroup>
 
 <thead>
 <tr>
@@ -626,16 +626,16 @@ names, none without it. <code class="long">printf 'AB' | rud1 -e 'unpack(t{C x*}
 <td style="text-align: left;"><code>f._read()</code>, or the shell: <code class="long">rud1 file.rud &lt; data.txt &gt; out.txt</code>, and (a) below</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>str(stdin._sep("\n", 1))</code></td>
+<td style="text-align: left;"><code class="long">str(stdin.[sep: ";", timeout: 1])</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code class="long">1:5 error call of 'stdin._sep': too many arguments</code> (<code>str(h._sep(p).timeout(s))</code> reads by a separator and with a time limit; the other ways to read and the layers: their names are open)</td>
+<td style="text-align: left;"><code>"a;"</code>, of the input <code>a;b</code> (<code>str(h.[sep: p, timeout: s])</code> reads by a separator and with a time limit; the other ways to read and the layers: their names are open)</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>x._f.T.g()</code>, a cast in the middle of a chain</td>
 <td style="text-align: left;">partly</td>
 <td style="text-align: left;">(the answer is right; only what <code>g</code> needs of the <code>T</code> is made for <code>.str</code> followed by <code>.split(p)</code> with a <code>str</code> <code>p</code>, <code>.split()</code> or <code>.splitw()</code>, of a handle with <code>sep</code> null, walked by a loop or taken by <code>[k]</code>, <code>[&lt;n]</code>, <code>[a .. b]</code>; elsewhere the whole <code>T</code> is made)</td>
-<td style="text-align: left;"><code class="long">for(c &lt;- h._chunks(65536), …)</code> for a file larger than the read maximum</td>
+<td style="text-align: left;"><code class="long">for(c &lt;- h.[chunks: 65536], …)</code> for a file larger than the read maximum</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>now()</code>, <code>today()</code>, <code>time()</code>, <code>process.…</code> in a function not marked <code>impure</code>, or a hook</td>

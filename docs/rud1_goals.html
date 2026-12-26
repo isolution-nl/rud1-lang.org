@@ -190,19 +190,208 @@
 </head>
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html" class="here">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
-<h1 id="goals-and-evidence">Goals and evidence</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
-<p>What rud1 aims for, and how far each aim is shown.
-<strong>verified</strong>: a check of the gate (the full set of checks a
-change has to pass) or a proof in the Lean tree names it;
-<strong>preliminary</strong>: built in part, or built and not yet
-checked by the gate; <strong>stated goal</strong>: written down, not
-built. The evidence is looked up when this page is made, so a renamed
-check or proof stops the build instead of leaving a stale claim
-here.</p>
-<p>20 goals: 13 verified, 3 preliminary, 4 stated.</p>
+<h1 id="goals">Goals</h1>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
+<p>What rud1 wants to be. How far each part is, and how that is shown,
+stands below, under <a href="#evidence">Evidence</a>; a ○ marks what is
+not built yet.</p>
+<h2 id="in-short">In short</h2>
 <div class="tw"><table>
-<colgroup><col style="width:48.1%"><col style="width:8.7%"><col style="width:22.6%"><col style="width:20.6%"></colgroup>
+<colgroup><col style="width:25.3%"><col style="width:74.7%"></colgroup>
+
+<thead>
+<tr>
+<th>Goal</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pure and proven, or a little less pure and faster</strong>
+○</td>
+<td>Two modes. In the pure one every step is proven. The other is
+generally faster, and it says where it is less strict. You choose, and
+the program tells which one it ran in.</td>
+</tr>
+<tr>
+<td><strong>As little cultural bias as possible</strong></td>
+<td>Nobody's habits are the standard ones. Adding metres to feet is
+safe, because a foot is exactly 0.3048 m ○.</td>
+</tr>
+<tr>
+<td><strong>As much Unicode as possible</strong></td>
+<td>Every script, and characters as readers see them. A family emoji is
+one character, however many parts it is made of.</td>
+</tr>
+<tr>
+<td><strong>As much of the academic world as possible</strong></td>
+<td>Not only mathematics and physics, but also language, history, music,
+ethics and the crafts.</td>
+</tr>
+<tr>
+<td><strong>Exact</strong></td>
+<td><code>1/10 + 2/10 == 3/10</code>. Rounding happens only where you
+ask for it.</td>
+</tr>
+<tr>
+<td><strong>Nothing goes wrong in silence</strong></td>
+<td>A mistake is found before the run where that is possible. Otherwise
+the result carries what went wrong.</td>
+</tr>
+<tr>
+<td><strong>It takes work off your hands</strong></td>
+<td>It should feel safe to develop with, for people and for AI tools
+alike.</td>
+</tr>
+<tr>
+<td><strong>From a one-line script to a whole system</strong></td>
+<td>Scripts first, then server programs, and one day an operating
+system.</td>
+</tr>
+<tr>
+<td><strong>Auditor-friendly</strong></td>
+<td>An auditor can read the source, run it without changing anything,
+and follow a value from where it came in to where it went out ○.</td>
+</tr>
+<tr>
+<td><strong>Quantum-ready</strong> ○</td>
+<td>Encryption that a quantum computer cannot break, and the mathematics
+to work with one.</td>
+</tr>
+<tr>
+<td><strong>We aim for love</strong></td>
+<td>People should enjoy using it, each in the notation of their own
+field.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="as-little-cultural-bias-as-possible">As little cultural bias as
+possible</h2>
+<div class="tw"><table class="key">
+<colgroup><col style="width:13.6%"><col style="width:30.3%"><col style="width:56.1%"></colgroup>
+
+<thead>
+<tr>
+<th>Subject</th>
+<th>The bias</th>
+<th>What rud1 wants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measures</td>
+<td>one system is "normal"</td>
+<td>all systems together, with exact factors:
+<code>1_{m} + 1_{ft}</code> is <code>1.3048 m</code> ○</td>
+</tr>
+<tr>
+<td>Names of measures</td>
+<td>a gallon is a gallon</td>
+<td>there is more than one gallon, so you say which:
+<code>gal_imp</code> or <code>gal_usc</code> ○</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>a letter is a byte, or A to Z</td>
+<td>every script counts the same way</td>
+</tr>
+<tr>
+<td>Writing direction</td>
+<td>left to right</td>
+<td>both, also mixed within one text ○</td>
+</tr>
+<tr>
+<td>Sorting</td>
+<td>the English order</td>
+<td>the order of the language you name ○</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>one calendar, one first day of the week</td>
+<td>the calendar and the week you name ○</td>
+</tr>
+<tr>
+<td>Numbers</td>
+<td>a point before the decimals</td>
+<td>the notation of the reader, chosen when the number is written out
+○</td>
+</tr>
+</tbody>
+</table></div>
+<p>One bias stays for now: the words of the language itself, and its
+messages, are English.</p>
+<h2 id="as-much-of-the-academic-world-as-possible">As much of the
+academic world as possible</h2>
+<p>The branches as in <a
+href="https://en.wikipedia.org/wiki/Branches_of_science">Branches of
+science</a>, and beyond.</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:21.7%"><col style="width:78.3%"></colgroup>
+
+<thead>
+<tr>
+<th>Field</th>
+<th>What it asks of a language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mathematics, logic</td>
+<td>exact numbers, sets, proofs</td>
+</tr>
+<tr>
+<td>Physics, chemistry</td>
+<td>units, uncertainties (<code>9.81 ± 0.02</code> ○), the constants of
+a named year</td>
+</tr>
+<tr>
+<td>Quantum physics</td>
+<td>products whose order counts, exact √2 and <em>i</em> ○</td>
+</tr>
+<tr>
+<td>Biology, medicine</td>
+<td>long sequences, doses with units that can't be mixed up</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>every script, grammars, the reading and writing of old texts</td>
+</tr>
+<tr>
+<td>History</td>
+<td>other calendars, dates that are only partly known ○</td>
+</tr>
+<tr>
+<td>Social sciences, law</td>
+<td>tables in which "unknown" is something other than zero, and rules
+with the date from which they hold</td>
+</tr>
+<tr>
+<td>Philosophy, ethics</td>
+<td>reasoning step by step, and seeing how a decision came about</td>
+</tr>
+<tr>
+<td>Music</td>
+<td>exact intervals: twelve pure fifths are not seven octaves,
+<code>(3/2)^12 / 2^7</code> is exactly
+<code>1.0136432647705078125</code>, not 1</td>
+</tr>
+<tr>
+<td>Arts, crafts</td>
+<td>colours, proportions, sizes with their tolerance</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="evidence">Evidence</h2>
+<p>How far each goal is shown. <strong>verified</strong>: a check of the
+gate (the full set of checks a change has to pass) or a proof in the
+Lean tree names it; <strong>preliminary</strong>: built in part, or
+built and not yet checked by the gate; <strong>stated goal</strong>:
+written down, not built. The evidence is looked up when this page is
+made, so a renamed check or proof stops the build instead of leaving a
+stale claim here.</p>
+<p>25 goals: 13 verified, 3 preliminary, 9 stated.</p>
+<div class="tw"><table>
+<colgroup><col style="width:53.2%"><col style="width:8.9%"><col style="width:18.5%"><col style="width:19.4%"></colgroup>
 
 <thead>
 <tr>
@@ -347,6 +536,43 @@ static</td>
 <tr>
 <td>For auditors: a value traced through a process and the systems it
 passes</td>
+<td>stated goal</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Two modes: a pure one in which every step is proven, and one that is
+generally faster and says where it is less strict</td>
+<td>stated goal</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>As little cultural bias as possible: systems of units together with
+exact factors, sorting by the language you name, the calendar and the
+week you name</td>
+<td>stated goal</td>
+<td></td>
+<td>that every script counts the same way is verified, above</td>
+</tr>
+<tr>
+<td>The academic fields served, each in its own notation: from
+mathematics and physics to language, history, music, ethics and the
+crafts</td>
+<td>stated goal</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>From a one-line script to server programs, and one day an operating
+system</td>
+<td>stated goal</td>
+<td></td>
+<td>scripts and filters are here today</td>
+</tr>
+<tr>
+<td>Quantum-ready: encryption that a quantum computer cannot break, and
+the mathematics to work with one</td>
 <td>stated goal</td>
 <td></td>
 <td></td>

@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -26,8 +26,8 @@ The script:
  */
 my(o= opt(._sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line <- stdin, for(word <- str.splitw(str.to_lowercase(line)), seen[word]+= 1));
-my(best= sort.by((e) -> [-e.v, e.k]).size(o.n)(seen));
+for(line <- stdin, for(word <- str.splitw(str.[case: lower](line)), seen[word]+= 1));
+my(best= sort.[by: (e) -> [-e.v, e.k], size: o.n](seen));
 for([word, count] <- best, sayf("%3d %s", count, word));
 0;
 ```
@@ -66,9 +66,9 @@ Line by line:
   `-n 5` gives `o.n` the value 5.
 - `seen` is a dictionary from a word to its count; `[:0]` makes it read 0 for a word not seen
   yet, so counting is just `+= 1`.
-- `sort.by(…)` sorts by what the function gives for each entry `e`, its key `e.k` and its
+- `sort.[by: …]` sorts by what the function gives for each entry `e`, its key `e.k` and its
   value `e.v`: first the count, the larger one first (that is the `-`), then the word.
-- `.size(o.n)` says how many are wanted, at most. It is known before the sort starts, so `sort`
+- `size: o.n` says how many are wanted, at most. It is known before the sort starts, so `sort`
   keeps only the best few while it reads, instead of putting all the words of a library in
   order for three of them. Fewer words than that is fine too.
 - `[word, count] <- best` gives the key and the value of each entry a name.
@@ -95,7 +95,7 @@ read function to look up: the cast you already know does it.
 | `my(str name= stdin)` | the same, by the type of the name |
 | `[uint](stdin)` | the numbers on all the lines that are left |
 | `for(line <- stdin, …)` | the lines, one at a time |
-| `str(stdin._sep(null))` | all that is left, as one text |
+| `str(stdin.[sep: null])` | all that is left, as one text |
 
 ```
 $ printf '3\n4\n5\n' | rud1 -e 'sum([uint](stdin))'
@@ -131,8 +131,8 @@ front page has it.
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
-seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
+seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
 [sayf("%2$3d %1$s", @_1) | seen];
 0; \\ exit
 ```
@@ -171,11 +171,11 @@ What changed:
   stay fixed.
 - `[… | stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
   it walks the words of that line, its own `_1`.
-- `_1._to_lowercase.splitw()` reads left to right: the line, in lower case, split into words.
-- `seen._sort.by(…)…;` sorts `seen` itself and keeps in it what is left.
-- `.ties(o.ties, -1)`: "cat" and "log" may come equally often, and then the alphabet alone decides
+- `_1._str.[case: lower].splitw()` reads left to right: the line, in lower case, split into words.
+- `seen._sort.[by: …]();` sorts `seen` itself and keeps in it what is left.
+- `tie: o.ties, tie.column: -1`: "cat" and "log" may come equally often, and then the alphabet alone decides
   which one is shown. With `--ties` nobody is left out: all that equal the last one stay, by
-  everything `.by` gives but the last thing, the word.
+  everything `by:` gives but the last thing, the word.
 - `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`
   the second, `%1$s` the first.
 - `\\ exit` is a comment: the `0;` at the end is still the status.

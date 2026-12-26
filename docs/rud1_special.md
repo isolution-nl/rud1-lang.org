@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -307,7 +307,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     alike". `(?u: %[à] || "x")` reads.
 
 46. **A template is no `str`, and its `str` is not what you typed.** `t{C n} == "C n"`,
-    `t{C n} ~ " v"`, `#t` and `str.to_uppercase(t)` are all an `error`: a `template` is
+    `t{C n} ~ " v"`, `#t` and `str.[case: upper](t)` are all an `error`: a `template` is
     never used as a `str` by itself. Say which is meant: `str(t) == "C n"` or
     `t == template("C  n")`, `str(t) ~ " v"` or `t{[t, template(" v")]}`, `#str(t)`. And `str(t)`
     is the normalized form: `str(t{a[4]})` is `"a4"`, `str(t{C  n})` is `"C n"`, without
@@ -381,7 +381,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
     the `_1` is the failed result itself, not a function, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
-    `?1._state()` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1._text()))` writes
+    `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:]))` writes
     `x [E08a3db]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as

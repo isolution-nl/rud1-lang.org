@@ -129,8 +129,9 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]sayf\f[R], \f[CR]stderr\f[R], \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 \f[CR]str._print\f[R], \f[CR]str._say\f[R], \f[CR]write\f[R]
 .IP \(bu 2
-\f[B]lists\f[R]: \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R],
-\f[CR]col\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
+\f[B]lists\f[R]: \f[CR].[\&...]\f[R], \f[CR].delete\f[R],
+\f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R], \f[CR]col\f[R],
+\f[CR]delete\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
 \f[CR]fold\f[R], \f[CR]int.max\f[R], \f[CR]int.min\f[R],
 \f[CR]int.prod\f[R], \f[CR]int.sort\f[R], \f[CR]int.sum\f[R],
 \f[CR]len\f[R], \f[CR]named\f[R], \f[CR]nat.max\f[R],
@@ -208,20 +209,18 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].yield_every\f[R], \f[CR]pipe\f[R], \f[CR]signal\f[R],
 \f[CR]task\f[R], \f[CR]timer\f[R]
 .IP \(bu 2
-\f[B]text\f[R]: \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R],
-\f[CR]NFKC\f[R], \f[CR]NFKD\f[R], \f[CR]codepoint\f[R],
-\f[CR]grapheme\f[R], \f[CR]match\f[R], \f[CR]matchall\f[R],
-\f[CR]regex\f[R], \f[CR]split\f[R], \f[CR]str.chomp\f[R],
-\f[CR]str.contains\f[R], \f[CR]str.eq_canonical_caseless\f[R],
-\f[CR]str.eq_caseless\f[R], \f[CR]str.fc\f[R], \f[CR]str.index\f[R],
-\f[CR]str.is_cased\f[R], \f[CR]str.is_casefolded\f[R],
-\f[CR]str.is_lowercase\f[R], \f[CR]str.is_titlecase\f[R],
-\f[CR]str.is_uppercase\f[R], \f[CR]str.join\f[R], \f[CR]str.lc\f[R],
-\f[CR]str.lcfirst\f[R], \f[CR]str.split\f[R], \f[CR]str.splitw\f[R],
-\f[CR]str.substr\f[R], \f[CR]str.to_casefold\f[R],
-\f[CR]str.to_lowercase\f[R], \f[CR]str.to_lowercase_first\f[R],
-\f[CR]str.to_titlecase\f[R], \f[CR]str.to_titlecase_first\f[R],
-\f[CR]str.to_uppercase\f[R], \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
+\f[B]text\f[R]: \f[CR].case\f[R], \f[CR].case.first\f[R],
+\f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R], \f[CR]NFKC\f[R],
+\f[CR]NFKD\f[R], \f[CR]codepoint\f[R], \f[CR]grapheme\f[R],
+\f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
+\f[CR]split\f[R], \f[CR]str.chomp\f[R], \f[CR]str.contains\f[R],
+\f[CR]str.eq_canonical_caseless\f[R], \f[CR]str.eq_caseless\f[R],
+\f[CR]str.fc\f[R], \f[CR]str.index\f[R], \f[CR]str.is_cased\f[R],
+\f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
+\f[CR]str.is_titlecase\f[R], \f[CR]str.is_uppercase\f[R],
+\f[CR]str.join\f[R], \f[CR]str.lc\f[R], \f[CR]str.lcfirst\f[R],
+\f[CR]str.split\f[R], \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R],
+\f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
 \f[CR]str.unicode_version\f[R], \f[CR]subst\f[R], \f[CR]unicode\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
@@ -294,6 +293,15 @@ the whole numbers from a to b, as an element of a list or an index only:
 4] is [1,2,3,4]; [a ..
 b; +=s] by steps s, [1 ..
 oo] endless
+.SS \f[CB]x.[name: v, \&...]\f[B] (lists)
+a link of a chain for parts, settings and options: x.[city:] a part,
+x.[name:, city:] the record of those two, x.[(k):] the part whose name
+is in k, x.[2] an element; x.[city: \(dqRome\(dq] a new value with that
+part changed, x itself as it was, x.[city:]= \(dqRome\(dq the name x
+changed; of a handle its settings, stdin.[sep: null]; before the (\&...)
+of a word of the language\(aqs its options, L._sort.[by: \-_1.v, size:
+10](), str.[case: upper](s), open.[mode: append](p); cmd.[mode:
+daemon].run() the terms of a start
 .SS \f[CB]._alarm(s)\f[B] (tasks)
 a SIGTERM to the process itself s seconds on; a later one replaces it
 .SS \f[CB]t._alive()\f[B] (tasks)
@@ -302,31 +310,40 @@ whether the task t still runs
 waits for the task t to end: of a do: task its value, of a
 child\-process its exit value, the error [child.signal] when a signal
 ended it
-.SS \f[CB]h._buffer.bytes()\f[B] (io)
+.SS \f[CB]h.[buffer.bytes:]\f[B] (io)
 the bytes the handle h holds now: read ahead and not yet read (stdin),
 written and not yet written out (stdout, stderr)
-.SS \f[CB]h._buffer.mode(m)\f[B] (io)
-how the handle h holds what is written, by its name or number: none 0
-(at once), line 1 (up to a line end), block 2 (until h._buffer.size()
-bytes), h._buffer.mode(line); the host\(aqs rule by default (a terminal
-by line, a pipe or file by block, stderr none); without an argument
-reads it; with one a new handle on the same stream with it, h unchanged
-(stdout and stderr)
-.SS \f[CB]h._buffer.size(n)\f[B] (io)
+.SS \f[CB]h.[buffer.mode: m]\f[B] (io)
+how the handle h holds what is written, by its name: none (at once),
+line (up to a line end), block (until buffer.size: bytes); the host\(aqs
+rule by default (a terminal by line, a pipe or file by block, stderr
+none); a new handle on the same stream, h unchanged (stdout and stderr):
+stdout.[buffer.mode: line]; h.[buffer.mode:] reads it
+.SS \f[CB]h.[buffer.size: n]\f[B] (io)
 the bytes of a block of the handle h, 8192 for stdout and stderr, the
-read ahead (65536) for stdin; without an argument reads it; with one a
-new handle on the same stream with it, h unchanged (stdout and stderr)
-.SS \f[CB]h._chunks(n)\f[B] (io)
+read ahead (65536) for stdin; a new handle on the same stream, h
+unchanged (stdout and stderr); h.[buffer.size:] reads it
+.SS \f[CB]str.[case: c](x)\f[B] (text)
+the text of x in the case c, by Unicode\(aqs full case mappings: upper
+(\(dq\(ss\(dq gives \(dqSS\(dq), lower, fold (for comparing without
+case: \(dqStra\(sse\(dq gives \(dqstrasse\(dq), title (waits for the
+word boundaries of UAX #29, not built yet); s._str.[case: upper](); of a
+list of texts each one
+.SS \f[CB]str.[case.first: c](x)\f[B] (text)
+the text of x with its first character alone in the case c, title
+(Perl\(aqs ucfirst) or lower (lcfirst), after a case: given beside it:
+str.[case: lower, case.first: title](\(dqOSLO\(dq) is \(dqOslo\(dq
+.SS \f[CB]h.[chunks: n]\f[B] (io)
 the handle h with items of n characters each, the last one shorter, for
-input without lines: for(c <\- h._chunks(65536), \&...); a new handle on
-the same stream, h unchanged; an h._read.bytes.max(m) given bounds what
-the chunks give together
+input without lines: for(c <\- h.[chunks: 65536], \&...); a new handle
+on the same stream, h unchanged; a read.bytes.max: given bounds what the
+chunks give together; h.[chunks:] reads it, null where none is set
 .SS \f[CB]h._close()\f[B] (io)
 closes the handle h; L._close() each handle of the list L; ._close()
 with no handle is refused
 .SS \f[CB]T._count()\f[B] (types)
 the number of values of the type T, as T.count()
-.SS \f[CB]e._data()\f[B] (states)
+.SS \f[CB]e.[data:]\f[B] (states)
 the payload of the state e, the values given with it
 .SS \f[CB]._deadline\f[B] (tasks)
 the time of the nearest deadline, oo with none
@@ -339,10 +356,14 @@ handle before it the record of the defaults of a start, ?._default.task
 the record of the defaults a start takes, ._default.task.timeout and the
 rest; ._default.task.timeout= 5 sets one to the end of the block;
 \&._default the record of the kinds
-.SS \f[CB]h._does_chomp(on)\f[B] (io)
+.SS \f[CB]r.[city:].delete()\f[B] (lists)
+takes the part (or L.[2].delete() the element) out of the my.mut name it
+stands in and gives its value; delete(r.[city:]) the same; of a part
+that is not there the error, the name as it was
+.SS \f[CB]h.[does_chomp: True]\f[B] (io)
 whether the items of the handle h come without their separator, False by
-default; without an argument reads it; with one a new handle on the same
-stream with it, h unchanged
+default; a new handle on the same stream, h unchanged; h.[does_chomp:]
+reads it
 .SS \f[CB]._dup2(h1, h2)\f[B] (io)
 h2 then reads or writes where h1 does (dup2), both flushed first; the
 old target of h2 comes back as a handle, so ._dup2(old, h2) undoes it:
@@ -355,7 +376,7 @@ writes out what the handle h holds back; ._flush() standard output\(aqs
 .SS \f[CB]._heritage\f[B] (tasks)
 the head of the task id a detached child cut off, [] where nothing was
 cut; reading it is an effect
-.SS \f[CB]e._id()\f[B] (states)
+.SS \f[CB]e.[id:]\f[B] (states)
 the message id of the state e, as an error shows it, [E08aec0]
 .SS \f[CB]._id2msg(id)\f[B] (program)
 the text of the message id id
@@ -369,7 +390,7 @@ the heartbeats the child\-process t has missed
 .SS \f[CB]._now\f[B] (tasks)
 a reading of the nearest ticker, which moves it (\-p.ticker=count: the
 same on every machine)
-.SS \f[CB]e._origin()\f[B] (states)
+.SS \f[CB]e.[origin:]\f[B] (states)
 where the state e arose, its place
 .SS \f[CB]._pipe()\f[B] (tasks)
 a new pipe for the ends of child\-processes, as ._pipe.new(); bare,
@@ -378,15 +399,15 @@ pipe(): cmd._run(out: pipe())
 the texts of v to the handle h, no newline; ._print(\&...)
 standard output\(aqs
 .SS \f[CB]h._read(timeout)\f[B] (io)
-the rest of the handle h, read to its end, at most h._read.bytes.max()
+the rest of the handle h, read to its end, at most h.[read.bytes.max:]
 bytes (past it an error, never a cut); ._read() standard input\(aqs;
 undef when nothing came within timeout seconds
-.SS \f[CB]h._read.bytes.max(n)\f[B] (io)
-the most bytes h._read(), [str](h) and str(h._sep(null)) take, 4 MiB
+.SS \f[CB]h.[read.bytes.max: n]\f[B] (io)
+the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
 parts, for(x <\- h, \&...)
-or for(c <\- h._chunks(n), \&...)); without an argument reads it; with
-one a new handle on the same stream with it, h unchanged
+or for(c <\- h.[chunks: n], \&...)); a new handle on the same stream, h
+unchanged; h.[read.bytes.max:] reads it
 .SS \f[CB]._report(v)\f[B] (tasks)
 a report v in the queue of the task\(aqs starter; without v, ._report(),
 whether a report of a task this one started waits; ._report.take() the
@@ -401,14 +422,15 @@ the texts of v and a newline to the handle h; ._say(\&...)
 standard output\(aqs (inside DEBUG the debug handle\(aqs)
 .SS \f[CB]._self\f[B] (control)
 the function (or the lambda) that runs, for a recursion without a name
-.SS \f[CB]h._sep(sep)\f[B] (io)
-the separator of the items of the handle h, \(dq\(rsn\(dq by default:
+.SS \f[CB]h.[sep: p]\f[B] (io)
+the separator p of the items of the handle h, \(dq\(rsn\(dq by default:
 str(h) reads up to and including its next match; a str or a regex (one
 that matches empty too: re\(dq(?m)\(ha\(dq; no item is empty), or null:
-no separator, one item, all the rest, so that str(h._sep(null)) is a
-whole file; without an argument reads it; with one a new handle on the
-same stream with it, h unchanged, also for the same sep:
-stdin._sep(re\(dq(?m)\(ha\(dq)
+no separator, one item, all the rest, so that str(h.[sep: null]) is a
+whole file; a new handle on the same stream, h unchanged: stdin.[sep:
+re\(dq(?m)\(ha\(dq]; h.[sep:] reads it, h.[sep:]= p sets it on the name
+h; several settings at once, h.[sep: \(dq\(rsr\(rsn\(dq, does_chomp:
+True]
 .SS \f[CB]r._shift(n)\f[B] (numbers)
 the next n values of the random stream r, a list, each given once;
 r._shift() the next one (AOE, batch 71): random.stream(seed: 42, range:
@@ -443,9 +465,10 @@ sleeps until the signal n comes, n named where it is written
 task
 .SS \f[CB]x._src()\f[B] (types)
 the text of the expression x as written, known when compiled
-.SS \f[CB]e._state()\f[B] (states)
+.SS \f[CB]e.[state:]\f[B] (states)
 the name of the state e (in a guard\(aqs handler, the state taken):
-\(dqerror\(dq, \(dqundef\(dq, \(dqinf\(dq, \&...
+\(dqerror\(dq, \(dqundef\(dq, \(dqinf\(dq, \&...; several parts at once,
+e.[state:, text:], a record
 .SS \f[CB]._sys\f[B] (program)
 what the system gives, read only: [exit, signal, fd, arg, program];
 \&._sys.arg the program\(aqs arguments; ._sys.fd.max the highest
@@ -454,7 +477,7 @@ one), ._sys.fd.max_hard the hard limit\(aqs (an unlimited one capped by
 the kernel\(aqs most for a process), each read when asked (queue 377)
 .SS \f[CB]._task\f[B] (tasks)
 the record of the task that runs, its job among its parts
-.SS \f[CB]e._text()\f[B] (states)
+.SS \f[CB]e.[text:]\f[B] (states)
 the message of the state e
 .SS \f[CB]._ticker(e)\f[B] (tasks)
 e under a child ticker that starts at its parent\(aqs value;
@@ -464,18 +487,18 @@ the id of the task t, a list of ints; ._tid, the noun, the id of the
 task that runs
 .SS \f[CB]._timeout(s, e)\f[B] (tasks)
 e under a deadline s seconds on, never later than an outer one; past it
-the error [timeout.expired]; oo no deadline of its own; of a handle,
-h._timeout(s), a new handle on the same stream whose reads are undef
-when nothing came within s seconds: str(stdin._timeout(5))
+the error [timeout.expired]; oo no deadline of its own; of a handle the
+setting h.[timeout: s], a new handle on the same stream whose reads are
+undef when nothing came within s seconds: str(stdin.[timeout: 5])
 .SS \f[CB]t._try()\f[B] (tasks)
 the tries of the child\-process t so far, its retries counted
 .SS \f[CB]h._write(x)\f[B] (io)
 the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output\(aqs
-.SS \f[CB]t._yield_every(n)\f[B] (tasks)
-the steps the task t runs between its turns, given before its run (ARU):
-task(f)._yield_every(1)._run() turns at every round; 250 by default,
-\-p.task.yield_every=N; its value t
+.SS \f[CB]t.[yield_every: n]\f[B] (tasks)
+the task t with n steps between its turns, given before its run (ARU):
+task(f).[yield_every: 1].run() turns at every round; 250 by default,
+\-p.task.yield_every=N
 .SS \f[CB]a / b\f[B] (operators)
 the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an error
 .SS \f[CB]a // b\f[B] (operators)
@@ -624,7 +647,7 @@ x= x \(ha e: x a mut name or a place, evaluated once
 .SS \f[CB]_perlish\f[B] (_perlish)
 Perl\(aqs case names as aliases of rud1\(aqs (AHB A, AHE; the author,
 2026\-12\-03: \(dqA, as (almost user\-level) aliases.
-So \f[CR]._to_titlecase_first\f[R] remains the canonical name.
+So \f[CR]._str.[case.first: title]\f[R] remains the canonical name.
 use(\(dqperlish\(dq)\(dq, then \(dqMaybe make it
 \f[CR]use(\(dq_perlish\(dq)\f[R] ?\(dq)
 .PP
@@ -635,16 +658,16 @@ block each alias as a dot\-underscore name, \f[CR]s._ucfirst()\f[R] and
 the normalized form shows them.
 Each takes a str or a list of str, as its canonical name does.
 .IP \(bu 2
-uc \(-> str.to_uppercase
+uc \(-> str.[case: upper]
 .IP \(bu 2
-lc \(-> str.to_lowercase
+lc \(-> str.[case: lower]
 .IP \(bu 2
-ucfirst \(-> str.to_titlecase_first \-\- Perl\(aqs ucfirst maps to
+ucfirst \(-> str.[case.first: title] \-\- Perl\(aqs ucfirst maps to
 titlecase too: \(dq\C'u01C6'emal\(dq gives \(dq\C'u01C5'emal\(dq
 .IP \(bu 2
-lcfirst \(-> str.to_lowercase_first
+lcfirst \(-> str.[case.first: lower]
 .IP \(bu 2
-fc \(-> str.to_casefold
+fc \(-> str.[case: fold]
 .IP
 .EX
 ? use(\(dq_perlish\(dq); [\(dq \(dq._join(\(dqa red fox\(dq._splitw.ucfirst()), str.uc(\(dq\(ss\(dq), \(dqABC\(dq._lcfirst()]
@@ -1553,6 +1576,9 @@ str read; decimal(1/3, 2) is an error (no exact decimal)
 .SS \f[CB]defer(e)\f[B] (control)
 e runs when the block ends, however it ends (an error, a leave, an exit
 too), the last deferred first; its arguments evaluated where it stands
+.SS \f[CB]delete(p)\f[B] (lists)
+takes the part or the element p, r.[city:] or L.[2], out of the my.mut
+name it stands in and gives its value; r.[city:].delete() the same
 .SS \f[CB]dict(m)\f[B] (lists)
 a [:: \&...]
 as a dict, a key with one value each (A95.7)
@@ -1799,10 +1825,9 @@ Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 .SS \f[CB]fs.write(path, b)\f[B] (io)
 writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
-fs.write(path, b)._mode(in_place) writes the file itself, ._mode(append)
-adds to its end; a new file 0660, cut by the umask (ARX), ._mode(n) with
-n the permission bits, \(rso{600}, in place of the old mode too (batch
-107).
+fs.write.[mode: in_place](path, b) writes the file itself, mode: append
+adds to its end; a new file 0660, cut by the umask (ARX), permission: n
+the permission bits, \(rso{600}, in place of the old mode too.
 Replace / in_place: other symlinks see it X / X, other hard links see it
 \- / X (in_place warns, [file.hard_links]), mode kept X / X, owner kept
 \- / X, atomic X / \-
@@ -1858,8 +1883,10 @@ html(x) holds any value x as it is (a str, a number, an html, a url);
 html([a, b]) holds the parts a and b, one after the other.
 Its steps make the markup, no function makes it: h.tag(\(dqb\(dq) puts
 the element b around h, h.tag([\(dqb\(dq, \(dqp\(dq]) b inside and p
-around it; each attribute of the standard is a step, h.href(u),
-h.class(\(dqcast\(dq), h.disabled(); h.attr(\(dqdata\-price\(dq, 12) an
+around it.
+Each attribute of the standard is set by its name, h.[class:
+\(dqcast\(dq, disabled: True], or by a step where the chain goes on,
+h.class(\(dqcast\(dq).tag(\(dqp\(dq); h.attr(\(dqdata\-price\(dq, 12) an
 attribute of your own, its name starting with data\-.
 The places write each value once, when the page is rendered, from the
 inside out: between tags a value\(aqs text with & and < escaped (an html
@@ -1874,8 +1901,8 @@ There is no raw door (AQV): no step takes markup as text, and the tags
 script and style, whose text no place escapes, are none of it.
 ?
 use(\(dqhtml\(dq); my(name= \(dqTom & Jerry\(dq);
-str(html(name).tag([\(dqb\(dq, \(dqp\(dq]).class(\(dqcast\(dq)) > \(dq<p
-class=\(rs\(dqcast\(rs\(dq>\f[CR]b\f[R]Tom & Jerry</b></p>\(dq ?
+str(html(name).tag([\(dqb\(dq, \(dqp\(dq]).[class: \(dqcast\(dq]) >
+\(dq<p class=\(rs\(dqcast\(rs\(dq>\f[CR]b\f[R]Tom & Jerry</b></p>\(dq ?
 use(\(dqhtml\(dq); use(\(dqurl\(dq);
 str(html(\(dqnext\(dq).tag(\(dqa\(dq).href(url(\(dq/\(dq).query(\(dqpage\(dq,
 2).query(\(dqsize\(dq, 10))) > \(dq<a
@@ -2179,15 +2206,15 @@ op on each element of the list a, a prefix op (\-<< [1,2] is [\-1,\-2]);
 s op<< a, op of s and each element: 2 *<< [1,2] is [2,4]; recursive on
 nested lists
 .SS \f[CB]open(path)\f[B] (io)
-a handle on the file at path, for reading; open(path)._mode(k) another
-kind, a file_mode by its name: write, append, read_write or new (batch
-107), ._mode(k, n) with n the permission bits of a file it makes,
-\(rso{600}, cut by the umask (0660 by default); h._close() closes it;
-open(fd: n) a handle on the descriptor n the program was started with (3
-and up), its mode the descriptor\(aqs (AOD addition 6); open(tcp: [host:
-h, port: n]) a connection, open(listen: [port: n]) a listening socket on
-127.0.0.1 (host: for another address) whose reads are connections, each
-a handle (AOH)
+a handle on the file at path, for reading; open.[mode: k](path) another
+kind, a file_mode by its name: write, append, read_write or new,
+open.[mode: k, permission: n](path) with n the permission bits of a file
+it makes, \(rso{600}, cut by the umask (0660 by default); h._close()
+closes it; open(fd: n) a handle on the descriptor n the program was
+started with (3 and up), its mode the descriptor\(aqs (AOD addition 6);
+open(tcp: [host: h, port: n]) a connection, open(listen: [port: n]) a
+listening socket on 127.0.0.1 (host: for another address) whose reads
+are connections, each a handle (AOH)
 .SS \f[CB]opt(args, spec, \(atoperands[...1])\f[B] (program)
 the options in args by spec, a record of options by their long names,
 each [short: \(dqn\(dq, type: uint(), default: 10], or its default
@@ -2525,13 +2552,13 @@ equal elements (1 and 1.0) keep their order; a dictionary by key, then
 value, the keys kept; f gets its elements, .k and .v; L._sort() on a
 my.mut name sorts L itself and gives it, a copy taken before keeps its
 order.
-Options stand before the list (ATG, batch 125): sort.by(\-_1.v)(L) by
-what each element gives, computed once, sort.size(n)(L) the first n at
+Options stand before the list (ATG, batch 125): sort.[by: \-_1.v](L) by
+what each element gives, computed once, sort.[size: n](L) the first n at
 most, which costs less than sorting all and of a stream keeps only those
-in memory, sort.size(n).ties(True)(L) also those equal to the last one,
-so that nothing is left out by chance (.ties(True, k): equal in the
-first k things of .by, \-k: in all but the last k); also
-L._sort.by(\&...)
+in memory, sort.[size: n, tie: True](L) also those equal to the last
+one, so that nothing is left out by chance (tie.column: k, equal in the
+first k things of by:, \-k: in all but the last k); also L._sort.[by:
+\&...]()
 .IP
 .EX
 ? sort([3, 1, 2])
@@ -2544,7 +2571,7 @@ L._sort.by(\&...)
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); L._sort(); L
 > [1,2,3]
-? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.by(\-_1.v).size(1)(d), sort.by(\-_1.v).size(1).ties(True)(d)]
+? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: \-_1.v, size: 1](d), sort.[by: \-_1.v, size: 1, tie: True](d)]
 > [[b:3], [b:3,c:3]]
 .EE
 .PP
@@ -2718,7 +2745,7 @@ whether a and b are the same but for case and canonical equivalence
 .SS \f[CB]str.eq_caseless(a, b)\f[B] (text)
 a and b the same but for case
 .SS \f[CB]str.fc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.to_casefold (spec \(sc7a)
+after use(\(dq_perlish\(dq): an alias of str.[case: fold] (spec \(sc7a)
 .SS \f[CB]str.index(s, t)\f[B] (text)
 the position of the first t in s, counted in characters as str.substr
 counts them, a match being whole characters each == its own (canonically
@@ -2735,19 +2762,19 @@ upper case
 .SS \f[CB]str.is_casefolded(s)\f[B] (text)
 whether s is its own case fold
 .SS \f[CB]str.is_lowercase(s)\f[B] (text)
-whether s is its own lower case, str.to_lowercase(s)
+whether s is its own lower case, str.[case: lower](s)
 .SS \f[CB]str.is_titlecase(s)\f[B] (text)
 whether s is its own title case
 .SS \f[CB]str.is_uppercase(s)\f[B] (text)
-whether s is its own upper case, str.to_uppercase(s)
+whether s is its own upper case, str.[case: upper](s)
 .SS \f[CB]str.join(sep, L)\f[B] (text)
 the str of the list L, each element through str(x), sep between each
 two: str.join(\(dq\-\(dq, [\(dqa\(dq, 1]) is \(dqa\-1\(dq;
 \(dq\-\(dq._join(L) and L._join(\(dq\-\(dq) the same, L._join() L itself
 .SS \f[CB]str.lc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.to_lowercase (spec \(sc7a)
+after use(\(dq_perlish\(dq): an alias of str.[case: lower] (spec \(sc7a)
 .SS \f[CB]str.lcfirst\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.to_lowercase_first (spec
+after use(\(dq_perlish\(dq): an alias of str.[case.first: lower] (spec
 \(sc7a)
 .SS \f[CB]str.split(s, x)\f[B] (text)
 the pieces of the str s as a list, bare split(s, x), s._split(x): x a
@@ -2769,25 +2796,10 @@ common helper.\(dq)
 .EE
 .SS \f[CB]str.substr(s, i, \(atn[...1])\f[B] (text)
 Perl\(aqs rules: i < 0 from the end; n clamped
-.SS \f[CB]str.to_casefold(s)\f[B] (text)
-s case\-folded, for comparing without case: \(dqStra\(sse\(dq gives
-\(dqstrasse\(dq
-.SS \f[CB]str.to_lowercase(s)\f[B] (text)
-s in lower case, by Unicode\(aqs full case mapping
-.SS \f[CB]str.to_lowercase_first(s)\f[B] (text)
-s with its first character in lower case, Perl\(aqs lcfirst
-.SS \f[CB]str.to_titlecase(s)\f[B] (text)
-s with each word in title case; waits for the word boundaries of UAX
-#29, not built yet
-.SS \f[CB]str.to_titlecase_first(s)\f[B] (text)
-s with its first character in title case, Perl\(aqs ucfirst
-.SS \f[CB]str.to_uppercase(s)\f[B] (text)
-s in upper case, by Unicode\(aqs full case mapping: \(dq\(ss\(dq gives
-\(dqSS\(dq
 .SS \f[CB]str.uc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.to_uppercase (spec \(sc7a)
+after use(\(dq_perlish\(dq): an alias of str.[case: upper] (spec \(sc7a)
 .SS \f[CB]str.ucfirst\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.to_titlecase_first (spec
+after use(\(dq_perlish\(dq): an alias of str.[case.first: title] (spec
 \(sc7a)
 .SS \f[CB]str.unicode_version()\f[B] (text)
 the version of Unicode the text functions follow, [major, minor, update]
@@ -3021,9 +3033,9 @@ t{%[0\-9]+ \(dq.\(dq %[0\-9]+}), unpack(t{at:&ip}, \(dq10.2\(dq) is [at:
 \(dq10.2\(dq], a pattern of texts gives the text it read; a repeat that
 took too much gives back by itself, and of the ways that fit the first
 comes out, more rounds before fewer: unpack(t{%[a\-z]* \(dqa\(dq x*},
-\(dqbanal\(dq) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq];
-unpack.stats(True)(t, b) is the list of that value and what each item
-did (its tries, misses, bytes read, characters given back)
+\(dqbanal\(dq) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq]; unpack.[stats:
+True](t, b) is the list of that value and what each item did (its tries,
+misses, bytes read, characters given back)
 .SS \f[CB]unset()\f[B] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CB]urat(x)\f[B] (types)
@@ -3204,6 +3216,9 @@ sign (Audit 05 M.15, batch 76), [x < 0], that bit (two\(aqs complement:
 2\(ha64 has its answer
 .PP
 Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.buffer_modes()\f[B] (\f[B]CORE\f[B])
+how what is written is held, by the host\(aqs number of it: none, line
+up to a line end, block until buffer.size bytes (A75.38)
 .SS \f[CB]__CORE__.call(name, L)\f[B] (\f[B]CORE\f[B])
 a call as a message shows it: str.substr(\(dqabc\(dq, 5, 1)
 .SS \f[CB]__CORE__.child_after(h, id, k, o)\f[B] (\f[B]CORE\f[B])
@@ -3396,7 +3411,7 @@ Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_all(h, chomped= False, f= False)\f[B] (\f[B]CORE\f[B])
 the items of the handle h to its end as a list, [str](h) and [x | x <\-
 h] (ASH 19, 87; batch 113, where h._lines() went): the rest read as
-h._read() gives it (at most h._read.bytes.max() bytes), then cut into
+h._read() gives it (at most h.[read.bytes.max:] bytes), then cut into
 its items by its separator, each as str(h) gives it; [,] at the end of
 input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
@@ -3406,32 +3421,14 @@ Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.lines_handle\f[R],
 \f[CR]__CORE__.str_chomp\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R],
 \f[CR]str\f[R]
-.SS \f[CB]__CORE__.h_chomping(id, k, name, t, on)\f[B] (\f[B]CORE\f[B])
-h._does_chomp(on) (ANS addition 4, batch 65; AOB, batch 66): a new
-handle on the stream id with the settings of the key k, its items
-without their separator when on is True, k as it was; h._does_chomp()
-reads it
-.PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
-\f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_chunk(id, k, name, t, c)\f[B] (\f[B]CORE\f[B])
 the next chunk of a handle whose read maximum was given,
-h._read.bytes.max(m)._chunks(n) (T10, batch 127), c [n, m]: the chunks
+h.[read.bytes.max: m, chunks: n] (T10, batch 127), c [n, m]: the chunks
 together give at most m bytes, past that an error, as a read to the end
 gives it
 .PP
 Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.h_chunks(id, k, name, t, n)\f[B] (\f[B]CORE\f[B])
-h._chunks(n) (T10, batch 127): a new handle on the stream id whose items
-are n characters each, the last what is left, for a file too large to
-hold: for(c <\- h._chunks(65536), \&...); a read maximum given to h
-limits what the chunks give in all (its default, 4 MiB, holds for a read
-of all the rest at once)
-.PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
-\f[CR]__CORE__.kind\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]uint\f[R]
 .SS \f[CB]__CORE__.h_connection(id, name, timeout)\f[B] (\f[B]CORE\f[B])
 the next connection of the listening socket id, waited for at most
 timeout seconds (AOH, queue 369, batch 73)
@@ -3465,24 +3462,42 @@ position counted from the start
 Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]__CORE__.h_split\f[R],
 \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
+.SS \f[CB]__CORE__.h_has(h, x)\f[B] (\f[B]CORE\f[B])
+h.[x:], the setting x of the handle h read (AUA, batch 128), as
+__CORE__.h_with sets it; chunks: null where its items are not cut by a
+number of characters, sep: null where they are not cut by a separator;
+buffer.bytes: the bytes held now: read ahead and not yet read, or
+written and not yet written out (AOB)
+.PP
+Calls: \f[CR]__CORE__.buffer_modes\f[R],
+\f[CR]__CORE__.h_no_setting\f[R], \f[CR]__CORE__.h_number_of\f[R],
+\f[CR]__CORE__.has_name\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.h_item(id, k, name, t)\f[B] (\f[B]CORE\f[B])
 the next item of the handle id, what str(h) gives (AJD, 2026\-12\-06;
 ASH 97, batch 127): up to and including the next match of its separator
 (the one of the key k); without it when the does_chomp of k is set (ANS
 addition 4, batch 65); waited for at most t seconds (oo: for ever),
 undefined when nothing came in time; one read of the system asks for at
-most the _buffer.size() of k (356, batch 68)
+most the buffer.size of k (356, batch 68)
 .PP
-Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.h_chunk\f[R],
-\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.has_name\f[R],
-\f[CR]__CORE__.read_on\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.h_read_on\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_no_setting(h, x)\f[B] (\f[B]CORE\f[B])
+the message of a setting asked of what has none
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_number(h)\f[B] (\f[B]CORE\f[B])
 the text of the next item of the handle h for a number, uint(h) (queue
 352, batch 66): without its line end, which is no part of a number
 .PP
 Calls: \f[CR]__CORE__.h_text\f[R], \f[CR]__CORE__.str_chomp\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.h_number_of(x)\f[B] (\f[B]CORE\f[B])
+the host\(aqs number of the setting x of a handle\(aqs key: buffer.size
+3, read.bytes.max 4 (AOB, batch 66); buffer.mode is 2
+.PP
+Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_output(id, v, end, k= id)\f[B] (\f[B]CORE\f[B])
 a handle\(aqs say and print: one write; value: the last of v, or what
 failed; a list with an element in a bad state (R3 [U], the author:
@@ -3500,9 +3515,9 @@ came in time, else the text of its error]
 Calls: \f[CR]__CORE__.h_ended\f[R], \f[CR]__CORE__.h_fill\f[R],
 \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_parts(id, k, name, t, p)\f[B] (\f[B]CORE\f[B])
-the parts of the item of a handle without a separator,
-h._sep(null).str.split(p) (ASL 2, batch 127), a part a round, as a
-handle of them: only what the parts asked for need is read.
+the parts of the item of a handle without a separator, h.[sep:
+null].str.split(p) (ASL 2, batch 127), a part a round, as a handle of
+them: only what the parts asked for need is read.
 p: a str, False where splitw cuts, True for the characters.
 The item is all the rest and counts as taken from here on (ASL 2 f.);
 one that is not there gives its state
@@ -3520,7 +3535,7 @@ Calls: \f[CR]__CORE__.write_on\f[R], \f[CR]if\f[R],
 .SS \f[CB]__CORE__.h_read_all(id, k, name, what, timeout, raw)\f[B] (\f[B]CORE\f[B])
 h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of
 [str](h), ASH 87): the rest of the handle id to its end; past the most
-bytes of the key k (h._read.bytes.max()) an error, never a cut, checked
+bytes of the key k (h.[read.bytes.max:]) an error, never a cut, checked
 by the read as it goes: what it read stays for a later read; a source
 that knows its size (a file) tells it before reading (the host gives the
 size, a nat), another (a pipe, a terminal) is read to one byte past the
@@ -3529,25 +3544,16 @@ maximum at most (the host gives \-1)
 Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]__CORE__.wait_time\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
 \f[CR]or\f[R]
-.SS \f[CB]__CORE__.h_sep(id, k, name, t, sep)\f[B] (\f[B]CORE\f[B])
-h._sep(sep) (AJD, 2026\-12\-06; AOB, batch 66): a new handle on the
-stream id with the settings of the key k and the separator sep, k as it
-was, also for the same sep; null, no separator, one item that is all the
-rest (AUH b., batch 127); h._sep() reads it, of h._chunks(n) the n
+.SS \f[CB]__CORE__.h_read_on(id, k, name, t, r)\f[B] (\f[B]CORE\f[B])
+the item of __CORE__.h_item where its first read r of the host is no
+text and no state yet (batch 128: apart, so that str(stdin) asks the
+host straight)
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
-\f[CR]__CORE__.sep_checked\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.h_setting(id, k, name, t, n, x)\f[B] (\f[B]CORE\f[B])
-a setting of the handle key k (AOB, batch 66): n 2 its buffer mode (none
-0, line 1, block 2), 3 its buffer size in bytes (a block written, or the
-most bytes one read of the system asks for: 356, batch 68), 4 the most
-bytes a read to the end takes (ANS addition 6, 4 MiB by default); x oo
-reads it, else a new handle on the stream id with it, k as it was; the
-buffer mode is set on stdout and stderr only, the size on any handle
-(input has a buffer too)
-.PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.handle\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.h_chunk\f[R],
+\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.has_name\f[R],
+\f[CR]__CORE__.read_on\f[R], \f[CR]field\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.h_said(h, x, v)\f[B] (\f[B]CORE\f[B])
+a setting of a handle as a message shows it: stdout.[buffer.mode: 9]
 .SS \f[CB]__CORE__.h_split(h, p)\f[B] (\f[B]CORE\f[B])
 h.str.split(p) where a loop walks it or a part of it is taken (ASL 2,
 batch 127), p False for splitw, True for the characters: of a handle
@@ -3564,13 +3570,35 @@ the caster of a handle into a str, str(h), a str slot, h._str in a chain
 items are bytes, their text
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]str\f[R]
-.SS \f[CB]__CORE__.h_timeout(id, k, name, t, s)\f[B] (\f[B]CORE\f[B])
-h._timeout(s) (ARD, batch 127): a new handle on the stream id whose
-reads wait at most s seconds, undefined when nothing came in time, oo
-for ever; h._timeout() reads it
+.SS \f[CB]__CORE__.h_view_with(h, x, v)\f[B] (\f[B]CORE\f[B])
+a new key of the settings of the handle h, with x given as v
+(__CORE__.h_with)
 .PP
-Calls: \f[CR]__CORE__.handle\f[R], \f[CR]__CORE__.wait_time\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.buffer_modes\f[R],
+\f[CR]__CORE__.h_number_of\f[R], \f[CR]__CORE__.h_said\f[R],
+\f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.sep_checked\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
+\f[CR]or\f[R], \f[CR]uint\f[R]
+.SS \f[CB]__CORE__.h_with(h, x, v)\f[B] (\f[B]CORE\f[B])
+h.[x: v] (AUA, batch 128; AOB, batch 66): a new handle on the stream of
+h, on its buffer and its position, with the setting x given as v, h as
+it was, also for the same v.
+sep: the separator of its items, a str or a regex, null for none, one
+item that is all the rest (AUH b.); does_chomp: whether an item comes
+without it; timeout: the most seconds a read waits, undefined when
+nothing came in time, oo for ever (ARD); chunks: items of so many
+characters each, the last what is left, a read maximum given to h the
+limit of them all (T10); read.bytes.max: the most bytes a read to the
+end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is
+written is held, none, line (up to a line end), block (until buffer.size
+bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block
+written, or the most bytes one read of the system asks for, 64 KiB by
+default (356)
+.PP
+Calls: \f[CR]__CORE__.h_no_setting\f[R], \f[CR]__CORE__.h_said\f[R],
+\f[CR]__CORE__.h_view_with\f[R], \f[CR]__CORE__.handle\f[R],
+\f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.wait_time\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.handle(id, name= \(dq\(dq, k= id, t= oo)\f[B] (\f[B]CORE\f[B])
 a handle (A59.4): a record of functions over the host\(aqs number id: 0
 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as,
@@ -3580,11 +3608,9 @@ itself, or one __CORE__.h_view gave for a handle made from another on
 the same stream (ANV.5): one fd, one buffer, one position for all of
 them; a setting given gives a new handle (AOB, batch 66)
 .PP
-Calls: \f[CR]__CORE__.h_chomping\f[R], \f[CR]__CORE__.h_chunks\f[R],
-\f[CR]__CORE__.h_item\f[R], \f[CR]__CORE__.h_output\f[R],
+Calls: \f[CR]__CORE__.h_item\f[R], \f[CR]__CORE__.h_output\f[R],
 \f[CR]__CORE__.h_parts\f[R], \f[CR]__CORE__.h_put\f[R],
-\f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.h_sep\f[R],
-\f[CR]__CORE__.h_setting\f[R], \f[CR]__CORE__.h_timeout\f[R]
+\f[CR]__CORE__.h_read_all\f[R]
 .SS \f[CB]__CORE__.has_at(L, i)\f[B] (\f[B]CORE\f[B])
 whether L has the position i, an endless or lazy list walked no further
 than there (ATE, batch 125)
@@ -3669,6 +3695,10 @@ int.sum: the sum of the list L cast to int, sum(sint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .PP
 Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
+.SS \f[CB]__CORE__.key_of(k)\f[B] (\f[B]CORE\f[B])
+k as the key of r.[(k):] (ATM, batch 128): a str, never a position
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.kind(x)\f[B] (\f[B]CORE\f[B])
 the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
 \(dqa list\(dq, \(dqa [byte]\(dq, \(dqa number\(dq (oo and \-oo too,
@@ -3700,6 +3730,11 @@ s) at most s seconds, undefined when none came (batch 127); in a dry run
 none comes
 .PP
 Calls: \f[CR]__CORE__.h_connection\f[R], \f[CR]error\f[R]
+.SS \f[CB]__CORE__.lists(x)\f[B] (\f[B]CORE\f[B])
+whether str.[case: c](x) goes over the elements of x, a list of str
+(AUF, batch 128)
+.PP
+Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]not\f[R]
 .SS \f[CB]__CORE__.main(r)\f[B] (\f[B]CORE\f[B])
 __MAIN__, the program\(aqs process (A75.38): the descriptors of 0, 1, 2
 found closed at start ([] as a rule; each got /dev/null), its standard
@@ -4054,6 +4089,12 @@ Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 the elements of a str or a [byte] as a list (spec \(sc7a.1, VQ), else x
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+.SS \f[CB]__CORE__.settable(x)\f[B] (\f[B]CORE\f[B])
+x of x.[name: v] where its kind is known at run time only: a record or a
+list; any other value has no part to set
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.kind\f[R],
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.sha256(x)\f[B] (\f[B]CORE\f[B])
 hash.sha256: the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes)
 or of the bytes x, its 32 bytes, the runtime\(aqs own (the module hash,
@@ -4119,19 +4160,19 @@ the call as a message shows it
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.not_number\f[R],
 \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.sort_size(uint n)\f[B] (\f[B]CORE\f[B])
-the n of sort.size(n), at most how many
+.SS \f[CB]__CORE__.sort_size(uint size)\f[B] (\f[B]CORE\f[B])
+the n of sort.[size: n], at most how many
 .PP
 Calls: \f[CR]error\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.sort_ties(bool yes, int k= 0)\f[B] (\f[B]CORE\f[B])
-what sort.ties(yes, k) says: whether those that equal the last one stay
-too, and in which columns of .by: 0 all, k the first k, \-k all but the
-last k
+.SS \f[CB]__CORE__.sort_ties(bool tie, int column= 0)\f[B] (\f[B]CORE\f[B])
+what sort.[tie: yes, tie.column: k] says: whether those that equal the
+last one stay too, and in which columns of by: 0 all, k the first k, \-k
+all but the last k
 .SS \f[CB]__CORE__.sort_with(L, n, t, \(atf[...1])\f[B] (\f[B]CORE\f[B])
-sort with options (ATG, batch 125), sort.by(f).size(n).ties(yes, k)(L):
-L by f[0] of each element, computed once, by the element where none is
-given; n the most it keeps (False: all), t [yes, k]; L a handle: its
-items, only those kept in memory
+sort with options (ATG, batch 125), sort.[by: f, size: n, tie: yes,
+tie.column: k](L): L by f[0] of each element, computed once, by the
+element where none is given; n the most it keeps (False: all), t [yes,
+k]; L a handle: its items, only those kept in memory
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.next_items\f[R],
@@ -4192,7 +4233,7 @@ Calls: \f[CR]srat\f[R], \f[CR]sum\f[R]
 .SS \f[CB]__CORE__.std_handle(id, r)\f[B] (\f[B]CORE\f[B])
 a standard handle (A59.4, A75.38): __CORE__.handle(id) with what the
 host told at start (r: __CORE__.std_info\(aqs [missing, tty,
-buffering]); the host\(aqs buffering is its ._buffer.mode() (AOB, batch
+buffering]); the host\(aqs buffering is its .[buffer.mode:] (AOB, batch
 66)
 .PP
 Calls: \f[CR]__CORE__.handle\f[R]
@@ -4225,6 +4266,16 @@ error spread as it is
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.str_case(t, c)\f[B] (\f[B]CORE\f[B])
+str.[case: c](t) where the case c is known at run time only (AUF, batch
+128)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.str_case_first(t, c)\f[B] (\f[B]CORE\f[B])
+str.[case.first: c](t) where c is known at run time only (AUF, batch
+128)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.str_chomp(s)\f[B] (\f[B]CORE\f[B])
 str.chomp: s without the line end it ends in, if any: an LF, or a CR LF,
 which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in
@@ -4269,9 +4320,9 @@ lower and its own upper case
 .PP
 Calls: \f[CR]and\f[R]
 .SS \f[CB]__CORE__.str_is_lowercase(s)\f[B] (\f[B]CORE\f[B])
-str.is_lowercase: whether s is its own lower case, str.to_lowercase(s)
+str.is_lowercase: whether s is its own lower case, str.[case: lower](s)
 .SS \f[CB]__CORE__.str_is_uppercase(s)\f[B] (\f[B]CORE\f[B])
-str.is_uppercase: whether s is its own upper case, str.to_uppercase(s)
+str.is_uppercase: whether s is its own upper case, str.[case: upper](s)
 .SS \f[CB]__CORE__.str_splitw(s)\f[B] (\f[B]CORE\f[B])
 str.splitw: the parts of s between White_Space characters (a line end
 one of them), none empty; a common helper beside str.split(s), the
@@ -4487,6 +4538,11 @@ walks no lazy list
 .PP
 Calls: \f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.without(L, k)\f[B] (\f[B]CORE\f[B])
+L without its part k, a position or a key, where one of its values is
+null, which stays (batch 128; the rest as the core has it)
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.write_on(id, w)\f[B] (\f[B]CORE\f[B])
 what a write to the stream id gave, w (516, batch 91): where it stopped
 for children past their timeout, [children:, written:, left:], their

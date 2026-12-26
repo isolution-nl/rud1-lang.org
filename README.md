@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -44,8 +44,8 @@ A small Unix filter, `topn.rud`: the words that come most often.
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
 
-[[seen[_1]+= 1 | _1._to_lowercase.splitw()] | stdin]; \\ lines, split in words
-seen._sort.by([-_1.v, _1.k]).size(o.n).ties(o.ties, -1);
+[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
+seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
 [sayf("%2$3d %1$s", @_1) | seen];
 0; \\ exit
 ```
@@ -169,7 +169,7 @@ another type, and case mapping is the Standard's full one.
 
 ```
 [rud1] #"he\u{301}llo"  \\ 5
-[rud1] str.to_uppercase("straße")  \\ "STRASSE"
+[rud1] str.[case: upper]("straße")  \\ "STRASSE"
 ```
 
 **Terse where it counts.** Comprehensions, ranges that hold both ends, placeholders, `defer`,

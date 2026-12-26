@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -797,7 +797,7 @@ written so; a template is not.</li>
 and stops at a set that holds code points above 0x7F, so <code>(?u: %[à] | "x")</code> is "still
 alike". <code>(?u: %[à] || "x")</code> reads.</li>
 <li><strong>A template is no <code>str</code>, and its <code>str</code> is not what you typed.</strong> <code>t{C n} == "C n"</code>,
-<code>t{C n} ~ " v"</code>, <code>#t</code> and <code>str.to_uppercase(t)</code> are all an <code>error</code>: a <code>template</code> is
+<code>t{C n} ~ " v"</code>, <code>#t</code> and <code>str.[case: upper](t)</code> are all an <code>error</code>: a <code>template</code> is
 never used as a <code>str</code> by itself. Say which is meant: <code>str(t) == "C n"</code> or
 <code>t == template("C  n")</code>, <code>str(t) ~ " v"</code> or <code>t{[t, template(" v")]}</code>, <code>#str(t)</code>. And <code>str(t)</code>
 is the normalized form: <code>str(t{a[4]})</code> is <code>"a4"</code>, <code>str(t{C  n})</code> is <code>"C n"</code>, without
@@ -865,7 +865,7 @@ function nothing tells the two apart: <code>my(h(f)= f(1)); h(_1) + 1</code> is 
 warning. The handler of <code>guard</code> is the exception: in <code class="long">guard(error("x"), say(_1.message));</code>
 the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
 the state: the compiler refuses it and names the language's call on the state's container,
-<code>?1._state()</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1._text()))</code> writes
+<code>?1.[state:]</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1.[text:]))</code> writes
 <code>x [E08a3db]</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
 <code>4/2</code> is a <code>t_INT</code>: <code>4/2 === 2</code> is <code>True</code>, and <code>[10, 20, 30][4/2]</code> is 30, as

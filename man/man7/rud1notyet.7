@@ -497,13 +497,13 @@ Meanwhile
 T}
 _
 T{
-\f[CR]str.to_titlecase(\(dqo\(aqneil\(dq)\f[R]
+\f[CR]str.[case: title](\(dqo\(aqneil\(dq)\f[R]
 T}@T{
 decided
 T}@T{
-\f[CR]we exited <error(\(dqstr.to_titlecase(\(rs\(dqo\(aqneil\(rs\(dq): not built yet (it waits for the word boundaries of UAX #29)\(dq)> at 1:1\f[R]
+\f[CR]1:12 error \(aqstr.[case: title]\(aq is not built yet (it waits for the word boundaries of UAX #29); case.first: title is, the first character alone\f[R]
 T}@T{
-\f[CR]str.to_titlecase_first(\(dqo\(aqneil\(dq) \(rs\(rs \(dqO\(aqneil\(dq\f[R]
+\f[CR]str.[case.first: title](\(dqo\(aqneil\(dq) \(rs\(rs \(dqO\(aqneil\(dq\f[R]
 T}
 T{
 \f[CR]str.is_titlecase(\(dqA\(dq)\f[R]
@@ -521,7 +521,7 @@ decided
 T}@T{
 \f[CR]True\f[R] (built in generation 67, YN: D142, on the NFD form)
 T}@T{
-\f[CR]\(dqa\(dq == str.to_casefold(\(dqa\(dq) \(rs\(rs True\f[R]
+\f[CR]\(dqa\(dq == str.[case: fold](\(dqa\(dq) \(rs\(rs True\f[R]
 (without normalization)
 T}
 T{
@@ -600,7 +600,7 @@ T}@T{
 \f[CR]1:1 error no function \(aqstr.uc\(aq\f[R] (short names: a module,
 which needs \f[CR]use\f[R])
 T}@T{
-\f[CR]my(.alias uc= to_uppercase); str.uc(\(dqa\(dq) \(rs\(rs \(dqA\(dq\f[R]
+\f[CR]my(.alias uc= str.[case: upper]); str.uc(\(dqa\(dq) \(rs\(rs \(dqA\(dq\f[R]
 T}
 T{
 \f[CR]match(re\(dqa+\(dq, \(dqcaab\(dq)\f[R]
@@ -691,12 +691,12 @@ T}@T{
 \f[CR]rud1 file.rud < data.txt > out.txt\f[R], and (a) below
 T}
 T{
-\f[CR]str(stdin._sep(\(dq\(rsn\(dq, 1))\f[R]
+\f[CR]str(stdin.[sep: \(dq;\(dq, timeout: 1])\f[R]
 T}@T{
 open
 T}@T{
-\f[CR]1:5 error call of \(aqstdin._sep\(aq: too many arguments\f[R]
-(\f[CR]str(h._sep(p).timeout(s))\f[R] reads by a separator and with a
+\f[CR]\(dqa;\(dq\f[R], of the input \f[CR]a;b\f[R]
+(\f[CR]str(h.[sep: p, timeout: s])\f[R] reads by a separator and with a
 time limit; the other ways to read and the layers: their names are open)
 T}@T{
 \(em
@@ -713,8 +713,8 @@ is made for \f[CR].str\f[R] followed by \f[CR].split(p)\f[R] with a
 loop or taken by \f[CR][k]\f[R], \f[CR][<n]\f[R], \f[CR][a .. b]\f[R];
 elsewhere the whole \f[CR]T\f[R] is made)
 T}@T{
-\f[CR]for(c <\- h._chunks(65536), \&...)\f[R] for a file larger than the
-read maximum
+\f[CR]for(c <\- h.[chunks: 65536], \&...)\f[R] for a file larger than
+the read maximum
 T}
 T{
 \f[CR]now()\f[R], \f[CR]today()\f[R], \f[CR]time()\f[R],

@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -334,7 +334,7 @@ from a <code>str</code>, and its caster to <code>str</code> its own view.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type yn= new bool;
 .str. { yn= &quot;NY&quot;[u1(_1)] };
-my(yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]);
+my(yn(str s)= [N: False, Y: True][str.[case: upper](s[0])]);
 my(L= [yn(&quot;n&quot;), yn(&quot;Y&quot;), yn(True)]);
 say(L);
 my(a= yn(&quot;no&quot;));
@@ -492,18 +492,18 @@ two code points. A function of the family is also called on the value, with <cod
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;], [&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= grapheme(&quot;hello&quot;)); c[#c - 1 .. 0; -=1]._join(&quot;&quot;)</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join(&quot; &quot;, [str.to_titlecase_first(w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([_1._to_titlecase_first() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([._to_titlecase_first() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join(&quot;a red fox&quot;._splitw.to_titlecase_first())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join(&quot; &quot;, [str.[case.first: title](w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([_1._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join(&quot;a red fox&quot;._splitw.str.[case.first: title]())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;_perlish&quot;);
 \\ ...
 &quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 </table></div>
 <p><strong>Case mapping.</strong> Unicode's full mappings, untailored.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ΟΔΟΣ&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;οδος&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.to_titlecase_first(&quot;ijs&quot;), str.to_casefold(&quot;ß&quot;)]</code></td><td class="r"><code>[&quot;Ijs&quot;,&quot;ss&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case: upper](&quot;straße&quot;), str.[case: lower](&quot;ΟΔΟΣ&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;οδος&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case.first: title](&quot;ijs&quot;), str.[case: fold](&quot;ß&quot;)]</code></td><td class="r"><code>[&quot;Ijs&quot;,&quot;ss&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.eq_caseless(&quot;Straße&quot;, &quot;STRASSE&quot;), &quot;Straße&quot; == &quot;STRASSE&quot;]</code></td><td class="r"><code>[True,False]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.is_lowercase(&quot;abc&quot;), str.is_uppercase(&quot;abc&quot;), str.unicode_version()]</code></td><td class="r"><code>[True,False, [18,0,0]]</code></td></tr>
 </table></div>
@@ -1196,7 +1196,7 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n &lt;= N */
-    [[x.n, x.size] | x &lt;- sort.by(-_1.size).size(1)([[n: n, size: #hailstone(n)] | n &lt;- [1 .. N]])][0]
+    [[x.n, x.size] | x &lt;- sort.[by: -_1.size, size: 1]([[n: n, size: #hailstone(n)] | n &lt;- [1 .. N]])][0]
 , h= hailstone(27)
 );
 say(#h, &quot; elements: &quot;, h[&lt;4], &quot; ... &quot;, h[-4 .. -1]);

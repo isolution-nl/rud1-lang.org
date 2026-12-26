@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80z; released: 0.4.0)</small>
+<small>(v0.5.80aa; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -194,7 +194,7 @@ from a `str`, and its caster to `str` its own view.
 [rud1]
 type yn= new bool;
 .str. { yn= "NY"[u1(_1)] };
-my(yn(str s)= [N: False, Y: True][str.to_uppercase(s[0])]);
+my(yn(str s)= [N: False, Y: True][str.[case: upper](s[0])]);
 my(L= [yn("n"), yn("Y"), yn(True)]);
 say(L);
 my(a= yn("no"));
@@ -417,10 +417,10 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
 [rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -=1]._join("")  \\> "olleh"
-[rud1] str.join(" ", [str.to_titlecase_first(w) | w <- str.split("a red fox", " ")])  \\> "A Red Fox"
-[rud1] " "._join([_1._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
-[rud1] " "._join([._to_titlecase_first() | "a red fox"._splitw()])  \\> "A Red Fox"
-[rud1] " "._join("a red fox"._splitw.to_titlecase_first())  \\> "A Red Fox"
+[rud1] str.join(" ", [str.[case.first: title](w) | w <- str.split("a red fox", " ")])  \\> "A Red Fox"
+[rud1] " "._join([_1._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] " "._join([._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] " "._join("a red fox"._splitw.str.[case.first: title]())  \\> "A Red Fox"
 [rud1] use("_perlish");
 \\ ...
 " "._join("a red fox"._splitw.ucfirst())  \\> "A Red Fox"
@@ -429,8 +429,8 @@ two code points. A function of the family is also called on the value, with `._`
 **Case mapping.** Unicode's full mappings, untailored.
 
 ```text
-[rud1] [str.to_uppercase("straße"), str.to_lowercase("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
-[rud1] [str.to_titlecase_first("ijs"), str.to_casefold("ß")]  \\> ["Ijs","ss"]
+[rud1] [str.[case: upper]("straße"), str.[case: lower]("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
+[rud1] [str.[case.first: title]("ijs"), str.[case: fold]("ß")]  \\> ["Ijs","ss"]
 [rud1] [str.eq_caseless("Straße", "STRASSE"), "Straße" == "STRASSE"]  \\> [True,False]
 [rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [True,False, [18,0,0]]
 ```
@@ -1260,7 +1260,7 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-    [[x.n, x.size] | x <- sort.by(-_1.size).size(1)([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
+    [[x.n, x.size] | x <- sort.[by: -_1.size, size: 1]([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
 , h= hailstone(27)
 );
 say(#h, " elements: ", h[<4], " ... ", h[-4 .. -1]);

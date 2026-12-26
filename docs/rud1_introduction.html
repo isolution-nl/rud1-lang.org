@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80z; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aa; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -547,6 +547,18 @@ written with <code>;</code> between the rows.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
+<p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> reads a part,
+<code>x.[name: value]</code> gives a new value with that part changed, and the options of a call stand there too.
+A step that does something has <code>(…)</code>, so a reader sees at a glance which one acts.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(server= [host: &quot;db&quot;, port: 5432, secure: True]);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port:]</code></td><td class="r"><code>5432</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[host:, port:]</code></td><td class="r"><code>[host:&quot;db&quot;,port:5432]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port: 80]</code></td><td class="r"><code>[host:&quot;db&quot;,port:80,secure:True]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[secure:].delete()</code></td><td class="r"><code>True</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server</code></td><td class="r"><code>[host:&quot;db&quot;,port:5432]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort.[by: -_1, size: 2]([5, 3/2, 9])</code></td><td class="r"><code>[9,5]</code></td></tr>
+</table></div>
 <h2 id="strings-and-bytes">Strings and bytes</h2>
 <p>A <code>str</code> is text, always well-formed UTF-8, written between double quotes with the escapes
 <code>\n \t \r \e \" \\</code> and <code>\u{…}</code> for a code point in hex. <code>~</code> joins, <code>~*</code> repeats, <code>#s</code> is the
@@ -564,16 +576,16 @@ family:</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.substr(&quot;héllo&quot;, 1, 3), str.substr(&quot;héllo&quot;, -2)]</code></td><td class="r"><code>[&quot;éll&quot;,&quot;lo&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[grapheme(&quot;hé&quot;), codepoint(&quot;hé&quot;)]</code></td><td class="r"><code>[[&quot;h&quot;,&quot;é&quot;], [\x{68},\x{e9}]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(s= str([101, 769])); [#s, #s._codepoint(), #s._codepoint(&quot;NFC&quot;), #[byte](s)]</code></td><td class="r"><code>[1,2,1,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str([104, 233]), str.to_titlecase_first(&quot;ada&quot;)]</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.to_uppercase(&quot;straße&quot;), str.to_lowercase(&quot;ABC&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;abc&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str([104, 233]), str.[case.first: title](&quot;ada&quot;)]</code></td><td class="r"><code>[&quot;hé&quot;,&quot;Ada&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.[case: upper](&quot;straße&quot;), str.[case: lower](&quot;ABC&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;abc&quot;]</code></td></tr>
 </table></div>
 <p>The family, in full: <code>str.eq_canonical_caseless</code>, <code>str.eq_caseless</code>,
 <code>str.is_cased</code>, <code>str.is_casefolded</code>, <code>str.is_lowercase</code>, <code>str.is_uppercase</code>, <code>str.join</code>,
-<code>str.split</code>, <code>str.substr</code>, <code>str.to_casefold</code>,
-<code>str.to_lowercase</code>,
-<code>str.to_lowercase_first</code>, <code>str.to_titlecase_first</code>, <code>str.to_uppercase</code>,
+<code>str.split</code>, <code>str.substr</code>, <code>str.[case: fold]</code>,
+<code>str.[case: lower]</code>,
+<code>str.[case.first: lower]</code>, <code>str.[case.first: title]</code>, <code>str.[case: upper]</code>,
 <code>str.unicode_version</code>. Two more names exist and give an <code>error</code> that says "not built
-yet": <code>str.is_titlecase</code>, <code>str.to_titlecase</code>. The views of a <code>str</code> are named by
+yet": <code>str.is_titlecase</code>, <code>str.[case: title]</code>. The views of a <code>str</code> are named by
 what they give (AQP): <code>codepoint(s)</code>, <code>grapheme(s)</code>, <code>[byte](s)</code>, <code>NFC(s)</code>, <code>NFD(s)</code>,
 <code>NFKC(s)</code>, <code>NFKD(s)</code>, <code>NF1C(s)</code>.</p>
 <p><code>[byte]</code> is the type of raw bytes, written <code>b"…"</code>, with <code>\x{89}</code> for a byte in hex. <code>#b</code> counts
@@ -651,7 +663,7 @@ an overview of which object can carry which state and how each spreads.</p>
 <p>Standard input is a source of items, lines unless you say otherwise, and a cast reads them: one way
 to ask for a type, whether the value comes from a variable or from outside.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:38.6%"><col style="width:61.4%"></colgroup>
+<colgroup><col style="width:38.8%"><col style="width:61.2%"></colgroup>
 
 <tbody>
 <tr>
@@ -671,7 +683,7 @@ to ask for a type, whether the value comes from a variable or from outside.</p>
 <td style="text-align: left;">the lines one a round</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>str(stdin._sep(null))</code></td>
+<td style="text-align: left;"><code>str(stdin.[sep: null])</code></td>
 <td style="text-align: left;">all the rest as one text</td>
 </tr>
 </tbody>
