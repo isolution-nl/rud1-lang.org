@@ -42,8 +42,8 @@ hi
   strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
-  `my(.alias up= str.[case: upper])` another name for a function), `use("csv")` (a module, its names under its
-  own name, `csv.number("-1.5")`), `no("bare_002")`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
+  `my(.alias up= str.[case: upper])` another name for a function), `use(csv)` (a module, its names under its
+  own name, `csv.number("-1.5")`), `no(bare_002)`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
   same way; `(x) -> x + 1` a lambda,
   `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
@@ -95,8 +95,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `is_defined(env.get("HOME"))` is `True`
 - `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
   e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
-- `process.start_time()` (the core's `._process.start_time()`): when the run started
-  e.g. `is_defined(process.start_time())` is `True`
+- `process.[start:]` (the core's `._process.[start:]`): when the run started
+  e.g. `is_defined(process.[start:])` is `True`
 
 ### bare_001: the bare I/O on the standard handles (A105)
 
@@ -186,7 +186,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `is_defined(str.index("banana", "x"))` is `False`
 - `abs(x)` (the same as `x._abs()`): the absolute value
   e.g. `abs(-7/2)` is `3.5`
-- `warn(x)` (the same as `x._warn()`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use("syslog", __MAIN__), the bit functions with use("bits", __MAIN__)
+- `warn(x)` (the same as `x._warn()`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use(syslog, __MAIN__), the bit functions with use(bit, __MAIN__)
   e.g. `warn("careful")` is `"careful"`
 - `error(x)` (the same as `x._error()`): an error with the message x, which a guard catches
   e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
@@ -228,20 +228,20 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
 - `timer(s)` (the same as `s._timer()`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
   e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
-- `exit_status()`: the status of the exit under way, in a defer; undef while none
+- `exit.status()`: the status of the exit under way, in a defer; undef while none
   (it is read while the run ends)
-- `round.half_to_even(x)`: round's name space: a half to the even one
-  e.g. `round.half_to_even(5/2)` is `2`
-- `mark_once(k, x)` (the same as `k._mark_once(x)`): a mark by a literal key, written once
+- `round.half.even(x)`: round's name space: a half to the even one
+  e.g. `round.half.even(5/2)` is `2`
+- `mark.once(k, x)`: a mark by a literal key, written once
   (its value is only compared with 0)
-- `field(r, k)` (the same as `r._field(k)`): the field of the record r by the name k, a str
-  e.g. `field([a: 1, b: 2], "b")` is `2`
+- `r.[k:], r[k]`: the part k of the record r by its name; r[k] by a key that comes from data, a str in k
+  e.g. `my(r= [a: 1, b: 2], k= "b"); [r.[a:], r[k]]` is `[1,2]`
 - `dict(x)` (the same as `x._dict()`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
 - `set(x)` (the same as `x._set()`): L sorted by cmp, each element once
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `opt.usage(s, o)`: the usage line of a spec of opt
-  e.g. `opt.usage([n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `"usage: -e [-n uint] WORD"`
+  e.g. `opt.usage([n: 10], [word: str])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
 - `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
@@ -308,8 +308,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
 - `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
   e.g. `[m.text | m <- matchall("caaba", re"a+")]` is `["aa","a"]`
-- `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
-  e.g. `opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])` is `[n:5,arg:["x"]]`
+- `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+  e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
 - `prod(L, @f[...1])` (the same as `L._prod(@f[...1])`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
@@ -401,7 +401,7 @@ CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list 
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12\n' > stock.csv
-$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
+$ rud1 -p.dry_run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
 ["pen","3"]
 ```
 
@@ -410,7 +410,7 @@ number; `uint("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
-$ rud1 -p.dry_run.held=strict -e 'use("csv"); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(rat total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+$ rud1 -p.dry_run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(rat total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
 15.5
 ```
 

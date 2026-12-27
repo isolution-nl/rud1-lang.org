@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -496,7 +496,7 @@ two code points. A function of the family is also called on the value, with <cod
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([_1._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join(&quot;a red fox&quot;._splitw.str.[case.first: title]())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;_perlish&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(_perlish);
 \\ ...
 &quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 </table></div>
@@ -504,8 +504,8 @@ two code points. A function of the family is also called on the value, with <cod
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case: upper](&quot;straße&quot;), str.[case: lower](&quot;ΟΔΟΣ&quot;)]</code></td><td class="r"><code>[&quot;STRASSE&quot;,&quot;οδος&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case.first: title](&quot;ijs&quot;), str.[case: fold](&quot;ß&quot;)]</code></td><td class="r"><code>[&quot;Ijs&quot;,&quot;ss&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.eq_caseless(&quot;Straße&quot;, &quot;STRASSE&quot;), &quot;Straße&quot; == &quot;STRASSE&quot;]</code></td><td class="r"><code>[True,False]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.is_lowercase(&quot;abc&quot;), str.is_uppercase(&quot;abc&quot;), str.unicode_version()]</code></td><td class="r"><code>[True,False, [18,0,0]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case: fold](&quot;Straße&quot;) == str.[case: fold](&quot;STRASSE&quot;), &quot;Straße&quot; == &quot;STRASSE&quot;]</code></td><td class="r"><code>[True,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.is_lowercase(&quot;abc&quot;), str.is_uppercase(&quot;abc&quot;), unicode.version()]</code></td><td class="r"><code>[True,False, [18,0,0]]</code></td></tr>
 </table></div>
 <p><strong>Code points.</strong></p>
 <div class="ex"><table class="ex">
@@ -675,14 +675,14 @@ many bytes after it. A jump leaves the count of bytes passed.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;xxPKab&quot;, tpl_find_pk)</code></td><td class="r"><code>[2,sig:b&quot;PK&quot;,b&quot;ab&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{03}\x{00}\x{00}\x{09}\x{08}&quot;, tpl_jump_at)</code></td><td class="r"><code>[at:3,2,v:9,1]</code></td></tr>
 </table></div>
-<p><strong>A text pattern with a set.</strong> <code>%[a-z]</code> is one byte of the set, with <code>+</code> or <code>*</code> a run; <code>$dec</code>
+<p><strong>A text pattern with a set.</strong> <code>%[a..z]</code> is one byte of the set, with <code>+</code> or <code>*</code> a run; <code>$dec</code>
 and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white space byte, <code>&amp;w</code> a word byte.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-( tpl_key_digits=      t{key:%[a-z]+ &quot;=&quot; value:%[0-9]+}
+( tpl_key_digits=      t{key:%[a..z]+ &quot;=&quot; value:%[0..9]+}
 , tpl_rgb_hex=         t{&quot;#&quot; r:$hex[2] g:$hex[2] b:$hex[2]}
 , tpl_host_header=     t{(?i: &quot;host:&quot;) &amp;s* name:&amp;w+}
-, tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ &quot;=&quot; value:$dec+ &quot;;&quot;)*}
+, tpl_key_value_pairs= t{pairs:(key:%[a..z _]+ &quot;=&quot; value:$dec+ &quot;;&quot;)*}
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(kv= unpack(b&quot;max_w=640;h=480;&quot;, tpl_key_value_pairs));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;width=640&quot;, tpl_key_digits)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
@@ -710,7 +710,7 @@ and one of a module is <code>&amp;module.name</code>. So a part that comes back 
 texts gives the text it read, one with names gives its record.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
-( ip=   t{%[0-9]+ (&quot;.&quot; %[0-9]+)[3]}
+( ip=   t{%[0..9]+ (&quot;.&quot; %[0..9]+)[3]}
 , peer= t{from:&amp;ip &quot;:&quot; port:$dec+}
 , pair= t{a:&amp;peer &quot; &gt; &quot; b:&amp;peer}
 );</code></td><td class="r"></td></tr>
@@ -835,11 +835,11 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_key_digits</code></td>
-<td style="text-align: left;"><code class="long">t{key:%[a-z]+ "=" value:%[0-9]+}</code><br />Reads lower-case letters, "=", and digits, which are kept as text.</td>
+<td style="text-align: left;"><code class="long">t{key:%[a..z]+ "=" value:%[0..9]+}</code><br />Reads lower-case letters, "=", and digits, which are kept as text.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_key_value_pairs</code></td>
-<td style="text-align: left;"><code class="long">t{pairs:(key:%[a-z _]+ "=" value:$dec+ ";")*}</code><br />Reads any number of "key=number;" pairs, each number as a number.</td>
+<td style="text-align: left;"><code class="long">t{pairs:(key:%[a..z _]+ "=" value:$dec+ ";")*}</code><br />Reads any number of "key=number;" pairs, each number as a number.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_name_age</code></td>
@@ -948,7 +948,7 @@ Both programs shown are 20 characters long, the fewest a search found; the last 
 on the text of the first subsection, with the same result.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( tpl_program= t{ops:(n:%[0-9]* op:%[RL\+\-])* end:$dec+}
+( tpl_program= t{ops:(n:%[0..9]* op:%[RL\+\-])* end:$dec+}
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
@@ -998,7 +998,7 @@ knalbhdefgicjm</code></td></tr>
 </table></div>
 <h3 id="the-templates-of-this-exercise">The templates of this section</h3>
 <div class="tw"><table class="key">
-<colgroup><col style="width:8.6%"><col style="width:91.4%"></colgroup>
+<colgroup><col style="width:8.5%"><col style="width:91.5%"></colgroup>
 
 <thead>
 <tr>
@@ -1017,7 +1017,7 @@ knalbhdefgicjm</code></td></tr>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_program</code></td>
-<td style="text-align: left;"><code class="long">t{ops:(n:%[0-9]* op:%[RL\+\-])* end:$dec+}</code><br />Reads a program of the pick-and-drop language: steps, each an optional count of digits and one of <code>R</code>, <code>L</code>, <code>+</code>, <code>-</code>, then the closing number.</td>
+<td style="text-align: left;"><code class="long">t{ops:(n:%[0..9]* op:%[RL\+\-])* end:$dec+}</code><br />Reads a program of the pick-and-drop language: steps, each an optional count of digits and one of <code>R</code>, <code>L</code>, <code>+</code>, <code>-</code>, then the closing number.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>tpl_read</code></td>
@@ -1032,7 +1032,7 @@ knalbhdefgicjm</code></td></tr>
 <h2 id="many-ways-is-odd">Many ways to one result: is_odd</h2>
 <p>One question, many spellings: <code>v % 2</code>, the low bit, the bit a shift by 1 drops, a view of the bits, a power, recursion. A condition takes a <code>bool</code>, so each one compares; the result of <code>v % 2</code> is a number. <code>is_even</code> is any of them negated.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(bit, __MAIN__);
 my
 ( odd(v)= if(!v, False, even(v - 1))
 , even(v)= if(!v, True, odd(v - 1))
@@ -1065,7 +1065,7 @@ say([#[f | f &lt;- ways, f(v)] | v &lt;- V]);</code></td><td class="r"></td></tr
 <h2 id="bit-vector-sieve">A bit vector: the sieve</h2>
 <p>A whole number holds a bit vector: <code>bitset</code>, <code>bitclear</code>, <code>bitflip</code> give it with one bit changed, <code>bittest</code> reads one. It has no highest bit to keep, as a sentinel, so the last bit clears like any other.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(bit, __MAIN__);
 my
 ( sieve(N)=
   { my.mut(V= (1 &lt;&lt; (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */
@@ -1086,13 +1086,13 @@ say(sieve(100));</code></td><td class="r"></td></tr>
 <h2 id="text-in-its-context">Text in its context: html, url, sql</h2>
 <p>Type the values: much higher quality code. The modules <code>html</code>, <code>url</code> and
 <code>sql</code> give text a type of its context; a value is kept as it is and written at its place
-only when it is rendered, nested contexts inside-out; the markup comes from steps,
-<code>.tag("a")</code>, <code>.href(u)</code>. A link whose search term holds <code>&lt;</code> and <code>&amp;</code>:</p>
+only when it is rendered, nested contexts inside-out; an element of a page is a record,
+<code class="long">[tag: a, href: u, part: "find"]</code>. A link whose search term holds <code>&lt;</code> and <code>&amp;</code>:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
-use(&quot;url&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html);
+use(url);
 my(term= &quot;x&lt;y &amp; z&quot;);
-my(link= html(&quot;find &quot; ~ term).tag(&quot;a&quot;).href(url(&quot;/search&quot;).query(&quot;q&quot;, term)));
+my(link= html([tag: a, href: url(&quot;/search&quot;).query(&quot;q&quot;, term), part: &quot;find &quot; ~ term]));
 say(link);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>&lt;a href=&quot;/search?q=x%3Cy%20%26%20z&quot;&gt;find x&amp;lt;y &amp;amp; z&lt;/a&gt;</code></td></tr>
 </table></div>
@@ -1101,14 +1101,14 @@ spliced in, and a name of a table or a column (<code>sql.table</code>, <code>sql
 stands; a statement made of parts takes the values of its parts. (The form of 0.4.0: later a
 statement is a tree of parts, so statements can be joined.)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;sql&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(sql);
 my(name= &quot;O&#39;Brien&quot;, born= 1970);
 my(q= sql(&quot;SELECT id, name FROM person WHERE name = ?&quot;, [name]));
 say(q);
-say(q.values);
+say(q.value);
 my(older= sql([&quot;SELECT id FROM &quot;, sql.table(&quot;person&quot;), sql(&quot; WHERE year_birth &lt; ?&quot;, [born])]));
 say(older);
-say(older.values);</code></td><td class="r"></td></tr>
+say(older.value);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>SELECT id, name FROM person WHERE name = ?
 [&quot;O&#39;Brien&quot;]
 SELECT id FROM &quot;person&quot; WHERE year_birth &lt; ?

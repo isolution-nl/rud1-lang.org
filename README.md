@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -190,11 +190,11 @@ first, so there is no order to look up. `()` means "do it now": a chain says wha
 
 **Type the values.** Text bound for HTML, a URL or SQL gets a type of its context, much higher
 quality code: raw inside, escaped when rendered (`say`, `%s`, `str(x)`), so an escape is never
-forgotten nor done twice, and a plain `str` where a typed part belongs is refused.
+forgotten nor done twice: a text from data never becomes markup or a piece of a statement.
 
 ```
-[rud1] use("html"); str(html("Tom & <Jerry>").tag("b"))  \\ "<b>Tom &amp; &lt;Jerry></b>"
-[rud1] use("sql"); str(sql(["SELECT id FROM ", sql.table("my table")]))  \\ "SELECT id FROM \"my table\""
+[rud1] use(html); str(html([tag: b, part: "Tom & <Jerry>"]))  \\ "<b>Tom &amp; &lt;Jerry></b>"
+[rud1] use(sql); str(sql(["SELECT id FROM ", sql.table("my table")]))  \\ "SELECT id FROM \"my table\""
 ```
 
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect

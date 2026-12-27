@@ -193,9 +193,9 @@ every warning a compile error: the program does not run
 \f[B]\-p.warning.NAME=strict, \-\-policy.warning.NAME=strict\f[R]
 the warning NAME a compile error (=dflt: a warning again)
 .TP
-\f[B]\-p.task.yield_every=N\f[R]
+\f[B]\-p.task.yield=N\f[R]
 a task\(aqs steps between turns (ARU; 250): a turn at a round once N
-passed, 1 every round; the code\(aqs t.[yield_every: n] for one task
+passed, 1 every round; the code\(aqs t.[yield: n] for one task
 .TP
 \f[B]\-p.task.NAME=N, \-p.task.NAME.pure=N, \-p.task.NAME.impure=N\f[R]
 a task\(aqs default (A121): timeout (4), heartbeat (0), miss (0 in pure
@@ -209,14 +209,13 @@ is written in the code, ._default.task.timeout= \&...); task.NAME after
 both its split values is an error (it would have no effect)
 .RE
 .TP
-\f[B]\-p.bool_mode=S, \-\-policy.bool_mode=S\f[R]
+\f[B]\-p.bool.mode=S, \-\-policy.bool.mode=S\f[R]
 a strictness (ALD, ARW): S is dflt, strict or lax (or 0, 1, 2);
 conditions: dflt (rud1\(aqs own) and lax: a condition takes any value by
-its type\(aqs bool(x) (bool_mode, spec \(sc3; !5 is False); strict: a
+its type\(aqs bool(x) (bool.mode, spec \(sc3; !5 is False); strict: a
 condition takes a bool, and the code can\(aqt ask otherwise
-(use(\(dqbool_mode\(dq).lax() refused); in code
-use(\(dqbool_mode\(dq).strict() asks strict conditions to the block\(aqs
-end
+(use(bool.mode).lax() refused); in code use(bool.mode).strict() asks
+strict conditions to the block\(aqs end
 .TP
 \f[B]\-p.main.impure=S, \-\-policy.main.impure=S\f[R]
 an inferred effect without its mark (spec \(sc2): dflt and lax run,

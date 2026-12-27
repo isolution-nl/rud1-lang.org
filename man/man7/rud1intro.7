@@ -137,13 +137,12 @@ T{
 \f[CR]printf\f[R] and \f[CR]sprintf\f[R] with Perl\(aqs formats
 T}@T{
 built: \f[CR]printf\f[R] in the core, \f[CR]format.sprintf\f[R] a
-library file (\f[CR]use(\(dqformat\(dq)\f[R]) written in rud1 with
-templates
+library file (\f[CR]use(format)\f[R]) written in rud1 with templates
 T}
 T{
 \f[CR]use\f[R] and modules
 T}@T{
-built (\f[CR]use(\(dqformat\(dq)\f[R], the bare modules)
+built (\f[CR]use(format)\f[R], the bare modules)
 T}
 T{
 files and handles
@@ -167,9 +166,8 @@ T{
 a binding to libpari, as a module
 T}@T{
 decided: the separate package \f[CR]pari.rud\f[R], for the C++ runtime
-alone (\f[CR]use(\(dqpari\(dq)\f[R], \f[CR]pari.factorint(n)\f[R],
-values of the type \f[CR]GEN_\f[R]); the Lean prototype refuses
-\f[CR]use(\(dqpari\(dq)\f[R]
+alone (\f[CR]use(pari)\f[R], \f[CR]pari.factorint(n)\f[R], values of the
+type \f[CR]GEN_\f[R]); the Lean prototype refuses \f[CR]use(pari)\f[R]
 T}
 T{
 the version: \f[CR]rud1 \-\-version\f[R], the commit and the
@@ -702,14 +700,13 @@ The functions on strings carry the type\(aqs name in front, the
 > [\(dqSTRASSE\(dq,\(dqabc\(dq]
 .EE
 .PP
-The family, in full: \f[CR]str.eq_canonical_caseless\f[R],
-\f[CR]str.eq_caseless\f[R], \f[CR]str.is_cased\f[R],
+The family, in full: \f[CR]str.is_cased\f[R],
 \f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
 \f[CR]str.is_uppercase\f[R], \f[CR]str.join\f[R], \f[CR]str.split\f[R],
 \f[CR]str.substr\f[R], \f[CR]str.[case: fold]\f[R],
 \f[CR]str.[case: lower]\f[R], \f[CR]str.[case.first: lower]\f[R],
 \f[CR]str.[case.first: title]\f[R], \f[CR]str.[case: upper]\f[R],
-\f[CR]str.unicode_version\f[R].
+\f[CR]unicode.version\f[R].
 Two more names exist and give an \f[CR]error\f[R] that says \(dqnot
 built yet\(dq: \f[CR]str.is_titlecase\f[R],
 \f[CR]str.[case: title]\f[R].

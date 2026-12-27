@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -22,7 +22,7 @@ backslash form exists only inside a quote or a set.
 | Perl | rud1 | Mind |
 |---|---|---|
 | `\d \D \s \S \w \W` | `&d &D &s &S &w &W` | ASCII only, always (Perl: 680 digits without `/a` at Unicode 15.0.0, 770 at 17.0.0; run) |
-| `unpack "A3", $s` on a decoded string | `unpack(s, t{a3})` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a-z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a-z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
+| `unpack "A3", $s` on a decoded string | `unpack(s, t{a3})` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a..z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a..z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
 | `pack "A5", $s` on a decoded string | `pack(["é"], t{A5})` | five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a `[byte]` that is no text, or the template has more than text in it |
 | `\h \H \v \V` | `&h &H &v &V` | ASCII only (entry 8) |
 | `\N` | `&N` | any byte but LF |
@@ -35,7 +35,7 @@ backslash form exists only inside a quote or a set.
 | `\p{…} \P{…}` | the same | inside a set, within `(?u: … )` only; General_Category only, the name exact (entries 41, 42) |
 | `[[:alpha:]]` | `&alpha` | 14 POSIX names; inside a set too: `%[&alpha _]`; not `%[[:alpha:]]` (entry 59) |
 | `[^()]` | `%[^\(\)]` | punctuation is escaped, or in an inner bracket (entry 6) |
-| `[a-f 0-9]` under `/xx` | `%[a-f 0-9]` | blanks ignored (entry 4) |
+| `[a-f 0-9]` under `/xx` | `%[a..f 0..9]` | blanks ignored (entry 4) |
 | `x* x+ x?` | the same | never give back: Perl's `x*+ x++ x?+` (entry 9) |
 | `x{2,5}` | `x[2..5]` | `[..5]`, `[2..]`, `[3]` |
 | `a\|b` | `a \| b` | the longest wins; a tie is a compile error, let through it goes to the first listed (entries 1, 2) |
@@ -103,8 +103,8 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 
 ## Templates: reading
 
-1.  **Two variants of a `|` can read the same bytes.** With `&hex ::= %[0-9A-Fa-f]+ ;` and
-    `&dec ::= %[0-9]+ ;`, the bytes `15` are read by both variants of `&hex | &dec`. Three
+1.  **Two variants of a `|` can read the same bytes.** With `&hex ::= %[0..9A..Fa..f]+ ;` and
+    `&dec ::= %[0..9]+ ;`, the bytes `15` are read by both variants of `&hex | &dec`. Three
     guards: while ranking is strict (the default) such a `|` is a compile error that shows
     the shortest text both read (`1`: "variants 1 and 2 can read the same text, "1""); let
     through, a tie goes to the first listed; and `pack` reads back what it wrote. With
@@ -123,7 +123,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 4.  **Blanks inside a set are ignored.** `%[ \t]` holds the tab only; a space is `\x{20}` or
     `\ `. Perl's `/xx` does the same (run).
 5.  **A `^` in the middle of a set is "but not".** `%[&w ^ _ &d]` is the letters, and
-    `%[a-f ^ c-e]` is `abf`. In Perl's `(?[ … ])` a binary `^` is the symmetric difference
+    `%[a..f ^ c..e]` is `abf`. In Perl's `(?[ … ])` a binary `^` is the symmetric difference
     (run).
 6.  **Punctuation in a set is not plain.** At the outer level of `%[…]` a punctuation byte
     that is no syntax there is a compile error while the setting is strict; it is escaped
@@ -139,7 +139,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     Perl's `\h` also holds `\x{a0}` and its `\v` `\x{85}`, even under `/a` (run).
 9.  **A repeat gives back what it took too much.** It takes as many rounds as it can, and gives back
     whole rounds, the last first, where the rest could not be read otherwise: `(&h16 ":")[..5] &h16 "::"`
-    reads `1:2::` (entry 51), `%[a-z]* "o"` reads `hello` as `hell` and `o`, and
+    reads `1:2::` (entry 51), `%[a..z]* "o"` reads `hello` as `hell` and `o`, and
     `("a")* "a"` reads `aaa` (entry 52). There is no mark for it, as there is in Perl for the
     contrary (`*+`), and the time grows as the data. Of the ways that fit, the one with more rounds in the earlier repeat comes out, as in Perl;
     `|` takes the variant that reads the farthest (entry 1).
@@ -152,7 +152,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 12. **A part that is there 0 or 1 times is a list of rounds.** `name:(a["\x{0}"])[=fname]`
     (with `=fname:C` before it) gives `name:[[b"name.txt\x{00}"]]` or `name:[]`: the value
     is `r.name[0][0]`.
-13. **A required round may be empty.** `(%[0-9]*)+` on `x` is one empty round, no `error`:
+13. **A required round may be empty.** `(%[0..9]*)+` on `x` is one empty round, no `error`:
     with `x*` after it for the `x`, `[[[b""]],b"x"]`. The empty round that ends an open repeat
     shows in the uncondensed tree only.
 14. **Without `(*commit)` a broken variant falls through to `||`.** `"select" &s+ $dec+ || name:&w+ &s+ arg:&w+` reads `select x` by the second part, as a statement named
@@ -160,7 +160,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `error`. Perl's `(*COMMIT)` is the counterpart (run).
 15. **A reference that turned out empty still matches.** `"\g{tag}"` with an empty `tag`
     reads nothing and is an item of the result: `tag:a0 "\g{tag}"` on no data is
-    `[tag:b"",b""]`, `tag:%[a-z]* "," "\g{tag}"` on `,` is `[tag:b"",b",",b""]`. Not with a
+    `[tag:b"",b""]`, `tag:%[a..z]* "," "\g{tag}"` on `,` is `[tag:b"",b",",b""]`. Not with a
     star on a code: `tag:a* "\g{tag}"` is the `error` "=tag is not read" on any data, since the
     `*` asks for the width of its tail, which is the field itself.
 16. **A template can be unambiguous and still disagree with another program's reader.** A
@@ -170,9 +170,9 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     shows as one number, the count of bytes: `a2 &K C` on `abc` is `[2,99]`, where `(x2 C)`
     is `[[b"ab",99]]`. It is the one place where the condensed result and the template do not
     give the data back; the uncondensed tree does. An `x` skip keeps its bytes.
-18. **A pattern of texts gives one text.** With `&ip ::= %[0-9]+ "." %[0-9]+ ;` the item
+18. **A pattern of texts gives one text.** With `&ip ::= %[0..9]+ "." %[0..9]+ ;` the item
     `at:&ip` on `10.2` gives `at:"10.2"`, not its pieces: the parts of an address are seldom wanted, the
-    address is. Where they are, a name gives them: `&ip ::= net:%[0-9]+ "." host:%[0-9]+ ;` gives a record.
+    address is. Where they are, a name gives them: `&ip ::= net:%[0..9]+ "." host:%[0..9]+ ;` gives a record.
 19. **Inside `(?u: … )` a count counts code points; a size counts bytes, always.** A zip's
     name length is in bytes: `([=nlen] (?u: name:a*))`, not `(?u: name:a[=nlen])`. With
     `=nlen:C` before each, on the byte 3 and `h\x{c3}\x{a9}` the first is
@@ -237,9 +237,9 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `&row` three times is `&row[3]`. After a code or a group a bare number is a count (`a3`,
     `(n C)3`), as in Perl's `pack`.
 
-33. **`%[0-9]` is one byte.** C's `scanf` reads `%[0-9]` as a run that is not empty (run); here
-    the run is `%[0-9]*`, and it may be empty. `a['0-9']` is a compile error that names
-    `%[0-9]*`.
+33. **`%[0..9]` is one byte.** C's `scanf` reads `%[0..9]` as a run that is not empty (run); here
+    the run is `%[0..9]*`, and it may be empty. `a['0-9']` is a compile error that names
+    `%[0..9]*`.
 
 34. **`q{a\}` does not close.** In a `name{…}` literal a backslash keeps the next byte out
     of the brace count, and stays in the text: `q{a\}b}` is the four bytes `a\}b`, and
@@ -296,7 +296,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     stops (a count from the data, a recursion, a bit field), no other variant may still be
     possible: `"foo" =n:C a[=n] | "foot"` and `&p ::= C | "(" &p ")" ;` are compile errors
     that show the shortest input (`"foot"`, `"("`). Factor out what they share, make one
-    narrower (`%[a-z] | "(" &p ")"`), or write `||`.
+    narrower (`%[a..z] | "(" &p ")"`), or write `||`.
 
 44. **`&e ::= &e "-" C | C ;` is a compile error.** Left recursion never reads a byte; the
     message names the repeat that says the same, `&term ("-" &term)*`. A yacc grammar is
@@ -313,7 +313,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     is the normalized form: `str(t{a[4]})` is `"a4"`, `str(t{C  n})` is `"C n"`, without
     comments and without a policy header. `say(t)` writes it; a result shows `t{a4}`. Two
     templates compare by it (`t{C  n} == t{C n}`), which is the same spelling, not the same
-    meaning (`t{%[0-9]} !== t{&d}`); `t === "C n"` is false without an `error`. A type of
+    meaning (`t{%[0..9]} !== t{&d}`); `t === "C n"` is false without an `error`. A type of
     your own may allow more.
 
 47. **A template of parts, `t{[t, u]}`, is not their texts glued.** It is the template that reads
@@ -398,8 +398,8 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
     `my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };` writes `body 2`, then
     `defer 2` (ACO, the author 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
-    is read at the exit: `defer({ sayf("defer %s", a) })` writes `defer 2`. So `exit_status()`
-    belongs in a block: `defer(say(exit_status()))` is a compile error that says so.
+    is read at the exit: `defer({ sayf("defer %s", a) })` writes `defer 2`. So `exit.status()`
+    belongs in a block: `defer(say(exit.status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
     bytes `:`, `a`, `l`, `p`, `h`: its normalized form is `%[\: alpha\:]`,
     `unpack(b"alpha:", t{%[[:alpha:]]+})` is `[b"alpha:"]`, and `xyz` is refused, with the
@@ -463,14 +463,14 @@ manual's.
     is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs
     where it is written and reads it as it is then.
-71. **A condition takes any value, by default.** lax conditions (`bool_mode` dflt) are in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
-    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool_mode=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use("bool_mode").lax()` refused; in the code `use("bool_mode").strict()` asks it to the block's end), and a
+71. **A condition takes any value, by default.** lax conditions (`bool.mode` dflt) are in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
+    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool.mode=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use(bool.mode).lax()` refused; in the code `use(bool.mode).strict()` asks it to the block's end), and a
     condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.
 72. **`1 === True` is `False`.** A `bool` is no number (rule 1): `True` is not 1 and
     `False` not 0, so `say([1 === True, u1(True) === 1])` is `[False,True]`: `===` tells whether two values are the
     same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (AQQ: a native `u1`, as a `uint` is far too wide for a `bool`).
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
-    `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool_mode`, above) reads a number as a truth, a
+    `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool.mode`, above) reads a number as a truth, a
     comparison never does (APM, queue 425, batch 77).
 73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it
     silently (batch 98). In `[… | x <- d]` and `for(x <- d, …)` the `x`

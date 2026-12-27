@@ -394,7 +394,7 @@ dry: it shows what it would write and writes nothing.
 .IP
 .EX
 [rud1]
-use(\(dqformat\(dq);
+use(format);
 my
 ( people= [ [\(dqAnn\(dq, 1961, 1], [\(dqBob\(dq, 1990, 2], [\(dqCas\(dq, 1993, 3] ]   \(rs\(rs as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |\(at people ]
@@ -553,22 +553,22 @@ Type the values: much higher quality code.
 An \f[CR]html\f[R] keeps each value as it is, and each place of the page
 writes it only when the page is rendered (\f[CR]say\f[R], \f[CR]%s\f[R],
 \f[CR]str(x)\f[R]), so no escape is forgotten and none is done twice.
-The markup comes from steps: \f[CR]html(h).tag(\(dqli\(dq)\f[R] puts the
-element \f[CR]li\f[R] around the value.
+An element is a record: \f[CR][tag: li, part: h]\f[R] is the element
+\f[CR]li\f[R] with the value inside, and a list of them is a
+comprehension.
 .IP
 .EX
 [rud1]
-use(\(dqhtml\(dq);
+use(html);
 my(holders= [\(dqAnn\(dq, \(dqBob\(dq, \(dqCas <the brave>\(dq, \(dqDee & co\(dq]);
-my(items= [html(h).tag(\(dqli\(dq) | h <\- holders]);
-say(html(items).tag(\(dqul\(dq));
+say(html([tag: ul, part: [[tag: li, part: h] | h <\- holders]]));
 .EE
 .IP
 .EX
 <ul><li>Ann</li><li>Bob</li><li>Cas &lt;the brave></li><li>Dee &amp; co</li></ul>
 .EE
 .PP
-There is no step that lets text into the page unescaped, and no tag
+Nothing lets text into the page unescaped, and there is no tag
 \f[CR]script\f[R] or \f[CR]style\f[R], whose text no place escapes.
 An address is a place of its own: a link to \f[CR]javascript:\f[R] is
 refused, however it is written (in capitals, with a tab inside), so Dee
@@ -576,9 +576,9 @@ hears of it before the family does:
 .IP
 .EX
 [rud1]
-use(\(dqhtml\(dq);
+use(html);
 my(home= \(dqJavaScript:alert(\(aqhi\(aq)\(dq);
-say(html(\(dqCas\(dq).tag(\(dqa\(dq).href(home));
+say(html([tag: a, href: home, part: \(dqCas\(dq]));
 .EE
 .IP
 .EX
@@ -587,9 +587,14 @@ say(html(\(dqCas\(dq).tag(\(dqa\(dq).href(home));
 Standard error:
 .IP
 .EX
-we exited <error(\(dqhtml.address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:246:34
-  in html.address at lib/___0/__m/html.rud:246:34
-  in at at lib/___0/__m/html.rud:246:20
+we exited <error(\(dqhtml.address.scheme(\(rs\(dqjavascript\(rs\(dq): \(rs\(dqjavascript\(rs\(dq is none of \(rs\(dq\(rs\(dq, \(rs\(dqhttp\(rs\(dq, \(rs\(dqhttps\(rs\(dq, \(rs\(dqmailto\(rs\(dq\(dq)> at lib/___0/__m/html.rud:168:56
+  in html.address at lib/___0/__m/html.rud:168:56
+  in in_value at lib/___0/__m/html.rud:168:47
+  in attribute at lib/___0/__m/html.rud:149:15
+  in element at lib/___0/__m/html.rud:135:23
+  in in_text at lib/___0/__m/html.rud:189:5
+  in html at lib/___0/__m/html.rud:188:3
+  in html at lib/___0/__m/html.rud:178:3
   in 020.rud:3:5
   in say at 020.rud:3:1
 .EE
@@ -600,4 +605,4 @@ percent\-encoded) and for SQL
 (\f[CR]sql(\(dq\&... WHERE name = ?\(dq, [name])\f[R]: a value beside
 the text, a table\(aqs name a \f[CR]sql.table\f[R]): each context its
 own type, a value nested in another rendered inside\-out,
-\f[CR]html(\(dqfind\(dq).tag(\(dqa\(dq).href(url(\(dq/search\(dq).query(\(dqq\(dq, term))\f[R].
+\f[CR]html([tag: a, href: url(\(dq/search\(dq).query(\(dqq\(dq, term), part: \(dqfind\(dq])\f[R].

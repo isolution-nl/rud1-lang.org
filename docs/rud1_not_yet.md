@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -31,7 +31,7 @@ How to read the tables:
 - Meanwhile is a program that works today, with its result after `\\>`. A dash: nothing
   shorter than writing it out yourself.
 - The binding to libpari is the separate package `pari.rud`, written for the C++ runtime alone (the author, 2026-11-19:
-  "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use("pari")`; `pari.factorint(n)`, its values of the type `GEN_` (kinds `t_INT_`, `t_FRAC_`, …).
+  "trud1 only''; decided 2026-12-01), the Lean prototype refusing `use(pari)`; `pari.factorint(n)`, its values of the type `GEN_` (kinds `t_INT_`, `t_FRAC_`, …).
 - A form without a row is not thereby built: the list follows the audit of generation 30
   and the spec's own marks.
 
@@ -96,7 +96,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `my(L= [10, 20, 30]); L[1..]` | decided (AAU, 2026-11-28) | `1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
-| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42` |
+| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m.[a:]= 42; m.[a:] \\ 42` |
 | `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` |
 | `2^0.5` | open | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | decided | `0.0` (no negative zero: a bug of the prototype's float) | — |
@@ -122,7 +122,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `printf("%d\n", 42)` | decided | `42` (built 2026-12-09, ALS: bare `printf` and `sayf` wherever bare `print` and `say` are) | `say(42); \\ 42` |
 | `str.pretty([1, 2])` | decided | `1:1 error no function 'str.pretty'` | `str._print([1, 2]) \\ "[1,2]"` |
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
-| `my(f= str.is_cased); f("a")` | decided | `1:7 error undeclared 'str'` (a startup `str.` function as a value) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
+| `my(f= str.is_cased); f("a")` | decided | `True` (built, batch 130: a function of a name space by its name) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"` |
 | `match("caab", re"a+")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `matchall`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(b"caab", t{%[^a]* "a"+ x*}) \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
 | `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
@@ -173,7 +173,7 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 | `unpack(b"e\x{cc}\x{81}", t{&X})` | built (2026-12-12) | `["é"]` | `unpack(b"e\x{cc}\x{81}", t{(?u: a)}) \\ ["é"]` (`(?u: … )` counts grapheme clusters too; `(?uc: … )` code points) |
 | `unpack(b"A\x{00}\x{01}", b"C n")` | decided | `1:1 error unpack(…, b"C n"): a [byte] is not a template (template(s) makes one of a str)` (a template in a `[byte]`) | `unpack(b"A\x{00}\x{01}", template(b"C n")) \\ [65,1]` |
 | `unpack(b"A\x{00}\x{01}", q{C n})` | decided | `1:1 error unpack(…, q{C n}): a str is not a template (template(s) makes one of a str)` | `unpack(b"A\x{00}\x{01}", template(q{C n})) \\ [65,1]` |
-| `my(hex= t{%[0-9a-f]}); unpack(b"a", t{&hex})` | built (2026-12-25) | `[b"a"]` (a template bound to a name is a pattern in another) | `unpack(b"a", t{&hex ::= %[0-9a-f] ; &hex}) \\ [b"a"]` |
+| `my(hex= t{%[0..9a..f]}); unpack(b"a", t{&hex})` | built (2026-12-25) | `[b"a"]` (a template bound to a name is a pattern in another) | `unpack(b"a", t{&hex ::= %[0..9a..f] ; &hex}) \\ [b"a"]` |
 | `template(t{C}, ranking: 2)` | built (2026-12-01) | `template("C", ranking: 2)` (a setting from a program: `ranking: 2` lets a tie through; from outside the ranking only goes down; `use template(…)`, a configuration, is not built) | "or else" between the variants: (a) below |
 | `unpack(b"\x{00}\x{00}\x{80}\x{7f}", t{f})` | — | `we exited <error("unpack(b\"\\x{00}\\x{00}\\x{80}\\x{7f}\", t{f}): template 1:1: 'f' on an infinity or a NaN: not read yet")> at 1:1` (a float that is an infinity or a NaN) | — |
 | hooks (a function on a group or a brace pair) | open: not designed | no form to try | — |
@@ -183,12 +183,12 @@ Sentences of the spec that still say "`unpack` is not built" are older than that
 strict; `||` ("or else") says that the first one wins:
 
 ```text
-[rud1] unpack(b"15", t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex | &dec})
+[rud1] unpack(b"15", t{&hex ::= %[0..9A..Fa..f]+ ; &dec ::= %[0..9]+ ; &hex | &dec})
 \\ 1:15 error template 1:45: variants 1 and 2 can read the same text, "1": make one of them narrower, or write '||' where the first is to win
 ```
 
 ```text
-[rud1] unpack(b"15", t{&hex ::= %[0-9A-Fa-f]+ ; &dec ::= %[0-9]+ ; &hex || &dec})  \\> [b"15"]
+[rud1] unpack(b"15", t{&hex ::= %[0..9A..Fa..f]+ ; &dec ::= %[0..9]+ ; &hex || &dec})  \\> [b"15"]
 ```
 
 ## Modules (spec §9a, §9b)
@@ -202,7 +202,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `CORE.say("hi")` | decided | `1:1 error undeclared 'CORE'` (spec §9a, generation 37: `CORE.x` names the startup binding) | `say("hi") \\ hi` |
 | `__DIE__` | proposed | `1:1 error undeclared '__DIE__'` (`__NAME__` and `__MAIN__` are built) | — |
 | `__CORE__.sum([1, 2])` | proposed | `1:1 error undeclared '__CORE__.sum'` | `sum([1, 2]) \\ 3` |
-| `CORE.exit_status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ sayf("status %s", exit_status()) }); exit(3) } \\ status 3` (exit status 3) |
+| `CORE.exit.status()` | decided | `1:1 error undeclared 'CORE'` | `{ defer({ sayf("status %s", exit.status()) }); exit(3) } \\ status 3` (exit status 3) |
 | `exit.max` | decided | `<function:exit>.<function:max>` (the largest exit status, a constant of the host) | — |
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — |

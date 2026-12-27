@@ -53,9 +53,9 @@ T}@T{
 three clusters, not code points: \f[CR]\(dqcafe\(rsu{301}s\(dq\f[R]
 gives \f[CR]\(dqcaf\(dq\f[R], then \f[CR]a*\f[R]
 \f[CR]\(dq\('es\(dq\f[R]; a set or \f[CR]&d\f[R] compares a cluster
-exactly, as \f[CR]re\(dq\&...\(dq\f[R] does (\f[CR]%[a\-z]\f[R] misses
+exactly, as \f[CR]re\(dq\&...\(dq\f[R] does (\f[CR]%[a..z]\f[R] misses
 \('e), and by its base in NFD only inside \f[CR](?b: \&... )\f[R]
-(\f[CR](?b: %[a\-z])\f[R] takes \('e both ways, \f[CR](?b: &d)\f[R] the
+(\f[CR](?b: %[a..z])\f[R] takes \('e both ways, \f[CR](?b: &d)\f[R] the
 keycap 3; APK, queue 422, batch 77); values are \f[CR]str\f[R] (AOC
 addition 7)
 T}
@@ -152,7 +152,7 @@ T}
 T{
 \f[CR][a\-f 0\-9]\f[R] under \f[CR]/xx\f[R]
 T}@T{
-\f[CR]%[a\-f 0\-9]\f[R]
+\f[CR]%[a..f 0..9]\f[R]
 T}@T{
 blanks ignored (entry 4)
 T}
@@ -598,8 +598,8 @@ T}
 .SH Templates: reading
 .IP " 1." 4
 \f[B]Two variants of a \f[CB]|\f[B] can read the same bytes.\f[R] With
-\f[CR]&hex ::= %[0\-9A\-Fa\-f]+ ;\f[R] and
-\f[CR]&dec ::= %[0\-9]+ ;\f[R], the bytes \f[CR]15\f[R] are read by both
+\f[CR]&hex ::= %[0..9A..Fa..f]+ ;\f[R] and
+\f[CR]&dec ::= %[0..9]+ ;\f[R], the bytes \f[CR]15\f[R] are read by both
 variants of \f[CR]&hex | &dec\f[R].
 Three guards: while ranking is strict (the default) such a \f[CR]|\f[R]
 is a compile error that shows the shortest text both read (\f[CR]1\f[R]:
@@ -644,7 +644,7 @@ Perl\(aqs \f[CR]/xx\f[R] does the same (run).
 .IP " 5." 4
 \f[B]A \f[CB]\(ha\f[B] in the middle of a set is \(dqbut not\(dq.\f[R]
 \f[CR]%[&w \(ha _ &d]\f[R] is the letters, and
-\f[CR]%[a\-f \(ha c\-e]\f[R] is \f[CR]abf\f[R].
+\f[CR]%[a..f \(ha c..e]\f[R] is \f[CR]abf\f[R].
 In Perl\(aqs \f[CR](?[ \&... ])\f[R] a binary \f[CR]\(ha\f[R] is the
 symmetric difference (run).
 .IP " 6." 4
@@ -678,7 +678,7 @@ Perl\(aqs \f[CR]\(rsh\f[R] also holds \f[CR]\(rsx{a0}\f[R] and its
 rounds as it can, and gives back whole rounds, the last first, where the
 rest could not be read otherwise:
 \f[CR](&h16 \(dq:\(dq)[..5] &h16 \(dq::\(dq\f[R] reads \f[CR]1:2::\f[R]
-(entry 51), \f[CR]%[a\-z]* \(dqo\(dq\f[R] reads \f[CR]hello\f[R] as
+(entry 51), \f[CR]%[a..z]* \(dqo\(dq\f[R] reads \f[CR]hello\f[R] as
 \f[CR]hell\f[R] and \f[CR]o\f[R], and \f[CR](\(dqa\(dq)* \(dqa\(dq\f[R]
 reads \f[CR]aaa\f[R] (entry 52).
 There is no mark for it, as there is in Perl for the contrary
@@ -706,7 +706,7 @@ How many digits is a count or a repeat (\f[CR]$dec[4]\f[R],
 before it) gives \f[CR]name:[[b\(dqname.txt\(rsx{00}\(dq]]\f[R] or
 \f[CR]name:[]\f[R]: the value is \f[CR]r.name[0][0]\f[R].
 .IP "13." 4
-\f[B]A required round may be empty.\f[R] \f[CR](%[0\-9]*)+\f[R] on
+\f[B]A required round may be empty.\f[R] \f[CR](%[0..9]*)+\f[R] on
 \f[CR]x\f[R] is one empty round, no \f[CR]error\f[R]: with \f[CR]x*\f[R]
 after it for the \f[CR]x\f[R], \f[CR][[[b\(dq\(dq]],b\(dqx\(dq]\f[R].
 The empty round that ends an open repeat shows in the uncondensed tree
@@ -726,7 +726,7 @@ Perl\(aqs \f[CR](*COMMIT)\f[R] is the counterpart (run).
 \f[CR]\(dq\(rsg{tag}\(dq\f[R] with an empty \f[CR]tag\f[R] reads nothing
 and is an item of the result: \f[CR]tag:a0 \(dq\(rsg{tag}\(dq\f[R] on no
 data is \f[CR][tag:b\(dq\(dq,b\(dq\(dq]\f[R],
-\f[CR]tag:%[a\-z]* \(dq,\(dq \(dq\(rsg{tag}\(dq\f[R] on \f[CR],\f[R] is
+\f[CR]tag:%[a..z]* \(dq,\(dq \(dq\(rsg{tag}\(dq\f[R] on \f[CR],\f[R] is
 \f[CR][tag:b\(dq\(dq,b\(dq,\(dq,b\(dq\(dq]\f[R].
 Not with a star on a code: \f[CR]tag:a* \(dq\(rsg{tag}\(dq\f[R] is the
 \f[CR]error\f[R] \(dq=tag is not read\(dq on any data, since the
@@ -747,12 +747,12 @@ give the data back; the uncondensed tree does.
 An \f[CR]x\f[R] skip keeps its bytes.
 .IP "18." 4
 \f[B]A pattern of texts gives one text.\f[R] With
-\f[CR]&ip ::= %[0\-9]+ \(dq.\(dq %[0\-9]+ ;\f[R] the item
+\f[CR]&ip ::= %[0..9]+ \(dq.\(dq %[0..9]+ ;\f[R] the item
 \f[CR]at:&ip\f[R] on \f[CR]10.2\f[R] gives \f[CR]at:\(dq10.2\(dq\f[R],
 not its pieces: the parts of an address are seldom wanted, the address
 is.
 Where they are, a name gives them:
-\f[CR]&ip ::= net:%[0\-9]+ \(dq.\(dq host:%[0\-9]+ ;\f[R] gives a
+\f[CR]&ip ::= net:%[0..9]+ \(dq.\(dq host:%[0..9]+ ;\f[R] gives a
 record.
 .IP "19." 4
 \f[B]Inside \f[CB](?u: \&... )\f[B] a count counts code points; a size
@@ -875,11 +875,11 @@ times is \f[CR]&row[3]\f[R].
 After a code or a group a bare number is a count (\f[CR]a3\f[R],
 \f[CR](n C)3\f[R]), as in Perl\(aqs \f[CR]pack\f[R].
 .IP "33." 4
-\f[B]\f[CB]%[0\-9]\f[B] is one byte.\f[R] C\(aqs \f[CR]scanf\f[R] reads
-\f[CR]%[0\-9]\f[R] as a run that is not empty (run); here the run is
-\f[CR]%[0\-9]*\f[R], and it may be empty.
+\f[B]\f[CB]%[0..9]\f[B] is one byte.\f[R] C\(aqs \f[CR]scanf\f[R] reads
+\f[CR]%[0..9]\f[R] as a run that is not empty (run); here the run is
+\f[CR]%[0..9]*\f[R], and it may be empty.
 \f[CR]a[\(aq0\-9\(aq]\f[R] is a compile error that names
-\f[CR]%[0\-9]*\f[R].
+\f[CR]%[0..9]*\f[R].
 .IP "34." 4
 \f[B]\f[CB]q{a\(rs}\f[B] does not close.\f[R] In a
 \f[CR]name{\&...}\f[R] literal a backslash keeps the next byte out of
@@ -974,7 +974,7 @@ recursion, a bit field), no other variant may still be possible:
 \f[CR]&p ::= C | \(dq(\(dq &p \(dq)\(dq ;\f[R] are compile errors that
 show the shortest input (\f[CR]\(dqfoot\(dq\f[R], \f[CR]\(dq(\(dq\f[R]).
 Factor out what they share, make one narrower
-(\f[CR]%[a\-z] | \(dq(\(dq &p \(dq)\(dq\f[R]), or write \f[CR]||\f[R].
+(\f[CR]%[a..z] | \(dq(\(dq &p \(dq)\(dq\f[R]), or write \f[CR]||\f[R].
 .IP "44." 4
 \f[B]\f[CB]&e ::= &e \(dq\-\(dq C | C ;\f[B] is a compile error.\f[R]
 Left recursion never reads a byte; the message names the repeat that
@@ -1001,7 +1001,7 @@ And \f[CR]str(t)\f[R] is the normalized form: \f[CR]str(t{a[4]})\f[R] is
 \f[CR]\(dqC n\(dq\f[R], without comments and without a policy header.
 \f[CR]say(t)\f[R] writes it; a result shows \f[CR]t{a4}\f[R].
 Two templates compare by it (\f[CR]t{C  n} == t{C n}\f[R]), which is the
-same spelling, not the same meaning (\f[CR]t{%[0\-9]} !== t{&d}\f[R]);
+same spelling, not the same meaning (\f[CR]t{%[0..9]} !== t{&d}\f[R]);
 \f[CR]t === \(dqC n\(dq\f[R] is false without an \f[CR]error\f[R].
 A type of your own may allow more.
 .IP "47." 4
@@ -1158,8 +1158,8 @@ An argument that reads no \f[CR]mut\f[R] is taken where the
 A block is read at the exit:
 \f[CR]defer({ sayf(\(dqdefer %s\(dq, a) })\f[R] writes
 \f[CR]defer 2\f[R].
-So \f[CR]exit_status()\f[R] belongs in a block:
-\f[CR]defer(say(exit_status()))\f[R] is a compile error that says so.
+So \f[CR]exit.status()\f[R] belongs in a block:
+\f[CR]defer(say(exit.status()))\f[R] is a compile error that says so.
 .IP "59." 4
 \f[B]\f[CB]%[[:alpha:]]\f[B] is not Perl\(aqs class.\f[R] It is a set
 with an inner bracket that holds the bytes \f[CR]:\f[R], \f[CR]a\f[R],
@@ -1281,15 +1281,15 @@ A block written in place (\f[CR]if\f[R], \f[CR]while\f[R],
 comprehension) runs where it is written and reads it as it is then.
 .IP "71." 4
 \f[B]A condition takes any value, by default.\f[R] lax conditions
-(\f[CR]bool_mode\f[R] dflt) are in force (2026\-12\-09):
+(\f[CR]bool.mode\f[R] dflt) are in force (2026\-12\-09):
 \f[CR]my(f(x)= if(x, 1, 2)); [!5, !0, f(\(dq\(dq)]\f[R] is
 \f[CR][False,True,2]\f[R], \f[CR]0\f[R], \f[CR]\(dq\(dq\f[R] and
 \f[CR][]\f[R] false, the rest true.
-\f[CR]\-p.bool_mode=strict\f[R] blocks it (ALD, 2026\-12\-09; from
-outside it binds the code, \f[CR]use(\(dqbool_mode\(dq).lax()\f[R]
-refused; in the code \f[CR]use(\(dqbool_mode\(dq).strict()\f[R] asks it
-to the block\(aqs end), and a condition takes a \f[CR]bool\f[R] only
-(decision 521): the same code is then
+\f[CR]\-p.bool.mode=strict\f[R] blocks it (ALD, 2026\-12\-09; from
+outside it binds the code, \f[CR]use(bool.mode).lax()\f[R] refused; in
+the code \f[CR]use(bool.mode).strict()\f[R] asks it to the block\(aqs
+end), and a condition takes a \f[CR]bool\f[R] only (decision 521): the
+same code is then
 \f[CR]a condition takes a bool, not a uint: write True\f[R].
 .IP "72." 4
 \f[B]\f[CB]1 === True\f[B] is \f[CB]False\f[B].\f[R] A \f[CR]bool\f[R]
@@ -1304,7 +1304,7 @@ Comparing them is no question to ask: \f[CR]say(1 == True)\f[R] is the
 compile error
 \f[CR]\(aq1 == True\(aq: a uint and a bool are not compared (\(aq===\(aq tells whether two values are the same)\f[R].
 In Perl and gp a truth is a number, and \f[CR]1 == (1 == 1)\f[R] holds;
-in rud1 a condition (with lax conditions, \f[CR]bool_mode\f[R], above)
+in rud1 a condition (with lax conditions, \f[CR]bool.mode\f[R], above)
 reads a number as a truth, a comparison never does (APM, queue 425,
 batch 77).
 .IP "73." 4

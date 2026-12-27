@@ -753,7 +753,7 @@ written \f[CR]!v\f[R]; a literal condition is a compile error,
 \f[CR]while(1, \&...)\f[R] is \f[CR]while(True, \&...)\f[R].
 rud1 tests emptiness where gp tests zeroness:
 \f[CR]if([0, 0], \&...)\f[R] takes its first branch.
-Under \f[CR]\-p.bool_mode=strict\f[R] a condition takes a
+Under \f[CR]\-p.bool.mode=strict\f[R] a condition takes a
 \f[CR]bool\f[R] only (decision 521).
 .IP
 .EX
@@ -1224,7 +1224,7 @@ message; \f[CR]||\f[R] (\(dqor else\(dq) lets the first win.
 .IP
 .EX
 [rud1]
-unpack(b\(dq15\(dq, t{%[0\-9A\-Fa\-f]+ | %[0\-9]+})
+unpack(b\(dq15\(dq, t{%[0..9A..Fa..f]+ | %[0..9]+})
 .EE
 .PP
 Output:
@@ -1265,7 +1265,7 @@ The template has to cover the data: bytes left over are an
 .IP
 .EX
 [rud1]
-unpack(b\(dqabz\(dq, t{%[a\-z]* \(dqz\(dq})
+unpack(b\(dqabz\(dq, t{%[a..z]* \(dqz\(dq})
 .EE
 .PP
 Output:
@@ -1425,9 +1425,9 @@ built by \f[CR]zig cc \-target wasm32\-wasi\f[R] that opens
 In C++, Rust, Java, Perl, Python and gp any code may open a file.
 Status: decided.
 .SS 36. A module is accepted by a proof
-\f[CR]my(s= use(\(dqsort\(dq, Sorting))\f[R] accepts the module only if
-its stored proof checks against the specification \f[CR]Sorting\f[R],
-chosen by the importer (the result sorted and a permutation).
+\f[CR]my(s= use(sort, Sorting))\f[R] accepts the module only if its
+stored proof checks against the specification \f[CR]Sorting\f[R], chosen
+by the importer (the result sorted and a permutation).
 The checker is the Lean kernel, against rud1\(aqs semantics in Lean.
 None of the languages named here does it at an import.
 Reason: \(dqno unit tests needed\(aq\(aq; the price, a proof covers only

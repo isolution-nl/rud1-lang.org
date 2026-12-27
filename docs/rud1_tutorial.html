@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -464,7 +464,7 @@ errors. <code>nat(bob)</code> is the way back, written out where it is meant.</p
 <p>Every holder gets a file with their share. Writing files changes the world outside the
 program, so rud1 first runs dry: it shows what it would write and writes nothing.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;format&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(format);
 my
 ( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |@ people ]
@@ -581,33 +581,38 @@ file as <code>Cas &lt;the brave&gt;</code>. Pasted into HTML as it is, <code>&lt
 tag and quietly vanish from the page; Dee's own firm, <code>Dee &amp; co</code>, would make a broken
 entity. Type the values: much higher quality code. An <code>html</code> keeps each value as it is,
 and each place of the page writes it only when the page is rendered (<code>say</code>, <code>%s</code>,
-<code>str(x)</code>), so no escape is forgotten and none is done twice. The markup comes from steps:
-<code>html(h).tag("li")</code> puts the element <code>li</code> around the value.</p>
+<code>str(x)</code>), so no escape is forgotten and none is done twice. An element is a record:
+<code>[tag: li, part: h]</code> is the element <code>li</code> with the value inside, and a list of them is
+a comprehension.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html);
 my(holders= [&quot;Ann&quot;, &quot;Bob&quot;, &quot;Cas &lt;the brave&gt;&quot;, &quot;Dee &amp; co&quot;]);
-my(items= [html(h).tag(&quot;li&quot;) | h &lt;- holders]);
-say(html(items).tag(&quot;ul&quot;));</code></td><td class="r"></td></tr>
+say(html([tag: ul, part: [[tag: li, part: h] | h &lt;- holders]]));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code class="long">&lt;ul&gt;&lt;li&gt;Ann&lt;/<wbr>li&gt;&lt;li&gt;Bob&lt;/<wbr>li&gt;&lt;li&gt;Cas &amp;lt;the brave&gt;&lt;/<wbr>li&gt;&lt;li&gt;Dee &amp;amp; co&lt;/<wbr>li&gt;&lt;/<wbr>ul&gt;</code></pre>
-<p>There is no step that lets text into the page unescaped, and no tag <code>script</code> or
+<p>Nothing lets text into the page unescaped, and there is no tag <code>script</code> or
 <code>style</code>, whose text no place escapes. An address is a place of its own: a link to
 <code>javascript:</code> is refused, however it is written (in capitals, with a tab inside), so Dee
 hears of it before the family does:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(&quot;html&quot;);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html);
 my(home= &quot;JavaScript:alert(&#39;hi&#39;)&quot;);
-say(html(&quot;Cas&quot;).tag(&quot;a&quot;).href(home));</code></td><td class="r"></td></tr>
+say(html([tag: a, href: home, part: &quot;Cas&quot;]));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:246:34
-  in html.address at lib/___0/__m/html.rud:246:34
-  in at at lib/___0/__m/html.rud:246:20
+<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:168:56
+  in html.address at lib/___0/__m/html.rud:168:56
+  in in_value at lib/___0/__m/html.rud:168:47
+  in attribute at lib/___0/__m/html.rud:149:15
+  in element at lib/___0/__m/html.rud:135:23
+  in in_text at lib/___0/__m/html.rud:189:5
+  in html at lib/___0/__m/html.rud:188:3
+  in html at lib/___0/__m/html.rud:178:3
   in 020.rud:3:5
   in say at 020.rud:3:1</code></pre>
 <p>The same holds for a URL (<code class="long">url("/<wbr>search").query("q", term)</code>, percent-encoded) and for SQL
 (<code class="long">sql("… WHERE name = ?", [name])</code>: a value beside the text, a table's name a <code>sql.table</code>): each context its own type, a value nested
-in another rendered inside-out, <code class="long">html("find").tag("a").href(url("/<wbr>search").query("q", term))</code>.</p>
+in another rendered inside-out, <code class="long">html([tag: a, href: url("/<wbr>search").query("q", term), part: "find"])</code>.</p>
 </body>
 </html>

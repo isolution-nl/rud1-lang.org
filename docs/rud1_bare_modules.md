@@ -1,8 +1,8 @@
 # rud1: the bare modules
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
-The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no("bare_002")`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
+The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no(bare_002)`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
 ## `bare_000`: embed and the name spaces env, fs, process (A98.1; queue 175)
 
@@ -18,7 +18,7 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 | `embed.dir("data")` | `._embed.dir("data")` |
 | `env.get(k)` | `._env.get(k)` (as [key](._env)) |
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
-| `process.start_time()` | `._process.start_time()` |
+| `process.[start:]` | `._process.[start:]` |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 

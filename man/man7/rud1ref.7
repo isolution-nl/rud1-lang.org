@@ -12,8 +12,8 @@ the help beside the runtime\(aqs tables (the REPL shows the same:
 The examples are checked.
 .SH The names of a module
 A module binds a name in one of three ways.
-\f[I]Lands\f[R] is what \f[CR]use(\(dqm\(dq, __MAIN__)\f[R] makes a bare
-name of; plain \f[CR]use(\(dqm\(dq)\f[R] lands nothing.
+\f[I]Lands\f[R] is what \f[CR]use(m, __MAIN__)\f[R] makes a bare name
+of; plain \f[CR]use(m)\f[R] lands nothing.
 .PP
 .TS
 tab(@);
@@ -44,7 +44,7 @@ T}@T{
 T}@T{
 X
 T}@T{
-it reads best with its module, as \f[CR]csv.rows\f[R]
+it reads best with its module, as \f[CR]csv.row\f[R]
 T}
 T{
 \f[CR]my.private(f(x)= \&...)\f[R]
@@ -67,15 +67,15 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]bare_002\f[R]: \f[CR]bare_002\f[R]
 .IP \(bu 2
-\f[B]bits\f[R]: \f[CR]binand\f[R], \f[CR]binnot\f[R], \f[CR]binor\f[R],
-\f[CR]binxor\f[R], \f[CR]bitand\f[R], \f[CR]bitclear\f[R],
-\f[CR]bitflip\f[R], \f[CR]bitneg\f[R], \f[CR]bitnegimply\f[R],
-\f[CR]bitor\f[R], \f[CR]bits\f[R], \f[CR]bitset\f[R],
+\f[B]bit\f[R]: \f[CR]binand\f[R], \f[CR]binnot\f[R], \f[CR]binor\f[R],
+\f[CR]binxor\f[R], \f[CR]bit\f[R], \f[CR]bitand\f[R],
+\f[CR]bitclear\f[R], \f[CR]bitflip\f[R], \f[CR]bitneg\f[R],
+\f[CR]bitnegimply\f[R], \f[CR]bitor\f[R], \f[CR]bitset\f[R],
 \f[CR]bittest\f[R], \f[CR]bitxor\f[R], \f[CR]shift\f[R]
 .IP \(bu 2
-\f[B]bool_mode\f[R]: \f[CR]bool_mode\f[R]
+\f[B]bool.mode\f[R]: \f[CR]bool.mode\f[R]
 .IP \(bu 2
-\f[B]ccy\f[R]: \f[CR]ccy\f[R], \f[CR]ccy.codes\f[R]
+\f[B]ccy\f[R]: \f[CR]ccy\f[R]
 .IP \(bu 2
 \f[B]control\f[R]: \f[CR].self\f[R], \f[CR]BEGIN\f[R], \f[CR]END\f[R],
 \f[CR]INIT\f[R], \f[CR]alias\f[R], \f[CR]and\f[R], \f[CR]defer\f[R],
@@ -87,9 +87,9 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]once\f[R], \f[CR]or\f[R], \f[CR]return\f[R], \f[CR]while\f[R],
 \f[CR]xor\f[R]
 .IP \(bu 2
-\f[B]csv\f[R]: \f[CR]csv\f[R], \f[CR]csv.columns\f[R],
+\f[B]csv\f[R]: \f[CR]csv\f[R], \f[CR]csv.column\f[R],
 \f[CR]csv.field\f[R], \f[CR]csv.line\f[R], \f[CR]csv.number\f[R],
-\f[CR]csv.records\f[R], \f[CR]csv.rows\f[R], \f[CR]csv.table\f[R]
+\f[CR]csv.record\f[R], \f[CR]csv.row\f[R], \f[CR]csv.table\f[R]
 .IP \(bu 2
 \f[B]data\f[R]: \f[CR]convert\f[R], \f[CR]pack\f[R],
 \f[CR]template\f[R], \f[CR]unpack\f[R]
@@ -102,17 +102,16 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]fs.tree.walk\f[R], \f[CR]fs.tree.which\f[R]
 .IP \(bu 2
 \f[B]hash\f[R]: \f[CR]hash\f[R], \f[CR]hash.sha256\f[R],
-\f[CR]hash.sha256_hex\f[R]
+\f[CR]hash.str\f[R]
 .IP \(bu 2
-\f[B]html\f[R]: \f[CR]html\f[R], \f[CR]html.attr\f[R],
-\f[CR]html.html\f[R], \f[CR]html.render\f[R], \f[CR]html.str\f[R],
-\f[CR]html.tag\f[R]
+\f[B]html\f[R]: \f[CR]html\f[R], \f[CR]html.html\f[R],
+\f[CR]html.str\f[R]
 .IP \(bu 2
-\f[B]io\f[R]: \f[CR].buffer.bytes\f[R], \f[CR].buffer.mode\f[R],
+\f[B]io\f[R]: \f[CR].buffer\f[R], \f[CR].buffer.mode\f[R],
 \f[CR].buffer.size\f[R], \f[CR].chunks\f[R], \f[CR].close\f[R],
 \f[CR].default\f[R], \f[CR].does_chomp\f[R], \f[CR].dup2\f[R],
 \f[CR].flush\f[R], \f[CR].print\f[R], \f[CR].read\f[R],
-\f[CR].read.bytes.max\f[R], \f[CR].say\f[R], \f[CR].sep\f[R],
+\f[CR].read.max\f[R], \f[CR].say\f[R], \f[CR].sep\f[R],
 \f[CR].write\f[R], \f[CR]fs\f[R], \f[CR]fs.can_read\f[R],
 \f[CR]fs.can_run\f[R], \f[CR]fs.can_write\f[R], \f[CR]fs.cat\f[R],
 \f[CR]fs.chmod\f[R], \f[CR]fs.cwd\f[R], \f[CR]fs.exists\f[R],
@@ -125,15 +124,15 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]lists\f[R]: \f[CR].[\&...]\f[R], \f[CR].delete\f[R],
 \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R], \f[CR]col\f[R],
-\f[CR]delete\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]field\f[R],
-\f[CR]fold\f[R], \f[CR]int.max\f[R], \f[CR]int.min\f[R],
-\f[CR]int.prod\f[R], \f[CR]int.sort\f[R], \f[CR]int.sum\f[R],
-\f[CR]len\f[R], \f[CR]named\f[R], \f[CR]nat.max\f[R],
-\f[CR]nat.min\f[R], \f[CR]nat.prod\f[R], \f[CR]nat.sort\f[R],
-\f[CR]nat.sum\f[R], \f[CR]random.stream\f[R], \f[CR]rat.max\f[R],
-\f[CR]rat.min\f[R], \f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R],
-\f[CR]rat.sum\f[R], \f[CR]repeat\f[R], \f[CR]reverse\f[R],
-\f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R], \f[CR]sint.max\f[R],
+\f[CR]delete\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]fold\f[R],
+\f[CR]int.max\f[R], \f[CR]int.min\f[R], \f[CR]int.prod\f[R],
+\f[CR]int.sort\f[R], \f[CR]int.sum\f[R], \f[CR]len\f[R],
+\f[CR]named\f[R], \f[CR]nat.max\f[R], \f[CR]nat.min\f[R],
+\f[CR]nat.prod\f[R], \f[CR]nat.sort\f[R], \f[CR]nat.sum\f[R],
+\f[CR]random.stream\f[R], \f[CR]rat.max\f[R], \f[CR]rat.min\f[R],
+\f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R], \f[CR]rat.sum\f[R],
+\f[CR]repeat\f[R], \f[CR]reverse\f[R], \f[CR]scan\f[R],
+\f[CR]select\f[R], \f[CR]set\f[R], \f[CR]sint.max\f[R],
 \f[CR]sint.min\f[R], \f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R],
 \f[CR]sint.sum\f[R], \f[CR]sort\f[R], \f[CR]srat.max\f[R],
 \f[CR]srat.min\f[R], \f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R],
@@ -149,12 +148,12 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]exp\f[R], \f[CR]floor\f[R], \f[CR]gcd\f[R], \f[CR]lcm\f[R],
 \f[CR]lift\f[R], \f[CR]log\f[R], \f[CR]logint\f[R], \f[CR]max\f[R],
 \f[CR]min\f[R], \f[CR]near\f[R], \f[CR]oo\f[R], \f[CR]prod\f[R],
-\f[CR]random\f[R], \f[CR]round\f[R], \f[CR]round.half_random\f[R],
-\f[CR]round.half_to_away\f[R], \f[CR]round.half_to_even\f[R],
-\f[CR]round.half_to_minus_oo\f[R], \f[CR]round.half_to_odd\f[R],
-\f[CR]round.half_to_oo\f[R], \f[CR]round.half_to_zero\f[R],
-\f[CR]sqrt\f[R], \f[CR]sqrtint\f[R], \f[CR]sqrtnint\f[R],
-\f[CR]sum\f[R], \f[CR]truncate\f[R], \f[CR]valuation\f[R]
+\f[CR]random\f[R], \f[CR]round\f[R], \f[CR]round.half.away\f[R],
+\f[CR]round.half.down\f[R], \f[CR]round.half.even\f[R],
+\f[CR]round.half.odd\f[R], \f[CR]round.half.random\f[R],
+\f[CR]round.half.up\f[R], \f[CR]round.half.zero\f[R], \f[CR]sqrt\f[R],
+\f[CR]sqrtint\f[R], \f[CR]sqrtnint\f[R], \f[CR]sum\f[R],
+\f[CR]truncate\f[R], \f[CR]valuation\f[R]
 .IP \(bu 2
 \f[B]operators\f[R]: \f[CR]!\f[R], \f[CR]!=\f[R], \f[CR]!==\f[R],
 \f[CR]#\f[R], \f[CR]%\f[R], \f[CR]%=\f[R], \f[CR]*\f[R], \f[CR]*=\f[R],
@@ -174,12 +173,12 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].id2msg\f[R], \f[CR].sys\f[R], \f[CR]abort\f[R], \f[CR]alert\f[R],
 \f[CR]cat\f[R], \f[CR]dbg\f[R], \f[CR]embed\f[R], \f[CR]embed.dir\f[R],
 \f[CR]env\f[R], \f[CR]env.get\f[R], \f[CR]err\f[R], \f[CR]error\f[R],
-\f[CR]errorf\f[R], \f[CR]exit\f[R], \f[CR]exit_status\f[R],
-\f[CR]info\f[R], \f[CR]mark\f[R], \f[CR]mark_once\f[R],
-\f[CR]mark_once_if\f[R], \f[CR]notice\f[R], \f[CR]now\f[R],
+\f[CR]errorf\f[R], \f[CR]exit\f[R], \f[CR]exit.status\f[R],
+\f[CR]info\f[R], \f[CR]mark\f[R], \f[CR]mark.once\f[R],
+\f[CR]mark.once.if\f[R], \f[CR]notice\f[R], \f[CR]now\f[R],
 \f[CR]opt\f[R], \f[CR]opt.usage\f[R], \f[CR]panic\f[R],
-\f[CR]process\f[R], \f[CR]process.start_time\f[R], \f[CR]time\f[R],
-\f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R], \f[CR]warn\f[R]
+\f[CR]process\f[R], \f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R],
+\f[CR]violation\f[R], \f[CR]warn\f[R]
 .IP \(bu 2
 \f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.join\f[R], \f[CR]sql.sql\f[R],
 \f[CR]sql.str\f[R]
@@ -200,22 +199,21 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].signal.usr1\f[R], \f[CR].signal.usr2\f[R],
 \f[CR].signal.wait\f[R], \f[CR].task\f[R], \f[CR].ticker\f[R],
 \f[CR].tid\f[R], \f[CR].timeout\f[R], \f[CR].try\f[R],
-\f[CR].yield_every\f[R], \f[CR]pipe\f[R], \f[CR]signal\f[R],
-\f[CR]task\f[R], \f[CR]timer\f[R]
+\f[CR].yield\f[R], \f[CR]pipe\f[R], \f[CR]signal\f[R], \f[CR]task\f[R],
+\f[CR]timer\f[R]
 .IP \(bu 2
 \f[B]text\f[R]: \f[CR].case\f[R], \f[CR].case.first\f[R],
 \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R], \f[CR]NFKC\f[R],
 \f[CR]NFKD\f[R], \f[CR]codepoint\f[R], \f[CR]grapheme\f[R],
 \f[CR]match\f[R], \f[CR]matchall\f[R], \f[CR]regex\f[R],
 \f[CR]split\f[R], \f[CR]str.chomp\f[R], \f[CR]str.contains\f[R],
-\f[CR]str.eq_canonical_caseless\f[R], \f[CR]str.eq_caseless\f[R],
 \f[CR]str.fc\f[R], \f[CR]str.index\f[R], \f[CR]str.is_cased\f[R],
 \f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
 \f[CR]str.is_titlecase\f[R], \f[CR]str.is_uppercase\f[R],
 \f[CR]str.join\f[R], \f[CR]str.lc\f[R], \f[CR]str.lcfirst\f[R],
 \f[CR]str.split\f[R], \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R],
-\f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
-\f[CR]str.unicode_version\f[R], \f[CR]subst\f[R], \f[CR]unicode\f[R]
+\f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R], \f[CR]subst\f[R],
+\f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
@@ -304,7 +302,7 @@ whether the task t still runs
 waits for the task t to end: of a do: task its value, of a
 child\-process its exit value, the error [child.signal] when a signal
 ended it
-.SS \f[CB]h.[buffer.bytes:]\f[B] (io)
+.SS \f[CB]h.[buffer:]\f[B] (io)
 the bytes the handle h holds now: read ahead and not yet read (stdin),
 written and not yet written out (stdout, stderr)
 .SS \f[CB]h.[buffer.mode: m]\f[B] (io)
@@ -330,7 +328,7 @@ str.[case: lower, case.first: title](\(dqOSLO\(dq) is \(dqOslo\(dq
 .SS \f[CB]h.[chunks: n]\f[B] (io)
 the handle h with items of n characters each, the last one shorter, for
 input without lines: for(c <\- h.[chunks: 65536], \&...); a new handle
-on the same stream, h unchanged; a read.bytes.max: given bounds what the
+on the same stream, h unchanged; a read.max: given bounds what the
 chunks give together; h.[chunks:] reads it, null where none is set
 .SS \f[CB]h._close()\f[B] (io)
 closes the handle h; L._close() each handle of the list L; ._close()
@@ -393,15 +391,15 @@ pipe(): cmd._run(out: pipe())
 the texts of v to the handle h, no newline; ._print(\&...)
 standard output\(aqs
 .SS \f[CB]h._read(timeout)\f[B] (io)
-the rest of the handle h, read to its end, at most h.[read.bytes.max:]
-bytes (past it an error, never a cut); ._read() standard input\(aqs;
-undef when nothing came within timeout seconds
-.SS \f[CB]h.[read.bytes.max: n]\f[B] (io)
+the rest of the handle h, read to its end, at most h.[read.max:] bytes
+(past it an error, never a cut); ._read() standard input\(aqs; undef
+when nothing came within timeout seconds
+.SS \f[CB]h.[read.max: n]\f[B] (io)
 the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
 parts, for(x <\- h, \&...)
 or for(c <\- h.[chunks: n], \&...)); a new handle on the same stream, h
-unchanged; h.[read.bytes.max:] reads it
+unchanged; h.[read.max:] reads it
 .SS \f[CB]._report(v)\f[B] (tasks)
 a report v in the queue of the task\(aqs starter; without v, ._report(),
 whether a report of a task this one started waits; ._report.take() the
@@ -489,10 +487,10 @@ the tries of the child\-process t so far, its retries counted
 .SS \f[CB]h._write(x)\f[B] (io)
 the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output\(aqs
-.SS \f[CB]t.[yield_every: n]\f[B] (tasks)
+.SS \f[CB]t.[yield: n]\f[B] (tasks)
 the task t with n steps between its turns, given before its run (ARU):
-task(f).[yield_every: 1].run() turns at every round; 250 by default,
-\-p.task.yield_every=N
+task(f).[yield: 1].run() turns at every round; 250 by default,
+\-p.task.yield=N
 .SS \f[CB]a / b\f[B] (operators)
 the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an error
 .SS \f[CB]a // b\f[B] (operators)
@@ -642,11 +640,10 @@ x= x \(ha e: x a mut name or a place, evaluated once
 Perl\(aqs case names as aliases of rud1\(aqs (AHB A, AHE; the author,
 2026\-12\-03: \(dqA, as (almost user\-level) aliases.
 So \f[CR]._str.[case.first: title]\f[R] remains the canonical name.
-use(\(dqperlish\(dq)\(dq, then \(dqMaybe make it
-\f[CR]use(\(dq_perlish\(dq)\f[R] ?\(dq)
+use(perlish)\(dq, then \(dqMaybe make it \f[CR]use(_perlish)\f[R] ?\(dq)
 .PP
-\f[CR]use(\(dq_perlish\(dq)\f[R], a statement, gives to the end of its
-block each alias as a dot\-underscore name, \f[CR]s._ucfirst()\f[R] and
+\f[CR]use(_perlish)\f[R], a statement, gives to the end of its block
+each alias as a dot\-underscore name, \f[CR]s._ucfirst()\f[R] and
 \f[CR].ucfirst\f[R] in a \f[CR]._\f[R] chain, and in the name space
 \f[CR]str\f[R], \f[CR]str.ucfirst(s)\f[R]; the canonical names stay, and
 the normalized form shows them.
@@ -664,9 +661,9 @@ lcfirst \(-> str.[case.first: lower]
 fc \(-> str.[case: fold]
 .IP
 .EX
-? use(\(dq_perlish\(dq); [\(dq \(dq._join(\(dqa red fox\(dq._splitw.ucfirst()), str.uc(\(dq\(ss\(dq), \(dqABC\(dq._lcfirst()]
+? use(_perlish); [\(dq \(dq._join(\(dqa red fox\(dq._splitw.ucfirst()), str.uc(\(dq\(ss\(dq), \(dqABC\(dq._lcfirst()]
 > [\(dqA Red Fox\(dq,\(dqSS\(dq,\(dqaBC\(dq]
-? use(\(dq_perlish\(dq); [[\(dqAb\(dq, \(dqcD\(dq]._lc(), str.fc(\(dqStra\(sse\(dq)]
+? use(_perlish); [[\(dqAb\(dq, \(dqcD\(dq]._lc(), str.fc(\(dqStra\(sse\(dq)]
 > [[\(dqab\(dq,\(dqcd\(dq],\(dqstrasse\(dq]
 .EE
 .SS \f[CB]abort(\(atv)\f[B] (program)
@@ -762,7 +759,7 @@ env.get(k) \(-> ._env.get(k) \-\- as [key](._env)
 fs.read(p) \(-> ._fs.read(p) \-\- as the other fs.
 functions
 .IP \(bu 2
-process.start_time() \(-> ._process.start_time()
+process.[start:] \(-> ._process.[start:]
 .SS \f[CB]bare_001\f[B] (bare_001)
 the bare I/O on the standard handles (A105)
 .PP
@@ -872,7 +869,7 @@ return(v) \(-> ._return(v) \-\- the function\(aqs end with v (AID,
 .SS \f[CB]ber\f[B] (types)
 the aspect of bytes as ASN.1\(aqs BER compressed integers (Perl\(aqs w),
 the high group first
-.SS \f[CB]binand(a, b)\f[B] (bits)
+.SS \f[CB]binand(a, b)\f[B] (bit)
 the bits of a and b both set; a negative number as in two\(aqs
 complement
 .IP
@@ -880,7 +877,7 @@ complement
 ? ._binand(12, 10)
 > 8
 .EE
-.SS \f[CB]binnot(a)\f[B] (bits)
+.SS \f[CB]binnot(a)\f[B] (bit)
 every bit flipped, two\(aqs complement
 .IP
 .EX
@@ -897,21 +894,39 @@ k below 0 (gp\(aqs binomial; AHO)
 ? binomial(\-1, 3)
 > \-1
 .EE
-.SS \f[CB]binor(a, b)\f[B] (bits)
+.SS \f[CB]binor(a, b)\f[B] (bit)
 the bits of a or b set
 .IP
 .EX
 ? ._binor(12, 10)
 > 14
 .EE
-.SS \f[CB]binxor(a, b)\f[B] (bits)
+.SS \f[CB]binxor(a, b)\f[B] (bit)
 the bits set in one of a and b
 .IP
 .EX
 ? ._binxor(12, 10)
 > 6
 .EE
-.SS \f[CB]bitand(a, b)\f[B] (bits)
+.SS \f[CB]bit\f[B] (bit)
+the bit functions as bare names (ARN, the author, 2026\-12\-20:
+\(dqyes\(dq)
+.PP
+use(bit, __MAIN__) gives binand, binnot, binor, binxor, bitand,
+bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
+bitxor to the program, each another name of the language\(aqs
+\&._bitand(a, b), \&...; a list lands a part: use(bit, __MAIN__,
+[bitand, bitor]).
+After a plain use(bit), bit.bitand(a, b) is ._bitand(a, b).
+Without either, a._bitand(b) and ._bitand(a, b) work.
+Why a module: the bare modules stay small, and few programs work on
+bits.
+.IP
+.EX
+? use(bit, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
+> [2,7,5]
+.EE
+.SS \f[CB]bitand(a, b)\f[B] (bit)
 the same as \f[CR]binand\f[R] (gp\(aqs name)
 .IP
 .EX
@@ -920,7 +935,7 @@ the same as \f[CR]binand\f[R] (gp\(aqs name)
 .EE
 .PP
 Calls: \f[CR]binand\f[R]
-.SS \f[CB]bitclear(x, n)\f[B] (bits)
+.SS \f[CB]bitclear(x, n)\f[B] (bit)
 x with bit n off; \f[CR]binxor\f[R], for no number of all but one bit
 (A03)
 .IP
@@ -931,7 +946,7 @@ x with bit n off; \f[CR]binxor\f[R], for no number of all but one bit
 .PP
 Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 \f[CR]if\f[R]
-.SS \f[CB]bitflip(x, n)\f[B] (bits)
+.SS \f[CB]bitflip(x, n)\f[B] (bit)
 x with bit n the other way
 .IP
 .EX
@@ -940,7 +955,7 @@ x with bit n the other way
 .EE
 .PP
 Calls: \f[CR]__CORE__.bit\f[R], \f[CR]binxor\f[R]
-.SS \f[CB]bitneg(x, \(atn[...1])\f[B] (bits)
+.SS \f[CB]bitneg(x, \(atn[...1])\f[B] (bit)
 every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
 .IP
 .EX
@@ -950,7 +965,7 @@ every bit flipped; of n[0] >= 0 only the low n[0] bits are kept (gp)
 .PP
 Calls: \f[CR]__CORE__.bit\f[R], \f[CR]binand\f[R], \f[CR]binnot\f[R],
 \f[CR]if\f[R], \f[CR]or\f[R]
-.SS \f[CB]bitnegimply(x, y)\f[B] (bits)
+.SS \f[CB]bitnegimply(x, y)\f[B] (bit)
 the bits of x not in y
 .IP
 .EX
@@ -959,7 +974,7 @@ the bits of x not in y
 .EE
 .PP
 Calls: \f[CR]binand\f[R], \f[CR]binnot\f[R]
-.SS \f[CB]bitor(a, b)\f[B] (bits)
+.SS \f[CB]bitor(a, b)\f[B] (bit)
 the same as \f[CR]binor\f[R] (gp\(aqs name)
 .IP
 .EX
@@ -968,25 +983,7 @@ the same as \f[CR]binor\f[R] (gp\(aqs name)
 .EE
 .PP
 Calls: \f[CR]binor\f[R]
-.SS \f[CB]bits\f[B] (bits)
-the bit functions as bare names (ARN, the author, 2026\-12\-20:
-\(dqyes\(dq)
-.PP
-use(\(dqbits\(dq, __MAIN__) gives binand, binnot, binor, binxor, bitand,
-bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
-bitxor to the program, each another name of the language\(aqs
-\&._bitand(a, b), \&...; a list lands a part: use(\(dqbits\(dq,
-__MAIN__, [\(dqbitand\(dq, \(dqbitor\(dq]).
-After a plain use(\(dqbits\(dq), bits.bitand(a, b) is ._bitand(a, b).
-Without either, a._bitand(b) and ._bitand(a, b) work.
-Why a module: the bare modules stay small, and few programs work on
-bits.
-.IP
-.EX
-? use(\(dqbits\(dq, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
-> [2,7,5]
-.EE
-.SS \f[CB]bitset(x, n)\f[B] (bits)
+.SS \f[CB]bitset(x, n)\f[B] (bit)
 x with bit n on
 .IP
 .EX
@@ -996,7 +993,7 @@ x with bit n on
 .PP
 Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 \f[CR]if\f[R]
-.SS \f[CB]bittest(x, n)\f[B] (bits)
+.SS \f[CB]bittest(x, n)\f[B] (bit)
 whether bit n of x is on
 .IP
 .EX
@@ -1006,7 +1003,7 @@ whether bit n of x is on
 .PP
 Calls: \f[CR]__CORE__.bit\f[R], \f[CR]__CORE__.bit_sign\f[R],
 \f[CR]if\f[R]
-.SS \f[CB]bitxor(a, b)\f[B] (bits)
+.SS \f[CB]bitxor(a, b)\f[B] (bit)
 the same as \f[CR]binxor\f[R] (gp\(aqs name)
 .IP
 .EX
@@ -1018,7 +1015,7 @@ Calls: \f[CR]binxor\f[R]
 .SS \f[CB]bool(x)\f[B] (types)
 x as a bool: bool() the type, bool(1) True; of a str the bool it writes,
 bool(\(dqFalse\(dq) is False (AQP)
-.SS \f[CB]bool_mode\f[B] (bool_mode)
+.SS \f[CB]bool.mode\f[B] (bool.mode)
 what a condition takes (ARW, 2026\-12\-21; before, lax_bool and
 \-p.condition)
 .PP
@@ -1033,22 +1030,21 @@ caster its block gives, .bool.
 { T= \&...
 } (ASH 96); under strict a condition takes a bool only (decision 521),
 and bool(x) is written.
-From outside, \-p.bool_mode=strict, it binds the code; in code
-use(\(dqbool_mode\(dq).strict() asks strict conditions to the end of the
-block, and use(\(dqbool_mode\(dq).lax() lax ones, written out where a
-company policy (a file of an overlay\(aqs __h/init_leave/ with
-use(\(dqbool_mode\(dq).strict();) moved the default to strict.
-The normalized code shows each condition under
-use(\(dqbool_mode\(dq).lax() as its comparison (n != 0, #L != 0), or as
-bool(x) where the type is not seen in the code; a text or [byte] literal
-as written.
+From outside, \-p.bool.mode=strict, it binds the code; in code
+use(bool.mode).strict() asks strict conditions to the end of the block,
+and use(bool.mode).lax() lax ones, written out where a company policy (a
+file of an overlay\(aqs __h/init_leave/ with use(bool.mode).strict();)
+moved the default to strict.
+The normalized code shows each condition under use(bool.mode).lax() as
+its comparison (n != 0, #L != 0), or as bool(x) where the type is not
+seen in the code; a text or [byte] literal as written.
 A literal condition is fixed when compiled, the compile error \(dqthis
 branch never runs\(dq (ALU), and so is a list written out (479).
 The module itself binds nothing: the two switches are all there is to
 it.
 .IP
 .EX
-? use(\(dqbool_mode\(dq).lax(); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
+? use(bool.mode).lax(); my(f(L)= if(L, \(dqy\(dq, \(dqn\(dq)); f([0])
 > \(dqy\(dq
 .EE
 .SS \f[CB]call(f, L)\f[B] (lists)
@@ -1088,36 +1084,32 @@ author, 2026\-12\-02: \(dqwe could start with a minimal implementation:
 CNY, EUR, GBP, JPY, USD, XTS, XXX.\(dq; 2026\-12\-03: \(dqAdd one per
 different nr of decimals than 0 or 2.\(dq)
 .PP
-A module: use(\(dqccy\(dq) gives the types ccy_CNY, ccy_EUR, ccy_GBP,
-ccy_USD (2 decimals), ccy_JPY (0), ccy_KWD (3), ccy_CLF (4), ccy_XTS
-(the code for tests) and ccy_XXX (no currency), these two without a
-minor unit: exact, any number of decimals.
-Each is a type of the using block, read and written by its presentation
-(A05): ccy_EUR(\(dq12.34\(dq), str(ccy_JPY(1500)) is \(dq1500\(dq; its
-parts are .code (\(dqEUR\(dq), .numeric (978) and .decimals (2; oo for
-XTS and XXX).
-Two currencies never mix (A05): ccy_EUR(1) + ccy_USD(1) is an error; a
-program converts by the number and its own rate, ccy_EUR(srat(x) *
+A module: use(ccy) gives the enum ccy, the currencies by their codes:
+ccy.EUR is one, str(ccy.EUR) its code \(dqEUR\(dq, uint(ccy.EUR) its
+number 978, ccy() all of them in the order of the table.
+And for the amounts a type per currency, of the same name:
+ccy.EUR(\(dq12.34\(dq), str(ccy.JPY(1500)) is \(dq1500\(dq.
+They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0),
+ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no
+currency), these two without a minor unit: exact, any number of
+decimals.
+ccy.EUR.decimals is 2 (oo for XTS and XXX).
+Two currencies never mix (A05): ccy.EUR(1) + ccy.USD(1) is an error; a
+program converts by the number and its own rate, ccy.EUR(srat(x) *
 rate).
 The table below is written as a generator from SIX\(aqs list\-one.xml
-(ISO 4217, the current codes) would write it: one line a currency, its
-alphabetic code, numeric code and minor units (CcyMnrUnts; N.A.
-as %s).
+(ISO 4217, the current codes) would write it: a type and a presentation
+for each alphabetic code, by its minor units (CcyMnrUnts; N.A.
+as %s), and its numeric code in the enum.
 The generator and its check per release come later.
 ?
-use(\(dqccy\(dq); [ccy_EUR(\(dq12.34\(dq), str(ccy_JPY(1500)),
-ccy_EUR.code, ccy_EUR.numeric, ccy_KWD.decimals] >
+use(ccy); [ccy.EUR(\(dq12.34\(dq), str(ccy.JPY(1500)), str(ccy.EUR),
+uint(ccy.EUR), ccy.KWD.decimals] >
 [12.34,\(dq1500\(dq,\(dqEUR\(dq,978,3] ?
-use(\(dqccy\(dq); str(ccy_XTS(\(dq0.125\(dq) + ccy_XTS(1)) >
-\(dq1.125\(dq
-.SS \f[CB]ccy.codes()\f[B] (ccy)
-the alphabetic codes of the module\(aqs currencies, in the order of the
-table
-.IP
-.EX
-? use(\(dqccy\(dq); ccy.codes()
-> [\(dqCNY\(dq,\(dqEUR\(dq,\(dqGBP\(dq,\(dqJPY\(dq,\(dqKWD\(dq,\(dqCLF\(dq,\(dqUSD\(dq,\(dqXTS\(dq,\(dqXXX\(dq]
-.EE
+use(ccy); [str(c) | c <\- ccy()] >
+[\(dqCNY\(dq,\(dqEUR\(dq,\(dqGBP\(dq,\(dqJPY\(dq,\(dqKWD\(dq,\(dqCLF\(dq,\(dqUSD\(dq,\(dqXTS\(dq,\(dqXXX\(dq]
+?
+use(ccy); str(ccy.XTS(\(dq0.125\(dq) + ccy.XTS(1)) > \(dq1.125\(dq
 .SS \f[CB]ceil(x, \(atstep[...1])\f[B] (numbers)
 the least whole number not below x; with a step, the least multiple of
 it (UF, VA)
@@ -1182,13 +1174,13 @@ CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author,
 2026\-12\-01: \(dqA, an then ask the community\-to\-be, to deliver
 more.\(dq)
 .PP
-A module: use(\(dqcsv\(dq); \f[CR]csv.rows\f[R](s, \(dq,\(dq) reads the
-str s as rows, each a list of its fields (str); \f[CR]csv.table\f[R](s,
+A module: use(csv); \f[CR]csv.row\f[R](s, \(dq,\(dq) reads the str s as
+rows, each a list of its fields (str); \f[CR]csv.table\f[R](s,
 \(dq,\(dq) the same rows, checked against the first, the header;
-\f[CR]csv.records\f[R](s, \(dq,\(dq) each row after the header as a dict
-by it; \f[CR]csv.columns\f[R](h, \(dq2,name\(dq) the columns a list
-names in the header h; \f[CR]csv.line\f[R](fs, \(dq,\(dq) writes a row
-back, \f[CR]csv.field\f[R](f, \(dq,\(dq) one field of it, and
+\f[CR]csv.record\f[R](s, \(dq,\(dq) each row after the header as a dict
+by it; \f[CR]csv.column\f[R](h, \(dq2,name\(dq) the columns a list names
+in the header h; \f[CR]csv.line\f[R](fs, \(dq,\(dq) writes a row back,
+\f[CR]csv.field\f[R](f, \(dq,\(dq) one field of it, and
 \f[CR]csv.number\f[R](s) reads a field as a number where it is one.
 The separator is \(dq,\(dq for CSV, \(dq\(rst\(dq for TSV, or another
 one character (not \(dq, CR or LF); TSV is quoted as CSV is (as
@@ -1208,14 +1200,14 @@ Each error names the line where it is.
 Not here (the community is invited to deliver more): a separator of more
 than one character, other quote or escape characters, comments, the
 types of the fields (they stay str).
-.SS \f[CB]csv.columns(h, cols)\f[B] (csv)
+.SS \f[CB]csv.column(h, cols)\f[B] (csv)
 the columns that the str cols names in the header h, as indexes from 0
 in the order named: a list split by \(dq,\(dq, each a name of h, a
 number from 1, or a range of numbers, 2\-4, 3\- (to the last); a number
 that is also a name of h is refused, as is a name not in h
 .IP
 .EX
-? use(\(dqcsv\(dq); csv.columns([\(dqid\(dq, \(dqname\(dq, \(dqn\(dq], \(dqn,1\-2,name\(dq)
+? use(csv); csv.column([\(dqid\(dq, \(dqname\(dq, \(dqn\(dq], \(dqn,1\-2,name\(dq)
 > [2,0,1,1]
 .EE
 .PP
@@ -1228,18 +1220,18 @@ sep: in quotes, each \(dq doubled, where it holds sep, a \(dq, a CR or a
 LF
 .IP
 .EX
-? use(\(dqcsv\(dq); [csv.field(\(dqa\(dq, \(dq,\(dq), csv.field(\(dqa,b\(dq, \(dq,\(dq), csv.field(\(dqsay \(rs\(dqhi\(rs\(dq\(dq, \(dq\(rst\(dq)]
+? use(csv); [csv.field(\(dqa\(dq, \(dq,\(dq), csv.field(\(dqa,b\(dq, \(dq,\(dq), csv.field(\(dqsay \(rs\(dqhi\(rs\(dq\(dq, \(dq\(rst\(dq)]
 > [\(dqa\(dq,\(dq\(rs\(dqa,b\(rs\(dq\(dq,\(dq\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]csv.csv_check\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
+Calls: \f[CR]csv.check\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
 \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]csv.line(fs, sep)\f[B] (csv)
 the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end
 .IP
 .EX
-? use(\(dqcsv\(dq); csv.line([\(dqa\(dq, \(dqb,c\(dq, \(dq\(dq], \(dq,\(dq)
+? use(csv); csv.line([\(dqa\(dq, \(dqb,c\(dq, \(dq\(dq], \(dq,\(dq)
 > \(dqa,\(rs\(dqb,c\(rs\(dq,\(dq
 .EE
 .PP
@@ -1250,46 +1242,46 @@ sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)
 .IP
 .EX
-? use(\(dqcsv\(dq); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq7\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
+? use(csv); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq7\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
 > [[\-1.25], [7], [,], [,]]
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 \f[CR]or\f[R], \f[CR]uint\f[R]
-.SS \f[CB]csv.records(s, sep)\f[B] (csv)
+.SS \f[CB]csv.record(s, sep)\f[B] (csv)
 the rows of the CSV or TSV text s after its first, the header: each a
 dict of its fields by the header\(aqs names, in their order; refused as
 table refuses
 .IP
 .EX
-? use(\(dqcsv\(dq); csv.records(\(dqname,n\(rsnab,1\(rsncd,2\(rsn\(dq, \(dq,\(dq)
+? use(csv); csv.record(\(dqname,n\(rsnab,1\(rsncd,2\(rsn\(dq, \(dq,\(dq)
 > [[name:\(dqab\(dq,n:\(dq1\(dq], [name:\(dqcd\(dq,n:\(dq2\(dq]]
 .EE
 .PP
 Calls: \f[CR]csv.table\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
-.SS \f[CB]csv.rows(s, sep)\f[B] (csv)
+.SS \f[CB]csv.row(s, sep)\f[B] (csv)
 the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
 each a list of its fields (str); an empty s has none
 .IP
 .EX
-? use(\(dqcsv\(dq); csv.rows(\(dqa,\(rs\(dqb,c\(rs\(dq\(rsr\(rsn\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq,2\(rsn\(dq, \(dq,\(dq)
+? use(csv); csv.row(\(dqa,\(rs\(dqb,c\(rs\(dq\(rsr\(rsn\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq,2\(rsn\(dq, \(dq,\(dq)
 > [[\(dqa\(dq,\(dqb,c\(dq], [\(dqsay \(rs\(dqhi\(rs\(dq\(dq,\(dq2\(dq]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]csv.csv_check\f[R], \f[CR]error\f[R],
+Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]error\f[R],
 \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R],
 \f[CR]while\f[R]
 .SS \f[CB]csv.table(s, sep)\f[B] (csv)
-the rows of the CSV or TSV text s, as rows gives them, its first the
+the rows of the CSV or TSV text s, as row gives them, its first the
 header: refused where the header names a column twice or a row has more
 or fewer fields than it
 .IP
 .EX
-? use(\(dqcsv\(dq); csv.table(\(dqname,n\(rsnab,1\(rsn\(dq, \(dq,\(dq)
+? use(csv); csv.table(\(dqname,n\(rsnab,1\(rsn\(dq, \(dq,\(dq)
 > [[\(dqname\(dq,\(dqn\(dq], [\(dqab\(dq,\(dq1\(dq]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]csv.rows\f[R], \f[CR]error\f[R],
+Calls: \f[CR]and\f[R], \f[CR]csv.row\f[R], \f[CR]error\f[R],
 \f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
 \f[CR]str\f[R]
 .SS \f[CB]dbg(\(atv)\f[B] (program)
@@ -1351,17 +1343,14 @@ errorf(\(dqbad %d\(dq, 3)
 a message that is not defined: the host writes its dying message
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]exit_status()\f[B] (program)
-the status of the exit under way; undef while none
+.SS \f[CB]exit.status()\f[B] (program)
+the status of the exit under way, in a defer or in a function a defer
+calls; undef while none is
 .SS \f[CB]exp(x)\f[B] (numbers)
 e to the power x, exact: exp(0) is 1, exp(1) is e
 .SS \f[CB]f64(x)\f[B] (types)
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not
 built yet
-.SS \f[CB]field(v, \(dqf\(dq)\f[B] (lists)
-the element or part of v named f: field([a: 1], \(dqa\(dq) is 1;
-field(v, \(dq_f\(dq)(\&...)
-a part of the language\(aqs
 .SS \f[CB]floor(x, \(atstep[...1])\f[B] (numbers)
 the greatest whole number not above x; with a step, the greatest
 multiple of it (UF, VA)
@@ -1400,8 +1389,8 @@ printf formats as templates of parts (Handover 0c; decisions 323 to 328)
 Perl\(aqs sprintf(s, ...)
 writes; \f[CR]format.sprintf\f[R](s, \(atv) packs the values with it and
 gives the text.
-A module (decision 651): use(\(dqformat\(dq);
-format.sprintf(\(dq%5d\(dq, 42) (scripts/format_check.rud).
+A module (decision 651): use(format); format.sprintf(\(dq%5d\(dq, 42)
+(scripts/format_check.rud).
 A conversion that is not translated yet is an error that names it
 (\(dqnot yet\(dq).
 .SS \f[CB]format.format(s)\f[B] (format)
@@ -1412,7 +1401,7 @@ it reads too, and its tree holds the padding: plain values go through
 sprintf (A117)
 .IP
 .EX
-? use(\(dqformat\(dq);
+? use(format);
 ? format.format(\(dq%s|%s\(dq)
 > t{(*policy.pack.unverified: 2) a* \(dq|\(dq a*}
 ? str(pack([\(dqab\(dq, \(dqcd\(dq], format.format(\(dq%s|%s\(dq)))
@@ -1434,7 +1423,7 @@ yet\(dq).
 precision: %N$ takes value N, a value as often as fields take it (AQE):
 .IP
 .EX
-? use(\(dqformat\(dq);
+? use(format);
 ? format.sprintf(\(dq%5d|%\-4s|\(dq, 42, \(dqab\(dq)
 > \(dq   42|ab  |\(dq
 ? format.sprintf(\(dq%.3f %x %e\(dq, 2/3, 255, 12345)
@@ -1492,8 +1481,8 @@ makes a new folder under the system\(aqs temporary folder (TMPDIR, else
 folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67).
 The bare
 .PP
-use(\(dqfs.tree\(dq, grant: [\(dqfs\(dq]) joins it to the language\(aqs
-name space fs, as fs.tree; fs.list and the rest stay the language\(aqs.
+use(fs.tree, grant: [fs]) joins it to the language\(aqs name space fs,
+as fs.tree; fs.list and the rest stay the language\(aqs.
 A path is the names fs.list gives joined by \(dq/\(dq; a list of paths
 is sorted as fs.list sorts names (by their bytes).
 A link is not followed into: walk lists it, remove removes the link,
@@ -1578,110 +1567,94 @@ it: guard(1/x, e \-> 0)
 the hashes of a str or a [byte] (queue 328, batch 67), each the
 runtime\(aqs own behind a __CORE__
 .PP
-function (ANP.2): use(\(dqhash\(dq); hash.sha256_hex(\(dqabc\(dq).
-\f[CR]hash.sha256\f[R](x) the SHA\-256 of x, its 32 bytes;
-\f[CR]hash.sha256_hex\f[R](x) the same as 64 lower\-case hex digits, as
-sha256sum writes it.
+function (ANP.2): use(hash); str(hash.sha256(\(dqabc\(dq)).
+\f[CR]hash.sha256\f[R](x) the SHA\-256 of x, a hash.digest: a type of
+its own, so a digest is never taken for any other bytes.
+Written, say(d), str(d), it is lower\-case hex digits, as sha256sum
+writes them; its bytes are d.byte.
+Two of them compare, d == e.
+?
+use(hash); str(hash.sha256(\(dqabc\(dq)) >
+\(dqba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\(dq
 .SS \f[CB]hash.sha256(x)\f[B] (hash)
 the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes) or of the
-bytes x, its 32
-.PP
-bytes: #hash.sha256(\(dqabc\(dq) is 32
+bytes x, a hash.digest of 32 bytes
+.IP
+.EX
+? use(hash); #hash.sha256(\(dqabc\(dq).byte
+> 32
+.EE
 .PP
 Calls: \f[CR]__CORE__.sha256\f[R]
-.SS \f[CB]hash.sha256_hex(x)\f[B] (hash)
-the SHA\-256 of the str or [byte] x as 64 lower\-case hex digits, as
-sha256sum
+.SS \f[CB]hash.str(hash.digest x)\f[B] (hash)
+a digest as lower\-case hex digits, two a byte
+.IP
+.EX
+? use(hash); hash.sha256(b\(dqabc\(dq) == hash.sha256(\(dqabc\(dq)
+> True
+.EE
 .PP
-writes it: hash.sha256_hex(\(dqabc\(dq) starts \(dqba7816bf\(dq
-.PP
-Calls: \f[CR]__CORE__.sha256\f[R], \f[CR]hash.hash_hex2\f[R],
-\f[CR]uint\f[R]
+Calls: \f[CR]grapheme\f[R], \f[CR]uint\f[R]
 .SS \f[CB]html\f[B] (html)
 HTML by types, each value kept as it is and written at its place when
 rendered (AQU, ARH): type the values, much higher quality code
 .PP
-A module: use(\(dqhtml\(dq) gives the type html, an element (its tag,
-its attributes, its parts) or parts alone, and the types of the HTML
-Standard\(aqs tags and words.
-html(x) holds any value x as it is (a str, a number, an html, a url);
-html([a, b]) holds the parts a and b, one after the other.
-Its steps make the markup, no function makes it: h.tag(\(dqb\(dq) puts
-the element b around h, h.tag([\(dqb\(dq, \(dqp\(dq]) b inside and p
-around it.
-Each attribute of the standard is set by its name, h.[class:
-\(dqcast\(dq, disabled: True], or by a step where the chain goes on,
-h.class(\(dqcast\(dq).tag(\(dqp\(dq); h.attr(\(dqdata\-price\(dq, 12) an
-attribute of your own, its name starting with data\-.
+A module: use(html) gives the type html.
+An element is a record, plain data as any other: tag: its tag, the
+standard\(aqs attributes by their names, part: what is inside, a str, a
+number, an element, or a list of them (a list in it is read as if it
+stood open).
+html(x) casts it, and str(html(x)), say, %s and write give its text.
+The words are known when compiled: tag: p is the enum html.tag\(aqs,
+dir: rtl that of html.dir, disabled: True a bool; a tag, an attribute or
+a word that doesn\(aqt exist is an error before the program runs.
+A record made from data (tag: \(dqp\(dq) is checked when html(\&...)
+takes it.
+A name of the program\(aqs own that is a tag too is an error there, as
+in every slot: write html.tag.i.
+An attribute of your own has a name that starts with data\-,
+\(dqdata\-price\(dq: 12.
 The places write each value once, when the page is rendered, from the
 inside out: between tags a value\(aqs text with & and < escaped (an html
 is rendered, never escaped twice); in an attribute in double quotes with
-& < \(dq \(aq escaped; a name only when it is a..z, then a..z, 0..9 or
-\- (nothing can be escaped in a name: another is refused); an address
-only as an url whose scheme is http, https, mailto or none (a
-javascript: address is refused, however disguised).
+& < \(dq \(aq escaped; a name only when it is the standard\(aqs, or
+data\- and then a..z, 0..9 or \- (nothing can be escaped in a name:
+another is refused); an address only as an url whose scheme is http,
+https, mailto or none (a javascript: address is refused, however
+disguised).
 A 0 byte is refused at every place.
-say, str(x), %s and write give the rendering.
-There is no raw door (AQV): no step takes markup as text, and the tags
-script and style, whose text no place escapes, are none of it.
+There is no raw door (AQV): nothing takes markup as text, and the tags
+script and style, whose text no place escapes, are none of it, nor is
+the attribute style.
 ?
-use(\(dqhtml\(dq); my(name= \(dqTom & Jerry\(dq);
-str(html(name).tag([\(dqb\(dq, \(dqp\(dq]).[class: \(dqcast\(dq]) >
-\(dq<p class=\(rs\(dqcast\(rs\(dq>\f[CR]b\f[R]Tom & Jerry</b></p>\(dq ?
-use(\(dqhtml\(dq); use(\(dqurl\(dq);
-str(html(\(dqnext\(dq).tag(\(dqa\(dq).href(url(\(dq/\(dq).query(\(dqpage\(dq,
-2).query(\(dqsize\(dq, 10))) > \(dq<a
+use(html); my(name= \(dqTom & Jerry\(dq); str(html([tag: p, class:
+\(dqcast\(dq, part: [\(dqHi \(dq, [tag: b, part: name]]])) > \(dq<p
+class=\(rs\(dqcast\(rs\(dq>Hi \f[CR]b\f[R]Tom & Jerry</b></p>\(dq ?
+use(html); use(url); str(html([tag: a, href:
+url(\(dq/\(dq).query(\(dqpage\(dq, 2).query(\(dqsize\(dq, 10), part:
+\(dqnext\(dq])) > \(dq<a
 href=\(rs\(dq/?page=2&size=10\(rs\(dq>next</a>\(dq Not here yet: what
 may stand within what (no p within a p), and html read from outside.
-.SS \f[CB]html.attr(html h, str n, v)\f[B] (html)
-an attribute of your own, its name data\- and more (lowercase): the
-standard\(aqs are steps of their own, h.href(u)
-.IP
-.EX
-? use(\(dqhtml\(dq); str(html(\(dqx\(dq).tag(\(dqi\(dq).attr(\(dqdata\-price\(dq, 12))
-> \(dq<i data\-price=\(rs\(dq12\(rs\(dq>x</i>\(dq
-.EE
-.PP
-Calls: \f[CR]error\f[R], \f[CR]html.at\f[R], \f[CR]html.in_name\f[R],
-\f[CR]if\f[R], \f[CR]not\f[R], \f[CR]split\f[R]
 .SS \f[CB]html.html(html h)\f[B] (html)
-an html as it is; a list, its parts one after the other; any other
-value, one part, kept as it is
+an html as it is; an element, a list of them, or any other value, as the
+parts of a page, checked and kept
 .IP
 .EX
-? use(\(dqhtml\(dq); str(html([\(dq1 < 2 \(dq, html(\(dqx\(dq).tag(\(dqi\(dq)]))
+? use(html); str(html([\(dq1 < 2 \(dq, [tag: i, part: \(dqx\(dq]]))
 > \(dq1 &lt; 2 <i>x</i>\(dq
+? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x <\- L]]))
+> \(dq<ul><li>2</li><li>3.5</li></ul>\(dq
 .EE
-.SS \f[CB]html.render(html h)\f[B] (html)
-the HTML text of h, each value written at its place, from the inside
-out; str(h), say and %s give it
+.SS \f[CB]html.str(html x)\f[B] (html)
+the view of html, its rendering, each value written at its place, from
+the inside out
 .IP
 .EX
-? use(\(dqhtml\(dq); html(\(dqa<b\(dq).tag(\(dqb\(dq).id(\(dqx\(rs\(dqy\(dq).render()
+? use(html); str(html([tag: b, id: \(dqx\(rs\(dqy\(dq, part: \(dqa<b\(dq]))
 > \(dq<b id=\(rs\(dqx&quot;y\(rs\(dq>a&lt;b</b>\(dq
 .EE
 .PP
-Calls: \f[CR]html.in_name\f[R], \f[CR]html.in_text\f[R],
-\f[CR]html.in_value\f[R], \f[CR]html.own_attr\f[R], \f[CR]if\f[R]
-.SS \f[CB]html.str(html x)\f[B] (html)
-the view of html, its rendering
-.IP
-.EX
-? use(\(dqhtml\(dq); str(html(\(dqTom & Jerry\(dq).tag(\(dqb\(dq))
-> \(dq<b>Tom &amp; Jerry</b>\(dq
-.EE
-.PP
-Calls: \f[CR]html.render\f[R]
-.SS \f[CB]html.tag(html h, list ts)\f[B] (html)
-the element t around h, an html (parts alone become its parts); a list
-of tags, the first inside
-.IP
-.EX
-? use(\(dqhtml\(dq); str(html(\(dqx\(dq).tag([\(dqb\(dq, \(dqp\(dq]))
-> \(dq<p><b>x</b></p>\(dq
-? use(\(dqhtml\(dq); str(html([]).tag(\(dqbr\(dq))
-> \(dq \(dq
-.EE
+Calls: \f[CR]html.in_text\f[R]
 .SS \f[CB]if(c, a, b)\f[B] (control)
 a when the bool c is True, else b, only the arm taken evaluated; if(c1,
 a1, c2, a2, \&..., else) for more; c.if(a, b) the same
@@ -1813,11 +1786,11 @@ the greatest whole e with b\(hae <= x, x above 0, b a whole number from
 .SS \f[CB]mark(v)\f[B] (program)
 a fire\-and\-forget line with v to the marks\(aq write\-handle
 (\-p.mark.fd=N), allowed in pure code; its value v
-.SS \f[CB]mark_once(\(dqkey\(dq, \(atv)\f[B] (program)
+.SS \f[CB]mark.once(\(dqkey\(dq, \(atv)\f[B] (program)
 the first call at this place writes its mark and sets its flag, the
 later ones nothing: it flags the unexpected without stopping
-.SS \f[CB]mark_once_if(c, \(dqkey\(dq, \(atv)\f[B] (program)
-mark_once when the bool c is True; once the flag is set c is not
+.SS \f[CB]mark.once.if(c, \(dqkey\(dq, \(atv)\f[B] (program)
+mark.once when the bool c is True; once the flag is set c is not
 evaluated
 .SS \f[CB]match(s, r)\f[B] (text)
 whether the regex r matches in the str or [byte] s, a normal answer, no
@@ -1921,7 +1894,7 @@ the number the str x writes, of the kind it writes, num(\(dq1/3\(dq) a
 rational, num(\(dq7\(dq) a whole number; of a number x itself, checked;
 num.NAME the name space of the numbers of any kind
 .SS \f[CB]once\f[B] (control)
-a word of a declaration: my.mut(.once f= 0), a flag that only mark_once
+a word of a declaration: my.mut(.once f= 0), a flag that only mark.once
 sets (its flag: f), 0 or 1, a count in a debug build
 .SS \f[CB]oo\f[B] (numbers)
 the state inf, the size of what has no end: #[1 ..
@@ -1945,20 +1918,19 @@ the options in args by spec, a record of options by their long names,
 each [short: \(dqn\(dq, type: uint(), default: 10], or its default
 alone, [n: 10] (a one\-letter name its own short option, the type from
 the value: uint, sint, str, False a bool; ASI 2); short: and default:
-may be left out, type: is a type as a value (queue 158), str() (when
-left out), uint(), sint() or bool(), or a native type, s8() to u128() (a
-value outside its range is a wrong argument); one without default: is
-required, a bool() one takes no value and is False when not given.
-The value: spec\(aqs names with their values, and arg: the operands.
-Written \-n V, \-nV, \-\-name V, \-\-name=V, a bool() one \-v or
-\-\-name, bool() ones bundled, \-lw for \-l \-w (queue 166);
-\(dq\-\-\(dq ends the options, and so does the first operand (\(dq\-\(dq
-is one).
-operands: the names of the operands the program takes, NAME one, NAME?
-one or none, NAME...
-any number, NAME+...
-one or more (queue 166), in that order; none when left out; arg: gives
-them as one list.
+may be left out, type: is a type by its name, str (when left out), uint,
+sint or bool, or a native type, s8 to u128 (a value outside its range is
+a wrong argument); one without default: is required, a bool one takes no
+value and is False when not given.
+The value: spec\(aqs names with their values, and the names of the
+operands with theirs.
+Written \-n V, \-nV, \-\-name V, \-\-name=V, a bool one \-v or \-\-name,
+bool ones bundled, \-lw for \-l \-w (queue 166); \(dq\-\-\(dq ends the
+options, and so does the first operand (\(dq\-\(dq is one).
+operands: a record too, each operand by its name (batch 130): its type,
+[file: str], for one that must be there; its default, [out: \(dq\-\(dq],
+for one that may be left out; a list of its type, [file: [str]], for any
+number, last; none when left out.
 A wrong argument (an unknown option, one given twice, one without its
 value, a value not of its type, a valued one in a bundle, a required one
 missing, an operand too many or too few): on standard error the
@@ -1966,12 +1938,14 @@ program\(aqs name and what is wrong, then the usage line (opt.usage),
 and the program ends with status 2 (queue 155)
 .IP
 .EX
-? opt([\(dq\-n\(dq, \(dq5\(dq, \(dqx\(dq], [n: [short: \(dqn\(dq, type: uint(), default: 10]], [\(dqWORD\(dq])
-> [n:5,arg:[\(dqx\(dq]]
-? opt([\(dq\-n\(dq, \(dq5\(dq], [n: 3, count: 7])
-> [n:5,count:7,arg:[,]]
-? opt([\(dq\-lw\(dq, \(dqa\(dq, \(dqb\(dq], [l: [short: \(dql\(dq, type: bool()], w: [short: \(dqw\(dq, type: bool()]], [\(dqFILE...\(dq])
-> [l:True,w:True,arg:[\(dqa\(dq,\(dqb\(dq]]
+? opt([\(dq\-n\(dq, \(dq5\(dq, \(dqx\(dq], [n: 10], [word: str])
+> [n:5,word:\(dqx\(dq]
+? opt([\(dq\-n\(dq, \(dq5\(dq], [n: [short: \(dqn\(dq, type: uint], count: 7])
+> [n:5,count:7]
+? opt([\(dq\-lw\(dq, \(dqa\(dq, \(dqb\(dq], [l: False, w: False], [file: [str]])
+> [l:True,w:True,file:[\(dqa\(dq,\(dqb\(dq]]
+? opt([\(dq4\(dq], [], [size: uint, seed: 1])
+> [size:4,seed:1]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.opt_prog\f[R],
@@ -1985,7 +1959,7 @@ checks of its arguments, which then write it on standard error and end
 with status 2 (queue 166)
 .IP
 .EX
-? opt.usage([n: [short: \(dqn\(dq, type: uint(), default: 10], v: [short: \(dqv\(dq, type: bool()]], [\(dqFILE...\(dq])
+? opt.usage([n: 10, v: False], [file: [str]])
 > \(dqusage: \-e [\-n uint] [\-v] [FILE...]\(dq
 .EE
 .SS \f[CB]or(a, b)\f[B] (control)
@@ -2021,9 +1995,8 @@ Calls: \f[CR]__CORE__.h_output\f[R]
 the text of fmt filled in by v to standard output, no newline, as
 Perl\(aqs printf
 .SS \f[CB]process\f[B] (program)
-the name space of the process: process.start_time()
-.SS \f[CB]process.start_time()\f[B] (program)
-the time the process started, seconds since 1970\-01\-01 UTC, a real
+process.[start:] the time the process started, seconds since
+1970\-01\-01 UTC, a real
 .SS \f[CB]prod(L, \(atf[...1])\f[B] (numbers)
 the product of the elements of L, or of f[0] of each; 1 for none
 .IP
@@ -2115,28 +2088,28 @@ nearest multiple of it (UF, VA)
 .EE
 .PP
 Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]round.half_random(x, \(atstep[...1])\f[B] (numbers)
+.SS \f[CB]round.half.away(x, \(atstep[...1])\f[B] (numbers)
+x rounded to the nearest whole number (or multiple of step), a half away
+from 0
+.SS \f[CB]round.half.down(x, \(atstep[...1])\f[B] (numbers)
+x rounded to the nearest whole number (or multiple of step), a half
+down, towards \-oo
+.SS \f[CB]round.half.even(x, \(atstep[...1])\f[B] (numbers)
+x rounded to the nearest whole number (or multiple of step), a half to
+the even one
+.SS \f[CB]round.half.odd(x, \(atstep[...1])\f[B] (numbers)
+x rounded to the nearest whole number (or multiple of step), a half to
+the odd one
+.SS \f[CB]round.half.random(x, \(atstep[...1])\f[B] (numbers)
 x rounded to the nearest whole number (or multiple of step), a tie up or
 down as the process\(aqs random stream says (AOE, batch 71; WW\(aqs
 stand\-in, each tie the other way, before), the stream keyed by the
 system\(aqs entropy; other values as round; impure: a lazy context
 refuses it, a task claimed pure too [async.impure]
-.SS \f[CB]round.half_to_away(x, \(atstep[...1])\f[B] (numbers)
-x rounded to the nearest whole number (or multiple of step), a half away
-from 0
-.SS \f[CB]round.half_to_even(x, \(atstep[...1])\f[B] (numbers)
-x rounded to the nearest whole number (or multiple of step), a half to
-the even one
-.SS \f[CB]round.half_to_minus_oo(x, \(atstep[...1])\f[B] (numbers)
-x rounded to the nearest whole number (or multiple of step), a half
-down, towards \-oo
-.SS \f[CB]round.half_to_odd(x, \(atstep[...1])\f[B] (numbers)
-x rounded to the nearest whole number (or multiple of step), a half to
-the odd one
-.SS \f[CB]round.half_to_oo(x, \(atstep[...1])\f[B] (numbers)
+.SS \f[CB]round.half.up(x, \(atstep[...1])\f[B] (numbers)
 x rounded to the nearest whole number (or multiple of step), a half up,
 towards oo
-.SS \f[CB]round.half_to_zero(x, \(atstep[...1])\f[B] (numbers)
+.SS \f[CB]round.half.zero(x, \(atstep[...1])\f[B] (numbers)
 x rounded to the nearest whole number (or multiple of step), a half
 towards 0
 .SS \f[CB]s128(x)\f[B] (types)
@@ -2236,7 +2209,7 @@ value, the keys kept, so the order its keys came in does not count
 .EE
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.seq\f[R]
-.SS \f[CB]shift(x, n)\f[B] (bits)
+.SS \f[CB]shift(x, n)\f[B] (bit)
 x times 2\(han, as in gp; of a whole x a negative n cuts towards 0
 .IP
 .EX
@@ -2312,8 +2285,8 @@ grapheme, with 2 arguments str.split, with 3 arguments str.split
 a statement of SQL, each value beside its text at a ?, never in it
 (ARM): type the values, much higher quality code
 .PP
-A module: use(\(dqsql\(dq) gives the type sql, a statement: a text known
-when compiled with a ?
+A module: use(sql) gives the type sql, a statement: a text known when
+compiled with a ?
 for each value, and the values beside it, which the database\(aqs driver
 binds; and the types of the names, sql.table and sql.column, each
 written in \(dq\&...\(dq with every \(dq doubled when the statement is
@@ -2328,16 +2301,15 @@ Every ?
 of a text is a place.
 The number of places against the number of values is checked when
 compiled where both are known, else when the statement is made.
-str(q) is its text, q.values its values.
+str(q) is its text, q.value its values, a list.
 ?
-use(\(dqsql\(dq); my(who= \(dqO\(aqBrien\(dq); my(q= sql(\(dqSELECT id,
-name FROM person WHERE name = ?\(dq, [who])); [str(q), q.values] >
-[\(dqSELECT id, name FROM person WHERE name = ?\(dq,
-[\(dqO\(aqBrien\(dq]] ?
-use(\(dqsql\(dq); my(t= \(dqperson\(dq); str(sql([\(dqSELECT id FROM
-\(dq, sql.table(t), sql(\(dq WHERE year_birth < ?\(dq, [1970])])) >
-\(dqSELECT id FROM \(rs\(dqperson\(rs\(dq WHERE year_birth < ?\(dq This
-is the form of 0.4.0, a text with its places.
+use(sql); my(who= \(dqO\(aqBrien\(dq); my(q= sql(\(dqSELECT id, name
+FROM person WHERE name = ?\(dq, [who])); [str(q), q.value] > [\(dqSELECT
+id, name FROM person WHERE name = ?\(dq, [\(dqO\(aqBrien\(dq]] ?
+use(sql); my(t= \(dqperson\(dq); str(sql([\(dqSELECT id FROM \(dq,
+sql.table(t), sql(\(dq WHERE year_birth < ?\(dq, [1970])])) > \(dqSELECT
+id FROM \(rs\(dqperson\(rs\(dq WHERE year_birth < ?\(dq This is the form
+of 0.4.0, a text with its places.
 After it a statement becomes a tree of parts (the table, the columns,
 the conditions, the order), and its text is made only when rendered, by
 the module of the database: the conditions and the chains come with that
@@ -2350,46 +2322,46 @@ sql, word between them; the values of each stay beside it, in their
 order; L._join(\(dq, \(dq) of such a list is it
 .IP
 .EX
-? use(\(dqsql\(dq); my(q= [sql(\(dqid = ?\(dq, [x]) | x <\- [7, 9]]._join(\(dq OR \(dq)); [str(q), q.values]
+? use(sql); my(q= [sql(\(dqid = ?\(dq, [x]) | x <\- [7, 9]]._join(\(dq OR \(dq)); [str(q), q.value]
 > [\(dqid = ? OR id = ?\(dq, [7,9]]
-? use(\(dqsql\(dq); str(sql.join(sql(\(dq, \(dq), [sql.column(\(dqid\(dq), sql.column(\(dqname\(dq)]))
+? use(sql); str(sql.join(sql(\(dq, \(dq), [sql.column(\(dqid\(dq), sql.column(\(dqname\(dq)]))
 > \(dq\(rs\(dqid\(rs\(dq, \(rs\(dqname\(rs\(dq\(dq
 .EE
 .PP
 Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
 \f[CR]sql.made\f[R], \f[CR]sql.part\f[R]
-.SS \f[CB]sql.sql(x, list values)\f[B] (sql)
+.SS \f[CB]sql.sql(x, list value)\f[B] (sql)
 a statement: a text known when compiled with a ?
 for each value, the values beside it; or one made of parts, each a text,
 a name (sql.table, sql.column) or a sql
 .IP
 .EX
-? use(\(dqsql\(dq); str(sql(\(dqSELECT 1\(dq))
+? use(sql); str(sql(\(dqSELECT 1\(dq))
 > \(dqSELECT 1\(dq
-? use(\(dqsql\(dq); my(q= sql([\(dqSELECT name FROM \(dq, sql.table(\(dqmy \(rs\(dqt\(rs\(dq\(dq), sql(\(dq WHERE id = ?\(dq, [7])])); [str(q), q.values]
+? use(sql); my(q= sql([\(dqSELECT name FROM \(dq, sql.table(\(dqmy \(rs\(dqt\(rs\(dq\(dq), sql(\(dq WHERE id = ?\(dq, [7])])); [str(q), q.value]
 > [\(dqSELECT name FROM \(rs\(dqmy \(rs\(dq\(rs\(dqt\(rs\(dq\(rs\(dq\(rs\(dq WHERE id = ?\(dq, [7]]
 .EE
 .PP
 Calls: \f[CR]sql.form\f[R]
 .SS \f[CB]sql.str(sql x)\f[B] (sql)
 the views of the module\(aqs types: a statement its text, each name in
-\(dq\&...\(dq (its values go beside it, q.values); a name in
+\(dq\&...\(dq (its values go beside it, q.value); a name in
 \(dq\&...\(dq, each \(dq doubled; a script for the mysql program
 .PP
-sql.script([statements: [s, \&...]]): for the mysql program, statements
+sql.script([statement: [s, \&...]]): for the mysql program, statements
 within a statement: DELIMITER d, each statement then d, DELIMITER ; at
 the end; d the first of $$, $$1, $$2 \&...
 that no statement holds (as a MIME boundary); a statement with values is
 none of it (the program sends no values)
 .IP
 .EX
-? use(\(dqsql\(dq); str(sql.column(\(dqyear_birth\(dq))
+? use(sql); str(sql.column(\(dqyear_birth\(dq))
 > \(dq\(rs\(dqyear_birth\(rs\(dq\(dq
-? use(\(dqsql\(dq); my(tr= sql([\(dqCREATE TRIGGER person_added AFTER INSERT ON \(dq, sql.table(\(dqperson\(dq), \(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END\(dq])); split(str(sql.script([statements: [tr]])), \(dq\(rsn\(dq)
+? use(sql); my(tr= sql([\(dqCREATE TRIGGER person_added AFTER INSERT ON \(dq, sql.table(\(dqperson\(dq), \(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END\(dq])); split(str(sql.script([statement: [tr]])), \(dq\(rsn\(dq)
 > [\(dqDELIMITER $$\(dq,\(dqCREATE TRIGGER person_added AFTER INSERT ON \(rs\(dqperson\(rs\(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$\(dq,\(dqDELIMITER ;\(dq,\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]sql.text_of\f[R]
+Calls: \f[CR]if\f[R]
 .SS \f[CB]sqrt(x)\f[B] (numbers)
 the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
 digits on demand
@@ -2465,12 +2437,8 @@ whether s holds t, as str.index finds it
 ? [str.contains(\(dqbanana\(dq, \(dqnan\(dq), str.contains(\(dqbanana\(dq, \(dqnab\(dq)]
 > [True,False]
 .EE
-.SS \f[CB]str.eq_canonical_caseless(a, b)\f[B] (text)
-whether a and b are the same but for case and canonical equivalence
-.SS \f[CB]str.eq_caseless(a, b)\f[B] (text)
-a and b the same but for case
 .SS \f[CB]str.fc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.[case: fold] (spec \(sc7a)
+after use(_perlish): an alias of str.[case: fold] (spec \(sc7a)
 .SS \f[CB]str.index(s, t)\f[B] (text)
 the position of the first t in s, counted in characters as str.substr
 counts them, a match being whole characters each == its own (canonically
@@ -2497,10 +2465,9 @@ the str of the list L, each element through str(x), sep between each
 two: str.join(\(dq\-\(dq, [\(dqa\(dq, 1]) is \(dqa\-1\(dq;
 \(dq\-\(dq._join(L) and L._join(\(dq\-\(dq) the same, L._join() L itself
 .SS \f[CB]str.lc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.[case: lower] (spec \(sc7a)
+after use(_perlish): an alias of str.[case: lower] (spec \(sc7a)
 .SS \f[CB]str.lcfirst\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.[case.first: lower] (spec
-\(sc7a)
+after use(_perlish): an alias of str.[case.first: lower] (spec \(sc7a)
 .SS \f[CB]str.split(s, x)\f[B] (text)
 the pieces of the str s as a list, bare split(s, x), s._split(x): x a
 separator, split(\(dqa,b\(dq, \(dq,\(dq) is [\(dqa\(dq,\(dqb\(dq]; a
@@ -2522,12 +2489,9 @@ common helper.\(dq)
 .SS \f[CB]str.substr(s, i, \(atn[...1])\f[B] (text)
 Perl\(aqs rules: i < 0 from the end; n clamped
 .SS \f[CB]str.uc\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.[case: upper] (spec \(sc7a)
+after use(_perlish): an alias of str.[case: upper] (spec \(sc7a)
 .SS \f[CB]str.ucfirst\f[B] (text)
-after use(\(dq_perlish\(dq): an alias of str.[case.first: title] (spec
-\(sc7a)
-.SS \f[CB]str.unicode_version()\f[B] (text)
-the version of Unicode the text functions follow, [major, minor, update]
+after use(_perlish): an alias of str.[case.first: title] (spec \(sc7a)
 .SS \f[CB]subst(s, r, t, count= oo)\f[B] (text)
 s with each match of the regex r (the first count of them) replaced by
 the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
@@ -2575,14 +2539,13 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 the levels of the system log as bare names (ARN, the author,
 2026\-12\-20: \(dqok\(dq)
 .PP
-use(\(dqsyslog\(dq, __MAIN__) gives alert(x), err(x), notice(x),
-info(x), dbg(x), panic(x) and abort(x) to the program, each another name
-of the language\(aqs ._alert(x), ._err(x), \&...: a line of its level on
+use(syslog, __MAIN__) gives alert(x), err(x), notice(x), info(x),
+dbg(x), panic(x) and abort(x) to the program, each another name of the
+language\(aqs ._alert(x), ._err(x), \&...: a line of its level on
 standard error, with the time and the place of the call; panic and abort
 then end the program.
-A list lands a part: use(\(dqsyslog\(dq, __MAIN__, [\(dqinfo\(dq,
-\(dqerr\(dq]).
-After a plain use(\(dqsyslog\(dq), syslog.info(x) is ._info(x).
+A list lands a part: use(syslog, __MAIN__, [info, err]).
+After a plain use(syslog), syslog.info(x) is ._info(x).
 warn, error and errorf stay bare without it.
 Why a module: the bare modules stay small, and a program that logs says
 so at its top.
@@ -2748,16 +2711,18 @@ the low group first
 .SS \f[CB]unicode(x)\f[B] (text)
 the record of the code point x (its name:, \&...); of a str, the code
 point named so
+.SS \f[CB]unicode.version()\f[B] (text)
+the version of Unicode the text functions follow, [major, minor, update]
 .SS \f[CB]unpack(b, t)\f[B] (data)
 the value the template t reads from the bytes b, all it read kept:
 unpack(b\(dqA\(dq, t{C}) is [65]; from a str by its grapheme clusters,
 its text fields str (AOC addition 7): unpack(\(dqe\(rsu{301}x\(dq, t{a1
 a*}) is [\(dq\('e\(dq, \(dqx\(dq]; a template bound to a name is a
-pattern in another, &name (&module.name): with my(ip= t{%[0\-9]+
-\(dq.\(dq %[0\-9]+}), unpack(\(dq10.2\(dq, t{at:&ip}) is [at:
+pattern in another, &name (&module.name): with my(ip= t{%[0..9]+
+\(dq.\(dq %[0..9]+}), unpack(\(dq10.2\(dq, t{at:&ip}) is [at:
 \(dq10.2\(dq], a pattern of texts gives the text it read; a repeat that
 took too much gives back by itself, and of the ways that fit the first
-comes out, more rounds before fewer: unpack(\(dqbanal\(dq, t{%[a\-z]*
+comes out, more rounds before fewer: unpack(\(dqbanal\(dq, t{%[a..z]*
 \(dqa\(dq x*}) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq]; unpack.[stats:
 True](t, b) is the list of that value and what each item did (its tries,
 misses, bytes read, characters given back)
@@ -2785,8 +2750,8 @@ T.f(x) is f(T(x)))
 URLs by types, each part its raw text, percent\-encoded when rendered
 (AQU; RFC 3986): type the values, much higher quality code
 .PP
-A module: use(\(dqurl\(dq) gives the type url, a scheme, an authority, a
-path, a query and a fragment, each part raw.
+A module: use(url) gives the type url, a scheme, an authority, a path, a
+query and a fragment, each part raw.
 url(s) reads the str s as the program writes an address, its parts not
 encoded (url(\(dq/a b\(dq) is the segment \(dqa b\(dq); an url stays as
 it is.
@@ -2810,51 +2775,51 @@ A path without a scheme whose first segment holds a : renders that : as
 An url inside HTML renders inside\-out: html\(aqs address place writes
 the text the url gave.
 ?
-use(\(dqurl\(dq); str(url(\(dq/search\(dq).query(\(dqq\(dq, \(dqcaf\('e
-& tea\(dq).query(\(dqpage\(dq, 2)) >
+use(url); str(url(\(dq/search\(dq).query(\(dqq\(dq, \(dqcaf\('e &
+tea\(dq).query(\(dqpage\(dq, 2)) >
 \(dq/search?q=caf%C3%A9%20%26%20tea&page=2\(dq ?
-use(\(dqurl\(dq); url(\(dqJava\(rstScript:alert(1)\(dq).scheme >
+use(url); url(\(dqJava\(rstScript:alert(1)\(dq).scheme >
 \(dqjavascript\(dq
 .SS \f[CB]url.fragment(url u, f)\f[B] (url)
 the url u with the fragment f (a str or a number), the one it had
 replaced
 .IP
 .EX
-? use(\(dqurl\(dq); str(url(\(dq/doc\(dq).fragment(\(dqpart 2\(dq))
+? use(url); str(url(\(dq/doc\(dq).fragment(\(dqpart 2\(dq))
 > \(dq/doc#part%202\(dq
 .EE
 .PP
-Calls: \f[CR]url.text\f[R], \f[CR]url.url\f[R]
+Calls: \f[CR]url.text\f[R]
 .SS \f[CB]url.query(url u, k, v)\f[B] (url)
 the url u with the name k and the value v at the end of its query, each
 a str or a number (by its text)
 .IP
 .EX
-? use(\(dqurl\(dq); str(url(\(dq/files/my report.pdf\(dq).query(\(dqv\(dq, 2))
+? use(url); str(url(\(dq/files/my report.pdf\(dq).query(\(dqv\(dq, 2))
 > \(dq/files/my%20report.pdf?v=2\(dq
 .EE
 .PP
-Calls: \f[CR]url.text\f[R], \f[CR]url.url\f[R]
+Calls: \f[CR]url.text\f[R]
 .SS \f[CB]url.str(url x)\f[B] (url)
 the url\(aqs view: each part encoded for its place, inside\-out
 .IP
 .EX
-? use(\(dqurl\(dq); str(url(\(dqa:b/c\(dq))
+? use(url); str(url(\(dqa:b/c\(dq))
 > \(dqa:b/c\(dq
-? use(\(dqurl\(dq); str(url(\(dq/x:y\(dq).query(\(dqa&b\(dq, \(dq1=1\(dq))
+? use(url); str(url(\(dq/x:y\(dq).query(\(dqa&b\(dq, \(dq1=1\(dq))
 > \(dq/x:y?a%26b=1%3D1\(dq
 .EE
 .PP
-Calls: \f[CR]url.text_of\f[R]
+Calls: \f[CR]url.encoded\f[R]
 .SS \f[CB]url.url(url u)\f[B] (url)
 an url as it is; a str read as the program writes an address, its parts
 raw
 .IP
 .EX
-? use(\(dqurl\(dq); my(u= url(\(dqhttps://example.org/a b?x=1#top\(dq)); [u.scheme, u.authority, u.path, u.params, u.anchor]
+? use(url); my(u= url(\(dqhttps://example.org/a b?x=1#top\(dq)); [u.scheme, u.authority, u.path, u.param, u.anchor]
 > [\(dqhttps\(dq,\(dqexample.org\(dq, [\(dq\(dq,\(dqa b\(dq], [[\(dqx\(dq,\(dq1\(dq]], [\(dqtop\(dq]]
 .EE
-.SS \f[CB]use(\(dqMODULE\(dq)\f[B] (program)
+.SS \f[CB]use(MODULE)\f[B] (program)
 loads the library\(aqs module MODULE (csv, format, ccy, _perlish, \&...)
 for the rest of the block; its names as MODULE.NAME
 .SS \f[CB]utf16\f[B] (types)
@@ -2960,14 +2925,14 @@ value, or the state with its origin in the child; else its exit value,
 any value (RN), or the error of an end by a signal or of a start that
 failed
 .PP
-Calls: \f[CR]__CORE__.child_wait\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
+Calls: \f[CR]__CORE__.child_wait\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.child_event(h, id, e)\f[B] (\f[B]CORE\f[B])
 an event of a hooked child given to its hooks (A121): a run due started,
 before_stop observed (AK), a run\(aqs end to after_result or after_fail
 .PP
 Calls: \f[CR]__CORE__.child_after\f[R], \f[CR]__CORE__.child_try\f[R],
-\f[CR]__CORE__.task_hook\f[R], \f[CR]field\f[R], \f[CR]if\f[R]
+\f[CR]__CORE__.task_hook\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.child_handle(aw, hs, r)\f[B] (\f[B]CORE\f[B])
 the handle of a child\-process, cmd._run(\&...), or a clone: task
 (decision 733), one handle for a child\-process, a clone and a do: task:
@@ -3001,15 +2966,14 @@ start; a refused or failed start its after_fail, a retry made due after
 the pause, else its end; a hook\(aqs error its end
 .PP
 Calls: \f[CR]__CORE__.child_after\f[R], \f[CR]__CORE__.clone_run\f[R],
-\f[CR]__CORE__.task_before\f[R], \f[CR]field\f[R], \f[CR]if\f[R]
+\f[CR]__CORE__.task_before\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.child_wait(h, id, t)\f[B] (\f[B]CORE\f[B])
 a hooked child\(aqs wait or poll (A121): each event the host gives
 worked through by its hooks, then the wait again, until a status, undef
 or an error
 .PP
 Calls: \f[CR]__CORE__.child_event\f[R], \f[CR]__CORE__.has_name\f[R],
-\f[CR]field\f[R], \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
-\f[CR]while\f[R]
+\f[CR]for\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.children_end()\f[B] (\f[B]CORE\f[B])
 the program\(aqs end (A121, AN): each child not detached and not over
 gets a last poll, its hooks given what it saw; one still running (or a
@@ -3065,7 +3029,7 @@ Calls: \f[CR]if\f[R]
 x._default read as a value (ANV.5, batch 65): a handle\(aqs
 x._default(), the part of another record as it is
 .PP
-Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]field\f[R], \f[CR]if\f[R],
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.dup2(h1, h2)\f[B] (\f[B]CORE\f[B])
 \&._dup2(h1, h2) (AOD addition 5, queue 367, batch 72): both flushed, a
@@ -3136,8 +3100,8 @@ Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_all(h, chomped= False, f= False)\f[B] (\f[B]CORE\f[B])
 the items of the handle h to its end as a list, [str](h) and [x | x <\-
 h] (ASH 19, 87; batch 113, where h._lines() went): the rest read as
-h._read() gives it (at most h.[read.bytes.max:] bytes), then cut into
-its items by its separator, each as str(h) gives it; [,] at the end of
+h._read() gives it (at most h.[read.max:] bytes), then cut into its
+items by its separator, each as str(h) gives it; [,] at the end of
 input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
 slot\(aqs cast T(x) (batch 127)
@@ -3147,10 +3111,9 @@ Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.lines_handle\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R],
 \f[CR]str\f[R]
 .SS \f[CB]__CORE__.h_chunk(id, k, name, t, c)\f[B] (\f[B]CORE\f[B])
-the next chunk of a handle whose read maximum was given,
-h.[read.bytes.max: m, chunks: n] (T10, batch 127), c [n, m]: the chunks
-together give at most m bytes, past that an error, as a read to the end
-gives it
+the next chunk of a handle whose read maximum was given, h.[read.max: m,
+chunks: n] (T10, batch 127), c [n, m]: the chunks together give at most
+m bytes, past that an error, as a read to the end gives it
 .PP
 Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
@@ -3191,8 +3154,8 @@ Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]__CORE__.h_split\f[R],
 h.[x:], the setting x of the handle h read (AUA, batch 128), as
 __CORE__.h_with sets it; chunks: null where its items are not cut by a
 number of characters, sep: null where they are not cut by a separator;
-buffer.bytes: the bytes held now: read ahead and not yet read, or
-written and not yet written out (AOB)
+buffer: the bytes held now: read ahead and not yet read, or written and
+not yet written out (AOB)
 .PP
 Calls: \f[CR]__CORE__.buffer_modes\f[R],
 \f[CR]__CORE__.h_no_setting\f[R], \f[CR]__CORE__.h_number_of\f[R],
@@ -3220,7 +3183,7 @@ Calls: \f[CR]__CORE__.h_text\f[R], \f[CR]__CORE__.str_chomp\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.h_number_of(x)\f[B] (\f[B]CORE\f[B])
 the host\(aqs number of the setting x of a handle\(aqs key: buffer.size
-3, read.bytes.max 4 (AOB, batch 66); buffer.mode is 2
+3, read.max 4 (AOB, batch 66); buffer.mode is 2
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_output(id, v, end, k= id)\f[B] (\f[B]CORE\f[B])
@@ -3260,9 +3223,9 @@ Calls: \f[CR]__CORE__.write_on\f[R], \f[CR]if\f[R],
 .SS \f[CB]__CORE__.h_read_all(id, k, name, what, timeout, raw)\f[B] (\f[B]CORE\f[B])
 h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of
 [str](h), ASH 87): the rest of the handle id to its end; past the most
-bytes of the key k (h.[read.bytes.max:]) an error, never a cut, checked
-by the read as it goes: what it read stays for a later read; a source
-that knows its size (a file) tells it before reading (the host gives the
+bytes of the key k (h.[read.max:]) an error, never a cut, checked by the
+read as it goes: what it read stays for a later read; a source that
+knows its size (a file) tells it before reading (the host gives the
 size, a nat), another (a pipe, a terminal) is read to one byte past the
 maximum at most (the host gives \-1)
 .PP
@@ -3276,7 +3239,7 @@ host straight)
 .PP
 Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.h_chunk\f[R],
 \f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.has_name\f[R],
-\f[CR]__CORE__.read_on\f[R], \f[CR]field\f[R], \f[CR]if\f[R]
+\f[CR]__CORE__.read_on\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_said(h, x, v)\f[B] (\f[B]CORE\f[B])
 a setting of a handle as a message shows it: stdout.[buffer.mode: 9]
 .SS \f[CB]__CORE__.h_split(h, p)\f[B] (\f[B]CORE\f[B])
@@ -3313,8 +3276,8 @@ item that is all the rest (AUH b.); does_chomp: whether an item comes
 without it; timeout: the most seconds a read waits, undefined when
 nothing came in time, oo for ever (ARD); chunks: items of so many
 characters each, the last what is left, a read maximum given to h the
-limit of them all (T10); read.bytes.max: the most bytes a read to the
-end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is
+limit of them all (T10); read.max: the most bytes a read to the end
+takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is
 written is held, none, line (up to a line end), block (until buffer.size
 bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block
 written, or the most bytes one read of the system asks for, 64 KiB by
@@ -3477,7 +3440,7 @@ Calls: \f[CR]__CORE__.mapped_by\f[R], \f[CR]if\f[R]
 f of each element of L (of a record its key and value together, ASH
 102), the keys kept
 .SS \f[CB]__CORE__.mark_once(id, f)\f[B] (\f[B]CORE\f[B])
-mark_once(\(dqkey\(dq, v...)
+mark.once(\(dqkey\(dq, v...)
 at the first call: v, made by f only then, on standard error and as a
 mark, with the id (A17)
 .SS \f[CB]__CORE__.merged(a, b, le)\f[B] (\f[B]CORE\f[B])
@@ -3572,24 +3535,21 @@ Calls: \f[CR]if\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s24\f[R],
 \f[CR]s32\f[R], \f[CR]s64\f[R], \f[CR]s8\f[R], \f[CR]u128\f[R],
 \f[CR]u16\f[R], \f[CR]u24\f[R], \f[CR]u32\f[R], \f[CR]u64\f[R],
 \f[CR]u8\f[R]
-.SS \f[CB]__CORE__.opt_operand(op, w)\f[B] (\f[B]CORE\f[B])
-an operand\(aqs name of opt\(aqs spec as [name, kind]: 0 one (NAME), 1
-one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...)
-(queue 166)
+.SS \f[CB]__CORE__.opt_operand(op, n, v)\f[B] (\f[B]CORE\f[B])
+the operand n of opt\(aqs operands, given by v, as [name, kind, type,
+default] (batch 130): its type, str, is one that must be there (kind 0);
+its default, \(dq\-\(dq or 3, one that may be left out (1), the type
+from the value; a list of its type, [str], any number (2)
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.opt_type\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.opt_option(op, n, o)\f[B] (\f[B]CORE\f[B])
 the option n of opt\(aqs spec, its record o checked: [name, short or
 \(dq\(dq, type, not required, default]
 .PP
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.named_last\f[R],
-\f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
-\f[CR]s24\f[R], \f[CR]s32\f[R], \f[CR]s64\f[R], \f[CR]s8\f[R],
-\f[CR]sint\f[R], \f[CR]str\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
-\f[CR]u24\f[R], \f[CR]u32\f[R], \f[CR]u64\f[R], \f[CR]u8\f[R],
-\f[CR]uint\f[R]
+\f[CR]__CORE__.opt_type\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.opt_prog()\f[B] (\f[B]CORE\f[B])
 the program\(aqs name as opt writes it, the last part of its path; \-e
 for \-e (read only when needed: a core without ._sys.program reads the
@@ -3601,15 +3561,25 @@ opt\(aqs spec and operands checked: [the options, each as opt_option
 gives it, the operands, each as opt_operand gives it]
 .PP
 Calls: \f[CR]__CORE__.opt_given\f[R], \f[CR]__CORE__.opt_operand\f[R],
-\f[CR]__CORE__.opt_option\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R]
+\f[CR]__CORE__.opt_option\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R]
+.SS \f[CB]__CORE__.opt_type(op, what, t)\f[B] (\f[B]CORE\f[B])
+the name of the type t of opt\(aqs spec, given by its name, uint (a
+builtin is a value, ASH 108), or as a value, uint() (ACU; queue 158);
+the native types too (queue 177)
+.PP
+Calls: \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s24\f[R], \f[CR]s32\f[R],
+\f[CR]s64\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R], \f[CR]str\f[R],
+\f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u24\f[R], \f[CR]u32\f[R],
+\f[CR]u64\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R]
 .SS \f[CB]__CORE__.opt_usage(spec, \(atoperands[...1])\f[B] (\f[B]CORE\f[B])
 opt.usage: the usage line opt writes for spec and operands, for a
 program\(aqs own checks of its arguments, which then write it on
 standard error and end with status 2 (queue 166)
 .IP
 .EX
-? opt.usage([n: [short: \(dqn\(dq, type: uint(), default: 10], v: [short: \(dqv\(dq, type: bool()]], [\(dqFILE...\(dq])
+? opt.usage([n: 10, v: False], [file: [str]])
 > \(dqusage: \-e [\-n uint] [\-v] [FILE...]\(dq
 .EE
 .PP
@@ -3617,20 +3587,18 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.opt_prog\f[R],
 \f[CR]__CORE__.opt_spec\f[R], \f[CR]__CORE__.opt_usage_line\f[R]
 .SS \f[CB]__CORE__.opt_usage_line(prog, os, ps)\f[B] (\f[B]CORE\f[B])
 the usage line: the program, each option ([ ] round one that is not
-required, its type after it), the operands ([NAME] one that may be left
-out, [NAME...]
-any number, NAME...
-one or more)
+required, its type after it), the operands, their names in capitals
+([NAME] one that may be left out, [NAME...]
+any number)
 .PP
 Calls: \f[CR]__CORE__.opt_word\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.opt_value(o, v)\f[B] (\f[B]CORE\f[B])
-the text v of the option o read by its type: [[value]], or [[], what is
-wrong]
+.SS \f[CB]__CORE__.opt_value(w, ty, v)\f[B] (\f[B]CORE\f[B])
+the text v of the option or operand w read by its type ty: [[value]], or
+[[], what is wrong]
 .PP
-Calls: \f[CR]__CORE__.opt_native\f[R], \f[CR]__CORE__.opt_word\f[R],
-\f[CR]and\f[R], \f[CR]codepoint\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]sint\f[R],
-\f[CR]uint\f[R]
+Calls: \f[CR]__CORE__.opt_native\f[R], \f[CR]and\f[R],
+\f[CR]codepoint\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]sint\f[R], \f[CR]uint\f[R]
 .SS \f[CB]__CORE__.opt_word(o)\f[B] (\f[B]CORE\f[B])
 an option as the usage line and a message write it: \-n, else \-\-name
 .PP
@@ -3742,8 +3710,7 @@ the read again with the time that is left; a read itself gives no list
 but the [byte] of a raw one
 .PP
 Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.has_name\f[R],
-\f[CR]and\f[R], \f[CR]field\f[R], \f[CR]is_defined\f[R],
-\f[CR]while\f[R]
+\f[CR]and\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.refine(ty, x, v, R)\f[B] (\f[B]CORE\f[B])
 v, a number of the type ty (spec \(sc6.3): inside one of the ranges R;
 of a list each element
@@ -3762,44 +3729,44 @@ the nearest whole number to x; a half goes up when up(f) for f the one
 below; through floor, so the result keeps the sign of x\(aqs type
 .PP
 Calls: \f[CR]floor\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.round_half_away(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.away: x rounded to the nearest whole number (or multiple of
+step), a half away from 0
+.PP
+Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
+.SS \f[CB]__CORE__.round_half_down(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.down: x rounded to the nearest whole number (or multiple of
+step), a half down, towards \-oo
+.PP
+Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
+.SS \f[CB]__CORE__.round_half_even(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.even: x rounded to the nearest whole number (or multiple of
+step), a half to the even one
+.PP
+Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
+.SS \f[CB]__CORE__.round_half_odd(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.odd: x rounded to the nearest whole number (or multiple of
+step), a half to the odd one
+.PP
+Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
 .SS \f[CB]__CORE__.round_half_random(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_random: x rounded to the nearest whole number (or multiple of
+round.half.random: x rounded to the nearest whole number (or multiple of
 step), a tie up or down as the process\(aqs random stream says (AOE,
 batch 71; WW\(aqs stand\-in, each tie the other way, before), the stream
 keyed by the system\(aqs entropy; other values as round; impure: a lazy
 context refuses it, a task claimed pure too [async.impure]
 .PP
 Calls: \f[CR]__CORE__.round_half\f[R],
-\f[CR]__CORE__.round_half_to_oo\f[R], \f[CR]__CORE__.stepped\f[R],
+\f[CR]__CORE__.round_half_up\f[R], \f[CR]__CORE__.stepped\f[R],
 \f[CR]if\f[R]
-.SS \f[CB]__CORE__.round_half_to_away(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_away: x rounded to the nearest whole number (or multiple
-of step), a half away from 0
-.PP
-Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]__CORE__.round_half_to_even(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_even: x rounded to the nearest whole number (or multiple
-of step), a half to the even one
-.PP
-Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]__CORE__.round_half_to_minus_oo(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_minus_oo: x rounded to the nearest whole number (or
-multiple of step), a half down, towards \-oo
-.PP
-Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]__CORE__.round_half_to_odd(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_odd: x rounded to the nearest whole number (or multiple of
-step), a half to the odd one
-.PP
-Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]__CORE__.round_half_to_oo(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_oo: x rounded to the nearest whole number (or multiple of
+.SS \f[CB]__CORE__.round_half_up(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.up: x rounded to the nearest whole number (or multiple of
 step), a half up, towards oo
 .PP
 Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
-.SS \f[CB]__CORE__.round_half_to_zero(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
-round.half_to_zero: x rounded to the nearest whole number (or multiple
-of step), a half towards 0
+.SS \f[CB]__CORE__.round_half_zero(x, \(atstep[...1])\f[B] (\f[B]CORE\f[B])
+round.half.zero: x rounded to the nearest whole number (or multiple of
+step), a half towards 0
 .PP
 Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
 .SS \f[CB]__CORE__.sep_checked(what, p)\f[B] (\f[B]CORE\f[B])
@@ -3823,7 +3790,7 @@ Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.kind\f[R],
 .SS \f[CB]__CORE__.sha256(x)\f[B] (\f[B]CORE\f[B])
 hash.sha256: the SHA\-256 (FIPS 180\-4) of the str x (its UTF\-8 bytes)
 or of the bytes x, its 32 bytes, the runtime\(aqs own (the module hash,
-use(\(dqhash\(dq))
+use(hash))
 .SS \f[CB]__CORE__.sint_max(\(atv[1...])\f[B] (\f[B]CORE\f[B])
 sint.max: the greatest of v (or of the one list v) cast to sint,
 max(sint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -4022,10 +3989,12 @@ str.contains: whether s holds t, as str.index finds it
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.str_eq_caseless(a, b)\f[B] (\f[B]CORE\f[B])
-str.eq_caseless: a and b the same but for case
+.SS \f[CB]__CORE__.str_form(t, f)\f[B] (\f[B]CORE\f[B])
+str.[form: f]: the text t in the normal form f of Unicode, a name chosen
+when the program runs
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+Calls: \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R], \f[CR]NFKC\f[R],
+\f[CR]NFKD\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.str_index(s, t)\f[B] (\f[B]CORE\f[B])
 str.index: the position of the first t in s, counted in characters as
 str.substr counts them, a match being whole characters each == its own
@@ -4117,7 +4086,7 @@ hook_error: left in it the error that ends the task
 .PP
 Calls: \f[CR]__CORE__.as_record\f[R], \f[CR]__CORE__.has_name\f[R],
 \f[CR]__CORE__.named_last\f[R], \f[CR]error\f[R], \f[CR]exit\f[R],
-\f[CR]field\f[R], \f[CR]if\f[R], \f[CR]while\f[R]
+\f[CR]if\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.task_record(t, ids)\f[B] (\f[B]CORE\f[B])
 a task with pipes made at its start (A72.6, decision 710): the task t,
 which await takes from the record, and fd, the starter\(aqs ends by
@@ -4273,8 +4242,8 @@ what a write to the stream id gave, w (516, batch 91): where it stopped
 for children past their timeout, [children:, written:, left:], their
 before_stop, then the rest written; the bytes written in all
 .PP
-Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]field\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]__REPL__\f[B] (\f[B]REPL\f[B])
 the REPL\(aqs own functions, which read, run and show a line; a program
 does not call them
@@ -4308,7 +4277,7 @@ Calls: \f[CR]__REPL__.chomp\f[R], \f[CR]__REPL__.fix\f[R],
 an entry ending in \(aq;\(aq shows no value
 .PP
 Calls: \f[CR]and\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
-.SS \f[CB]csv.csv_check(op, sep)\f[B] (csv)
+.SS \f[CB]csv.check(op, sep)\f[B] (csv)
 the separator sep checked for the function op: one character, not \(dq,
 CR or LF
 .PP
@@ -4456,7 +4425,7 @@ Calls: \f[CR]format.fmt_index\f[R], \f[CR]format.fmt_mark\f[R],
 \f[CR]str\f[R]
 .SS \f[CB]format.fmt_type(cv, f, prec, left)\f[B] (format)
 %T, the name of the value\(aqs type as rud1 writes it (APH, batch 78:
-uint, str, list, ccy_EUR), with a width and \- as %s; no precision, no
+uint, str, list, ccy.EUR), with a width and \- as %s; no precision, no
 other flag
 .PP
 Calls: \f[CR]error\f[R], \f[CR]format.fmt_plain\f[R],
@@ -4530,47 +4499,59 @@ first
 .PP
 Calls: \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 \f[CR]fs.tree.tree_kind\f[R], \f[CR]if\f[R], \f[CR]not\f[R]
-.SS \f[CB]hash.hash_hex2(n)\f[B] (hash)
-the byte n (0 to 255) as two lower\-case hex digits
+.SS \f[CB]html.attribute(t, n, v, bool ink)\f[B] (html)
+the attribute n of the element t with the value v: of the standard\(aqs,
+its value by its kind, or one of your own (data\-\&...)
 .PP
-Calls: \f[CR]grapheme\f[R]
-.SS \f[CB]html.at(html h, n, v)\f[B] (html)
-the element h with the attribute n of the value v; parts alone have no
-attributes, and an attribute is given once
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
+\f[CR]html.html\f[R], \f[CR]html.in_value\f[R], \f[CR]html.is_own\f[R],
+\f[CR]html.no_attribute\f[R], \f[CR]html.str\f[R], \f[CR]if\f[R],
+\f[CR]not\f[R], \f[CR]or\f[R], \f[CR]url\f[R]
+.SS \f[CB]html.element(r, bool ink)\f[B] (html)
+the element that the record r is: its tag, its attributes, its parts;
+see in_text for ink
 .PP
-Calls: \f[CR]error\f[R], \f[CR]html.html\f[R], \f[CR]if\f[R]
-.SS \f[CB]html.bare(x)\f[B] (html)
-the text of x, a value of a place: a str as it is, else its text (a
-number, an url); refused when it holds a 0 byte
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
+\f[CR]html.attribute\f[R], \f[CR]html.in_text\f[R], \f[CR]html.str\f[R],
+\f[CR]if\f[R], \f[CR]not\f[R]
+.SS \f[CB]html.escaped(x, pairs)\f[B] (html)
+the text of x, a value of a place (a str as it is, else its text, that
+of a number or an url), with each [p, q] of
 .PP
-Calls: \f[CR]error\f[R], \f[CR]html.str\f[R], \f[CR]if\f[R]
-.SS \f[CB]html.in_name(n)\f[B] (html)
-the place of a tag\(aqs or an attribute\(aqs name: n when it is a..z,
-then a..z, 0..9 or \-; nothing can be escaped there, so another is
-refused
+pairs, in their order, p replaced by q; refused when it holds a 0 byte.
+The bytes are read, not the characters: a mark behind a quote,
+\(dq\(rs\(dq\(rsu{301}\(dq, makes one character of the two, and a
+browser still ends the value at the quote
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]html.bare\f[R], \f[CR]if\f[R], \f[CR]not\f[R]
-.SS \f[CB]html.in_text(html h)\f[B] (html)
-the place between tags: an html rendered, another value\(aqs text with &
-and < escaped
+Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]html.str\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]subst\f[R]
+.SS \f[CB]html.in_text(html h, bool ink)\f[B] (html)
+the place between tags: an html rendered, the parts of a list one after
+the other, a record with a tag: an element,
 .PP
-Calls: \f[CR]html.render\f[R]
-.SS \f[CB]html.in_value(html h)\f[B] (html)
+another value\(aqs text with & and < escaped; ink False: only checked,
+nothing written (an html was checked when it was made)
+.PP
+Calls: \f[CR]if\f[R]
+.SS \f[CB]html.in_value(x, bool ink)\f[B] (html)
 the place of an attribute\(aqs value in double quotes: the text of the
 value (an html rendered) with & < \(dq \(aq escaped
 .PP
-Calls: \f[CR]html.render\f[R]
-.SS \f[CB]html.own_attr(a)\f[B] (html)
-a, an attribute [name, value]: a name of the standard\(aqs or one of
-your own (data\-\&...); an address an html.address
+Calls: \f[CR]html.escaped\f[R], \f[CR]if\f[R]
+.SS \f[CB]html.is_own(n)\f[B] (html)
+whether n is the name of an attribute of your own: data\- and then a..z,
+0..9 or \-; nothing can be escaped in a name
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]not\f[R],
-\f[CR]or\f[R], \f[CR]split\f[R], \f[CR]url\f[R]
-.SS \f[CB]html.swap(s, pairs)\f[B] (html)
-the str s with each [a, b] of pairs, in their order, a replaced by b
+Calls: \f[CR]match\f[R]
+.SS \f[CB]html.no_attribute(n)\f[B] (html)
+why n is no name of an attribute
 .PP
-Calls: \f[CR]split\f[R]
+Calls: \f[CR]if\f[R]
+.SS \f[CB]sql.delimited(sql.script s)\f[B] (sql)
+the text of s for the mysql program
+.PP
+Calls: \f[CR]split\f[R], \f[CR]sql.statement\f[R], \f[CR]sql.str\f[R],
+\f[CR]while\f[R]
 .SS \f[CB]sql.form(sql q, list vs)\f[B] (sql)
 the statement of x and the values vs: a sql as it is (with no more
 values), a text with its values, a list of parts (with no values of its
@@ -4582,14 +4563,19 @@ the statement of the parts ps, each a text or a name, and the values vs,
 one for each ?
 of its texts; a text that holds a 0 byte refused
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.places\f[R],
-\f[CR]sql.sql\f[R], \f[CR]sql.str\f[R], \f[CR]sum\f[R]
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
+\f[CR]sql.places\f[R], \f[CR]sql.sql\f[R], \f[CR]sql.str\f[R],
+\f[CR]sum\f[R]
 .SS \f[CB]sql.named(s)\f[B] (sql)
 the name s in \(dq\&...\(dq, each \(dq doubled; no name, or one that
-holds a 0 byte, refused
+holds a 0 byte, refused.
+The bytes are read, not the
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R],
-\f[CR]sql.swap\f[R]
+characters: a mark behind a quote makes one character of the two, and a
+database still ends the name at the quote
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
+\f[CR]sql.str\f[R], \f[CR]subst\f[R]
 .SS \f[CB]sql.part(str t)\f[B] (sql)
 a part of a statement, as its parts and its values: a text, a name
 (sql.table, sql.column) or a sql; any other refused
@@ -4598,23 +4584,11 @@ the number of ?
 in the text s, each one a place of a value
 .PP
 Calls: \f[CR]split\f[R]
-.SS \f[CB]sql.script_text(sql.script s)\f[B] (sql)
-the text of s for the mysql program
-.PP
-Calls: \f[CR]sql.statement\f[R], \f[CR]sql.str\f[R], \f[CR]while\f[R]
 .SS \f[CB]sql.statement(sql q)\f[B] (sql)
 the text of q, a statement of a script; one with values refused: the
 mysql program sends none
 .PP
 Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
-.SS \f[CB]sql.swap(s, pairs)\f[B] (sql)
-the str s with each [a, b] of pairs, in their order, a replaced by b
-.PP
-Calls: \f[CR]for\f[R], \f[CR]split\f[R]
-.SS \f[CB]sql.text_of(sql q)\f[B] (sql)
-the text of the statement q, each name in \(dq\&...\(dq
-.PP
-Calls: \f[CR]if\f[R], \f[CR]sql.str\f[R]
 .SS \f[CB]url.cut(s, t)\f[B] (url)
 [the part of s before the first t, the rest after it] in a list, [s]
 when s has no t
@@ -4626,7 +4600,12 @@ bytes (UTF\-8), each %XX
 .PP
 Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 \f[CR]uint\f[R]
-.SS \f[CB]url.scheme_of(s)\f[B] (url)
+.SS \f[CB]url.encoded(url u)\f[B] (url)
+the text of the url u, each part encoded for its place, inside\-out
+.PP
+Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]split\f[R],
+\f[CR]url.enc\f[R]
+.SS \f[CB]url.opening(s)\f[B] (url)
 [the scheme lowercased, the rest] of s when s starts with one (a letter,
 then letters, digits, + \- .), else [\(dq\(dq, s]
 .PP
@@ -4636,11 +4615,6 @@ Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 x as a part\(aqs text: a str as it is, else its text (a number)
 .PP
 Calls: \f[CR]if\f[R], \f[CR]url.str\f[R]
-.SS \f[CB]url.text_of(url u)\f[B] (url)
-the text of the url u, each part encoded for its place, inside\-out
-.PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]split\f[R],
-\f[CR]url.enc\f[R]
 .SS \f[CB]url.trimmed(s)\f[B] (url)
 s as a browser reads an address: tabs and line breaks dropped, the
 controls and spaces at both ends trimmed

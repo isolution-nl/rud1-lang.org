@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -199,10 +199,10 @@ the help beside the runtime's tables (the REPL shows the same:
 examples are checked.</p>
 <h2 id="the-names-of-a-module">The names of a module</h2>
 <p>A module binds a name in one of three ways. <em>Lands</em> is what
-<code>use("m", __MAIN__)</code> makes a bare name of; plain
-<code>use("m")</code> lands nothing.</p>
+<code>use(m, __MAIN__)</code> makes a bare name of; plain
+<code>use(m)</code> lands nothing.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:22.4%"><col style="width:8.7%"><col style="width:11.5%"><col style="width:57.4%"></colgroup>
+<colgroup><col style="width:22.5%"><col style="width:8.7%"><col style="width:11.6%"><col style="width:57.3%"></colgroup>
 
 <thead>
 <tr>
@@ -224,7 +224,7 @@ examples are checked.</p>
 <td><code>my.hide(f(x)= …)</code></td>
 <td style="text-align: center;"></td>
 <td style="text-align: center;">X</td>
-<td>it reads best with its module, as <code>csv.rows</code></td>
+<td>it reads best with its module, as <code>csv.row</code></td>
 </tr>
 <tr>
 <td><code>my.private(f(x)= …)</code></td>
@@ -246,25 +246,24 @@ href="#bare_000"><code>bare_000</code></a></li>
 href="#bare_001"><code>bare_001</code></a></li>
 <li><strong>bare_002</strong>: <a
 href="#bare_002"><code>bare_002</code></a></li>
-<li><strong>bits</strong>: <a href="#binand"><code>binand</code></a>, <a
+<li><strong>bit</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
 href="#binxor"><code>binxor</code></a>, <a
+href="#bit"><code>bit</code></a>, <a
 href="#bitand"><code>bitand</code></a>, <a
 href="#bitclear"><code>bitclear</code></a>, <a
 href="#bitflip"><code>bitflip</code></a>, <a
 href="#bitneg"><code>bitneg</code></a>, <a
 href="#bitnegimply"><code>bitnegimply</code></a>, <a
 href="#bitor"><code>bitor</code></a>, <a
-href="#bits"><code>bits</code></a>, <a
 href="#bitset"><code>bitset</code></a>, <a
 href="#bittest"><code>bittest</code></a>, <a
 href="#bitxor"><code>bitxor</code></a>, <a
 href="#shift"><code>shift</code></a></li>
-<li><strong>bool_mode</strong>: <a
-href="#bool_mode"><code>bool_mode</code></a></li>
-<li><strong>ccy</strong>: <a href="#ccy"><code>ccy</code></a>, <a
-href="#ccy.codes"><code>ccy.codes</code></a></li>
+<li><strong>bool.mode</strong>: <a
+href="#bool.mode"><code>bool.mode</code></a></li>
+<li><strong>ccy</strong>: <a href="#ccy"><code>ccy</code></a></li>
 <li><strong>control</strong>: <a href="#.self"><code>.self</code></a>,
 <a href="#BEGIN"><code>BEGIN</code></a>, <a
 href="#END"><code>END</code></a>, <a href="#INIT"><code>INIT</code></a>,
@@ -289,12 +288,12 @@ href="#return"><code>return</code></a>, <a
 href="#while"><code>while</code></a>, <a
 href="#xor"><code>xor</code></a></li>
 <li><strong>csv</strong>: <a href="#csv"><code>csv</code></a>, <a
-href="#csv.columns"><code>csv.columns</code></a>, <a
+href="#csv.column"><code>csv.column</code></a>, <a
 href="#csv.field"><code>csv.field</code></a>, <a
 href="#csv.line"><code>csv.line</code></a>, <a
 href="#csv.number"><code>csv.number</code></a>, <a
-href="#csv.records"><code>csv.records</code></a>, <a
-href="#csv.rows"><code>csv.rows</code></a>, <a
+href="#csv.record"><code>csv.record</code></a>, <a
+href="#csv.row"><code>csv.row</code></a>, <a
 href="#csv.table"><code>csv.table</code></a></li>
 <li><strong>data</strong>: <a href="#convert"><code>convert</code></a>,
 <a href="#pack"><code>pack</code></a>, <a
@@ -312,15 +311,11 @@ href="#fs.tree.walk"><code>fs.tree.walk</code></a>, <a
 href="#fs.tree.which"><code>fs.tree.which</code></a></li>
 <li><strong>hash</strong>: <a href="#hash"><code>hash</code></a>, <a
 href="#hash.sha256"><code>hash.sha256</code></a>, <a
-href="#hash.sha256_hex"><code>hash.sha256_hex</code></a></li>
+href="#hash.str"><code>hash.str</code></a></li>
 <li><strong>html</strong>: <a href="#html"><code>html</code></a>, <a
-href="#html.attr"><code>html.attr</code></a>, <a
 href="#html.html"><code>html.html</code></a>, <a
-href="#html.render"><code>html.render</code></a>, <a
-href="#html.str"><code>html.str</code></a>, <a
-href="#html.tag"><code>html.tag</code></a></li>
-<li><strong>io</strong>: <a
-href="#.buffer.bytes"><code>.buffer.bytes</code></a>, <a
+href="#html.str"><code>html.str</code></a></li>
+<li><strong>io</strong>: <a href="#.buffer"><code>.buffer</code></a>, <a
 href="#.buffer.mode"><code>.buffer.mode</code></a>, <a
 href="#.buffer.size"><code>.buffer.size</code></a>, <a
 href="#.chunks"><code>.chunks</code></a>, <a
@@ -331,7 +326,7 @@ href="#.dup2"><code>.dup2</code></a>, <a
 href="#.flush"><code>.flush</code></a>, <a
 href="#.print"><code>.print</code></a>, <a
 href="#.read"><code>.read</code></a>, <a
-href="#.read.bytes.max"><code>.read.bytes.max</code></a>, <a
+href="#.read.max"><code>.read.max</code></a>, <a
 href="#.say"><code>.say</code></a>, <a
 href="#.sep"><code>.sep</code></a>, <a
 href="#.write"><code>.write</code></a>, <a
@@ -370,8 +365,7 @@ href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
 href="#delete"><code>delete</code></a>, <a
 href="#dict"><code>dict</code></a>, <a href="#dot"><code>dot</code></a>,
-<a href="#field"><code>field</code></a>, <a
-href="#fold"><code>fold</code></a>, <a
+<a href="#fold"><code>fold</code></a>, <a
 href="#int.max"><code>int.max</code></a>, <a
 href="#int.min"><code>int.min</code></a>, <a
 href="#int.prod"><code>int.prod</code></a>, <a
@@ -438,13 +432,13 @@ href="#max"><code>max</code></a>, <a href="#min"><code>min</code></a>,
 href="#oo"><code>oo</code></a>, <a href="#prod"><code>prod</code></a>,
 <a href="#random"><code>random</code></a>, <a
 href="#round"><code>round</code></a>, <a
-href="#round.half_random"><code>round.half_random</code></a>, <a
-href="#round.half_to_away"><code>round.half_to_away</code></a>, <a
-href="#round.half_to_even"><code>round.half_to_even</code></a>, <a
-href="#round.half_to_minus_oo"><code>round.half_to_minus_oo</code></a>,
-<a href="#round.half_to_odd"><code>round.half_to_odd</code></a>, <a
-href="#round.half_to_oo"><code>round.half_to_oo</code></a>, <a
-href="#round.half_to_zero"><code>round.half_to_zero</code></a>, <a
+href="#round.half.away"><code>round.half.away</code></a>, <a
+href="#round.half.down"><code>round.half.down</code></a>, <a
+href="#round.half.even"><code>round.half.even</code></a>, <a
+href="#round.half.odd"><code>round.half.odd</code></a>, <a
+href="#round.half.random"><code>round.half.random</code></a>, <a
+href="#round.half.up"><code>round.half.up</code></a>, <a
+href="#round.half.zero"><code>round.half.zero</code></a>, <a
 href="#sqrt"><code>sqrt</code></a>, <a
 href="#sqrtint"><code>sqrtint</code></a>, <a
 href="#sqrtnint"><code>sqrtnint</code></a>, <a
@@ -509,17 +503,16 @@ href="#err"><code>err</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#errorf"><code>errorf</code></a>, <a
 href="#exit"><code>exit</code></a>, <a
-href="#exit_status"><code>exit_status</code></a>, <a
+href="#exit.status"><code>exit.status</code></a>, <a
 href="#info"><code>info</code></a>, <a
 href="#mark"><code>mark</code></a>, <a
-href="#mark_once"><code>mark_once</code></a>, <a
-href="#mark_once_if"><code>mark_once_if</code></a>, <a
+href="#mark.once"><code>mark.once</code></a>, <a
+href="#mark.once.if"><code>mark.once.if</code></a>, <a
 href="#notice"><code>notice</code></a>, <a
 href="#now"><code>now</code></a>, <a href="#opt"><code>opt</code></a>,
 <a href="#opt.usage"><code>opt.usage</code></a>, <a
 href="#panic"><code>panic</code></a>, <a
 href="#process"><code>process</code></a>, <a
-href="#process.start_time"><code>process.start_time</code></a>, <a
 href="#time"><code>time</code></a>, <a
 href="#today"><code>today</code></a>, <a
 href="#use"><code>use</code></a>, <a
@@ -566,7 +559,7 @@ href="#.ticker"><code>.ticker</code></a>, <a
 href="#.tid"><code>.tid</code></a>, <a
 href="#.timeout"><code>.timeout</code></a>, <a
 href="#.try"><code>.try</code></a>, <a
-href="#.yield_every"><code>.yield_every</code></a>, <a
+href="#.yield"><code>.yield</code></a>, <a
 href="#pipe"><code>pipe</code></a>, <a
 href="#signal"><code>signal</code></a>, <a
 href="#task"><code>task</code></a>, <a
@@ -585,8 +578,6 @@ href="#regex"><code>regex</code></a>, <a
 href="#split"><code>split</code></a>, <a
 href="#str.chomp"><code>str.chomp</code></a>, <a
 href="#str.contains"><code>str.contains</code></a>, <a
-href="#str.eq_canonical_caseless"><code>str.eq_canonical_caseless</code></a>,
-<a href="#str.eq_caseless"><code>str.eq_caseless</code></a>, <a
 href="#str.fc"><code>str.fc</code></a>, <a
 href="#str.index"><code>str.index</code></a>, <a
 href="#str.is_cased"><code>str.is_cased</code></a>, <a
@@ -602,9 +593,9 @@ href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
 href="#str.uc"><code>str.uc</code></a>, <a
 href="#str.ucfirst"><code>str.ucfirst</code></a>, <a
-href="#str.unicode_version"><code>str.unicode_version</code></a>, <a
 href="#subst"><code>subst</code></a>, <a
-href="#unicode"><code>unicode</code></a></li>
+href="#unicode"><code>unicode</code></a>, <a
+href="#unicode.version"><code>unicode.version</code></a></li>
 <li><strong>types</strong>: <a href="#.count"><code>.count</code></a>,
 <a href="#.src"><code>.src</code></a>, <a
 href="#UTF_16"><code>UTF_16</code></a>, <a
@@ -772,8 +763,8 @@ it</p>
 <p>waits for the task t to end: of a do: task its value, of a
 child-process its exit value, the error [child.signal] when a signal
 ended it</p>
-<p><a id=".buffer.bytes"></a></p>
-<h3 id="hbufferbytes-io"><code>h.[buffer.bytes:]</code> (io)</h3>
+<p><a id=".buffer"></a></p>
+<h3 id="hbuffer-io"><code>h.[buffer:]</code> (io)</h3>
 <p>the bytes the handle h holds now: read ahead and not yet read
 (stdin), written and not yet written out (stdout, stderr)</p>
 <p><a id=".buffer.mode"></a></p>
@@ -804,7 +795,7 @@ str.[case: lower, case.first: title]("OSLO") is "Oslo"</p>
 <h3 id="hchunks-n-io"><code>h.[chunks: n]</code> (io)</h3>
 <p>the handle h with items of n characters each, the last one shorter,
 for input without lines: for(c &lt;- h.[chunks: 65536], …); a new handle
-on the same stream, h unchanged; a read.bytes.max: given bounds what the
+on the same stream, h unchanged; a read.max: given bounds what the
 chunks give together; h.[chunks:] reads it, null where none is set</p>
 <p><a id=".close"></a></p>
 <h3 id="h_close-io"><code>h._close()</code> (io)</h3>
@@ -890,15 +881,15 @@ pipe(): cmd._run(out: pipe())</p>
 output's</p>
 <p><a id=".read"></a></p>
 <h3 id="h_readtimeout-io"><code>h._read(timeout)</code> (io)</h3>
-<p>the rest of the handle h, read to its end, at most
-h.[read.bytes.max:] bytes (past it an error, never a cut); ._read()
-standard input's; undef when nothing came within timeout seconds</p>
-<p><a id=".read.bytes.max"></a></p>
-<h3 id="hreadbytesmax-n-io"><code>h.[read.bytes.max: n]</code> (io)</h3>
+<p>the rest of the handle h, read to its end, at most h.[read.max:]
+bytes (past it an error, never a cut); ._read() standard input's; undef
+when nothing came within timeout seconds</p>
+<p><a id=".read.max"></a></p>
+<h3 id="hreadmax-n-io"><code>h.[read.max: n]</code> (io)</h3>
 <p>the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
 parts, for(x &lt;- h, …) or for(c &lt;- h.[chunks: n], …)); a new handle
-on the same stream, h unchanged; h.[read.bytes.max:] reads it</p>
+on the same stream, h unchanged; h.[read.max:] reads it</p>
 <p><a id=".report"></a></p>
 <h3 id="_reportv-tasks"><code>._report(v)</code> (tasks)</h3>
 <p>a report v in the queue of the task's starter; without v, ._report(),
@@ -1010,12 +1001,11 @@ are undef when nothing came within s seconds: str(stdin.[timeout:
 <h3 id="h_writex-io"><code>h._write(x)</code> (io)</h3>
 <p>the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output's</p>
-<p><a id=".yield_every"></a></p>
-<h3 id="tyield_every-n-tasks"><code>t.[yield_every: n]</code>
-(tasks)</h3>
+<p><a id=".yield"></a></p>
+<h3 id="tyield-n-tasks"><code>t.[yield: n]</code> (tasks)</h3>
 <p>the task t with n steps between its turns, given before its run
-(ARU): task(f).[yield_every: 1].run() turns at every round; 250 by
-default, -p.task.yield_every=N</p>
+(ARU): task(f).[yield: 1].run() turns at every round; 250 by default,
+-p.task.yield=N</p>
 <p><a id="op-2f"></a></p>
 <h3 id="a--b-operators-6"><code>a / b</code> (operators)</h3>
 <p>the quotient of a and b, exact: 7 / 2 is 7/2, shown 3.5; by 0 an
@@ -1206,9 +1196,8 @@ operand binds the prefix -: 2^-3/8 is (2^-3)/8</p>
 <p>Perl's case names as aliases of rud1's (AHB A, AHE; the author,
 2026-12-03: "A, as (almost user-level) aliases. So
 <code>._str.[case.first: title]</code> remains the canonical name.
-use("perlish")", then "Maybe make it <code>use("_perlish")</code>
-?")</p>
-<p><code>use("_perlish")</code>, a statement, gives to the end of its
+use(perlish)", then "Maybe make it <code>use(_perlish)</code> ?")</p>
+<p><code>use(_perlish)</code>, a statement, gives to the end of its
 block each alias as a dot-underscore name, <code>s._ucfirst()</code> and
 <code>.ucfirst</code> in a <code>._</code> chain, and in the name space
 <code>str</code>, <code>str.ucfirst(s)</code>; the canonical names stay,
@@ -1223,8 +1212,8 @@ titlecase too: "ǆemal" gives "ǅemal"</li>
 <li>fc → str.[case: fold]</li>
 </ul>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [&quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst()), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;_perlish&quot;); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(_perlish); [&quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst()), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(_perlish); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
 </table></div>
 <p><a id="abort"></a></p>
 <h3 id="abortv-program"><code>abort(@v)</code> (program)</h3>
@@ -1313,7 +1302,7 @@ to a site's style check outside the compiler,
 <li>embed.dir("data") → ._embed.dir("data")</li>
 <li>env.get(k) → ._env.get(k) -- as [key](._env)</li>
 <li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
-<li>process.start_time() → ._process.start_time()</li>
+<li>process.[start:] → ._process.[start:]</li>
 </ul>
 <p><a id="bare_001"></a></p>
 <h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
@@ -1405,14 +1394,14 @@ next.until the same</li>
 <p>the aspect of bytes as ASN.1's BER compressed integers (Perl's w),
 the high group first</p>
 <p><a id="binand"></a></p>
-<h3 id="binanda-b-bits"><code>binand(a, b)</code> (bits)</h3>
+<h3 id="binanda-b-bit"><code>binand(a, b)</code> (bit)</h3>
 <p>the bits of a and b both set; a negative number as in two's
 complement</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
 <p><a id="binnot"></a></p>
-<h3 id="binnota-bits"><code>binnot(a)</code> (bits)</h3>
+<h3 id="binnota-bit"><code>binnot(a)</code> (bit)</h3>
 <p>every bit flipped, two's complement</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
@@ -1426,26 +1415,40 @@ for k below 0 (gp's binomial; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binomial(-1, 3)</code></td><td class="r"><code>-1</code></td></tr>
 </table></div>
 <p><a id="binor"></a></p>
-<h3 id="binora-b-bits"><code>binor(a, b)</code> (bits)</h3>
+<h3 id="binora-b-bit"><code>binor(a, b)</code> (bit)</h3>
 <p>the bits of a or b set</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <p><a id="binxor"></a></p>
-<h3 id="binxora-b-bits"><code>binxor(a, b)</code> (bits)</h3>
+<h3 id="binxora-b-bit"><code>binxor(a, b)</code> (bit)</h3>
 <p>the bits set in one of a and b</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
+<p><a id="bit"></a></p>
+<h3 id="bit-bit"><code>bit</code> (bit)</h3>
+<p>the bit functions as bare names (ARN, the author, 2026-12-20:
+"yes")</p>
+<p>use(bit, __MAIN__) gives binand, binnot, binor, binxor, bitand,
+bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
+bitxor to the program, each another name of the language's ._bitand(a,
+b), …; a list lands a part: use(bit, __MAIN__, [bitand, bitor]). After a
+plain use(bit), bit.bitand(a, b) is ._bitand(a, b). Without either,
+a._bitand(b) and ._bitand(a, b) work. Why a module: the bare modules
+stay small, and few programs work on bits.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(bit, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]</code></td><td class="r"><code>[2,7,5]</code></td></tr>
+</table></div>
 <p><a id="bitand"></a></p>
-<h3 id="bitanda-b-bits"><code>bitand(a, b)</code> (bits)</h3>
+<h3 id="bitanda-b-bit"><code>bitand(a, b)</code> (bit)</h3>
 <p>the same as <a href="#binand"><code>binand</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binand"><code>binand</code></a></p>
 <p><a id="bitclear"></a></p>
-<h3 id="bitclearx-n-bits"><code>bitclear(x, n)</code> (bits)</h3>
+<h3 id="bitclearx-n-bit"><code>bitclear(x, n)</code> (bit)</h3>
 <p>x with bit n off; <a href="#binxor"><code>binxor</code></a>, for no
 number of all but one bit (A03)</p>
 <div class="ex"><table class="ex">
@@ -1455,7 +1458,7 @@ number of all but one bit (A03)</p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bitflip"></a></p>
-<h3 id="bitflipx-n-bits"><code>bitflip(x, n)</code> (bits)</h3>
+<h3 id="bitflipx-n-bit"><code>bitflip(x, n)</code> (bit)</h3>
 <p>x with bit n the other way</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitflip(8, 0)</code></td><td class="r"><code>9</code></td></tr>
@@ -1463,7 +1466,7 @@ href="#if"><code>if</code></a></p>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binxor"><code>binxor</code></a></p>
 <p><a id="bitneg"></a></p>
-<h3 id="bitnegx-n1-bits"><code>bitneg(x, @n[...1])</code> (bits)</h3>
+<h3 id="bitnegx-n1-bit"><code>bitneg(x, @n[...1])</code> (bit)</h3>
 <p>every bit flipped; of n[0] &gt;= 0 only the low n[0] bits are kept
 (gp)</p>
 <div class="ex"><table class="ex">
@@ -1474,7 +1477,7 @@ href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p><a id="bitnegimply"></a></p>
-<h3 id="bitnegimplyx-y-bits"><code>bitnegimply(x, y)</code> (bits)</h3>
+<h3 id="bitnegimplyx-y-bit"><code>bitnegimply(x, y)</code> (bit)</h3>
 <p>the bits of x not in y</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitnegimply(12, 10)</code></td><td class="r"><code>4</code></td></tr>
@@ -1482,28 +1485,14 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>Calls: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitor"></a></p>
-<h3 id="bitora-b-bits"><code>bitor(a, b)</code> (bits)</h3>
+<h3 id="bitora-b-bit"><code>bitor(a, b)</code> (bit)</h3>
 <p>the same as <a href="#binor"><code>binor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <p>Calls: <a href="#binor"><code>binor</code></a></p>
-<p><a id="bits"></a></p>
-<h3 id="bits-bits"><code>bits</code> (bits)</h3>
-<p>the bit functions as bare names (ARN, the author, 2026-12-20:
-"yes")</p>
-<p>use("bits", __MAIN__) gives binand, binnot, binor, binxor, bitand,
-bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and
-bitxor to the program, each another name of the language's ._bitand(a,
-b), …; a list lands a part: use("bits", __MAIN__, ["bitand", "bitor"]).
-After a plain use("bits"), bits.bitand(a, b) is ._bitand(a, b). Without
-either, a._bitand(b) and ._bitand(a, b) work. Why a module: the bare
-modules stay small, and few programs work on bits.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bits&quot;, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]</code></td><td class="r"><code>[2,7,5]</code></td></tr>
-</table></div>
 <p><a id="bitset"></a></p>
-<h3 id="bitsetx-n-bits"><code>bitset(x, n)</code> (bits)</h3>
+<h3 id="bitsetx-n-bit"><code>bitset(x, n)</code> (bit)</h3>
 <p>x with bit n on</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
@@ -1512,7 +1501,7 @@ modules stay small, and few programs work on bits.</p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bittest"></a></p>
-<h3 id="bittestx-n-bits"><code>bittest(x, n)</code> (bits)</h3>
+<h3 id="bittestx-n-bit"><code>bittest(x, n)</code> (bit)</h3>
 <p>whether bit n of x is on</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[._bittest(5, 0), ._bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
@@ -1521,7 +1510,7 @@ href="#if"><code>if</code></a></p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bitxor"></a></p>
-<h3 id="bitxora-b-bits"><code>bitxor(a, b)</code> (bits)</h3>
+<h3 id="bitxora-b-bit"><code>bitxor(a, b)</code> (bit)</h3>
 <p>the same as <a href="#binxor"><code>binxor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
@@ -1531,8 +1520,8 @@ href="#if"><code>if</code></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; of a str the bool it
 writes, bool("False") is False (AQP)</p>
-<p><a id="bool_mode"></a></p>
-<h3 id="bool_mode-bool_mode"><code>bool_mode</code> (bool_mode)</h3>
+<p><a id="bool.mode"></a></p>
+<h3 id="boolmode-boolmode"><code>bool.mode</code> (bool.mode)</h3>
 <p>what a condition takes (ARW, 2026-12-21; before, lax_bool and
 -p.condition)</p>
 <p>The mode is on the policy scale: dflt (0, rud1's own and the
@@ -1543,19 +1532,19 @@ type's zero or empty (0, "", [], an empty record, set or [byte]), True
 for everything else ("0", [0], [[]] are True); a type of the program's
 by the caster its block gives, .bool. { T= … } (ASH 96); under strict a
 condition takes a bool only (decision 521), and bool(x) is written. From
-outside, -p.bool_mode=strict, it binds the code; in code
-use("bool_mode").strict() asks strict conditions to the end of the
-block, and use("bool_mode").lax() lax ones, written out where a company
-policy (a file of an overlay's __h/init_leave/ with
-use("bool_mode").strict();) moved the default to strict. The normalized
-code shows each condition under use("bool_mode").lax() as its comparison
-(n != 0, #L != 0), or as bool(x) where the type is not seen in the code;
-a text or [byte] literal as written. A literal condition is fixed when
-compiled, the compile error "this branch never runs" (ALU), and so is a
-list written out (479). The module itself binds nothing: the two
-switches are all there is to it.</p>
+outside, -p.bool.mode=strict, it binds the code; in code
+use(bool.mode).strict() asks strict conditions to the end of the block,
+and use(bool.mode).lax() lax ones, written out where a company policy (a
+file of an overlay's __h/init_leave/ with use(bool.mode).strict();)
+moved the default to strict. The normalized code shows each condition
+under use(bool.mode).lax() as its comparison (n != 0, #L != 0), or as
+bool(x) where the type is not seen in the code; a text or [byte] literal
+as written. A literal condition is fixed when compiled, the compile
+error "this branch never runs" (ALU), and so is a list written out
+(479). The module itself binds nothing: the two switches are all there
+is to it.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;bool_mode&quot;).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(bool.mode).lax(); my(f(L)= if(L, &quot;y&quot;, &quot;n&quot;)); f([0])</code></td><td class="r"><code>&quot;y&quot;</code></td></tr>
 </table></div>
 <p><a id="call"></a></p>
 <h3 id="callf-l-lists"><code>call(f, L)</code> (lists)</h3>
@@ -1591,29 +1580,26 @@ href="#split"><code>split</code></a></p>
 author, 2026-12-02: "we could start with a minimal implementation: CNY,
 EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of
 decimals than 0 or 2.")</p>
-<p>A module: use("ccy") gives the types ccy_CNY, ccy_EUR, ccy_GBP,
-ccy_USD (2 decimals), ccy_JPY (0), ccy_KWD (3), ccy_CLF (4), ccy_XTS
-(the code for tests) and ccy_XXX (no currency), these two without a
-minor unit: exact, any number of decimals. Each is a type of the using
-block, read and written by its presentation (A05): ccy_EUR("12.34"),
-str(ccy_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric
-(978) and .decimals (2; oo for XTS and XXX). Two currencies never mix
-(A05): ccy_EUR(1) + ccy_USD(1) is an error; a program converts by the
-number and its own rate, ccy_EUR(srat(x) * rate). The table below is
-written as a generator from SIX's list-one.xml (ISO 4217, the current
-codes) would write it: one line a currency, its alphabetic code, numeric
-code and minor units (CcyMnrUnts; N.A. as %s). The generator and its
-check per release come later. ? use("ccy"); [ccy_EUR("12.34"),
-str(ccy_JPY(1500)), ccy_EUR.code, ccy_EUR.numeric, ccy_KWD.decimals]
-&gt; [12.34,"1500","EUR",978,3] ? use("ccy"); str(ccy_XTS("0.125") +
-ccy_XTS(1)) &gt; "1.125"</p>
-<p><a id="ccy.codes"></a></p>
-<h3 id="ccycodes-ccy"><code>ccy.codes()</code> (ccy)</h3>
-<p>the alphabetic codes of the module's currencies, in the order of the
-table</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;ccy&quot;); ccy.codes()</code></td><td class="r"><code>[&quot;CNY&quot;,&quot;EUR&quot;,&quot;GBP&quot;,&quot;JPY&quot;,&quot;KWD&quot;,&quot;CLF&quot;,&quot;USD&quot;,&quot;XTS&quot;,&quot;XXX&quot;]</code></td></tr>
-</table></div>
+<p>A module: use(ccy) gives the enum ccy, the currencies by their codes:
+ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number
+978, ccy() all of them in the order of the table. And for the amounts a
+type per currency, of the same name: ccy.EUR("12.34"),
+str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP,
+ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS
+(the code for tests) and ccy.XXX (no currency), these two without a
+minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for
+XTS and XXX). Two currencies never mix (A05): ccy.EUR(1) + ccy.USD(1) is
+an error; a program converts by the number and its own rate,
+ccy.EUR(srat(x) * rate). The table below is written as a generator from
+SIX's list-one.xml (ISO 4217, the current codes) would write it: a type
+and a presentation for each alphabetic code, by its minor units
+(CcyMnrUnts; N.A. as %s), and its numeric code in the enum. The
+generator and its check per release come later. ? use(ccy);
+[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR),
+ccy.KWD.decimals] &gt; [12.34,"1500","EUR",978,3] ? use(ccy); [str(c) |
+c &lt;- ccy()] &gt;
+["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"] ? use(ccy);
+str(ccy.XTS("0.125") + ccy.XTS(1)) &gt; "1.125"</p>
 <p><a id="ceil"></a></p>
 <h3 id="ceilx-step1-numbers"><code>ceil(x, @step[...1])</code>
 (numbers)</h3>
@@ -1676,15 +1662,14 @@ href="#unpack"><code>unpack</code></a></p>
 <h3 id="csv-csv"><code>csv</code> (csv)</h3>
 <p>CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author,
 2026-12-01: "A, an then ask the community-to-be, to deliver more.")</p>
-<p>A module: use("csv"); <a
-href="#csv.rows"><code>csv.rows</code></a>(s, ",") reads the str s as
-rows, each a list of its fields (str); <a
+<p>A module: use(csv); <a href="#csv.row"><code>csv.row</code></a>(s,
+",") reads the str s as rows, each a list of its fields (str); <a
 href="#csv.table"><code>csv.table</code></a>(s, ",") the same rows,
 checked against the first, the header; <a
-href="#csv.records"><code>csv.records</code></a>(s, ",") each row after
+href="#csv.record"><code>csv.record</code></a>(s, ",") each row after
 the header as a dict by it; <a
-href="#csv.columns"><code>csv.columns</code></a>(h, "2,name") the
-columns a list names in the header h; <a
+href="#csv.column"><code>csv.column</code></a>(h, "2,name") the columns
+a list names in the header h; <a
 href="#csv.line"><code>csv.line</code></a>(fs, ",") writes a row back,
 <a href="#csv.field"><code>csv.field</code></a>(f, ",") one field of it,
 and <a href="#csv.number"><code>csv.number</code></a>(s) reads a field
@@ -1703,15 +1688,14 @@ error names the line where it is. Not here (the community is invited to
 deliver more): a separator of more than one character, other quote or
 escape characters, comments, the types of the fields (they stay
 str).</p>
-<p><a id="csv.columns"></a></p>
-<h3 id="csvcolumnsh-cols-csv"><code>csv.columns(h, cols)</code>
-(csv)</h3>
+<p><a id="csv.column"></a></p>
+<h3 id="csvcolumnh-cols-csv"><code>csv.column(h, cols)</code> (csv)</h3>
 <p>the columns that the str cols names in the header h, as indexes from
 0 in the order named: a list split by ",", each a name of h, a number
 from 1, or a range of numbers, 2-4, 3- (to the last); a number that is
 also a name of h is refused, as is a name not in h</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.columns([&quot;id&quot;, &quot;name&quot;, &quot;n&quot;], &quot;n,1-2,name&quot;)</code></td><td class="r"><code>[2,0,1,1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.column([&quot;id&quot;, &quot;name&quot;, &quot;n&quot;], &quot;n,1-2,name&quot;)</code></td><td class="r"><code>[2,0,1,1]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -1726,9 +1710,9 @@ href="#uint"><code>uint</code></a></p>
 sep: in quotes, each " doubled, where it holds sep, a ", a CR or a
 LF</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.field(&quot;a&quot;, &quot;,&quot;), csv.field(&quot;a,b&quot;, &quot;,&quot;), csv.field(&quot;say \&quot;hi\&quot;&quot;, &quot;\t&quot;)]</code></td><td class="r"><code>[&quot;a&quot;,&quot;\&quot;a,b\&quot;&quot;,&quot;\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); [csv.field(&quot;a&quot;, &quot;,&quot;), csv.field(&quot;a,b&quot;, &quot;,&quot;), csv.field(&quot;say \&quot;hi\&quot;&quot;, &quot;\t&quot;)]</code></td><td class="r"><code>[&quot;a&quot;,&quot;\&quot;a,b\&quot;&quot;,&quot;\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#csv.csv_check"><code>csv.csv_check</code></a>, <a
+<p>Calls: <a href="#csv.check"><code>csv.check</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
@@ -1737,7 +1721,7 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.line([&quot;a&quot;, &quot;b,c&quot;, &quot;&quot;], &quot;,&quot;)</code></td><td class="r"><code>&quot;a,\&quot;b,c\&quot;,&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.line([&quot;a&quot;, &quot;b,c&quot;, &quot;&quot;], &quot;,&quot;)</code></td><td class="r"><code>&quot;a,\&quot;b,c\&quot;,&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#csv.field"><code>csv.field</code></a></p>
 <p><a id="csv.number"></a></p>
@@ -1746,31 +1730,31 @@ written by field, without the line end</p>
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25], [7], [,], [,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25], [7], [,], [,]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#uint"><code>uint</code></a></p>
-<p><a id="csv.records"></a></p>
-<h3 id="csvrecordss-sep-csv"><code>csv.records(s, sep)</code> (csv)</h3>
+<p><a id="csv.record"></a></p>
+<h3 id="csvrecords-sep-csv"><code>csv.record(s, sep)</code> (csv)</h3>
 <p>the rows of the CSV or TSV text s after its first, the header: each a
 dict of its fields by the header's names, in their order; refused as
 table refuses</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.records(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;], [name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.record(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;], [name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#csv.table"><code>csv.table</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
-<p><a id="csv.rows"></a></p>
-<h3 id="csvrowss-sep-csv"><code>csv.rows(s, sep)</code> (csv)</h3>
+<p><a id="csv.row"></a></p>
+<h3 id="csvrows-sep-csv"><code>csv.row(s, sep)</code> (csv)</h3>
 <p>the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
 each a list of its fields (str); an empty s has none</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.rows(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b,c&quot;], [&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.row(&quot;a,\&quot;b,c\&quot;\r\n\&quot;say \&quot;\&quot;hi\&quot;\&quot;\&quot;,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;a&quot;,&quot;b,c&quot;], [&quot;say \&quot;hi\&quot;&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#csv.csv_check"><code>csv.csv_check</code></a>, <a
+href="#csv.check"><code>csv.check</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
@@ -1778,14 +1762,14 @@ href="#str"><code>str</code></a>, <a
 href="#while"><code>while</code></a></p>
 <p><a id="csv.table"></a></p>
 <h3 id="csvtables-sep-csv"><code>csv.table(s, sep)</code> (csv)</h3>
-<p>the rows of the CSV or TSV text s, as rows gives them, its first the
+<p>the rows of the CSV or TSV text s, as row gives them, its first the
 header: refused where the header names a column twice or a row has more
 or fewer fields than it</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;csv&quot;); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;], [&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;], [&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#csv.rows"><code>csv.rows</code></a>, <a
+href="#csv.row"><code>csv.row</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
@@ -1864,9 +1848,10 @@ errorf("bad %d", 3)</p>
 <p>a message that is not defined: the host writes its dying message</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="exit_status"></a></p>
-<h3 id="exit_status-program"><code>exit_status()</code> (program)</h3>
-<p>the status of the exit under way; undef while none</p>
+<p><a id="exit.status"></a></p>
+<h3 id="exitstatus-program"><code>exit.status()</code> (program)</h3>
+<p>the status of the exit under way, in a defer or in a function a defer
+calls; undef while none is</p>
 <p><a id="exp"></a></p>
 <h3 id="expx-numbers"><code>exp(x)</code> (numbers)</h3>
 <p>e to the power x, exact: exp(0) is 1, exp(1) is e</p>
@@ -1874,10 +1859,6 @@ href="#is_defined"><code>is_defined</code></a></p>
 <h3 id="f64x-types"><code>f64(x)</code> (types)</h3>
 <p>the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not
 built yet</p>
-<p><a id="field"></a></p>
-<h3 id="fieldv-f-lists"><code>field(v, "f")</code> (lists)</h3>
-<p>the element or part of v named f: field([a: 1], "a") is 1; field(v,
-"_f")(…) a part of the language's</p>
 <p><a id="floor"></a></p>
 <h3 id="floorx-step1-numbers"><code>floor(x, @step[...1])</code>
 (numbers)</h3>
@@ -1916,10 +1897,9 @@ order</p>
 <p><a href="#format.format"><code>format.format</code></a>(s) is the
 template of parts that writes what Perl's sprintf(s, ...) writes; <a
 href="#format.sprintf"><code>format.sprintf</code></a>(s, @v) packs the
-values with it and gives the text. A module (decision 651):
-use("format"); format.sprintf("%5d", 42) (scripts/format_check.rud). A
-conversion that is not translated yet is an error that names it ("not
-yet").</p>
+values with it and gives the text. A module (decision 651): use(format);
+format.sprintf("%5d", 42) (scripts/format_check.rud). A conversion that
+is not translated yet is an error that names it ("not yet").</p>
 <p><a id="format.format"></a></p>
 <h3 id="formatformats-format"><code>format.format(s)</code>
 (format)</h3>
@@ -1928,7 +1908,7 @@ writes;</p>
 <p>it reads too, and its tree holds the padding: plain values go through
 sprintf (A117)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([&quot;ab&quot;, &quot;cd&quot;], format.format(&quot;%s|%s&quot;)))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;   42|ab&quot;, format.format(&quot;%5d|%s&quot;))</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
@@ -1946,7 +1926,7 @@ yet"). %T writes the value's type name (APH), with a width and - as %s,
 no precision: %N$ takes value N, a value as often as fields take it
 (AQE):</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;format&quot;);</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%-6T|%s&quot;, 3, 3)</code></td><td class="r"><code>&quot;uint  |3&quot;</code></td></tr>
@@ -2020,8 +2000,8 @@ modified: seconds since 1970, mode:]</p>
 <h3 id="fstree-fstree"><code>fs.tree</code> (fs.tree)</h3>
 <p>folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67).
 The bare</p>
-<p>use("fs.tree", grant: ["fs"]) joins it to the language's name space
-fs, as fs.tree; fs.list and the rest stay the language's. A path is the
+<p>use(fs.tree, grant: [fs]) joins it to the language's name space fs,
+as fs.tree; fs.list and the rest stay the language's. A path is the
 names fs.list gives joined by "/"; a list of paths is sorted as fs.list
 sorts names (by their bytes). A link is not followed into: walk lists
 it, remove removes the link, copy copies what it names. <a
@@ -2125,109 +2105,79 @@ to it: guard(1/x, e -&gt; 0)</p>
 <h3 id="hash-hash"><code>hash</code> (hash)</h3>
 <p>the hashes of a str or a [byte] (queue 328, batch 67), each the
 runtime's own behind a __CORE__</p>
-<p>function (ANP.2): use("hash"); hash.sha256_hex("abc"). <a
-href="#hash.sha256"><code>hash.sha256</code></a>(x) the SHA-256 of x,
-its 32 bytes; <a
-href="#hash.sha256_hex"><code>hash.sha256_hex</code></a>(x) the same as
-64 lower-case hex digits, as sha256sum writes it.</p>
+<p>function (ANP.2): use(hash); str(hash.sha256("abc")). <a
+href="#hash.sha256"><code>hash.sha256</code></a>(x) the SHA-256 of x, a
+hash.digest: a type of its own, so a digest is never taken for any other
+bytes. Written, say(d), str(d), it is lower-case hex digits, as
+sha256sum writes them; its bytes are d.byte. Two of them compare, d ==
+e. ? use(hash); str(hash.sha256("abc")) &gt;
+"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"</p>
 <p><a id="hash.sha256"></a></p>
 <h3 id="hashsha256x-hash"><code>hash.sha256(x)</code> (hash)</h3>
 <p>the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the
-bytes x, its 32</p>
-<p>bytes: #hash.sha256("abc") is 32</p>
+bytes x, a hash.digest of 32 bytes</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(hash); #hash.sha256(&quot;abc&quot;).byte</code></td><td class="r"><code>32</code></td></tr>
+</table></div>
 <p>Calls: <a
 href="#__CORE__.sha256"><code>__CORE__.sha256</code></a></p>
-<p><a id="hash.sha256_hex"></a></p>
-<h3 id="hashsha256_hexx-hash"><code>hash.sha256_hex(x)</code>
+<p><a id="hash.str"></a></p>
+<h3 id="hashstrhashdigest-x-hash"><code>hash.str(hash.digest x)</code>
 (hash)</h3>
-<p>the SHA-256 of the str or [byte] x as 64 lower-case hex digits, as
-sha256sum</p>
-<p>writes it: hash.sha256_hex("abc") starts "ba7816bf"</p>
-<p>Calls: <a href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>,
-<a href="#hash.hash_hex2"><code>hash.hash_hex2</code></a>, <a
+<p>a digest as lower-case hex digits, two a byte</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(hash); hash.sha256(b&quot;abc&quot;) == hash.sha256(&quot;abc&quot;)</code></td><td class="r"><code>True</code></td></tr>
+</table></div>
+<p>Calls: <a href="#grapheme"><code>grapheme</code></a>, <a
 href="#uint"><code>uint</code></a></p>
 <p><a id="html"></a></p>
 <h3 id="html-html"><code>html</code> (html)</h3>
 <p>HTML by types, each value kept as it is and written at its place when
 rendered (AQU, ARH): type the values, much higher quality code</p>
-<p>A module: use("html") gives the type html, an element (its tag, its
-attributes, its parts) or parts alone, and the types of the HTML
-Standard's tags and words. html(x) holds any value x as it is (a str, a
-number, an html, a url); html([a, b]) holds the parts a and b, one after
-the other. Its steps make the markup, no function makes it: h.tag("b")
-puts the element b around h, h.tag(["b", "p"]) b inside and p around it.
-Each attribute of the standard is set by its name, h.[class: "cast",
-disabled: True], or by a step where the chain goes on,
-h.class("cast").tag("p"); h.attr("data-price", 12) an attribute of your
-own, its name starting with data-. The places write each value once,
-when the page is rendered, from the inside out: between tags a value's
-text with &amp; and &lt; escaped (an html is rendered, never escaped
-twice); in an attribute in double quotes with &amp; &lt; " ' escaped; a
-name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped
-in a name: another is refused); an address only as an url whose scheme
-is http, https, mailto or none (a javascript: address is refused,
-however disguised). A 0 byte is refused at every place. say, str(x), %s
-and write give the rendering. There is no raw door (AQV): no step takes
-markup as text, and the tags script and style, whose text no place
-escapes, are none of it. ? use("html"); my(name= "Tom &amp; Jerry");
-str(html(name).tag(["b", "p"]).[class: "cast"]) &gt; "&lt;p
-class=\"cast\"&gt;<code>b</code>Tom &amp; Jerry&lt;/b&gt;&lt;/p&gt;" ?
-use("html"); use("url");
-str(html("next").tag("a").href(url("/").query("page", 2).query("size",
-10))) &gt; "&lt;a href=\"/?page=2&amp;size=10\"&gt;next&lt;/a&gt;" Not
-here yet: what may stand within what (no p within a p), and html read
-from outside.</p>
-<p><a id="html.attr"></a></p>
-<h3
-id="htmlattrhtml-h-str-n-v-html"><code>html.attr(html h, str n, v)</code>
-(html)</h3>
-<p>an attribute of your own, its name data- and more (lowercase): the
-standard's are steps of their own, h.href(u)</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;x&quot;).tag(&quot;i&quot;).attr(&quot;data-price&quot;, 12))</code></td><td class="r"><code>&quot;&lt;i data-price=\&quot;12\&quot;&gt;x&lt;/i&gt;&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#html.at"><code>html.at</code></a>, <a
-href="#html.in_name"><code>html.in_name</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a>, <a
-href="#split"><code>split</code></a></p>
+<p>A module: use(html) gives the type html. An element is a record,
+plain data as any other: tag: its tag, the standard's attributes by
+their names, part: what is inside, a str, a number, an element, or a
+list of them (a list in it is read as if it stood open). html(x) casts
+it, and str(html(x)), say, %s and write give its text. The words are
+known when compiled: tag: p is the enum html.tag's, dir: rtl that of
+html.dir, disabled: True a bool; a tag, an attribute or a word that
+doesn't exist is an error before the program runs. A record made from
+data (tag: "p") is checked when html(…) takes it. A name of the
+program's own that is a tag too is an error there, as in every slot:
+write html.tag.i. An attribute of your own has a name that starts with
+data-, "data-price": 12. The places write each value once, when the page
+is rendered, from the inside out: between tags a value's text with &amp;
+and &lt; escaped (an html is rendered, never escaped twice); in an
+attribute in double quotes with &amp; &lt; " ' escaped; a name only when
+it is the standard's, or data- and then a..z, 0..9 or - (nothing can be
+escaped in a name: another is refused); an address only as an url whose
+scheme is http, https, mailto or none (a javascript: address is refused,
+however disguised). A 0 byte is refused at every place. There is no raw
+door (AQV): nothing takes markup as text, and the tags script and style,
+whose text no place escapes, are none of it, nor is the attribute style.
+? use(html); my(name= "Tom &amp; Jerry"); str(html([tag: p, class:
+"cast", part: ["Hi ", [tag: b, part: name]]])) &gt; "&lt;p
+class=\"cast\"&gt;Hi <code>b</code>Tom &amp; Jerry&lt;/b&gt;&lt;/p&gt;"
+? use(html); use(url); str(html([tag: a, href: url("/").query("page",
+2).query("size", 10), part: "next"])) &gt; "&lt;a
+href=\"/?page=2&amp;size=10\"&gt;next&lt;/a&gt;" Not here yet: what may
+stand within what (no p within a p), and html read from outside.</p>
 <p><a id="html.html"></a></p>
 <h3 id="htmlhtmlhtml-h-html"><code>html.html(html h)</code> (html)</h3>
-<p>an html as it is; a list, its parts one after the other; any other
-value, one part, kept as it is</p>
+<p>an html as it is; an element, a list of them, or any other value, as
+the parts of a page, checked and kept</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html([&quot;1 &lt; 2 &quot;, html(&quot;x&quot;).tag(&quot;i&quot;)]))</code></td><td class="r"><code>&quot;1 &amp;lt; 2 &lt;i&gt;x&lt;/i&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); str(html([&quot;1 &lt; 2 &quot;, [tag: i, part: &quot;x&quot;]]))</code></td><td class="r"><code>&quot;1 &amp;lt; 2 &lt;i&gt;x&lt;/i&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x &lt;- L]]))</code></td><td class="r"><code>&quot;&lt;ul&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3.5&lt;/li&gt;&lt;/ul&gt;&quot;</code></td></tr>
 </table></div>
-<p><a id="html.render"></a></p>
-<h3 id="htmlrenderhtml-h-html"><code>html.render(html h)</code>
-(html)</h3>
-<p>the HTML text of h, each value written at its place, from the inside
-out; str(h), say and %s give it</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); html(&quot;a&lt;b&quot;).tag(&quot;b&quot;).id(&quot;x\&quot;y&quot;).render()</code></td><td class="r"><code>&quot;&lt;b id=\&quot;x&amp;quot;y\&quot;&gt;a&amp;lt;b&lt;/b&gt;&quot;</code></td></tr>
-</table></div>
-<p>Calls: <a href="#html.in_name"><code>html.in_name</code></a>, <a
-href="#html.in_text"><code>html.in_text</code></a>, <a
-href="#html.in_value"><code>html.in_value</code></a>, <a
-href="#html.own_attr"><code>html.own_attr</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="html.str"></a></p>
 <h3 id="htmlstrhtml-x-html"><code>html.str(html x)</code> (html)</h3>
-<p>the view of html, its rendering</p>
+<p>the view of html, its rendering, each value written at its place,
+from the inside out</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;Tom &amp; Jerry&quot;).tag(&quot;b&quot;))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; Jerry&lt;/b&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); str(html([tag: b, id: &quot;x\&quot;y&quot;, part: &quot;a&lt;b&quot;]))</code></td><td class="r"><code>&quot;&lt;b id=\&quot;x&amp;quot;y\&quot;&gt;a&amp;lt;b&lt;/b&gt;&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
-<p><a id="html.tag"></a></p>
-<h3
-id="htmltaghtml-h-list-ts-html"><code>html.tag(html h, list ts)</code>
-(html)</h3>
-<p>the element t around h, an html (parts alone become its parts); a
-list of tags, the first inside</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html(&quot;x&quot;).tag([&quot;b&quot;, &quot;p&quot;]))</code></td><td class="r"><code>&quot;&lt;p&gt;&lt;b&gt;x&lt;/b&gt;&lt;/p&gt;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;html&quot;); str(html([]).tag(&quot;br&quot;))</code></td><td class="r"><code>&quot;&lt;br&gt;&quot;</code></td></tr>
-</table></div>
+<p>Calls: <a href="#html.in_text"><code>html.in_text</code></a></p>
 <p><a id="if"></a></p>
 <h3 id="ifc-a-b-control"><code>if(c, a, b)</code> (control)</h3>
 <p>a when the bool c is True, else b, only the arm taken evaluated;
@@ -2396,16 +2346,16 @@ from 2, exact (gp's logint; AHO)</p>
 <h3 id="markv-program"><code>mark(v)</code> (program)</h3>
 <p>a fire-and-forget line with v to the marks' write-handle
 (-p.mark.fd=N), allowed in pure code; its value v</p>
-<p><a id="mark_once"></a></p>
-<h3 id="mark_oncekey-v-program"><code>mark_once("key", @v)</code>
+<p><a id="mark.once"></a></p>
+<h3 id="markoncekey-v-program"><code>mark.once("key", @v)</code>
 (program)</h3>
 <p>the first call at this place writes its mark and sets its flag, the
 later ones nothing: it flags the unexpected without stopping</p>
-<p><a id="mark_once_if"></a></p>
+<p><a id="mark.once.if"></a></p>
 <h3
-id="mark_once_ifc-key-v-program"><code>mark_once_if(c, "key", @v)</code>
+id="markonceifc-key-v-program"><code>mark.once.if(c, "key", @v)</code>
 (program)</h3>
-<p>mark_once when the bool c is True; once the flag is set c is not
+<p>mark.once when the bool c is True; once the flag is set c is not
 evaluated</p>
 <p><a id="match"></a></p>
 <h3 id="matchs-r-text"><code>match(s, r)</code> (text)</h3>
@@ -2528,7 +2478,7 @@ num.NAME the name space of the numbers of any kind</p>
 <p><a id="once"></a></p>
 <h3 id="once-control"><code>once</code> (control)</h3>
 <p>a word of a declaration: my.mut(.once f= 0), a flag that only
-mark_once sets (its flag: f), 0 or 1, a count in a debug build</p>
+mark.once sets (its flag: f), 0 or 1, a count in a debug build</p>
 <p><a id="oo"></a></p>
 <h3 id="oo-numbers"><code>oo</code> (numbers)</h3>
 <p>the state inf, the size of what has no end: #[1 .. oo] is oo; a bound
@@ -2557,25 +2507,27 @@ id="optargs-spec-operands1-program"><code class="long">opt(args, spec, @operands
 each [short: "n", type: uint(), default: 10], or its default alone, [n:
 10] (a one-letter name its own short option, the type from the value:
 uint, sint, str, False a bool; ASI 2); short: and default: may be left
-out, type: is a type as a value (queue 158), str() (when left out),
-uint(), sint() or bool(), or a native type, s8() to u128() (a value
-outside its range is a wrong argument); one without default: is
-required, a bool() one takes no value and is False when not given. The
-value: spec's names with their values, and arg: the operands. Written -n
-V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones
-bundled, -lw for -l -w (queue 166); "--" ends the options, and so does
-the first operand ("-" is one). operands: the names of the operands the
-program takes, NAME one, NAME? one or none, NAME... any number, NAME+...
-one or more (queue 166), in that order; none when left out; arg: gives
-them as one list. A wrong argument (an unknown option, one given twice,
-one without its value, a value not of its type, a valued one in a
-bundle, a required one missing, an operand too many or too few): on
-standard error the program's name and what is wrong, then the usage line
-(opt.usage), and the program ends with status 2 (queue 155)</p>
+out, type: is a type by its name, str (when left out), uint, sint or
+bool, or a native type, s8 to u128 (a value outside its range is a wrong
+argument); one without default: is required, a bool one takes no value
+and is False when not given. The value: spec's names with their values,
+and the names of the operands with theirs. Written -n V, -nV, --name V,
+--name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w
+(queue 166); "--" ends the options, and so does the first operand ("-"
+is one). operands: a record too, each operand by its name (batch 130):
+its type, [file: str], for one that must be there; its default, [out:
+"-"], for one that may be left out; a list of its type, [file: [str]],
+for any number, last; none when left out. A wrong argument (an unknown
+option, one given twice, one without its value, a value not of its type,
+a valued one in a bundle, a required one missing, an operand too many or
+too few): on standard error the program's name and what is wrong, then
+the usage line (opt.usage), and the program ends with status 2 (queue
+155)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: [short: &quot;n&quot;, type: uint(), default: 10]], [&quot;WORD&quot;])</code></td><td class="r"><code>[n:5,arg:[&quot;x&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;], [n: 3, count: 7])</code></td><td class="r"><code>[n:5,count:7,arg:[,]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: [short: &quot;l&quot;, type: bool()], w: [short: &quot;w&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>[l:True,w:True,arg:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;, &quot;x&quot;], [n: 10], [word: str])</code></td><td class="r"><code>[n:5,word:&quot;x&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-n&quot;, &quot;5&quot;], [n: [short: &quot;n&quot;, type: uint], count: 7])</code></td><td class="r"><code>[n:5,count:7]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;-lw&quot;, &quot;a&quot;, &quot;b&quot;], [l: False, w: False], [file: [str]])</code></td><td class="r"><code>[l:True,w:True,file:[&quot;a&quot;,&quot;b&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt([&quot;4&quot;], [], [size: uint, seed: 1])</code></td><td class="r"><code>[size:4,seed:1]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opt_prog"><code>__CORE__.opt_prog</code></a>, <a
@@ -2598,7 +2550,7 @@ id="optusagespec-operands1-program"><code class="long">opt.usage(spec, @operands
 checks of its arguments, which then write it on standard error and end
 with status 2 (queue 166)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt.usage([n: [short: &quot;n&quot;, type: uint(), default: 10], v: [short: &quot;v&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>&quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt.usage([n: 10, v: False], [file: [str]])</code></td><td class="r"><code>&quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></td></tr>
 </table></div>
 <p><a id="or"></a></p>
 <h3 id="ora-b-control"><code>or(a, b)</code> (control)</h3>
@@ -2637,12 +2589,8 @@ href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
 Perl's printf</p>
 <p><a id="process"></a></p>
 <h3 id="process-program"><code>process</code> (program)</h3>
-<p>the name space of the process: process.start_time()</p>
-<p><a id="process.start_time"></a></p>
-<h3 id="processstart_time-program"><code>process.start_time()</code>
-(program)</h3>
-<p>the time the process started, seconds since 1970-01-01 UTC, a
-real</p>
+<p>process.[start:] the time the process started, seconds since
+1970-01-01 UTC, a real</p>
 <p><a id="prod"></a></p>
 <h3 id="prodl-f1-numbers"><code>prod(L, @f[...1])</code> (numbers)</h3>
 <p>the product of the elements of L, or of f[0] of each; 1 for none</p>
@@ -2744,48 +2692,48 @@ the nearest multiple of it (UF, VA)</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="round.half_random"></a></p>
+<p><a id="round.half.away"></a></p>
 <h3
-id="roundhalf_randomx-step1-numbers"><code class="long">round.half_random(x, @step[...1])</code>
+id="roundhalfawayx-step1-numbers"><code class="long">round.half.away(x, @step[...1])</code>
+(numbers)</h3>
+<p>x rounded to the nearest whole number (or multiple of step), a half
+away from 0</p>
+<p><a id="round.half.down"></a></p>
+<h3
+id="roundhalfdownx-step1-numbers"><code class="long">round.half.down(x, @step[...1])</code>
+(numbers)</h3>
+<p>x rounded to the nearest whole number (or multiple of step), a half
+down, towards -oo</p>
+<p><a id="round.half.even"></a></p>
+<h3
+id="roundhalfevenx-step1-numbers"><code class="long">round.half.even(x, @step[...1])</code>
+(numbers)</h3>
+<p>x rounded to the nearest whole number (or multiple of step), a half
+to the even one</p>
+<p><a id="round.half.odd"></a></p>
+<h3
+id="roundhalfoddx-step1-numbers"><code>round.half.odd(x, @step[...1])</code>
+(numbers)</h3>
+<p>x rounded to the nearest whole number (or multiple of step), a half
+to the odd one</p>
+<p><a id="round.half.random"></a></p>
+<h3
+id="roundhalfrandomx-step1-numbers"><code class="long">round.half.random(x, @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a tie up
 or down as the process's random stream says (AOE, batch 71; WW's
 stand-in, each tie the other way, before), the stream keyed by the
 system's entropy; other values as round; impure: a lazy context refuses
 it, a task claimed pure too [async.impure]</p>
-<p><a id="round.half_to_away"></a></p>
+<p><a id="round.half.up"></a></p>
 <h3
-id="roundhalf_to_awayx-step1-numbers"><code class="long">round.half_to_away(x, @step[...1])</code>
-(numbers)</h3>
-<p>x rounded to the nearest whole number (or multiple of step), a half
-away from 0</p>
-<p><a id="round.half_to_even"></a></p>
-<h3
-id="roundhalf_to_evenx-step1-numbers"><code class="long">round.half_to_even(x, @step[...1])</code>
-(numbers)</h3>
-<p>x rounded to the nearest whole number (or multiple of step), a half
-to the even one</p>
-<p><a id="round.half_to_minus_oo"></a></p>
-<h3
-id="roundhalf_to_minus_oox-step1-numbers"><code class="long">round.half_to_minus_oo(x, @step[...1])</code>
-(numbers)</h3>
-<p>x rounded to the nearest whole number (or multiple of step), a half
-down, towards -oo</p>
-<p><a id="round.half_to_odd"></a></p>
-<h3
-id="roundhalf_to_oddx-step1-numbers"><code class="long">round.half_to_odd(x, @step[...1])</code>
-(numbers)</h3>
-<p>x rounded to the nearest whole number (or multiple of step), a half
-to the odd one</p>
-<p><a id="round.half_to_oo"></a></p>
-<h3
-id="roundhalf_to_oox-step1-numbers"><code class="long">round.half_to_oo(x, @step[...1])</code>
+id="roundhalfupx-step1-numbers"><code>round.half.up(x, @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 up, towards oo</p>
-<p><a id="round.half_to_zero"></a></p>
+<p><a id="round.half.zero"></a></p>
 <h3
-id="roundhalf_to_zerox-step1-numbers"><code class="long">round.half_to_zero(x, @step[...1])</code>
+id="roundhalfzerox-step1-numbers"><code class="long">round.half.zero(x, @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 towards 0</p>
@@ -2898,7 +2846,7 @@ in does not count</p>
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
 <p><a id="shift"></a></p>
-<h3 id="shiftx-n-bits"><code>shift(x, n)</code> (bits)</h3>
+<h3 id="shiftx-n-bit"><code>shift(x, n)</code> (bit)</h3>
 <p>x times 2^n, as in gp; of a whole x a negative n cuts towards 0</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>shift(5, 2)</code></td><td class="r"><code>20</code></td></tr>
@@ -2981,9 +2929,9 @@ grapheme, with 2 arguments str.split, with 3 arguments str.split</p>
 <h3 id="sql-sql"><code>sql</code> (sql)</h3>
 <p>a statement of SQL, each value beside its text at a ?, never in it
 (ARM): type the values, much higher quality code</p>
-<p>A module: use("sql") gives the type sql, a statement: a text known
-when compiled with a ? for each value, and the values beside it, which
-the database's driver binds; and the types of the names, sql.table and
+<p>A module: use(sql) gives the type sql, a statement: a text known when
+compiled with a ? for each value, and the values beside it, which the
+database's driver binds; and the types of the names, sql.table and
 sql.column, each written in "…" with every " doubled when the statement
 is rendered (a 0 byte, or no name at all, refused). sql(text) is a
 statement without values, sql(text, [values]) one with a value for each
@@ -2993,10 +2941,10 @@ when run is refused when compiled: no value from outside gets into a
 statement, so nothing needs escaping and nothing can be forgotten. Every
 ? of a text is a place. The number of places against the number of
 values is checked when compiled where both are known, else when the
-statement is made. str(q) is its text, q.values its values. ?
-use("sql"); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person
-WHERE name = ?", [who])); [str(q), q.values] &gt; ["SELECT id, name FROM
-person WHERE name = ?", ["O'Brien"]] ? use("sql"); my(t= "person");
+statement is made. str(q) is its text, q.value its values, a list. ?
+use(sql); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person
+WHERE name = ?", [who])); [str(q), q.value] &gt; ["SELECT id, name FROM
+person WHERE name = ?", ["O'Brien"]] ? use(sql); my(t= "person");
 str(sql(["SELECT id FROM ", sql.table(t), sql(" WHERE year_birth &lt;
 ?", [1970])])) &gt; "SELECT id FROM \"person\" WHERE year_birth &lt; ?"
 This is the form of 0.4.0, a text with its places. After it a statement
@@ -3013,39 +2961,39 @@ id="sqljoinsql-word-list-parts-sql"><code>sql.join(sql word, list parts)</code>
 sql, word between them; the values of each stay beside it, in their
 order; L._join(", ") of such a list is it</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= [sql(&quot;id = ?&quot;, [x]) | x &lt;- [7, 9]]._join(&quot; OR &quot;)); [str(q), q.values]</code></td><td class="r"><code>[&quot;id = ? OR id = ?&quot;, [7,9]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.join(sql(&quot;, &quot;), [sql.column(&quot;id&quot;), sql.column(&quot;name&quot;)]))</code></td><td class="r"><code>&quot;\&quot;id\&quot;, \&quot;name\&quot;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(q= [sql(&quot;id = ?&quot;, [x]) | x &lt;- [7, 9]]._join(&quot; OR &quot;)); [str(q), q.value]</code></td><td class="r"><code>[&quot;id = ? OR id = ?&quot;, [7,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); str(sql.join(sql(&quot;, &quot;), [sql.column(&quot;id&quot;), sql.column(&quot;name&quot;)]))</code></td><td class="r"><code>&quot;\&quot;id\&quot;, \&quot;name\&quot;&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#sql.made"><code>sql.made</code></a>, <a
 href="#sql.part"><code>sql.part</code></a></p>
 <p><a id="sql.sql"></a></p>
-<h3 id="sqlsqlx-list-values-sql"><code>sql.sql(x, list values)</code>
+<h3 id="sqlsqlx-list-value-sql"><code>sql.sql(x, list value)</code>
 (sql)</h3>
 <p>a statement: a text known when compiled with a ? for each value, the
 values beside it; or one made of parts, each a text, a name (sql.table,
 sql.column) or a sql</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql(&quot;SELECT 1&quot;))</code></td><td class="r"><code>&quot;SELECT 1&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(q= sql([&quot;SELECT name FROM &quot;, sql.table(&quot;my \&quot;t\&quot;&quot;), sql(&quot; WHERE id = ?&quot;, [7])])); [str(q), q.values]</code></td><td class="r"><code>[&quot;SELECT name FROM \&quot;my \&quot;\&quot;t\&quot;\&quot;\&quot; WHERE id = ?&quot;, [7]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); str(sql(&quot;SELECT 1&quot;))</code></td><td class="r"><code>&quot;SELECT 1&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(q= sql([&quot;SELECT name FROM &quot;, sql.table(&quot;my \&quot;t\&quot;&quot;), sql(&quot; WHERE id = ?&quot;, [7])])); [str(q), q.value]</code></td><td class="r"><code>[&quot;SELECT name FROM \&quot;my \&quot;\&quot;t\&quot;\&quot;\&quot; WHERE id = ?&quot;, [7]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#sql.form"><code>sql.form</code></a></p>
 <p><a id="sql.str"></a></p>
 <h3 id="sqlstrsql-x-sql"><code>sql.str(sql x)</code> (sql)</h3>
 <p>the views of the module's types: a statement its text, each name in
-"…" (its values go beside it, q.values); a name in "…", each " doubled;
-a script for the mysql program</p>
-<p>sql.script([statements: [s, …]]): for the mysql program, statements
+"…" (its values go beside it, q.value); a name in "…", each " doubled; a
+script for the mysql program</p>
+<p>sql.script([statement: [s, …]]): for the mysql program, statements
 within a statement: DELIMITER d, each statement then d, DELIMITER ; at
 the end; d the first of $$, $$1, $$2 … that no statement holds (as a
 MIME boundary); a statement with values is none of it (the program sends
 no values)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); str(sql.column(&quot;year_birth&quot;))</code></td><td class="r"><code>&quot;\&quot;year_birth\&quot;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;sql&quot;); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statements: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); str(sql.column(&quot;year_birth&quot;))</code></td><td class="r"><code>&quot;\&quot;year_birth\&quot;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statement: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#sql.text_of"><code>sql.text_of</code></a></p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="sqrt"></a></p>
 <h3 id="sqrtx-numbers"><code>sqrt(x)</code> (numbers)</h3>
 <p>the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
@@ -3131,19 +3079,9 @@ nothing else taken off</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]</code></td><td class="r"><code>[True,False]</code></td></tr>
 </table></div>
-<p><a id="str.eq_canonical_caseless"></a></p>
-<h3
-id="streq_canonical_caselessa-b-text"><code class="long">str.eq_canonical_caseless(a, b)</code>
-(text)</h3>
-<p>whether a and b are the same but for case and canonical
-equivalence</p>
-<p><a id="str.eq_caseless"></a></p>
-<h3 id="streq_caselessa-b-text"><code>str.eq_caseless(a, b)</code>
-(text)</h3>
-<p>a and b the same but for case</p>
 <p><a id="str.fc"></a></p>
 <h3 id="strfc-text"><code>str.fc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.[case: fold] (spec §7a)</p>
+<p>after use(_perlish): an alias of str.[case: fold] (spec §7a)</p>
 <p><a id="str.index"></a></p>
 <h3 id="strindexs-t-text"><code>str.index(s, t)</code> (text)</h3>
 <p>the position of the first t in s, counted in characters as str.substr
@@ -3180,10 +3118,10 @@ two: str.join("-", ["a", 1]) is "a-1"; "-"._join(L) and L._join("-") the
 same, L._join() L itself</p>
 <p><a id="str.lc"></a></p>
 <h3 id="strlc-text"><code>str.lc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.[case: lower] (spec §7a)</p>
+<p>after use(_perlish): an alias of str.[case: lower] (spec §7a)</p>
 <p><a id="str.lcfirst"></a></p>
 <h3 id="strlcfirst-text"><code>str.lcfirst</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.[case.first: lower] (spec
+<p>after use(_perlish): an alias of str.[case.first: lower] (spec
 §7a)</p>
 <p><a id="str.split"></a></p>
 <h3 id="strsplits-x-text"><code>str.split(s, x)</code> (text)</h3>
@@ -3208,16 +3146,11 @@ common helper.")</p>
 <p>Perl's rules: i &lt; 0 from the end; n clamped</p>
 <p><a id="str.uc"></a></p>
 <h3 id="struc-text"><code>str.uc</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.[case: upper] (spec §7a)</p>
+<p>after use(_perlish): an alias of str.[case: upper] (spec §7a)</p>
 <p><a id="str.ucfirst"></a></p>
 <h3 id="strucfirst-text"><code>str.ucfirst</code> (text)</h3>
-<p>after use("_perlish"): an alias of str.[case.first: title] (spec
+<p>after use(_perlish): an alias of str.[case.first: title] (spec
 §7a)</p>
-<p><a id="str.unicode_version"></a></p>
-<h3 id="strunicode_version-text"><code>str.unicode_version()</code>
-(text)</h3>
-<p>the version of Unicode the text functions follow, [major, minor,
-update]</p>
 <p><a id="subst"></a></p>
 <h3 id="substs-r-t-count-oo-text"><code>subst(s, r, t, count= oo)</code>
 (text)</h3>
@@ -3261,14 +3194,14 @@ href="#if"><code>if</code></a></p>
 <h3 id="syslog-syslog"><code>syslog</code> (syslog)</h3>
 <p>the levels of the system log as bare names (ARN, the author,
 2026-12-20: "ok")</p>
-<p>use("syslog", __MAIN__) gives alert(x), err(x), notice(x), info(x),
+<p>use(syslog, __MAIN__) gives alert(x), err(x), notice(x), info(x),
 dbg(x), panic(x) and abort(x) to the program, each another name of the
 language's ._alert(x), ._err(x), …: a line of its level on standard
 error, with the time and the place of the call; panic and abort then end
-the program. A list lands a part: use("syslog", __MAIN__, ["info",
-"err"]). After a plain use("syslog"), syslog.info(x) is ._info(x). warn,
-error and errorf stay bare without it. Why a module: the bare modules
-stay small, and a program that logs says so at its top.</p>
+the program. A list lands a part: use(syslog, __MAIN__, [info, err]).
+After a plain use(syslog), syslog.info(x) is ._info(x). warn, error and
+errorf stay bare without it. Why a module: the bare modules stay small,
+and a program that logs says so at its top.</p>
 <p><a id="t"></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
@@ -3475,19 +3408,23 @@ low group first</p>
 <h3 id="unicodex-text"><code>unicode(x)</code> (text)</h3>
 <p>the record of the code point x (its name:, …); of a str, the code
 point named so</p>
+<p><a id="unicode.version"></a></p>
+<h3 id="unicodeversion-text"><code>unicode.version()</code> (text)</h3>
+<p>the version of Unicode the text functions follow, [major, minor,
+update]</p>
 <p><a id="unpack"></a></p>
 <h3 id="unpackb-t-data"><code>unpack(b, t)</code> (data)</h3>
 <p>the value the template t reads from the bytes b, all it read kept:
 unpack(b"A", t{C}) is [65]; from a str by its grapheme clusters, its
 text fields str (AOC addition 7): unpack("e\u{301}x", t{a1 a*}) is ["é",
 "x"]; a template bound to a name is a pattern in another, &amp;name
-(&amp;module.name): with my(ip= t{%[0-9]+ "." %[0-9]+}), unpack("10.2",
-t{at:&amp;ip}) is [at: "10.2"], a pattern of texts gives the text it
-read; a repeat that took too much gives back by itself, and of the ways
-that fit the first comes out, more rounds before fewer: unpack("banal",
-t{%[a-z]* "a" x*}) is ["ban", "a", b"l"]; unpack.[stats: True](t, b) is
-the list of that value and what each item did (its tries, misses, bytes
-read, characters given back)</p>
+(&amp;module.name): with my(ip= t{%[0..9]+ "." %[0..9]+}),
+unpack("10.2", t{at:&amp;ip}) is [at: "10.2"], a pattern of texts gives
+the text it read; a repeat that took too much gives back by itself, and
+of the ways that fit the first comes out, more rounds before fewer:
+unpack("banal", t{%[a..z]* "a" x*}) is ["ban", "a", b"l"];
+unpack.[stats: True](t, b) is the list of that value and what each item
+did (its tries, misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -3522,7 +3459,7 @@ T.f(x) is f(T(x)))</p>
 <h3 id="url-url"><code>url</code> (url)</h3>
 <p>URLs by types, each part its raw text, percent-encoded when rendered
 (AQU; RFC 3986): type the values, much higher quality code</p>
-<p>A module: use("url") gives the type url, a scheme, an authority, a
+<p>A module: use(url) gives the type url, a scheme, an authority, a
 path, a query and a fragment, each part raw. url(s) reads the str s as
 the program writes an address, its parts not encoded (url("/a b") is the
 segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a
@@ -3539,9 +3476,9 @@ lowercased, so "JavaScript:", " javascript:" and "java\tscript:" all
 have the scheme "javascript". A path without a scheme whose first
 segment holds a : renders that : as %3A, so it is never read as a
 scheme. An url inside HTML renders inside-out: html's address place
-writes the text the url gave. ? use("url");
-str(url("/search").query("q", "café &amp; tea").query("page", 2)) &gt;
-"/search?q=caf%C3%A9%20%26%20tea&amp;page=2" ? use("url");
+writes the text the url gave. ? use(url); str(url("/search").query("q",
+"café &amp; tea").query("page", 2)) &gt;
+"/search?q=caf%C3%A9%20%26%20tea&amp;page=2" ? use(url);
 url("Java\tScript:alert(1)").scheme &gt; "javascript"</p>
 <p><a id="url.fragment"></a></p>
 <h3 id="urlfragmenturl-u-f-url"><code>url.fragment(url u, f)</code>
@@ -3549,37 +3486,35 @@ url("Java\tScript:alert(1)").scheme &gt; "javascript"</p>
 <p>the url u with the fragment f (a str or a number), the one it had
 replaced</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/doc&quot;).fragment(&quot;part 2&quot;))</code></td><td class="r"><code>&quot;/doc#part%202&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); str(url(&quot;/doc&quot;).fragment(&quot;part 2&quot;))</code></td><td class="r"><code>&quot;/doc#part%202&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#url.text"><code>url.text</code></a>, <a
-href="#url.url"><code>url.url</code></a></p>
+<p>Calls: <a href="#url.text"><code>url.text</code></a></p>
 <p><a id="url.query"></a></p>
 <h3 id="urlqueryurl-u-k-v-url"><code>url.query(url u, k, v)</code>
 (url)</h3>
 <p>the url u with the name k and the value v at the end of its query,
 each a str or a number (by its text)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/files/my report.pdf&quot;).query(&quot;v&quot;, 2))</code></td><td class="r"><code>&quot;/files/my%20report.pdf?v=2&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); str(url(&quot;/files/my report.pdf&quot;).query(&quot;v&quot;, 2))</code></td><td class="r"><code>&quot;/files/my%20report.pdf?v=2&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#url.text"><code>url.text</code></a>, <a
-href="#url.url"><code>url.url</code></a></p>
+<p>Calls: <a href="#url.text"><code>url.text</code></a></p>
 <p><a id="url.str"></a></p>
 <h3 id="urlstrurl-x-url"><code>url.str(url x)</code> (url)</h3>
 <p>the url's view: each part encoded for its place, inside-out</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;a:b/c&quot;))</code></td><td class="r"><code>&quot;a:b/c&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); str(url(&quot;/x:y&quot;).query(&quot;a&amp;b&quot;, &quot;1=1&quot;))</code></td><td class="r"><code>&quot;/x:y?a%26b=1%3D1&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); str(url(&quot;a:b/c&quot;))</code></td><td class="r"><code>&quot;a:b/c&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); str(url(&quot;/x:y&quot;).query(&quot;a&amp;b&quot;, &quot;1=1&quot;))</code></td><td class="r"><code>&quot;/x:y?a%26b=1%3D1&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#url.text_of"><code>url.text_of</code></a></p>
+<p>Calls: <a href="#url.encoded"><code>url.encoded</code></a></p>
 <p><a id="url.url"></a></p>
 <h3 id="urlurlurl-u-url"><code>url.url(url u)</code> (url)</h3>
 <p>an url as it is; a str read as the program writes an address, its
 parts raw</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(&quot;url&quot;); my(u= url(&quot;https://example.org/a b?x=1#top&quot;)); [u.scheme, u.authority, u.path, u.params, u.anchor]</code></td><td class="r"><code>[&quot;https&quot;,&quot;example.org&quot;, [&quot;&quot;,&quot;a b&quot;], [[&quot;x&quot;,&quot;1&quot;]], [&quot;top&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); my(u= url(&quot;https://example.org/a b?x=1#top&quot;)); [u.scheme, u.authority, u.path, u.param, u.anchor]</code></td><td class="r"><code>[&quot;https&quot;,&quot;example.org&quot;, [&quot;&quot;,&quot;a b&quot;], [[&quot;x&quot;,&quot;1&quot;]], [&quot;top&quot;]]</code></td></tr>
 </table></div>
 <p><a id="use"></a></p>
-<h3 id="usemodule-program"><code>use("MODULE")</code> (program)</h3>
+<h3 id="usemodule-program"><code>use(MODULE)</code> (program)</h3>
 <p>loads the library's module MODULE (csv, format, ccy, _perlish, …) for
 the rest of the block; its names as MODULE.NAME</p>
 <p><a id="utf16"></a></p>
@@ -3725,8 +3660,8 @@ any value (RN), or the error of an end by a signal or of a start that
 failed</p>
 <p>Calls: <a
 href="#__CORE__.child_wait"><code>__CORE__.child_wait</code></a>, <a
-href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.child_event"></a></p>
 <h3
 id="__core__child_eventh-id-e-core"><code>__CORE__.child_event(h, id, e)</code>
@@ -3738,7 +3673,6 @@ after_fail</p>
 href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
 href="#__CORE__.child_try"><code>__CORE__.child_try</code></a>, <a
 href="#__CORE__.task_hook"><code>__CORE__.task_hook</code></a>, <a
-href="#field"><code>field</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.child_handle"></a></p>
 <h3
@@ -3788,7 +3722,6 @@ the pause, else its end; a hook's error its end</p>
 href="#__CORE__.child_after"><code>__CORE__.child_after</code></a>, <a
 href="#__CORE__.clone_run"><code>__CORE__.clone_run</code></a>, <a
 href="#__CORE__.task_before"><code>__CORE__.task_before</code></a>, <a
-href="#field"><code>field</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.child_wait"></a></p>
 <h3
@@ -3800,7 +3733,6 @@ or an error</p>
 <p>Calls: <a
 href="#__CORE__.child_event"><code>__CORE__.child_event</code></a>, <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#field"><code>field</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#while"><code>while</code></a></p>
@@ -3886,8 +3818,8 @@ item 195's finite decimal only); of a list each element</p>
 x._default(), the part of another record as it is</p>
 <p>Calls: <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.dup2"></a></p>
 <h3 id="__core__dup2h1-h2-core"><code>__CORE__.dup2(h1, h2)</code>
 (<strong>CORE</strong>)</h3>
@@ -3993,8 +3925,8 @@ id="__core__h_allh-chomped-false-f-false-core"><code class="long">__CORE__.h_all
 (<strong>CORE</strong>)</h3>
 <p>the items of the handle h to its end as a list, [str](h) and [x | x
 &lt;- h] (ASH 19, 87; batch 113, where h._lines() went): the rest read
-as h._read() gives it (at most h.[read.bytes.max:] bytes), then cut into
-its items by its separator, each as str(h) gives it; [,] at the end of
+as h._read() gives it (at most h.[read.max:] bytes), then cut into its
+items by its separator, each as str(h) gives it; [,] at the end of
 input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
 slot's cast T(x) (batch 127)</p>
@@ -4011,10 +3943,9 @@ href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
 <h3
 id="__core__h_chunkid-k-name-t-c-core"><code class="long">__CORE__.h_chunk(id, k, name, t, c)</code>
 (<strong>CORE</strong>)</h3>
-<p>the next chunk of a handle whose read maximum was given,
-h.[read.bytes.max: m, chunks: n] (T10, batch 127), c [n, m]: the chunks
-together give at most m bytes, past that an error, as a read to the end
-gives it</p>
+<p>the next chunk of a handle whose read maximum was given, h.[read.max:
+m, chunks: n] (T10, batch 127), c [n, m]: the chunks together give at
+most m bytes, past that an error, as a read to the end gives it</p>
 <p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
 <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a
@@ -4081,8 +4012,8 @@ href="#while"><code>while</code></a></p>
 <p>h.[x:], the setting x of the handle h read (AUA, batch 128), as
 __CORE__.h_with sets it; chunks: null where its items are not cut by a
 number of characters, sep: null where they are not cut by a separator;
-buffer.bytes: the bytes held now: read ahead and not yet read, or
-written and not yet written out (AOB)</p>
+buffer: the bytes held now: read ahead and not yet read, or written and
+not yet written out (AOB)</p>
 <p>Calls: <a
 href="#__CORE__.buffer_modes"><code>__CORE__.buffer_modes</code></a>, <a
 href="#__CORE__.h_no_setting"><code>__CORE__.h_no_setting</code></a>, <a
@@ -4127,7 +4058,7 @@ href="#is_defined"><code>is_defined</code></a></p>
 <h3 id="__core__h_number_ofx-core"><code>__CORE__.h_number_of(x)</code>
 (<strong>CORE</strong>)</h3>
 <p>the host's number of the setting x of a handle's key: buffer.size 3,
-read.bytes.max 4 (AOB, batch 66); buffer.mode is 2</p>
+read.max 4 (AOB, batch 66); buffer.mode is 2</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_output"></a></p>
 <h3
@@ -4184,11 +4115,11 @@ id="__core__h_read_allid-k-name-what-timeout-raw-core"><code class="long">__CORE
 (<strong>CORE</strong>)</h3>
 <p>h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read
 of [str](h), ASH 87): the rest of the handle id to its end; past the
-most bytes of the key k (h.[read.bytes.max:]) an error, never a cut,
-checked by the read as it goes: what it read stays for a later read; a
-source that knows its size (a file) tells it before reading (the host
-gives the size, a nat), another (a pipe, a terminal) is read to one byte
-past the maximum at most (the host gives -1)</p>
+most bytes of the key k (h.[read.max:]) an error, never a cut, checked
+by the read as it goes: what it read stays for a later read; a source
+that knows its size (a file) tells it before reading (the host gives the
+size, a nat), another (a pipe, a terminal) is read to one byte past the
+maximum at most (the host gives -1)</p>
 <p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
 <a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#and"><code>and</code></a>, <a
@@ -4208,7 +4139,6 @@ href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
-href="#field"><code>field</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_said"></a></p>
 <h3 id="__core__h_saidh-x-v-core"><code>__CORE__.h_said(h, x, v)</code>
@@ -4266,12 +4196,12 @@ or a regex, null for none, one item that is all the rest (AUH b.);
 does_chomp: whether an item comes without it; timeout: the most seconds
 a read waits, undefined when nothing came in time, oo for ever (ARD);
 chunks: items of so many characters each, the last what is left, a read
-maximum given to h the limit of them all (T10); read.bytes.max: the most
-bytes a read to the end takes, 4 MiB by default (ANS addition 6);
-buffer.mode: how what is written is held, none, line (up to a line end),
-block (until buffer.size bytes), on stdout and stderr (A75.38);
-buffer.size: the bytes of a block written, or the most bytes one read of
-the system asks for, 64 KiB by default (356)</p>
+maximum given to h the limit of them all (T10); read.max: the most bytes
+a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode:
+how what is written is held, none, line (up to a line end), block (until
+buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the
+bytes of a block written, or the most bytes one read of the system asks
+for, 64 KiB by default (356)</p>
 <p>Calls: <a
 href="#__CORE__.h_no_setting"><code>__CORE__.h_no_setting</code></a>, <a
 href="#__CORE__.h_said"><code>__CORE__.h_said</code></a>, <a
@@ -4530,7 +4460,7 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>
 (<strong>CORE</strong>)</h3>
-<p>mark_once("key", v...) at the first call: v, made by f only then, on
+<p>mark.once("key", v...) at the first call: v, made by f only then, on
 standard error and as a mark, with the id (A17)</p>
 <p><a id="__CORE__.merged"></a></p>
 <h3
@@ -4684,15 +4614,17 @@ href="#u32"><code>u32</code></a>, <a href="#u64"><code>u64</code></a>,
 <a href="#u8"><code>u8</code></a></p>
 <p><a id="__CORE__.opt_operand"></a></p>
 <h3
-id="__core__opt_operandop-w-core"><code>__CORE__.opt_operand(op, w)</code>
+id="__core__opt_operandop-n-v-core"><code>__CORE__.opt_operand(op, n, v)</code>
 (<strong>CORE</strong>)</h3>
-<p>an operand's name of opt's spec as [name, kind]: 0 one (NAME), 1 one
-or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue
-166)</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#error"><code>error</code></a>, <a
-href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
+<p>the operand n of opt's operands, given by v, as [name, kind, type,
+default] (batch 130): its type, str, is one that must be there (kind 0);
+its default, "-" or 3, one that may be left out (1), the type from the
+value; a list of its type, [str], any number (2)</p>
+<p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
+href="#__CORE__.opt_type"><code>__CORE__.opt_type</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.opt_option"></a></p>
 <h3
 id="__core__opt_optionop-n-o-core"><code>__CORE__.opt_option(op, n, o)</code>
@@ -4702,20 +4634,12 @@ type, not required, default]</p>
 <p>Calls: <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.named_last"><code>__CORE__.named_last</code></a>, <a
-href="#and"><code>and</code></a>, <a href="#bool"><code>bool</code></a>,
-<a href="#error"><code>error</code></a>, <a
+href="#__CORE__.opt_type"><code>__CORE__.opt_type</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
-href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
-<a href="#s24"><code>s24</code></a>, <a
-href="#s32"><code>s32</code></a>, <a href="#s64"><code>s64</code></a>,
-<a href="#s8"><code>s8</code></a>, <a
-href="#sint"><code>sint</code></a>, <a href="#str"><code>str</code></a>,
-<a href="#u128"><code>u128</code></a>, <a
-href="#u16"><code>u16</code></a>, <a href="#u24"><code>u24</code></a>,
-<a href="#u32"><code>u32</code></a>, <a
-href="#u64"><code>u64</code></a>, <a href="#u8"><code>u8</code></a>, <a
-href="#uint"><code>uint</code></a></p>
+href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.opt_prog"></a></p>
 <h3 id="__core__opt_prog-core"><code>__CORE__.opt_prog()</code>
 (<strong>CORE</strong>)</h3>
@@ -4735,9 +4659,27 @@ gives it, the operands, each as opt_operand gives it]</p>
 href="#__CORE__.opt_given"><code>__CORE__.opt_given</code></a>, <a
 href="#__CORE__.opt_operand"><code>__CORE__.opt_operand</code></a>, <a
 href="#__CORE__.opt_option"><code>__CORE__.opt_option</code></a>, <a
-href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.opt_type"></a></p>
+<h3
+id="__core__opt_typeop-what-t-core"><code>__CORE__.opt_type(op, what, t)</code>
+(<strong>CORE</strong>)</h3>
+<p>the name of the type t of opt's spec, given by its name, uint (a
+builtin is a value, ASH 108), or as a value, uint() (ACU; queue 158);
+the native types too (queue 177)</p>
+<p>Calls: <a href="#bool"><code>bool</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#s128"><code>s128</code></a>, <a
+href="#s16"><code>s16</code></a>, <a href="#s24"><code>s24</code></a>,
+<a href="#s32"><code>s32</code></a>, <a
+href="#s64"><code>s64</code></a>, <a href="#s8"><code>s8</code></a>, <a
+href="#sint"><code>sint</code></a>, <a href="#str"><code>str</code></a>,
+<a href="#u128"><code>u128</code></a>, <a
+href="#u16"><code>u16</code></a>, <a href="#u24"><code>u24</code></a>,
+<a href="#u32"><code>u32</code></a>, <a
+href="#u64"><code>u64</code></a>, <a href="#u8"><code>u8</code></a>, <a
+href="#uint"><code>uint</code></a></p>
 <p><a id="__CORE__.opt_usage"></a></p>
 <h3
 id="__core__opt_usagespec-operands1-core"><code class="long">__CORE__.opt_usage(spec, @operands[...1])</code>
@@ -4746,7 +4688,7 @@ id="__core__opt_usagespec-operands1-core"><code class="long">__CORE__.opt_usage(
 program's own checks of its arguments, which then write it on standard
 error and end with status 2 (queue 166)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt.usage([n: [short: &quot;n&quot;, type: uint(), default: 10], v: [short: &quot;v&quot;, type: bool()]], [&quot;FILE...&quot;])</code></td><td class="r"><code>&quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>opt.usage([n: 10, v: False], [file: [str]])</code></td><td class="r"><code>&quot;usage: -e [-n uint] [-v] [FILE...]&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.opt_prog"><code>__CORE__.opt_prog</code></a>, <a
@@ -4757,19 +4699,19 @@ href="#__CORE__.opt_usage_line"><code>__CORE__.opt_usage_line</code></a></p>
 id="__core__opt_usage_lineprog-os-ps-core"><code class="long">__CORE__.opt_usage_line(prog, os, ps)</code>
 (<strong>CORE</strong>)</h3>
 <p>the usage line: the program, each option ([ ] round one that is not
-required, its type after it), the operands ([NAME] one that may be left
-out, [NAME...] any number, NAME... one or more)</p>
+required, its type after it), the operands, their names in capitals
+([NAME] one that may be left out, [NAME...] any number)</p>
 <p>Calls: <a
 href="#__CORE__.opt_word"><code>__CORE__.opt_word</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.opt_value"></a></p>
-<h3 id="__core__opt_valueo-v-core"><code>__CORE__.opt_value(o, v)</code>
+<h3
+id="__core__opt_valuew-ty-v-core"><code>__CORE__.opt_value(w, ty, v)</code>
 (<strong>CORE</strong>)</h3>
-<p>the text v of the option o read by its type: [[value]], or [[], what
-is wrong]</p>
+<p>the text v of the option or operand w read by its type ty: [[value]],
+or [[], what is wrong]</p>
 <p>Calls: <a
 href="#__CORE__.opt_native"><code>__CORE__.opt_native</code></a>, <a
-href="#__CORE__.opt_word"><code>__CORE__.opt_word</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#codepoint"><code>codepoint</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
@@ -4948,7 +4890,6 @@ but the [byte] of a raw one</p>
 href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
 <a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#and"><code>and</code></a>, <a
-href="#field"><code>field</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.refine"></a></p>
@@ -4979,71 +4920,71 @@ id="__core__round_halfx-up-core"><code>__CORE__.round_half(x, up)</code>
 one below; through floor, so the result keeps the sign of x's type</p>
 <p>Calls: <a href="#floor"><code>floor</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.round_half_away"></a></p>
+<h3
+id="__core__round_half_awayx-step1-core"><code class="long">__CORE__.round_half_away(x, @step[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>round.half.away: x rounded to the nearest whole number (or multiple
+of step), a half away from 0</p>
+<p>Calls: <a
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p><a id="__CORE__.round_half_down"></a></p>
+<h3
+id="__core__round_half_downx-step1-core"><code class="long">__CORE__.round_half_down(x, @step[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>round.half.down: x rounded to the nearest whole number (or multiple
+of step), a half down, towards -oo</p>
+<p>Calls: <a
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p><a id="__CORE__.round_half_even"></a></p>
+<h3
+id="__core__round_half_evenx-step1-core"><code class="long">__CORE__.round_half_even(x, @step[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>round.half.even: x rounded to the nearest whole number (or multiple
+of step), a half to the even one</p>
+<p>Calls: <a
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p><a id="__CORE__.round_half_odd"></a></p>
+<h3
+id="__core__round_half_oddx-step1-core"><code class="long">__CORE__.round_half_odd(x, @step[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>round.half.odd: x rounded to the nearest whole number (or multiple of
+step), a half to the odd one</p>
+<p>Calls: <a
+href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_random"></a></p>
 <h3
 id="__core__round_half_randomx-step1-core"><code class="long">__CORE__.round_half_random(x, @step[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>round.half_random: x rounded to the nearest whole number (or multiple
+<p>round.half.random: x rounded to the nearest whole number (or multiple
 of step), a tie up or down as the process's random stream says (AOE,
 batch 71; WW's stand-in, each tie the other way, before), the stream
 keyed by the system's entropy; other values as round; impure: a lazy
 context refuses it, a task claimed pure too [async.impure]</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.round_half_to_oo"><code>__CORE__.round_half_to_oo</code></a>,
+href="#__CORE__.round_half_up"><code>__CORE__.round_half_up</code></a>,
 <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
 href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.round_half_to_away"></a></p>
+<p><a id="__CORE__.round_half_up"></a></p>
 <h3
-id="__core__round_half_to_awayx-step1-core"><code class="long">__CORE__.round_half_to_away(x, @step[...1])</code>
+id="__core__round_half_upx-step1-core"><code class="long">__CORE__.round_half_up(x, @step[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>round.half_to_away: x rounded to the nearest whole number (or
-multiple of step), a half away from 0</p>
+<p>round.half.up: x rounded to the nearest whole number (or multiple of
+step), a half up, towards oo</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="__CORE__.round_half_to_even"></a></p>
+<p><a id="__CORE__.round_half_zero"></a></p>
 <h3
-id="__core__round_half_to_evenx-step1-core"><code class="long">__CORE__.round_half_to_even(x, @step[...1])</code>
+id="__core__round_half_zerox-step1-core"><code class="long">__CORE__.round_half_zero(x, @step[...1])</code>
 (<strong>CORE</strong>)</h3>
-<p>round.half_to_even: x rounded to the nearest whole number (or
-multiple of step), a half to the even one</p>
-<p>Calls: <a
-href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="__CORE__.round_half_to_minus_oo"></a></p>
-<h3
-id="__core__round_half_to_minus_oox-step1-core"><code class="long">__CORE__.round_half_to_minus_oo(x, @step[...1])</code>
-(<strong>CORE</strong>)</h3>
-<p>round.half_to_minus_oo: x rounded to the nearest whole number (or
-multiple of step), a half down, towards -oo</p>
-<p>Calls: <a
-href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="__CORE__.round_half_to_odd"></a></p>
-<h3
-id="__core__round_half_to_oddx-step1-core"><code class="long">__CORE__.round_half_to_odd(x, @step[...1])</code>
-(<strong>CORE</strong>)</h3>
-<p>round.half_to_odd: x rounded to the nearest whole number (or multiple
-of step), a half to the odd one</p>
-<p>Calls: <a
-href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="__CORE__.round_half_to_oo"></a></p>
-<h3
-id="__core__round_half_to_oox-step1-core"><code class="long">__CORE__.round_half_to_oo(x, @step[...1])</code>
-(<strong>CORE</strong>)</h3>
-<p>round.half_to_oo: x rounded to the nearest whole number (or multiple
-of step), a half up, towards oo</p>
-<p>Calls: <a
-href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
-<p><a id="__CORE__.round_half_to_zero"></a></p>
-<h3
-id="__core__round_half_to_zerox-step1-core"><code class="long">__CORE__.round_half_to_zero(x, @step[...1])</code>
-(<strong>CORE</strong>)</h3>
-<p>round.half_to_zero: x rounded to the nearest whole number (or
-multiple of step), a half towards 0</p>
+<p>round.half.zero: x rounded to the nearest whole number (or multiple
+of step), a half towards 0</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
@@ -5080,7 +5021,7 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 (<strong>CORE</strong>)</h3>
 <p>hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes)
 or of the bytes x, its 32 bytes, the runtime's own (the module hash,
-use("hash"))</p>
+use(hash))</p>
 <p><a id="__CORE__.sint_max"></a></p>
 <h3
 id="__core__sint_maxv1-core"><code>__CORE__.sint_max(@v[1...])</code>
@@ -5382,14 +5323,17 @@ id="__core__str_containss-t-core"><code>__CORE__.str_contains(s, t)</code>
 <p>Calls: <a
 href="#__CORE__.str_index"><code>__CORE__.str_index</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
-<p><a id="__CORE__.str_eq_caseless"></a></p>
-<h3
-id="__core__str_eq_caselessa-b-core"><code>__CORE__.str_eq_caseless(a, b)</code>
+<p><a id="__CORE__.str_form"></a></p>
+<h3 id="__core__str_formt-f-core"><code>__CORE__.str_form(t, f)</code>
 (<strong>CORE</strong>)</h3>
-<p>str.eq_caseless: a and b the same but for case</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a></p>
+<p>str.[form: f]: the text t in the normal form f of Unicode, a name
+chosen when the program runs</p>
+<p>Calls: <a href="#NF1C"><code>NF1C</code></a>, <a
+href="#NFC"><code>NFC</code></a>, <a href="#NFD"><code>NFD</code></a>,
+<a href="#NFKC"><code>NFKC</code></a>, <a
+href="#NFKD"><code>NFKD</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_index"></a></p>
 <h3 id="__core__str_indexs-t-core"><code>__CORE__.str_index(s, t)</code>
 (<strong>CORE</strong>)</h3>
@@ -5520,8 +5464,7 @@ href="#__CORE__.as_record"><code>__CORE__.as_record</code></a>, <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.named_last"><code>__CORE__.named_last</code></a>, <a
 href="#error"><code>error</code></a>, <a
-href="#exit"><code>exit</code></a>, <a
-href="#field"><code>field</code></a>, <a href="#if"><code>if</code></a>,
+href="#exit"><code>exit</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.task_record"></a></p>
 <h3
@@ -5762,8 +5705,7 @@ stopped for children past their timeout, [children:, written:, left:],
 their before_stop, then the rest written; the bytes written in all</p>
 <p>Calls: <a
 href="#__CORE__.children_stop"><code>__CORE__.children_stop</code></a>,
-<a href="#field"><code>field</code></a>, <a
-href="#if"><code>if</code></a>, <a
+<a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__REPL__"></a></p>
 <h3 id="__repl__-repl"><code>__REPL__</code>
@@ -5821,9 +5763,8 @@ href="#while"><code>while</code></a></p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#or"><code>or</code></a>, <a
 href="#while"><code>while</code></a></p>
-<p><a id="csv.csv_check"></a></p>
-<h3 id="csvcsv_checkop-sep-csv"><code>csv.csv_check(op, sep)</code>
-(csv)</h3>
+<p><a id="csv.check"></a></p>
+<h3 id="csvcheckop-sep-csv"><code>csv.check(op, sep)</code> (csv)</h3>
 <p>the separator sep checked for the function op: one character, not ",
 CR or LF</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
@@ -6050,7 +5991,7 @@ href="#str"><code>str</code></a></p>
 id="formatfmt_typecv-f-prec-left-format"><code class="long">format.fmt_type(cv, f, prec, left)</code>
 (format)</h3>
 <p>%T, the name of the value's type as rud1 writes it (APH, batch 78:
-uint, str, list, ccy_EUR), with a width and - as %s; no precision, no
+uint, str, list, ccy.EUR), with a width and - as %s; no precision, no
 other flag</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#format.fmt_plain"><code>format.fmt_plain</code></a>, <a
@@ -6159,61 +6100,85 @@ first</p>
 href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
 href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
-<p><a id="hash.hash_hex2"></a></p>
-<h3 id="hashhash_hex2n-hash"><code>hash.hash_hex2(n)</code> (hash)</h3>
-<p>the byte n (0 to 255) as two lower-case hex digits</p>
-<p>Calls: <a href="#grapheme"><code>grapheme</code></a></p>
-<p><a id="html.at"></a></p>
-<h3 id="htmlathtml-h-n-v-html"><code>html.at(html h, n, v)</code>
+<p><a id="html.attribute"></a></p>
+<h3
+id="htmlattributet-n-v-bool-ink-html"><code class="long">html.attribute(t, n, v, bool ink)</code>
 (html)</h3>
-<p>the element h with the attribute n of the value v; parts alone have
-no attributes, and an attribute is given once</p>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#html.html"><code>html.html</code></a>, <a
-href="#if"><code>if</code></a></p>
-<p><a id="html.bare"></a></p>
-<h3 id="htmlbarex-html"><code>html.bare(x)</code> (html)</h3>
-<p>the text of x, a value of a place: a str as it is, else its text (a
-number, an url); refused when it holds a 0 byte</p>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#html.str"><code>html.str</code></a>, <a
-href="#if"><code>if</code></a></p>
-<p><a id="html.in_name"></a></p>
-<h3 id="htmlin_namen-html"><code>html.in_name(n)</code> (html)</h3>
-<p>the place of a tag's or an attribute's name: n when it is a..z, then
-a..z, 0..9 or -; nothing can be escaped there, so another is refused</p>
+<p>the attribute n of the element t with the value v: of the standard's,
+its value by its kind, or one of your own (data-…)</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
-href="#grapheme"><code>grapheme</code></a>, <a
-href="#html.bare"><code>html.bare</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
-<p><a id="html.in_text"></a></p>
-<h3 id="htmlin_texthtml-h-html"><code>html.in_text(html h)</code>
+href="#guard"><code>guard</code></a>, <a
+href="#html.html"><code>html.html</code></a>, <a
+href="#html.in_value"><code>html.in_value</code></a>, <a
+href="#html.is_own"><code>html.is_own</code></a>, <a
+href="#html.no_attribute"><code>html.no_attribute</code></a>, <a
+href="#html.str"><code>html.str</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a>, <a
+href="#or"><code>or</code></a>, <a href="#url"><code>url</code></a></p>
+<p><a id="html.element"></a></p>
+<h3
+id="htmlelementr-bool-ink-html"><code>html.element(r, bool ink)</code>
 (html)</h3>
-<p>the place between tags: an html rendered, another value's text with
-&amp; and &lt; escaped</p>
-<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
+<p>the element that the record r is: its tag, its attributes, its parts;
+see in_text for ink</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#guard"><code>guard</code></a>, <a
+href="#html.attribute"><code>html.attribute</code></a>, <a
+href="#html.in_text"><code>html.in_text</code></a>, <a
+href="#html.str"><code>html.str</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
+<p><a id="html.escaped"></a></p>
+<h3 id="htmlescapedx-pairs-html"><code>html.escaped(x, pairs)</code>
+(html)</h3>
+<p>the text of x, a value of a place (a str as it is, else its text,
+that of a number or an url), with each [p, q] of</p>
+<p>pairs, in their order, p replaced by q; refused when it holds a 0
+byte. The bytes are read, not the characters: a mark behind a quote,
+"\"\u{301}", makes one character of the two, and a browser still ends
+the value at the quote</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#html.str"><code>html.str</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#subst"><code>subst</code></a></p>
+<p><a id="html.in_text"></a></p>
+<h3
+id="htmlin_texthtml-h-bool-ink-html"><code>html.in_text(html h, bool ink)</code>
+(html)</h3>
+<p>the place between tags: an html rendered, the parts of a list one
+after the other, a record with a tag: an element,</p>
+<p>another value's text with &amp; and &lt; escaped; ink False: only
+checked, nothing written (an html was checked when it was made)</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="html.in_value"></a></p>
-<h3 id="htmlin_valuehtml-h-html"><code>html.in_value(html h)</code>
+<h3
+id="htmlin_valuex-bool-ink-html"><code>html.in_value(x, bool ink)</code>
 (html)</h3>
 <p>the place of an attribute's value in double quotes: the text of the
 value (an html rendered) with &amp; &lt; " ' escaped</p>
-<p>Calls: <a href="#html.render"><code>html.render</code></a></p>
-<p><a id="html.own_attr"></a></p>
-<h3 id="htmlown_attra-html"><code>html.own_attr(a)</code> (html)</h3>
-<p>a, an attribute [name, value]: a name of the standard's or one of
-your own (data-…); an address an html.address</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>,
-<a href="#split"><code>split</code></a>, <a
-href="#url"><code>url</code></a></p>
-<p><a id="html.swap"></a></p>
-<h3 id="htmlswaps-pairs-html"><code>html.swap(s, pairs)</code>
+<p>Calls: <a href="#html.escaped"><code>html.escaped</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="html.is_own"></a></p>
+<h3 id="htmlis_ownn-html"><code>html.is_own(n)</code> (html)</h3>
+<p>whether n is the name of an attribute of your own: data- and then
+a..z, 0..9 or -; nothing can be escaped in a name</p>
+<p>Calls: <a href="#match"><code>match</code></a></p>
+<p><a id="html.no_attribute"></a></p>
+<h3 id="htmlno_attributen-html"><code>html.no_attribute(n)</code>
 (html)</h3>
-<p>the str s with each [a, b] of pairs, in their order, a replaced by
-b</p>
-<p>Calls: <a href="#split"><code>split</code></a></p>
+<p>why n is no name of an attribute</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="sql.delimited"></a></p>
+<h3
+id="sqldelimitedsqlscript-s-sql"><code>sql.delimited(sql.script s)</code>
+(sql)</h3>
+<p>the text of s for the mysql program</p>
+<p>Calls: <a href="#split"><code>split</code></a>, <a
+href="#sql.statement"><code>sql.statement</code></a>, <a
+href="#sql.str"><code>sql.str</code></a>, <a
+href="#while"><code>while</code></a></p>
 <p><a id="sql.form"></a></p>
 <h3 id="sqlformsql-q-list-vs-sql"><code>sql.form(sql q, list vs)</code>
 (sql)</h3>
@@ -6227,19 +6192,21 @@ href="#if"><code>if</code></a></p>
 <p>the statement of the parts ps, each a text or a name, and the values
 vs, one for each ? of its texts; a text that holds a 0 byte refused</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#sql.places"><code>sql.places</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#sql.places"><code>sql.places</code></a>, <a
 href="#sql.sql"><code>sql.sql</code></a>, <a
 href="#sql.str"><code>sql.str</code></a>, <a
 href="#sum"><code>sum</code></a></p>
 <p><a id="sql.named"></a></p>
 <h3 id="sqlnameds-sql"><code>sql.named(s)</code> (sql)</h3>
 <p>the name s in "…", each " doubled; no name, or one that holds a 0
-byte, refused</p>
+byte, refused. The bytes are read, not the</p>
+<p>characters: a mark behind a quote makes one character of the two, and
+a database still ends the name at the quote</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#sql.str"><code>sql.str</code></a>, <a
-href="#sql.swap"><code>sql.swap</code></a></p>
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#sql.str"><code>sql.str</code></a>, <a
+href="#subst"><code>subst</code></a></p>
 <p><a id="sql.part"></a></p>
 <h3 id="sqlpartstr-t-sql"><code>sql.part(str t)</code> (sql)</h3>
 <p>a part of a statement, as its parts and its values: a text, a name
@@ -6248,14 +6215,6 @@ href="#sql.swap"><code>sql.swap</code></a></p>
 <h3 id="sqlplacess-sql"><code>sql.places(s)</code> (sql)</h3>
 <p>the number of ? in the text s, each one a place of a value</p>
 <p>Calls: <a href="#split"><code>split</code></a></p>
-<p><a id="sql.script_text"></a></p>
-<h3
-id="sqlscript_textsqlscript-s-sql"><code>sql.script_text(sql.script s)</code>
-(sql)</h3>
-<p>the text of s for the mysql program</p>
-<p>Calls: <a href="#sql.statement"><code>sql.statement</code></a>, <a
-href="#sql.str"><code>sql.str</code></a>, <a
-href="#while"><code>while</code></a></p>
 <p><a id="sql.statement"></a></p>
 <h3 id="sqlstatementsql-q-sql"><code>sql.statement(sql q)</code>
 (sql)</h3>
@@ -6263,17 +6222,6 @@ href="#while"><code>while</code></a></p>
 mysql program sends none</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a
-href="#sql.str"><code>sql.str</code></a></p>
-<p><a id="sql.swap"></a></p>
-<h3 id="sqlswaps-pairs-sql"><code>sql.swap(s, pairs)</code> (sql)</h3>
-<p>the str s with each [a, b] of pairs, in their order, a replaced by
-b</p>
-<p>Calls: <a href="#for"><code>for</code></a>, <a
-href="#split"><code>split</code></a></p>
-<p><a id="sql.text_of"></a></p>
-<h3 id="sqltext_ofsql-q-sql"><code>sql.text_of(sql q)</code> (sql)</h3>
-<p>the text of the statement q, each name in "…"</p>
-<p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#sql.str"><code>sql.str</code></a></p>
 <p><a id="url.cut"></a></p>
 <h3 id="urlcuts-t-url"><code>url.cut(s, t)</code> (url)</h3>
@@ -6289,8 +6237,15 @@ its bytes (UTF-8), each %XX</p>
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#uint"><code>uint</code></a></p>
-<p><a id="url.scheme_of"></a></p>
-<h3 id="urlscheme_ofs-url"><code>url.scheme_of(s)</code> (url)</h3>
+<p><a id="url.encoded"></a></p>
+<h3 id="urlencodedurl-u-url"><code>url.encoded(url u)</code> (url)</h3>
+<p>the text of the url u, each part encoded for its place,
+inside-out</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#split"><code>split</code></a>,
+<a href="#url.enc"><code>url.enc</code></a></p>
+<p><a id="url.opening"></a></p>
+<h3 id="urlopenings-url"><code>url.opening(s)</code> (url)</h3>
 <p>[the scheme lowercased, the rest] of s when s starts with one (a
 letter, then letters, digits, + - .), else ["", s]</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
@@ -6303,13 +6258,6 @@ href="#url.cut"><code>url.cut</code></a></p>
 <p>x as a part's text: a str as it is, else its text (a number)</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#url.str"><code>url.str</code></a></p>
-<p><a id="url.text_of"></a></p>
-<h3 id="urltext_ofurl-u-url"><code>url.text_of(url u)</code> (url)</h3>
-<p>the text of the url u, each part encoded for its place,
-inside-out</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#split"><code>split</code></a>,
-<a href="#url.enc"><code>url.enc</code></a></p>
 <p><a id="url.trimmed"></a></p>
 <h3 id="urltrimmeds-url"><code>url.trimmed(s)</code> (url)</h3>
 <p>s as a browser reads an address: tabs and line breaks dropped, the

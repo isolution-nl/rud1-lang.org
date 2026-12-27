@@ -479,7 +479,7 @@ A function of the family is also called on the value, with
 [rud1] \(dq \(dq._join([_1._str.[case.first: title]() | \(dqa red fox\(dq._splitw()])  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] \(dq \(dq._join([._str.[case.first: title]() | \(dqa red fox\(dq._splitw()])  \(rs\(rs> \(dqA Red Fox\(dq
 [rud1] \(dq \(dq._join(\(dqa red fox\(dq._splitw.str.[case.first: title]())  \(rs\(rs> \(dqA Red Fox\(dq
-[rud1] use(\(dq_perlish\(dq);
+[rud1] use(_perlish);
 \(rs\(rs ...
 \(dq \(dq._join(\(dqa red fox\(dq._splitw.ucfirst())  \(rs\(rs> \(dqA Red Fox\(dq
 .EE
@@ -489,8 +489,8 @@ A function of the family is also called on the value, with
 .EX
 [rud1] [str.[case: upper](\(dqstra\(sse\(dq), str.[case: lower](\(dq\(*O\(*D\(*O\(*S\(dq)]  \(rs\(rs> [\(dqSTRASSE\(dq,\(dq\(*o\(*d\(*o\(ts\(dq]
 [rud1] [str.[case.first: title](\(dqijs\(dq), str.[case: fold](\(dq\(ss\(dq)]  \(rs\(rs> [\(dqIjs\(dq,\(dqss\(dq]
-[rud1] [str.eq_caseless(\(dqStra\(sse\(dq, \(dqSTRASSE\(dq), \(dqStra\(sse\(dq == \(dqSTRASSE\(dq]  \(rs\(rs> [True,False]
-[rud1] [str.is_lowercase(\(dqabc\(dq), str.is_uppercase(\(dqabc\(dq), str.unicode_version()]  \(rs\(rs> [True,False, [18,0,0]]
+[rud1] [str.[case: fold](\(dqStra\(sse\(dq) == str.[case: fold](\(dqSTRASSE\(dq), \(dqStra\(sse\(dq == \(dqSTRASSE\(dq]  \(rs\(rs> [True,False]
+[rud1] [str.is_lowercase(\(dqabc\(dq), str.is_uppercase(\(dqabc\(dq), unicode.version()]  \(rs\(rs> [True,False, [18,0,0]]
 .EE
 .PP
 \f[B]Code points.\f[R]
@@ -788,17 +788,17 @@ A jump leaves the count of bytes passed.
 > [at:3,2,v:9,1]
 .EE
 .PP
-\f[B]A text pattern with a set.\f[R] \f[CR]%[a\-z]\f[R] is one byte of
+\f[B]A text pattern with a set.\f[R] \f[CR]%[a..z]\f[R] is one byte of
 the set, with \f[CR]+\f[R] or \f[CR]*\f[R] a run; \f[CR]$dec\f[R] and
 \f[CR]$hex\f[R] read digits as a number; \f[CR]&s\f[R] is a white space
 byte, \f[CR]&w\f[R] a word byte.
 .IP
 .EX
 ? my
-  ( tpl_key_digits=      t{key:%[a\-z]+ \(dq=\(dq value:%[0\-9]+}
+  ( tpl_key_digits=      t{key:%[a..z]+ \(dq=\(dq value:%[0..9]+}
   , tpl_rgb_hex=         t{\(dq#\(dq r:$hex[2] g:$hex[2] b:$hex[2]}
   , tpl_host_header=     t{(?i: \(dqhost:\(dq) &s* name:&w+}
-  , tpl_key_value_pairs= t{pairs:(key:%[a\-z _]+ \(dq=\(dq value:$dec+ \(dq;\(dq)*}
+  , tpl_key_value_pairs= t{pairs:(key:%[a..z _]+ \(dq=\(dq value:$dec+ \(dq;\(dq)*}
   );
 ? my(kv= unpack(b\(dqmax_w=640;h=480;\(dq, tpl_key_value_pairs));
 ? unpack(b\(dqwidth=640\(dq, tpl_key_digits)
@@ -849,7 +849,7 @@ record.
 .IP
 .EX
 ? my
-  ( ip=   t{%[0\-9]+ (\(dq.\(dq %[0\-9]+)[3]}
+  ( ip=   t{%[0..9]+ (\(dq.\(dq %[0..9]+)[3]}
   , peer= t{from:&ip \(dq:\(dq port:$dec+}
   , pair= t{a:&peer \(dq > \(dq b:&peer}
   );
@@ -1025,13 +1025,13 @@ T}
 T{
 \f[CR]tpl_key_digits\f[R]
 T}@T{
-\f[CR]t{key:%[a\-z]+ \(dq=\(dq value:%[0\-9]+}\f[R] Reads lower\-case
+\f[CR]t{key:%[a..z]+ \(dq=\(dq value:%[0..9]+}\f[R] Reads lower\-case
 letters, \(dq=\(dq, and digits, which are kept as text.
 T}
 T{
 \f[CR]tpl_key_value_pairs\f[R]
 T}@T{
-\f[CR]t{pairs:(key:%[a\-z _]+ \(dq=\(dq value:$dec+ \(dq;\(dq)*}\f[R]
+\f[CR]t{pairs:(key:%[a..z _]+ \(dq=\(dq value:$dec+ \(dq;\(dq)*}\f[R]
 Reads any number of \(dqkey=number;\(dq pairs, each number as a number.
 T}
 T{
@@ -1199,7 +1199,7 @@ the same result.
 .EX
 [rud1]
 my
-( tpl_program= t{ops:(n:%[0\-9]* op:%[RL\(rs+\(rs\-])* end:$dec+}
+( tpl_program= t{ops:(n:%[0..9]* op:%[RL\(rs+\(rs\-])* end:$dec+}
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
@@ -1279,7 +1279,7 @@ T}
 T{
 \f[CR]tpl_program\f[R]
 T}@T{
-\f[CR]t{ops:(n:%[0\-9]* op:%[RL\(rs+\(rs\-])* end:$dec+}\f[R] Reads a
+\f[CR]t{ops:(n:%[0..9]* op:%[RL\(rs+\(rs\-])* end:$dec+}\f[R] Reads a
 program of the pick\-and\-drop language: steps, each an optional count
 of digits and one of \f[CR]R\f[R], \f[CR]L\f[R], \f[CR]+\f[R],
 \f[CR]\-\f[R], then the closing number.
@@ -1308,7 +1308,7 @@ A condition takes a \f[CR]bool\f[R], so each one compares; the result of
 .IP
 .EX
 [rud1]
-use(\(dqbits\(dq, __MAIN__);
+use(bit, __MAIN__);
 my
 ( odd(v)= if(!v, False, even(v \- 1))
 , even(v)= if(!v, True, odd(v \- 1))
@@ -1352,7 +1352,7 @@ like any other.
 .IP
 .EX
 [rud1]
-use(\(dqbits\(dq, __MAIN__);
+use(bit, __MAIN__);
 my
 ( sieve(N)=
   { my.mut(V= (1 << (N + 1)) \- 1);   /* bit j for the number j, in 0 .. N */
@@ -1379,16 +1379,16 @@ Output:
 Type the values: much higher quality code.
 The modules \f[CR]html\f[R], \f[CR]url\f[R] and \f[CR]sql\f[R] give text
 a type of its context; a value is kept as it is and written at its place
-only when it is rendered, nested contexts inside\-out; the markup comes
-from steps, \f[CR].tag(\(dqa\(dq)\f[R], \f[CR].href(u)\f[R].
+only when it is rendered, nested contexts inside\-out; an element of a
+page is a record, \f[CR][tag: a, href: u, part: \(dqfind\(dq]\f[R].
 A link whose search term holds \f[CR]<\f[R] and \f[CR]&\f[R]:
 .IP
 .EX
 [rud1]
-use(\(dqhtml\(dq);
-use(\(dqurl\(dq);
+use(html);
+use(url);
 my(term= \(dqx<y & z\(dq);
-my(link= html(\(dqfind \(dq \(ti term).tag(\(dqa\(dq).href(url(\(dq/search\(dq).query(\(dqq\(dq, term)));
+my(link= html([tag: a, href: url(\(dq/search\(dq).query(\(dqq\(dq, term), part: \(dqfind \(dq \(ti term]));
 say(link);
 .EE
 .PP
@@ -1407,14 +1407,14 @@ can be joined.)
 .IP
 .EX
 [rud1]
-use(\(dqsql\(dq);
+use(sql);
 my(name= \(dqO\(aqBrien\(dq, born= 1970);
 my(q= sql(\(dqSELECT id, name FROM person WHERE name = ?\(dq, [name]));
 say(q);
-say(q.values);
+say(q.value);
 my(older= sql([\(dqSELECT id FROM \(dq, sql.table(\(dqperson\(dq), sql(\(dq WHERE year_birth < ?\(dq, [born])]));
 say(older);
-say(older.values);
+say(older.value);
 .EE
 .PP
 Output:

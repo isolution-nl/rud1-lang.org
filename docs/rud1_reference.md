@@ -1,17 +1,17 @@
 # Reference
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
 ## The names of a module
 
-A module binds a name in one of three ways. *Lands* is what `use("m", __MAIN__)` makes a bare name of; plain `use("m")` lands nothing.
+A module binds a name in one of three ways. *Lands* is what `use(m, __MAIN__)` makes a bare name of; plain `use(m)` lands nothing.
 
 | in the module m | lands as `f` | reached as `m.f` | why |
 |---|:-:|:-:|---|
 | `my(f(x)= …)` | X | X | a name you may want bare, as `sha256(b)` of `hash` |
-| `my.hide(f(x)= …)` | | X | it reads best with its module, as `csv.rows` |
+| `my.hide(f(x)= …)` | | X | it reads best with its module, as `csv.row` |
 | `my.private(f(x)= …)` | | | the module's own: it may change it and break nobody |
 
 A name never lands on one you have, nor on a bare one such as `line`: that is a compile error naming both.
@@ -22,27 +22,27 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bare_000**: [`bare_000`](#bare_000)
 - **bare_001**: [`bare_001`](#bare_001)
 - **bare_002**: [`bare_002`](#bare_002)
-- **bits**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bits`](#bits), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
-- **bool_mode**: [`bool_mode`](#bool_mode)
-- **ccy**: [`ccy`](#ccy), [`ccy.codes`](#ccy.codes)
+- **bit**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bit`](#bit), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
+- **bool.mode**: [`bool.mode`](#bool.mode)
+- **ccy**: [`ccy`](#ccy)
 - **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
-- **csv**: [`csv`](#csv), [`csv.columns`](#csv.columns), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.records`](#csv.records), [`csv.rows`](#csv.rows), [`csv.table`](#csv.table)
+- **csv**: [`csv`](#csv), [`csv.column`](#csv.column), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.record`](#csv.record), [`csv.row`](#csv.row), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
-- **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.sha256_hex`](#hash.sha256_hex)
-- **html**: [`html`](#html), [`html.attr`](#html.attr), [`html.html`](#html.html), [`html.render`](#html.render), [`html.str`](#html.str), [`html.tag`](#html.tag)
-- **io**: [`.buffer.bytes`](#.buffer.bytes), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunks`](#.chunks), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.bytes.max`](#.read.bytes.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dict`](#dict), [`dot`](#dot), [`field`](#field), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
-- **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half_random`](#round.half_random), [`round.half_to_away`](#round.half_to_away), [`round.half_to_even`](#round.half_to_even), [`round.half_to_minus_oo`](#round.half_to_minus_oo), [`round.half_to_odd`](#round.half_to_odd), [`round.half_to_oo`](#round.half_to_oo), [`round.half_to_zero`](#round.half_to_zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
+- **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.str`](#hash.str)
+- **html**: [`html`](#html), [`html.html`](#html.html), [`html.str`](#html.str)
+- **io**: [`.buffer`](#.buffer), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunks`](#.chunks), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
+- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dict`](#dict), [`dot`](#dot), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`cat`](#cat), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit_status`](#exit_status), [`info`](#info), [`mark`](#mark), [`mark_once`](#mark_once), [`mark_once_if`](#mark_once_if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`process.start_time`](#process.start_time), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`cat`](#cat), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`info`](#info), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
-- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield_every`](#.yield_every), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.eq_canonical_caseless`](#str.eq_canonical_caseless), [`str.eq_caseless`](#str.eq_caseless), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.unicode_version`](#str.unicode_version), [`subst`](#subst), [`unicode`](#unicode)
+- **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
+- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`subst`](#subst), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
@@ -138,8 +138,8 @@ whether the task t still runs
 
 waits for the task t to end: of a do: task its value, of a child-process its exit value, the error \[child.signal\] when a signal ended it
 
-<a id=".buffer.bytes"></a>
-### `h.[buffer.bytes:]` (io)
+<a id=".buffer"></a>
+### `h.[buffer:]` (io)
 
 the bytes the handle h holds now: read ahead and not yet read (stdin), written and not yet written out (stdout, stderr)
 
@@ -166,7 +166,7 @@ the text of x with its first character alone in the case c, title (Perl's ucfirs
 <a id=".chunks"></a>
 ### `h.[chunks: n]` (io)
 
-the handle h with items of n characters each, the last one shorter, for input without lines: for(c \<- h.\[chunks: 65536\], …); a new handle on the same stream, h unchanged; a read.bytes.max: given bounds what the chunks give together; h.\[chunks:\] reads it, null where none is set
+the handle h with items of n characters each, the last one shorter, for input without lines: for(c \<- h.\[chunks: 65536\], …); a new handle on the same stream, h unchanged; a read.max: given bounds what the chunks give together; h.\[chunks:\] reads it, null where none is set
 
 <a id=".close"></a>
 ### `h._close()` (io)
@@ -276,12 +276,12 @@ the texts of v to the handle h, no newline; .\_print(…) standard output's
 <a id=".read"></a>
 ### `h._read(timeout)` (io)
 
-the rest of the handle h, read to its end, at most h.\[read.bytes.max:\] bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
+the rest of the handle h, read to its end, at most h.\[read.max:\] bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
 
-<a id=".read.bytes.max"></a>
-### `h.[read.bytes.max: n]` (io)
+<a id=".read.max"></a>
+### `h.[read.max: n]` (io)
 
-the most bytes h.\_read(), \[str\](h) and str(h.\[sep: null\]) take, 4 MiB (4194304) by default, past it an error naming the way out (read in parts, for(x \<- h, …) or for(c \<- h.\[chunks: n\], …)); a new handle on the same stream, h unchanged; h.\[read.bytes.max:\] reads it
+the most bytes h.\_read(), \[str\](h) and str(h.\[sep: null\]) take, 4 MiB (4194304) by default, past it an error naming the way out (read in parts, for(x \<- h, …) or for(c \<- h.\[chunks: n\], …)); a new handle on the same stream, h unchanged; h.\[read.max:\] reads it
 
 <a id=".report"></a>
 ### `._report(v)` (tasks)
@@ -403,10 +403,10 @@ the tries of the child-process t so far, its retries counted
 
 the bytes (or the text) x to the handle h as they are; .\_write(x) standard output's
 
-<a id=".yield_every"></a>
-### `t.[yield_every: n]` (tasks)
+<a id=".yield"></a>
+### `t.[yield: n]` (tasks)
 
-the task t with n steps between its turns, given before its run (ARU): task(f).\[yield\_every: 1\].run() turns at every round; 250 by default, -p.task.yield\_every=N
+the task t with n steps between its turns, given before its run (ARU): task(f).\[yield: 1\].run() turns at every round; 250 by default, -p.task.yield=N
 
 <a id="op-2f"></a>
 ### `a / b` (operators)
@@ -635,9 +635,9 @@ x= x \^ e: x a mut name or a place, evaluated once
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
 
-Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._str.[case.first: title]` remains the canonical name. use("perlish")", then "Maybe make it `use("_perlish")` ?")
+Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._str.[case.first: title]` remains the canonical name. use(perlish)", then "Maybe make it `use(_perlish)` ?")
 
-`use("_perlish")`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
+`use(_perlish)`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
 
 - uc → str.\[case: upper\]
 - lc → str.\[case: lower\]
@@ -646,9 +646,9 @@ Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, 
 - fc → str.\[case: fold\]
 
 ```
-? use("_perlish"); [" "._join("a red fox"._splitw.ucfirst()), str.uc("ß"), "ABC"._lcfirst()]
+? use(_perlish); [" "._join("a red fox"._splitw.ucfirst()), str.uc("ß"), "ABC"._lcfirst()]
 > ["A Red Fox","SS","aBC"]
-? use("_perlish"); [["Ab", "cD"]._lc(), str.fc("Straße")]
+? use(_perlish); [["Ab", "cD"]._lc(), str.fc("Straße")]
 > [["ab","cd"],"strasse"]
 ```
 
@@ -724,7 +724,7 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 - embed.dir("data") → .\_embed.dir("data")
 - env.get(k) → .\_env.get(k) -- as \[key\](.\_env)
 - fs.read(p) → .\_fs.read(p) -- as the other fs. functions
-- process.start\_time() → .\_process.start\_time()
+- process.\[start:\] → .\_process.\[start:\]
 
 <a id="bare_001"></a>
 ### `bare_001` (bare_001)
@@ -775,7 +775,7 @@ Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer
 the aspect of bytes as ASN.1's BER compressed integers (Perl's w), the high group first
 
 <a id="binand"></a>
-### `binand(a, b)` (bits)
+### `binand(a, b)` (bit)
 
 the bits of a and b both set; a negative number as in two's complement
 
@@ -785,7 +785,7 @@ the bits of a and b both set; a negative number as in two's complement
 ```
 
 <a id="binnot"></a>
-### `binnot(a)` (bits)
+### `binnot(a)` (bit)
 
 every bit flipped, two's complement
 
@@ -807,7 +807,7 @@ the binomial coefficient of whole numbers n and k, n negative too, 0 for k below
 ```
 
 <a id="binor"></a>
-### `binor(a, b)` (bits)
+### `binor(a, b)` (bit)
 
 the bits of a or b set
 
@@ -817,7 +817,7 @@ the bits of a or b set
 ```
 
 <a id="binxor"></a>
-### `binxor(a, b)` (bits)
+### `binxor(a, b)` (bit)
 
 the bits set in one of a and b
 
@@ -826,8 +826,20 @@ the bits set in one of a and b
 > 6
 ```
 
+<a id="bit"></a>
+### `bit` (bit)
+
+the bit functions as bare names (ARN, the author, 2026-12-20: "yes")
+
+use(bit, \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and bitxor to the program, each another name of the language's .\_bitand(a, b), …; a list lands a part: use(bit, \_\_MAIN\_\_, \[bitand, bitor\]). After a plain use(bit), bit.bitand(a, b) is .\_bitand(a, b). Without either, a.\_bitand(b) and .\_bitand(a, b) work. Why a module: the bare modules stay small, and few programs work on bits.
+
+```
+? use(bit, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
+> [2,7,5]
+```
+
 <a id="bitand"></a>
-### `bitand(a, b)` (bits)
+### `bitand(a, b)` (bit)
 
 the same as [`binand`](#binand) (gp's name)
 
@@ -839,7 +851,7 @@ the same as [`binand`](#binand) (gp's name)
 Calls: [`binand`](#binand)
 
 <a id="bitclear"></a>
-### `bitclear(x, n)` (bits)
+### `bitclear(x, n)` (bit)
 
 x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 
@@ -851,7 +863,7 @@ x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitflip"></a>
-### `bitflip(x, n)` (bits)
+### `bitflip(x, n)` (bit)
 
 x with bit n the other way
 
@@ -863,7 +875,7 @@ x with bit n the other way
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
 
 <a id="bitneg"></a>
-### `bitneg(x, @n[...1])` (bits)
+### `bitneg(x, @n[...1])` (bit)
 
 every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 
@@ -875,7 +887,7 @@ every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot), [`if`](#if), [`or`](#or)
 
 <a id="bitnegimply"></a>
-### `bitnegimply(x, y)` (bits)
+### `bitnegimply(x, y)` (bit)
 
 the bits of x not in y
 
@@ -887,7 +899,7 @@ the bits of x not in y
 Calls: [`binand`](#binand), [`binnot`](#binnot)
 
 <a id="bitor"></a>
-### `bitor(a, b)` (bits)
+### `bitor(a, b)` (bit)
 
 the same as [`binor`](#binor) (gp's name)
 
@@ -898,20 +910,8 @@ the same as [`binor`](#binor) (gp's name)
 
 Calls: [`binor`](#binor)
 
-<a id="bits"></a>
-### `bits` (bits)
-
-the bit functions as bare names (ARN, the author, 2026-12-20: "yes")
-
-use("bits", \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and bitxor to the program, each another name of the language's .\_bitand(a, b), …; a list lands a part: use("bits", \_\_MAIN\_\_, \["bitand", "bitor"\]). After a plain use("bits"), bits.bitand(a, b) is .\_bitand(a, b). Without either, a.\_bitand(b) and .\_bitand(a, b) work. Why a module: the bare modules stay small, and few programs work on bits.
-
-```
-? use("bits", __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]
-> [2,7,5]
-```
-
 <a id="bitset"></a>
-### `bitset(x, n)` (bits)
+### `bitset(x, n)` (bit)
 
 x with bit n on
 
@@ -923,7 +923,7 @@ x with bit n on
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bittest"></a>
-### `bittest(x, n)` (bits)
+### `bittest(x, n)` (bit)
 
 whether bit n of x is on
 
@@ -935,7 +935,7 @@ whether bit n of x is on
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitxor"></a>
-### `bitxor(a, b)` (bits)
+### `bitxor(a, b)` (bit)
 
 the same as [`binxor`](#binxor) (gp's name)
 
@@ -951,15 +951,15 @@ Calls: [`binxor`](#binxor)
 
 x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("False") is False (AQP)
 
-<a id="bool_mode"></a>
-### `bool_mode` (bool_mode)
+<a id="bool.mode"></a>
+### `bool.mode` (bool.mode)
 
 what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
 
-The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or \[byte\]), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool\_mode=strict, it binds the code; in code use("bool\_mode").strict() asks strict conditions to the end of the block, and use("bool\_mode").lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use("bool\_mode").strict();) moved the default to strict. The normalized code shows each condition under use("bool\_mode").lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or \[byte\] literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or \[byte\]), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool.mode=strict, it binds the code; in code use(bool.mode).strict() asks strict conditions to the end of the block, and use(bool.mode).lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use(bool.mode).strict();) moved the default to strict. The normalized code shows each condition under use(bool.mode).lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or \[byte\] literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
 
 ```
-? use("bool_mode").lax(); my(f(L)= if(L, "y", "n")); f([0])
+? use(bool.mode).lax(); my(f(L)= if(L, "y", "n")); f([0])
 > "y"
 ```
 
@@ -990,17 +990,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 
 currencies of ISO 4217, each a type of decimals of its own (AGM; the author, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
 
-A module: use("ccy") gives the types ccy\_CNY, ccy\_EUR, ccy\_GBP, ccy\_USD (2 decimals), ccy\_JPY (0), ccy\_KWD (3), ccy\_CLF (4), ccy\_XTS (the code for tests) and ccy\_XXX (no currency), these two without a minor unit: exact, any number of decimals. Each is a type of the using block, read and written by its presentation (A05): ccy\_EUR("12.34"), str(ccy\_JPY(1500)) is "1500"; its parts are .code ("EUR"), .numeric (978) and .decimals (2; oo for XTS and XXX). Two currencies never mix (A05): ccy\_EUR(1) + ccy\_USD(1) is an error; a program converts by the number and its own rate, ccy\_EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: one line a currency, its alphabetic code, numeric code and minor units (CcyMnrUnts; N.A. as %s). The generator and its check per release come later.   ? use("ccy"); \[ccy\_EUR("12.34"), str(ccy\_JPY(1500)), ccy\_EUR.code, ccy\_EUR.numeric, ccy\_KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use("ccy"); str(ccy\_XTS("0.125") + ccy\_XTS(1))   \> "1.125"
-
-<a id="ccy.codes"></a>
-### `ccy.codes()` (ccy)
-
-the alphabetic codes of the module's currencies, in the order of the table
-
-```
-? use("ccy"); ccy.codes()
-> ["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"]
-```
+A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix (A05): ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum. The generator and its check per release come later.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
 ### `ceil(x, @step[...1])` (numbers)
@@ -1080,15 +1070,15 @@ Calls: [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
 
 CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
 
-A module: use("csv"); [`csv.rows`](#csv.rows)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.records`](#csv.records)(s, ",") each row after the header as a dict by it; [`csv.columns`](#csv.columns)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
+A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a dict by it; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. Read by grapheme clusters, as everything on a str: a mark that combines with a separator makes it no separator. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
-<a id="csv.columns"></a>
-### `csv.columns(h, cols)` (csv)
+<a id="csv.column"></a>
+### `csv.column(h, cols)` (csv)
 
 the columns that the str cols names in the header h, as indexes from 0 in the order named: a list split by ",", each a name of h, a number from 1, or a range of numbers, 2-4, 3- (to the last); a number that is also a name of h is refused, as is a name not in h
 
 ```
-? use("csv"); csv.columns(["id", "name", "n"], "n,1-2,name")
+? use(csv); csv.column(["id", "name", "n"], "n,1-2,name")
 > [2,0,1,1]
 ```
 
@@ -1100,11 +1090,11 @@ Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [
 the field f (a str) as a CSV or TSV line writes it with the separator sep: in quotes, each " doubled, where it holds sep, a ", a CR or a LF
 
 ```
-? use("csv"); [csv.field("a", ","), csv.field("a,b", ","), csv.field("say \"hi\"", "\t")]
+? use(csv); [csv.field("a", ","), csv.field("a,b", ","), csv.field("say \"hi\"", "\t")]
 > ["a","\"a,b\"","\"say \"\"hi\"\"\""]
 ```
 
-Calls: [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
+Calls: [`csv.check`](#csv.check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
 
 <a id="csv.line"></a>
 ### `csv.line(fs, sep)` (csv)
@@ -1112,7 +1102,7 @@ Calls: [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#graph
 the fields fs as one line of CSV or TSV with the separator sep, each written by field, without the line end
 
 ```
-? use("csv"); csv.line(["a", "b,c", ""], ",")
+? use(csv); csv.line(["a", "b,c", ""], ",")
 > "a,\"b,c\","
 ```
 
@@ -1124,47 +1114,47 @@ Calls: [`csv.field`](#csv.field)
 the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact, a rational (1.5 is 3/2)
 
 ```
-? use("csv"); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
+? use(csv); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
 > [[-1.25], [7], [,], [,]]
 ```
 
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
 
-<a id="csv.records"></a>
-### `csv.records(s, sep)` (csv)
+<a id="csv.record"></a>
+### `csv.record(s, sep)` (csv)
 
 the rows of the CSV or TSV text s after its first, the header: each a dict of its fields by the header's names, in their order; refused as table refuses
 
 ```
-? use("csv"); csv.records("name,n\nab,1\ncd,2\n", ",")
+? use(csv); csv.record("name,n\nab,1\ncd,2\n", ",")
 > [[name:"ab",n:"1"], [name:"cd",n:"2"]]
 ```
 
 Calls: [`csv.table`](#csv.table), [`for`](#for), [`if`](#if)
 
-<a id="csv.rows"></a>
-### `csv.rows(s, sep)` (csv)
+<a id="csv.row"></a>
+### `csv.row(s, sep)` (csv)
 
 the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list of its fields (str); an empty s has none
 
 ```
-? use("csv"); csv.rows("a,\"b,c\"\r\n\"say \"\"hi\"\"\",2\n", ",")
+? use(csv); csv.row("a,\"b,c\"\r\n\"say \"\"hi\"\"\",2\n", ",")
 > [["a","b,c"], ["say \"hi\"","2"]]
 ```
 
-Calls: [`and`](#and), [`csv.csv_check`](#csv.csv_check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
+Calls: [`and`](#and), [`csv.check`](#csv.check), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str), [`while`](#while)
 
 <a id="csv.table"></a>
 ### `csv.table(s, sep)` (csv)
 
-the rows of the CSV or TSV text s, as rows gives them, its first the header: refused where the header names a column twice or a row has more or fewer fields than it
+the rows of the CSV or TSV text s, as row gives them, its first the header: refused where the header names a column twice or a row has more or fewer fields than it
 
 ```
-? use("csv"); csv.table("name,n\nab,1\n", ",")
+? use(csv); csv.table("name,n\nab,1\n", ",")
 > [["name","n"], ["ab","1"]]
 ```
 
-Calls: [`and`](#and), [`csv.rows`](#csv.rows), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`and`](#and), [`csv.row`](#csv.row), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="dbg"></a>
 ### `dbg(@v)` (program)
@@ -1255,10 +1245,10 @@ a message that is not defined: the host writes its dying message
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
-<a id="exit_status"></a>
-### `exit_status()` (program)
+<a id="exit.status"></a>
+### `exit.status()` (program)
 
-the status of the exit under way; undef while none
+the status of the exit under way, in a defer or in a function a defer calls; undef while none is
 
 <a id="exp"></a>
 ### `exp(x)` (numbers)
@@ -1269,11 +1259,6 @@ e to the power x, exact: exp(0) is 1, exp(1) is e
 ### `f64(x)` (types)
 
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
-
-<a id="field"></a>
-### `field(v, "f")` (lists)
-
-the element or part of v named f: field(\[a: 1\], "a") is 1; field(v, "\_f")(…) a part of the language's
 
 <a id="floor"></a>
 ### `floor(x, @step[...1])` (numbers)
@@ -1315,7 +1300,7 @@ e for each element x of the list (or the items of the handle) L, in order
 
 printf formats as templates of parts (Handover 0c; decisions 323 to 328)
 
-[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use("format"); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
+[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use(format); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
 
 <a id="format.format"></a>
 ### `format.format(s)` (format)
@@ -1325,7 +1310,7 @@ the template of parts that writes what Perl's sprintf(s, ...) writes;
 it reads too, and its tree holds the padding: plain values go through sprintf (A117)
 
 ```
-? use("format");
+? use(format);
 ? format.format("%s|%s")
 > t{(*policy.pack.unverified: 2) a* "|" a*}
 ? str(pack(["ab", "cd"], format.format("%s|%s")))
@@ -1346,7 +1331,7 @@ the text of the values v0 by the format s0, as Perl's sprintf writes it
 A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name (APH), with a width and - as %s, no precision: %N$ takes value N, a value as often as fields take it (AQE):
 
 ```
-? use("format");
+? use(format);
 ? format.sprintf("%5d|%-4s|", 42, "ab")
 > "   42|ab  |"
 ? format.sprintf("%.3f %x %e", 2/3, 255, 12345)
@@ -1439,7 +1424,7 @@ makes a new folder under the system's temporary folder (TMPDIR, else /tmp), its 
 
 folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67). The bare
 
-use("fs.tree", grant: \["fs"\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
+use(fs.tree, grant: \[fs\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
 
 <a id="fs.tree.copy"></a>
 ### `fs.tree.copy(a, b)` (fs.tree)
@@ -1518,90 +1503,62 @@ the value of e, or, where e is an error (or another state), h applied to it: gua
 
 the hashes of a str or a \[byte\] (queue 328, batch 67), each the runtime's own behind a \_\_CORE\_\_
 
-function (ANP.2): use("hash"); hash.sha256\_hex("abc"). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, its 32 bytes; [`hash.sha256_hex`](#hash.sha256_hex)(x) the same as 64 lower-case hex digits, as sha256sum writes it.
+function (ANP.2): use(hash); str(hash.sha256("abc")). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, a hash.digest: a type of its own, so a digest is never taken for any other bytes. Written, say(d), str(d), it is lower-case hex digits, as sha256sum writes them; its bytes are d.byte. Two of them compare, d == e.   ? use(hash); str(hash.sha256("abc"))   \> "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
 <a id="hash.sha256"></a>
 ### `hash.sha256(x)` (hash)
 
-the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32
+the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, a hash.digest of 32 bytes
 
-bytes: \#hash.sha256("abc") is 32
+```
+? use(hash); #hash.sha256("abc").byte
+> 32
+```
 
 Calls: [`__CORE__.sha256`](#__CORE__.sha256)
 
-<a id="hash.sha256_hex"></a>
-### `hash.sha256_hex(x)` (hash)
+<a id="hash.str"></a>
+### `hash.str(hash.digest x)` (hash)
 
-the SHA-256 of the str or \[byte\] x as 64 lower-case hex digits, as sha256sum
+a digest as lower-case hex digits, two a byte
 
-writes it: hash.sha256\_hex("abc") starts "ba7816bf"
+```
+? use(hash); hash.sha256(b"abc") == hash.sha256("abc")
+> True
+```
 
-Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`hash.hash_hex2`](#hash.hash_hex2), [`uint`](#uint)
+Calls: [`grapheme`](#grapheme), [`uint`](#uint)
 
 <a id="html"></a>
 ### `html` (html)
 
 HTML by types, each value kept as it is and written at its place when rendered (AQU, ARH): type the values, much higher quality code
 
-A module: use("html") gives the type html, an element (its tag, its attributes, its parts) or parts alone, and the types of the HTML Standard's tags and words. html(x) holds any value x as it is (a str, a number, an html, a url); html(\[a, b\]) holds the parts a and b, one after the other. Its steps make the markup, no function makes it: h.tag("b") puts the element b around h, h.tag(\["b", "p"\]) b inside and p around it. Each attribute of the standard is set by its name, h.\[class: "cast", disabled: True\], or by a step where the chain goes on, h.class("cast").tag("p"); h.attr("data-price", 12) an attribute of your own, its name starting with data-. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is a..z, then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. say, str(x), %s and write give the rendering. There is no raw door (AQV): no step takes markup as text, and the tags script and style, whose text no place escapes, are none of it.   ? use("html"); my(name= "Tom & Jerry"); str(html(name).tag(\["b", "p"\]).\[class: "cast"\])   \> "\<p class=\\"cast\\"\>`b`Tom &amp; Jerry\</b\>\</p\>"   ? use("html"); use("url"); str(html("next").tag("a").href(url("/").query("page", 2).query("size", 10)))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
-
-<a id="html.attr"></a>
-### `html.attr(html h, str n, v)` (html)
-
-an attribute of your own, its name data- and more (lowercase): the standard's are steps of their own, h.href(u)
-
-```
-? use("html"); str(html("x").tag("i").attr("data-price", 12))
-> "<i data-price=\"12\">x</i>"
-```
-
-Calls: [`error`](#error), [`html.at`](#html.at), [`html.in_name`](#html.in_name), [`if`](#if), [`not`](#not), [`split`](#split)
+A module: use(html) gives the type html. An element is a record, plain data as any other: tag: its tag, the standard's attributes by their names, part: what is inside, a str, a number, an element, or a list of them (a list in it is read as if it stood open). html(x) casts it, and str(html(x)), say, %s and write give its text. The words are known when compiled: tag: p is the enum html.tag's, dir: rtl that of html.dir, disabled: True a bool; a tag, an attribute or a word that doesn't exist is an error before the program runs. A record made from data (tag: "p") is checked when html(…) takes it. A name of the program's own that is a tag too is an error there, as in every slot: write html.tag.i. An attribute of your own has a name that starts with data-, "data-price": 12. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is the standard's, or data- and then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. There is no raw door (AQV): nothing takes markup as text, and the tags script and style, whose text no place escapes, are none of it, nor is the attribute style.   ? use(html); my(name= "Tom & Jerry"); str(html(\[tag: p, class: "cast", part: \["Hi ", \[tag: b, part: name\]\]\]))   \> "\<p class=\\"cast\\"\>Hi `b`Tom &amp; Jerry\</b\>\</p\>"   ? use(html); use(url); str(html(\[tag: a, href: url("/").query("page", 2).query("size", 10), part: "next"\]))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
 
 <a id="html.html"></a>
 ### `html.html(html h)` (html)
 
-an html as it is; a list, its parts one after the other; any other value, one part, kept as it is
+an html as it is; an element, a list of them, or any other value, as the parts of a page, checked and kept
 
 ```
-? use("html"); str(html(["1 < 2 ", html("x").tag("i")]))
+? use(html); str(html(["1 < 2 ", [tag: i, part: "x"]]))
 > "1 &lt; 2 <i>x</i>"
+? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x <- L]]))
+> "<ul><li>2</li><li>3.5</li></ul>"
 ```
-
-<a id="html.render"></a>
-### `html.render(html h)` (html)
-
-the HTML text of h, each value written at its place, from the inside out; str(h), say and %s give it
-
-```
-? use("html"); html("a<b").tag("b").id("x\"y").render()
-> "<b id=\"x&quot;y\">a&lt;b</b>"
-```
-
-Calls: [`html.in_name`](#html.in_name), [`html.in_text`](#html.in_text), [`html.in_value`](#html.in_value), [`html.own_attr`](#html.own_attr), [`if`](#if)
 
 <a id="html.str"></a>
 ### `html.str(html x)` (html)
 
-the view of html, its rendering
+the view of html, its rendering, each value written at its place, from the inside out
 
 ```
-? use("html"); str(html("Tom & Jerry").tag("b"))
-> "<b>Tom &amp; Jerry</b>"
+? use(html); str(html([tag: b, id: "x\"y", part: "a<b"]))
+> "<b id=\"x&quot;y\">a&lt;b</b>"
 ```
 
-Calls: [`html.render`](#html.render)
-
-<a id="html.tag"></a>
-### `html.tag(html h, list ts)` (html)
-
-the element t around h, an html (parts alone become its parts); a list of tags, the first inside
-
-```
-? use("html"); str(html("x").tag(["b", "p"]))
-> "<p><b>x</b></p>"
-? use("html"); str(html([]).tag("br"))
-> "<br>"
-```
+Calls: [`html.in_text`](#html.in_text)
 
 <a id="if"></a>
 ### `if(c, a, b)` (control)
@@ -1814,15 +1771,15 @@ the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact 
 
 a fire-and-forget line with v to the marks' write-handle (-p.mark.fd=N), allowed in pure code; its value v
 
-<a id="mark_once"></a>
-### `mark_once("key", @v)` (program)
+<a id="mark.once"></a>
+### `mark.once("key", @v)` (program)
 
 the first call at this place writes its mark and sets its flag, the later ones nothing: it flags the unexpected without stopping
 
-<a id="mark_once_if"></a>
-### `mark_once_if(c, "key", @v)` (program)
+<a id="mark.once.if"></a>
+### `mark.once.if(c, "key", @v)` (program)
 
-mark\_once when the bool c is True; once the flag is set c is not evaluated
+mark.once when the bool c is True; once the flag is set c is not evaluated
 
 <a id="match"></a>
 ### `match(s, r)` (text)
@@ -1968,7 +1925,7 @@ the number the str x writes, of the kind it writes, num("1/3") a rational, num("
 <a id="once"></a>
 ### `once` (control)
 
-a word of a declaration: my.mut(.once f= 0), a flag that only mark\_once sets (its flag: f), 0 or 1, a count in a debug build
+a word of a declaration: my.mut(.once f= 0), a flag that only mark.once sets (its flag: f), 0 or 1, a count in a debug build
 
 <a id="oo"></a>
 ### `oo` (numbers)
@@ -1988,15 +1945,17 @@ a handle on the file at path, for reading; open.\[mode: k\](path) another kind, 
 <a id="opt"></a>
 ### `opt(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type as a value (queue 158), str() (when left out), uint(), sint() or bool(), or a native type, s8() to u128() (a value outside its range is a wrong argument); one without default: is required, a bool() one takes no value and is False when not given. The value: spec's names with their values, and arg: the operands. Written -n V, -nV, --name V, --name=V, a bool() one -v or --name, bool() ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: the names of the operands the program takes, NAME one, NAME? one or none, NAME... any number, NAME+... one or more (queue 166), in that order; none when left out; arg: gives them as one list. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, \[file: str\], for one that must be there; its default, \[out: "-"\], for one that may be left out; a list of its type, \[file: \[str\]\], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
 
 ```
-? opt(["-n", "5", "x"], [n: [short: "n", type: uint(), default: 10]], ["WORD"])
-> [n:5,arg:["x"]]
-? opt(["-n", "5"], [n: 3, count: 7])
-> [n:5,count:7,arg:[,]]
-? opt(["-lw", "a", "b"], [l: [short: "l", type: bool()], w: [short: "w", type: bool()]], ["FILE..."])
-> [l:True,w:True,arg:["a","b"]]
+? opt(["-n", "5", "x"], [n: 10], [word: str])
+> [n:5,word:"x"]
+? opt(["-n", "5"], [n: [short: "n", type: uint], count: 7])
+> [n:5,count:7]
+? opt(["-lw", "a", "b"], [l: False, w: False], [file: [str]])
+> [l:True,w:True,file:["a","b"]]
+? opt(["4"], [], [size: uint, seed: 1])
+> [size:4,seed:1]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_prog), [`__CORE__.opt_spec`](#__CORE__.opt_spec), [`__CORE__.opt_usage_line`](#__CORE__.opt_usage_line), [`__CORE__.opt_value`](#__CORE__.opt_value), [`__CORE__.opt_word`](#__CORE__.opt_word), [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`split`](#split), [`while`](#while)
@@ -2007,7 +1966,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_pr
 the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
 
 ```
-? opt.usage([n: [short: "n", type: uint(), default: 10], v: [short: "v", type: bool()]], ["FILE..."])
+? opt.usage([n: 10, v: False], [file: [str]])
 > "usage: -e [-n uint] [-v] [FILE...]"
 ```
 
@@ -2053,12 +2012,7 @@ the text of fmt filled in by v to standard output, no newline, as Perl's printf
 <a id="process"></a>
 ### `process` (program)
 
-the name space of the process: process.start\_time()
-
-<a id="process.start_time"></a>
-### `process.start_time()` (program)
-
-the time the process started, seconds since 1970-01-01 UTC, a real
+process.\[start:\] the time the process started, seconds since 1970-01-01 UTC, a real
 
 <a id="prod"></a>
 ### `prod(L, @f[...1])` (numbers)
@@ -2177,38 +2131,38 @@ to the nearest whole number, a half to the even one; with a step, to the nearest
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
-<a id="round.half_random"></a>
-### `round.half_random(x, @step[...1])` (numbers)
-
-x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
-
-<a id="round.half_to_away"></a>
-### `round.half_to_away(x, @step[...1])` (numbers)
+<a id="round.half.away"></a>
+### `round.half.away(x, @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half away from 0
 
-<a id="round.half_to_even"></a>
-### `round.half_to_even(x, @step[...1])` (numbers)
-
-x rounded to the nearest whole number (or multiple of step), a half to the even one
-
-<a id="round.half_to_minus_oo"></a>
-### `round.half_to_minus_oo(x, @step[...1])` (numbers)
+<a id="round.half.down"></a>
+### `round.half.down(x, @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
 
-<a id="round.half_to_odd"></a>
-### `round.half_to_odd(x, @step[...1])` (numbers)
+<a id="round.half.even"></a>
+### `round.half.even(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a half to the even one
+
+<a id="round.half.odd"></a>
+### `round.half.odd(x, @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half to the odd one
 
-<a id="round.half_to_oo"></a>
-### `round.half_to_oo(x, @step[...1])` (numbers)
+<a id="round.half.random"></a>
+### `round.half.random(x, @step[...1])` (numbers)
+
+x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+
+<a id="round.half.up"></a>
+### `round.half.up(x, @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
-<a id="round.half_to_zero"></a>
-### `round.half_to_zero(x, @step[...1])` (numbers)
+<a id="round.half.zero"></a>
+### `round.half.zero(x, @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half towards 0
 
@@ -2352,7 +2306,7 @@ L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103)
 Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.seq`](#__CORE__.seq)
 
 <a id="shift"></a>
-### `shift(x, n)` (bits)
+### `shift(x, n)` (bit)
 
 x times 2\^n, as in gp; of a whole x a negative n cuts towards 0
 
@@ -2435,7 +2389,7 @@ an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with
 
 a statement of SQL, each value beside its text at a ?, never in it (ARM): type the values, much higher quality code
 
-A module: use("sql") gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.values its values.   ? use("sql"); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.values\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use("sql"); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
+A module: use(sql) gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.value its values, a list.   ? use(sql); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.value\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use(sql); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
 
 <a id="sql.join"></a>
 ### `sql.join(sql word, list parts)` (sql)
@@ -2443,23 +2397,23 @@ A module: use("sql") gives the type sql, a statement: a text known when compiled
 one statement of the parts, each a name (sql.table, sql.column) or a sql, word between them; the values of each stay beside it, in their order; L.\_join(", ") of such a list is it
 
 ```
-? use("sql"); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q.values]
+? use(sql); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q.value]
 > ["id = ? OR id = ?", [7,9]]
-? use("sql"); str(sql.join(sql(", "), [sql.column("id"), sql.column("name")]))
+? use(sql); str(sql.join(sql(", "), [sql.column("id"), sql.column("name")]))
 > "\"id\", \"name\""
 ```
 
 Calls: [`error`](#error), [`for`](#for), [`if`](#if), [`sql.made`](#sql.made), [`sql.part`](#sql.part)
 
 <a id="sql.sql"></a>
-### `sql.sql(x, list values)` (sql)
+### `sql.sql(x, list value)` (sql)
 
 a statement: a text known when compiled with a ? for each value, the values beside it; or one made of parts, each a text, a name (sql.table, sql.column) or a sql
 
 ```
-? use("sql"); str(sql("SELECT 1"))
+? use(sql); str(sql("SELECT 1"))
 > "SELECT 1"
-? use("sql"); my(q= sql(["SELECT name FROM ", sql.table("my \"t\""), sql(" WHERE id = ?", [7])])); [str(q), q.values]
+? use(sql); my(q= sql(["SELECT name FROM ", sql.table("my \"t\""), sql(" WHERE id = ?", [7])])); [str(q), q.value]
 > ["SELECT name FROM \"my \"\"t\"\"\" WHERE id = ?", [7]]
 ```
 
@@ -2468,18 +2422,18 @@ Calls: [`sql.form`](#sql.form)
 <a id="sql.str"></a>
 ### `sql.str(sql x)` (sql)
 
-the views of the module's types: a statement its text, each name in "…" (its values go beside it, q.values); a name in "…", each " doubled; a script for the mysql program
+the views of the module's types: a statement its text, each name in "…" (its values go beside it, q.value); a name in "…", each " doubled; a script for the mysql program
 
-sql.script(\[statements: \[s, …\]\]): for the mysql program, statements within a statement: DELIMITER d, each statement then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no statement holds (as a MIME boundary); a statement with values is none of it (the program sends no values)
+sql.script(\[statement: \[s, …\]\]): for the mysql program, statements within a statement: DELIMITER d, each statement then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no statement holds (as a MIME boundary); a statement with values is none of it (the program sends no values)
 
 ```
-? use("sql"); str(sql.column("year_birth"))
+? use(sql); str(sql.column("year_birth"))
 > "\"year_birth\""
-? use("sql"); my(tr= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); split(str(sql.script([statements: [tr]])), "\n")
+? use(sql); my(tr= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); split(str(sql.script([statement: [tr]])), "\n")
 > ["DELIMITER $$","CREATE TRIGGER person_added AFTER INSERT ON \"person\" FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$","DELIMITER ;",""]
 ```
 
-Calls: [`sql.text_of`](#sql.text_of)
+Calls: [`if`](#if)
 
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
@@ -2590,20 +2544,10 @@ whether s holds t, as str.index finds it
 > [True,False]
 ```
 
-<a id="str.eq_canonical_caseless"></a>
-### `str.eq_canonical_caseless(a, b)` (text)
-
-whether a and b are the same but for case and canonical equivalence
-
-<a id="str.eq_caseless"></a>
-### `str.eq_caseless(a, b)` (text)
-
-a and b the same but for case
-
 <a id="str.fc"></a>
 ### `str.fc` (text)
 
-after use("\_perlish"): an alias of str.\[case: fold\] (spec §7a)
+after use(\_perlish): an alias of str.\[case: fold\] (spec §7a)
 
 <a id="str.index"></a>
 ### `str.index(s, t)` (text)
@@ -2648,12 +2592,12 @@ the str of the list L, each element through str(x), sep between each two: str.jo
 <a id="str.lc"></a>
 ### `str.lc` (text)
 
-after use("\_perlish"): an alias of str.\[case: lower\] (spec §7a)
+after use(\_perlish): an alias of str.\[case: lower\] (spec §7a)
 
 <a id="str.lcfirst"></a>
 ### `str.lcfirst` (text)
 
-after use("\_perlish"): an alias of str.\[case.first: lower\] (spec §7a)
+after use(\_perlish): an alias of str.\[case.first: lower\] (spec §7a)
 
 <a id="str.split"></a>
 ### `str.split(s, x)` (text)
@@ -2678,17 +2622,12 @@ Perl's rules: i \< 0 from the end; n clamped
 <a id="str.uc"></a>
 ### `str.uc` (text)
 
-after use("\_perlish"): an alias of str.\[case: upper\] (spec §7a)
+after use(\_perlish): an alias of str.\[case: upper\] (spec §7a)
 
 <a id="str.ucfirst"></a>
 ### `str.ucfirst` (text)
 
-after use("\_perlish"): an alias of str.\[case.first: title\] (spec §7a)
-
-<a id="str.unicode_version"></a>
-### `str.unicode_version()` (text)
-
-the version of Unicode the text functions follow, \[major, minor, update\]
+after use(\_perlish): an alias of str.\[case.first: title\] (spec §7a)
 
 <a id="subst"></a>
 ### `subst(s, r, t, count= oo)` (text)
@@ -2739,7 +2678,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`_
 
 the levels of the system log as bare names (ARN, the author, 2026-12-20: "ok")
 
-use("syslog", \_\_MAIN\_\_) gives alert(x), err(x), notice(x), info(x), dbg(x), panic(x) and abort(x) to the program, each another name of the language's .\_alert(x), .\_err(x), …: a line of its level on standard error, with the time and the place of the call; panic and abort then end the program. A list lands a part: use("syslog", \_\_MAIN\_\_, \["info", "err"\]). After a plain use("syslog"), syslog.info(x) is .\_info(x). warn, error and errorf stay bare without it. Why a module: the bare modules stay small, and a program that logs says so at its top.
+use(syslog, \_\_MAIN\_\_) gives alert(x), err(x), notice(x), info(x), dbg(x), panic(x) and abort(x) to the program, each another name of the language's .\_alert(x), .\_err(x), …: a line of its level on standard error, with the time and the place of the call; panic and abort then end the program. A list lands a part: use(syslog, \_\_MAIN\_\_, \[info, err\]). After a plain use(syslog), syslog.info(x) is .\_info(x). warn, error and errorf stay bare without it. Why a module: the bare modules stay small, and a program that logs says so at its top.
 
 <a id="t"></a>
 ### `t(M)` (lists)
@@ -3009,10 +2948,15 @@ the aspect of bytes as DWARF's and WebAssembly's unsigned LEB128, the low group 
 
 the record of the code point x (its name:, …); of a str, the code point named so
 
+<a id="unicode.version"></a>
+### `unicode.version()` (text)
+
+the version of Unicode the text functions follow, \[major, minor, update\]
+
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0-9\]+ "." %\[0-9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a-z\]\* "a" x\*}) is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -3054,7 +2998,7 @@ the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T
 
 URLs by types, each part its raw text, percent-encoded when rendered (AQU; RFC 3986): type the values, much higher quality code
 
-A module: use("url") gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use("url"); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use("url"); url("Java\\tScript:alert(1)").scheme   \> "javascript"
+A module: use(url) gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use(url); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use(url); url("Java\\tScript:alert(1)").scheme   \> "javascript"
 
 <a id="url.fragment"></a>
 ### `url.fragment(url u, f)` (url)
@@ -3062,11 +3006,11 @@ A module: use("url") gives the type url, a scheme, an authority, a path, a query
 the url u with the fragment f (a str or a number), the one it had replaced
 
 ```
-? use("url"); str(url("/doc").fragment("part 2"))
+? use(url); str(url("/doc").fragment("part 2"))
 > "/doc#part%202"
 ```
 
-Calls: [`url.text`](#url.text), [`url.url`](#url.url)
+Calls: [`url.text`](#url.text)
 
 <a id="url.query"></a>
 ### `url.query(url u, k, v)` (url)
@@ -3074,11 +3018,11 @@ Calls: [`url.text`](#url.text), [`url.url`](#url.url)
 the url u with the name k and the value v at the end of its query, each a str or a number (by its text)
 
 ```
-? use("url"); str(url("/files/my report.pdf").query("v", 2))
+? use(url); str(url("/files/my report.pdf").query("v", 2))
 > "/files/my%20report.pdf?v=2"
 ```
 
-Calls: [`url.text`](#url.text), [`url.url`](#url.url)
+Calls: [`url.text`](#url.text)
 
 <a id="url.str"></a>
 ### `url.str(url x)` (url)
@@ -3086,13 +3030,13 @@ Calls: [`url.text`](#url.text), [`url.url`](#url.url)
 the url's view: each part encoded for its place, inside-out
 
 ```
-? use("url"); str(url("a:b/c"))
+? use(url); str(url("a:b/c"))
 > "a:b/c"
-? use("url"); str(url("/x:y").query("a&b", "1=1"))
+? use(url); str(url("/x:y").query("a&b", "1=1"))
 > "/x:y?a%26b=1%3D1"
 ```
 
-Calls: [`url.text_of`](#url.text_of)
+Calls: [`url.encoded`](#url.encoded)
 
 <a id="url.url"></a>
 ### `url.url(url u)` (url)
@@ -3100,12 +3044,12 @@ Calls: [`url.text_of`](#url.text_of)
 an url as it is; a str read as the program writes an address, its parts raw
 
 ```
-? use("url"); my(u= url("https://example.org/a b?x=1#top")); [u.scheme, u.authority, u.path, u.params, u.anchor]
+? use(url); my(u= url("https://example.org/a b?x=1#top")); [u.scheme, u.authority, u.path, u.param, u.anchor]
 > ["https","example.org", ["","a b"], [["x","1"]], ["top"]]
 ```
 
 <a id="use"></a>
-### `use("MODULE")` (program)
+### `use(MODULE)` (program)
 
 loads the library's module MODULE (csv, format, ccy, \_perlish, …) for the rest of the block; its names as MODULE.NAME
 
@@ -3267,14 +3211,14 @@ Calls: [`__CORE__.task_after`](#__CORE__.task_after), [`if`](#if)
 
 t.\_await() of a child-process, cmd.\_run(…), or a clone: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
 
-Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_event"></a>
 ### `__CORE__.child_event(h, id, e)` (__CORE__)
 
 an event of a hooked child given to its hooks (A121): a run due started, before\_stop observed (AK), a run's end to after\_result or after\_fail
 
-Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook), [`field`](#field), [`if`](#if)
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook), [`if`](#if)
 
 <a id="__CORE__.child_handle"></a>
 ### `__CORE__.child_handle(aw, hs, r)` (__CORE__)
@@ -3295,14 +3239,14 @@ Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check
 
 a hooked child's next try (A121): its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
 
-Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before), [`field`](#field), [`if`](#if)
+Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before), [`if`](#if)
 
 <a id="__CORE__.child_wait"></a>
 ### `__CORE__.child_wait(h, id, t)` (__CORE__)
 
 a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, undef or an error
 
-Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name), [`field`](#field), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
+Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.children_end"></a>
 ### `__CORE__.children_end()` (__CORE__)
@@ -3356,7 +3300,7 @@ Calls: [`if`](#if)
 
 x.\_default read as a value (ANV.5, batch 65): a handle's x.\_default(), the part of another record as it is
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.dup2"></a>
 ### `__CORE__.dup2(h1, h2)` (__CORE__)
@@ -3431,14 +3375,14 @@ Calls: [`for`](#for), [`if`](#if)
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
 
-the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.bytes.max:\] bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
+the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.max:\] bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`and`](#and), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
 
-the next chunk of a handle whose read maximum was given, h.\[read.bytes.max: m, chunks: n\] (T10, batch 127), c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
+the next chunk of a handle whose read maximum was given, h.\[read.max: m, chunks: n\] (T10, batch 127), c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3480,7 +3424,7 @@ Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.h_split`](#__CORE__.h_s
 <a id="__CORE__.h_has"></a>
 ### `__CORE__.h_has(h, x)` (__CORE__)
 
-h.\[x:\], the setting x of the handle h read (AUA, batch 128), as \_\_CORE\_\_.h\_with sets it; chunks: null where its items are not cut by a number of characters, sep: null where they are not cut by a separator; buffer.bytes: the bytes held now: read ahead and not yet read, or written and not yet written out (AOB)
+h.\[x:\], the setting x of the handle h read (AUA, batch 128), as \_\_CORE\_\_.h\_with sets it; chunks: null where its items are not cut by a number of characters, sep: null where they are not cut by a separator; buffer: the bytes held now: read ahead and not yet read, or written and not yet written out (AOB)
 
 Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_number_of`](#__CORE__.h_number_of), [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3508,7 +3452,7 @@ Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.str_chomp`](#__CORE__.s
 <a id="__CORE__.h_number_of"></a>
 ### `__CORE__.h_number_of(x)` (__CORE__)
 
-the host's number of the setting x of a handle's key: buffer.size 3, read.bytes.max 4 (AOB, batch 66); buffer.mode is 2
+the host's number of the setting x of a handle's key: buffer.size 3, read.max 4 (AOB, batch 66); buffer.mode is 2
 
 Calls: [`if`](#if)
 
@@ -3543,7 +3487,7 @@ Calls: [`__CORE__.write_on`](#__CORE__.write_on), [`if`](#if), [`is_defined`](#i
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout, raw)` (__CORE__)
 
-h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\[read.bytes.max:\]) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
+h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\[read.max:\]) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
@@ -3552,7 +3496,7 @@ Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__
 
 the item of \_\_CORE\_\_.h\_item where its first read r of the host is no text and no state yet (batch 128: apart, so that str(stdin) asks the host straight)
 
-Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`](#__CORE__.h_chunk), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`field`](#field), [`if`](#if)
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`](#__CORE__.h_chunk), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`if`](#if)
 
 <a id="__CORE__.h_said"></a>
 ### `__CORE__.h_said(h, x, v)` (__CORE__)
@@ -3583,7 +3527,7 @@ Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_number_of
 <a id="__CORE__.h_with"></a>
 ### `__CORE__.h_with(h, x, v)` (__CORE__)
 
-h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a regex, null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunks: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.bytes.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
+h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a regex, null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunks: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
 
 Calls: [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.h_view_with`](#__CORE__.h_view_with), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3790,7 +3734,7 @@ f of each element of L (of a record its key and value together, ASH 102), the ke
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)
 
-mark\_once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
+mark.once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
 
 <a id="__CORE__.merged"></a>
 ### `__CORE__.merged(a, b, le)` (__CORE__)
@@ -3905,18 +3849,18 @@ the whole number z as the native type named t (s8 to s128, u8 to u128), a state 
 Calls: [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8)
 
 <a id="__CORE__.opt_operand"></a>
-### `__CORE__.opt_operand(op, w)` (__CORE__)
+### `__CORE__.opt_operand(op, n, v)` (__CORE__)
 
-an operand's name of opt's spec as \[name, kind\]: 0 one (NAME), 1 one or none (NAME?), 2 any number (NAME...), 3 one or more (NAME+...) (queue 166)
+the operand n of opt's operands, given by v, as \[name, kind, type, default\] (batch 130): its type, str, is one that must be there (kind 0); its default, "-" or 3, one that may be left out (1), the type from the value; a list of its type, \[str\], any number (2)
 
-Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.opt_type`](#__CORE__.opt_type), [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.opt_option"></a>
 ### `__CORE__.opt_option(op, n, o)` (__CORE__)
 
 the option n of opt's spec, its record o checked: \[name, short or "", type, not required, default\]
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`__CORE__.opt_type`](#__CORE__.opt_type), [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.opt_prog"></a>
 ### `__CORE__.opt_prog()` (__CORE__)
@@ -3930,7 +3874,14 @@ Calls: [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
 
 opt's spec and operands checked: \[the options, each as opt\_option gives it, the operands, each as opt\_operand gives it\]
 
-Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__CORE__.opt_operand), [`__CORE__.opt_option`](#__CORE__.opt_option), [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
+Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__CORE__.opt_operand), [`__CORE__.opt_option`](#__CORE__.opt_option), [`error`](#error), [`if`](#if), [`or`](#or)
+
+<a id="__CORE__.opt_type"></a>
+### `__CORE__.opt_type(op, what, t)` (__CORE__)
+
+the name of the type t of opt's spec, given by its name, uint (a builtin is a value, ASH 108), or as a value, uint() (ACU; queue 158); the native types too (queue 177)
+
+Calls: [`bool`](#bool), [`error`](#error), [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
 
 <a id="__CORE__.opt_usage"></a>
 ### `__CORE__.opt_usage(spec, @operands[...1])` (__CORE__)
@@ -3938,7 +3889,7 @@ Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__
 opt.usage: the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
 
 ```
-? opt.usage([n: [short: "n", type: uint(), default: 10], v: [short: "v", type: bool()]], ["FILE..."])
+? opt.usage([n: 10, v: False], [file: [str]])
 > "usage: -e [-n uint] [-v] [FILE...]"
 ```
 
@@ -3947,16 +3898,16 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_pr
 <a id="__CORE__.opt_usage_line"></a>
 ### `__CORE__.opt_usage_line(prog, os, ps)` (__CORE__)
 
-the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands (\[NAME\] one that may be left out, \[NAME...\] any number, NAME... one or more)
+the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands, their names in capitals (\[NAME\] one that may be left out, \[NAME...\] any number)
 
 Calls: [`__CORE__.opt_word`](#__CORE__.opt_word), [`if`](#if)
 
 <a id="__CORE__.opt_value"></a>
-### `__CORE__.opt_value(o, v)` (__CORE__)
+### `__CORE__.opt_value(w, ty, v)` (__CORE__)
 
-the text v of the option o read by its type: \[\[value\]\], or \[\[\], what is wrong\]
+the text v of the option or operand w read by its type ty: \[\[value\]\], or \[\[\], what is wrong\]
 
-Calls: [`__CORE__.opt_native`](#__CORE__.opt_native), [`__CORE__.opt_word`](#__CORE__.opt_word), [`and`](#and), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`sint`](#sint), [`uint`](#uint)
+Calls: [`__CORE__.opt_native`](#__CORE__.opt_native), [`and`](#and), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`sint`](#sint), [`uint`](#uint)
 
 <a id="__CORE__.opt_word"></a>
 ### `__CORE__.opt_word(o)` (__CORE__)
@@ -4090,7 +4041,7 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 
 the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself gives no list but the \[byte\] of a raw one
 
-Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`field`](#field), [`is_defined`](#is_defined), [`while`](#while)
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.refine"></a>
 ### `__CORE__.refine(ty, x, v, R)` (__CORE__)
@@ -4113,52 +4064,52 @@ the nearest whole number to x; a half goes up when up(f) for f the one below; th
 
 Calls: [`floor`](#floor), [`if`](#if)
 
+<a id="__CORE__.round_half_away"></a>
+### `__CORE__.round_half_away(x, @step[...1])` (__CORE__)
+
+round.half.away: x rounded to the nearest whole number (or multiple of step), a half away from 0
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_down"></a>
+### `__CORE__.round_half_down(x, @step[...1])` (__CORE__)
+
+round.half.down: x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_even"></a>
+### `__CORE__.round_half_even(x, @step[...1])` (__CORE__)
+
+round.half.even: x rounded to the nearest whole number (or multiple of step), a half to the even one
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.round_half_odd"></a>
+### `__CORE__.round_half_odd(x, @step[...1])` (__CORE__)
+
+round.half.odd: x rounded to the nearest whole number (or multiple of step), a half to the odd one
+
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
 <a id="__CORE__.round_half_random"></a>
 ### `__CORE__.round_half_random(x, @step[...1])` (__CORE__)
 
-round.half\_random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+round.half.random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_to_oo`](#__CORE__.round_half_to_oo), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_up`](#__CORE__.round_half_up), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
 
-<a id="__CORE__.round_half_to_away"></a>
-### `__CORE__.round_half_to_away(x, @step[...1])` (__CORE__)
+<a id="__CORE__.round_half_up"></a>
+### `__CORE__.round_half_up(x, @step[...1])` (__CORE__)
 
-round.half\_to\_away: x rounded to the nearest whole number (or multiple of step), a half away from 0
-
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
-
-<a id="__CORE__.round_half_to_even"></a>
-### `__CORE__.round_half_to_even(x, @step[...1])` (__CORE__)
-
-round.half\_to\_even: x rounded to the nearest whole number (or multiple of step), a half to the even one
+round.half.up: x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
-<a id="__CORE__.round_half_to_minus_oo"></a>
-### `__CORE__.round_half_to_minus_oo(x, @step[...1])` (__CORE__)
+<a id="__CORE__.round_half_zero"></a>
+### `__CORE__.round_half_zero(x, @step[...1])` (__CORE__)
 
-round.half\_to\_minus\_oo: x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
-
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
-
-<a id="__CORE__.round_half_to_odd"></a>
-### `__CORE__.round_half_to_odd(x, @step[...1])` (__CORE__)
-
-round.half\_to\_odd: x rounded to the nearest whole number (or multiple of step), a half to the odd one
-
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
-
-<a id="__CORE__.round_half_to_oo"></a>
-### `__CORE__.round_half_to_oo(x, @step[...1])` (__CORE__)
-
-round.half\_to\_oo: x rounded to the nearest whole number (or multiple of step), a half up, towards oo
-
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
-
-<a id="__CORE__.round_half_to_zero"></a>
-### `__CORE__.round_half_to_zero(x, @step[...1])` (__CORE__)
-
-round.half\_to\_zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
+round.half.zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
@@ -4186,7 +4137,7 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.kind`](#__CORE__.ki
 <a id="__CORE__.sha256"></a>
 ### `__CORE__.sha256(x)` (__CORE__)
 
-hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32 bytes, the runtime's own (the module hash, use("hash"))
+hash.sha256: the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, its 32 bytes, the runtime's own (the module hash, use(hash))
 
 <a id="__CORE__.sint_max"></a>
 ### `__CORE__.sint_max(@v[1...])` (__CORE__)
@@ -4425,12 +4376,12 @@ str.contains: whether s holds t, as str.index finds it
 
 Calls: [`__CORE__.str_index`](#__CORE__.str_index), [`is_defined`](#is_defined)
 
-<a id="__CORE__.str_eq_caseless"></a>
-### `__CORE__.str_eq_caseless(a, b)` (__CORE__)
+<a id="__CORE__.str_form"></a>
+### `__CORE__.str_form(t, f)` (__CORE__)
 
-str.eq\_caseless: a and b the same but for case
+str.\[form: f\]: the text t in the normal form f of Unicode, a name chosen when the program runs
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if)
+Calls: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_index"></a>
 ### `__CORE__.str_index(s, t)` (__CORE__)
@@ -4527,7 +4478,7 @@ Calls: [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if)
 
 a hook point of a task (A121): h's hook name, when given, called with the moment \[hook:, try:, value: or message:\]; its record (or \[hook\_error: message\]) goes on the stack, which after\_hook (h's, given the default as its second argument, or the default) works through one record at a time, then once more with \[final: True\] (a record it gives then is the next round's); exit: carried out here; value: the decision \[start, retry, stop\], retry 0 not asked, 1 asked, 2 refused; a hook\_error: left in it the error that ends the task
 
-Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`error`](#error), [`exit`](#exit), [`field`](#field), [`if`](#if), [`while`](#while)
+Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`error`](#error), [`exit`](#exit), [`if`](#if), [`while`](#while)
 
 <a id="__CORE__.task_record"></a>
 ### `__CORE__.task_record(t, ids)` (__CORE__)
@@ -4712,7 +4663,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 what a write to the stream id gave, w (516, batch 91): where it stopped for children past their timeout, \[children:, written:, left:\], their before\_stop, then the rest written; the bytes written in all
 
-Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`field`](#field), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__REPL__"></a>
 ### `__REPL__` (__REPL__)
@@ -4759,8 +4710,8 @@ an entry ending in ';' shows no value
 
 Calls: [`and`](#and), [`or`](#or), [`while`](#while)
 
-<a id="csv.csv_check"></a>
-### `csv.csv_check(op, sep)` (csv)
+<a id="csv.check"></a>
+### `csv.check(op, sep)` (csv)
 
 the separator sep checked for the function op: one character, not ", CR or LF
 
@@ -4938,7 +4889,7 @@ Calls: [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_
 <a id="format.fmt_type"></a>
 ### `format.fmt_type(cv, f, prec, left)` (format)
 
-%T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy\_EUR), with a width and - as %s; no precision, no other flag
+%T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy.EUR), with a width and - as %s; no precision, no other flag
 
 Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -5016,61 +4967,65 @@ the paths below the folder d a \*\* names: none below a name with a dot first
 
 Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`if`](#if), [`not`](#not)
 
-<a id="hash.hash_hex2"></a>
-### `hash.hash_hex2(n)` (hash)
+<a id="html.attribute"></a>
+### `html.attribute(t, n, v, bool ink)` (html)
 
-the byte n (0 to 255) as two lower-case hex digits
+the attribute n of the element t with the value v: of the standard's, its value by its kind, or one of your own (data-…)
 
-Calls: [`grapheme`](#grapheme)
+Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.html`](#html.html), [`html.in_value`](#html.in_value), [`html.is_own`](#html.is_own), [`html.no_attribute`](#html.no_attribute), [`html.str`](#html.str), [`if`](#if), [`not`](#not), [`or`](#or), [`url`](#url)
 
-<a id="html.at"></a>
-### `html.at(html h, n, v)` (html)
+<a id="html.element"></a>
+### `html.element(r, bool ink)` (html)
 
-the element h with the attribute n of the value v; parts alone have no attributes, and an attribute is given once
+the element that the record r is: its tag, its attributes, its parts; see in\_text for ink
 
-Calls: [`error`](#error), [`html.html`](#html.html), [`if`](#if)
+Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.attribute`](#html.attribute), [`html.in_text`](#html.in_text), [`html.str`](#html.str), [`if`](#if), [`not`](#not)
 
-<a id="html.bare"></a>
-### `html.bare(x)` (html)
+<a id="html.escaped"></a>
+### `html.escaped(x, pairs)` (html)
 
-the text of x, a value of a place: a str as it is, else its text (a number, an url); refused when it holds a 0 byte
+the text of x, a value of a place (a str as it is, else its text, that of a number or an url), with each \[p, q\] of
 
-Calls: [`error`](#error), [`html.str`](#html.str), [`if`](#if)
+pairs, in their order, p replaced by q; refused when it holds a 0 byte. The bytes are read, not the characters: a mark behind a quote, "\\"\\u{301}", makes one character of the two, and a browser still ends the value at the quote
 
-<a id="html.in_name"></a>
-### `html.in_name(n)` (html)
-
-the place of a tag's or an attribute's name: n when it is a..z, then a..z, 0..9 or -; nothing can be escaped there, so another is refused
-
-Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`html.bare`](#html.bare), [`if`](#if), [`not`](#not)
+Calls: [`error`](#error), [`for`](#for), [`html.str`](#html.str), [`if`](#if), [`match`](#match), [`subst`](#subst)
 
 <a id="html.in_text"></a>
-### `html.in_text(html h)` (html)
+### `html.in_text(html h, bool ink)` (html)
 
-the place between tags: an html rendered, another value's text with & and \< escaped
+the place between tags: an html rendered, the parts of a list one after the other, a record with a tag: an element,
 
-Calls: [`html.render`](#html.render)
+another value's text with & and \< escaped; ink False: only checked, nothing written (an html was checked when it was made)
+
+Calls: [`if`](#if)
 
 <a id="html.in_value"></a>
-### `html.in_value(html h)` (html)
+### `html.in_value(x, bool ink)` (html)
 
 the place of an attribute's value in double quotes: the text of the value (an html rendered) with & \< " ' escaped
 
-Calls: [`html.render`](#html.render)
+Calls: [`html.escaped`](#html.escaped), [`if`](#if)
 
-<a id="html.own_attr"></a>
-### `html.own_attr(a)` (html)
+<a id="html.is_own"></a>
+### `html.is_own(n)` (html)
 
-a, an attribute \[name, value\]: a name of the standard's or one of your own (data-…); an address an html.address
+whether n is the name of an attribute of your own: data- and then a..z, 0..9 or -; nothing can be escaped in a name
 
-Calls: [`and`](#and), [`error`](#error), [`if`](#if), [`not`](#not), [`or`](#or), [`split`](#split), [`url`](#url)
+Calls: [`match`](#match)
 
-<a id="html.swap"></a>
-### `html.swap(s, pairs)` (html)
+<a id="html.no_attribute"></a>
+### `html.no_attribute(n)` (html)
 
-the str s with each \[a, b\] of pairs, in their order, a replaced by b
+why n is no name of an attribute
 
-Calls: [`split`](#split)
+Calls: [`if`](#if)
+
+<a id="sql.delimited"></a>
+### `sql.delimited(sql.script s)` (sql)
+
+the text of s for the mysql program
+
+Calls: [`split`](#split), [`sql.statement`](#sql.statement), [`sql.str`](#sql.str), [`while`](#while)
 
 <a id="sql.form"></a>
 ### `sql.form(sql q, list vs)` (sql)
@@ -5084,14 +5039,16 @@ Calls: [`error`](#error), [`if`](#if)
 
 the statement of the parts ps, each a text or a name, and the values vs, one for each ? of its texts; a text that holds a 0 byte refused
 
-Calls: [`error`](#error), [`if`](#if), [`sql.places`](#sql.places), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str), [`sum`](#sum)
+Calls: [`error`](#error), [`if`](#if), [`match`](#match), [`sql.places`](#sql.places), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str), [`sum`](#sum)
 
 <a id="sql.named"></a>
 ### `sql.named(s)` (sql)
 
-the name s in "…", each " doubled; no name, or one that holds a 0 byte, refused
+the name s in "…", each " doubled; no name, or one that holds a 0 byte, refused. The bytes are read, not the
 
-Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str), [`sql.swap`](#sql.swap)
+characters: a mark behind a quote makes one character of the two, and a database still ends the name at the quote
+
+Calls: [`error`](#error), [`if`](#if), [`match`](#match), [`sql.str`](#sql.str), [`subst`](#subst)
 
 <a id="sql.part"></a>
 ### `sql.part(str t)` (sql)
@@ -5105,33 +5062,12 @@ the number of ? in the text s, each one a place of a value
 
 Calls: [`split`](#split)
 
-<a id="sql.script_text"></a>
-### `sql.script_text(sql.script s)` (sql)
-
-the text of s for the mysql program
-
-Calls: [`sql.statement`](#sql.statement), [`sql.str`](#sql.str), [`while`](#while)
-
 <a id="sql.statement"></a>
 ### `sql.statement(sql q)` (sql)
 
 the text of q, a statement of a script; one with values refused: the mysql program sends none
 
 Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
-
-<a id="sql.swap"></a>
-### `sql.swap(s, pairs)` (sql)
-
-the str s with each \[a, b\] of pairs, in their order, a replaced by b
-
-Calls: [`for`](#for), [`split`](#split)
-
-<a id="sql.text_of"></a>
-### `sql.text_of(sql q)` (sql)
-
-the text of the statement q, each name in "…"
-
-Calls: [`if`](#if), [`sql.str`](#sql.str)
 
 <a id="url.cut"></a>
 ### `url.cut(s, t)` (url)
@@ -5147,8 +5083,15 @@ the str s, each character of it not in the str ok nor unreserved as its bytes (U
 
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
 
-<a id="url.scheme_of"></a>
-### `url.scheme_of(s)` (url)
+<a id="url.encoded"></a>
+### `url.encoded(url u)` (url)
+
+the text of the url u, each part encoded for its place, inside-out
+
+Calls: [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
+
+<a id="url.opening"></a>
+### `url.opening(s)` (url)
 
 \[the scheme lowercased, the rest\] of s when s starts with one (a letter, then letters, digits, + - .), else \["", s\]
 
@@ -5160,13 +5103,6 @@ Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`not`](#not), [`or`
 x as a part's text: a str as it is, else its text (a number)
 
 Calls: [`if`](#if), [`url.str`](#url.str)
-
-<a id="url.text_of"></a>
-### `url.text_of(url u)` (url)
-
-the text of the url u, each part encoded for its place, inside-out
-
-Calls: [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
 
 <a id="url.trimmed"></a>
 ### `url.trimmed(s)` (url)

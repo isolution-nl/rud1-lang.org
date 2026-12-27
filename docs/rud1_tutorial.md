@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -371,7 +371,7 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 
 ```text
 [rud1]
-use("format");
+use(format);
 my
 ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |@ people ]
@@ -525,31 +525,31 @@ file as `Cas <the brave>`. Pasted into HTML as it is, `<the brave>` would be rea
 tag and quietly vanish from the page; Dee's own firm, `Dee & co`, would make a broken
 entity. Type the values: much higher quality code. An `html` keeps each value as it is,
 and each place of the page writes it only when the page is rendered (`say`, `%s`,
-`str(x)`), so no escape is forgotten and none is done twice. The markup comes from steps:
-`html(h).tag("li")` puts the element `li` around the value.
+`str(x)`), so no escape is forgotten and none is done twice. An element is a record:
+`[tag: li, part: h]` is the element `li` with the value inside, and a list of them is
+a comprehension.
 
 ```text
 [rud1]
-use("html");
+use(html);
 my(holders= ["Ann", "Bob", "Cas <the brave>", "Dee & co"]);
-my(items= [html(h).tag("li") | h <- holders]);
-say(html(items).tag("ul"));
+say(html([tag: ul, part: [[tag: li, part: h] | h <- holders]]));
 ```
 
 ```text
 <ul><li>Ann</li><li>Bob</li><li>Cas &lt;the brave></li><li>Dee &amp; co</li></ul>
 ```
 
-There is no step that lets text into the page unescaped, and no tag `script` or
+Nothing lets text into the page unescaped, and there is no tag `script` or
 `style`, whose text no place escapes. An address is a place of its own: a link to
 `javascript:` is refused, however it is written (in capitals, with a tab inside), so Dee
 hears of it before the family does:
 
 ```text
 [rud1]
-use("html");
+use(html);
 my(home= "JavaScript:alert('hi')");
-say(html("Cas").tag("a").href(home));
+say(html([tag: a, href: home, part: "Cas"]));
 ```
 
 ```text
@@ -558,13 +558,18 @@ say(html("Cas").tag("a").href(home));
 Standard error:
 
 ```text
-we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:246:34
-  in html.address at lib/___0/__m/html.rud:246:34
-  in at at lib/___0/__m/html.rud:246:20
+we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:168:56
+  in html.address at lib/___0/__m/html.rud:168:56
+  in in_value at lib/___0/__m/html.rud:168:47
+  in attribute at lib/___0/__m/html.rud:149:15
+  in element at lib/___0/__m/html.rud:135:23
+  in in_text at lib/___0/__m/html.rud:189:5
+  in html at lib/___0/__m/html.rud:188:3
+  in html at lib/___0/__m/html.rud:178:3
   in 020.rud:3:5
   in say at 020.rud:3:1
 ```
 
 The same holds for a URL (`url("/search").query("q", term)`, percent-encoded) and for SQL
 (`sql("… WHERE name = ?", [name])`: a value beside the text, a table's name a `sql.table`): each context its own type, a value nested
-in another rendered inside-out, `html("find").tag("a").href(url("/search").query("q", term))`.
+in another rendered inside-out, `html([tag: a, href: url("/search").query("q", term), part: "find"])`.

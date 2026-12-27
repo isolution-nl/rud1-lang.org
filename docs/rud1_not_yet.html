@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80ab; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -219,7 +219,7 @@ status 1.</li>
 <li>Meanwhile is a program that works today, with its result after <code>\\&gt;</code>. A dash: nothing
 shorter than writing it out yourself.</li>
 <li>The binding to libpari is the separate package <code>pari.rud</code>, written for the C++ runtime alone (the author, 2026-11-19:
-“trud1 only''; decided 2026-12-01), the Lean prototype refusing <code>use("pari")</code>; <code>pari.factorint(n)</code>, its values of the type <code>GEN_</code> (kinds <code>t_INT_</code>, <code>t_FRAC_</code>, …).</li>
+“trud1 only''; decided 2026-12-01), the Lean prototype refusing <code>use(pari)</code>; <code>pari.factorint(n)</code>, its values of the type <code>GEN_</code> (kinds <code>t_INT_</code>, <code>t_FRAC_</code>, …).</li>
 <li>A form without a row is not thereby built: the list follows the audit of generation 30
 and the spec's own marks.</li>
 </ul>
@@ -447,7 +447,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>Map(["a", 42; "b", -1])</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'Map'</code>; no <code>Map</code> (A95.3, decision 670): a dictionary is a list by name</td>
-<td style="text-align: left;"><code class="long">my.mut(m= [:]); m["a"]= 42; m["a"] \\ 42</code></td>
+<td style="text-align: left;"><code class="long">my.mut(m= [:]); m.[a:]= 42; m.[a:] \\ 42</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>3 - 5</code></td>
@@ -562,7 +562,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>my(f= str.is_cased); f("a")</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>1:7 error undeclared 'str'</code> (a startup <code>str.</code> function as a value)</td>
+<td style="text-align: left;"><code>True</code> (built, batch 130: a function of a name space by its name)</td>
 <td style="text-align: left;"><code class="long">my(f(s)= str.is_cased(s)); f("a") \\ True</code></td>
 </tr>
 <tr>
@@ -656,7 +656,7 @@ the template parser reads, and the <code>template</code> value (<code>t{…}</co
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).
 Sentences of the spec that still say "<code>unpack</code> is not built" are older than that build.</p>
 <div class="tw"><table>
-<colgroup><col style="width:22.2%"><col style="width:9.8%"><col style="width:45.9%"><col style="width:22.1%"></colgroup>
+<colgroup><col style="width:22.3%"><col style="width:9.8%"><col style="width:45.8%"><col style="width:22.1%"></colgroup>
 
 <thead>
 <tr>
@@ -698,10 +698,10 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <td style="text-align: left;"><code class="long">unpack(b"A\x{00}\x{01}", template(q{C n})) \\ [65,1]</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code class="long">my(hex= t{%[0-9a-f]}); unpack(b"a", t{&amp;hex})</code></td>
+<td style="text-align: left;"><code class="long">my(hex= t{%[0..9a..f]}); unpack(b"a", t{&amp;hex})</code></td>
 <td style="text-align: left;">built (2026-12-25)</td>
 <td style="text-align: left;"><code>[b"a"]</code> (a template bound to a name is a pattern in another)</td>
-<td style="text-align: left;"><code class="long">unpack(b"a", t{&amp;hex ::= %[0-9a-f] ; &amp;hex}) \\ [b"a"]</code></td>
+<td style="text-align: left;"><code class="long">unpack(b"a", t{&amp;hex ::= %[0..9a..f] ; &amp;hex}) \\ [b"a"]</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>template(t{C}, ranking: 2)</code></td>
@@ -732,11 +732,11 @@ Sentences of the spec that still say "<code>unpack</code> is not built" are olde
 <p>(a) Two variants that can read the same text are a compile error while ranking is
 strict; <code>||</code> ("or else") says that the first one wins:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex | &amp;dec})
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0..9A..Fa..f]+ ; &amp;dec ::= %[0..9]+ ; &amp;hex | &amp;dec})
 \\ 1:15 error template 1:45: variants 1 and 2 can read the same text, &quot;1&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td><td class="r"></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0-9A-Fa-f]+ ; &amp;dec ::= %[0-9]+ ; &amp;hex || &amp;dec})</code></td><td class="r"><code>[b&quot;15&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{&amp;hex ::= %[0..9A..Fa..f]+ ; &amp;dec ::= %[0..9]+ ; &amp;hex || &amp;dec})</code></td><td class="r"><code>[b&quot;15&quot;]</code></td></tr>
 </table></div>
 <h2 id="modules-spec-9a-9b">Modules (spec §9a, §9b)</h2>
 <p>All of §9a is proposed. A program is one file; the startup module (<code>sum</code>, <code>max</code>,
@@ -778,10 +778,10 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 <td style="text-align: left;"><code>sum([1, 2]) \\ 3</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>CORE.exit_status()</code></td>
+<td style="text-align: left;"><code>CORE.exit.status()</code></td>
 <td style="text-align: left;">decided</td>
 <td style="text-align: left;"><code>1:1 error undeclared 'CORE'</code></td>
-<td style="text-align: left;"><code class="long">{ defer({ sayf("status %s", exit_status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
+<td style="text-align: left;"><code class="long">{ defer({ sayf("status %s", exit.status()) }); exit(3) } \\ status 3</code> (exit status 3)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>exit.max</code></td>

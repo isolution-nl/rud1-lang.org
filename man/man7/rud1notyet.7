@@ -51,9 +51,9 @@ A dash: nothing shorter than writing it out yourself.
 The binding to libpari is the separate package \f[CR]pari.rud\f[R],
 written for the C++ runtime alone (the author, 2026\-11\-19: \(dqtrud1
 only\(aq\(aq; decided 2026\-12\-01), the Lean prototype refusing
-\f[CR]use(\(dqpari\(dq)\f[R]; \f[CR]pari.factorint(n)\f[R], its values
-of the type \f[CR]GEN_\f[R] (kinds \f[CR]t_INT_\f[R],
-\f[CR]t_FRAC_\f[R], \&...).
+\f[CR]use(pari)\f[R]; \f[CR]pari.factorint(n)\f[R], its values of the
+type \f[CR]GEN_\f[R] (kinds \f[CR]t_INT_\f[R], \f[CR]t_FRAC_\f[R],
+\&...).
 .IP \(bu 2
 A form without a row is not thereby built: the list follows the audit of
 generation 30 and the spec\(aqs own marks.
@@ -401,7 +401,7 @@ T}@T{
 \f[CR]1:1 error undeclared \(aqMap\(aq\f[R]; no \f[CR]Map\f[R] (A95.3,
 decision 670): a dictionary is a list by name
 T}@T{
-\f[CR]my.mut(m= [:]); m[\(dqa\(dq]= 42; m[\(dqa\(dq] \(rs\(rs 42\f[R]
+\f[CR]my.mut(m= [:]); m.[a:]= 42; m.[a:] \(rs\(rs 42\f[R]
 T}
 T{
 \f[CR]3 \- 5\f[R]
@@ -587,8 +587,8 @@ T{
 T}@T{
 decided
 T}@T{
-\f[CR]1:7 error undeclared \(aqstr\(aq\f[R] (a startup \f[CR]str.\f[R]
-function as a value)
+\f[CR]True\f[R] (built, batch 130: a function of a name space by its
+name)
 T}@T{
 \f[CR]my(f(s)= str.is_cased(s)); f(\(dqa\(dq) \(rs\(rs True\f[R]
 T}
@@ -811,14 +811,14 @@ T}@T{
 \f[CR]unpack(b\(dqA\(rsx{00}\(rsx{01}\(dq, template(q{C n})) \(rs\(rs [65,1]\f[R]
 T}
 T{
-\f[CR]my(hex= t{%[0\-9a\-f]}); unpack(b\(dqa\(dq, t{&hex})\f[R]
+\f[CR]my(hex= t{%[0..9a..f]}); unpack(b\(dqa\(dq, t{&hex})\f[R]
 T}@T{
 built (2026\-12\-25)
 T}@T{
 \f[CR][b\(dqa\(dq]\f[R] (a template bound to a name is a pattern in
 another)
 T}@T{
-\f[CR]unpack(b\(dqa\(dq, t{&hex ::= %[0\-9a\-f] ; &hex}) \(rs\(rs [b\(dqa\(dq]\f[R]
+\f[CR]unpack(b\(dqa\(dq, t{&hex ::= %[0..9a..f] ; &hex}) \(rs\(rs [b\(dqa\(dq]\f[R]
 T}
 T{
 \f[CR]template(t{C}, ranking: 2)\f[R]
@@ -868,12 +868,12 @@ ranking is strict; \f[CR]||\f[R] (\(dqor else\(dq) says that the first
 one wins:
 .IP
 .EX
-[rud1] unpack(b\(dq15\(dq, t{&hex ::= %[0\-9A\-Fa\-f]+ ; &dec ::= %[0\-9]+ ; &hex | &dec})
+[rud1] unpack(b\(dq15\(dq, t{&hex ::= %[0..9A..Fa..f]+ ; &dec ::= %[0..9]+ ; &hex | &dec})
 \(rs\(rs 1:15 error template 1:45: variants 1 and 2 can read the same text, \(dq1\(dq: make one of them narrower, or write \(aq||\(aq where the first is to win
 .EE
 .IP
 .EX
-[rud1] unpack(b\(dq15\(dq, t{&hex ::= %[0\-9A\-Fa\-f]+ ; &dec ::= %[0\-9]+ ; &hex || &dec})  \(rs\(rs> [b\(dq15\(dq]
+[rud1] unpack(b\(dq15\(dq, t{&hex ::= %[0..9A..Fa..f]+ ; &dec ::= %[0..9]+ ; &hex || &dec})  \(rs\(rs> [b\(dq15\(dq]
 .EE
 .SH Modules (spec \(sc9a, \(sc9b)
 All of \(sc9a is proposed.
@@ -934,13 +934,13 @@ T}@T{
 \f[CR]sum([1, 2]) \(rs\(rs 3\f[R]
 T}
 T{
-\f[CR]CORE.exit_status()\f[R]
+\f[CR]CORE.exit.status()\f[R]
 T}@T{
 decided
 T}@T{
 \f[CR]1:1 error undeclared \(aqCORE\(aq\f[R]
 T}@T{
-\f[CR]{ defer({ sayf(\(dqstatus %s\(dq, exit_status()) }); exit(3) } \(rs\(rs status 3\f[R]
+\f[CR]{ defer({ sayf(\(dqstatus %s\(dq, exit.status()) }); exit(3) } \(rs\(rs status 3\f[R]
 (exit status 3)
 T}
 T{

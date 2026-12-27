@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -421,7 +421,7 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] " "._join([_1._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join([._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join("a red fox"._splitw.str.[case.first: title]())  \\> "A Red Fox"
-[rud1] use("_perlish");
+[rud1] use(_perlish);
 \\ ...
 " "._join("a red fox"._splitw.ucfirst())  \\> "A Red Fox"
 ```
@@ -431,8 +431,8 @@ two code points. A function of the family is also called on the value, with `._`
 ```text
 [rud1] [str.[case: upper]("straße"), str.[case: lower]("ΟΔΟΣ")]  \\> ["STRASSE","οδος"]
 [rud1] [str.[case.first: title]("ijs"), str.[case: fold]("ß")]  \\> ["Ijs","ss"]
-[rud1] [str.eq_caseless("Straße", "STRASSE"), "Straße" == "STRASSE"]  \\> [True,False]
-[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), str.unicode_version()]  \\> [True,False, [18,0,0]]
+[rud1] [str.[case: fold]("Straße") == str.[case: fold]("STRASSE"), "Straße" == "STRASSE"]  \\> [True,False]
+[rud1] [str.is_lowercase("abc"), str.is_uppercase("abc"), unicode.version()]  \\> [True,False, [18,0,0]]
 ```
 
 **Code points.**
@@ -712,15 +712,15 @@ many bytes after it. A jump leaves the count of bytes passed.
 > [at:3,2,v:9,1]
 ```
 
-**A text pattern with a set.** `%[a-z]` is one byte of the set, with `+` or `*` a run; `$dec`
+**A text pattern with a set.** `%[a..z]` is one byte of the set, with `+` or `*` a run; `$dec`
 and `$hex` read digits as a number; `&s` is a white space byte, `&w` a word byte.
 
 ```text
 ? my
-  ( tpl_key_digits=      t{key:%[a-z]+ "=" value:%[0-9]+}
+  ( tpl_key_digits=      t{key:%[a..z]+ "=" value:%[0..9]+}
   , tpl_rgb_hex=         t{"#" r:$hex[2] g:$hex[2] b:$hex[2]}
   , tpl_host_header=     t{(?i: "host:") &s* name:&w+}
-  , tpl_key_value_pairs= t{pairs:(key:%[a-z _]+ "=" value:$dec+ ";")*}
+  , tpl_key_value_pairs= t{pairs:(key:%[a..z _]+ "=" value:$dec+ ";")*}
   );
 ? my(kv= unpack(b"max_w=640;h=480;", tpl_key_value_pairs));
 ? unpack(b"width=640", tpl_key_digits)
@@ -766,7 +766,7 @@ texts gives the text it read, one with names gives its record.
 
 ```text
 ? my
-  ( ip=   t{%[0-9]+ ("." %[0-9]+)[3]}
+  ( ip=   t{%[0..9]+ ("." %[0..9]+)[3]}
   , peer= t{from:&ip ":" port:$dec+}
   , pair= t{a:&peer " > " b:&peer}
   );
@@ -878,8 +878,8 @@ Every template above, by name, with what it reads.
 | `tpl_host_header` | `t{(?i: "host:") &s* name:&w+}`<br>Reads "host:" in any case, any white space, and then a word as the name. |
 | `tpl_ip_version_ihl` | `t{version:B4 ihl:B4}`<br>Splits one byte in two halves, the high half first: the version and the header length. |
 | `tpl_jump_at` | `t{. =at:C @[=at] v:C @*}`<br>Reads a byte that says where to go, goes there, reads one byte, and skips to the end. |
-| `tpl_key_digits` | `t{key:%[a-z]+ "=" value:%[0-9]+}`<br>Reads lower-case letters, "=", and digits, which are kept as text. |
-| `tpl_key_value_pairs` | `t{pairs:(key:%[a-z _]+ "=" value:$dec+ ";")*}`<br>Reads any number of "key=number;" pairs, each number as a number. |
+| `tpl_key_digits` | `t{key:%[a..z]+ "=" value:%[0..9]+}`<br>Reads lower-case letters, "=", and digits, which are kept as text. |
+| `tpl_key_value_pairs` | `t{pairs:(key:%[a..z _]+ "=" value:$dec+ ";")*}`<br>Reads any number of "key=number;" pairs, each number as a number. |
 | `tpl_name_age` | `t{name:C/a age:C}`<br>Reads a text with its length in a byte before it, then an age byte. |
 | `tpl_nibbles` | `t{low:b4 high:b4}`<br>Splits one byte in two halves, the low half first. |
 | `tpl_number_or_word` | `t{(num:$dec+ \|\| word:&w+)}`<br>Reads a number if digits stand there, and a word otherwise. |
@@ -960,7 +960,7 @@ on the text of the first subsection, with the same result.
 ```text
 [rud1]
 my
-( tpl_program= t{ops:(n:%[0-9]* op:%[RL\+\-])* end:$dec+}
+( tpl_program= t{ops:(n:%[0..9]* op:%[RL\+\-])* end:$dec+}
 , tpl_cut=     t{(*given: at) head:a[=at] tail:a*}
 , tpl_cut3=    t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}
 );
@@ -1020,7 +1020,7 @@ knalbhdefgicjm
 |---|---|
 | `tpl_cut` | `t{(*given: at) head:a[=at] tail:a*}`<br>Cuts a text in two at the position `at`, given when it is called. |
 | `tpl_cut3` | `t{(*given: at k) head:a[=at] blk:a[=k] tail:a*}`<br>Cuts a text in three: `at` bytes, then `k` bytes, then the rest; both numbers given when it is called. |
-| `tpl_program` | `t{ops:(n:%[0-9]* op:%[RL\+\-])* end:$dec+}`<br>Reads a program of the pick-and-drop language: steps, each an optional count of digits and one of `R`, `L`, `+`, `-`, then the closing number. |
+| `tpl_program` | `t{ops:(n:%[0..9]* op:%[RL\+\-])* end:$dec+}`<br>Reads a program of the pick-and-drop language: steps, each an optional count of digits and one of `R`, `L`, `+`, `-`, then the closing number. |
 | `tpl_read` | `t{p0:a p1:a p2:a p3:a4 p7:a p8:a p9:a p10:a p11:a p12:a p13:a}`<br>Reads 14 bytes as eleven pieces, each named by its position; `p3` is four bytes. |
 | `tpl_write` | `t{p10:a p13:a p0:a p11:a p1:a p7:a p3:a4 p8:a p2:a p9:a p12:a}`<br>The same eleven pieces in the order of the target; used to write them (`pack`). |
 
@@ -1030,7 +1030,7 @@ One question, many spellings: `v % 2`, the low bit, the bit a shift by 1 drops, 
 
 ```text
 [rud1]
-use("bits", __MAIN__);
+use(bit, __MAIN__);
 my
 ( odd(v)= if(!v, False, even(v - 1))
 , even(v)= if(!v, True, odd(v - 1))
@@ -1071,7 +1071,7 @@ A whole number holds a bit vector: `bitset`, `bitclear`, `bitflip` give it with 
 
 ```text
 [rud1]
-use("bits", __MAIN__);
+use(bit, __MAIN__);
 my
 ( sieve(N)=
   { my.mut(V= (1 << (N + 1)) - 1);   /* bit j for the number j, in 0 .. N */
@@ -1099,15 +1099,15 @@ Output:
 
 Type the values: much higher quality code. The modules `html`, `url` and
 `sql` give text a type of its context; a value is kept as it is and written at its place
-only when it is rendered, nested contexts inside-out; the markup comes from steps,
-`.tag("a")`, `.href(u)`. A link whose search term holds `<` and `&`:
+only when it is rendered, nested contexts inside-out; an element of a page is a record,
+`[tag: a, href: u, part: "find"]`. A link whose search term holds `<` and `&`:
 
 ```text
 [rud1]
-use("html");
-use("url");
+use(html);
+use(url);
 my(term= "x<y & z");
-my(link= html("find " ~ term).tag("a").href(url("/search").query("q", term)));
+my(link= html([tag: a, href: url("/search").query("q", term), part: "find " ~ term]));
 say(link);
 ```
 
@@ -1124,14 +1124,14 @@ statement is a tree of parts, so statements can be joined.)
 
 ```text
 [rud1]
-use("sql");
+use(sql);
 my(name= "O'Brien", born= 1970);
 my(q= sql("SELECT id, name FROM person WHERE name = ?", [name]));
 say(q);
-say(q.values);
+say(q.value);
 my(older= sql(["SELECT id FROM ", sql.table("person"), sql(" WHERE year_birth < ?", [born])]));
 say(older);
-say(older.values);
+say(older.value);
 ```
 
 Output:

@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -42,11 +42,11 @@ C++ runtime that gives the same answers on the whole test corpus.
 | regions with conditions and taint: `SOx_( … )_SOx` | proposed, designed in part |
 | messages with an id and an explanation: `rud1 --explain` | built |
 | policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` refused, not built |
-| `printf` and `sprintf` with Perl's formats | built: `printf` in the core, `format.sprintf` a library file (`use("format")`) written in rud1 with templates |
-| `use` and modules | built (`use("format")`, the bare modules) |
+| `printf` and `sprintf` with Perl's formats | built: `printf` in the core, `format.sprintf` a library file (`use(format)`) written in rud1 with templates |
+| `use` and modules | built (`use(format)`, the bare modules) |
 | files and handles | built: `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
 | filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | built, in `doc/examples/filters/` |
-| a binding to libpari, as a module | decided: the separate package `pari.rud`, for the C++ runtime alone (`use("pari")`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use("pari")` |
+| a binding to libpari, as a module | decided: the separate package `pari.rud`, for the C++ runtime alone (`use(pari)`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use(pari)` |
 | the version: `rud1 --version`, the commit and the library's hash | built |
 | the normalized form, `rud1 -w=n` (`-w=layout` the layout alone) | built |
 | the library shown, `rud1 --lib` | built |
@@ -484,12 +484,11 @@ family:
 > ["STRASSE","abc"]
 ```
 
-The family, in full: `str.eq_canonical_caseless`, `str.eq_caseless`,
-`str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`,
+The family, in full: `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `str.is_uppercase`, `str.join`,
 `str.split`, `str.substr`, `str.[case: fold]`,
 `str.[case: lower]`,
 `str.[case.first: lower]`, `str.[case.first: title]`, `str.[case: upper]`,
-`str.unicode_version`. Two more names exist and give an `error` that says "not built
+`unicode.version`. Two more names exist and give an `error` that says "not built
 yet": `str.is_titlecase`, `str.[case: title]`. The views of a `str` are named by
 what they give (AQP): `codepoint(s)`, `grapheme(s)`, `[byte](s)`, `NFC(s)`, `NFD(s)`,
 `NFKC(s)`, `NFKD(s)`, `NF1C(s)`.

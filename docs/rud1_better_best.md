@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ab; released: 0.4.0)</small>
+<small>(v0.5.80ac; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -241,7 +241,7 @@ grep-ability."). Status: built.
 number: arithmetic on it is an `error`, `u1(b)` is 0 or 1 (a native `u1`: `uint(b)` would be far too wide, AQQ), and a count of the elements that
 pass a test is `#[x | x <- L, x > 3]`. Against a number it is 0 or 1 under `==` and
 `!=` (`0.1 === 1/10`, A45.4), never under `===` (`True === 1` is `False`), but not ordered (`True < 2` is an `error`), and it is no index (`v[True]` is an `error`). A condition takes any value (lax conditions, the default since AKQ): `0`, `""`, `[]` and an empty record are false, so gp's
-`if(n%2, …)` is `if(n % 2, …)` in rud1 too, and `0 == v` is written `!v`; a literal condition is a compile error, `while(1, …)` is `while(True, …)`. rud1 tests emptiness where gp tests zeroness: `if([0, 0], …)` takes its first branch. Under `-p.bool_mode=strict` a condition takes a `bool` only (decision 521).
+`if(n%2, …)` is `if(n % 2, …)` in rud1 too, and `0 == v` is written `!v`; a literal condition is a compile error, `while(1, …)` is `while(True, …)`. rud1 tests emptiness where gp tests zeroness: `if([0, 0], …)` takes its first branch. Under `-p.bool.mode=strict` a condition takes a `bool` only (decision 521).
 
 ```text
 [rud1] [uint(u1(True)) + 1, #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]
@@ -605,7 +605,7 @@ refused, with the shortest such text in the message; `||` ("or else") lets the f
 
 ```text
 [rud1]
-unpack(b"15", t{%[0-9A-Fa-f]+ | %[0-9]+})
+unpack(b"15", t{%[0..9A..Fa..f]+ | %[0..9]+})
 ```
 
 Output:
@@ -641,7 +641,7 @@ the data: bytes left over are an `error`, unless it ends in `x*`, which takes th
 
 ```text
 [rud1]
-unpack(b"abz", t{%[a-z]* "z"})
+unpack(b"abz", t{%[a..z]* "z"})
 ```
 
 Output:
@@ -763,7 +763,7 @@ Python and gp any code may open a file. Status: decided.
 
 ## 36. A module is accepted by a proof
 
-`my(s= use("sort", Sorting))` accepts the module only if its stored proof checks against the
+`my(s= use(sort, Sorting))` accepts the module only if its stored proof checks against the
 specification `Sorting`, chosen by the importer (the result sorted and a permutation). The
 checker is the Lean kernel, against rud1's semantics in Lean. None of the languages named here
 does it at an import. Reason: "no unit
