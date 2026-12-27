@@ -124,21 +124,22 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]lists\f[R]: \f[CR].[\&...]\f[R], \f[CR].delete\f[R],
 \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R], \f[CR]col\f[R],
-\f[CR]delete\f[R], \f[CR]dot\f[R], \f[CR]fold\f[R], \f[CR]int.max\f[R],
-\f[CR]int.min\f[R], \f[CR]int.prod\f[R], \f[CR]int.sort\f[R],
-\f[CR]int.sum\f[R], \f[CR]len\f[R], \f[CR]named\f[R],
+\f[CR]delete\f[R], \f[CR]dot\f[R], \f[CR]except\f[R], \f[CR]fold\f[R],
+\f[CR]has\f[R], \f[CR]int.max\f[R], \f[CR]int.min\f[R],
+\f[CR]int.prod\f[R], \f[CR]int.sort\f[R], \f[CR]int.sum\f[R],
+\f[CR]intersect\f[R], \f[CR]len\f[R], \f[CR]named\f[R],
 \f[CR]nat.max\f[R], \f[CR]nat.min\f[R], \f[CR]nat.prod\f[R],
-\f[CR]nat.sort\f[R], \f[CR]nat.sum\f[R], \f[CR]random.stream\f[R],
-\f[CR]rat.max\f[R], \f[CR]rat.min\f[R], \f[CR]rat.prod\f[R],
-\f[CR]rat.sort\f[R], \f[CR]rat.sum\f[R], \f[CR]repeat\f[R],
-\f[CR]reverse\f[R], \f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R],
-\f[CR]sint.max\f[R], \f[CR]sint.min\f[R], \f[CR]sint.prod\f[R],
-\f[CR]sint.sort\f[R], \f[CR]sint.sum\f[R], \f[CR]sort\f[R],
-\f[CR]srat.max\f[R], \f[CR]srat.min\f[R], \f[CR]srat.prod\f[R],
-\f[CR]srat.sort\f[R], \f[CR]srat.sum\f[R], \f[CR]swap\f[R],
-\f[CR]t\f[R], \f[CR]transpose\f[R], \f[CR]uint.max\f[R],
-\f[CR]uint.min\f[R], \f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R],
-\f[CR]uint.sum\f[R], \f[CR]urat.max\f[R], \f[CR]urat.min\f[R],
+\f[CR]nat.sort\f[R], \f[CR]nat.sum\f[R], \f[CR]rat.max\f[R],
+\f[CR]rat.min\f[R], \f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R],
+\f[CR]rat.sum\f[R], \f[CR]repeat\f[R], \f[CR]reverse\f[R],
+\f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R], \f[CR]sint.max\f[R],
+\f[CR]sint.min\f[R], \f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R],
+\f[CR]sint.sum\f[R], \f[CR]sort\f[R], \f[CR]srat.max\f[R],
+\f[CR]srat.min\f[R], \f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R],
+\f[CR]srat.sum\f[R], \f[CR]swap\f[R], \f[CR]t\f[R],
+\f[CR]transpose\f[R], \f[CR]uint.max\f[R], \f[CR]uint.min\f[R],
+\f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R],
+\f[CR]union\f[R], \f[CR]urat.max\f[R], \f[CR]urat.min\f[R],
 \f[CR]urat.prod\f[R], \f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
 .IP \(bu 2
 \f[B]numbers\f[R]: \f[CR].shift\f[R], \f[CR]Euler\f[R], \f[CR]Mod\f[R],
@@ -212,7 +213,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]str.join\f[R], \f[CR]str.lc\f[R], \f[CR]str.lcfirst\f[R],
 \f[CR]str.split\f[R], \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R],
 \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R], \f[CR]subst\f[R],
-\f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
+\f[CR]tr\f[R], \f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
@@ -424,10 +425,9 @@ re\(dq(?m)\(ha\(dq]; h.[sep:] reads it, h.[sep:]= p sets it on the name
 h; several settings at once, h.[sep: \(dq\(rsr\(rsn\(dq, does_chomp:
 True]
 .SS \f[CB]r._shift(n)\f[B] (numbers)
-the next n values of the random stream r, a list, each given once;
-r._shift() the next one (AOE, batch 71): random.stream(seed: 42, range:
-[1 ..
-6])._shift(10)
+the next n draws of the source r, a list; r._shift() the next one (ATN,
+batch 132): [1 ..
+6]._random(seed: 42)._shift(10)
 .SS \f[CB]t._signal(n)\f[B] (tasks)
 sends the signal n (signal.term, signal.hup, \&...)
 to the task or child\-process t; ._signal with no task before it the
@@ -1342,6 +1342,14 @@ guard takes it
 .SS \f[CB]errorf(fmt, \(atv)\f[B] (program)
 the error state with the message fmt filled in by v, as sayf:
 errorf(\(dqbad %d\(dq, 3)
+.SS \f[CB]except(s, t)\f[B] (lists)
+the elements of the list s that are not in t, each once, in the order of
+s; of a set a set
+.IP
+.EX
+? [\(dqweb\(dq, \(dqdb\(dq, \(dqmail\(dq]._except([\(dqdb\(dq])
+> [\(dqweb\(dq,\(dqmail\(dq]
+.EE
 .SS \f[CB]exit(n, \(atmsg[...1])\f[B] (program)
 a message that is not defined: the host writes its dying message
 .PP
@@ -1567,6 +1575,14 @@ the characters (grapheme clusters) of the str s, a list of str;
 .SS \f[CB]guard(e, h)\f[B] (control)
 the value of e, or, where e is an error (or another state), h applied to
 it: guard(1/x, e \-> 0)
+.SS \f[CB]has(s, x)\f[B] (lists)
+whether x is an element of the list or the set s, == to one of them; a
+value of another kind never is
+.IP
+.EX
+? [[1, 2]._has(2), [1, 2]._has(\(dq2\(dq), set([\(dqa\(dq, \(dqb\(dq])._has(\(dqb\(dq)]
+> [True,False,True]
+.EE
 .SS \f[CB]hash\f[B] (hash)
 the hashes of a str or a [byte] (queue 328, batch 67), each the
 runtime\(aqs own behind a __CORE__
@@ -1716,6 +1732,14 @@ the aspect of bytes as 64\-bit two\(aqs complement whole numbers,
 little\-endian
 .SS \f[CB]int8\f[B] (types)
 the aspect of bytes as signed bytes, \-128 to 127
+.SS \f[CB]intersect(s, t)\f[B] (lists)
+the elements in both the list s and t, each once, in the order of s; of
+a set a set
+.IP
+.EX
+? [3, 1, 2, 1]._intersect([1, 2, 7])
+> [1,2]
+.EE
 .SS \f[CB]is_T(x)\f[B] (types)
 whether x is of the type T, a test for every type, the language\(aqs or
 the program\(aqs, made from the type (ARV): is_str(x), is_uint(x),
@@ -2033,25 +2057,19 @@ the product of the elements of L, or of f[0] of each; 1 for none
 .EE
 .PP
 Calls: \f[CR]__CORE__.total\f[R]
-.SS \f[CB]random\f[B] (numbers)
-the name space of random values: random.stream(seed: s, range: [a ..
-b]), a handle of them, each given once by r._shift(n)
-.SS \f[CB]random.stream(seed= oo, range= oo, range_ends= oo, grid= oo)\f[B] (lists)
-a handle of random values, each given once (AOE, batch 71): r._shift(n)
-the next n, a list, r._shift() the next one; the same seed gives the
-same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA\-256
-of str(s)); with range: whole numbers from a to b, each as likely (no
-modulo bias); with grid: q (AOT, queue 388, batch 75), reals p/q in [0,
-1), p a whole number from 0 to q \- 1, each as likely, exact rationals
-on the grid 1/q, as random(2\(ha62) gives its bound; neither: an error
-naming grid:, no hidden default; without seed: the system\(aqs entropy,
-never the same twice; a range written [a ..
-b] in the call goes by its ends (range_ends: [a, b]), never walked
+.SS \f[CB]random(L, seed= oo, grid= oo)\f[B] (numbers)
+one element of the list L, each as likely: random([1 ..
+6]) a throw of a die, random([\(dqred\(dq, \(dqblue\(dq]) a colour.
+For more than one, or for draws that can be repeated, take a source and
+draw from it: L._random(seed: 1), whose ._shift() is the next draw and
+\&._shift(n) the next n
 .IP
 .EX
-? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
-> 10
+? random([\(dqred\(dq, \(dqred\(dq])
+> \(dqred\(dq
 .EE
+.PP
+Calls: \f[CR]__CORE__.random\f[R]
 .SS \f[CB]rat(x)\f[B] (types)
 an alias of srat (spec \(sc7a): rat(x) is srat(x)
 .SS \f[CB]rat.max(\(atv[1...])\f[B] (lists)
@@ -2529,23 +2547,31 @@ Perl\(aqs rules: i < 0 from the end; n clamped
 after use(_perlish): an alias of str.[case: upper] (spec \(sc7a)
 .SS \f[CB]str.ucfirst\f[B] (text)
 after use(_perlish): an alias of str.[case.first: title] (spec \(sc7a)
-.SS \f[CB]subst(s, r, t, count= oo)\f[B] (text)
+.SS \f[CB]subst(s, r, t= oo, count= oo)\f[B] (text)
 s with each match of the regex r (the first count of them) replaced by
 the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
 groups and \(rs\(rs a backslash (RE2\(aqs); t is of s\(aqs kind, str or
 [byte]; or t a function, called with each match as its tree (AQM: m.text
 the whole match, m[1].text a group\(aqs text, m.y.text the group named
 y), its value, of s\(aqs kind, put in as it is (queue 384, as
-Python\(aqs re.sub with a function)
+Python\(aqs re.sub with a function).
+With a record in the place of r, s with each key changed into its value,
+the longest key that stands there first, each place of s looked at once,
+so what is put in is not changed again: the \(dq&\(dq of \(dq<\(dq stays
+as it is.
+A str is read by characters, a [byte] by bytes
 .IP
 .EX
 ? subst(\(dqann\(at bob\(at\(dq, re\(dq(\(rsw+)\(at\(dq, q\(dq[\(rs1]\(dq)
 > \(dq[ann] [bob]\(dq
 ? subst(\(dqAda Lovelace\(dq, re\(dq(?P<first>\(rsw+) (?P<last>\(rsw+)\(dq, (m) \-> m.last.text \(ti \(dq, \(dq \(ti m.first.text)
 > \(dqLovelace, Ada\(dq
+? \(dqa < b & c\(dq._subst([\(dq&\(dq: \(dq&amp;\(dq, \(dq<\(dq: \(dq&lt;\(dq])
+> \(dqa &lt; b &amp; c\(dq
 .EE
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]t\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]t\f[R]
 .SS \f[CB]sum(L, \(atf[...1])\f[B] (numbers)
 the sum of the elements of L, or of f[0] of each; 0 for none
 .IP
@@ -2612,6 +2638,24 @@ number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
 n) after n rounds of the tasks, pure; awaited as any task (AQJ)
 .SS \f[CB]today()\f[B] (program)
 today\(aqs date in UTC, a str, 2026\-12\-12
+.SS \f[CB]tr(s, from, to)\f[B] (text)
+s with each character that stands in from changed into the one at the
+same place in to; the others stay.
+Both are a text, or a list of characters, so a range is written as the
+language has it: [\(dqa\(dq ..
+\(dqz\(dq].
+The two are of one length.
+Of a [byte] s the bytes
+.IP
+.EX
+? \(dqbanana\(dq._tr(\(dqabn\(dq, \(dqABN\(dq)
+> \(dqBANANA\(dq
+? tr(\(dqHello\(dq, [\(dqa\(dq .. \(dqz\(dq, \(dqA\(dq .. \(dqZ\(dq], [\(dqn\(dq .. \(dqz\(dq, \(dqa\(dq .. \(dqm\(dq, \(dqN\(dq .. \(dqZ\(dq, \(dqA\(dq .. \(dqM\(dq])
+> \(dqUryyb\(dq
+.EE
+.PP
+Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]str\f[R]
 .SS \f[CB]transpose(M)\f[B] (lists)
 M\(rs by name (gp mattranspose)
 .IP
@@ -2751,6 +2795,20 @@ the record of the code point x (its name:, \&...); of a str, the code
 point named so
 .SS \f[CB]unicode.version()\f[B] (text)
 the version of Unicode the text functions follow, [major, minor, update]
+.SS \f[CB]union(s, t)\f[B] (lists)
+the elements in the list s or in t, each once, those of s first, in
+their order; of a set a set.
+An element is one with another where they are == (1 and 1.0; two records
+with the same parts), a null with a null.
+A record is no list: [key](r) and [value](r) are the lists of what it
+holds
+.IP
+.EX
+? [1, 2]._union([3, 2, 5])
+> [1,2,3,5]
+? [\(dqb\(dq, \(dqa\(dq, \(dqb\(dq]._union([])
+> [\(dqb\(dq,\(dqa\(dq]
+.EE
 .SS \f[CB]unpack(b, t)\f[B] (data)
 the value the template t reads from the bytes b, all it read kept:
 unpack(b\(dqA\(dq, t{C}) is [65]; from a str by its grapheme clusters,
@@ -3547,6 +3605,11 @@ Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
 why x, an argument of the call op, is no number
 .PP
 Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.no_part(r, k, how)\f[B] (\f[B]CORE\f[B])
+the error of r.k= v where the record r has no part k, with the form how
+that adds it (batch 132)
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.not_number(x)\f[B] (\f[B]CORE\f[B])
 \(dq\(dq for a number, null or a value not defined, else what x is
 .PP
@@ -3693,31 +3756,32 @@ Calls: \f[CR]__CORE__.has_at\f[R], \f[CR]__CORE__.kind\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]guard\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.rand_count(label, n)\f[B] (\f[B]CORE\f[B])
-a random stream\(aqs count (AOO 17, batch 74): none, or a whole number
-from 0; oo is the error that names it, never one value
+the count of a source of random draws (AOO 17, batch 74): none, or a
+whole number from 0; oo and anything else is the error that names it,
+never one value
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R]
-.SS \f[CB]__CORE__.random_stream(seed= oo, range= oo, range_ends= oo, grid= oo)\f[B] (\f[B]CORE\f[B])
-random.stream(seed: s, range: [a ..
-b]): a handle of random values, each given once (AOE, batch 71):
-r._shift(n) the next n, a list, r._shift() the next one; the same seed
-gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by
-the SHA\-256 of str(s)); with range: whole numbers from a to b, each as
-likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals
-p/q in [0, 1), p a whole number from 0 to q \- 1, each as likely, exact
-rationals on the grid 1/q, as random(2\(ha62) gives its bound; neither:
-an error naming grid:, no hidden default; without seed: the system\(aqs
-entropy, never the same twice; a range written [a ..
-b] in the call goes by its ends (range_ends: [a, b]), never walked
+Calls: \f[CR]error\f[R], \f[CR]floor\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+.SS \f[CB]__CORE__.random(L, seed, grid)\f[B] (\f[B]CORE\f[B])
+L._random(seed: s): the source of draws from the list L, a handle (ATN,
+batch 132): r._shift(n) the next n draws, a list, r._shift() the next
+one, each element as likely (no modulo bias), whether drawn before or
+not; with seed: the same draws each time, in both runtimes (ChaCha20,
+RFC 8439, keyed by the SHA\-256 of str(s)); without it by the
+system\(aqs entropy, never the same twice; a range [a ..
+b] is drawn from by its ends, never walked; with grid: q, real numbers
+from a to b, b left out: a + (b \- a) p/q, p a whole number from 0 to q
+\- 1, each as likely, exact rationals
 .IP
 .EX
-? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
-> 10
+? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
+> [2,4,6,1,6]
+? my(r= [0 .. 1]._random(seed: 42, grid: 8)); r._shift(3)
+> [0.125,0.375,0.75]
 .EE
 .PP
-Calls: \f[CR]__CORE__.rand_count\f[R], \f[CR]__CORE__.sha256\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]floor\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.rand_count\f[R],
+\f[CR]__CORE__.sha256\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]floor\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.range_chars(a, c)\f[B] (\f[B]CORE\f[B])
 a range a ..
 c (spec \(sc5): 1 of characters (both ends a str of one code point), 0
@@ -4035,7 +4099,7 @@ two); nothing else taken off
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]split\f[R]
+\f[CR]is_defined\f[R], \f[CR]nat\f[R], \f[CR]split\f[R]
 .SS \f[CB]__CORE__.str_contains(s, t)\f[B] (\f[B]CORE\f[B])
 str.contains: whether s holds t, as str.index finds it
 .IP
@@ -4582,17 +4646,17 @@ see in_text for ink
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]html.attribute\f[R], \f[CR]html.in_text\f[R], \f[CR]html.str\f[R],
 \f[CR]if\f[R], \f[CR]not\f[R]
-.SS \f[CB]html.escaped(x, pairs)\f[B] (html)
+.SS \f[CB]html.escaped(x, record become)\f[B] (html)
 the text of x, a value of a place (a str as it is, else its text, that
-of a number or an url), with each [p, q] of
+of a number or an url), with each key of
 .PP
-pairs, in their order, p replaced by q; refused when it holds a 0 byte.
+become changed into its value; refused when it holds a 0 byte.
 The bytes are read, not the characters: a mark behind a quote,
 \(dq\(rs\(dq\(rsu{301}\(dq, makes one character of the two, and a
 browser still ends the value at the quote
 .PP
-Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]html.str\f[R],
-\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]subst\f[R]
+Calls: \f[CR]error\f[R], \f[CR]html.str\f[R], \f[CR]if\f[R],
+\f[CR]match\f[R], \f[CR]subst\f[R]
 .SS \f[CB]html.in_text(html h, bool ink)\f[B] (html)
 the place between tags: an html rendered, the parts of a list one after
 the other, a record with a tag: an element,

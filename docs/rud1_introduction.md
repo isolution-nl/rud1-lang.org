@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -336,8 +336,8 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 `r~= […]` to a `mut` that has no value yet is a compile error.
 
 A loop has a value: that of its last round, or what `leave(, v)` gives it, and `undef` when
-no round ran. A script that ends in a `while`, or in an `if` without "else", can so end without
-a value, which is a failure ("Errors are states"); one that ends in a `for` whose body gives a
+no round ran. A script that ends in a loop is done, no round run or many; one that ends in an `if` without
+"else" can end without a value, which is a failure ("Errors are states"), and one that ends in a `for` whose body gives a
 value in each round drops those values (a body that writes, `say(…)`, gives none to keep). The
 compiler warns on every run:
 
@@ -349,16 +349,16 @@ for(i <- [1, 2, 3], i^2)
 Output:
 
 ```text
-9
 ```
 
 Standard error:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with '_= …' [W06dff3]
 ```
 
-End such a script with `0;`, or write the values: `for(i <- [1, 2, 3], say(i^2))`.
+Write the values, `for(i <- [1, 2, 3], say(i^2))`, or drop them on purpose, `_= i^2`.
+A program that ends in a loop needs nothing after it.
 
 ## Lists
 
@@ -466,6 +466,23 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > ["five","a list", [5, [1,2]]]
 ? my(rows= [[name: "Ann", age: 30], [name: "Bo", age: 7]]); [name | [name:, age: a] <- rows, a < 18]
 > ["Bo"]
+```
+
+What two lists share is asked by name, and random values are drawn from a list, a die or the
+sides of a coin; the same seed gives the same draws. A text is changed by a record, each key
+into its value, and characters by two ranges. A type of your own may say by what its values are
+compared: a header's name is the same in any case of its letters, so `==`, `sort`, a set and
+a record's keys take it so, and only `===` tells the two spellings apart.
+
+```text
+? my(ann= ["tea", "milk", "tea"], bo= ["milk", "salt"]); [ann._union(bo), ann._intersect(bo), ann._except(bo), bo._has("tea")]
+> [["tea","milk","salt"], ["milk"], ["tea"],False]
+? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
+> [2,4,6,1,6]
+? ["tea < 3"._subst(["&": "&amp;", "<": "&lt;"]), "cab"._tr(["a" .. "c"], ["A" .. "C"])]
+> ["tea &lt; 3","CAB"]
+? type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header("Accept"), b= header("ACCEPT")); [a == b, a === b, #set([a, b])]
+> [True,False,1]
 ```
 
 ## Strings and bytes
@@ -657,7 +674,6 @@ With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 [rud1]
 my(numbers(s)= [sint(w) | w <- str.splitw(s)]);
 for(line <- stdin, say(numbers(line), " sum ", sum(numbers(line))));
-0;
 ```
 
 Output:
@@ -788,9 +804,9 @@ below 0, the most bytes `unpack(t)` keeps of a pipe.
 
 The prototype's evaluator is a function in Lean: the same program on the same input gives the
 same result and output. A template gives one reading of its data. Decided for the release:
-`random()` with a seed repeats its numbers; proposed: sums run in parallel add in a fixed
+`L._random(seed: 1)` repeats its draws; proposed: sums run in parallel add in a fixed
 order, so that floats come out the same. Two things are not fixed, by design (decided):
-`random()` without a seed, and the order of the lines that pure code running in parallel
+`L._random()` without a seed, and the order of the lines that pure code running in parallel
 writes.
 
 ## Where to go next

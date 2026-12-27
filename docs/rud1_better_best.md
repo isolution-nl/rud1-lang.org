@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -473,8 +473,7 @@ A deferred function is called with the block's result, however the block ended; 
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are
-many ways out". Status: built. `amend(f)`, a defer that replaces the block's result, is
-proposed.
+many ways out". Status: built.
 
 ## 20. Long names are the names; short ones come from a module
 

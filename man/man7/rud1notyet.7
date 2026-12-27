@@ -280,15 +280,6 @@ T}@T{
 \f[CR]my(f(sint n, str s)= s \(ti* n); f(s: \(dqab\(dq, n: 2) \(rs\(rs \(dqabab\(dq\f[R]
 T}
 T{
-\f[CR]{ amend((r) \-> 9); 5 }\f[R]
-T}@T{
-proposed
-T}@T{
-\f[CR]1:3 error undeclared \(aqamend\(aq\f[R]
-T}@T{
-\(em
-T}
-T{
 \f[CR]my(f(x, y)= x \- y, g= f(_, 2)); g(5)\f[R]
 T}@T{
 open
@@ -411,8 +402,7 @@ T}@T{
 \f[CR]\-2\f[R], folded when compiled to a \f[CR]sint\f[R] (generation
 73); \f[CR]my(a= 3); a \- 5\f[R] is
 \f[CR]we exited <underflow> at 1:11\f[R] (the state built in generation
-38; decided: under \f[CR]{underflow: keep}\f[R] its payload is the
-\f[CR]sint\f[R] result)
+38)
 T}@T{
 \f[CR]+3 \- 5 \(rs\(rs \-2\f[R]
 T}
@@ -1298,10 +1288,9 @@ and fetches standard input whole at the first read, so it is not
 interactive.
 .IP \(bu 2
 Since generation 38 a \f[CR]uint\f[R] below 0 is the state
-\f[CR]underflow\f[R], not an \f[CR]error\f[R]; it carries no message
-(under \f[CR]{underflow: keep}\f[R], not built, the \f[CR]sint\f[R]
-result; of literals alone, \f[CR]3 \- 5\f[R], the fold gives the
-\f[CR]sint\f[R] \-2).
+\f[CR]underflow\f[R], not an \f[CR]error\f[R]; it carries no message (of
+literals alone, \f[CR]3 \- 5\f[R], the fold gives the \f[CR]sint\f[R]
+\-2).
 .br
 \f[CR][rud1] my(a= 3); a \- 5 \(rs\(rs we exited <underflow> at 1:11\f[R]
 .IP \(bu 2

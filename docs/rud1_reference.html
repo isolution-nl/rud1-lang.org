@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ae; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -364,12 +364,15 @@ href="#apply"><code>apply</code></a>, <a
 href="#call"><code>call</code></a>, <a href="#cmp"><code>cmp</code></a>,
 <a href="#col"><code>col</code></a>, <a
 href="#delete"><code>delete</code></a>, <a
-href="#dot"><code>dot</code></a>, <a href="#fold"><code>fold</code></a>,
+href="#dot"><code>dot</code></a>, <a
+href="#except"><code>except</code></a>, <a
+href="#fold"><code>fold</code></a>, <a href="#has"><code>has</code></a>,
 <a href="#int.max"><code>int.max</code></a>, <a
 href="#int.min"><code>int.min</code></a>, <a
 href="#int.prod"><code>int.prod</code></a>, <a
 href="#int.sort"><code>int.sort</code></a>, <a
 href="#int.sum"><code>int.sum</code></a>, <a
+href="#intersect"><code>intersect</code></a>, <a
 href="#len"><code>len</code></a>, <a
 href="#named"><code>named</code></a>, <a
 href="#nat.max"><code>nat.max</code></a>, <a
@@ -377,7 +380,6 @@ href="#nat.min"><code>nat.min</code></a>, <a
 href="#nat.prod"><code>nat.prod</code></a>, <a
 href="#nat.sort"><code>nat.sort</code></a>, <a
 href="#nat.sum"><code>nat.sum</code></a>, <a
-href="#random.stream"><code>random.stream</code></a>, <a
 href="#rat.max"><code>rat.max</code></a>, <a
 href="#rat.min"><code>rat.min</code></a>, <a
 href="#rat.prod"><code>rat.prod</code></a>, <a
@@ -406,6 +408,7 @@ href="#uint.min"><code>uint.min</code></a>, <a
 href="#uint.prod"><code>uint.prod</code></a>, <a
 href="#uint.sort"><code>uint.sort</code></a>, <a
 href="#uint.sum"><code>uint.sum</code></a>, <a
+href="#union"><code>union</code></a>, <a
 href="#urat.max"><code>urat.max</code></a>, <a
 href="#urat.min"><code>urat.min</code></a>, <a
 href="#urat.prod"><code>urat.prod</code></a>, <a
@@ -592,8 +595,8 @@ href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
 href="#str.uc"><code>str.uc</code></a>, <a
 href="#str.ucfirst"><code>str.ucfirst</code></a>, <a
-href="#subst"><code>subst</code></a>, <a
-href="#unicode"><code>unicode</code></a>, <a
+href="#subst"><code>subst</code></a>, <a href="#tr"><code>tr</code></a>,
+<a href="#unicode"><code>unicode</code></a>, <a
 href="#unicode.version"><code>unicode.version</code></a></li>
 <li><strong>types</strong>: <a href="#.count"><code>.count</code></a>,
 <a href="#.src"><code>.src</code></a>, <a
@@ -922,9 +925,8 @@ h.[sep:] reads it, h.[sep:]= p sets it on the name h; several settings
 at once, h.[sep: "\r\n", does_chomp: True]</p>
 <p><a id=".shift"></a></p>
 <h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
-<p>the next n values of the random stream r, a list, each given once;
-r._shift() the next one (AOE, batch 71): random.stream(seed: 42, range:
-[1 .. 6])._shift(10)</p>
+<p>the next n draws of the source r, a list; r._shift() the next one
+(ATN, batch 132): [1 .. 6]._random(seed: 42)._shift(10)</p>
 <p><a id=".signal"></a></p>
 <h3 id="t_signaln-tasks"><code>t._signal(n)</code> (tasks)</h3>
 <p>sends the signal n (signal.term, signal.hup, …) to the task or
@@ -1852,6 +1854,13 @@ guard takes it</p>
 <h3 id="errorffmt-v-program"><code>errorf(fmt, @v)</code> (program)</h3>
 <p>the error state with the message fmt filled in by v, as sayf:
 errorf("bad %d", 3)</p>
+<p><a id="except"></a></p>
+<h3 id="excepts-t-lists"><code>except(s, t)</code> (lists)</h3>
+<p>the elements of the list s that are not in t, each once, in the order
+of s; of a set a set</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;web&quot;, &quot;db&quot;, &quot;mail&quot;]._except([&quot;db&quot;])</code></td><td class="r"><code>[&quot;web&quot;,&quot;mail&quot;]</code></td></tr>
+</table></div>
 <p><a id="exit"></a></p>
 <h3 id="exitn-msg1-program"><code>exit(n, @msg[...1])</code>
 (program)</h3>
@@ -2112,6 +2121,13 @@ href="#if"><code>if</code></a></p>
 <h3 id="guarde-h-control"><code>guard(e, h)</code> (control)</h3>
 <p>the value of e, or, where e is an error (or another state), h applied
 to it: guard(1/x, e -&gt; 0)</p>
+<p><a id="has"></a></p>
+<h3 id="hass-x-lists"><code>has(s, x)</code> (lists)</h3>
+<p>whether x is an element of the list or the set s, == to one of them;
+a value of another kind never is</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1, 2]._has(2), [1, 2]._has(&quot;2&quot;), set([&quot;a&quot;, &quot;b&quot;])._has(&quot;b&quot;)]</code></td><td class="r"><code>[True,False,True]</code></td></tr>
+</table></div>
 <p><a id="hash"></a></p>
 <h3 id="hash-hash"><code>hash</code> (hash)</h3>
 <p>the hashes of a str or a [byte] (queue 328, batch 67), each the
@@ -2269,6 +2285,13 @@ little-endian</p>
 <p><a id="int8"></a></p>
 <h3 id="int8-types"><code>int8</code> (types)</h3>
 <p>the aspect of bytes as signed bytes, -128 to 127</p>
+<p><a id="intersect"></a></p>
+<h3 id="intersects-t-lists"><code>intersect(s, t)</code> (lists)</h3>
+<p>the elements in both the list s and t, each once, in the order of s;
+of a set a set</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[3, 1, 2, 1]._intersect([1, 2, 7])</code></td><td class="r"><code>[1,2]</code></td></tr>
+</table></div>
 <p><a id="is_T"></a></p>
 <h3 id="is_tx-types"><code>is_T(x)</code> (types)</h3>
 <p>whether x is of the type T, a test for every type, the language's or
@@ -2629,26 +2652,19 @@ Perl's printf</p>
 </table></div>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
 <p><a id="random"></a></p>
-<h3 id="random-numbers"><code>random</code> (numbers)</h3>
-<p>the name space of random values: random.stream(seed: s, range: [a ..
-b]), a handle of them, each given once by r._shift(n)</p>
-<p><a id="random.stream"></a></p>
 <h3
-id="randomstreamseed-oo-range-oo-range_ends-oo-grid-oo-lists"><code class="long">random.stream(seed= oo, range= oo, range_ends= oo, grid= oo)</code>
-(lists)</h3>
-<p>a handle of random values, each given once (AOE, batch 71):
-r._shift(n) the next n, a list, r._shift() the next one; the same seed
-gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by
-the SHA-256 of str(s)); with range: whole numbers from a to b, each as
-likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals
-p/q in [0, 1), p a whole number from 0 to q - 1, each as likely, exact
-rationals on the grid 1/q, as random(2^62) gives its bound; neither: an
-error naming grid:, no hidden default; without seed: the system's
-entropy, never the same twice; a range written [a .. b] in the call goes
-by its ends (range_ends: [a, b]), never walked</p>
+id="randoml-seed-oo-grid-oo-numbers"><code>random(L, seed= oo, grid= oo)</code>
+(numbers)</h3>
+<p>one element of the list L, each as likely: random([1 .. 6]) a throw
+of a die, random(["red", "blue"]) a colour. For more than one, or for
+draws that can be repeated, take a source and draw from it:
+L._random(seed: 1), whose ._shift() is the next draw and ._shift(n) the
+next n</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>random([&quot;red&quot;, &quot;red&quot;])</code></td><td class="r"><code>&quot;red&quot;</code></td></tr>
 </table></div>
+<p>Calls: <a
+href="#__CORE__.random"><code>__CORE__.random</code></a></p>
 <p><a id="rat"></a></p>
 <h3 id="ratx-types"><code>rat(x)</code> (types)</h3>
 <p>an alias of srat (spec §7a): rat(x) is srat(x)</p>
@@ -3192,7 +3208,8 @@ common helper.")</p>
 <p>after use(_perlish): an alias of str.[case.first: title] (spec
 §7a)</p>
 <p><a id="subst"></a></p>
-<h3 id="substs-r-t-count-oo-text"><code>subst(s, r, t, count= oo)</code>
+<h3
+id="substs-r-t-oo-count-oo-text"><code>subst(s, r, t= oo, count= oo)</code>
 (text)</h3>
 <p>s with each match of the regex r (the first count of them) replaced
 by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
@@ -3200,13 +3217,19 @@ and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a
 function, called with each match as its tree (AQM: m.text the whole
 match, m[1].text a group's text, m.y.text the group named y), its value,
 of s's kind, put in as it is (queue 384, as Python's re.sub with a
-function)</p>
+function). With a record in the place of r, s with each key changed into
+its value, the longest key that stands there first, each place of s
+looked at once, so what is put in is not changed again: the "&amp;" of
+"&lt;" stays as it is. A str is read by characters, a [byte] by
+bytes</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;ann@ bob@&quot;, re&quot;(\w+)@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;Ada Lovelace&quot;, re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>&quot;a &lt; b &amp; c&quot;._subst([&quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;])</code></td><td class="r"><code>&quot;a &amp;lt; b &amp;amp; c&quot;</code></td></tr>
 </table></div>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#t"><code>t</code></a></p>
+<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#t"><code>t</code></a></p>
 <p><a id="sum"></a></p>
 <h3 id="suml-f1-numbers"><code>sum(L, @f[...1])</code> (numbers)</h3>
 <p>the sum of the elements of L, or of f[0] of each; 0 for none</p>
@@ -3271,6 +3294,20 @@ n) after n rounds of the tasks, pure; awaited as any task (AQJ)</p>
 <p><a id="today"></a></p>
 <h3 id="today-program"><code>today()</code> (program)</h3>
 <p>today's date in UTC, a str, 2026-12-12</p>
+<p><a id="tr"></a></p>
+<h3 id="trs-from-to-text"><code>tr(s, from, to)</code> (text)</h3>
+<p>s with each character that stands in from changed into the one at the
+same place in to; the others stay. Both are a text, or a list of
+characters, so a range is written as the language has it: ["a" .. "z"].
+The two are of one length. Of a [byte] s the bytes</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>&quot;banana&quot;._tr(&quot;abn&quot;, &quot;ABN&quot;)</code></td><td class="r"><code>&quot;BANANA&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>tr(&quot;Hello&quot;, [&quot;a&quot; .. &quot;z&quot;, &quot;A&quot; .. &quot;Z&quot;], [&quot;n&quot; .. &quot;z&quot;, &quot;a&quot; .. &quot;m&quot;, &quot;N&quot; .. &quot;Z&quot;, &quot;A&quot; .. &quot;M&quot;])</code></td><td class="r"><code>&quot;Uryyb&quot;</code></td></tr>
+</table></div>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
+href="#grapheme"><code>grapheme</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#str"><code>str</code></a></p>
 <p><a id="transpose"></a></p>
 <h3 id="transposem-lists"><code>transpose(M)</code> (lists)</h3>
 <p>M\ by name (gp mattranspose)</p>
@@ -3452,6 +3489,17 @@ point named so</p>
 <h3 id="unicodeversion-text"><code>unicode.version()</code> (text)</h3>
 <p>the version of Unicode the text functions follow, [major, minor,
 update]</p>
+<p><a id="union"></a></p>
+<h3 id="unions-t-lists"><code>union(s, t)</code> (lists)</h3>
+<p>the elements in the list s or in t, each once, those of s first, in
+their order; of a set a set. An element is one with another where they
+are == (1 and 1.0; two records with the same parts), a null with a null.
+A record is no list: [key](r) and [value](r) are the lists of what it
+holds</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1, 2]._union([3, 2, 5])</code></td><td class="r"><code>[1,2,3,5]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]._union([])</code></td><td class="r"><code>[&quot;b&quot;,&quot;a&quot;]</code></td></tr>
+</table></div>
 <p><a id="unpack"></a></p>
 <h3 id="unpackb-t-data"><code>unpack(b, t)</code> (data)</h3>
 <p>the value the template t reads from the bytes b, all it read kept:
@@ -4599,6 +4647,14 @@ id="__core__no_numberop-x-core"><code>__CORE__.no_number(op, x)</code>
 <p>Calls: <a
 href="#__CORE__.not_number"><code>__CORE__.not_number</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.no_part"></a></p>
+<h3
+id="__core__no_partr-k-how-core"><code>__CORE__.no_part(r, k, how)</code>
+(<strong>CORE</strong>)</h3>
+<p>the error of r.k= v where the record r has no part k, with the form
+how that adds it (batch 132)</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.not_number"></a></p>
 <h3 id="__core__not_numberx-core"><code>__CORE__.not_number(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4840,29 +4896,31 @@ href="#or"><code>or</code></a></p>
 <h3
 id="__core__rand_countlabel-n-core"><code>__CORE__.rand_count(label, n)</code>
 (<strong>CORE</strong>)</h3>
-<p>a random stream's count (AOO 17, batch 74): none, or a whole number
-from 0; oo is the error that names it, never one value</p>
+<p>the count of a source of random draws (AOO 17, batch 74): none, or a
+whole number from 0; oo and anything else is the error that names it,
+never one value</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a></p>
-<p><a id="__CORE__.random_stream"></a></p>
+href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.random"></a></p>
 <h3
-id="__core__random_streamseed-oo-range-oo-range_ends-oo-grid-oo-core"><code class="long">__CORE__.random_stream(seed= oo, range= oo, range_ends= oo, grid= oo)</code>
+id="__core__randoml-seed-grid-core"><code>__CORE__.random(L, seed, grid)</code>
 (<strong>CORE</strong>)</h3>
-<p>random.stream(seed: s, range: [a .. b]): a handle of random values,
-each given once (AOE, batch 71): r._shift(n) the next n, a list,
-r._shift() the next one; the same seed gives the same values, in both
-runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with
-range: whole numbers from a to b, each as likely (no modulo bias); with
-grid: q (AOT, queue 388, batch 75), reals p/q in [0, 1), p a whole
-number from 0 to q - 1, each as likely, exact rationals on the grid 1/q,
-as random(2^62) gives its bound; neither: an error naming grid:, no
-hidden default; without seed: the system's entropy, never the same
-twice; a range written [a .. b] in the call goes by its ends
-(range_ends: [a, b]), never walked</p>
+<p>L._random(seed: s): the source of draws from the list L, a handle
+(ATN, batch 132): r._shift(n) the next n draws, a list, r._shift() the
+next one, each element as likely (no modulo bias), whether drawn before
+or not; with seed: the same draws each time, in both runtimes (ChaCha20,
+RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's
+entropy, never the same twice; a range [a .. b] is drawn from by its
+ends, never walked; with grid: q, real numbers from a to b, b left out:
+a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact
+rationals</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)</code></td><td class="r"><code>10</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)</code></td><td class="r"><code>[2,4,6,1,6]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [0 .. 1]._random(seed: 42, grid: 8)); r._shift(3)</code></td><td class="r"><code>[0.125,0.375,0.75]</code></td></tr>
 </table></div>
 <p>Calls: <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.rand_count"><code>__CORE__.rand_count</code></a>, <a
 href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>, <a
 href="#and"><code>and</code></a>, <a
@@ -5370,6 +5428,7 @@ cut in two); nothing else taken off</p>
 href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
+href="#nat"><code>nat</code></a>, <a
 href="#split"><code>split</code></a></p>
 <p><a id="__CORE__.str_contains"></a></p>
 <h3
@@ -6210,16 +6269,16 @@ href="#html.in_text"><code>html.in_text</code></a>, <a
 href="#html.str"><code>html.str</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#not"><code>not</code></a></p>
 <p><a id="html.escaped"></a></p>
-<h3 id="htmlescapedx-pairs-html"><code>html.escaped(x, pairs)</code>
+<h3
+id="htmlescapedx-record-become-html"><code>html.escaped(x, record become)</code>
 (html)</h3>
 <p>the text of x, a value of a place (a str as it is, else its text,
-that of a number or an url), with each [p, q] of</p>
-<p>pairs, in their order, p replaced by q; refused when it holds a 0
-byte. The bytes are read, not the characters: a mark behind a quote,
-"\"\u{301}", makes one character of the two, and a browser still ends
-the value at the quote</p>
+that of a number or an url), with each key of</p>
+<p>become changed into its value; refused when it holds a 0 byte. The
+bytes are read, not the characters: a mark behind a quote, "\"\u{301}",
+makes one character of the two, and a browser still ends the value at
+the quote</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#for"><code>for</code></a>, <a
 href="#html.str"><code>html.str</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
 <a href="#subst"><code>subst</code></a></p>

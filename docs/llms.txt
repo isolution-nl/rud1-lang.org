@@ -60,7 +60,7 @@ program's own, in a block `.str. { … }`, has its bare name too:
 | `apply(L, f)` | `L._apply(f)` | `[f(x) \| x <- L]` |
 | `select(L, p)` | `L._select(p)` | `[x \| x <- L, p(x)]` |
 | `fold(L, f, a)`, `scan(L, f, a)` | `L._fold(f, a)`, `L._scan(f, a)` | |
-| `match(s, re)`, `matchall(s, re)`, `subst(s, re, t)` | `s._match(re)`, `s._matchall(re)`, `s._subst(re, t)` | |
+| `match(s, re)`, `matchall(s, re)`, `subst(s, re, t)`, `subst(s, r)`, `tr(s, from, to)` | `s._match(re)`, `s._matchall(re)`, `s._subst(re, t)`, `s._subst(r)`, `s._tr(from, to)` | `r` a record: each key becomes its value |
 | `unpack(b, t)`, `pack(r, t)` | `b._unpack(t)`, `r._pack(t)` | |
 | `sort.[by: f](L)` | `L._sort.[by: f]()` | |
 
@@ -292,12 +292,18 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(s= "2026-31"); convert(s, [t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}])` is `b"31/2026"`
 - `dot(v, w)` (the same as `v._dot(w)`): the sum of the products of the elements of v and w at each place
   e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
+- `except(s, t)` (the same as `s._except(t)`): the elements of the list s that are not in t, each once, in the order of s; of a set a set
+  e.g. `["web", "db", "mail"]._except(["db"])` is `["web","mail"]`
 - `floor(x, @step[...1])` (the same as `x._floor(@step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
   e.g. `floor(-1/2)` is `-1`
 - `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: undef; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
 - `gcd(x, @y[...1])` (the same as `x._gcd(@y[...1])`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
   e.g. `gcd(12, 18)` is `6`
+- `has(s, x)` (the same as `s._has(x)`): whether x is an element of the list or the set s, == to one of them; a value of another kind never is
+  e.g. `[[1, 2]._has(2), [1, 2]._has("2"), set(["a", "b"])._has("b")]` is `[True,False,True]`
+- `intersect(s, t)` (the same as `s._intersect(t)`): the elements in both the list s and t, each once, in the order of s; of a set a set
+  e.g. `[3, 1, 2, 1]._intersect([1, 2, 7])` is `[1,2]`
 - `key(x)` (the same as `x._key()`): the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; [key](r) is the keys of a record (AUV)
   e.g. `my(r= [a: 1, 5: 2]); [key](r)` is `["a",5]`
 - `lcm(x, @y[...1])` (the same as `x._lcm(@y[...1])`): the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
@@ -312,6 +318,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
 - `prod(L, @f[...1])` (the same as `L._prod(@f[...1])`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
+- `random(L, seed= oo, grid= oo)` (the same as `L._random(seed= oo, grid= oo)`): one element of the list L, each as likely: random([1 .. 6]) a throw of a die, random(["red", "blue"]) a colour. For more than one, or for draws that can be repeated, take a source and draw from it: L._random(seed: 1), whose ._shift() is the next draw and ._shift(n) the next n
+  e.g. `random(["red", "red"])` is `"red"`
 - `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …), is_record(x); record(x) is x as one, an empty list the empty record [:] (AUV)
   e.g. `my(L= []); record(L)` is `[:]`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
@@ -332,7 +340,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `sqrtint(99)` is `9`
 - `sqrtnint(x, k)` (the same as `x._sqrtnint(k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
   e.g. `sqrtnint(1000, 3)` is `10`
-- `subst(s, r, t, count= oo)` (the same as `s._subst(r, t, count= oo)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
   e.g. `subst("ann@ bob@", re"(\w+)@", q"[\1]")` is `"[ann] [bob]"`
 - `sum(L, @f[...1])` (the same as `L._sum(@f[...1])`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -340,10 +348,14 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
 - `t(M)` (the same as `M._t()`): M._t() is M\, as transpose (A94.8)
   e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
+- `tr(s, from, to)` (the same as `s._tr(from, to)`): s with each character that stands in from changed into the one at the same place in to; the others stay. Both are a text, or a list of characters, so a range is written as the language has it: ["a" .. "z"]. The two are of one length. Of a [byte] s the bytes
+  e.g. `"banana"._tr("abn", "ABN")` is `"BANANA"`
 - `transpose(M)` (the same as `M._transpose()`): M\ by name (gp mattranspose)
   e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
 - `truncate(x, @step[...1])` (the same as `x._truncate(@step[...1])`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
   e.g. `truncate(-7/2)` is `-3`
+- `union(s, t)` (the same as `s._union(t)`): the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: [key](r) and [value](r) are the lists of what it holds
+  e.g. `[1, 2]._union([3, 2, 5])` is `[1,2,3,5]`
 - `valuation(x, p)` (the same as `x._valuation(p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
   e.g. `valuation(48, 2)` is `4`
 - `value(x)` (the same as `x._value()`): the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; [value](r) is the values of a record (AUV)
@@ -354,7 +366,7 @@ row is a form and the core's form it is another way of writing.
 Read standard input line by line (each line keeps its line end; `str.chomp(l)` drops it):
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.[case: upper](line))); 0;'
+$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.[case: upper](line)));'
 ONE
 TWO
 ```
@@ -521,13 +533,43 @@ $ rud1 -e 'say([ unicode(_1) | "ﬁ"._codepoint() ]); say(unicode("GRINNING FACE
 128512
 ```
 
-Random values come from a handle,
- `random.stream(seed: s, range: [a .. b])`, each given once by `r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.step.max`); ChaCha20, so the same seed gives the same values; without `range:` a real in [0, 1) of unlimited precision, its digits drawn as a rendering needs them:
+Random values are drawn from a list, `random(L)` one of its elements. `L._random(seed: s)` is a source, a handle, each draw given once by
+`r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.step.max`); ChaCha20, so the same seed gives the same draws, and none
+without a seed the same twice; `[0 .. 1]._random(seed: s, grid: q)` draws exact real numbers on the grid 1/q:
 
 ```sh
-$ rud1 -e 'my(dice= random.stream(seed: 42, range: [1 .. 6])); say(dice._shift(10));'
+$ rud1 -e 'my(dice= [1 .. 6]._random(seed: 42)); say(dice._shift(10));'
 [2,4,6,1,6,1,2,5,3,4]
+$ rud1 -e 'my(coin= ["heads", "tails"]._random(seed: 7)); say(coin._shift(3));'
+["heads","heads","tails"]
 ```
+
+What two lists share is asked by name, on lists and sets, each element once, in the order of the first; `split` and `join` work on lists
+and on a `[byte]` as on a text:
+
+```sh
+$ rud1 -e 'my(L= [3, 1, 3], M= [2, 1]); say(L._union(M), L._intersect(M), L._except(M), L._has(1));'
+[3,1,2][1][3]True
+$ rud1 -e 'say([1, 0, 2, 3]._split([0]), " ", [[1], [2, 3]]._join([0]), " ", [b"a", b"b"]._join(b","));'
+[[1], [2,3]] [1,0,2,3] b"a,b"
+```
+
+`subst` by a record changes each key into its value in one walk, the longest key first; `tr` each character into the one at its place:
+
+```sh
+$ rud1 -e 'say("a < b & c"._subst(["&": "&amp;", "<": "&lt;"])); say("cab"._tr(["a" .. "c"], ["A" .. "C"]));'
+a &lt; b &amp; c
+CAB
+```
+
+A type of your own says by what its values are compared, `to_cmp=`; `==`, `<`, `cmp`, `sort`, keys and sets go by it, `===` does not:
+
+```sh
+$ rud1 -e 'type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header("Accept"), b= header("ACCEPT")); say(a == b, a === b, #set([a, b]));'
+TrueFalse1
+```
+
+A record is no list: `is_list(r)` is False, and a `list` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.
 
 Everything bound is read (`!x` marks one unread on purpose), and every value goes somewhere:
 
@@ -561,7 +603,7 @@ A condition known when compiled is refused (the branch never runs); a jump is wr
 ```sh
 $ rud1 -e 'say(if(2 > 1, "yes", "no"));'
 1:22 error this branch never runs: the condition is always True
-$ rud1 -e 'for(x <- [1, 2, 3], if(x == 2, next()); say(x)); 0;'
+$ rud1 -e 'for(x <- [1, 2, 3], if(x == 2, next()); say(x));'
 1
 3
 ```
@@ -573,11 +615,12 @@ $ rud1 -e 'my(f(x)= { return x + 1 }); say(f(1));'
 1:19 error 'return' is a statement of most languages; rud1 writes the value last, or ._return(v) to leave early [E025cb9]
 ```
 
-A script that ends in a `for` whose body gives a value (dropped in each round) is warned; write the values, or end it with `0;`:
+A script that ends in a loop ends well, a round run or none. A `for` there whose body gives a value (dropped in each round) is warned; write
+the values, or drop them with `_=`:
 
 ```sh
 $ rud1 -e 'for(x <- [1, 2], x * 2);'
-1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or end the script with '0;' [W06dff3]
+1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with '_= …' [W06dff3]
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters

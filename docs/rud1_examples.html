@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ae; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -439,8 +439,7 @@ error that shows both ways.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(N= 3);
-for(i= 1, N, say(str.join(&quot; &quot;, [str(i * j) | j &lt;- [1..N]])));
-0;</code></td><td class="r"></td></tr>
+for(i= 1, N, say(str.join(&quot; &quot;, [str(i * j) | j &lt;- [1..N]])));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>1 2 3
 2 4 6
 3 6 9</code></td></tr>
@@ -475,8 +474,7 @@ loop one level up: below, a negative number ends its row.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
-for(r &lt;- rows, for(x &lt;- r, if(x &lt; 0, next(2)); say(x)));
-0;</code></td><td class="r"></td></tr>
+for(r &lt;- rows, for(x &lt;- r, if(x &lt; 0, next(2)); say(x)));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>1
 2
 5
@@ -1128,8 +1126,7 @@ my
   , n
   )
 );
-for(i= 1, 100, say(fizzbuzz(i)));
-0;</code></td><td class="r"></td></tr>
+for(i= 1, 100, say(fizzbuzz(i)));</code></td><td class="r"></td></tr>
 </table></div>
 <p>Output, the first 15 of 100 lines:</p>
 <pre class="text"><code>1

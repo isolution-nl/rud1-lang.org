@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -344,7 +344,6 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 [rud1]
 my(N= 3);
 for(i= 1, N, say(str.join(" ", [str(i * j) | j <- [1..N]])));
-0;
 ```
 
 Output:
@@ -393,7 +392,6 @@ loop one level up: below, a negative number ends its row.
 [rud1]
 my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
 for(r <- rows, for(x <- r, if(x < 0, next(2)); say(x)));
-0;
 ```
 
 Output:
@@ -1162,7 +1160,6 @@ my
   )
 );
 for(i= 1, 100, say(fizzbuzz(i)));
-0;
 ```
 
 Output, the first 15 of 100 lines:

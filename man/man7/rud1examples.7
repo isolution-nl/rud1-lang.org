@@ -391,7 +391,6 @@ ran no round has no value.
 [rud1]
 my(N= 3);
 for(i= 1, N, say(str.join(\(dq \(dq, [str(i * j) | j <\- [1..N]])));
-0;
 .EE
 .PP
 Output:
@@ -448,7 +447,6 @@ below, a negative number ends its row.
 [rud1]
 my(rows= [[1, 2, \-1, 4], [5, \-1, 7], [8, 9]]);
 for(r <\- rows, for(x <\- r, if(x < 0, next(2)); say(x)));
-0;
 .EE
 .PP
 Output:
@@ -1443,7 +1441,6 @@ my
   )
 );
 for(i= 1, 100, say(fizzbuzz(i)));
-0;
 .EE
 .PP
 Output, the first 15 of 100 lines:

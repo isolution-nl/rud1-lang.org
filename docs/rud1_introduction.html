@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ae; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -498,16 +498,16 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
 <p>A loop has a value: that of its last round, or what <code>leave(, v)</code> gives it, and <code>undef</code> when
-no round ran. A script that ends in a <code>while</code>, or in an <code>if</code> without "else", can so end without
-a value, which is a failure ("Errors are states"); one that ends in a <code>for</code> whose body gives a
+no round ran. A script that ends in a loop is done, no round run or many; one that ends in an <code>if</code> without
+"else" can end without a value, which is a failure ("Errors are states"), and one that ends in a <code>for</code> whose body gives a
 value in each round drops those values (a body that writes, <code>say(…)</code>, gives none to keep). The
 compiler warns on every run:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>for(i &lt;- [1, 2, 3], i^2)</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>9</code></td></tr>
-<tr><td class="e" title="standard error"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or end the script with &#39;0;&#39; [W06dff3]</code></td></tr>
+<tr><td class="e" title="standard error"><code>019.rud:1:1 warning: the script ends in a &#39;for&#39; whose body&#39;s value is dropped in each round: write it with say(…), or drop it with &#39;_= …&#39; [W06dff3]</code></td></tr>
 </table></div>
-<p>End such a script with <code>0;</code>, or write the values: <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>.</p>
+<p>Write the values, <code class="long">for(i &lt;- [1, 2, 3], say(i^2))</code>, or drop them on purpose, <code>_= i^2</code>.
+A program that ends in a loop needs nothing after it.</p>
 <h2 id="lists">Lists</h2>
 <p>A list is written <code>[a, b, c]</code> and can hold anything. <code>#v</code> is its length, <code>~</code> joins two
 lists, <code>~*</code> repeats one. <code>[a..b]</code> is the range from <code>a</code> to <code>b</code>, both included, and it is
@@ -572,6 +572,17 @@ of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever t
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p &lt;- [value](price), !is_null(p)])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name | [name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
+</table></div>
+<p>What two lists share is asked by name, and random values are drawn from a list, a die or the
+sides of a coin; the same seed gives the same draws. A text is changed by a record, each key
+into its value, and characters by two ranges. A type of your own may say by what its values are
+compared: a header's name is the same in any case of its letters, so <code>==</code>, <code>sort</code>, a set and
+a record's keys take it so, and only <code>===</code> tells the two spellings apart.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(ann= [&quot;tea&quot;, &quot;milk&quot;, &quot;tea&quot;], bo= [&quot;milk&quot;, &quot;salt&quot;]); [ann._union(bo), ann._intersect(bo), ann._except(bo), bo._has(&quot;tea&quot;)]</code></td><td class="r"><code>[[&quot;tea&quot;,&quot;milk&quot;,&quot;salt&quot;], [&quot;milk&quot;], [&quot;tea&quot;],False]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)</code></td><td class="r"><code>[2,4,6,1,6]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;tea &lt; 3&quot;._subst([&quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;]), &quot;cab&quot;._tr([&quot;a&quot; .. &quot;c&quot;], [&quot;A&quot; .. &quot;C&quot;])]</code></td><td class="r"><code>[&quot;tea &amp;lt; 3&quot;,&quot;CAB&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header(&quot;Accept&quot;), b= header(&quot;ACCEPT&quot;)); [a == b, a === b, #set([a, b])]</code></td><td class="r"><code>[True,False,1]</code></td></tr>
 </table></div>
 <h2 id="strings-and-bytes">Strings and bytes</h2>
 <p>A <code>str</code> is text, always well-formed UTF-8, written between double quotes with the escapes
@@ -704,8 +715,7 @@ to ask for a type, whether the value comes from a variable or from outside.</p>
 <p>With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(numbers(s)= [sint(w) | w &lt;- str.splitw(s)]);
-for(line &lt;- stdin, say(numbers(line), &quot; sum &quot;, sum(numbers(line))));
-0;</code></td><td class="r"></td></tr>
+for(line &lt;- stdin, say(numbers(line), &quot; sum &quot;, sum(numbers(line))));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[12,30] sum 42
 [7,-8,1] sum 0</code></td></tr>
 </table></div>
@@ -780,9 +790,9 @@ below 0, the most bytes <code>unpack(t)</code> keeps of a pipe.</p>
 <h2 id="deterministic">Deterministic</h2>
 <p>The prototype's evaluator is a function in Lean: the same program on the same input gives the
 same result and output. A template gives one reading of its data. Decided for the release:
-<code>random()</code> with a seed repeats its numbers; proposed: sums run in parallel add in a fixed
+<code>L._random(seed: 1)</code> repeats its draws; proposed: sums run in parallel add in a fixed
 order, so that floats come out the same. Two things are not fixed, by design (decided):
-<code>random()</code> without a seed, and the order of the lines that pure code running in parallel
+<code>L._random()</code> without a seed, and the order of the lines that pure code running in parallel
 writes.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
 <div class="tw"><table class="key">

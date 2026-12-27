@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -79,7 +79,6 @@ The check that `my(uint x= -1)` does not make, written out:
 | `x -> x^2` | decided | `<function (x) at 1:1>` (TE, 2026-11-26: a lambda shows its parameters and place) | — |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` |
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:39 error f(2): a uint is no str by itself: write "2" or str(2)` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` |
-| `{ amend((r) -> 9); 5 }` | proposed | `1:3 error undeclared 'amend'` | — |
 | `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error '_' is the sink, _= e: it is never bound and never read` (AAE) | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — |
@@ -97,7 +96,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
 | `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m.[a:]= 42; m.a \\ 42` |
-| `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` |
+| `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38) | `+3 - 5 \\ -2` |
 | `2^0.5` | open | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | decided | `0.0` (no negative zero: a bug of the prototype's float) | — |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — |
@@ -345,7 +344,7 @@ each with what it prints now:
   `b"…"` literal of 240000 bytes. From the Handover: the Lean prototype writes its output after
   the run and fetches standard input whole at the first read, so it is not interactive.
 - Since generation 38 a `uint` below 0 is the state `underflow`, not an `error`; it carries no
-  message (under `{underflow: keep}`, not built, the `sint` result; of literals alone, `3 - 5`, the fold gives the `sint` -2).\
+  message (of literals alone, `3 - 5`, the fold gives the `sint` -2).\
   `[rud1] my(a= 3); a - 5 \\ we exited <underflow> at 1:11`
 - Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.\
   `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at 1:26`

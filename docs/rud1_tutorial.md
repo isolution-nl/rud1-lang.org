@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -194,7 +194,6 @@ my
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
 for(g <- groups, ._sayf("%s: %s", g, meets(rule, g)));
-0;
 ```
 
 ```text
@@ -233,7 +232,6 @@ my
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
 for(groups, ._sayf("%s: %s", _1, meets(rule, _1)));
-0;
 ```
 
 Shortest of all, the `@` of the spread in front of the list, which calls
@@ -390,7 +388,6 @@ for
   , format.sprintf("%d %d\n", h.x, lift(f(h.x)))
   )
 );
-0;
 ```
 
 ```text
@@ -430,7 +427,6 @@ if
 , ._sayf("shasum failed: %s", st)
 , ._sayf("%s: %s", paper, line._splitw()[0])
 );
-0;
 ```
 
 With `-w=1`:
@@ -460,7 +456,6 @@ my
 my.mut(asked= []);
 for(h <- holders, asked~= [task([do: () -> ask(h), timeout: 2])._run()]);
 for(t <- asked, print(t._await()));
-0;
 ```
 
 With `-w=1`:
@@ -505,7 +500,6 @@ c._print(fs.read(name ~ ".share"));
 c._close();  \\ close early, because we should
 
 print(bob._await());
-0;
 ```
 
 With `-w=1`:
@@ -562,7 +556,7 @@ we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of
   in html.address at lib/___0/__m/html.rud:169:56
   in in_value at lib/___0/__m/html.rud:169:47
   in attribute at lib/___0/__m/html.rud:150:15
-  in element at lib/___0/__m/html.rud:135:23
+  in element at lib/___0/__m/html.rud:132:23
   in in_text at lib/___0/__m/html.rud:190:5
   in html at lib/___0/__m/html.rud:189:3
   in html at lib/___0/__m/html.rud:179:3

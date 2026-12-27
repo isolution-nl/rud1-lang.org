@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ad; released: 0.4.0)</small>
+<small>(v0.5.80ae; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -33,7 +33,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.str`](#hash.str)
 - **html**: [`html`](#html), [`html.html`](#html.html), [`html.str`](#html.str)
 - **io**: [`.buffer`](#.buffer), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunk`](#.chunk), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`fold`](#fold), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`random.stream`](#random.stream), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`except`](#except), [`fold`](#fold), [`has`](#has), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`intersect`](#intersect), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`union`](#union), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
@@ -42,7 +42,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **syslog**: [`syslog`](#syslog)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`subst`](#subst), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
+- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`key.value`](#key.value), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
@@ -311,7 +311,7 @@ the separator p of the items of the handle h, "\\n" by default: str(h) reads up 
 <a id=".shift"></a>
 ### `r._shift(n)` (numbers)
 
-the next n values of the random stream r, a list, each given once; r.\_shift() the next one (AOE, batch 71): random.stream(seed: 42, range: \[1 .. 6\]).\_shift(10)
+the next n draws of the source r, a list; r.\_shift() the next one (ATN, batch 132): \[1 .. 6\].\_random(seed: 42).\_shift(10)
 
 <a id=".signal"></a>
 ### `t._signal(n)` (tasks)
@@ -1240,6 +1240,16 @@ the error state with the message msg: the run ends with it unless a guard takes 
 
 the error state with the message fmt filled in by v, as sayf: errorf("bad %d", 3)
 
+<a id="except"></a>
+### `except(s, t)` (lists)
+
+the elements of the list s that are not in t, each once, in the order of s; of a set a set
+
+```
+? ["web", "db", "mail"]._except(["db"])
+> ["web","mail"]
+```
+
 <a id="exit"></a>
 ### `exit(n, @msg[...1])` (program)
 
@@ -1500,6 +1510,16 @@ the characters (grapheme clusters) of the str s, a list of str; "".\_join(L) the
 
 the value of e, or, where e is an error (or another state), h applied to it: guard(1/x, e -\> 0)
 
+<a id="has"></a>
+### `has(s, x)` (lists)
+
+whether x is an element of the list or the set s, == to one of them; a value of another kind never is
+
+```
+? [[1, 2]._has(2), [1, 2]._has("2"), set(["a", "b"])._has("b")]
+> [True,False,True]
+```
+
 <a id="hash"></a>
 ### `hash` (hash)
 
@@ -1666,6 +1686,16 @@ the aspect of bytes as 64-bit two's complement whole numbers, little-endian
 ### `int8` (types)
 
 the aspect of bytes as signed bytes, -128 to 127
+
+<a id="intersect"></a>
+### `intersect(s, t)` (lists)
+
+the elements in both the list s and t, each once, in the order of s; of a set a set
+
+```
+? [3, 1, 2, 1]._intersect([1, 2, 7])
+> [1,2]
+```
 
 <a id="is_T"></a>
 ### `is_T(x)` (types)
@@ -2040,19 +2070,16 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 Calls: [`__CORE__.total`](#__CORE__.total)
 
 <a id="random"></a>
-### `random` (numbers)
+### `random(L, seed= oo, grid= oo)` (numbers)
 
-the name space of random values: random.stream(seed: s, range: \[a .. b\]), a handle of them, each given once by r.\_shift(n)
-
-<a id="random.stream"></a>
-### `random.stream(seed= oo, range= oo, range_ends= oo, grid= oo)` (lists)
-
-a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals p/q in \[0, 1), p a whole number from 0 to q - 1, each as likely, exact rationals on the grid 1/q, as random(2\^62) gives its bound; neither: an error naming grid:, no hidden default; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
+one element of the list L, each as likely: random(\[1 .. 6\]) a throw of a die, random(\["red", "blue"\]) a colour. For more than one, or for draws that can be repeated, take a source and draw from it: L.\_random(seed: 1), whose .\_shift() is the next draw and .\_shift(n) the next n
 
 ```
-? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
-> 10
+? random(["red", "red"])
+> "red"
 ```
+
+Calls: [`__CORE__.random`](#__CORE__.random)
 
 <a id="rat"></a>
 ### `rat(x)` (types)
@@ -2653,18 +2680,20 @@ after use(\_perlish): an alias of str.\[case: upper\] (spec §7a)
 after use(\_perlish): an alias of str.\[case.first: title\] (spec §7a)
 
 <a id="subst"></a>
-### `subst(s, r, t, count= oo)` (text)
+### `subst(s, r, t= oo, count= oo)` (text)
 
-s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function)
+s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
 
 ```
 ? subst("ann@ bob@", re"(\w+)@", q"[\1]")
 > "[ann] [bob]"
 ? subst("Ada Lovelace", re"(?P<first>\w+) (?P<last>\w+)", (m) -> m.last.text ~ ", " ~ m.first.text)
 > "Lovelace, Ada"
+? "a < b & c"._subst(["&": "&amp;", "<": "&lt;"])
+> "a &lt; b &amp; c"
 ```
 
-Calls: [`error`](#error), [`if`](#if), [`t`](#t)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`t`](#t)
 
 <a id="sum"></a>
 ### `sum(L, @f[...1])` (numbers)
@@ -2739,6 +2768,20 @@ a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or
 ### `today()` (program)
 
 today's date in UTC, a str, 2026-12-12
+
+<a id="tr"></a>
+### `tr(s, from, to)` (text)
+
+s with each character that stands in from changed into the one at the same place in to; the others stay. Both are a text, or a list of characters, so a range is written as the language has it: \["a" .. "z"\]. The two are of one length. Of a \[byte\] s the bytes
+
+```
+? "banana"._tr("abn", "ABN")
+> "BANANA"
+? tr("Hello", ["a" .. "z", "A" .. "Z"], ["n" .. "z", "a" .. "m", "N" .. "Z", "A" .. "M"])
+> "Uryyb"
+```
+
+Calls: [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`str`](#str)
 
 <a id="transpose"></a>
 ### `transpose(M)` (lists)
@@ -2975,6 +3018,18 @@ the record of the code point x (its name:, …); of a str, the code point named 
 ### `unicode.version()` (text)
 
 the version of Unicode the text functions follow, \[major, minor, update\]
+
+<a id="union"></a>
+### `union(s, t)` (lists)
+
+the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: \[key\](r) and \[value\](r) are the lists of what it holds
+
+```
+? [1, 2]._union([3, 2, 5])
+> [1,2,3,5]
+? ["b", "a", "b"]._union([])
+> ["b","a"]
+```
 
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
@@ -3845,6 +3900,13 @@ why x, an argument of the call op, is no number
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`if`](#if)
 
+<a id="__CORE__.no_part"></a>
+### `__CORE__.no_part(r, k, how)` (__CORE__)
+
+the error of r.k= v where the record r has no part k, with the form how that adds it (batch 132)
+
+Calls: [`error`](#error), [`if`](#if), [`str`](#str)
+
 <a id="__CORE__.not_number"></a>
 ### `__CORE__.not_number(x)` (__CORE__)
 
@@ -4003,21 +4065,23 @@ Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`__CORE__.kind`](#__CORE__.kind),
 <a id="__CORE__.rand_count"></a>
 ### `__CORE__.rand_count(label, n)` (__CORE__)
 
-a random stream's count (AOO 17, batch 74): none, or a whole number from 0; oo is the error that names it, never one value
+the count of a source of random draws (AOO 17, batch 74): none, or a whole number from 0; oo and anything else is the error that names it, never one value
 
-Calls: [`error`](#error), [`if`](#if)
+Calls: [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or)
 
-<a id="__CORE__.random_stream"></a>
-### `__CORE__.random_stream(seed= oo, range= oo, range_ends= oo, grid= oo)` (__CORE__)
+<a id="__CORE__.random"></a>
+### `__CORE__.random(L, seed, grid)` (__CORE__)
 
-random.stream(seed: s, range: \[a .. b\]): a handle of random values, each given once (AOE, batch 71): r.\_shift(n) the next n, a list, r.\_shift() the next one; the same seed gives the same values, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); with range: whole numbers from a to b, each as likely (no modulo bias); with grid: q (AOT, queue 388, batch 75), reals p/q in \[0, 1), p a whole number from 0 to q - 1, each as likely, exact rationals on the grid 1/q, as random(2\^62) gives its bound; neither: an error naming grid:, no hidden default; without seed: the system's entropy, never the same twice; a range written \[a .. b\] in the call goes by its ends (range\_ends: \[a, b\]), never walked
+L.\_random(seed: s): the source of draws from the list L, a handle (ATN, batch 132): r.\_shift(n) the next n draws, a list, r.\_shift() the next one, each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
 
 ```
-? my(dice= random.stream(seed: 42, range: [1 .. 6])); #dice._shift(10)
-> 10
+? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
+> [2,4,6,1,6]
+? my(r= [0 .. 1]._random(seed: 42, grid: 8)); r._shift(3)
+> [0.125,0.375,0.75]
 ```
 
-Calls: [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.range_chars"></a>
 ### `__CORE__.range_chars(a, c)` (__CORE__)
@@ -4401,7 +4465,7 @@ str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which i
 > ["one","two","three","\u{0a}"]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`nat`](#nat), [`split`](#split)
 
 <a id="__CORE__.str_contains"></a>
 ### `__CORE__.str_contains(s, t)` (__CORE__)
@@ -5033,13 +5097,13 @@ the element that the record r is: its tag, its attributes, its parts; see in\_te
 Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.attribute`](#html.attribute), [`html.in_text`](#html.in_text), [`html.str`](#html.str), [`if`](#if), [`not`](#not)
 
 <a id="html.escaped"></a>
-### `html.escaped(x, pairs)` (html)
+### `html.escaped(x, record become)` (html)
 
-the text of x, a value of a place (a str as it is, else its text, that of a number or an url), with each \[p, q\] of
+the text of x, a value of a place (a str as it is, else its text, that of a number or an url), with each key of
 
-pairs, in their order, p replaced by q; refused when it holds a 0 byte. The bytes are read, not the characters: a mark behind a quote, "\\"\\u{301}", makes one character of the two, and a browser still ends the value at the quote
+become changed into its value; refused when it holds a 0 byte. The bytes are read, not the characters: a mark behind a quote, "\\"\\u{301}", makes one character of the two, and a browser still ends the value at the quote
 
-Calls: [`error`](#error), [`for`](#for), [`html.str`](#html.str), [`if`](#if), [`match`](#match), [`subst`](#subst)
+Calls: [`error`](#error), [`html.str`](#html.str), [`if`](#if), [`match`](#match), [`subst`](#subst)
 
 <a id="html.in_text"></a>
 ### `html.in_text(html h, bool ink)` (html)

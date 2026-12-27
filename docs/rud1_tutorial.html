@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ae; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -325,8 +325,7 @@ A rule is a record, built by two small functions, and judged by a third:</p>
   )
 );
 my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
-for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));
-0;</code></td><td class="r"></td></tr>
+for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code>[&quot;Bob&quot;,&quot;Cas&quot;]: False
 [&quot;Dee&quot;,&quot;Cas&quot;]: True
@@ -358,8 +357,7 @@ for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));
   )
 );
 my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
-for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));
-0;</code></td><td class="r"></td></tr>
+for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));</code></td><td class="r"></td></tr>
 </table></div>
 <p>Shortest of all, the <code>@</code> of the spread in front of the list, which calls
 <code>._sayf</code> once for each element:</p>
@@ -482,8 +480,7 @@ for
   ( h.name ~ &quot;.share&quot;
   , format.sprintf(&quot;%d %d\n&quot;, h.x, lift(f(h.x)))
   )
-);
-0;</code></td><td class="r"></td></tr>
+);</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
@@ -510,8 +507,7 @@ if
 ( st
 , ._sayf(&quot;shasum failed: %s&quot;, st)
 , ._sayf(&quot;%s: %s&quot;, paper, line._splitw()[0])
-);
-0;</code></td><td class="r"></td></tr>
+);</code></td><td class="r"></td></tr>
 </table></div>
 <p>With <code>-w=1</code>:</p>
 <pre class="text"><code class="long">will.txt: 9e045e4b23d45c21a72cdec4e8ace921604a7b9ad07a6abdeafeec4b3d07767b</code></pre>
@@ -531,8 +527,7 @@ answer within two seconds ends that task with an error instead of a wait forever
 
 my.mut(asked= []);
 for(h &lt;- holders, asked~= [task([do: () -&gt; ask(h), timeout: 2])._run()]);
-for(t &lt;- asked, print(t._await()));
-0;</code></td><td class="r"></td></tr>
+for(t &lt;- asked, print(t._await()));</code></td><td class="r"></td></tr>
 </table></div>
 <p>With <code>-w=1</code>:</p>
 <pre class="text"><code>1 998232724755200468
@@ -567,8 +562,7 @@ my
 c._print(fs.read(name ~ &quot;.share&quot;));
 c._close();  \\ close early, because we should
 
-print(bob._await());
-0;</code></td><td class="r"></td></tr>
+print(bob._await());</code></td><td class="r"></td></tr>
 </table></div>
 <p>With <code>-w=1</code>:</p>
 <pre class="text"><code>2 2247221382196992558</code></pre>
@@ -605,7 +599,7 @@ say(html([tag: a, href: home, part: &quot;Cas&quot;]));</code></td><td class="r"
   in html.address at lib/___0/__m/html.rud:169:56
   in in_value at lib/___0/__m/html.rud:169:47
   in attribute at lib/___0/__m/html.rud:150:15
-  in element at lib/___0/__m/html.rud:135:23
+  in element at lib/___0/__m/html.rud:132:23
   in in_text at lib/___0/__m/html.rud:190:5
   in html at lib/___0/__m/html.rud:189:3
   in html at lib/___0/__m/html.rud:179:3

@@ -534,11 +534,11 @@ compound assignment such as \f[CR]r\(ti= [\&...]\f[R] to a
 .PP
 A loop has a value: that of its last round, or what
 \f[CR]leave(, v)\f[R] gives it, and \f[CR]undef\f[R] when no round ran.
-A script that ends in a \f[CR]while\f[R], or in an \f[CR]if\f[R] without
-\(dqelse\(dq, can so end without a value, which is a failure (\(dqErrors
-are states\(dq); one that ends in a \f[CR]for\f[R] whose body gives a
-value in each round drops those values (a body that writes,
-\f[CR]say(\&...)\f[R], gives none to keep).
+A script that ends in a loop is done, no round run or many; one that
+ends in an \f[CR]if\f[R] without \(dqelse\(dq can end without a value,
+which is a failure (\(dqErrors are states\(dq), and one that ends in a
+\f[CR]for\f[R] whose body gives a value in each round drops those values
+(a body that writes, \f[CR]say(\&...)\f[R], gives none to keep).
 The compiler warns on every run:
 .IP
 .EX
@@ -549,17 +549,17 @@ for(i <\- [1, 2, 3], i\(ha2)
 Output:
 .IP
 .EX
-9
 .EE
 .PP
 Standard error:
 .IP
 .EX
-019.rud:1:1 warning: the script ends in a \(aqfor\(aq whose body\(aqs value is dropped in each round: write it with say(\&...), or end the script with \(aq0;\(aq [W06dff3]
+019.rud:1:1 warning: the script ends in a \(aqfor\(aq whose body\(aqs value is dropped in each round: write it with say(\&...), or drop it with \(aq_= \&...\(aq [W06dff3]
 .EE
 .PP
-End such a script with \f[CR]0;\f[R], or write the values:
-\f[CR]for(i <\- [1, 2, 3], say(i\(ha2))\f[R].
+Write the values, \f[CR]for(i <\- [1, 2, 3], say(i\(ha2))\f[R], or drop
+them on purpose, \f[CR]_= i\(ha2\f[R].
+A program that ends in a loop needs nothing after it.
 .SH Lists
 A list is written \f[CR][a, b, c]\f[R] and can hold anything.
 \f[CR]#v\f[R] is its length, \f[CR]\(ti\f[R] joins two lists,
@@ -685,6 +685,27 @@ holds.
 > [\(dqfive\(dq,\(dqa list\(dq, [5, [1,2]]]
 ? my(rows= [[name: \(dqAnn\(dq, age: 30], [name: \(dqBo\(dq, age: 7]]); [name | [name:, age: a] <\- rows, a < 18]
 > [\(dqBo\(dq]
+.EE
+.PP
+What two lists share is asked by name, and random values are drawn from
+a list, a die or the sides of a coin; the same seed gives the same
+draws.
+A text is changed by a record, each key into its value, and characters
+by two ranges.
+A type of your own may say by what its values are compared: a
+header\(aqs name is the same in any case of its letters, so
+\f[CR]==\f[R], \f[CR]sort\f[R], a set and a record\(aqs keys take it so,
+and only \f[CR]===\f[R] tells the two spellings apart.
+.IP
+.EX
+? my(ann= [\(dqtea\(dq, \(dqmilk\(dq, \(dqtea\(dq], bo= [\(dqmilk\(dq, \(dqsalt\(dq]); [ann._union(bo), ann._intersect(bo), ann._except(bo), bo._has(\(dqtea\(dq)]
+> [[\(dqtea\(dq,\(dqmilk\(dq,\(dqsalt\(dq], [\(dqmilk\(dq], [\(dqtea\(dq],False]
+? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
+> [2,4,6,1,6]
+? [\(dqtea < 3\(dq._subst([\(dq&\(dq: \(dq&amp;\(dq, \(dq<\(dq: \(dq&lt;\(dq]), \(dqcab\(dq._tr([\(dqa\(dq .. \(dqc\(dq], [\(dqA\(dq .. \(dqC\(dq])]
+> [\(dqtea &lt; 3\(dq,\(dqCAB\(dq]
+? type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header(\(dqAccept\(dq), b= header(\(dqACCEPT\(dq)); [a == b, a === b, #set([a, b])]
+> [True,False,1]
 .EE
 .SH Strings and bytes
 A \f[CR]str\f[R] is text, always well\-formed UTF\-8, written between
@@ -935,7 +956,6 @@ line feed:
 [rud1]
 my(numbers(s)= [sint(w) | w <\- str.splitw(s)]);
 for(line <\- stdin, say(numbers(line), \(dq sum \(dq, sum(numbers(line))));
-0;
 .EE
 .PP
 Output:
@@ -1085,10 +1105,10 @@ keeps of a pipe.
 The prototype\(aqs evaluator is a function in Lean: the same program on
 the same input gives the same result and output.
 A template gives one reading of its data.
-Decided for the release: \f[CR]random()\f[R] with a seed repeats its
-numbers; proposed: sums run in parallel add in a fixed order, so that
+Decided for the release: \f[CR]L._random(seed: 1)\f[R] repeats its
+draws; proposed: sums run in parallel add in a fixed order, so that
 floats come out the same.
-Two things are not fixed, by design (decided): \f[CR]random()\f[R]
+Two things are not fixed, by design (decided): \f[CR]L._random()\f[R]
 without a seed, and the order of the lines that pure code running in
 parallel writes.
 .SH Where to go next
