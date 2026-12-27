@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -113,7 +113,7 @@ rustfmt do for theirs.
 
 A name declared with `my(…)` can't be assigned again; `my.mut(…)` makes it changeable.
 Values are immutable: if `w` is a (dynamic or fixed length)
-array, then `w[0]= 9` builds a new list and rebinds `w`, and `w._sort()` on such a
+array, then `w[0]= 9` builds a new list and rebinds `w`, and `sort(w);` on such a
 name sorts `w` itself; a copy taken before keeps its value. A function
 reads no `mut` of the code around it (2026-12-09, a compile error naming the fix): the value comes in as an argument.
 

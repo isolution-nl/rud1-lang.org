@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -381,7 +381,7 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
     the `_1` is the failed result itself, not a function, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
-    `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:]))` writes
+    `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:].v))` writes
     `x [E08a3db]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as

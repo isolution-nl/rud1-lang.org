@@ -329,7 +329,7 @@ and as positions: every second element, the reverse.
 \f[B]Named lists.\f[R] A record is a list with names on its elements.
 .IP
 .EX
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, [key](p)]  \(rs\(rs> [1,2,2, [\(dqx\(dq,\(dqy\(dq]]
+[rud1] my(p= [x: 1, y: 2], k= \(dqy\(dq); [p.x, p[k], #p, [key](p)]  \(rs\(rs> [1,2,2, [\(dqx\(dq,\(dqy\(dq]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \(rs\(rs> [x:11,y:2]
 [rud1] [x: 1] \(ti [2, y: 3]  \(rs\(rs> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <\- L]  \(rs\(rs> [2,12]

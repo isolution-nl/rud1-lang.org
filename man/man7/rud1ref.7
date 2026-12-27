@@ -108,7 +108,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]html.str\f[R]
 .IP \(bu 2
 \f[B]io\f[R]: \f[CR].buffer\f[R], \f[CR].buffer.mode\f[R],
-\f[CR].buffer.size\f[R], \f[CR].chunks\f[R], \f[CR].close\f[R],
+\f[CR].buffer.size\f[R], \f[CR].chunk\f[R], \f[CR].close\f[R],
 \f[CR].default\f[R], \f[CR].does_chomp\f[R], \f[CR].dup2\f[R],
 \f[CR].flush\f[R], \f[CR].print\f[R], \f[CR].read\f[R],
 \f[CR].read.max\f[R], \f[CR].say\f[R], \f[CR].sep\f[R],
@@ -124,23 +124,22 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]lists\f[R]: \f[CR].[\&...]\f[R], \f[CR].delete\f[R],
 \f[CR]apply\f[R], \f[CR]call\f[R], \f[CR]cmp\f[R], \f[CR]col\f[R],
-\f[CR]delete\f[R], \f[CR]dict\f[R], \f[CR]dot\f[R], \f[CR]fold\f[R],
-\f[CR]int.max\f[R], \f[CR]int.min\f[R], \f[CR]int.prod\f[R],
-\f[CR]int.sort\f[R], \f[CR]int.sum\f[R], \f[CR]len\f[R],
-\f[CR]named\f[R], \f[CR]nat.max\f[R], \f[CR]nat.min\f[R],
-\f[CR]nat.prod\f[R], \f[CR]nat.sort\f[R], \f[CR]nat.sum\f[R],
-\f[CR]random.stream\f[R], \f[CR]rat.max\f[R], \f[CR]rat.min\f[R],
-\f[CR]rat.prod\f[R], \f[CR]rat.sort\f[R], \f[CR]rat.sum\f[R],
-\f[CR]repeat\f[R], \f[CR]reverse\f[R], \f[CR]scan\f[R],
-\f[CR]select\f[R], \f[CR]set\f[R], \f[CR]sint.max\f[R],
-\f[CR]sint.min\f[R], \f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R],
-\f[CR]sint.sum\f[R], \f[CR]sort\f[R], \f[CR]srat.max\f[R],
-\f[CR]srat.min\f[R], \f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R],
-\f[CR]srat.sum\f[R], \f[CR]swap\f[R], \f[CR]t\f[R],
-\f[CR]transpose\f[R], \f[CR]uint.max\f[R], \f[CR]uint.min\f[R],
-\f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R],
-\f[CR]urat.max\f[R], \f[CR]urat.min\f[R], \f[CR]urat.prod\f[R],
-\f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
+\f[CR]delete\f[R], \f[CR]dot\f[R], \f[CR]fold\f[R], \f[CR]int.max\f[R],
+\f[CR]int.min\f[R], \f[CR]int.prod\f[R], \f[CR]int.sort\f[R],
+\f[CR]int.sum\f[R], \f[CR]len\f[R], \f[CR]named\f[R],
+\f[CR]nat.max\f[R], \f[CR]nat.min\f[R], \f[CR]nat.prod\f[R],
+\f[CR]nat.sort\f[R], \f[CR]nat.sum\f[R], \f[CR]random.stream\f[R],
+\f[CR]rat.max\f[R], \f[CR]rat.min\f[R], \f[CR]rat.prod\f[R],
+\f[CR]rat.sort\f[R], \f[CR]rat.sum\f[R], \f[CR]repeat\f[R],
+\f[CR]reverse\f[R], \f[CR]scan\f[R], \f[CR]select\f[R], \f[CR]set\f[R],
+\f[CR]sint.max\f[R], \f[CR]sint.min\f[R], \f[CR]sint.prod\f[R],
+\f[CR]sint.sort\f[R], \f[CR]sint.sum\f[R], \f[CR]sort\f[R],
+\f[CR]srat.max\f[R], \f[CR]srat.min\f[R], \f[CR]srat.prod\f[R],
+\f[CR]srat.sort\f[R], \f[CR]srat.sum\f[R], \f[CR]swap\f[R],
+\f[CR]t\f[R], \f[CR]transpose\f[R], \f[CR]uint.max\f[R],
+\f[CR]uint.min\f[R], \f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R],
+\f[CR]uint.sum\f[R], \f[CR]urat.max\f[R], \f[CR]urat.min\f[R],
+\f[CR]urat.prod\f[R], \f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
 .IP \(bu 2
 \f[B]numbers\f[R]: \f[CR].shift\f[R], \f[CR]Euler\f[R], \f[CR]Mod\f[R],
 \f[CR]Pi\f[R], \f[CR]abs\f[R], \f[CR]binomial\f[R], \f[CR]ceil\f[R],
@@ -219,13 +218,14 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
 \f[CR]UTF_32BE\f[R], \f[CR]UTF_32LE\f[R], \f[CR]UTF_8\f[R],
 \f[CR][byte]\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R], \f[CR]decimal\f[R],
-\f[CR]f64\f[R], \f[CR]int\f[R], \f[CR]int16\f[R], \f[CR]int16be\f[R],
-\f[CR]int16le\f[R], \f[CR]int24\f[R], \f[CR]int24be\f[R],
-\f[CR]int24le\f[R], \f[CR]int32\f[R], \f[CR]int32be\f[R],
-\f[CR]int32le\f[R], \f[CR]int64\f[R], \f[CR]int64be\f[R],
-\f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]is_T\f[R], \f[CR]key\f[R],
-\f[CR]list\f[R], \f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R],
-\f[CR]real\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
+\f[CR]dict\f[R], \f[CR]f64\f[R], \f[CR]int\f[R], \f[CR]int16\f[R],
+\f[CR]int16be\f[R], \f[CR]int16le\f[R], \f[CR]int24\f[R],
+\f[CR]int24be\f[R], \f[CR]int24le\f[R], \f[CR]int32\f[R],
+\f[CR]int32be\f[R], \f[CR]int32le\f[R], \f[CR]int64\f[R],
+\f[CR]int64be\f[R], \f[CR]int64le\f[R], \f[CR]int8\f[R],
+\f[CR]is_T\f[R], \f[CR]key\f[R], \f[CR]key.value\f[R], \f[CR]list\f[R],
+\f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R], \f[CR]real\f[R],
+\f[CR]record\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
 \f[CR]s16le\f[R], \f[CR]s24\f[R], \f[CR]s24be\f[R], \f[CR]s24le\f[R],
 \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R], \f[CR]s64\f[R],
 \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R],
@@ -241,7 +241,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]uint64\f[R], \f[CR]uint64be\f[R], \f[CR]uint64le\f[R],
 \f[CR]uint8\f[R], \f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
 \f[CR]utf16be\f[R], \f[CR]utf16le\f[R], \f[CR]utf32\f[R],
-\f[CR]utf8\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
+\f[CR]utf8\f[R], \f[CR]value\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .IP \(bu 2
 \f[B]url\f[R]: \f[CR]url\f[R], \f[CR]url.fragment\f[R],
 \f[CR]url.query\f[R], \f[CR]url.str\f[R], \f[CR]url.url\f[R]
@@ -325,11 +325,11 @@ list of texts each one
 the text of x with its first character alone in the case c, title
 (Perl\(aqs ucfirst) or lower (lcfirst), after a case: given beside it:
 str.[case: lower, case.first: title](\(dqOSLO\(dq) is \(dqOslo\(dq
-.SS \f[CB]h.[chunks: n]\f[B] (io)
+.SS \f[CB]h.[chunk: n]\f[B] (io)
 the handle h with items of n characters each, the last one shorter, for
-input without lines: for(c <\- h.[chunks: 65536], \&...); a new handle
-on the same stream, h unchanged; a read.max: given bounds what the
-chunks give together; h.[chunks:] reads it, null where none is set
+input without lines: for(c <\- h.[chunk: 65536], \&...); a new handle on
+the same stream, h unchanged; a read.max: given bounds what the chunks
+give together; h.[chunk:] reads it, null where none is set
 .SS \f[CB]h._close()\f[B] (io)
 closes the handle h; L._close() each handle of the list L; ._close()
 with no handle is refused
@@ -398,7 +398,7 @@ when nothing came within timeout seconds
 the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
 parts, for(x <\- h, \&...)
-or for(c <\- h.[chunks: n], \&...)); a new handle on the same stream, h
+or for(c <\- h.[chunk: n], \&...)); a new handle on the same stream, h
 unchanged; h.[read.max:] reads it
 .SS \f[CB]._report(v)\f[B] (tasks)
 a report v in the queue of the task\(aqs starter; without v, ._report(),
@@ -695,7 +695,7 @@ the keys (gp\(aqs apply; generation 68, ZN; queue 594)
 > [3,2]
 .EE
 .PP
-Calls: \f[CR]__CORE__.walked\f[R]
+Calls: \f[CR]__CORE__.walked\f[R], \f[CR]if\f[R]
 .SS \f[CB]await(L, \(atmode[...1])\f[B] (parallel)
 a run\(aqs result, or a list\(aqs by its mode (A72, A73.4; spec \(sc9a):
 L._await(), L._await(\(dqfirst_ok\(dq)
@@ -1153,6 +1153,8 @@ the column of v: a list of one\-element rows (spec \(sc7)
 ? my(v= [1, 2]); col(v)
 > [[1], [2]]
 .EE
+.PP
+Calls: \f[CR]if\f[R]
 .SS \f[CB]contfrac(x)\f[B] (numbers)
 the regular continued fraction of x: contfrac(1/3) is [0,3]
 .SS \f[CB]contfrac.nearest(x)\f[B] (numbers)
@@ -1190,8 +1192,8 @@ inside quotes \(dq\(dq is one \(dq, and the separator and line ends are
 the field\(aqs.
 A line ends with CRLF or LF; the last one may lack it.
 Spaces belong to the field.
-Read by grapheme clusters, as everything on a str: a mark that combines
-with a separator makes it no separator.
+The bytes are read, not the characters, as every other program reads a
+CSV: a mark behind a separator or a quote leaves it one.
 Refused, never guessed (rule 9): a \(dq inside a field that is not
 quoted, anything but the separator or a line end after a closing quote,
 a quote not closed, a CR alone; for table and records a header that
@@ -1224,8 +1226,9 @@ LF
 > [\(dqa\(dq,\(dq\(rs\(dqa,b\(rs\(dq\(dq,\(dq\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]csv.check\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]error\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]split\f[R], \f[CR]str\f[R],
+\f[CR]subst\f[R]
 .SS \f[CB]csv.line(fs, sep)\f[B] (csv)
 the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end
@@ -1268,9 +1271,9 @@ each a list of its fields (str); an empty s has none
 > [[\(dqa\(dq,\(dqb,c\(dq], [\(dqsay \(rs\(dqhi\(rs\(dq\(dq,\(dq2\(dq]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]error\f[R],
-\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R],
-\f[CR]while\f[R]
+Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]csv.parts\f[R],
+\f[CR]error\f[R], \f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]csv.table(s, sep)\f[B] (csv)
 the rows of the CSV or TSV text s, as row gives them, its first the
 header: refused where the header names a column twice or a row has more
@@ -1282,8 +1285,7 @@ or fewer fields than it
 .EE
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.row\f[R], \f[CR]error\f[R],
-\f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
-\f[CR]str\f[R]
+\f[CR]for\f[R], \f[CR]if\f[R], \f[CR]split\f[R], \f[CR]str\f[R]
 .SS \f[CB]dbg(\(atv)\f[B] (program)
 writes the line of the level dbg to standard error in a debug build
 only; its value the last argument
@@ -1296,9 +1298,10 @@ too), the last deferred first; its arguments evaluated where it stands
 .SS \f[CB]delete(p)\f[B] (lists)
 takes the part or the element p, r.[city:] or L.[2], out of the my.mut
 name it stands in and gives its value; r.[city:].delete() the same
-.SS \f[CB]dict(m)\f[B] (lists)
-a [:: \&...]
-as a dict, a key with one value each (A95.7)
+.SS \f[CB]dict(m)\f[B] (types)
+a record whose keys are all str, as a type: my(dict d= \&...),
+is_dict(x); dict(m) is m as one, a [:: \&...]
+with one value for each key too (A95.7; ATW)
 .IP
 .EX
 ? my(m= [:: a: 1, b: 2]); dict(m)
@@ -1317,7 +1320,7 @@ the sum of the products of the elements of v and w at each place
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]sum\f[R]
+\f[CR]or\f[R], \f[CR]return\f[R], \f[CR]sum\f[R]
 .SS \f[CB]embed(\(dqpath\(dq)\f[B] (program)
 the bytes of the file at path, read when the program is compiled, so the
 run needs no file
@@ -1378,7 +1381,8 @@ undef; of a record an element is its key and value together, .k and .v
 .EE
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
-\f[CR]__CORE__.walked\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
+\f[CR]__CORE__.values\f[R], \f[CR]__CORE__.walked\f[R], \f[CR]for\f[R],
+\f[CR]if\f[R]
 .SS \f[CB]for(x <\- L, e)\f[B] (control)
 e for each element x of the list (or the items of the handle) L, in
 order
@@ -1413,8 +1417,8 @@ sprintf (A117)
 .EE
 .PP
 Calls: \f[CR]format.fmt_pieces\f[R]
-.SS \f[CB]format.sprintf(s0, \(atv0)\f[B] (format)
-the text of the values v0 by the format s0, as Perl\(aqs sprintf writes
+.SS \f[CB]format.sprintf(s0, \(atw0)\f[B] (format)
+the text of the values w0 by the format s0, as Perl\(aqs sprintf writes
 it
 .PP
 A conversion not translated yet is an error that names it (\(dqnot
@@ -1585,7 +1589,7 @@ bytes x, a hash.digest of 32 bytes
 > 32
 .EE
 .PP
-Calls: \f[CR]__CORE__.sha256\f[R]
+Calls: \f[CR]__CORE__.sha256\f[R], \f[CR]if\f[R]
 .SS \f[CB]hash.str(hash.digest x)\f[B] (hash)
 a digest as lower\-case hex digits, two a byte
 .IP
@@ -1726,9 +1730,21 @@ passed on (is_defined(1/0) is the error)
 .SS \f[CB]is_missing(p)\f[B] (states)
 whether the optional parameter p was left out of the call
 .SS \f[CB]key(x)\f[B] (types)
-another name of str, for the name of an element: [key](d) is the names
-of the elements of the list d, \(dq\(dq for one without: [key]([a: 1,
-2]) is [\(dqa\(dq,\(dq\(dq]
+the key of an element of a record, or of a record of one part, e.k for
+short; as a type any value that can be a key, one that tells its equals;
+[key](r) is the keys of a record (AUV)
+.IP
+.EX
+? my(r= [a: 1, 5: 2]); [key](r)
+> [\(dqa\(dq,5]
+? key([city: \(dqOslo\(dq])
+> \(dqcity\(dq
+.EE
+.PP
+Calls: \f[CR]__CORE__.item_part\f[R]
+.SS \f[CB]key.value\f[B] (types)
+the type of an element of a record, its key and its value together, e.k
+and e.v: for(e <\- [key.value](r), say(e.k, e.v)), f(key.value e)= \&...
 .SS \f[CB]lcm(x, \(aty[...1])\f[B] (numbers)
 the least common multiple of whole numbers, of two or of a list\(aqs
 elements, never negative, 0 with a 0 (gp\(aqs lcm; AHO)
@@ -1792,24 +1808,29 @@ later ones nothing: it flags the unexpected without stopping
 .SS \f[CB]mark.once.if(c, \(dqkey\(dq, \(atv)\f[B] (program)
 mark.once when the bool c is True; once the flag is set c is not
 evaluated
-.SS \f[CB]match(s, r)\f[B] (text)
-whether the regex r matches in the str or [byte] s, a normal answer, no
-state (AQK): without groups True or False, so match(s, re\(dqa$\(dq) &&
-\&...
-is a guard; with groups the leftmost match as its tree (AQM): node 0 the
-whole match, then a node for each group by the number of its (, a named
-one by its name, each [pos:, len:, text:, kids:] (pos and len in
-grapheme clusters on a str, in bytes on a [byte]; kids the groups right
-inside), a group that took no part with pos, len and text undef; then
-re, subject and the views text, pre, post and capture (the groups\(aq
-texts); a repeated group keeps its last round; [] when there is none
-.IP
-.EX
-? my(m= match(\(dqon 2024\-12\(dq, re\(dq(\(rsd+)\-(\(rsd+)\(dq)); [m.text, m[1].text, m[2].pos, m.pre, m.capture]
-> [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
-? [match(\(dqba\(dq, re\(dqa$\(dq), match(\(dqab\(dq, re\(dqa$\(dq), match(\(dqab\(dq, re\(dq(a)$\(dq)]
-> [True,False, [,]]
-.EE
+.SS \f[CB]bool match(s, r)\f[B] (text)
+whether the regex r matches in the str or [byte] s; where a record is
+asked for, record m= \&...
+or a part, how: the leftmost match, the same parts on a hit and on a
+miss (AUR)
+.PP
+| matched:, whether it matched; text:, the match, null on a miss;
+reached:, how far the regex came: the match\(aqs end, on a miss the
+furthest place where a beginning of one ended; pre: and post:, what
+stands before and after it; capture:, the groups\(aq texts; re: and
+subject:, the regex and the text | then each group by the number of its
+(, 0 the whole match, and by its name when it has one: [pos:, len:,
+text:, kids:], pos and len in characters on a str, in bytes on a [byte],
+kids the groups right inside; a group that took no part has null for the
+first three; one that repeats keeps its last round ?
+[match(\(dqba\(dq, re\(dqa$\(dq), match(\(dqab\(dq, re\(dqa$\(dq)] >
+[True,False] ?
+my(record m= match(\(dqon 2024\-12\(dq, re\(dq(\(rsd+)\-(\(rsd+)\(dq));
+[m.text, m[1].text, m[2].pos, m.pre, m.capture] >
+[\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
+?
+match(\(dq2024\-1x\(dq, re\(dq\(ha(\(rsd+)\-(\(rsd+)$\(dq).[matched:,
+text:, reached:] > [matched:False,text:null,reached:6]
 .SS \f[CB]matchall(s, r)\f[B] (text)
 every match of the regex r in s, left to right, each as its tree (as
 match gives one with groups; AQM), a lazy list: a tree is made when it
@@ -1829,7 +1850,8 @@ of one kind
 > 7
 .EE
 .PP
-Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]min(\(atv[1...])\f[B] (numbers)
 the least of the arguments, or of the elements of a single list, all of
 one kind
@@ -1839,7 +1861,8 @@ one kind
 > 3
 .EE
 .PP
-Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]mut\f[B] (control)
 a word of a declaration: my.mut(i= 0) or my(.mut i= 0), a name that may
 be assigned again
@@ -1888,7 +1911,9 @@ level, the place, the text; its value the last argument
 .SS \f[CB]now()\f[B] (program)
 the time in UTC, a str, 2026\-12\-12T18:52:57Z
 .SS \f[CB]null\f[B] (states)
-the state undef, no value
+the one value of the type null: there is nothing here, on purpose; a
+list, a record and a name of any type hold it, computing with it gives
+null, and is_null(x) asks
 .SS \f[CB]num(x)\f[B] (types)
 the number the str x writes, of the kind it writes, num(\(dq1/3\(dq) a
 rational, num(\(dq7\(dq) a whole number; of a number x itself, checked;
@@ -2048,6 +2073,17 @@ T.f(x) is f(T(x)))
 the rest of standard input, stdin._read()
 .SS \f[CB]real(x)\f[B] (types)
 the number x, checked to have a real value
+.SS \f[CB]record(x)\f[B] (types)
+a list whose every element has a key, as a type: my(record r= \&...),
+is_record(x); record(x) is x as one, an empty list the empty record [:]
+(AUV)
+.IP
+.EX
+? my(L= []); record(L)
+> [:]
+? is_record([1, a: 2])
+> False
+.EE
 .SS \f[CB]regex(s)\f[B] (text)
 the str s as a regular expression, compiled at run time, an invalid one
 an error; re\(dq\&...\(dq is one compiled when compiled.
@@ -2173,7 +2209,7 @@ the values a \f[CR]fold\f[R] passes through, one per element of L
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
 \f[CR]__CORE__.walked\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
-\f[CR]if\f[R]
+\f[CR]if\f[R], \f[CR]return\f[R]
 .SS \f[CB]select(L, f)\f[B] (lists)
 the elements of L for which f holds, lazily, as [x | x <\- L, f(x)];
 apply(select(L, f), g) as [g(x) | x <\- L, f(x)] (gp\(aqs select; ZN;
@@ -2247,9 +2283,9 @@ L in order; without a comparison any values in one line: null, bool,
 numbers, str, [byte], lists, records, functions, handles, each kind by
 its values (ASH 63 to 66); with f by f[0], which decides alone; stable:
 equal elements (1 and 1.0) keep their order; a dictionary by key, then
-value, the keys kept; f gets its elements, .k and .v; L._sort() on a
-my.mut name sorts L itself and gives it, a copy taken before keeps its
-order.
+value, the keys kept; f gets its elements, .k and .v; the value is a
+list of its own, L stays as it is; as a statement, sort(L); or
+L._sort();, the my.mut name L gets it.
 Options stand before the list (ATG, batch 125): sort.[by: \-_1.v](L) by
 what each element gives, computed once, sort.[size: n](L) the first n at
 most, which costs less than sorting all and of a stream keeps only those
@@ -2267,8 +2303,8 @@ first k things of by:, \-k: in all but the last k); also L._sort.[by:
 > [a:2,b:1]
 ? my(d= [a: 2, b: 1]); sort(d, (x, y) \-> x.v <=> y.v)
 > [b:1,a:2]
-? my.mut(L= [3, 1, 2]); L._sort(); L
-> [1,2,3]
+? my.mut(L= [3, 1, 2]); my(first= L._sort()[0]); sort(L); [first, L]
+> [1, [1,2,3]]
 ? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: \-_1.v, size: 1](d), sort.[by: \-_1.v, size: 1, tie: True](d)]
 > [[b:3], [b:3,c:3]]
 .EE
@@ -2277,7 +2313,8 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.packed\f[R],
 \f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.seq\f[R],
 \f[CR]__CORE__.sort_le\f[R], \f[CR]__CORE__.sorted_cmp\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
+\f[CR]or\f[R]
 .SS \f[CB]split(\&...)\f[B] (text)
 an alias (spec \(sc7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split
@@ -2330,7 +2367,7 @@ order; L._join(\(dq, \(dq) of such a list is it
 .PP
 Calls: \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
 \f[CR]sql.made\f[R], \f[CR]sql.part\f[R]
-.SS \f[CB]sql.sql(x, list value)\f[B] (sql)
+.SS \f[CB]sql.sql(x, list beside)\f[B] (sql)
 a statement: a text known when compiled with a ?
 for each value, the values beside it; or one made of parts, each a text,
 a name (sql.table, sql.column) or a sql
@@ -2534,7 +2571,8 @@ v with the blocks at the ranges r1 and r2 traded (spec \(sc5)
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
-\f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+\f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]return\f[R]
 .SS \f[CB]syslog\f[B] (syslog)
 the levels of the system log as bare names (ARN, the author,
 2026\-12\-20: \(dqok\(dq)
@@ -2844,6 +2882,19 @@ rational\(aqs denominator, oo of 0 (gp\(aqs valuation; AHO)
 ? valuation(5/72, 3)
 > \-2
 .EE
+.SS \f[CB]value(x)\f[B] (types)
+the value of an element of a record, or of a record of one part, e.v for
+short; of a record of more parts the list of their values; as a type any
+value; [value](r) is the values of a record (AUV)
+.IP
+.EX
+? my(r= [a: 1, 5: 2]); [value](r)
+> [1,2]
+? value([city: \(dqOslo\(dq])
+> \(dqOslo\(dq
+.EE
+.PP
+Calls: \f[CR]__CORE__.item_part\f[R]
 .SS \f[CB]varint\f[B] (types)
 the aspect of bytes as unsigned varints, the low group first (as
 uleb128)
@@ -2905,7 +2956,8 @@ sign (Audit 05 M.15, batch 76), [x < 0], that bit (two\(aqs complement:
 1 for a negative x); else []; no 2\(han is made, so a bit number past
 2\(ha64 has its answer
 .PP
-Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]abs\f[R], \f[CR]if\f[R],
+\f[CR]or\f[R]
 .SS \f[CB]__CORE__.buffer_modes()\f[B] (\f[B]CORE\f[B])
 how what is written is held, by the host\(aqs number of it: none, line
 up to a line end, block until buffer.size bytes (A75.38)
@@ -3100,7 +3152,7 @@ Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.h_all(h, chomped= False, f= False)\f[B] (\f[B]CORE\f[B])
 the items of the handle h to its end as a list, [str](h) and [x | x <\-
 h] (ASH 19, 87; batch 113, where h._lines() went): the rest read as
-h._read() gives it (at most h.[read.max:] bytes), then cut into its
+h._read() gives it (at most h.[read.max:].v bytes), then cut into its
 items by its separator, each as str(h) gives it; [,] at the end of
 input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
@@ -3112,8 +3164,8 @@ Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.lines_handle\f[R],
 \f[CR]str\f[R]
 .SS \f[CB]__CORE__.h_chunk(id, k, name, t, c)\f[B] (\f[B]CORE\f[B])
 the next chunk of a handle whose read maximum was given, h.[read.max: m,
-chunks: n] (T10, batch 127), c [n, m]: the chunks together give at most
-m bytes, past that an error, as a read to the end gives it
+chunk: n] (T10, batch 127), c [n, m]: the chunks together give at most m
+bytes, past that an error, as a read to the end gives it
 .PP
 Calls: \f[CR]__CORE__.read_on\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]is_defined\f[R]
@@ -3151,11 +3203,11 @@ Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]__CORE__.h_split\f[R],
 \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.h_has(h, x)\f[B] (\f[B]CORE\f[B])
-h.[x:], the setting x of the handle h read (AUA, batch 128), as
-__CORE__.h_with sets it; chunks: null where its items are not cut by a
-number of characters, sep: null where they are not cut by a separator;
-buffer: the bytes held now: read ahead and not yet read, or written and
-not yet written out (AOB)
+the value of h.[x:], the setting x of the handle h read (AUA, batch
+128), as __CORE__.h_with sets it; chunk: null where its items are not
+cut by a number of characters, sep: null where they are not cut by a
+separator; buffer: the bytes held now: read ahead and not yet read, or
+written and not yet written out (AOB)
 .PP
 Calls: \f[CR]__CORE__.buffer_modes\f[R],
 \f[CR]__CORE__.h_no_setting\f[R], \f[CR]__CORE__.h_number_of\f[R],
@@ -3223,8 +3275,8 @@ Calls: \f[CR]__CORE__.write_on\f[R], \f[CR]if\f[R],
 .SS \f[CB]__CORE__.h_read_all(id, k, name, what, timeout, raw)\f[B] (\f[B]CORE\f[B])
 h._read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of
 [str](h), ASH 87): the rest of the handle id to its end; past the most
-bytes of the key k (h.[read.max:]) an error, never a cut, checked by the
-read as it goes: what it read stays for a later read; a source that
+bytes of the key k (h.[read.max:].v) an error, never a cut, checked by
+the read as it goes: what it read stays for a later read; a source that
 knows its size (a file) tells it before reading (the host gives the
 size, a nat), another (a pipe, a terminal) is read to one byte past the
 maximum at most (the host gives \-1)
@@ -3274,7 +3326,7 @@ it was, also for the same v.
 sep: the separator of its items, a str or a regex, null for none, one
 item that is all the rest (AUH b.); does_chomp: whether an item comes
 without it; timeout: the most seconds a read waits, undefined when
-nothing came in time, oo for ever (ARD); chunks: items of so many
+nothing came in time, oo for ever (ARD); chunk: items of so many
 characters each, the last what is left, a read maximum given to h the
 limit of them all (T10); read.max: the most bytes a read to the end
 takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is
@@ -3383,14 +3435,15 @@ int.sum: the sum of the list L cast to int, sum(sint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .PP
 Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
-.SS \f[CB]__CORE__.key_of(k)\f[B] (\f[B]CORE\f[B])
-k as the key of r.[(k):] (ATM, batch 128): a str, never a position
+.SS \f[CB]__CORE__.item_part(x, i)\f[B] (\f[B]CORE\f[B])
+key(x), i 0, and value(x), i 1 (AUT, AUV, batch 131)
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.values\f[R],
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.kind(x)\f[B] (\f[B]CORE\f[B])
 the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
 \(dqa list\(dq, \(dqa [byte]\(dq, \(dqa number\(dq (oo and \-oo too,
-decision 717); \(dq\(dq if not defined
+decision 717), \(dqnull\(dq; \(dq\(dq if not defined
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.level(lv, place, on, v)\f[B] (\f[B]CORE\f[B])
@@ -3439,6 +3492,8 @@ Calls: \f[CR]__CORE__.mapped_by\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.mapped_by(L, f)\f[B] (\f[B]CORE\f[B])
 f of each element of L (of a record its key and value together, ASH
 102), the keys kept
+.PP
+Calls: \f[CR]__CORE__.map_values\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.mark_once(id, f)\f[B] (\f[B]CORE\f[B])
 mark.once(\(dqkey\(dq, v...)
 at the first call: v, made by f only then, on standard error and as a
@@ -3493,9 +3548,9 @@ why x, an argument of the call op, is no number
 .PP
 Calls: \f[CR]__CORE__.not_number\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.not_number(x)\f[B] (\f[B]CORE\f[B])
-\(dq\(dq for a number or a value not defined, else what x is
+\(dq\(dq for a number, null or a value not defined, else what x is
 .PP
-Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.number(name, x)\f[B] (\f[B]CORE\f[B])
 x, if a number; else an error that names the call name(x)
 .PP
@@ -3626,12 +3681,13 @@ Calls: \f[CR]if\f[R]
 v, a record of the type ty narrowed by its parts (queue 533): each part
 P names, [[part, values], \&...], one of its values
 .PP
-Calls: \f[CR]__CORE__.oneof\f[R], \f[CR]for\f[R]
+Calls: \f[CR]__CORE__.oneof\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
+\f[CR]return\f[R]
 .SS \f[CB]__CORE__.pure(f, a, b)\f[B] (\f[B]CORE\f[B])
 f of a and b, as a lazy element: an effect there is an error (YO.3)
-.SS \f[CB]__CORE__.put_null(L, k, v)\f[B] (\f[B]CORE\f[B])
-L[k]= v where v, or another element of L, is null, which a list and a
-record keep as [a: null] does (batch 125)
+.SS \f[CB]__CORE__.putundef(L, k, v)\f[B] (\f[B]CORE\f[B])
+L[k]= v where v, or another element of L, is undef, which a list and a
+record keep (batch 125); null is a value as any other (batch 131)
 .PP
 Calls: \f[CR]__CORE__.has_at\f[R], \f[CR]__CORE__.kind\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]guard\f[R],
@@ -3851,7 +3907,7 @@ whether a goes before b, by r, what the comparison of a and b gave; op()
 the call as a message shows it
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.not_number\f[R],
-\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.sort_size(uint size)\f[B] (\f[B]CORE\f[B])
 the n of sort.[size: n], at most how many
 .PP
@@ -3870,7 +3926,7 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.next_items\f[R],
 \f[CR]__CORE__.packed\f[R], \f[CR]__CORE__.seq\f[R],
 \f[CR]__CORE__.sort_done\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.sorted(L, le)\f[B] (\f[B]CORE\f[B])
 merge sort; the halves and the merge are built by \(ti=, so that an
 index into them is not computed again
@@ -3925,8 +3981,8 @@ Calls: \f[CR]srat\f[R], \f[CR]sum\f[R]
 .SS \f[CB]__CORE__.std_handle(id, r)\f[B] (\f[B]CORE\f[B])
 a standard handle (A59.4, A75.38): __CORE__.handle(id) with what the
 host told at start (r: __CORE__.std_info\(aqs [missing, tty,
-buffering]); the host\(aqs buffering is its .[buffer.mode:] (AOB, batch
-66)
+buffering]); the host\(aqs buffering is its .[buffer.mode:].v (AOB,
+batch 66)
 .PP
 Calls: \f[CR]__CORE__.handle\f[R]
 .SS \f[CB]__CORE__.stepped(name, g, x, s)\f[B] (\f[B]CORE\f[B])
@@ -3979,7 +4035,7 @@ two); nothing else taken off
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
-\f[CR]split\f[R]
+\f[CR]is_defined\f[R], \f[CR]split\f[R]
 .SS \f[CB]__CORE__.str_contains(s, t)\f[B] (\f[B]CORE\f[B])
 str.contains: whether s holds t, as str.index finds it
 .IP
@@ -3988,7 +4044,8 @@ str.contains: whether s holds t, as str.index finds it
 > [True,False]
 .EE
 .PP
-Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.str_form(t, f)\f[B] (\f[B]CORE\f[B])
 str.[form: f]: the text t in the normal form f of Unicode, a name chosen
 when the program runs
@@ -4007,7 +4064,7 @@ rules: no position stands for none)
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R]
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.str_is_cased(s)\f[B] (\f[B]CORE\f[B])
 str.is_cased: whether case mapping changes s: it is not both its own
 lower and its own upper case
@@ -4029,12 +4086,13 @@ than a common helper.\(dq)
 > [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq], [\(dq1\(dq,\(dq2\(dq]]
 .EE
 .PP
-Calls: \f[CR]__CORE__.str_args\f[R]
+Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.str_substr(s, i, \(atn[...1])\f[B] (\f[B]CORE\f[B])
 str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]nat\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]nat\f[R], \f[CR]or\f[R],
+\f[CR]return\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.task_after(h, k, o, rv, mx)\f[B] (\f[B]CORE\f[B])
 a task\(aqs hooks after its kth try (A121), o: [ok, value or message,
 again by retry: alone]: after_result or after_fail, before_retry when it
@@ -4067,7 +4125,7 @@ a task\(aqs fd: list as the host takes it (A72.6, decision 710): 0 where
 it is null, each other element as it is (an error stays one); what is no
 list as it is, which the host refuses
 .PP
-Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
+Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.task_given(ids)\f[B] (\f[B]CORE\f[B])
 what a task\(aqs function receives (A72.6, decision 710): fd, its
 descriptors by number (ids: [the starter\(aqs ends, the task\(aqs, the
@@ -4121,7 +4179,8 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.fold\f[R],
 \f[CR]__CORE__.mapped\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]__CORE__.no_number\f[R], \f[CR]__CORE__.not_number\f[R],
 \f[CR]__CORE__.seq\f[R], \f[CR]__CORE__.total_walk\f[R], \f[CR]and\f[R],
-\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.total_walk(g, a, v)\f[B] (\f[B]CORE\f[B])
 g over the elements of v, from the first (a only for an empty list: an
 amount of a currency meets no plain 0, AKY U1); an error at an element
@@ -4137,7 +4196,8 @@ Calls: \f[CR]__CORE__.transposed\f[R]
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
-Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]return\f[R]
 .SS \f[CB]__CORE__.typed_rest(f, v)\f[B] (\f[B]CORE\f[B])
 the arguments v of a typed rest parameter (sint \(atv), each cast by f;
 the first that fails is the result (521, batch 92)
@@ -4216,6 +4276,8 @@ Calls: \f[CR]sum\f[R], \f[CR]urat\f[R]
 why x cannot replace the slice a..b of v, or \(dq\(dq
 .PP
 Calls: \f[CR]if\f[R], \f[CR]str\f[R]
+.SS \f[CB]__CORE__.values(x)\f[B] (\f[B]CORE\f[B])
+[value](x), the elements of x without their keys (AUV, batch 131)
 .SS \f[CB]__CORE__.wait_time(what, t)\f[B] (\f[B]CORE\f[B])
 the timeout t of a wait or a read as the host takes it (A72.6, decision
 715): oo, for ever, is the host\(aqs own \-1 (oo is a state and no
@@ -4234,7 +4296,7 @@ Calls: \f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.without(L, k)\f[B] (\f[B]CORE\f[B])
 L without its part k, a position or a key, where one of its values is
-null, which stays (batch 128; the rest as the core has it)
+undef, which stays (batch 128; the rest as the core has it)
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.write_on(id, w)\f[B] (\f[B]CORE\f[B])
@@ -4256,10 +4318,11 @@ the tree with % and %\(ga \&...
 numbered: n values so far (A52.4)
 .PP
 Calls: \f[CR]and\f[R], \f[CR]if\f[R]
-.SS \f[CB]__REPL__.line(tree, env, values)\f[B] (\f[B]REPL\f[B])
+.SS \f[CB]__REPL__.line(tree, env, values, silent= False)\f[B] (\f[B]REPL\f[B])
 the tree compiled after the startup module and the bindings env, run
 with the REPL\(aqs values: [value, env2, void], void True for a line
-ending in a void form (say(x))
+ending in a void form (say(x)); silent, whether the line ends in a ;, so
+that its value goes nowhere
 .SS \f[CB]__REPL__.mark(mark, k, on)\f[B] (\f[B]REPL\f[B])
 the mark of value k: %N the number (none with the numbers off), %% a %
 .PP
@@ -4283,6 +4346,11 @@ CR or LF
 .PP
 Calls: \f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 \f[CR]or\f[R]
+.SS \f[CB]csv.parts(s, sep)\f[B] (csv)
+the str s cut at each separator, quote and line end, as bytes: these and
+what stands between them, in order
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]split\f[R]
 .SS \f[CB]format.fmt_conv(cv)\f[B] (format)
 [the template\(aqs text, the value as the tree takes it]
 .PP
@@ -4593,7 +4661,7 @@ Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
 [the part of s before the first t, the rest after it] in a list, [s]
 when s has no t
 .PP
-Calls: \f[CR]if\f[R], \f[CR]split\f[R]
+Calls: \f[CR]if\f[R], \f[CR]url.pieces\f[R]
 .SS \f[CB]url.enc(s, ok)\f[B] (url)
 the str s, each character of it not in the str ok nor unreserved as its
 bytes (UTF\-8), each %XX
@@ -4611,10 +4679,16 @@ then letters, digits, + \- .), else [\(dq\(dq, s]
 .PP
 Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 \f[CR]not\f[R], \f[CR]or\f[R], \f[CR]url.cut\f[R]
+.SS \f[CB]url.pieces(s, t)\f[B] (url)
+s cut at each t, looked for among the bytes, as a browser does: a
+\f[CR]:\f[R] or \f[CR]&\f[R] with a combining mark behind it ends a part
+too
+.PP
+Calls: \f[CR]split\f[R], \f[CR]url.str\f[R]
 .SS \f[CB]url.text(x)\f[B] (url)
 x as a part\(aqs text: a str as it is, else its text (a number)
 .PP
-Calls: \f[CR]if\f[R], \f[CR]url.str\f[R]
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]url.str\f[R]
 .SS \f[CB]url.trimmed(s)\f[B] (url)
 s as a browser reads an address: tabs and line breaks dropped, the
 controls and spaces at both ends trimmed

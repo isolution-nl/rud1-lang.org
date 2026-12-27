@@ -618,14 +618,14 @@ A list is a value: a copy does not change with the original.
 > [[9,2,3,4], [1,2,3]]
 .EE
 .PP
-An element can have a name; a list of named elements serves as a record.
-A field is read and assigned as \f[CR]p.name\f[R], and is still reached
-by its position.
+An element can have a name; a list of named elements is a record.
+A field is read and assigned as \f[CR]p.name\f[R], and its key can be
+any value, not only a name.
 A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 .IP
 .EX
-? my(p= [name: \(dqAda\(dq, born: 1815]); [p.name, p[1], [key](p)]
-> [\(dqAda\(dq,1815, [\(dqname\(dq,\(dqborn\(dq]]
+? my(p= [name: \(dqAda\(dq, born: 1815]); [p.name, [key](p), [value](p)]
+> [\(dqAda\(dq, [\(dqname\(dq,\(dqborn\(dq], [\(dqAda\(dq,1815]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 > [x:11,y:2]
@@ -635,26 +635,56 @@ A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 .EE
 .PP
 Brackets after a dot say what a thing has, or how it is to be:
-\f[CR]x.[name:]\f[R] reads a part, \f[CR]x.[name: value]\f[R] gives a
-new value with that part changed, and the options of a call stand there
-too.
+\f[CR]x.[name:]\f[R] is the record of that part alone, where
+\f[CR]x.name\f[R] is its value, \f[CR]x.[name: value]\f[R] gives a new
+value with that part changed, and the options of a call stand there too.
 A step that does something has \f[CR](\&...)\f[R], so a reader sees at a
 glance which one acts.
 .IP
 .EX
 ? my.mut(server= [host: \(dqdb\(dq, port: 5432, secure: True]);
-? server.[port:]
+? server.port
 > 5432
+? server.[port:]
+> [port:5432]
 ? server.[host:, port:]
 > [host:\(dqdb\(dq,port:5432]
 ? server.[port: 80]
 > [host:\(dqdb\(dq,port:80,secure:True]
 ? server.[secure:].delete()
-> True
+> [secure:True]
 ? server
 > [host:\(dqdb\(dq,port:5432]
 ? sort.[by: \-_1, size: 2]([5, 3/2, 9])
 > [9,5]
+.EE
+.PP
+What a line does with a list it says once.
+As a statement on a \f[CR]mut\f[R] name, \f[CR]sort(L);\f[R] sorts
+\f[CR]L\f[R]; where the value is used, \f[CR]my(s= sort(L))\f[R], it is
+a copy and \f[CR]L\f[R] stays as it was.
+The same holds for \f[CR]reverse\f[R], \f[CR]chomp\f[R], \f[CR]abs\f[R]
+and every function that gives back what it was given.
+\f[CR][:0]\f[R] is a record in which a missing key counts as 0, so
+counting needs no first time; and \f[CR]null\f[R] says that there is
+nothing, on purpose, as in a table with a gap.
+A row of a table is taken apart by its names,
+\f[CR][name:, age: a]\f[R], whatever their order and whatever else it
+holds.
+.IP
+.EX
+? my.mut(L= [3, 1, 2]); sort(L); L
+> [1,2,3]
+? my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]
+> [[3,1,2], [1,2,3]]
+? my.mut(seen= [:0]); for(n <\- [7, 4, 7], seen[n] += 1); seen
+> [7:2,4:1]
+? my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p <\- [value](price), !is_null(p)])]
+> [null,True,3]
+? my(r= [5: \(dqfive\(dq, ([1, 2]): \(dqa list\(dq]); [r[5], r[[1, 2]], [key](r)]
+> [\(dqfive\(dq,\(dqa list\(dq, [5, [1,2]]]
+? my(rows= [[name: \(dqAnn\(dq, age: 30], [name: \(dqBo\(dq, age: 7]]); [name | [name:, age: a] <\- rows, a < 18]
+> [\(dqBo\(dq]
 .EE
 .SH Strings and bytes
 A \f[CR]str\f[R] is text, always well\-formed UTF\-8, written between

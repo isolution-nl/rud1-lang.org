@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -487,9 +487,9 @@ for
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:15:3 [dry_run.held]
-didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:15:3 [dry_run.held]
-didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:15:3 [dry_run.held]</code></pre>
+<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:15:3 [dry.run.held]
+didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:15:3 [dry.run.held]
+didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:15:3 [dry.run.held]</code></pre>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>trud1 -w=1 015.rud</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>cat Ann.share
@@ -601,14 +601,14 @@ say(html([tag: a, href: home, part: &quot;Cas&quot;]));</code></td><td class="r"
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:168:56
-  in html.address at lib/___0/__m/html.rud:168:56
-  in in_value at lib/___0/__m/html.rud:168:47
-  in attribute at lib/___0/__m/html.rud:149:15
+<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:169:56
+  in html.address at lib/___0/__m/html.rud:169:56
+  in in_value at lib/___0/__m/html.rud:169:47
+  in attribute at lib/___0/__m/html.rud:150:15
   in element at lib/___0/__m/html.rud:135:23
-  in in_text at lib/___0/__m/html.rud:189:5
-  in html at lib/___0/__m/html.rud:188:3
-  in html at lib/___0/__m/html.rud:178:3
+  in in_text at lib/___0/__m/html.rud:190:5
+  in html at lib/___0/__m/html.rud:189:3
+  in html at lib/___0/__m/html.rud:179:3
   in 020.rud:3:5
   in say at 020.rud:3:1</code></pre>
 <p>The same holds for a URL (<code class="long">url("/<wbr>search").query("q", term)</code>, percent-encoded) and for SQL

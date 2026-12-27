@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -410,13 +410,13 @@ A list is a value: a copy does not change with the original.
 > [[9,2,3,4], [1,2,3]]
 ```
 
-An element can have a name; a list of named elements serves as a record. A field is read
-and assigned as `p.name`, and is still reached by its position. A matrix is a list of rows,
+An element can have a name; a list of named elements is a record. A field is read
+and assigned as `p.name`, and its key can be any value, not only a name. A matrix is a list of rows,
 written with `;` between the rows.
 
 ```text
-? my(p= [name: "Ada", born: 1815]); [p.name, p[1], [key](p)]
-> ["Ada",1815, ["name","born"]]
+? my(p= [name: "Ada", born: 1815]); [p.name, [key](p), [value](p)]
+> ["Ada", ["name","born"], ["Ada",1815]]
 
 ? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
 > [x:11,y:2]
@@ -425,24 +425,47 @@ written with `;` between the rows.
 > [6, [4,5,6], [1,4]]
 ```
 
-Brackets after a dot say what a thing has, or how it is to be: `x.[name:]` reads a part,
+Brackets after a dot say what a thing has, or how it is to be: `x.[name:]` is the record of that part alone, where `x.name` is its value,
 `x.[name: value]` gives a new value with that part changed, and the options of a call stand there too.
 A step that does something has `(…)`, so a reader sees at a glance which one acts.
 
 ```text
 ? my.mut(server= [host: "db", port: 5432, secure: True]);
-? server.[port:]
+? server.port
 > 5432
+? server.[port:]
+> [port:5432]
 ? server.[host:, port:]
 > [host:"db",port:5432]
 ? server.[port: 80]
 > [host:"db",port:80,secure:True]
 ? server.[secure:].delete()
-> True
+> [secure:True]
 ? server
 > [host:"db",port:5432]
 ? sort.[by: -_1, size: 2]([5, 3/2, 9])
 > [9,5]
+```
+
+What a line does with a list it says once. As a statement on a `mut` name, `sort(L);` sorts `L`;
+where the value is used, `my(s= sort(L))`, it is a copy and `L` stays as it was. The same holds for `reverse`,
+`chomp`, `abs` and every function that gives back what it was given. `[:0]` is a record in which a
+missing key counts as 0, so counting needs no first time; and `null` says that there is nothing, on purpose, as in a table with a gap. A row
+of a table is taken apart by its names, `[name:, age: a]`, whatever their order and whatever else it holds.
+
+```text
+? my.mut(L= [3, 1, 2]); sort(L); L
+> [1,2,3]
+? my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]
+> [[3,1,2], [1,2,3]]
+? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[n] += 1); seen
+> [7:2,4:1]
+? my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p <- [value](price), !is_null(p)])]
+> [null,True,3]
+? my(r= [5: "five", ([1, 2]): "a list"]); [r[5], r[[1, 2]], [key](r)]
+> ["five","a list", [5, [1,2]]]
+? my(rows= [[name: "Ann", age: 30], [name: "Bo", age: 7]]); [name | [name:, age: a] <- rows, a < 18]
+> ["Bo"]
 ```
 
 ## Strings and bytes

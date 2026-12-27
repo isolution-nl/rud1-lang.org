@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -96,7 +96,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `my(L= [10, 20, 30]); L[1..]` | decided (AAU, 2026-11-28) | `1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` |
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
-| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m.[a:]= 42; m.[a:] \\ 42` |
+| `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m.[a:]= 42; m.a \\ 42` |
 | `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38; decided: under `{underflow: keep}` its payload is the `sint` result) | `+3 - 5 \\ -2` |
 | `2^0.5` | open | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | decided | `0.0` (no negative zero: a bug of the prototype's float) | — |
@@ -148,7 +148,7 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 | `write(stdout, "x")` | — | `127.rud:1:1 error call of 'stdout._write': too many arguments` (the bare `write` is standard output's, A105) | `stdout._write("x") \\ x` |
 | `my(f= open("data.txt")); read(f)` | — | `131.rud:1:26 error 'read(f)': the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
 | `str(stdin.[sep: ";", timeout: 1])` | open | `"a;"`, of the input `a;b` (`str(h.[sep: p, timeout: s])` reads by a separator and with a time limit; the other ways to read and the layers: their names are open) | — |
-| `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h.[chunks: 65536], …)` for a file larger than the read maximum |
+| `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h.[chunk: 65536], …)` for a file larger than the read maximum |
 | `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
 \(a\) Every line of standard input as a number, here the three lines `3`, `4`, `5`:

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -284,7 +284,7 @@ second element, the reverse.
 **Named lists.** A record is a list with names on its elements.
 
 ```text
-[rud1] my(p= [x: 1, y: 2]); [p.x, p[1], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
+[rud1] my(p= [x: 1, y: 2], k= "y"); [p.x, p[k], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
 [rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <- L]  \\> [2,12]

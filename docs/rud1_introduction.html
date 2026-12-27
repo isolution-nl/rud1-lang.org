@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80ac; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ad; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -539,25 +539,39 @@ A list is a value: a copy does not change with the original.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]</code></td><td class="r"><code>[[9,2,3,4], [1,2,3]]</code></td></tr>
 </table></div>
-<p>An element can have a name; a list of named elements serves as a record. A field is read
-and assigned as <code>p.name</code>, and is still reached by its position. A matrix is a list of rows,
+<p>An element can have a name; a list of named elements is a record. A field is read
+and assigned as <code>p.name</code>, and its key can be any value, not only a name. A matrix is a list of rows,
 written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, p[1], [key](p)]</code></td><td class="r"><code>[&quot;Ada&quot;,1815, [&quot;name&quot;,&quot;born&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, [key](p), [value](p)]</code></td><td class="r"><code>[&quot;Ada&quot;, [&quot;name&quot;,&quot;born&quot;], [&quot;Ada&quot;,1815]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
-<p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> reads a part,
+<p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> is the record of that part alone, where <code>x.name</code> is its value,
 <code>x.[name: value]</code> gives a new value with that part changed, and the options of a call stand there too.
 A step that does something has <code>(…)</code>, so a reader sees at a glance which one acts.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(server= [host: &quot;db&quot;, port: 5432, secure: True]);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port:]</code></td><td class="r"><code>5432</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.port</code></td><td class="r"><code>5432</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port:]</code></td><td class="r"><code>[port:5432]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[host:, port:]</code></td><td class="r"><code>[host:&quot;db&quot;,port:5432]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port: 80]</code></td><td class="r"><code>[host:&quot;db&quot;,port:80,secure:True]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[secure:].delete()</code></td><td class="r"><code>True</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[secure:].delete()</code></td><td class="r"><code>[secure:True]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server</code></td><td class="r"><code>[host:&quot;db&quot;,port:5432]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort.[by: -_1, size: 2]([5, 3/2, 9])</code></td><td class="r"><code>[9,5]</code></td></tr>
+</table></div>
+<p>What a line does with a list it says once. As a statement on a <code>mut</code> name, <code>sort(L);</code> sorts <code>L</code>;
+where the value is used, <code>my(s= sort(L))</code>, it is a copy and <code>L</code> stays as it was. The same holds for <code>reverse</code>,
+<code>chomp</code>, <code>abs</code> and every function that gives back what it was given. <code>[:0]</code> is a record in which a
+missing key counts as 0, so counting needs no first time; and <code>null</code> says that there is nothing, on purpose, as in a table with a gap. A row
+of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever their order and whatever else it holds.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); sort(L); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]</code></td><td class="r"><code>[[3,1,2], [1,2,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(seen= [:0]); for(n &lt;- [7, 4, 7], seen[n] += 1); seen</code></td><td class="r"><code>[7:2,4:1]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p &lt;- [value](price), !is_null(p)])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name | [name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
 </table></div>
 <h2 id="strings-and-bytes">Strings and bytes</h2>
 <p>A <code>str</code> is text, always well-formed UTF-8, written between double quotes with the escapes

@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -399,9 +399,9 @@ for
 Standard error:
 
 ```text
-didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:15:3 [dry_run.held]
-didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:15:3 [dry_run.held]
-didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:15:3 [dry_run.held]
+didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:15:3 [dry.run.held]
+didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:15:3 [dry.run.held]
+didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:15:3 [dry.run.held]
 ```
 
 ```text
@@ -558,14 +558,14 @@ say(html([tag: a, href: home, part: "Cas"]));
 Standard error:
 
 ```text
-we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:168:56
-  in html.address at lib/___0/__m/html.rud:168:56
-  in in_value at lib/___0/__m/html.rud:168:47
-  in attribute at lib/___0/__m/html.rud:149:15
+we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:169:56
+  in html.address at lib/___0/__m/html.rud:169:56
+  in in_value at lib/___0/__m/html.rud:169:47
+  in attribute at lib/___0/__m/html.rud:150:15
   in element at lib/___0/__m/html.rud:135:23
-  in in_text at lib/___0/__m/html.rud:189:5
-  in html at lib/___0/__m/html.rud:188:3
-  in html at lib/___0/__m/html.rud:178:3
+  in in_text at lib/___0/__m/html.rud:190:5
+  in html at lib/___0/__m/html.rud:189:3
+  in html at lib/___0/__m/html.rud:179:3
   in 020.rud:3:5
   in say at 020.rud:3:1
 ```

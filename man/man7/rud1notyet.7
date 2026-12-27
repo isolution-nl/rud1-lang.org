@@ -401,7 +401,7 @@ T}@T{
 \f[CR]1:1 error undeclared \(aqMap\(aq\f[R]; no \f[CR]Map\f[R] (A95.3,
 decision 670): a dictionary is a list by name
 T}@T{
-\f[CR]my.mut(m= [:]); m.[a:]= 42; m.[a:] \(rs\(rs 42\f[R]
+\f[CR]my.mut(m= [:]); m.[a:]= 42; m.a \(rs\(rs 42\f[R]
 T}
 T{
 \f[CR]3 \- 5\f[R]
@@ -713,8 +713,8 @@ is made for \f[CR].str\f[R] followed by \f[CR].split(p)\f[R] with a
 loop or taken by \f[CR][k]\f[R], \f[CR][<n]\f[R], \f[CR][a .. b]\f[R];
 elsewhere the whole \f[CR]T\f[R] is made)
 T}@T{
-\f[CR]for(c <\- h.[chunks: 65536], \&...)\f[R] for a file larger than
-the read maximum
+\f[CR]for(c <\- h.[chunk: 65536], \&...)\f[R] for a file larger than the
+read maximum
 T}
 T{
 \f[CR]now()\f[R], \f[CR]today()\f[R], \f[CR]time()\f[R],

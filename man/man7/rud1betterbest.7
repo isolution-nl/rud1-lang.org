@@ -573,7 +573,7 @@ A name declared with \f[CR]my(\&...)\f[R] can\(aqt be assigned again;
 \f[CR]my.mut(\&...)\f[R] makes it changeable.
 Values are immutable: if \f[CR]w\f[R] is a (dynamic or fixed length)
 array, then \f[CR]w[0]= 9\f[R] builds a new list and rebinds
-\f[CR]w\f[R], and \f[CR]w._sort()\f[R] on such a name sorts \f[CR]w\f[R]
+\f[CR]w\f[R], and \f[CR]sort(w);\f[R] on such a name sorts \f[CR]w\f[R]
 itself; a copy taken before keeps its value.
 A function reads no \f[CR]mut\f[R] of the code around it (2026\-12\-09,
 a compile error naming the fix): the value comes in as an argument.

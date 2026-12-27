@@ -22,16 +22,16 @@
 - The three run modes. A dry run is the default: reads, the clock and the waits are real; each
   effect that changes the outside (writing, removing or renaming a file, an open for writing,
   starting a child-process, the network) is not done but reported on standard error as
-  `didn't execute … [dry_run.held]`, and gives what it would have given.
-  `-p.dry_run.held=strict` is a real run that changes nothing outside: such an effect is a compile
+  `didn't execute … [dry.run.held]`, and gives what it would have given.
+  `-p.dry.run.held=strict` is a real run that changes nothing outside: such an effect is a compile
   error where the compiler sees it, else a run error; a harness may allow it without asking,
   since such a run only reads. `-w=1` carries the effects out.
 
 ```sh
 $ rud1 -e 'fs.write("o.txt", "hi\n");'; ls
-didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry_run.held]
-$ rud1 -p.dry_run.held=strict -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
-1:1 error fs.write("o.txt", "hi\u{0a}") at 1:1 changes the outside; -p.dry_run.held=strict refuses it, -w=1 allows it
+didn't execute fs.write("o.txt", 3 bytes) at 1:1 [dry.run.held]
+$ rud1 -p.dry.run.held=strict -e 'fs.write("o.txt", "hi\n");'; echo "status $?"
+1:1 error fs.write("o.txt", "hi\u{0a}") at 1:1 changes the outside; -p.dry.run.held=strict refuses it, -w=1 allows it
 status 1
 $ rud1 -w=1 -e 'fs.write("o.txt", "hi\n");'; cat o.txt
 hi
@@ -96,7 +96,7 @@ row is a form and the core's form it is another way of writing.
 - `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
   e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
 - `process.[start:]` (the core's `._process.[start:]`): when the run started
-  e.g. `is_defined(process.[start:])` is `True`
+  e.g. `is_defined(process.[start:].v)` is `True`
 
 ### bare_001: the bare I/O on the standard handles (A105)
 
@@ -234,8 +234,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `round.half.even(5/2)` is `2`
 - `mark.once(k, x)`: a mark by a literal key, written once
   (its value is only compared with 0)
-- `r.[k:], r[k]`: the part k of the record r by its name; r[k] by a key that comes from data, a str in k
-  e.g. `my(r= [a: 1, b: 2], k= "b"); [r.[a:], r[k]]` is `[1,2]`
+- `r.k, r[k], r.[k:]`: the value of the part k of the record r; r[k] by a key that comes from data, of any type; r.[k:] the record of that part alone
+  e.g. `my(r= [a: 1, b: 2], k= "b"); [r.a, r[k], r.[a:]]` is `[1,2, [a:1]]`
 - `dict(x)` (the same as `x._dict()`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
 - `set(x)` (the same as `x._set()`): L sorted by cmp, each element once
@@ -298,20 +298,22 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
 - `gcd(x, @y[...1])` (the same as `x._gcd(@y[...1])`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
   e.g. `gcd(12, 18)` is `6`
+- `key(x)` (the same as `x._key()`): the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; [key](r) is the keys of a record (AUV)
+  e.g. `my(r= [a: 1, 5: 2]); [key](r)` is `["a",5]`
 - `lcm(x, @y[...1])` (the same as `x._lcm(@y[...1])`): the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
   e.g. `lcm(4, 6)` is `12`
 - `lift(m)` (the same as `m._lift()`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
   e.g. `lift(Mod(-1, 7))` is `6`
 - `logint(x, b)` (the same as `x._logint(b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
   e.g. `logint(1000, 10)` is `3`
-- `match(s, r)` (the same as `s._match(r)`): whether the regex r matches in the str or [byte] s, a normal answer, no state (AQK): without groups True or False, so match(s, re"a$") && … is a guard; with groups the leftmost match as its tree (AQM): node 0 the whole match, then a node for each group by the number of its (, a named one by its name, each [pos:, len:, text:, kids:] (pos and len in grapheme clusters on a str, in bytes on a [byte]; kids the groups right inside), a group that took no part with pos, len and text undef; then re, subject and the views text, pre, post and capture (the groups' texts); a repeated group keeps its last round; [] when there is none
-  e.g. `my(m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre, m.capture]` is `["2024-12","2024",8,"on ", ["2024","12"]]`
 - `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
   e.g. `[m.text | m <- matchall("caaba", re"a+")]` is `["aa","a"]`
 - `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
   e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
 - `prod(L, @f[...1])` (the same as `L._prod(@f[...1])`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
+- `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …), is_record(x); record(x) is x as one, an empty list the empty record [:] (AUV)
+  e.g. `my(L= []); record(L)` is `[:]`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
 - `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
@@ -324,7 +326,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)` is `[2,4]`
 - `shift(x, n)` (the same as `x._shift(n)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, @f[...1])` (the same as `L._sort(@f[...1])`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; L._sort() on a my.mut name sorts L itself and gives it, a copy taken before keeps its order. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
+- `sort(L, @f[...1])` (the same as `L._sort(@f[...1])`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L._sort();, the my.mut name L gets it. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
 - `sqrtint(x)` (the same as `x._sqrtint()`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
   e.g. `sqrtint(99)` is `9`
@@ -344,6 +346,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `truncate(-7/2)` is `-3`
 - `valuation(x, p)` (the same as `x._valuation(p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
   e.g. `valuation(48, 2)` is `4`
+- `value(x)` (the same as `x._value()`): the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; [value](r) is the values of a record (AUV)
+  e.g. `my(r= [a: 1, 5: 2]); [value](r)` is `[1,2]`
 
 ## Idioms
 
@@ -357,16 +361,30 @@ TWO
 
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
 numbers on all the lines left.
-Brackets after a dot say what a thing has or how it is to be: `r.[city:]` a part, `r.[name:, city:]` several,
+Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r.city` its
+value, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
 stand there too, `sort.[by: -_1, size: 10](L)`, `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str or a regex;
-`h.[sep: null]` has one item, all the rest; `h.[chunks: n]` items of `n` characters:
+`h.[sep: null]` has one item, all the rest; `h.[chunk: n]` items of `n` characters:
 
 ```sh
 $ printf 'Ann\n3\n4\n5' | rud1 -e 'my(str name= stdin, uint first= uint(stdin)); say([name, first, [uint](stdin)])'
 ["Ann\u{0a}",3, [4,5]]
 $ printf 'a;b;c' | rud1 -e 'my(h= stdin.[sep: ";", does_chomp: True]); say([str(h), str(h.[sep: null])])'
 ["a","b;c"]
+```
+
+As a statement on a `my.mut` name a function whose result has the type of its first argument writes back: `sort(L);`,
+`chomp(s);`, `abs(x);`. Where its value is used it is a copy: `my(s= sort(L))`. `[:0]` is a record whose missing key reads 0, for
+counting; a key is any value, and `r[k]` never a place. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `is_null(x)`:
+
+```sh
+$ rud1 -e 'my.mut(L= [3, 1, 2]); my(s= sort(L)); say(L, " ", s); sort(L); say(L);'
+[3,1,2] [1,2,3]
+[1,2,3]
+$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x | x <- [1, null, 3], !is_null(x)]);'
+[on:2,a:1] ["on","a"]
+[1,3]
 ```
 
 The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:
@@ -385,14 +403,15 @@ $ rud1 -e 'say(split("a,b,,c", ",")); say(splitw("  two  words "));'
 ["two","words"]
 ```
 
-A regular expression (RE2: no backreferences, linear time); `match` gives True or False without
-groups, with them the match tree (`m[1].text` a group's text, `m[1].pos` where, `m.pre`), `[]` when there is none. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
+A regular expression (RE2: no backreferences, linear time). `match` is a bool in a condition, `if(match(s, re"\d"), …)`, and a
+record where one is asked for, `my(record m= match(s, re))`, with the same parts on a hit and a miss: `m.matched`, `m.text`,
+`m[1].text` a group's text, `m[1].pos` where, `m.pre`, `m.post`; what is not there is `null`. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
 decimal digit, `\w` any letter, digit or `_`, `\s` White_Space); the POSIX classes `[[:digit:]]` and so on
 take one ASCII character, and on bytes every class is ASCII; a range is `[a..z]`, and sets combine inside
 `[…]` by `-`, `&` and `+`, one kind per level (`[[a..z] - [aeiou]]` the consonants, `[\w - \d]`):
 
 ```sh
-$ rud1 -e 'my(m= match("on 2024-12", re"(\d+)-(\d+)")); say(m[1].text, " ", m[2].text); say(subst("foo boo", re"o+", "0"));'
+$ rud1 -e 'my(record m= match("on 2024-12", re"(\d+)-(\d+)")); say(m[1].text, " ", m[2].text); say(subst("foo boo", re"o+", "0"));'
 2024 12
 f0 b0
 ```
@@ -401,7 +420,7 @@ CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list 
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12\n' > stock.csv
-$ rud1 -p.dry_run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
+$ rud1 -p.dry.run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); say(rows[1]);'
 ["pen","3"]
 ```
 
@@ -410,7 +429,7 @@ number; `uint("12")` reads one whole number):
 
 ```sh
 $ printf 'name,qty\npen,3\ncup,12.5\n' > stock.csv
-$ rud1 -p.dry_run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(rat total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
+$ rud1 -p.dry.run.held=strict -e 'use(csv); my(rows= csv.table(fs.read("stock.csv"), ",")); my.mut(rat total= 0); for(r <- rows[1 .. -1], total+= csv.number(r[1])[0]); say(total);'
 15.5
 ```
 
@@ -427,8 +446,8 @@ $ rud1 -w=1 -e 'my(c= ["/usr/bin/sort"]._run(in: ["pear", "fig"], out: pipe()));
 fig
 pear
 $ rud1 -e 'say(["/bin/echo", "hi"]._run()._await());'
-didn't execute ["/bin/echo", "hi"]._run() at 1:5 [dry_run.held]
-didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:5 [dry_run.held]
+didn't execute ["/bin/echo", "hi"]._run() at 1:5 [dry.run.held]
+didn't execute await(["/bin/echo", "hi"]._run()): gave status 0, no output at 1:5 [dry.run.held]
 0
 ```
 

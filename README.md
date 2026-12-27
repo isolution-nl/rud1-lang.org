@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80ac; released: 0.4.0)</small>
+<small>(v0.5.80ad; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -198,10 +198,10 @@ forgotten nor done twice: a text from data never becomes markup or a piece of a 
 ```
 
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect
-such as writing a file is held and reported, and `-p.dry_run.held=strict` makes every held effect an error.
+such as writing a file is held and reported, and `-p.dry.run.held=strict` makes every held effect an error.
 
 ```
-[rud1] fs.write("o.txt", "hi")  \\ didn't execute fs.write("o.txt", 2 bytes) at 1:1 [dry_run.held], then its value 2
+[rud1] fs.write("o.txt", "hi")  \\ didn't execute fs.write("o.txt", 2 bytes) at 1:1 [dry.run.held], then its value 2
 ```
 
 **One-liners.** `-e` runs a program given on the command line and writes its value (a final `;` keeps it
@@ -256,6 +256,10 @@ U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
 curl -LO $U/$N.tar.gz
 tar -xzf $N.tar.gz && export PATH="$PWD/$N/bin:$PATH"
 ```
+
+**Known fault in [0.4.0](https://github.com/isolution-nl/rud1-lang.org/releases/tag/v0.4.0)**, mended in the next release: its modules `html` and `sql`
+write a double quote unescaped when a combining mark follows it. With that version, let no
+text from outside into an html attribute or an sql name.
 
 The release also holds a macOS archive (`darwin-arm64`), not notarized: macOS refuses a copy
 downloaded by a browser until its quarantine mark goes, by
