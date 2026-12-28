@@ -150,7 +150,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `lower("MÜNCHEN")` is `"münchen"`
 - `upper(x)` (the core's `str.[case: upper](x)`): x in upper case, as str.[case: upper](x); of a [byte] the letters a to z only
   e.g. `upper("straße")` is `"STRASSE"`
-- `splitw(s)` (the core's `[w | w <- split(s, re"\s+"), "" != w]`): the words of the str s, what stands between its white space, none empty; a word of bare_003, so a program may define its own
+- `splitw(s)` (the core's `[w | w <- split(s, re"\s+"), "" != w]`): the words of the str s, what stands between its white space, none empty, one by one as they are asked for; a word of bare_003, so a program may define its own
   e.g. `splitw(" to be  or not ")` is `["to","be","or","not"]`
 
 ### the bare names of the methods: `f(x, …)` is `x._f(…)`
@@ -321,7 +321,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `lift(Mod(-1, 7))` is `6`
 - `logint(x, b)` (the same as `x._logint(b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
   e.g. `logint(1000, 10)` is `3`
-- `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
+- `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
   e.g. `[m.text | m <- matchall("caaba", re"a+")]` is `["aa","a"]`
 - `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
   e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
@@ -423,6 +423,9 @@ $ rud1 -e 'say(split("a,b,,c", ",")); say(splitw("  two  words "));'
 ["a","b","","c"]
 ["two","words"]
 ```
+
+Both are lazy: a piece is cut when it is asked for, so `split(s, "\n")[0]` of a large text costs one line, and an endless list
+comes apart too. What they, `matchall` and `subst` mean stands written in rud1 in the module `reference` (`use(reference)`).
 
 A regular expression (RE2: no backreferences, linear time). `match` is a bool in a condition, `if(match(s, re"\d"), …)`, and a
 record where one is asked for, `my(record m= match(s, re))`, with the same parts on a hit and a miss: `m.matched`, `m.text`,

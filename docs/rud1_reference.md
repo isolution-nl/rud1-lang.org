@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ah; released: 0.4.0)</small>
+<small>(v0.5.80ai; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -39,6 +39,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
 - **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **reference**: [`reference`](#reference), [`reference.matchall`](#reference.matchall), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
 - **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
@@ -1842,7 +1843,7 @@ whether the regex r matches in the str or \[byte\] s; where a record is asked fo
 <a id="matchall"></a>
 ### `matchall(s, r)` (text)
 
-every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule)
+every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
 
 ```
 ? [m.text | m <- matchall("caaba", re"a+")]
@@ -2122,6 +2123,64 @@ a list whose every element has a key, as a type: my(record r= …), is\_record(x
 ? is_record([1, a: 2])
 > False
 ```
+
+<a id="reference"></a>
+### `reference` (reference)
+
+what split, splitw, matchall and subst mean, written in rud1 (AVC addition 2, batch 135)
+
+The four words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on matchall, matchall on match. They are slow: for reading, not for use.
+
+```
+? use(reference); reference.splitw(" to be  or ")
+> ["to","be","or"]
+? use(reference); reference.split("a1b22c", re"(\d+)")
+> ["a","1","b","22","c"]
+? use(reference); reference.split([1, 0, 2, 0], [0])
+> [[1], [2], [,]]
+```
+
+<a id="reference.matchall"></a>
+### `reference.matchall(s, r)` (reference)
+
+each match of the regex r in s, with its place, its text and its groups: from place i on, the
+
+first one that match finds behind at least i units; an empty one right behind the last match is none. For an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]
+
+Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`regex`](#regex), [`str`](#str), [`while`](#while)
+
+<a id="reference.split"></a>
+### `reference.split(s, by)` (reference)
+
+the parts of s between the places where by stands. By a regex: between its matches, the groups of
+
+each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null here, where the runtime leaves the place empty. By a text or a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
+
+Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.matchall`](#reference.matchall), [`while`](#while)
+
+<a id="reference.splitw"></a>
+### `reference.splitw(s)` (reference)
+
+split at white space, without the empty parts
+
+```
+? use(reference); reference.splitw("one\ttwo\r\n")
+> ["one","two"]
+```
+
+Calls: [`reference.split`](#reference.split)
+
+<a id="reference.subst"></a>
+### `reference.subst(s, r, f)` (reference)
+
+s with f(m) in the place of each match m of the regex r
+
+```
+? use(reference); reference.subst("a1b22", re"\d+", (m) -> "<" ~ m.text ~ ">")
+> "a<1>b<22>"
+```
+
+Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.matchall`](#reference.matchall)
 
 <a id="regex"></a>
 ### `regex(s)` (text)
@@ -2434,7 +2493,7 @@ an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with
 <a id="splitw"></a>
 ### `splitw(s)` (data)
 
-the words of the str s, what stands between its white space, none empty; a word of bare\_003, so a program may define its own
+the words of the str s, what stands between its white space, none empty, one by one as they are asked for; a word of bare\_003, so a program may define its own
 
 ```
 ? splitw(" to be  or not ")
@@ -2669,7 +2728,7 @@ s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
 <a id="str.split"></a>
 ### `str.split(s, x)` (text)
 
-the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator, split("a,b", ",") is \["a","b"\]; a regex, the pieces between its matches, each match's groups between them; a whole number, the pieces of that many characters, all whole, split("abcde", 2, rest: True) the last one shorter; split(s) its characters
+the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator, split("a,b", ",") is \["a","b"\]; a regex, the pieces between its matches, each match's groups between them; a whole number, the pieces of that many characters, all whole, split("abcde", 2, rest: True) the last one shorter; split(s) its characters. Lazy: a piece is cut when it is asked for, so split(s, x)\[0\] of a large text costs one piece; written out in rud1 it is reference.split of use(reference)
 
 <a id="str.splitw"></a>
 ### `str.splitw(s)` (text)
@@ -3059,7 +3118,7 @@ the elements in the list s or in t, each once, those of s first, in their order;
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -5223,7 +5282,7 @@ Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_
 
 the attribute n of the element t with the value v: of the standard's, its value by its kind, or one of your own (data-…)
 
-Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.html`](#html.html), [`html.in_value`](#html.in_value), [`html.is_own`](#html.is_own), [`html.no_attribute`](#html.no_attribute), [`html.str`](#html.str), [`if`](#if), [`not`](#not), [`or`](#or), [`url`](#url)
+Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.html`](#html.html), [`html.in_value`](#html.in_value), [`html.is_own`](#html.is_own), [`html.no_attribute`](#html.no_attribute), [`html.str`](#html.str), [`if`](#if), [`or`](#or), [`url`](#url)
 
 <a id="html.element"></a>
 ### `html.element(r, bool ink)` (html)
@@ -5268,6 +5327,13 @@ Calls: [`match`](#match)
 ### `html.no_attribute(n)` (html)
 
 why n is no name of an attribute
+
+Calls: [`if`](#if)
+
+<a id="reference.cut"></a>
+### `reference.cut(s, a, b)` (reference)
+
+the elements of s, a str, a \[byte\] or a list, from place a up to, not with, place b
 
 Calls: [`if`](#if)
 

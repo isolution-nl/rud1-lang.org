@@ -182,6 +182,10 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]sys.now\f[R], \f[CR]today\f[R], \f[CR]use\f[R],
 \f[CR]violation\f[R], \f[CR]warn\f[R]
 .IP \(bu 2
+\f[B]reference\f[R]: \f[CR]reference\f[R],
+\f[CR]reference.matchall\f[R], \f[CR]reference.split\f[R],
+\f[CR]reference.splitw\f[R], \f[CR]reference.subst\f[R]
+.IP \(bu 2
 \f[B]rfc3986\f[R]: \f[CR]rfc3986\f[R]
 .IP \(bu 2
 \f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.join\f[R], \f[CR]sql.sql\f[R],
@@ -1897,7 +1901,8 @@ text:, reached:] > [matched:False,text:null,reached:6]
 every match of the regex r in s, left to right, each as its tree (as
 match gives one with groups; AQM), a lazy list: a tree is made when it
 is read, the next match looked for when the walk gets there; an empty
-match right after a match is none (RE2\(aqs rule)
+match right after a match is none (RE2\(aqs rule); written out in rud1
+it is reference.matchall of use(reference)
 .IP
 .EX
 ? [m.text | m <\- matchall(\(dqcaaba\(dq, re\(dqa+\(dq)]
@@ -2133,6 +2138,73 @@ is_record(x); record(x) is x as one, an empty list the empty record [:]
 ? is_record([1, a: 2])
 > False
 .EE
+.SS \f[CB]reference\f[B] (reference)
+what split, splitw, matchall and subst mean, written in rud1 (AVC
+addition 2, batch 135)
+.PP
+The four words run in the runtime itself, as they stand in many a loop.
+Here each is a few lines of rud1 on a more general word, so what it does
+at an edge, an empty match or a separator at the end, can be read and
+tried.
+scripts/check_reference.rud compares them with the runtime\(aqs own, on
+a str and on a [byte], in both runtimes.
+splitw rests on split, split and subst on matchall, matchall on match.
+They are slow: for reading, not for use.
+.IP
+.EX
+? use(reference); reference.splitw(\(dq to be  or \(dq)
+> [\(dqto\(dq,\(dqbe\(dq,\(dqor\(dq]
+? use(reference); reference.split(\(dqa1b22c\(dq, re\(dq(\(rsd+)\(dq)
+> [\(dqa\(dq,\(dq1\(dq,\(dqb\(dq,\(dq22\(dq,\(dqc\(dq]
+? use(reference); reference.split([1, 0, 2, 0], [0])
+> [[1], [2], [,]]
+.EE
+.SS \f[CB]reference.matchall(s, r)\f[B] (reference)
+each match of the regex r in s, with its place, its text and its groups:
+from place i on, the
+.PP
+first one that match finds behind at least i units; an empty one right
+behind the last match is none.
+For an s of at most 1000 units, as many as a regex counts ?
+use(reference); [[m[0].pos, m.text] | m <\-
+reference.matchall(\(dqcaaba\(dq, re\(dqa*\(dq)] > [[0,\(dq\(dq],
+[1,\(dqaa\(dq], [4,\(dqa\(dq]]
+.PP
+Calls: \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]or\f[R], \f[CR]regex\f[R],
+\f[CR]str\f[R], \f[CR]while\f[R]
+.SS \f[CB]reference.split(s, by)\f[B] (reference)
+the parts of s between the places where by stands.
+By a regex: between its matches, the groups of
+.PP
+each match between the parts, no part before an empty match at the start
+nor behind one at the end; a group that took no part is null here, where
+the runtime leaves the place empty.
+By a text or a list: between the first places, one behind the other,
+where s holds its elements ?
+use(reference); reference.split(\(dqaaa\(dq, \(dqaa\(dq) >
+[\(dq\(dq,\(dqa\(dq]
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]reference.cut\f[R],
+\f[CR]reference.matchall\f[R], \f[CR]while\f[R]
+.SS \f[CB]reference.splitw(s)\f[B] (reference)
+split at white space, without the empty parts
+.IP
+.EX
+? use(reference); reference.splitw(\(dqone\(rsttwo\(rsr\(rsn\(dq)
+> [\(dqone\(dq,\(dqtwo\(dq]
+.EE
+.PP
+Calls: \f[CR]reference.split\f[R]
+.SS \f[CB]reference.subst(s, r, f)\f[B] (reference)
+s with f(m) in the place of each match m of the regex r
+.IP
+.EX
+? use(reference); reference.subst(\(dqa1b22\(dq, re\(dq\(rsd+\(dq, (m) \-> \(dq<\(dq \(ti m.text \(ti \(dq>\(dq)
+> \(dqa<1>b<22>\(dq
+.EE
+.PP
+Calls: \f[CR]for\f[R], \f[CR]reference.cut\f[R],
+\f[CR]reference.matchall\f[R]
 .SS \f[CB]regex(s)\f[B] (text)
 the str s as a regular expression, compiled at run time, an invalid one
 an error; re\(dq\&...\(dq is one compiled when compiled.
@@ -2376,8 +2448,9 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 an alias (spec \(sc7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split
 .SS \f[CB]splitw(s)\f[B] (data)
-the words of the str s, what stands between its white space, none empty;
-a word of bare_003, so a program may define its own
+the words of the str s, what stands between its white space, none empty,
+one by one as they are asked for; a word of bare_003, so a program may
+define its own
 .IP
 .EX
 ? splitw(\(dq to be  or not \(dq)
@@ -2588,7 +2661,10 @@ separator, split(\(dqa,b\(dq, \(dq,\(dq) is [\(dqa\(dq,\(dqb\(dq]; a
 regex, the pieces between its matches, each match\(aqs groups between
 them; a whole number, the pieces of that many characters, all whole,
 split(\(dqabcde\(dq, 2, rest: True) the last one shorter; split(s) its
-characters
+characters.
+Lazy: a piece is cut when it is asked for, so split(s, x)[0] of a large
+text costs one piece; written out in rud1 it is reference.split of
+use(reference)
 .SS \f[CB]str.splitw(s)\f[B] (text)
 the parts of s between White_Space characters (a line end one of them),
 none empty; a common helper beside str.split(s), the characters, and
@@ -2882,9 +2958,13 @@ pattern in another, &name (&module.name): with my(ip= t{%[0..9]+
 \(dq10.2\(dq], a pattern of texts gives the text it read; a repeat that
 took too much gives back by itself, and of the ways that fit the first
 comes out, more rounds before fewer: unpack(\(dqbanal\(dq, t{%[a..z]*
-\(dqa\(dq x*}) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq]; unpack.[stats:
-True](t, b) is the list of that value and what each item did (its tries,
-misses, bytes read, characters given back)
+\(dqa\(dq x*}) is [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq]; a ?
+behind a repeat asks for fewer rounds first:
+unpack(\(dq\f[CR]a\(ga\(gab\f[R]\(dq, t{\(dq<\(dq n:a*?
+\(dq>\(dq r:a*}) is [\(dq<\(dq, n: \(dqa\(dq, \(dq>\(dq, r:
+\(dq\f[CR]b\f[R]\(dq]; unpack.[stats: True](t, b) is the list of that
+value and what each item did (its tries, misses, bytes read, characters
+given back)
 .SS \f[CB]unset()\f[B] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CB]upper(x)\f[B] (data)
@@ -4795,7 +4875,7 @@ its value by its kind, or one of your own (data\-\&...)
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
 \f[CR]html.html\f[R], \f[CR]html.in_value\f[R], \f[CR]html.is_own\f[R],
 \f[CR]html.no_attribute\f[R], \f[CR]html.str\f[R], \f[CR]if\f[R],
-\f[CR]not\f[R], \f[CR]or\f[R], \f[CR]url\f[R]
+\f[CR]or\f[R], \f[CR]url\f[R]
 .SS \f[CB]html.element(r, bool ink)\f[B] (html)
 the element that the record r is: its tag, its attributes, its parts;
 see in_text for ink
@@ -4834,6 +4914,11 @@ whether n is the name of an attribute of your own: data\- and then a..z,
 Calls: \f[CR]match\f[R]
 .SS \f[CB]html.no_attribute(n)\f[B] (html)
 why n is no name of an attribute
+.PP
+Calls: \f[CR]if\f[R]
+.SS \f[CB]reference.cut(s, a, b)\f[B] (reference)
+the elements of s, a str, a [byte] or a list, from place a up to, not
+with, place b
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CB]sql.delimited(sql.script s)\f[B] (sql)
