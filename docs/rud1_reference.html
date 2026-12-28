@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ag; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ah; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -246,6 +246,8 @@ href="#bare_000"><code>bare_000</code></a></li>
 href="#bare_001"><code>bare_001</code></a></li>
 <li><strong>bare_002</strong>: <a
 href="#bare_002"><code>bare_002</code></a></li>
+<li><strong>bare_003</strong>: <a
+href="#bare_003"><code>bare_003</code></a></li>
 <li><strong>bit</strong>: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#binor"><code>binor</code></a>, <a
@@ -296,9 +298,12 @@ href="#csv.record"><code>csv.record</code></a>, <a
 href="#csv.row"><code>csv.row</code></a>, <a
 href="#csv.table"><code>csv.table</code></a></li>
 <li><strong>data</strong>: <a href="#convert"><code>convert</code></a>,
-<a href="#pack"><code>pack</code></a>, <a
+<a href="#lower"><code>lower</code></a>, <a
+href="#pack"><code>pack</code></a>, <a
+href="#splitw"><code>splitw</code></a>, <a
 href="#template"><code>template</code></a>, <a
-href="#unpack"><code>unpack</code></a></li>
+href="#unpack"><code>unpack</code></a>, <a
+href="#upper"><code>upper</code></a></li>
 <li><strong>format</strong>: <a href="#format"><code>format</code></a>,
 <a href="#format.format"><code>format.format</code></a>, <a
 href="#format.sprintf"><code>format.sprintf</code></a></li>
@@ -506,10 +511,11 @@ href="#logger"><code>logger</code></a>, <a
 href="#mark"><code>mark</code></a>, <a
 href="#mark.once"><code>mark.once</code></a>, <a
 href="#mark.once.if"><code>mark.once.if</code></a>, <a
-href="#now"><code>now</code></a>, <a href="#opt"><code>opt</code></a>,
-<a href="#opt.usage"><code>opt.usage</code></a>, <a
+href="#opt"><code>opt</code></a>, <a
+href="#opt.usage"><code>opt.usage</code></a>, <a
 href="#process"><code>process</code></a>, <a
-href="#time"><code>time</code></a>, <a
+href="#sys"><code>sys</code></a>, <a
+href="#sys.now"><code>sys.now</code></a>, <a
 href="#today"><code>today</code></a>, <a
 href="#use"><code>use</code></a>, <a
 href="#violation"><code>violation</code></a>, <a
@@ -584,11 +590,13 @@ href="#str.is_uppercase"><code>str.is_uppercase</code></a>, <a
 href="#str.join"><code>str.join</code></a>, <a
 href="#str.lc"><code>str.lc</code></a>, <a
 href="#str.lcfirst"><code>str.lcfirst</code></a>, <a
+href="#str.lower"><code>str.lower</code></a>, <a
 href="#str.split"><code>str.split</code></a>, <a
 href="#str.splitw"><code>str.splitw</code></a>, <a
 href="#str.substr"><code>str.substr</code></a>, <a
 href="#str.uc"><code>str.uc</code></a>, <a
 href="#str.ucfirst"><code>str.ucfirst</code></a>, <a
+href="#str.upper"><code>str.upper</code></a>, <a
 href="#subst"><code>subst</code></a>, <a href="#tr"><code>tr</code></a>,
 <a href="#unicode"><code>unicode</code></a>, <a
 href="#unicode.version"><code>unicode.version</code></a></li>
@@ -967,9 +975,9 @@ record</p>
 <p><a id=".sys"></a></p>
 <h3 id="_sys-program"><code>._sys</code> (program)</h3>
 <p>what the system gives, read only: [exit, signal, fd, arg, program];
-._sys.arg the program's arguments; ._sys.fd.max the highest descriptor
+sys.arg the program's arguments; sys.fd.max the highest descriptor
 number the process may open (the soft RLIMIT_NOFILE less one),
-._sys.fd.max_hard the hard limit's (an unlimited one capped by the
+sys.fd.max_hard the hard limit's (an unlimited one capped by the
 kernel's most for a process), each read when asked (queue 377)</p>
 <p><a id=".task"></a></p>
 <h3 id="_task-tasks"><code>._task</code> (tasks)</h3>
@@ -1253,7 +1261,8 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#str"><code>str</code></a></p>
 <p><a id="bare_000"></a></p>
 <h3 id="bare_000-bare_000"><code>bare_000</code> (bare_000)</h3>
-<p>embed and the name spaces env, fs, process (A98.1; queue 175)</p>
+<p>embed and the name spaces env, fs, process, sys (A98.1; queue
+175)</p>
 <p>Every method of the language has its bare name by itself (ASH
 addition 104): <code>f(x, …)</code> is <code>x._f(…)</code>, the value
 first, <code>sort(L)</code> is <code>L._sort()</code>,
@@ -1262,14 +1271,15 @@ first, <code>sort(L)</code> is <code>L._sort()</code>,
 do. The bare modules give only what no method of a value says: this one
 <code>embed(…)</code> (with <code>embed.dir(…)</code>), the core's
 <code>._embed(…)</code>, and the name spaces <code>env</code>,
-<code>fs</code> and <code>process</code>. <code>my(…)</code>, with its
-chain (<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
-<code>use(…)</code> and <code>no(…)</code> are the core's own names
-(T04, batch 111): reserved, one fixed meaning, there whether this module
-is loaded or not. So are the types, <code>str</code>, <code>uint</code>,
-<code>list</code>, the short <code>int</code>, <code>nat</code>,
-<code>rat</code>, the native <code>s8</code> to <code>s128</code> and
-<code>u1</code> to <code>u128</code> (batch 117).</p>
+<code>fs</code>, <code>process</code> and <code>sys</code>.
+<code>my(…)</code>, with its chain (<code>my.mut(…)</code>,
+<code>my.sint(…)</code>, …), <code>use(…)</code> and <code>no(…)</code>
+are the core's own names (T04, batch 111): reserved, one fixed meaning,
+there whether this module is loaded or not. So are the types,
+<code>str</code>, <code>uint</code>, <code>list</code>, the short
+<code>int</code>, <code>nat</code>, <code>rat</code>, the native
+<code>s8</code> to <code>s128</code> and <code>u1</code> to
+<code>u128</code> (batch 117).</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -1293,6 +1303,9 @@ to a site's style check outside the compiler,
 <li>env.get(k) → ._env.get(k) -- as [key](._env)</li>
 <li>fs.read(p) → ._fs.read(p) -- as the other fs. functions</li>
 <li>process.[start:] → ._process.[start:]</li>
+<li>sys.arg → ._sys.arg -- the program's arguments; the same for
+sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock,
+sys.now()</li>
 </ul>
 <p><a id="bare_001"></a></p>
 <h3 id="bare_001-bare_001"><code>bare_001</code> (bare_001)</h3>
@@ -1378,6 +1391,28 @@ leave.until the same (AHF: "mentions the (type of) loop")</li>
 next.until the same</li>
 <li>return(v) → ._return(v) -- the function's end with v (AID,
 2026-12-04): a leave never crosses a function boundary (AIB)</li>
+</ul>
+<p><a id="bare_003"></a></p>
+<h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
+<p>words for a text, lower, upper and splitw (AVC, 2026-12-28)</p>
+<p>Three short names for what every filter does: a text in lower or in
+upper case, and its words. They are no more than convenience, so they
+stand here and not in the core: <code>lower(s)</code> is
+<code>str.[case: lower](s)</code>, and what else there is to say of a
+case, <code>case.first:</code>, <code>form:</code>, stays with
+<code>str.[…]</code>. Of a <code>[byte]</code>, <code>lower</code> and
+<code>upper</code> change the letters A to Z only, as the protocols
+written in bytes mean them; <code>splitw</code> cuts it at ASCII white
+space.</p>
+<p>A program may define <code>lower</code>, <code>upper</code> or
+<code>splitw</code> anew, and <code>str.[case: lower]</code> keeps its
+meaning beside it. Skipped, <code>lower(s)</code> gives "undeclared
+'lower'", <code>s._splitw()</code> "undeclared '_splitw'".</p>
+<ul>
+<li>lower(x) → str.[case: lower](x) -- of a [byte] A to Z only</li>
+<li>upper(x) → str.[case: upper](x) -- of a [byte] a to z only</li>
+<li>splitw(s) → [w | w &lt;- split(s, re"\s+"), "" != w] -- the parts
+between white space, none empty</li>
 </ul>
 <p><a id="ber"></a></p>
 <h3 id="ber-types"><code>ber</code> (types)</h3>
@@ -2372,6 +2407,14 @@ from 2, exact (gp's logint; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>logint(1000, 10)</code></td><td class="r"><code>3</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>logint(999, 10)</code></td><td class="r"><code>2</code></td></tr>
 </table></div>
+<p><a id="lower"></a></p>
+<h3 id="lowerx-data"><code>lower(x)</code> (data)</h3>
+<p>the str x in lower case, as str.[case: lower](x); of a [byte] the
+letters A to Z only; a word of bare_003, so a program may define its
+own</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lower(&quot;MÜNCHEN&quot;)</code></td><td class="r"><code>&quot;münchen&quot;</code></td></tr>
+</table></div>
 <p><a id="mark"></a></p>
 <h3 id="markv-program"><code>mark(v)</code> (program)</h3>
 <p>a fire-and-forget line with v to the marks' write-handle
@@ -2495,9 +2538,6 @@ the nearest while; no while around it is a compile error</p>
 <p><a id="not"></a></p>
 <h3 id="nota-control"><code>not(a)</code> (control)</h3>
 <p>the negation of the bool a, as !a</p>
-<p><a id="now"></a></p>
-<h3 id="now-program"><code>now()</code> (program)</h3>
-<p>the time in UTC, a str, 2026-12-12T18:52:57Z</p>
 <p><a id="null"></a></p>
 <h3 id="null-states"><code>null</code> (states)</h3>
 <p>the one value of the type null: there is nothing here, on purpose; a
@@ -2568,6 +2608,7 @@ href="#__CORE__.opt_spec"><code>__CORE__.opt_spec</code></a>, <a
 href="#__CORE__.opt_usage_line"><code>__CORE__.opt_usage_line</code></a>,
 <a href="#__CORE__.opt_value"><code>__CORE__.opt_value</code></a>, <a
 href="#__CORE__.opt_word"><code>__CORE__.opt_word</code></a>, <a
+href="#__CORE__.str_upper"><code>__CORE__.str_upper</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a
@@ -2966,6 +3007,13 @@ href="#or"><code>or</code></a></p>
 <h3 id="split-text"><code>split(…)</code> (text)</h3>
 <p>an alias (spec §7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split</p>
+<p><a id="splitw"></a></p>
+<h3 id="splitws-data"><code>splitw(s)</code> (data)</h3>
+<p>the words of the str s, what stands between its white space, none
+empty; a word of bare_003, so a program may define its own</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>splitw(&quot; to be  or not &quot;)</code></td><td class="r"><code>[&quot;to&quot;,&quot;be&quot;,&quot;or&quot;,&quot;not&quot;]</code></td></tr>
+</table></div>
 <p><a id="sql"></a></p>
 <h3 id="sql-sql"><code>sql</code> (sql)</h3>
 <p>a statement of SQL, each value beside its text at a ?, never in it
@@ -3166,6 +3214,13 @@ and of an empty list an error, for what it would give is not told</p>
 <h3 id="strlcfirst-text"><code>str.lcfirst</code> (text)</h3>
 <p>after use(_perlish): an alias of str.[case.first: lower] (spec
 §7a)</p>
+<p><a id="str.lower"></a></p>
+<h3 id="strlowers-text"><code>str.lower(s)</code> (text)</h3>
+<p>s in lower case, str.[case: lower](s); of a [byte] the letters A to Z
+only</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[lower(&quot;ÀB Σ&quot;), lower(b&quot;AB\x{c0}&quot;)]</code></td><td class="r"><code>[&quot;àb σ&quot;,b&quot;ab\x{c0}&quot;]</code></td></tr>
+</table></div>
 <p><a id="str.split"></a></p>
 <h3 id="strsplits-x-text"><code>str.split(s, x)</code> (text)</h3>
 <p>the pieces of the str s as a list, bare split(s, x), s._split(x): x a
@@ -3194,6 +3249,13 @@ common helper.")</p>
 <h3 id="strucfirst-text"><code>str.ucfirst</code> (text)</h3>
 <p>after use(_perlish): an alias of str.[case.first: title] (spec
 §7a)</p>
+<p><a id="str.upper"></a></p>
+<h3 id="struppers-text"><code>str.upper(s)</code> (text)</h3>
+<p>s in upper case, str.[case: upper](s); of a [byte] the letters a to z
+only</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[upper(&quot;àb ß&quot;), upper(b&quot;ab\x{e0}&quot;)]</code></td><td class="r"><code>[&quot;ÀB SS&quot;,b&quot;AB\x{e0}&quot;]</code></td></tr>
+</table></div>
 <p><a id="subst"></a></p>
 <h3
 id="substs-r-t-oo-count-oo-text"><code>subst(s, r, t= oo, count= oo)</code>
@@ -3240,6 +3302,19 @@ href="#__CORE__.slices"><code>__CORE__.slices</code></a>, <a
 href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#return"><code>return</code></a></p>
+<p><a id="sys"></a></p>
+<h3 id="sys-program"><code>sys</code> (program)</h3>
+<p>what the system gives, read only: sys.arg the program's arguments,
+sys.program its path, sys.exit.max the largest exit value,
+sys.signal.kill the number of a signal, sys.fd.max the highest
+descriptor number, sys.now() the clock; the core's ._sys, so a program
+may have a sys of its own</p>
+<p><a id="sys.now"></a></p>
+<h3 id="sysnow-program"><code>sys.now()</code> (program)</h3>
+<p>the seconds since 1970-01-01 UTC, exact, a rat with every digit the
+clock gave, so a difference below 0 is one too: my(t= sys.now()); …;
+sayf("%.1d s", sys.now() - t); an error where the clock is coarser than
+a microsecond</p>
 <p><a id="t"></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
@@ -3258,9 +3333,6 @@ t._await() waits for it; a program starts by cmd._run(…)</p>
 <h3 id="templates-data"><code>template(s)</code> (data)</h3>
 <p>the template of parts written in the str s, as the literal t{…}
 writes it: template("C*") is t{C*}</p>
-<p><a id="time"></a></p>
-<h3 id="time-program"><code>time()</code> (program)</h3>
-<p>the seconds since 1970-01-01 UTC, a real</p>
 <p><a id="timer"></a></p>
 <h3 id="timers-tasks"><code>timer(s)</code> (tasks)</h3>
 <p>a task that waits: timer(s)._await() ends True after s seconds, any
@@ -3308,11 +3380,12 @@ href="#if"><code>if</code></a></p>
 <h3 id="type-t--types"><code>type T= …</code> (types)</h3>
 <p>declares a type: type id= new uint one of its own, type point= new
 [x: int, y: int] a record, type name= int | str either of two; type
-port= u16 [http: 80, https: 443] an enum, names for values, a value left
-out the next one: my(port p= http) takes a name where a port is asked
-for, port.http is it anywhere, [port] a list of them, p &lt;- port()
-walks all; a text is no name of an enum, a program that reads names
-writes the caster</p>
+name= alias str another name for the same type, its values strs as
+before; type port= u16 [http: 80, https: 443] an enum, names for values,
+a value left out the next one: my(port p= http) takes a name where a
+port is asked for, port.http is it anywhere, [port] a list of them, p
+&lt;- port() walks all; a text is no name of an enum, a program that
+reads names writes the caster</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; .port. { str= [p | p &lt;- port(), str(p) == _1][0] }; my(s= &quot;http&quot;); [port(s), uint(port(s))]</code></td><td class="r"><code>[http,80]</code></td></tr>
 </table></div>
@@ -3491,6 +3564,14 @@ did (its tries, misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
+<p><a id="upper"></a></p>
+<h3 id="upperx-data"><code>upper(x)</code> (data)</h3>
+<p>the str x in upper case, as str.[case: upper](x); of a [byte] the
+letters a to z only; a word of bare_003, so a program may define its
+own</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>upper(&quot;straße&quot;)</code></td><td class="r"><code>&quot;STRASSE&quot;</code></td></tr>
+</table></div>
 <p><a id="urat"></a></p>
 <h3 id="uratx-types"><code>urat(x)</code> (types)</h3>
 <p>x as a rational from 0, exact, urat("0.5") 1/2 (the str read); urat()
@@ -4536,8 +4617,7 @@ is one, the text t on one line, a line break in it written \n. In one
 write to each handle</p>
 <p>Calls: <a
 href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
-href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
-href="#now"><code>now</code></a></p>
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.log_said"></a></p>
 <h3
 id="__core__log_saidlv-v-core"><code>__CORE__.log_said(lv, @v)</code>
@@ -4884,6 +4964,7 @@ required, its type after it), the operands, their names in capitals
 ([NAME] one that may be left out, [NAME...] any number)</p>
 <p>Calls: <a
 href="#__CORE__.opt_word"><code>__CORE__.opt_word</code></a>, <a
+href="#__CORE__.str_upper"><code>__CORE__.str_upper</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.opt_value"></a></p>
 <h3
@@ -5557,6 +5638,19 @@ id="__core__str_is_uppercases-core"><code>__CORE__.str_is_uppercase(s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.is_uppercase: whether s is its own upper case, str.[case:
 upper](s)</p>
+<p><a id="__CORE__.str_lower"></a></p>
+<h3 id="__core__str_lowers-core"><code>__CORE__.str_lower(s)</code>
+(<strong>CORE</strong>)</h3>
+<p>str.lower: s in lower case, str.[case: lower](s); of a [byte] the
+letters A to Z only</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[lower(&quot;ÀB Σ&quot;), lower(b&quot;AB\x{c0}&quot;)]</code></td><td class="r"><code>[&quot;àb σ&quot;,b&quot;ab\x{c0}&quot;]</code></td></tr>
+</table></div>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.str_splitw"></a></p>
 <h3 id="__core__str_splitws-core"><code>__CORE__.str_splitw(s)</code>
 (<strong>CORE</strong>)</h3>
@@ -5584,6 +5678,19 @@ href="#if"><code>if</code></a>, <a href="#nat"><code>nat</code></a>, <a
 href="#or"><code>or</code></a>, <a
 href="#return"><code>return</code></a>, <a
 href="#str"><code>str</code></a></p>
+<p><a id="__CORE__.str_upper"></a></p>
+<h3 id="__core__str_uppers-core"><code>__CORE__.str_upper(s)</code>
+(<strong>CORE</strong>)</h3>
+<p>str.upper: s in upper case, str.[case: upper](s); of a [byte] the
+letters a to z only</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[upper(&quot;àb ß&quot;), upper(b&quot;ab\x{e0}&quot;)]</code></td><td class="r"><code>[&quot;ÀB SS&quot;,b&quot;AB\x{e0}&quot;]</code></td></tr>
+</table></div>
+<p>Calls: <a
+href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx-core"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code>

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ag; released: 0.4.0)</small>
+<small>(v0.5.80ah; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -22,12 +22,13 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bare_000**: [`bare_000`](#bare_000)
 - **bare_001**: [`bare_001`](#bare_001)
 - **bare_002**: [`bare_002`](#bare_002)
+- **bare_003**: [`bare_003`](#bare_003)
 - **bit**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bit`](#bit), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **bool.mode**: [`bool.mode`](#bool.mode)
 - **ccy**: [`ccy`](#ccy)
 - **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.column`](#csv.column), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.record`](#csv.record), [`csv.row`](#csv.row), [`csv.table`](#csv.table)
-- **data**: [`convert`](#convert), [`pack`](#pack), [`template`](#template), [`unpack`](#unpack)
+- **data**: [`convert`](#convert), [`lower`](#lower), [`pack`](#pack), [`splitw`](#splitw), [`template`](#template), [`unpack`](#unpack), [`upper`](#upper)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.str`](#hash.str)
@@ -37,12 +38,12 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
+- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`key.value`](#key.value), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
@@ -366,7 +367,7 @@ the name of the state e (in a guard's handler, the state taken): "error", "undef
 <a id=".sys"></a>
 ### `._sys` (program)
 
-what the system gives, read only: \[exit, signal, fd, arg, program\]; .\_sys.arg the program's arguments; .\_sys.fd.max the highest descriptor number the process may open (the soft RLIMIT\_NOFILE less one), .\_sys.fd.max\_hard the hard limit's (an unlimited one capped by the kernel's most for a process), each read when asked (queue 377)
+what the system gives, read only: \[exit, signal, fd, arg, program\]; sys.arg the program's arguments; sys.fd.max the highest descriptor number the process may open (the soft RLIMIT\_NOFILE less one), sys.fd.max\_hard the hard limit's (an unlimited one capped by the kernel's most for a process), each read when asked (queue 377)
 
 <a id=".task"></a>
 ### `._task` (tasks)
@@ -702,9 +703,9 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
-embed and the name spaces env, fs, process (A98.1; queue 175)
+embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
-Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs` and `process`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
+Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -715,6 +716,7 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 - env.get(k) → .\_env.get(k) -- as \[key\](.\_env)
 - fs.read(p) → .\_fs.read(p) -- as the other fs. functions
 - process.\[start:\] → .\_process.\[start:\]
+- sys.arg → .\_sys.arg -- the program's arguments; the same for sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock, sys.now()
 
 <a id="bare_001"></a>
 ### `bare_001` (bare_001)
@@ -758,6 +760,19 @@ Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer
 - leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")
 - next.for(n) → .\_next.for(n) -- for loops only; next.while, next.until the same
 - return(v) → .\_return(v) -- the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)
+
+<a id="bare_003"></a>
+### `bare_003` (bare_003)
+
+words for a text, lower, upper and splitw (AVC, 2026-12-28)
+
+Three short names for what every filter does: a text in lower or in upper case, and its words. They are no more than convenience, so they stand here and not in the core: `lower(s)` is `str.[case: lower](s)`, and what else there is to say of a case, `case.first:`, `form:`, stays with `str.[…]`. Of a `[byte]`, `lower` and `upper` change the letters A to Z only, as the protocols written in bytes mean them; `splitw` cuts it at ASCII white space.
+
+A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` keeps its meaning beside it. Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '\_splitw'".
+
+- lower(x) → str.\[case: lower\](x) -- of a \[byte\] A to Z only
+- upper(x) → str.\[case: upper\](x) -- of a \[byte\] a to z only
+- splitw(s) → \[w \| w \<- split(s, re"\\s+"), "" != w\] -- the parts between white space, none empty
 
 <a id="ber"></a>
 ### `ber` (types)
@@ -1792,6 +1807,16 @@ the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact 
 > 2
 ```
 
+<a id="lower"></a>
+### `lower(x)` (data)
+
+the str x in lower case, as str.\[case: lower\](x); of a \[byte\] the letters A to Z only; a word of bare\_003, so a program may define its own
+
+```
+? lower("MÜNCHEN")
+> "münchen"
+```
+
 <a id="mark"></a>
 ### `mark(v)` (program)
 
@@ -1923,11 +1948,6 @@ next counting while loops only: next.while() starts the next round of the neares
 
 the negation of the bool a, as !a
 
-<a id="now"></a>
-### `now()` (program)
-
-the time in UTC, a str, 2026-12-12T18:52:57Z
-
 <a id="null"></a>
 ### `null` (states)
 
@@ -1974,7 +1994,7 @@ the options in args by spec, a record of options by their long names, each \[sho
 > [size:4,seed:1]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_prog), [`__CORE__.opt_spec`](#__CORE__.opt_spec), [`__CORE__.opt_usage_line`](#__CORE__.opt_usage_line), [`__CORE__.opt_value`](#__CORE__.opt_value), [`__CORE__.opt_word`](#__CORE__.opt_word), [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`split`](#split), [`while`](#while)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_prog), [`__CORE__.opt_spec`](#__CORE__.opt_spec), [`__CORE__.opt_usage_line`](#__CORE__.opt_usage_line), [`__CORE__.opt_value`](#__CORE__.opt_value), [`__CORE__.opt_word`](#__CORE__.opt_word), [`__CORE__.str_upper`](#__CORE__.str_upper), [`and`](#and), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`split`](#split), [`while`](#while)
 
 <a id="opt.usage"></a>
 ### `opt.usage(spec, @operands[...1])` (program)
@@ -2411,6 +2431,16 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [
 
 an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with 2 arguments str.split, with 3 arguments str.split
 
+<a id="splitw"></a>
+### `splitw(s)` (data)
+
+the words of the str s, what stands between its white space, none empty; a word of bare\_003, so a program may define its own
+
+```
+? splitw(" to be  or not ")
+> ["to","be","or","not"]
+```
+
 <a id="sql"></a>
 ### `sql` (sql)
 
@@ -2626,6 +2656,16 @@ after use(\_perlish): an alias of str.\[case: lower\] (spec §7a)
 
 after use(\_perlish): an alias of str.\[case.first: lower\] (spec §7a)
 
+<a id="str.lower"></a>
+### `str.lower(s)` (text)
+
+s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
+
+```
+? [lower("ÀB Σ"), lower(b"AB\x{c0}")]
+> ["àb σ",b"ab\x{c0}"]
+```
+
 <a id="str.split"></a>
 ### `str.split(s, x)` (text)
 
@@ -2655,6 +2695,16 @@ after use(\_perlish): an alias of str.\[case: upper\] (spec §7a)
 ### `str.ucfirst` (text)
 
 after use(\_perlish): an alias of str.\[case.first: title\] (spec §7a)
+
+<a id="str.upper"></a>
+### `str.upper(s)` (text)
+
+s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
+
+```
+? [upper("àb ß"), upper(b"ab\x{e0}")]
+> ["ÀB SS",b"AB\x{e0}"]
+```
 
 <a id="subst"></a>
 ### `subst(s, r, t= oo, count= oo)` (text)
@@ -2702,6 +2752,16 @@ v with the blocks at the ranges r1 and r2 traded (spec §5)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if), [`return`](#return)
 
+<a id="sys"></a>
+### `sys` (program)
+
+what the system gives, read only: sys.arg the program's arguments, sys.program its path, sys.exit.max the largest exit value, sys.signal.kill the number of a signal, sys.fd.max the highest descriptor number, sys.now() the clock; the core's .\_sys, so a program may have a sys of its own
+
+<a id="sys.now"></a>
+### `sys.now()` (program)
+
+the seconds since 1970-01-01 UTC, exact, a rat with every digit the clock gave, so a difference below 0 is one too: my(t= sys.now()); …; sayf("%.1d s", sys.now() - t); an error where the clock is coarser than a microsecond
+
 <a id="t"></a>
 ### `t(M)` (lists)
 
@@ -2723,11 +2783,6 @@ starts a task by the record r: \[do: f\] the code of a task of this process, \[c
 ### `template(s)` (data)
 
 the template of parts written in the str s, as the literal t{…} writes it: template("C\*") is t{C\*}
-
-<a id="time"></a>
-### `time()` (program)
-
-the seconds since 1970-01-01 UTC, a real
 
 <a id="timer"></a>
 ### `timer(s)` (tasks)
@@ -2782,7 +2837,7 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floo
 <a id="type"></a>
 ### `type T= …` (types)
 
-declares a type: type id= new uint one of its own, type point= new \[x: int, y: int\] a record, type name= int \| str either of two; type port= u16 \[http: 80, https: 443\] an enum, names for values, a value left out the next one: my(port p= http) takes a name where a port is asked for, port.http is it anywhere, \[port\] a list of them, p \<- port() walks all; a text is no name of an enum, a program that reads names writes the caster
+declares a type: type id= new uint one of its own, type point= new \[x: int, y: int\] a record, type name= int \| str either of two; type name= alias str another name for the same type, its values strs as before; type port= u16 \[http: 80, https: 443\] an enum, names for values, a value left out the next one: my(port p= http) takes a name where a port is asked for, port.http is it anywhere, \[port\] a list of them, p \<- port() walks all; a text is no name of an enum, a program that reads names writes the caster
 
 ```
 ? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <- port(), str(p) == _1][0] }; my(s= "http"); [port(s), uint(port(s))]
@@ -3010,6 +3065,16 @@ the value the template t reads from the bytes b, all it read kept: unpack(b"A", 
 ### `unset()` (states)
 
 the state unset, of a name not assigned yet: is\_assigned tells it
+
+<a id="upper"></a>
+### `upper(x)` (data)
+
+the str x in upper case, as str.\[case: upper\](x); of a \[byte\] the letters a to z only; a word of bare\_003, so a program may define its own
+
+```
+? upper("straße")
+> "STRASSE"
+```
 
 <a id="urat"></a>
 ### `urat(x)` (types)
@@ -3795,7 +3860,7 @@ Calls: [`if`](#if)
 
 a line of a log: the time, the level, the place, the name where there is one, the text t on one line, a line break in it written \\n. In one write to each handle
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if), [`now`](#now)
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.log_said"></a>
 ### `__CORE__.log_said(lv, @v)` (__CORE__)
@@ -4041,7 +4106,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_pr
 
 the usage line: the program, each option (\[ \] round one that is not required, its type after it), the operands, their names in capitals (\[NAME\] one that may be left out, \[NAME...\] any number)
 
-Calls: [`__CORE__.opt_word`](#__CORE__.opt_word), [`if`](#if)
+Calls: [`__CORE__.opt_word`](#__CORE__.opt_word), [`__CORE__.str_upper`](#__CORE__.str_upper), [`if`](#if)
 
 <a id="__CORE__.opt_value"></a>
 ### `__CORE__.opt_value(w, ty, v)` (__CORE__)
@@ -4555,6 +4620,18 @@ str.is\_lowercase: whether s is its own lower case, str.\[case: lower\](s)
 
 str.is\_uppercase: whether s is its own upper case, str.\[case: upper\](s)
 
+<a id="__CORE__.str_lower"></a>
+### `__CORE__.str_lower(s)` (__CORE__)
+
+str.lower: s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
+
+```
+? [lower("ÀB Σ"), lower(b"AB\x{c0}")]
+> ["àb σ",b"ab\x{c0}"]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+
 <a id="__CORE__.str_splitw"></a>
 ### `__CORE__.str_splitw(s)` (__CORE__)
 
@@ -4573,6 +4650,18 @@ Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if)
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`or`](#or), [`return`](#return), [`str`](#str)
+
+<a id="__CORE__.str_upper"></a>
+### `__CORE__.str_upper(s)` (__CORE__)
+
+str.upper: s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
+
+```
+? [upper("àb ß"), upper(b"ab\x{e0}")]
+> ["ÀB SS",b"AB\x{e0}"]
+```
+
+Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)

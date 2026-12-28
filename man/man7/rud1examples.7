@@ -234,7 +234,7 @@ as the type is its own read from a \f[CR]str\f[R], and its caster to
 [rud1]
 type yn= new bool;
 \&.str. { yn= \(dqNY\(dq[u1(_1)] };
-my(yn(str s)= [N: False, Y: True][str.[case: upper](s[0])]);
+my(yn(str s)= [N: False, Y: True][upper(s[0])]);
 my(L= [yn(\(dqn\(dq), yn(\(dqY\(dq), yn(True)]);
 say(L);
 my(a= yn(\(dqno\(dq));

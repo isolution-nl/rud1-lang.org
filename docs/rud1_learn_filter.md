@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80ag; released: 0.4.0)</small>
+<small>(v0.5.80ah; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -24,9 +24,9 @@ The script:
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s ' ' '\n' | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opt(._sys.arg, [n: 3]));
+my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line <- stdin, for(word <- str.splitw(str.[case: lower](line)), seen[word]+= 1));
+for(line <- stdin, for(word <- str.splitw(lower(line)), seen[word]+= 1));
 my(best= sort.[by: (e) -> [-e.v, e.k], size: o.n](seen));
 for([word, count] <- best, sayf("%3d %s", count, word));
 0;
@@ -129,9 +129,9 @@ front page has it.
 ```
 #!/usr/bin/env rud1
 \\ topn (filter); --ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
+my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \\ lines, split in words
+[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf("%2$3d %1$s", @_1) | seen];  \\ render
 0;  \\ explicit exit-value
@@ -171,7 +171,7 @@ What changed:
   stay fixed.
 - `[… | stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
   it walks the words of that line, its own `_1`.
-- `splitw(str.[case: lower](_1))` reads from the inside out: the line, in lower case, split into words.
+- `splitw(lower(_1))` reads from the inside out: the line, in lower case, split into words.
 - `sort.[by: …](seen);`, a statement of its own, sorts `seen` itself and keeps in it what is left.
 - `tie: o.ties, tie.column: -1`: "cat" and "log" may come equally often, and then the alphabet alone decides
   which one is shown. With `--ties` nobody is left out: all that equal the last one stay, by

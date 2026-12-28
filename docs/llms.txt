@@ -73,7 +73,7 @@ $ rud1 -e 'my(L= [3, 1, 2]); say(apply(["b a", "c"], str.splitw)); L._sort; say(
 1:57 error 'L._sort' says what to do and does nothing, its value a function that goes nowhere: L._sort() does it
 ```
 
-Three modules, `bare_000` to `bare_002`, that every run loads, give the few short names no method of a value says; each
+Four modules, `bare_000` to `bare_003`, that every run loads, give the few short names no method of a value says; each
 row is a form and the core's form it is another way of writing.
 
 ### the types: reserved words, the core's, always there
@@ -85,7 +85,7 @@ row is a form and the core's form it is another way of writing.
 - `s128()`: a native type (s8 to s128, u8 to u128), as a value
   e.g. `s128()` is `s128()`
 
-### bare_000: embed and the name spaces env, fs, process (A98.1; queue 175)
+### bare_000: embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
 - `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
   (it reads a file beside the program)
@@ -97,6 +97,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
 - `process.[start:]` (the core's `._process.[start:]`): when the run started
   e.g. `is_defined(process.[start:].v)` is `True`
+- `sys.arg` (the core's `._sys.arg`): the program's arguments, a [str]; sys.program its path, sys.exit.max the largest exit value, sys.signal.kill a signal's number, sys.fd.max; read only
+  e.g. `#sys.arg` is `0`
 
 ### bare_001: the bare I/O on the standard handles (A105)
 
@@ -141,6 +143,15 @@ row is a form and the core's form it is another way of writing.
   e.g. `my.mut(s= 0); for(x <- [1, 2, 3], while(True, { if(x == 2, next.for()); s+= x; leave.loop() })); s` is `4`
 - `return(v)` (the core's `._return(v)`): ends the function with v; a leave never crosses a function boundary
   e.g. `my(f(L)= { for(x <- L, if(x > 2, return(x))); 0 }); f([1, 5, 9])` is `5`
+
+### bare_003: words for a text, lower, upper and splitw (AVC, 2026-12-28)
+
+- `lower(x)` (the core's `str.[case: lower](x)`): x in lower case, as str.[case: lower](x); of a [byte] the letters A to Z only; a program may define its own
+  e.g. `lower("MÜNCHEN")` is `"münchen"`
+- `upper(x)` (the core's `str.[case: upper](x)`): x in upper case, as str.[case: upper](x); of a [byte] the letters a to z only
+  e.g. `upper("straße")` is `"STRASSE"`
+- `splitw(s)` (the core's `[w | w <- split(s, re"\s+"), "" != w]`): the words of the str s, what stands between its white space, none empty; a word of bare_003, so a program may define its own
+  e.g. `splitw(" to be  or not ")` is `["to","be","or","not"]`
 
 ### the bare names of the methods: `f(x, …)` is `x._f(…)`
 
@@ -194,8 +205,6 @@ row is a form and the core's form it is another way of writing.
   e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
 - `len(x)` (the same as `x._len()`): the length, as #x: a str's in grapheme clusters
   e.g. `len("née")` is `3`
-- `now()`: the time now, a str
-  e.g. `#now() > 0` is `True`
 - `pack(x, t)` (the same as `x._pack(t)`): the bytes a template t{…} writes of a value
   e.g. `pack([n: 12, m: 34], t{n:$uint "," m:$uint})` is `b"12,34"`
 - `open(p)` (the same as `p._open()`): a file opened for reading (a handle); an error when it is not there
@@ -218,8 +227,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `named([a: 1, 2, b: 3])` is `[a:1,b:3]`
 - `template(x)` (the same as `x._template()`): a binary template of its text, as t{…} is one when compiled
   e.g. `template("n:$uint")` is `t{n:$uint}`
-- `time()`: seconds since the Unix epoch
-  e.g. `time() > 1700000000` is `True`
+- `sys.now()`: the seconds since the Unix epoch, an exact rat, every digit the clock gave
+  e.g. `sys.now() > 1700000000` is `True`
 - `today()`: today's date
   e.g. `#str(today()) == 10` is `True`
 - `unpack(b, t)` (the same as `b._unpack(t)`): the value a template t{…} reads of bytes
@@ -366,7 +375,7 @@ row is a form and the core's form it is another way of writing.
 Read standard input line by line (each line keeps its line end; `str.chomp(l)` drops it):
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(str.[case: upper](line)));'
+$ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(upper(line)));'
 ONE
 TWO
 ```
@@ -402,7 +411,7 @@ $ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", 
 The same as a one-liner: `-n` runs the text for each line, `_1` the line with its end, and writes its value:
 
 ```sh
-$ printf 'one\ntwo\n' | rud1 -n -e 'str.[case: upper](_1)'
+$ printf 'one\ntwo\n' | rud1 -n -e 'upper(_1)'
 ONE
 TWO
 ```
@@ -483,9 +492,9 @@ message:
 ```sh
 $ rud1 -e 'exit(3);'; echo "status $?"
 status 3
-$ rud1 -e 'my(n= uint(._sys.arg[0])); say(100 / n);' 0; echo "status $?"
-we exited <error("100 / 0: division by zero")> at 1:32
-  in say at 1:28
+$ rud1 -e 'my(n= uint(sys.arg[0])); say(100 / n);' 0; echo "status $?"
+we exited <error("100 / 0: division by zero")> at 1:30
+  in say at 1:26
 status 1
 $ rud1 -e 'say(guard(uint("x"), (!e) -> "not a number"));'
 not a number
@@ -567,6 +576,13 @@ A type of your own says by what its values are compared, `to_cmp=`; `==`, `<`, `
 ```sh
 $ rud1 -e 'type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header("Accept"), b= header("ACCEPT")); say(a == b, a === b, #set([a, b]));'
 TrueFalse1
+```
+
+`type T= new S;` is a type of its own, `type T= alias S;` another name for `S`, the same type:
+
+```sh
+$ rud1 -e 'type row= alias [str]; my(row r= ["a", "b"], [str] l= r); say(r === l);'
+True
 ```
 
 A record is no list: `is_list(r)` is False, and a `list` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.

@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80ag; released: 0.4.0)</small>
+<small>(v0.5.80ah; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -148,7 +148,7 @@ names, none without it. `printf 'AB' | rud1 -e 'unpack(t{C x*})'` gives `[65,b"B
 | `my(f= open("data.txt")); read(f)` | — | `131.rud:1:26 error 'read(f)': the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h` (the bare `read` is standard input's, A105) | `f._read()`, or the shell: `rud1 file.rud < data.txt > out.txt`, and (a) below |
 | `str(stdin.[sep: ";", timeout: 1])` | open | `"a;"`, of the input `a;b` (`str(h.[sep: p, timeout: s])` reads by a separator and with a time limit; the other ways to read and the layers: their names are open) | — |
 | `x._f.T.g()`, a cast in the middle of a chain | partly | (the answer is right; only what `g` needs of the `T` is made for `.str` followed by `.split(p)` with a `str` `p`, `.split()` or `.splitw()`, of a handle with `sep` null, walked by a loop or taken by `[k]`, `[<n]`, `[a .. b]`; elsewhere the whole `T` is made) | `for(c <- h.[chunk: 65536], …)` for a file larger than the read maximum |
-| `now()`, `today()`, `time()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
+| `sys.now()`, `today()`, `process.…` in a function not marked `impure`, or a hook | decided | (runs: effects are not inferred yet; decided: the function inferred impure, in a hook a compile error, spec §2, generation 53) | — |
 
 \(a\) Every line of standard input as a number, here the three lines `3`, `4`, `5`:
 

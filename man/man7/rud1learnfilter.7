@@ -29,9 +29,9 @@ The script:
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr \-s \(aq \(aq \(aq\(rsn\(aq | sort | uniq \-c | sort \-rn | head does; \-n how many (3 if not given)
  */
-my(o= opt(._sys.arg, [n: 3]));
+my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line <\- stdin, for(word <\- str.splitw(str.[case: lower](line)), seen[word]+= 1));
+for(line <\- stdin, for(word <\- str.splitw(lower(line)), seen[word]+= 1));
 my(best= sort.[by: (e) \-> [\-e.v, e.k], size: o.n](seen));
 for([word, count] <\- best, sayf(\(dq%3d %s\(dq, count, word));
 0;
@@ -180,9 +180,9 @@ Here is \f[CR]topn.rud\f[R] again, as the front page has it.
 .EX
 #!/usr/bin/env rud1
 \(rs\(rs topn (filter); \-\-ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \(rs\(rs variables
+my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \(rs\(rs variables
 
-[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \(rs\(rs lines, split in words
+[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \(rs\(rs lines, split in words
 sort.[by: [\-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: \-1](seen);  \(rs\(rs topn
 [sayf(\(dq%2$3d %1$s\(dq, \(at_1) | seen];  \(rs\(rs render
 0;  \(rs\(rs explicit exit\-value
@@ -227,8 +227,8 @@ marks the one name that changes, the rest stay fixed.
 each line being \f[CR]_1\f[R]; the one inside it walks the words of that
 line, its own \f[CR]_1\f[R].
 .IP \(bu 2
-\f[CR]splitw(str.[case: lower](_1))\f[R] reads from the inside out: the
-line, in lower case, split into words.
+\f[CR]splitw(lower(_1))\f[R] reads from the inside out: the line, in
+lower case, split into words.
 .IP \(bu 2
 \f[CR]sort.[by: \&...](seen);\f[R], a statement of its own, sorts
 \f[CR]seen\f[R] itself and keeps in it what is left.

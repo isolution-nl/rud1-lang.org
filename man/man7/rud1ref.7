@@ -67,6 +67,8 @@ A name never lands on one you have, nor on a bare one such as
 .IP \(bu 2
 \f[B]bare_002\f[R]: \f[CR]bare_002\f[R]
 .IP \(bu 2
+\f[B]bare_003\f[R]: \f[CR]bare_003\f[R]
+.IP \(bu 2
 \f[B]bit\f[R]: \f[CR]binand\f[R], \f[CR]binnot\f[R], \f[CR]binor\f[R],
 \f[CR]binxor\f[R], \f[CR]bit\f[R], \f[CR]bitand\f[R],
 \f[CR]bitclear\f[R], \f[CR]bitflip\f[R], \f[CR]bitneg\f[R],
@@ -91,8 +93,9 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]csv.field\f[R], \f[CR]csv.line\f[R], \f[CR]csv.number\f[R],
 \f[CR]csv.record\f[R], \f[CR]csv.row\f[R], \f[CR]csv.table\f[R]
 .IP \(bu 2
-\f[B]data\f[R]: \f[CR]convert\f[R], \f[CR]pack\f[R],
-\f[CR]template\f[R], \f[CR]unpack\f[R]
+\f[B]data\f[R]: \f[CR]convert\f[R], \f[CR]lower\f[R], \f[CR]pack\f[R],
+\f[CR]splitw\f[R], \f[CR]template\f[R], \f[CR]unpack\f[R],
+\f[CR]upper\f[R]
 .IP \(bu 2
 \f[B]format\f[R]: \f[CR]format\f[R], \f[CR]format.format\f[R],
 \f[CR]format.sprintf\f[R]
@@ -174,10 +177,10 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]embed.dir\f[R], \f[CR]env\f[R], \f[CR]env.get\f[R],
 \f[CR]error\f[R], \f[CR]errorf\f[R], \f[CR]exit\f[R],
 \f[CR]exit.status\f[R], \f[CR]logger\f[R], \f[CR]mark\f[R],
-\f[CR]mark.once\f[R], \f[CR]mark.once.if\f[R], \f[CR]now\f[R],
-\f[CR]opt\f[R], \f[CR]opt.usage\f[R], \f[CR]process\f[R],
-\f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R],
-\f[CR]warn\f[R]
+\f[CR]mark.once\f[R], \f[CR]mark.once.if\f[R], \f[CR]opt\f[R],
+\f[CR]opt.usage\f[R], \f[CR]process\f[R], \f[CR]sys\f[R],
+\f[CR]sys.now\f[R], \f[CR]today\f[R], \f[CR]use\f[R],
+\f[CR]violation\f[R], \f[CR]warn\f[R]
 .IP \(bu 2
 \f[B]rfc3986\f[R]: \f[CR]rfc3986\f[R]
 .IP \(bu 2
@@ -210,9 +213,10 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]str.is_casefolded\f[R], \f[CR]str.is_lowercase\f[R],
 \f[CR]str.is_titlecase\f[R], \f[CR]str.is_uppercase\f[R],
 \f[CR]str.join\f[R], \f[CR]str.lc\f[R], \f[CR]str.lcfirst\f[R],
-\f[CR]str.split\f[R], \f[CR]str.splitw\f[R], \f[CR]str.substr\f[R],
-\f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R], \f[CR]subst\f[R],
-\f[CR]tr\f[R], \f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
+\f[CR]str.lower\f[R], \f[CR]str.split\f[R], \f[CR]str.splitw\f[R],
+\f[CR]str.substr\f[R], \f[CR]str.uc\f[R], \f[CR]str.ucfirst\f[R],
+\f[CR]str.upper\f[R], \f[CR]subst\f[R], \f[CR]tr\f[R],
+\f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
 .IP \(bu 2
 \f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
@@ -462,10 +466,10 @@ the name of the state e (in a guard\(aqs handler, the state taken):
 e.[state:, text:], a record
 .SS \f[CB]._sys\f[B] (program)
 what the system gives, read only: [exit, signal, fd, arg, program];
-\&._sys.arg the program\(aqs arguments; ._sys.fd.max the highest
-descriptor number the process may open (the soft RLIMIT_NOFILE less
-one), ._sys.fd.max_hard the hard limit\(aqs (an unlimited one capped by
-the kernel\(aqs most for a process), each read when asked (queue 377)
+sys.arg the program\(aqs arguments; sys.fd.max the highest descriptor
+number the process may open (the soft RLIMIT_NOFILE less one),
+sys.fd.max_hard the hard limit\(aqs (an unlimited one capped by the
+kernel\(aqs most for a process), each read when asked (queue 377)
 .SS \f[CB]._task\f[B] (tasks)
 the record of the task that runs, its job among its parts
 .SS \f[CB]e.[text:]\f[B] (states)
@@ -703,7 +707,7 @@ L._await(), L._await(\(dqfirst_ok\(dq)
 Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.named_last\f[R],
 \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]str\f[R]
 .SS \f[CB]bare_000\f[B] (bare_000)
-embed and the name spaces env, fs, process (A98.1; queue 175)
+embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 .PP
 Every method of the language has its bare name by itself (ASH addition
 104): \f[CR]f(x, \&...)\f[R] is \f[CR]x._f(\&...)\f[R], the value first,
@@ -713,7 +717,7 @@ No list says so, the definitions do.
 The bare modules give only what no method of a value says: this one
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
 core\(aqs \f[CR]._embed(\&...)\f[R], and the name spaces \f[CR]env\f[R],
-\f[CR]fs\f[R] and \f[CR]process\f[R].
+\f[CR]fs\f[R], \f[CR]process\f[R] and \f[CR]sys\f[R].
 \f[CR]my(\&...)\f[R], with its chain (\f[CR]my.mut(\&...)\f[R],
 \f[CR]my.sint(\&...)\f[R], \&...), \f[CR]use(\&...)\f[R] and
 \f[CR]no(\&...)\f[R] are the core\(aqs own names (T04, batch 111):
@@ -753,6 +757,10 @@ fs.read(p) \(-> ._fs.read(p) \-\- as the other fs.
 functions
 .IP \(bu 2
 process.[start:] \(-> ._process.[start:]
+.IP \(bu 2
+sys.arg \(-> ._sys.arg \-\- the program\(aqs arguments; the same for
+sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock,
+sys.now()
 .SS \f[CB]bare_001\f[B] (bare_001)
 the bare I/O on the standard handles (A105)
 .PP
@@ -859,6 +867,31 @@ next.until the same
 .IP \(bu 2
 return(v) \(-> ._return(v) \-\- the function\(aqs end with v (AID,
 2026\-12\-04): a leave never crosses a function boundary (AIB)
+.SS \f[CB]bare_003\f[B] (bare_003)
+words for a text, lower, upper and splitw (AVC, 2026\-12\-28)
+.PP
+Three short names for what every filter does: a text in lower or in
+upper case, and its words.
+They are no more than convenience, so they stand here and not in the
+core: \f[CR]lower(s)\f[R] is \f[CR]str.[case: lower](s)\f[R], and what
+else there is to say of a case, \f[CR]case.first:\f[R],
+\f[CR]form:\f[R], stays with \f[CR]str.[\&...]\f[R].
+Of a \f[CR][byte]\f[R], \f[CR]lower\f[R] and \f[CR]upper\f[R] change the
+letters A to Z only, as the protocols written in bytes mean them;
+\f[CR]splitw\f[R] cuts it at ASCII white space.
+.PP
+A program may define \f[CR]lower\f[R], \f[CR]upper\f[R] or
+\f[CR]splitw\f[R] anew, and \f[CR]str.[case: lower]\f[R] keeps its
+meaning beside it.
+Skipped, \f[CR]lower(s)\f[R] gives \(dqundeclared \(aqlower\(aq\(dq,
+\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq.
+.IP \(bu 2
+lower(x) \(-> str.[case: lower](x) \-\- of a [byte] A to Z only
+.IP \(bu 2
+upper(x) \(-> str.[case: upper](x) \-\- of a [byte] a to z only
+.IP \(bu 2
+splitw(s) \(-> [w | w <\- split(s, re\(dq\(rss+\(dq), \(dq\(dq != w]
+\-\- the parts between white space, none empty
 .SS \f[CB]ber\f[B] (types)
 the aspect of bytes as ASN.1\(aqs BER compressed integers (Perl\(aqs w),
 the high group first
@@ -1820,6 +1853,14 @@ the greatest whole e with b\(hae <= x, x above 0, b a whole number from
 ? logint(999, 10)
 > 2
 .EE
+.SS \f[CB]lower(x)\f[B] (data)
+the str x in lower case, as str.[case: lower](x); of a [byte] the
+letters A to Z only; a word of bare_003, so a program may define its own
+.IP
+.EX
+? lower(\(dqM\(:UNCHEN\(dq)
+> \(dqm\(:unchen\(dq
+.EE
 .SS \f[CB]mark(v)\f[B] (program)
 a fire\-and\-forget line with v to the marks\(aq write\-handle
 (\-p.mark.fd=N), allowed in pure code; its value v
@@ -1926,8 +1967,6 @@ next counting while loops only: next.while() starts the next round of
 the nearest while; no while around it is a compile error
 .SS \f[CB]not(a)\f[B] (control)
 the negation of the bool a, as !a
-.SS \f[CB]now()\f[B] (program)
-the time in UTC, a str, 2026\-12\-12T18:52:57Z
 .SS \f[CB]null\f[B] (states)
 the one value of the type null: there is nothing here, on purpose; a
 list, a record and a name of any type hold it, computing with it gives
@@ -1994,8 +2033,9 @@ and the program ends with status 2 (queue 155)
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.opt_prog\f[R],
 \f[CR]__CORE__.opt_spec\f[R], \f[CR]__CORE__.opt_usage_line\f[R],
 \f[CR]__CORE__.opt_value\f[R], \f[CR]__CORE__.opt_word\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]grapheme\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]split\f[R], \f[CR]while\f[R]
+\f[CR]__CORE__.str_upper\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
+\f[CR]for\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
+\f[CR]split\f[R], \f[CR]while\f[R]
 .SS \f[CB]opt.usage(spec, \(atoperands[...1])\f[B] (program)
 the usage line opt writes for spec and operands, for a program\(aqs own
 checks of its arguments, which then write it on standard error and end
@@ -2335,6 +2375,14 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 .SS \f[CB]split(\&...)\f[B] (text)
 an alias (spec \(sc7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split
+.SS \f[CB]splitw(s)\f[B] (data)
+the words of the str s, what stands between its white space, none empty;
+a word of bare_003, so a program may define its own
+.IP
+.EX
+? splitw(\(dq to be  or not \(dq)
+> [\(dqto\(dq,\(dqbe\(dq,\(dqor\(dq,\(dqnot\(dq]
+.EE
 .SS \f[CB]sql\f[B] (sql)
 a statement of SQL, each value beside its text at a ?, never in it
 (ARM): type the values, much higher quality code
@@ -2526,6 +2574,14 @@ told
 after use(_perlish): an alias of str.[case: lower] (spec \(sc7a)
 .SS \f[CB]str.lcfirst\f[B] (text)
 after use(_perlish): an alias of str.[case.first: lower] (spec \(sc7a)
+.SS \f[CB]str.lower(s)\f[B] (text)
+s in lower case, str.[case: lower](s); of a [byte] the letters A to Z
+only
+.IP
+.EX
+? [lower(\(dq\(`AB \(*S\(dq), lower(b\(dqAB\(rsx{c0}\(dq)]
+> [\(dq\(`ab \(*s\(dq,b\(dqab\(rsx{c0}\(dq]
+.EE
 .SS \f[CB]str.split(s, x)\f[B] (text)
 the pieces of the str s as a list, bare split(s, x), s._split(x): x a
 separator, split(\(dqa,b\(dq, \(dq,\(dq) is [\(dqa\(dq,\(dqb\(dq]; a
@@ -2550,6 +2606,14 @@ Perl\(aqs rules: i < 0 from the end; n clamped
 after use(_perlish): an alias of str.[case: upper] (spec \(sc7a)
 .SS \f[CB]str.ucfirst\f[B] (text)
 after use(_perlish): an alias of str.[case.first: title] (spec \(sc7a)
+.SS \f[CB]str.upper(s)\f[B] (text)
+s in upper case, str.[case: upper](s); of a [byte] the letters a to z
+only
+.IP
+.EX
+? [upper(\(dq\(`ab \(ss\(dq), upper(b\(dqab\(rsx{e0}\(dq)]
+> [\(dq\(`AB SS\(dq,b\(dqAB\(rsx{e0}\(dq]
+.EE
 .SS \f[CB]subst(s, r, t= oo, count= oo)\f[B] (text)
 s with each match of the regex r (the first count of them) replaced by
 the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
@@ -2602,6 +2666,17 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
 \f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]return\f[R]
+.SS \f[CB]sys\f[B] (program)
+what the system gives, read only: sys.arg the program\(aqs arguments,
+sys.program its path, sys.exit.max the largest exit value,
+sys.signal.kill the number of a signal, sys.fd.max the highest
+descriptor number, sys.now() the clock; the core\(aqs ._sys, so a
+program may have a sys of its own
+.SS \f[CB]sys.now()\f[B] (program)
+the seconds since 1970\-01\-01 UTC, exact, a rat with every digit the
+clock gave, so a difference below 0 is one too: my(t= sys.now()); \&...;
+sayf(\(dq%.1d s\(dq, sys.now() \- t); an error where the clock is
+coarser than a microsecond
 .SS \f[CB]t(M)\f[B] (lists)
 M._t() is M\(rs, as \f[CR]transpose\f[R] (A94.8)
 .IP
@@ -2619,8 +2694,6 @@ program starts by cmd._run(\&...)
 .SS \f[CB]template(s)\f[B] (data)
 the template of parts written in the str s, as the literal t{\&...}
 writes it: template(\(dqC*\(dq) is t{C*}
-.SS \f[CB]time()\f[B] (program)
-the seconds since 1970\-01\-01 UTC, a real
 .SS \f[CB]timer(s)\f[B] (tasks)
 a task that waits: timer(s)._await() ends True after s seconds, any
 number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
@@ -2669,12 +2742,13 @@ Calls: \f[CR]__CORE__.stepped\f[R], \f[CR]ceil\f[R], \f[CR]floor\f[R],
 \f[CR]if\f[R]
 .SS \f[CB]type T= \&...\f[B] (types)
 declares a type: type id= new uint one of its own, type point= new [x:
-int, y: int] a record, type name= int | str either of two; type port=
-u16 [http: 80, https: 443] an enum, names for values, a value left out
-the next one: my(port p= http) takes a name where a port is asked for,
-port.http is it anywhere, [port] a list of them, p <\- port() walks all;
-a text is no name of an enum, a program that reads names writes the
-caster
+int, y: int] a record, type name= int | str either of two; type name=
+alias str another name for the same type, its values strs as before;
+type port= u16 [http: 80, https: 443] an enum, names for values, a value
+left out the next one: my(port p= http) takes a name where a port is
+asked for, port.http is it anywhere, [port] a list of them, p <\- port()
+walks all; a text is no name of an enum, a program that reads names
+writes the caster
 .IP
 .EX
 ? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <\- port(), str(p) == _1][0] }; my(s= \(dqhttp\(dq); [port(s), uint(port(s))]
@@ -2813,6 +2887,14 @@ True](t, b) is the list of that value and what each item did (its tries,
 misses, bytes read, characters given back)
 .SS \f[CB]unset()\f[B] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
+.SS \f[CB]upper(x)\f[B] (data)
+the str x in upper case, as str.[case: upper](x); of a [byte] the
+letters a to z only; a word of bare_003, so a program may define its own
+.IP
+.EX
+? upper(\(dqstra\(sse\(dq)
+> \(dqSTRASSE\(dq
+.EE
 .SS \f[CB]urat(x)\f[B] (types)
 x as a rational from 0, exact, urat(\(dq0.5\(dq) 1/2 (the str read);
 urat() the type
@@ -3542,8 +3624,7 @@ a line of a log: the time, the level, the place, the name where there is
 one, the text t on one line, a line break in it written \(rsn.
 In one write to each handle
 .PP
-Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
-\f[CR]now\f[R]
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.log_said(lv, \(atv)\f[B] (\f[B]CORE\f[B])
 logger.info(\&...); as a statement: below the level v is not worked out,
 and what fails in it is written, not raised, so that a level changes no
@@ -3755,7 +3836,8 @@ required, its type after it), the operands, their names in capitals
 ([NAME] one that may be left out, [NAME...]
 any number)
 .PP
-Calls: \f[CR]__CORE__.opt_word\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.opt_word\f[R], \f[CR]__CORE__.str_upper\f[R],
+\f[CR]if\f[R]
 .SS \f[CB]__CORE__.opt_value(w, ty, v)\f[B] (\f[B]CORE\f[B])
 the text v of the option or operand w read by its type ty: [[value]], or
 [[], what is wrong]
@@ -4184,6 +4266,17 @@ Calls: \f[CR]and\f[R]
 str.is_lowercase: whether s is its own lower case, str.[case: lower](s)
 .SS \f[CB]__CORE__.str_is_uppercase(s)\f[B] (\f[B]CORE\f[B])
 str.is_uppercase: whether s is its own upper case, str.[case: upper](s)
+.SS \f[CB]__CORE__.str_lower(s)\f[B] (\f[B]CORE\f[B])
+str.lower: s in lower case, str.[case: lower](s); of a [byte] the
+letters A to Z only
+.IP
+.EX
+? [lower(\(dq\(`AB \(*S\(dq), lower(b\(dqAB\(rsx{c0}\(dq)]
+> [\(dq\(`ab \(*s\(dq,b\(dqab\(rsx{c0}\(dq]
+.EE
+.PP
+Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.str_splitw(s)\f[B] (\f[B]CORE\f[B])
 str.splitw: the parts of s between White_Space characters (a line end
 one of them), none empty; a common helper beside str.split(s), the
@@ -4203,6 +4296,17 @@ str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]nat\f[R], \f[CR]or\f[R],
 \f[CR]return\f[R], \f[CR]str\f[R]
+.SS \f[CB]__CORE__.str_upper(s)\f[B] (\f[B]CORE\f[B])
+str.upper: s in upper case, str.[case: upper](s); of a [byte] the
+letters a to z only
+.IP
+.EX
+? [upper(\(dq\(`ab \(ss\(dq), upper(b\(dqab\(rsx{e0}\(dq)]
+> [\(dq\(`AB SS\(dq,b\(dqAB\(rsx{e0}\(dq]
+.EE
+.PP
+Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.task_after(h, k, o, rv, mx)\f[B] (\f[B]CORE\f[B])
 a task\(aqs hooks after its kth try (A121), o: [ok, value or message,
 again by retry: alone]: after_result or after_fail, before_retry when it

@@ -21,7 +21,7 @@ The executable runs the program in \f[I]FILE\f[R] (\f[CR]\-\f[R]
 standard input), or the one given by \f[CR]\-e\f[R] \f[I]SRC\f[R];
 without either it starts the REPL.
 The program\(aqs arguments, every word after the program, are
-\f[CR]._sys.arg\f[R].
+\f[CR]sys.arg\f[R].
 .PP
 A run is a dry run unless \f[CR]\-w=1\f[R] is given: what changes the
 outside (writing or removing files, starting a child\-process) is held
@@ -180,7 +180,7 @@ the folders a use looks in after the using file\(aqs own (A64.1; else
 $RUD1_PATH, after the library\(aqs __m/)
 .TP
 \f[B]\-p.bare.skip=M,M, \-\-policy.bare.skip=M,M\f[R]
-the bare modules (bare_000 to bare_002) skipped for the program\(aqs
+the bare modules (bare_000 to bare_003) skipped for the program\(aqs
 source, a module keeping its own: their bare names undeclared (A105)
 .TP
 \f[B]\-p.message.funny=N, \-\-policy.message.funny=N\f[R]
@@ -247,8 +247,8 @@ a name: \-p.message.{funny=1}
 the program; \(aq\-\(aq standard input
 .TP
 \f[B]ARG...\f[R]
-the program\(aqs arguments, ._sys.arg: every word after the program, as
-it is (one that starts with \- too)
+the program\(aqs arguments, sys.arg: every word after the program, as it
+is (one that starts with \- too)
 .PP
 Tools (AKX), the stages one at a time; \-\-lex and \-\-parse first on
 the line, each with a \-\-help of its own:
@@ -355,8 +355,8 @@ that do not go together.
 .TP
 \f[I]n\f[R]
 \f[CR]exit(n)\f[R], as wide as the system passes it on
-(\f[CR]._sys.exit.max\f[R]: 16777215 on macOS, 255 on Linux); a shell
-sees its low 8 bits, and a value past 255 is told on standard error.
+(\f[CR]sys.exit.max\f[R]: 16777215 on macOS, 255 on Linux); a shell sees
+its low 8 bits, and a value past 255 is told on standard error.
 .TP
 255
 \f[CR]exit(n)\f[R] with an \f[I]n\f[R] out of range at run time.

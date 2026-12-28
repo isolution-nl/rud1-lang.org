@@ -16,7 +16,7 @@ block, or with \f[CR]\-p.bare.skip=bare_002\f[R] for its source.
 Trudi loads every one.
 Each table shows a form with the module and without it.
 Made from the modules\(aq doc comments.
-.SH \f[CB]bare_000\f[B]: embed and the name spaces env, fs, process (A98.1; queue 175)
+.SH \f[CB]bare_000\f[B]: embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 Every method of the language has its bare name by itself (ASH addition
 104): \f[CR]f(x, \&...)\f[R] is \f[CR]x._f(\&...)\f[R], the value first,
 \f[CR]sort(L)\f[R] is \f[CR]L._sort()\f[R], \f[CR]fold(L, f, a)\f[R] is
@@ -25,7 +25,7 @@ No list says so, the definitions do.
 The bare modules give only what no method of a value says: this one
 \f[CR]embed(\&...)\f[R] (with \f[CR]embed.dir(\&...)\f[R]), the
 core\(aqs \f[CR]._embed(\&...)\f[R], and the name spaces \f[CR]env\f[R],
-\f[CR]fs\f[R] and \f[CR]process\f[R].
+\f[CR]fs\f[R], \f[CR]process\f[R] and \f[CR]sys\f[R].
 \f[CR]my(\&...)\f[R], with its chain (\f[CR]my.mut(\&...)\f[R],
 \f[CR]my.sint(\&...)\f[R], \&...), \f[CR]use(\&...)\f[R] and
 \f[CR]no(\&...)\f[R] are the core\(aqs own names (T04, batch 111):
@@ -90,6 +90,13 @@ T{
 \f[CR]process.[start:]\f[R]
 T}@T{
 \f[CR]._process.[start:]\f[R]
+T}
+T{
+\f[CR]sys.arg\f[R]
+T}@T{
+\f[CR]._sys.arg\f[R] (the program\(aqs arguments; the same for
+sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock,
+sys.now())
 T}
 .TE
 .SH \f[CB]bare_001\f[B]: the bare I/O on the standard handles (A105)
@@ -271,5 +278,48 @@ T{
 T}@T{
 \f[CR]._return(v)\f[R] (the function\(aqs end with v (AID,
 2026\-12\-04): a leave never crosses a function boundary (AIB))
+T}
+.TE
+.SH \f[CB]bare_003\f[B]: words for a text, lower, upper and splitw (AVC, 2026\-12\-28)
+Three short names for what every filter does: a text in lower or in
+upper case, and its words.
+They are no more than convenience, so they stand here and not in the
+core: \f[CR]lower(s)\f[R] is \f[CR]str.[case: lower](s)\f[R], and what
+else there is to say of a case, \f[CR]case.first:\f[R],
+\f[CR]form:\f[R], stays with \f[CR]str.[\&...]\f[R].
+Of a \f[CR][byte]\f[R], \f[CR]lower\f[R] and \f[CR]upper\f[R] change the
+letters A to Z only, as the protocols written in bytes mean them;
+\f[CR]splitw\f[R] cuts it at ASCII white space.
+.PP
+A program may define \f[CR]lower\f[R], \f[CR]upper\f[R] or
+\f[CR]splitw\f[R] anew, and \f[CR]str.[case: lower]\f[R] keeps its
+meaning beside it.
+Skipped, \f[CR]lower(s)\f[R] gives \(dqundeclared \(aqlower\(aq\(dq,
+\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq.
+.PP
+.TS
+tab(@);
+lb lb
+l l.
+T{
+With \f[CB]bare_003\f[B]
+T}@T{
+Without
+T}
+_
+T{
+\f[CR]lower(x)\f[R]
+T}@T{
+\f[CR]str.[case: lower](x)\f[R] (of a [byte] A to Z only)
+T}
+T{
+\f[CR]upper(x)\f[R]
+T}@T{
+\f[CR]str.[case: upper](x)\f[R] (of a [byte] a to z only)
+T}
+T{
+\f[CR]splitw(s)\f[R]
+T}@T{
+\(ga[w
 T}
 .TE

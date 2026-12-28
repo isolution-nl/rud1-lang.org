@@ -1,12 +1,12 @@
 # rud1: the bare modules
 
-<small>(v0.5.80ag; released: 0.4.0)</small>
+<small>(v0.5.80ah; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no(bare_002)`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
-## `bare_000`: embed and the name spaces env, fs, process (A98.1; queue 175)
+## `bare_000`: embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
-Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs` and `process`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
+Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -19,6 +19,7 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 | `env.get(k)` | `._env.get(k)` (as [key](._env)) |
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.[start:]` | `._process.[start:]` |
+| `sys.arg` | `._sys.arg` (the program's arguments; the same for sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock, sys.now()) |
 
 ## `bare_001`: the bare I/O on the standard handles (A105)
 
@@ -60,3 +61,15 @@ Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer
 | `leave.for(n, v)` | `._leave.for(n, v)` (for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")) |
 | `next.for(n)` | `._next.for(n)` (for loops only; next.while, next.until the same) |
 | `return(v)` | `._return(v)` (the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)) |
+
+## `bare_003`: words for a text, lower, upper and splitw (AVC, 2026-12-28)
+
+Three short names for what every filter does: a text in lower or in upper case, and its words. They are no more than convenience, so they stand here and not in the core: `lower(s)` is `str.[case: lower](s)`, and what else there is to say of a case, `case.first:`, `form:`, stays with `str.[…]`. Of a `[byte]`, `lower` and `upper` change the letters A to Z only, as the protocols written in bytes mean them; `splitw` cuts it at ASCII white space.
+
+A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` keeps its meaning beside it. Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '_splitw'".
+
+| With `bare_003` | Without |
+|---|---|
+| `lower(x)` | `str.[case: lower](x)` (of a [byte] A to Z only) |
+| `upper(x)` | `str.[case: upper](x)` (of a [byte] a to z only) |
+| `splitw(s)` | `[w | w <- split(s, re"\s+"), "" != w]` (the parts between white space, none empty) |

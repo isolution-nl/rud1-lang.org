@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ag; released: 0.4.0)</small>
+<small>(v0.5.80ah; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -194,7 +194,7 @@ from a `str`, and its caster to `str` its own view.
 [rud1]
 type yn= new bool;
 .str. { yn= "NY"[u1(_1)] };
-my(yn(str s)= [N: False, Y: True][str.[case: upper](s[0])]);
+my(yn(str s)= [N: False, Y: True][upper(s[0])]);
 my(L= [yn("n"), yn("Y"), yn(True)]);
 say(L);
 my(a= yn("no"));

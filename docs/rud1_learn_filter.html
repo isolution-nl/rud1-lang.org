@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80ag; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ah; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -208,9 +208,9 @@ the dog sat on the log</code></pre>
 /* topn.rud: the words of standard input that come most often, each with its count, as
  | tr -s &#39; &#39; &#39;\n&#39; | sort | uniq -c | sort -rn | head does; -n how many (3 if not given)
  */
-my(o= opt(._sys.arg, [n: 3]));
+my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line &lt;- stdin, for(word &lt;- str.splitw(str.[case: lower](line)), seen[word]+= 1));
+for(line &lt;- stdin, for(word &lt;- str.splitw(lower(line)), seen[word]+= 1));
 my(best= sort.[by: (e) -&gt; [-e.v, e.k], size: o.n](seen));
 for([word, count] &lt;- best, sayf(&quot;%3d %s&quot;, count, word));
 0;</code></pre>
@@ -313,9 +313,9 @@ Here is <code>topn.rud</code> again, as the front page has it.</p>
 <p><code>topn.rud</code>:</p>
 <pre><code>#!/usr/bin/env rud1
 \\ topn (filter); --ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
+my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \\ lines, split in words
+[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];  \\ render
 0;  \\ explicit exit-value</code></pre>
@@ -342,8 +342,8 @@ word marks the one name that changes, the rest stay fixed.</li>
 <li><code>[… | stdin]</code> walks standard input as a comprehension
 does, each line being <code>_1</code>; the one inside it walks the words
 of that line, its own <code>_1</code>.</li>
-<li><code>splitw(str.[case: lower](_1))</code> reads from the inside
-out: the line, in lower case, split into words.</li>
+<li><code>splitw(lower(_1))</code> reads from the inside out: the line,
+in lower case, split into words.</li>
 <li><code>sort.[by: …](seen);</code>, a statement of its own, sorts
 <code>seen</code> itself and keeps in it what is left.</li>
 <li><code>tie: o.ties, tie.column: -1</code>: "cat" and "log" may come

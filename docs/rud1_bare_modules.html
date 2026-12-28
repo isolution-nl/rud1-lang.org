@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80ag; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ah; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones, and every method its bare name, made from
 its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
@@ -203,8 +203,8 @@ document is written with them; a program skips one with
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-embed-and-the-name-spaces-env-fs-process-a981-queue-175"><code>bare_000</code>:
-embed and the name spaces env, fs, process (A98.1; queue 175)</h2>
+id="bare_000-embed-and-the-name-spaces-env-fs-process-sys-a981-queue-175"><code>bare_000</code>:
+embed and the name spaces env, fs, process, sys (A98.1; queue 175)</h2>
 <p>Every method of the language has its bare name by itself (ASH
 addition 104): <code>f(x, …)</code> is <code>x._f(…)</code>, the value
 first, <code>sort(L)</code> is <code>L._sort()</code>,
@@ -213,14 +213,15 @@ first, <code>sort(L)</code> is <code>L._sort()</code>,
 do. The bare modules give only what no method of a value says: this one
 <code>embed(…)</code> (with <code>embed.dir(…)</code>), the core's
 <code>._embed(…)</code>, and the name spaces <code>env</code>,
-<code>fs</code> and <code>process</code>. <code>my(…)</code>, with its
-chain (<code>my.mut(…)</code>, <code>my.sint(…)</code>, …),
-<code>use(…)</code> and <code>no(…)</code> are the core's own names
-(T04, batch 111): reserved, one fixed meaning, there whether this module
-is loaded or not. So are the types, <code>str</code>, <code>uint</code>,
-<code>list</code>, the short <code>int</code>, <code>nat</code>,
-<code>rat</code>, the native <code>s8</code> to <code>s128</code> and
-<code>u1</code> to <code>u128</code> (batch 117).</p>
+<code>fs</code>, <code>process</code> and <code>sys</code>.
+<code>my(…)</code>, with its chain (<code>my.mut(…)</code>,
+<code>my.sint(…)</code>, …), <code>use(…)</code> and <code>no(…)</code>
+are the core's own names (T04, batch 111): reserved, one fixed meaning,
+there whether this module is loaded or not. So are the types,
+<code>str</code>, <code>uint</code>, <code>list</code>, the short
+<code>int</code>, <code>nat</code>, <code>rat</code>, the native
+<code>s8</code> to <code>s128</code> and <code>u1</code> to
+<code>u128</code> (batch 117).</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -239,7 +240,7 @@ to a site's style check outside the compiler,
 <p>Skipped, <code>embed("f")</code> gives "undeclared 'embed'";
 <code>._embed("f")</code> names it for sure.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:39.1%"><col style="width:60.9%"></colgroup>
+<colgroup><col style="width:27.1%"><col style="width:72.9%"></colgroup>
 
 <thead>
 <tr>
@@ -267,6 +268,12 @@ to a site's style check outside the compiler,
 <tr>
 <td><code>process.[start:]</code></td>
 <td><code>._process.[start:]</code></td>
+</tr>
+<tr>
+<td><code>sys.arg</code></td>
+<td><code>._sys.arg</code> (the program's arguments; the same for
+sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock,
+sys.now())</td>
 </tr>
 </tbody>
 </table></div>
@@ -430,6 +437,46 @@ the same)</td>
 <td><code>return(v)</code></td>
 <td><code>._return(v)</code> (the function's end with v (AID,
 2026-12-04): a leave never crosses a function boundary (AIB))</td>
+</tr>
+</tbody>
+</table></div>
+<h2
+id="bare_003-words-for-a-text-lower-upper-and-splitw-avc-2026-12-28"><code>bare_003</code>:
+words for a text, lower, upper and splitw (AVC, 2026-12-28)</h2>
+<p>Three short names for what every filter does: a text in lower or in
+upper case, and its words. They are no more than convenience, so they
+stand here and not in the core: <code>lower(s)</code> is
+<code>str.[case: lower](s)</code>, and what else there is to say of a
+case, <code>case.first:</code>, <code>form:</code>, stays with
+<code>str.[…]</code>. Of a <code>[byte]</code>, <code>lower</code> and
+<code>upper</code> change the letters A to Z only, as the protocols
+written in bytes mean them; <code>splitw</code> cuts it at ASCII white
+space.</p>
+<p>A program may define <code>lower</code>, <code>upper</code> or
+<code>splitw</code> anew, and <code>str.[case: lower]</code> keeps its
+meaning beside it. Skipped, <code>lower(s)</code> gives "undeclared
+'lower'", <code>s._splitw()</code> "undeclared '_splitw'".</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:24.3%"><col style="width:75.7%"></colgroup>
+
+<thead>
+<tr>
+<th>With <code>bare_003</code></th>
+<th>Without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lower(x)</code></td>
+<td><code>str.[case: lower](x)</code> (of a [byte] A to Z only)</td>
+</tr>
+<tr>
+<td><code>upper(x)</code></td>
+<td><code>str.[case: upper](x)</code> (of a [byte] a to z only)</td>
+</tr>
+<tr>
+<td><code>splitw(s)</code></td>
+<td>`[w</td>
 </tr>
 </tbody>
 </table></div>
