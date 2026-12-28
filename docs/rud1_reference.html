@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ai; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aj; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -925,12 +925,12 @@ name</p>
 <p><a id=".sep"></a></p>
 <h3 id="hsep-p-io"><code>h.[sep: p]</code> (io)</h3>
 <p>the separator p of the items of the handle h, "\n" by default: str(h)
-reads up to and including its next match; a str or a regex (one that
-matches empty too: re"(?m)^"; no item is empty), or null: no separator,
-one item, all the rest, so that str(h.[sep: null]) is a whole file; a
-new handle on the same stream, h unchanged: stdin.[sep: re"(?m)^"];
-h.[sep:] reads it, h.[sep:]= p sets it on the name h; several settings
-at once, h.[sep: "\r\n", does_chomp: True]</p>
+reads up to and including its next match; a str or a template, re"…" or
+t{…} (one that matches empty too: re"(?m)^"; no item is empty), or null:
+no separator, one item, all the rest, so that str(h.[sep: null]) is a
+whole file; a new handle on the same stream, h unchanged: stdin.[sep:
+re"(?m)^"]; h.[sep:] reads it, h.[sep:]= p sets it on the name h;
+several settings at once, h.[sep: "\r\n", does_chomp: True]</p>
 <p><a id=".shift"></a></p>
 <h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
 <p>the next n draws of the source r, a list; r._shift() the next one
@@ -2438,30 +2438,32 @@ id="markonceifc-key-v-program"><code>mark.once.if(c, "key", @v)</code>
 evaluated</p>
 <p><a id="match"></a></p>
 <h3 id="bool-matchs-r-text"><code>bool match(s, r)</code> (text)</h3>
-<p>whether the regex r matches in the str or [byte] s; where a record is
-asked for, record m= … or a part, how: the leftmost match, the same
-parts on a hit and on a miss (AUR)</p>
+<p>whether the template r, a regex or a t{…}, matches in the str or
+[byte] s; where a record is asked for, record m= … or a part, how: the
+leftmost match, the same parts on a hit and on a miss (AUR)</p>
 <p>| matched:, whether it matched; text:, the match, null on a miss;
-reached:, how far the regex came: the match's end, on a miss the
-furthest place where a beginning of one ended; pre: and post:, what
-stands before and after it; capture:, the groups' texts; re: and
-subject:, the regex and the text | then each group by the number of its
-(, 0 the whole match, and by its name when it has one: [pos:, len:,
-text:, kids:], pos and len in characters on a str, in bytes on a [byte],
-kids the groups right inside; a group that took no part has null for the
-first three; one that repeats keeps its last round ? [match("ba",
-re"a$"), match("ab", re"a$")] &gt; [True,False] ? my(record m= match("on
-2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre,
-m.capture] &gt; ["2024-12","2024",8,"on ", ["2024","12"]] ?
-match("2024-1x", re"^(\d+)-(\d+)$").[matched:, text:, reached:] &gt;
-[matched:False,text:null,reached:6]</p>
+reached:, how far it came: the match's end, on a miss the furthest place
+where a beginning of one ended; pre: and post:, what stands before and
+after it; capture:, the groups' texts; re: and subject:, the template
+and the text | then 0, the whole match, each group of a regex by the
+number of its (, and each group or field of a t{…} with a name by that:
+[pos:, len:, text:, kids:], pos and len in characters on a str, in bytes
+on a [byte], kids the groups right inside; a group that took no part has
+null for the first three; one that repeats keeps its last round ?
+[match("ba", re"a$"), match("ab", re"a$")] &gt; [True,False] ? my(record
+m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos,
+m.pre, m.capture] &gt; ["2024-12","2024",8,"on ", ["2024","12"]] ?
+match("on 2024-12", t{y:&amp;digit+ "-" m:&amp;digit+}).y.text &gt;
+"2024" ? match("2024-1x", re"^(\d+)-(\d+)$").[matched:, text:, reached:]
+&gt; [matched:False,text:null,reached:6]</p>
 <p><a id="matchall"></a></p>
 <h3 id="matchalls-r-text"><code>matchall(s, r)</code> (text)</h3>
-<p>every match of the regex r in s, left to right, each as its tree (as
-match gives one with groups; AQM), a lazy list: a tree is made when it
-is read, the next match looked for when the walk gets there; an empty
-match right after a match is none (RE2's rule); written out in rud1 it
-is reference.matchall of use(reference)</p>
+<p>every match of the template r, a regex or a t{…}, in s, left to
+right, each as its tree (as match gives one with groups; AQM), a lazy
+list: a tree is made when it is read, the next match looked for when the
+walk gets there; an empty match right after a match is none (RE2's
+rule); written out in rud1 it is reference.matchall of
+use(reference)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[m.text | m &lt;- matchall(&quot;caaba&quot;, re&quot;a+&quot;)]</code></td><td class="r"><code>[&quot;aa&quot;,&quot;a&quot;]</code></td></tr>
 </table></div>
@@ -2750,29 +2752,33 @@ for reading, not for use.</p>
 <h3
 id="referencematchalls-r-reference"><code>reference.matchall(s, r)</code>
 (reference)</h3>
-<p>each match of the regex r in s, with its place, its text and its
-groups: from place i on, the</p>
-<p>first one that match finds behind at least i units; an empty one
-right behind the last match is none. For an s of at most 1000 units, as
-many as a regex counts ? use(reference); [[m[0].pos, m.text] | m &lt;-
-reference.matchall("caaba", re"a*")] &gt; [[0,""], [1,"aa"],
-[4,"a"]]</p>
+<p>each match of the template r in s, a regex or a t{…}, with its place,
+its text and its groups: from place i</p>
+<p>on, the first one that match finds behind at least i units; an empty
+one right behind the last match is none. By a regex for an s of at most
+1000 units, as many as a regex counts ? use(reference); [[m[0].pos,
+m.text] | m &lt;- reference.matchall("caaba", re"a*")] &gt; [[0,""],
+[1,"aa"], [4,"a"]] ? use(reference); [[m[0].pos, m.text] | m &lt;-
+reference.matchall("caaba", t{"a"+})] &gt; [[1,"aa"], [4,"a"]]</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#match"><code>match</code></a>, <a href="#or"><code>or</code></a>,
-<a href="#regex"><code>regex</code></a>, <a
+<a href="#reference.cut"><code>reference.cut</code></a>, <a
+href="#regex"><code>regex</code></a>, <a
 href="#str"><code>str</code></a>, <a
+href="#template"><code>template</code></a>, <a
 href="#while"><code>while</code></a></p>
 <p><a id="reference.split"></a></p>
 <h3
 id="referencesplits-by-reference"><code>reference.split(s, by)</code>
 (reference)</h3>
-<p>the parts of s between the places where by stands. By a regex:
-between its matches, the groups of</p>
-<p>each match between the parts, no part before an empty match at the
-start nor behind one at the end; a group that took no part is null here,
-where the runtime leaves the place empty. By a text or a list: between
-the first places, one behind the other, where s holds its elements ?
-use(reference); reference.split("aaa", "aa") &gt; ["","a"]</p>
+<p>the parts of s between the places where by stands. By a template, a
+regex or a t{…}: between its matches, the</p>
+<p>groups of each match between the parts, no part before an empty match
+at the start nor behind one at the end; a group that took no part is
+null here, where the runtime leaves the place empty. A text is the
+template that reads it, t{[by]}. By a list: between the first places,
+one behind the other, where s holds its elements ? use(reference);
+reference.split("aaa", "aa") &gt; ["","a"]</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#reference.cut"><code>reference.cut</code></a>, <a
@@ -2791,7 +2797,7 @@ href="#reference.split"><code>reference.split</code></a></p>
 <h3
 id="referencesubsts-r-f-reference"><code>reference.subst(s, r, f)</code>
 (reference)</h3>
-<p>s with f(m) in the place of each match m of the regex r</p>
+<p>s with f(m) in the place of each match m of the template r</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(reference); reference.subst(&quot;a1b22&quot;, re&quot;\d+&quot;, (m) -&gt; &quot;&lt;&quot; ~ m.text ~ &quot;&gt;&quot;)</code></td><td class="r"><code>&quot;a&lt;1&gt;b&lt;22&gt;&quot;</code></td></tr>
 </table></div>
@@ -2804,9 +2810,12 @@ href="#reference.matchall"><code>reference.matchall</code></a></p>
 one an error; re"…" is one compiled when compiled. RE2's syntax and
 semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear
 time, leftmost-first; on a str by grapheme clusters (. is one cluster, a
-class takes one), on a [byte] by bytes</p>
+class takes one), on a [byte] by bytes. A regex is a template written
+otherwise, as both say how a text reads: what takes a t{…} takes it too
+(AUY, batch 136)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;[0..9]+&quot;)</code></td><td class="r"><code>re&quot;[0..9]+&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;12-34&quot;, regex(&quot;(\\d+)-(\\d+)&quot;))</code></td><td class="r"><code>[1:&quot;12&quot;,2:&quot;34&quot;]</code></td></tr>
 </table></div>
 <p><a id="repeat"></a></p>
 <h3 id="repeats-n-lists"><code>repeat(s, n)</code> (lists)</h3>
@@ -3300,8 +3309,9 @@ only</p>
 <p><a id="str.split"></a></p>
 <h3 id="strsplits-x-text"><code>str.split(s, x)</code> (text)</h3>
 <p>the pieces of the str s as a list, bare split(s, x), s._split(x): x a
-separator, split("a,b", ",") is ["a","b"]; a regex, the pieces between
-its matches, each match's groups between them; a whole number, the
+separator, split("a,b", ",") is ["a","b"]; a template, re"…" or t{…},
+the pieces between its matches, each match's groups or fields between
+them, split("a1b", t{&amp;digit+}) is ["a","b"]; a whole number, the
 pieces of that many characters, all whole, split("abcde", 2, rest: True)
 the last one shorter; split(s) its characters. Lazy: a piece is cut when
 it is asked for, so split(s, x)[0] of a large text costs one piece;
@@ -3338,17 +3348,17 @@ only</p>
 <h3
 id="substs-r-t-oo-count-oo-text"><code>subst(s, r, t= oo, count= oo)</code>
 (text)</h3>
-<p>s with each match of the regex r (the first count of them) replaced
-by the rewrite t, in which \0 is the whole match, \1 to \9 the groups
-and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a
-function, called with each match as its tree (AQM: m.text the whole
-match, m[1].text a group's text, m.y.text the group named y), its value,
-of s's kind, put in as it is (queue 384, as Python's re.sub with a
-function). With a record in the place of r, s with each key changed into
-its value, the longest key that stands there first, each place of s
-looked at once, so what is put in is not changed again: the "&amp;" of
-"&lt;" stays as it is. A str is read by characters, a [byte] by
-bytes</p>
+<p>s with each match of the template r, a regex or a t{…} (the first
+count of them) replaced by the rewrite t, in which \0 is the whole
+match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is
+of s's kind, str or [byte]; or t a function, called with each match as
+its tree (AQM: m.text the whole match, m[1].text a group's text,
+m.y.text the group or field named y), its value, of s's kind, put in as
+it is (queue 384, as Python's re.sub with a function). With a record in
+the place of r, s with each key changed into its value, the longest key
+that stands there first, each place of s looked at once, so what is put
+in is not changed again: the "&amp;" of "&lt;" stays as it is. A str is
+read by characters, a [byte] by bytes</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;ann@ bob@&quot;, re&quot;(\w+)@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;Ada Lovelace&quot;, re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
@@ -3638,9 +3648,11 @@ the text it read; a repeat that took too much gives back by itself, and
 of the ways that fit the first comes out, more rounds before fewer:
 unpack("banal", t{%[a..z]* "a" x*}) is ["ban", "a", b"l"]; a ? behind a
 repeat asks for fewer rounds first: unpack("<code>a``b</code>", t{"&lt;"
-n:a*? "&gt;" r:a*}) is ["&lt;", n: "a", "&gt;", r: "<code>b</code>"];
-unpack.[stats: True](t, b) is the list of that value and what each item
-did (its tries, misses, bytes read, characters given back)</p>
+n:a*? "&gt;" r:a*}) is ["&lt;", n: "a", "&gt;", r: "<code>b</code>"]; a
+regex reads as well, all of the text, its groups by number and by name:
+unpack("12-34", re"(\d+)-(\d+)") is [1: "12", 2: "34"]; unpack.[stats:
+True](t, b) is the list of that value and what each item did (its tries,
+misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -4436,16 +4448,16 @@ href="#uint"><code>uint</code></a></p>
 <p>h.[x: v] (AUA, batch 128; AOB, batch 66): a new handle on the stream
 of h, on its buffer and its position, with the setting x given as v, h
 as it was, also for the same v. sep: the separator of its items, a str
-or a regex, null for none, one item that is all the rest (AUH b.);
-does_chomp: whether an item comes without it; timeout: the most seconds
-a read waits, undefined when nothing came in time, oo for ever (ARD);
-chunk: items of so many characters each, the last what is left, a read
-maximum given to h the limit of them all (T10); read.max: the most bytes
-a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode:
-how what is written is held, none, line (up to a line end), block (until
-buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the
-bytes of a block written, or the most bytes one read of the system asks
-for, 64 KiB by default (356)</p>
+or a template (re"…", t{…}), null for none, one item that is all the
+rest (AUH b.); does_chomp: whether an item comes without it; timeout:
+the most seconds a read waits, undefined when nothing came in time, oo
+for ever (ARD); chunk: items of so many characters each, the last what
+is left, a read maximum given to h the limit of them all (T10);
+read.max: the most bytes a read to the end takes, 4 MiB by default (ANS
+addition 6); buffer.mode: how what is written is held, none, line (up to
+a line end), block (until buffer.size bytes), on stdout and stderr
+(A75.38); buffer.size: the bytes of a block written, or the most bytes
+one read of the system asks for, 64 KiB by default (356)</p>
 <p>Calls: <a
 href="#__CORE__.h_no_setting"><code>__CORE__.h_no_setting</code></a>, <a
 href="#__CORE__.h_said"><code>__CORE__.h_said</code></a>, <a
@@ -5338,8 +5350,9 @@ href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 id="__core__sep_checkedwhat-p-core"><code>__CORE__.sep_checked(what, p)</code>
 (<strong>CORE</strong>)</h3>
 <p>p as a handle's separator (AJD, 2026-12-06): a str that is not empty,
-or a regex (ANV.4, batch 65), which may match empty (re"(?m)^"): no item
-is ever empty, a match where an item starts is not taken</p>
+or a template, a regex (ANV.4, batch 65) or a t{…}, which may match
+empty (re"(?m)^"): no item is ever empty, a match where an item starts
+is not taken</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -5529,10 +5542,10 @@ href="#is_defined"><code>is_defined</code></a></p>
 <h3 id="__core__splits-sep-core"><code>__CORE__.split(s, sep)</code>
 (<strong>CORE</strong>)</h3>
 <p>split(s, sep) where the compiler does not know sep to be a str or a
-length (queue 173, 2026-12-02): with a regex, the pieces between its
-matches and each match's groups between them, a group that took no part
-missing; an empty match at the start or at the end gives no empty piece
-there (Go's rule)</p>
+length (queue 173, 2026-12-02): with a template, the pieces between its
+matches and each match's groups or fields between them, a group that
+took no part missing; an empty match at the start or at the end gives no
+empty piece there (Go's rule)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>split(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></td></tr>
 </table></div>

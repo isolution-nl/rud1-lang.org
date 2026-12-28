@@ -424,13 +424,13 @@ standard output\(aqs (inside DEBUG the debug handle\(aqs)
 the function (or the lambda) that runs, for a recursion without a name
 .SS \f[CB]h.[sep: p]\f[B] (io)
 the separator p of the items of the handle h, \(dq\(rsn\(dq by default:
-str(h) reads up to and including its next match; a str or a regex (one
-that matches empty too: re\(dq(?m)\(ha\(dq; no item is empty), or null:
-no separator, one item, all the rest, so that str(h.[sep: null]) is a
-whole file; a new handle on the same stream, h unchanged: stdin.[sep:
-re\(dq(?m)\(ha\(dq]; h.[sep:] reads it, h.[sep:]= p sets it on the name
-h; several settings at once, h.[sep: \(dq\(rsr\(rsn\(dq, does_chomp:
-True]
+str(h) reads up to and including its next match; a str or a template,
+re\(dq\&...\(dq or t{\&...} (one that matches empty too:
+re\(dq(?m)\(ha\(dq; no item is empty), or null: no separator, one item,
+all the rest, so that str(h.[sep: null]) is a whole file; a new handle
+on the same stream, h unchanged: stdin.[sep: re\(dq(?m)\(ha\(dq];
+h.[sep:] reads it, h.[sep:]= p sets it on the name h; several settings
+at once, h.[sep: \(dq\(rsr\(rsn\(dq, does_chomp: True]
 .SS \f[CB]r._shift(n)\f[B] (numbers)
 the next n draws of the source r, a list; r._shift() the next one (ATN,
 batch 132): [1 ..
@@ -1875,34 +1875,37 @@ later ones nothing: it flags the unexpected without stopping
 mark.once when the bool c is True; once the flag is set c is not
 evaluated
 .SS \f[CB]bool match(s, r)\f[B] (text)
-whether the regex r matches in the str or [byte] s; where a record is
-asked for, record m= \&...
+whether the template r, a regex or a t{\&...}, matches in the str or
+[byte] s; where a record is asked for, record m= \&...
 or a part, how: the leftmost match, the same parts on a hit and on a
 miss (AUR)
 .PP
 | matched:, whether it matched; text:, the match, null on a miss;
-reached:, how far the regex came: the match\(aqs end, on a miss the
-furthest place where a beginning of one ended; pre: and post:, what
-stands before and after it; capture:, the groups\(aq texts; re: and
-subject:, the regex and the text | then each group by the number of its
-(, 0 the whole match, and by its name when it has one: [pos:, len:,
-text:, kids:], pos and len in characters on a str, in bytes on a [byte],
-kids the groups right inside; a group that took no part has null for the
-first three; one that repeats keeps its last round ?
+reached:, how far it came: the match\(aqs end, on a miss the furthest
+place where a beginning of one ended; pre: and post:, what stands before
+and after it; capture:, the groups\(aq texts; re: and subject:, the
+template and the text | then 0, the whole match, each group of a regex
+by the number of its (, and each group or field of a t{\&...} with a
+name by that: [pos:, len:, text:, kids:], pos and len in characters on a
+str, in bytes on a [byte], kids the groups right inside; a group that
+took no part has null for the first three; one that repeats keeps its
+last round ?
 [match(\(dqba\(dq, re\(dqa$\(dq), match(\(dqab\(dq, re\(dqa$\(dq)] >
 [True,False] ?
 my(record m= match(\(dqon 2024\-12\(dq, re\(dq(\(rsd+)\-(\(rsd+)\(dq));
 [m.text, m[1].text, m[2].pos, m.pre, m.capture] >
 [\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
 ?
+match(\(dqon 2024\-12\(dq, t{y:&digit+ \(dq\-\(dq m:&digit+}).y.text >
+\(dq2024\(dq ?
 match(\(dq2024\-1x\(dq, re\(dq\(ha(\(rsd+)\-(\(rsd+)$\(dq).[matched:,
 text:, reached:] > [matched:False,text:null,reached:6]
 .SS \f[CB]matchall(s, r)\f[B] (text)
-every match of the regex r in s, left to right, each as its tree (as
-match gives one with groups; AQM), a lazy list: a tree is made when it
-is read, the next match looked for when the walk gets there; an empty
-match right after a match is none (RE2\(aqs rule); written out in rud1
-it is reference.matchall of use(reference)
+every match of the template r, a regex or a t{\&...}, in s, left to
+right, each as its tree (as match gives one with groups; AQM), a lazy
+list: a tree is made when it is read, the next match looked for when the
+walk gets there; an empty match right after a match is none (RE2\(aqs
+rule); written out in rud1 it is reference.matchall of use(reference)
 .IP
 .EX
 ? [m.text | m <\- matchall(\(dqcaaba\(dq, re\(dqa+\(dq)]
@@ -2160,27 +2163,32 @@ They are slow: for reading, not for use.
 > [[1], [2], [,]]
 .EE
 .SS \f[CB]reference.matchall(s, r)\f[B] (reference)
-each match of the regex r in s, with its place, its text and its groups:
-from place i on, the
+each match of the template r in s, a regex or a t{\&...}, with its
+place, its text and its groups: from place i
 .PP
-first one that match finds behind at least i units; an empty one right
-behind the last match is none.
-For an s of at most 1000 units, as many as a regex counts ?
+on, the first one that match finds behind at least i units; an empty one
+right behind the last match is none.
+By a regex for an s of at most 1000 units, as many as a regex counts ?
 use(reference); [[m[0].pos, m.text] | m <\-
 reference.matchall(\(dqcaaba\(dq, re\(dqa*\(dq)] > [[0,\(dq\(dq],
-[1,\(dqaa\(dq], [4,\(dqa\(dq]]
+[1,\(dqaa\(dq], [4,\(dqa\(dq]] ?
+use(reference); [[m[0].pos, m.text] | m <\-
+reference.matchall(\(dqcaaba\(dq, t{\(dqa\(dq+})] > [[1,\(dqaa\(dq],
+[4,\(dqa\(dq]]
 .PP
-Calls: \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]or\f[R], \f[CR]regex\f[R],
-\f[CR]str\f[R], \f[CR]while\f[R]
+Calls: \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]or\f[R],
+\f[CR]reference.cut\f[R], \f[CR]regex\f[R], \f[CR]str\f[R],
+\f[CR]template\f[R], \f[CR]while\f[R]
 .SS \f[CB]reference.split(s, by)\f[B] (reference)
 the parts of s between the places where by stands.
-By a regex: between its matches, the groups of
+By a template, a regex or a t{\&...}: between its matches, the
 .PP
-each match between the parts, no part before an empty match at the start
-nor behind one at the end; a group that took no part is null here, where
-the runtime leaves the place empty.
-By a text or a list: between the first places, one behind the other,
-where s holds its elements ?
+groups of each match between the parts, no part before an empty match at
+the start nor behind one at the end; a group that took no part is null
+here, where the runtime leaves the place empty.
+A text is the template that reads it, t{[by]}.
+By a list: between the first places, one behind the other, where s holds
+its elements ?
 use(reference); reference.split(\(dqaaa\(dq, \(dqaa\(dq) >
 [\(dq\(dq,\(dqa\(dq]
 .PP
@@ -2196,7 +2204,7 @@ split at white space, without the empty parts
 .PP
 Calls: \f[CR]reference.split\f[R]
 .SS \f[CB]reference.subst(s, r, f)\f[B] (reference)
-s with f(m) in the place of each match m of the regex r
+s with f(m) in the place of each match m of the template r
 .IP
 .EX
 ? use(reference); reference.subst(\(dqa1b22\(dq, re\(dq\(rsd+\(dq, (m) \-> \(dq<\(dq \(ti m.text \(ti \(dq>\(dq)
@@ -2211,11 +2219,15 @@ an error; re\(dq\&...\(dq is one compiled when compiled.
 RE2\(aqs syntax and semantics (AFW A, 2026\-12\-01): no backreferences,
 no lookaround, linear time, leftmost\-first; on a str by grapheme
 clusters (.
-is one cluster, a class takes one), on a [byte] by bytes
+is one cluster, a class takes one), on a [byte] by bytes.
+A regex is a template written otherwise, as both say how a text reads:
+what takes a t{\&...} takes it too (AUY, batch 136)
 .IP
 .EX
 ? regex(\(dq[0..9]+\(dq)
 > re\(dq[0..9]+\(dq
+? unpack(\(dq12\-34\(dq, regex(\(dq(\(rs\(rsd+)\-(\(rs\(rsd+)\(dq))
+> [1:\(dq12\(dq,2:\(dq34\(dq]
 .EE
 .SS \f[CB]repeat(s, n)\f[B] (lists)
 s repeated n times, a str, a list or a [byte], as s \(ti* n
@@ -2658,10 +2670,11 @@ only
 .SS \f[CB]str.split(s, x)\f[B] (text)
 the pieces of the str s as a list, bare split(s, x), s._split(x): x a
 separator, split(\(dqa,b\(dq, \(dq,\(dq) is [\(dqa\(dq,\(dqb\(dq]; a
-regex, the pieces between its matches, each match\(aqs groups between
-them; a whole number, the pieces of that many characters, all whole,
-split(\(dqabcde\(dq, 2, rest: True) the last one shorter; split(s) its
-characters.
+template, re\(dq\&...\(dq or t{\&...}, the pieces between its matches,
+each match\(aqs groups or fields between them, split(\(dqa1b\(dq,
+t{&digit+}) is [\(dqa\(dq,\(dqb\(dq]; a whole number, the pieces of that
+many characters, all whole, split(\(dqabcde\(dq, 2, rest: True) the last
+one shorter; split(s) its characters.
 Lazy: a piece is cut when it is asked for, so split(s, x)[0] of a large
 text costs one piece; written out in rud1 it is reference.split of
 use(reference)
@@ -2691,13 +2704,14 @@ only
 > [\(dq\(`AB SS\(dq,b\(dqAB\(rsx{e0}\(dq]
 .EE
 .SS \f[CB]subst(s, r, t= oo, count= oo)\f[B] (text)
-s with each match of the regex r (the first count of them) replaced by
-the rewrite t, in which \(rs0 is the whole match, \(rs1 to \(rs9 the
-groups and \(rs\(rs a backslash (RE2\(aqs); t is of s\(aqs kind, str or
-[byte]; or t a function, called with each match as its tree (AQM: m.text
-the whole match, m[1].text a group\(aqs text, m.y.text the group named
-y), its value, of s\(aqs kind, put in as it is (queue 384, as
-Python\(aqs re.sub with a function).
+s with each match of the template r, a regex or a t{\&...} (the first
+count of them) replaced by the rewrite t, in which \(rs0 is the whole
+match, \(rs1 to \(rs9 the groups of a regex and \(rs\(rs a backslash
+(RE2\(aqs); t is of s\(aqs kind, str or [byte]; or t a function, called
+with each match as its tree (AQM: m.text the whole match, m[1].text a
+group\(aqs text, m.y.text the group or field named y), its value, of
+s\(aqs kind, put in as it is (queue 384, as Python\(aqs re.sub with a
+function).
 With a record in the place of r, s with each key changed into its value,
 the longest key that stands there first, each place of s looked at once,
 so what is put in is not changed again: the \(dq&\(dq of \(dq<\(dq stays
@@ -2962,9 +2976,11 @@ comes out, more rounds before fewer: unpack(\(dqbanal\(dq, t{%[a..z]*
 behind a repeat asks for fewer rounds first:
 unpack(\(dq\f[CR]a\(ga\(gab\f[R]\(dq, t{\(dq<\(dq n:a*?
 \(dq>\(dq r:a*}) is [\(dq<\(dq, n: \(dqa\(dq, \(dq>\(dq, r:
-\(dq\f[CR]b\f[R]\(dq]; unpack.[stats: True](t, b) is the list of that
-value and what each item did (its tries, misses, bytes read, characters
-given back)
+\(dq\f[CR]b\f[R]\(dq]; a regex reads as well, all of the text, its
+groups by number and by name: unpack(\(dq12\-34\(dq,
+re\(dq(\(rsd+)\-(\(rsd+)\(dq) is [1: \(dq12\(dq, 2: \(dq34\(dq];
+unpack.[stats: True](t, b) is the list of that value and what each item
+did (its tries, misses, bytes read, characters given back)
 .SS \f[CB]unset()\f[B] (states)
 the state unset, of a name not assigned yet: is_assigned tells it
 .SS \f[CB]upper(x)\f[B] (data)
@@ -3537,17 +3553,17 @@ Calls: \f[CR]__CORE__.buffer_modes\f[R],
 h.[x: v] (AUA, batch 128; AOB, batch 66): a new handle on the stream of
 h, on its buffer and its position, with the setting x given as v, h as
 it was, also for the same v.
-sep: the separator of its items, a str or a regex, null for none, one
-item that is all the rest (AUH b.); does_chomp: whether an item comes
-without it; timeout: the most seconds a read waits, undefined when
-nothing came in time, oo for ever (ARD); chunk: items of so many
-characters each, the last what is left, a read maximum given to h the
-limit of them all (T10); read.max: the most bytes a read to the end
-takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is
-written is held, none, line (up to a line end), block (until buffer.size
-bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block
-written, or the most bytes one read of the system asks for, 64 KiB by
-default (356)
+sep: the separator of its items, a str or a template (re\(dq\&...\(dq,
+t{\&...}), null for none, one item that is all the rest (AUH b.);
+does_chomp: whether an item comes without it; timeout: the most seconds
+a read waits, undefined when nothing came in time, oo for ever (ARD);
+chunk: items of so many characters each, the last what is left, a read
+maximum given to h the limit of them all (T10); read.max: the most bytes
+a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode:
+how what is written is held, none, line (up to a line end), block (until
+buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the
+bytes of a block written, or the most bytes one read of the system asks
+for, 64 KiB by default (356)
 .PP
 Calls: \f[CR]__CORE__.h_no_setting\f[R], \f[CR]__CORE__.h_said\f[R],
 \f[CR]__CORE__.h_view_with\f[R], \f[CR]__CORE__.handle\f[R],
@@ -4099,9 +4115,9 @@ step), a half towards 0
 Calls: \f[CR]__CORE__.round_half\f[R], \f[CR]__CORE__.stepped\f[R]
 .SS \f[CB]__CORE__.sep_checked(what, p)\f[B] (\f[B]CORE\f[B])
 p as a handle\(aqs separator (AJD, 2026\-12\-06): a str that is not
-empty, or a regex (ANV.4, batch 65), which may match empty
-(re\(dq(?m)\(ha\(dq): no item is ever empty, a match where an item
-starts is not taken
+empty, or a template, a regex (ANV.4, batch 65) or a t{\&...}, which may
+match empty (re\(dq(?m)\(ha\(dq): no item is ever empty, a match where
+an item starts is not taken
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]if\f[R]
@@ -4214,10 +4230,10 @@ which gives what the first failed comparison gives
 Calls: \f[CR]__CORE__.sorted\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.split(s, sep)\f[B] (\f[B]CORE\f[B])
 split(s, sep) where the compiler does not know sep to be a str or a
-length (queue 173, 2026\-12\-02): with a regex, the pieces between its
-matches and each match\(aqs groups between them, a group that took no
-part missing; an empty match at the start or at the end gives no empty
-piece there (Go\(aqs rule)
+length (queue 173, 2026\-12\-02): with a template, the pieces between
+its matches and each match\(aqs groups or fields between them, a group
+that took no part missing; an empty match at the start or at the end
+gives no empty piece there (Go\(aqs rule)
 .IP
 .EX
 ? split(\(dqa1b22c\(dq, re\(dq(\(rsd+)\(dq)

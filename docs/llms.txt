@@ -47,7 +47,7 @@ hi
   same way; `(x) -> x + 1` a lambda,
   `my(f(x)= x + 1)` a function; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
-  `re"…"` a regex, `b"…"` bytes, `t{…}` a binary template. A method is `x._name(…)`, and
+  `re"…"` a regex, `b"…"` bytes, `t{…}` a template; a regex is a template written otherwise, so `match`, `split`, `subst` take a `t{…}` and `unpack` a `re"…"`. A method is `x._name(…)`, and
   every method has its bare name, the value first: `f(x, …)` is `x._f(…)`, always.
 
 ## Bare names
@@ -251,7 +251,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `set([2, 1, 2])` is `set([1,2])`
 - `opt.usage(s, o)`: the usage line of a spec of opt
   e.g. `opt.usage([n: 10], [word: str])` is `"usage: -e [-n uint] WORD"`
-- `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a regex or a length (with rest: True, a shorter last piece); split(s) its characters
+- `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a template (re"…", t{…}) or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
 - `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
   e.g. `my(L= [1, 2, 3]); apply(L, (x) -> x^2)` is `[1,4,9]`
@@ -321,7 +321,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `lift(Mod(-1, 7))` is `6`
 - `logint(x, b)` (the same as `x._logint(b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
   e.g. `logint(1000, 10)` is `3`
-- `matchall(s, r)` (the same as `s._matchall(r)`): every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
+- `matchall(s, r)` (the same as `s._matchall(r)`): every match of the template r, a regex or a t{…}, in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
   e.g. `[m.text | m <- matchall("caaba", re"a+")]` is `["aa","a"]`
 - `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
   e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
@@ -331,7 +331,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `random(["red", "red"])` is `"red"`
 - `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …), is_record(x); record(x) is x as one, an empty list the empty record [:] (AUV)
   e.g. `my(L= []); record(L)` is `[:]`
-- `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes
+- `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
 - `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
@@ -349,7 +349,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `sqrtint(99)` is `9`
 - `sqrtnint(x, k)` (the same as `x._sqrtnint(k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
   e.g. `sqrtnint(1000, 3)` is `10`
-- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
+- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group or field named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
   e.g. `subst("ann@ bob@", re"(\w+)@", q"[\1]")` is `"[ann] [bob]"`
 - `sum(L, @f[...1])` (the same as `L._sum(@f[...1])`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -385,7 +385,7 @@ numbers on all the lines left.
 Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r.city` its
 value, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
-stand there too, `sort.[by: -_1, size: 10](L)`, `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str or a regex;
+stand there too, `sort.[by: -_1, size: 10](L)`, `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
 `h.[sep: null]` has one item, all the rest; `h.[chunk: n]` items of `n` characters:
 
 ```sh

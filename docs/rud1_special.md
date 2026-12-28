@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ai; released: 0.4.0)</small>
+<small>(v0.5.80aj; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -45,7 +45,8 @@ backslash form exists only inside a quote or a set.
 | `\g{name}` | `"\g{name}"` | in a quote; the bytes of an earlier field |
 | `(?(cond) … )` | `??[…]` at the head of a variant | a test on counts read earlier |
 | `(?{ … })` | hooks | |
-| `\A \z \Z \G`, look-behind, `x*?` | none | |
+| `\A`, `(?m)^` | `&front`, `&front.line` | |
+| `\z \Z \G`, look-behind | none | |
 | `/x` | always | white space and `#` comments are free outside quotes |
 
 ## From Perl's regex to `re"…"`

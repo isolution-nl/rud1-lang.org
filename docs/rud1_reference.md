@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ai; released: 0.4.0)</small>
+<small>(v0.5.80aj; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -308,7 +308,7 @@ the function (or the lambda) that runs, for a recursion without a name
 <a id=".sep"></a>
 ### `h.[sep: p]` (io)
 
-the separator p of the items of the handle h, "\\n" by default: str(h) reads up to and including its next match; a str or a regex (one that matches empty too: re"(?m)\^"; no item is empty), or null: no separator, one item, all the rest, so that str(h.\[sep: null\]) is a whole file; a new handle on the same stream, h unchanged: stdin.\[sep: re"(?m)\^"\]; h.\[sep:\] reads it, h.\[sep:\]= p sets it on the name h; several settings at once, h.\[sep: "\\r\\n", does\_chomp: True\]
+the separator p of the items of the handle h, "\\n" by default: str(h) reads up to and including its next match; a str or a template, re"…" or t{…} (one that matches empty too: re"(?m)\^"; no item is empty), or null: no separator, one item, all the rest, so that str(h.\[sep: null\]) is a whole file; a new handle on the same stream, h unchanged: stdin.\[sep: re"(?m)\^"\]; h.\[sep:\] reads it, h.\[sep:\]= p sets it on the name h; several settings at once, h.\[sep: "\\r\\n", does\_chomp: True\]
 
 <a id=".shift"></a>
 ### `r._shift(n)` (numbers)
@@ -1836,14 +1836,14 @@ mark.once when the bool c is True; once the flag is set c is not evaluated
 <a id="match"></a>
 ### `bool match(s, r)` (text)
 
-whether the regex r matches in the str or \[byte\] s; where a record is asked for, record m= … or a part, how: the leftmost match, the same parts on a hit and on a miss (AUR)
+whether the template r, a regex or a t{…}, matches in the str or \[byte\] s; where a record is asked for, record m= … or a part, how: the leftmost match, the same parts on a hit and on a miss (AUR)
 
-\| matched:, whether it matched; text:, the match, null on a miss; reached:, how far the regex came: the match's end, on a miss the furthest place where a beginning of one ended; pre: and post:, what stands before and after it; capture:, the groups' texts; re: and subject:, the regex and the text \| then each group by the number of its (, 0 the whole match, and by its name when it has one: \[pos:, len:, text:, kids:\], pos and len in characters on a str, in bytes on a \[byte\], kids the groups right inside; a group that took no part has null for the first three; one that repeats keeps its last round  ? \[match("ba", re"a$"), match("ab", re"a$")\]  \> \[True,False\]  ? my(record m= match("on 2024-12", re"(\\d+)-(\\d+)")); \[m.text, m\[1\].text, m\[2\].pos, m.pre, m.capture\]  \> \["2024-12","2024",8,"on ", \["2024","12"\]\]  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").\[matched:, text:, reached:\]  \> \[matched:False,text:null,reached:6\]
+\| matched:, whether it matched; text:, the match, null on a miss; reached:, how far it came: the match's end, on a miss the furthest place where a beginning of one ended; pre: and post:, what stands before and after it; capture:, the groups' texts; re: and subject:, the template and the text \| then 0, the whole match, each group of a regex by the number of its (, and each group or field of a t{…} with a name by that: \[pos:, len:, text:, kids:\], pos and len in characters on a str, in bytes on a \[byte\], kids the groups right inside; a group that took no part has null for the first three; one that repeats keeps its last round  ? \[match("ba", re"a$"), match("ab", re"a$")\]  \> \[True,False\]  ? my(record m= match("on 2024-12", re"(\\d+)-(\\d+)")); \[m.text, m\[1\].text, m\[2\].pos, m.pre, m.capture\]  \> \["2024-12","2024",8,"on ", \["2024","12"\]\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+}).y.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").\[matched:, text:, reached:\]  \> \[matched:False,text:null,reached:6\]
 
 <a id="matchall"></a>
 ### `matchall(s, r)` (text)
 
-every match of the regex r in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
+every match of the template r, a regex or a t{…}, in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
 
 ```
 ? [m.text | m <- matchall("caaba", re"a+")]
@@ -2143,18 +2143,18 @@ The four words run in the runtime itself, as they stand in many a loop. Here eac
 <a id="reference.matchall"></a>
 ### `reference.matchall(s, r)` (reference)
 
-each match of the regex r in s, with its place, its text and its groups: from place i on, the
+each match of the template r in s, a regex or a t{…}, with its place, its text and its groups: from place i
 
-first one that match finds behind at least i units; an empty one right behind the last match is none. For an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]
+on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", t{"a"+})\]  \> \[\[1,"aa"\], \[4,"a"\]\]
 
-Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`regex`](#regex), [`str`](#str), [`while`](#while)
+Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`reference.cut`](#reference.cut), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
 
 <a id="reference.split"></a>
 ### `reference.split(s, by)` (reference)
 
-the parts of s between the places where by stands. By a regex: between its matches, the groups of
+the parts of s between the places where by stands. By a template, a regex or a t{…}: between its matches, the
 
-each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null here, where the runtime leaves the place empty. By a text or a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
+groups of each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null here, where the runtime leaves the place empty. A text is the template that reads it, t{\[by\]}. By a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
 
 Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.matchall`](#reference.matchall), [`while`](#while)
 
@@ -2173,7 +2173,7 @@ Calls: [`reference.split`](#reference.split)
 <a id="reference.subst"></a>
 ### `reference.subst(s, r, f)` (reference)
 
-s with f(m) in the place of each match m of the regex r
+s with f(m) in the place of each match m of the template r
 
 ```
 ? use(reference); reference.subst("a1b22", re"\d+", (m) -> "<" ~ m.text ~ ">")
@@ -2185,11 +2185,13 @@ Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.matchall`](
 <a id="regex"></a>
 ### `regex(s)` (text)
 
-the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes
+the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
 
 ```
 ? regex("[0..9]+")
 > re"[0..9]+"
+? unpack("12-34", regex("(\\d+)-(\\d+)"))
+> [1:"12",2:"34"]
 ```
 
 <a id="repeat"></a>
@@ -2728,7 +2730,7 @@ s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
 <a id="str.split"></a>
 ### `str.split(s, x)` (text)
 
-the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator, split("a,b", ",") is \["a","b"\]; a regex, the pieces between its matches, each match's groups between them; a whole number, the pieces of that many characters, all whole, split("abcde", 2, rest: True) the last one shorter; split(s) its characters. Lazy: a piece is cut when it is asked for, so split(s, x)\[0\] of a large text costs one piece; written out in rud1 it is reference.split of use(reference)
+the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator, split("a,b", ",") is \["a","b"\]; a template, re"…" or t{…}, the pieces between its matches, each match's groups or fields between them, split("a1b", t{&digit+}) is \["a","b"\]; a whole number, the pieces of that many characters, all whole, split("abcde", 2, rest: True) the last one shorter; split(s) its characters. Lazy: a piece is cut when it is asked for, so split(s, x)\[0\] of a large text costs one piece; written out in rud1 it is reference.split of use(reference)
 
 <a id="str.splitw"></a>
 ### `str.splitw(s)` (text)
@@ -2768,7 +2770,7 @@ s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
 <a id="subst"></a>
 ### `subst(s, r, t= oo, count= oo)` (text)
 
-s with each match of the regex r (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
+s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups of a regex and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group or field named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
 
 ```
 ? subst("ann@ bob@", re"(\w+)@", q"[\1]")
@@ -3118,7 +3120,7 @@ the elements in the list s or in t, each once, those of s first, in their order;
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; a regex reads as well, all of the text, its groups by number and by name: unpack("12-34", re"(\\d+)-(\\d+)") is \[1: "12", 2: "34"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -3720,7 +3722,7 @@ Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_number_of
 <a id="__CORE__.h_with"></a>
 ### `__CORE__.h_with(h, x, v)` (__CORE__)
 
-h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a regex, null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
+h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a template (re"…", t{…}), null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
 
 Calls: [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.h_view_with`](#__CORE__.h_view_with), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4383,7 +4385,7 @@ Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CO
 <a id="__CORE__.sep_checked"></a>
 ### `__CORE__.sep_checked(what, p)` (__CORE__)
 
-p as a handle's separator (AJD, 2026-12-06): a str that is not empty, or a regex (ANV.4, batch 65), which may match empty (re"(?m)\^"): no item is ever empty, a match where an item starts is not taken
+p as a handle's separator (AJD, 2026-12-06): a str that is not empty, or a template, a regex (ANV.4, batch 65) or a t{…}, which may match empty (re"(?m)\^"): no item is ever empty, a match where an item starts is not taken
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`if`](#if)
 
@@ -4526,7 +4528,7 @@ Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_de
 <a id="__CORE__.split"></a>
 ### `__CORE__.split(s, sep)` (__CORE__)
 
-split(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a regex, the pieces between its matches and each match's groups between them, a group that took no part missing; an empty match at the start or at the end gives no empty piece there (Go's rule)
+split(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a template, the pieces between its matches and each match's groups or fields between them, a group that took no part missing; an empty match at the start or at the end gives no empty piece there (Go's rule)
 
 ```
 ? split("a1b22c", re"(\d+)")
