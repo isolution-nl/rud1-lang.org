@@ -186,7 +186,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `is_defined(str.index("banana", "x"))` is `False`
 - `abs(x)` (the same as `x._abs()`): the absolute value
   e.g. `abs(-7/2)` is `3.5`
-- `warn(x)` (the same as `x._warn()`): reports x at the level warn; its value x; the other levels (panic, alert, abort, err, notice, info, dbg) come with use(syslog, __MAIN__), the bit functions with use(bit, __MAIN__)
+- `warn(x)` (the same as `x._warn()`): writes x to standard error, with the time and the place; its value x; logger.info(x), logger.debug(x), … have levels, a name and a handle of their own (logger.[name: "shop", level: debug, to: h]); the bit functions come with use(bit, __MAIN__)
   e.g. `warn("careful")` is `"careful"`
 - `error(x)` (the same as `x._error()`): an error with the message x, which a guard catches
   e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`

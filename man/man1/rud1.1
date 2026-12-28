@@ -198,6 +198,10 @@ every warning a compile error: the program does not run
 \f[B]\-p.warning.NAME=strict, \-\-policy.warning.NAME=strict\f[R]
 the warning NAME a compile error (=dflt: a warning again)
 .TP
+\f[B]\-p.logger.level=trace|debug|info|warn|error|fatal\f[R]
+the lines a logger writes that sets no level of its own (info): those of
+that level and above; no answer changes by it
+.TP
 \f[B]\-p.task.yield=N\f[R]
 a task\(aqs steps between turns (ARU; 250): a turn at a round once N
 passed, 1 every round; the code\(aqs t.[yield: n] for one task

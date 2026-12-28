@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80af; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ag; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -493,33 +493,29 @@ href="#await"><code>await</code></a></li>
 href="#.default.task"><code>.default.task</code></a>, <a
 href="#.env"><code>.env</code></a>, <a
 href="#.id2msg"><code>.id2msg</code></a>, <a
-href="#.sys"><code>.sys</code></a>, <a
-href="#abort"><code>abort</code></a>, <a
-href="#alert"><code>alert</code></a>, <a
-href="#cat"><code>cat</code></a>, <a href="#dbg"><code>dbg</code></a>,
+href="#.sys"><code>.sys</code></a>, <a href="#cat"><code>cat</code></a>,
 <a href="#embed"><code>embed</code></a>, <a
 href="#embed.dir"><code>embed.dir</code></a>, <a
 href="#env"><code>env</code></a>, <a
 href="#env.get"><code>env.get</code></a>, <a
-href="#err"><code>err</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#errorf"><code>errorf</code></a>, <a
 href="#exit"><code>exit</code></a>, <a
 href="#exit.status"><code>exit.status</code></a>, <a
-href="#info"><code>info</code></a>, <a
+href="#logger"><code>logger</code></a>, <a
 href="#mark"><code>mark</code></a>, <a
 href="#mark.once"><code>mark.once</code></a>, <a
 href="#mark.once.if"><code>mark.once.if</code></a>, <a
-href="#notice"><code>notice</code></a>, <a
 href="#now"><code>now</code></a>, <a href="#opt"><code>opt</code></a>,
 <a href="#opt.usage"><code>opt.usage</code></a>, <a
-href="#panic"><code>panic</code></a>, <a
 href="#process"><code>process</code></a>, <a
 href="#time"><code>time</code></a>, <a
 href="#today"><code>today</code></a>, <a
 href="#use"><code>use</code></a>, <a
 href="#violation"><code>violation</code></a>, <a
 href="#warn"><code>warn</code></a></li>
+<li><strong>rfc3986</strong>: <a
+href="#rfc3986"><code>rfc3986</code></a></li>
 <li><strong>sql</strong>: <a href="#sql"><code>sql</code></a>, <a
 href="#sql.join"><code>sql.join</code></a>, <a
 href="#sql.sql"><code>sql.sql</code></a>, <a
@@ -534,8 +530,6 @@ href="#is_defined"><code>is_defined</code></a>, <a
 href="#is_missing"><code>is_missing</code></a>, <a
 href="#null"><code>null</code></a>, <a
 href="#unset"><code>unset</code></a></li>
-<li><strong>syslog</strong>: <a
-href="#syslog"><code>syslog</code></a></li>
 <li><strong>tasks</strong>: <a href="#.alarm"><code>.alarm</code></a>,
 <a href="#.alive"><code>.alive</code></a>, <a
 href="#.await"><code>.await</code></a>, <a
@@ -1219,17 +1213,9 @@ titlecase too: "ǆemal" gives "ǅemal"</li>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(_perlish); [&quot; &quot;._join(&quot;a red fox&quot;._splitw.ucfirst()), str.uc(&quot;ß&quot;), &quot;ABC&quot;._lcfirst()]</code></td><td class="r"><code>[&quot;A Red Fox&quot;,&quot;SS&quot;,&quot;aBC&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(_perlish); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
 </table></div>
-<p><a id="abort"></a></p>
-<h3 id="abortv-program"><code>abort(@v)</code> (program)</h3>
-<p>writes the line of the level abort to standard error, then ends the
-run, status 1, the defers running</p>
 <p><a id="abs"></a></p>
 <h3 id="absx-numbers"><code>abs(x)</code> (numbers)</h3>
 <p>the absolute value of the number x, exact</p>
-<p><a id="alert"></a></p>
-<h3 id="alertv-program"><code>alert(@v)</code> (program)</h3>
-<p>writes the line of the level alert to standard error: the time, the
-level, the place, the text; its value the last argument</p>
 <p><a id="alias"></a></p>
 <h3 id="alias-control"><code>alias</code> (control)</h3>
 <p>a word of a declaration: my(.alias a= b), a is another name of b
@@ -1783,10 +1769,6 @@ href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#split"><code>split</code></a>, <a
 href="#str"><code>str</code></a></p>
-<p><a id="dbg"></a></p>
-<h3 id="dbgv-program"><code>dbg(@v)</code> (program)</h3>
-<p>writes the line of the level dbg to standard error in a debug build
-only; its value the last argument</p>
 <p><a id="decimal"></a></p>
 <h3 id="decimalx-n-types"><code>decimal(x, @n)</code> (types)</h3>
 <p>x as a decimal, exact: decimal(1/4) is 0.25, decimal("0.25") the str
@@ -1842,10 +1824,6 @@ whole record, [key](._env) its names</p>
 <h3 id="envgetname-program"><code>env.get(name)</code> (program)</h3>
 <p>the value of the environment variable name, a str; undef where it is
 not set</p>
-<p><a id="err"></a></p>
-<h3 id="errv-program"><code>err(@v)</code> (program)</h3>
-<p>writes the line of the level err to standard error: the time, the
-level, the place, the text; its value the last argument</p>
 <p><a id="error"></a></p>
 <h3 id="errormsg-v-program"><code>error(msg, @v)</code> (program)</h3>
 <p>the error state with the message msg: the run ends with it unless a
@@ -2209,10 +2187,6 @@ from the inside out</p>
 <h3 id="ifc-a-b-control"><code>if(c, a, b)</code> (control)</h3>
 <p>a when the bool c is True, else b, only the arm taken evaluated;
 if(c1, a1, c2, a2, …, else) for more; c.if(a, b) the same</p>
-<p><a id="info"></a></p>
-<h3 id="infov-program"><code>info(@v)</code> (program)</h3>
-<p>writes the line of the level info to standard error: the time, the
-level, the place, the text; its value the last argument</p>
 <p><a id="int"></a></p>
 <h3 id="intx-types"><code>int(x)</code> (types)</h3>
 <p>an alias of sint (spec §7a): int(x) is sint(x)</p>
@@ -2379,6 +2353,17 @@ list each element (gp's lift; AHP)</p>
 <h3 id="logx-numbers"><code>log(x)</code> (numbers)</h3>
 <p>the natural logarithm of x, exact: log(1) is 0, log(8) stays
 log(8)</p>
+<p><a id="logger"></a></p>
+<h3 id="logger-program"><code>logger</code> (program)</h3>
+<p>a line of a log on standard error, by its level: logger.trace(…),
+logger.debug(…), logger.info(…), logger.warn(…), logger.error(…),
+logger.fatal(…): the time, the level, the place, the text on one line;
+its value the last argument, f(logger.debug(x)); a line below the level
+(info) is not written and what is only for it not worked out;
+logger.[name: "shop.order", level: debug, to: h] a logger of its own,
+with a name shown in each line, a level, and the handle or the list of
+handles it writes to; -p.logger.level=debug from outside, for those that
+set none; error(…) stops the run, logger.error(…) only writes</p>
 <p><a id="logint"></a></p>
 <h3 id="logintx-b-numbers"><code>logint(x, b)</code> (numbers)</h3>
 <p>the greatest whole e with b^e &lt;= x, x above 0, b a whole number
@@ -2510,10 +2495,6 @@ the nearest while; no while around it is a compile error</p>
 <p><a id="not"></a></p>
 <h3 id="nota-control"><code>not(a)</code> (control)</h3>
 <p>the negation of the bool a, as !a</p>
-<p><a id="notice"></a></p>
-<h3 id="noticev-program"><code>notice(@v)</code> (program)</h3>
-<p>writes the line of the level notice to standard error: the time, the
-level, the place, the text; its value the last argument</p>
 <p><a id="now"></a></p>
 <h3 id="now-program"><code>now()</code> (program)</h3>
 <p>the time in UTC, a str, 2026-12-12T18:52:57Z</p>
@@ -2617,10 +2598,6 @@ tree): pack([[65, 66]], t{C*}); it takes what unpack(b, t) gave back,
 texts as they were read; a template that reads text only writes a str as
 one: pack(["é"], t{a}), its counts and padding in characters:
 pack(["é"], t{a[3]}) is b"\x{c3}\x{a9}\x{00}\x{00}"</p>
-<p><a id="panic"></a></p>
-<h3 id="panicv-program"><code>panic(@v)</code> (program)</h3>
-<p>writes the line of the level panic to standard error (time, level,
-place, text), then ends the run, status 70, the defers running</p>
 <p><a id="pipe"></a></p>
 <h3 id="pipe-tasks"><code>pipe()</code> (tasks)</h3>
 <p>a fresh anonymous pipe at a child-process's start, its starter's end
@@ -2733,6 +2710,14 @@ href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="rfc3986"></a></p>
+<h3 id="rfc3986-rfc3986"><code>rfc3986</code> (rfc3986)</h3>
+<p>patterns for templates, RFC 3986, URI Generic Syntax, January 2005
+(Appendix A. Collected ABNF for URI)</p>
+<p>Made by tools/abnf.rud from the grammar in the standard's own text,
+not by hand: what is wrong is mended there, and it is made again: rud1
+-w=1 tools/abnf.rud rfc3986.txt URI-reference absolute-URI path reserved
+&gt; rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).</p>
 <p><a id="round"></a></p>
 <h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
 (numbers)</h3>
@@ -3171,7 +3156,9 @@ own upper case</p>
 <h3 id="strjoinsep-l-text"><code>str.join(sep, L)</code> (text)</h3>
 <p>the str of the list L, each element through str(x), sep between each
 two: str.join("-", ["a", 1]) is "a-1"; "-"._join(L) and L._join("-") the
-same, L._join() L itself</p>
+same; without a separator the straight cat of texts, of [byte]s or of
+lists: ["ab", "c"]._join() is "abc", [[1, 2], [3]]._join() is [1, 2, 3],
+and of an empty list an error, for what it would give is not told</p>
 <p><a id="str.lc"></a></p>
 <h3 id="strlc-text"><code>str.lc</code> (text)</h3>
 <p>after use(_perlish): an alias of str.[case: lower] (spec §7a)</p>
@@ -3253,18 +3240,6 @@ href="#__CORE__.slices"><code>__CORE__.slices</code></a>, <a
 href="#__CORE__.slices_why"><code>__CORE__.slices_why</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#return"><code>return</code></a></p>
-<p><a id="syslog"></a></p>
-<h3 id="syslog-syslog"><code>syslog</code> (syslog)</h3>
-<p>the levels of the system log as bare names (ARN, the author,
-2026-12-20: "ok")</p>
-<p>use(syslog, __MAIN__) gives alert(x), err(x), notice(x), info(x),
-dbg(x), panic(x) and abort(x) to the program, each another name of the
-language's ._alert(x), ._err(x), …: a line of its level on standard
-error, with the time and the place of the call; panic and abort then end
-the program. A list lands a part: use(syslog, __MAIN__, [info, err]).
-After a plain use(syslog), syslog.info(x) is ._info(x). warn, error and
-errorf stay bare without it. Why a module: the bare modules stay small,
-and a program that logs says so at its top.</p>
 <p><a id="t"></a></p>
 <h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
 <p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a>
@@ -3653,7 +3628,7 @@ uleb128)</p>
 guard or defer sees it; the report names name and the place</p>
 <p><a id="warn"></a></p>
 <h3 id="warnv-program"><code>warn(@v)</code> (program)</h3>
-<p>writes the line of the level warn to standard error:
+<p>writes a line on standard error, whatever the level of a logger:
 2026-11-11T10:20:00Z warn prog.rud:12:3: disk at 90%; its value the last
 argument</p>
 <p><a id="while"></a></p>
@@ -3693,6 +3668,14 @@ modules' internal ones, which a program does not call.</p>
 on, each the core of a user form a program writes (str.chomp(s) of
 __CORE__.str_chomp, M &gt;&gt;[j] of __CORE__.hyper_index); ?NAME of one
 names its user form</p>
+<p><a id="__CORE__.as_logger"></a></p>
+<h3 id="__core__as_loggerx-core"><code>__CORE__.as_logger(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>x of x.[…].info(…), where it is a logger</p>
+<p>Calls: <a
+href="#__CORE__.is_logger"><code>__CORE__.is_logger</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.as_part"></a></p>
 <h3 id="__core__as_partv-x-core"><code>__CORE__.as_part(v, x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4467,6 +4450,14 @@ id="__core__int_suml-f1-core"><code>__CORE__.int_sum(L, @f[...1])</code>
 §7a.1: T.f(x) is f(T(x)))</p>
 <p>Calls: <a href="#sint"><code>sint</code></a>, <a
 href="#sum"><code>sum</code></a></p>
+<p><a id="__CORE__.is_logger"></a></p>
+<h3 id="__core__is_loggerx-core"><code>__CORE__.is_logger(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>whether x is a logger (AUP)</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.item_part"></a></p>
 <h3 id="__core__item_partx-i-core"><code>__CORE__.item_part(x, i)</code>
 (<strong>CORE</strong>)</h3>
@@ -4484,17 +4475,6 @@ defined</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>
-<p><a id="__CORE__.level"></a></p>
-<h3
-id="__core__levellv-place-on-v-core"><code class="long">__CORE__.level(lv, place, on, v)</code>
-(<strong>CORE</strong>)</h3>
-<p>a line of the level lv (A59.6) on standard error: the time, the
-level, the place, the text; panic and abort then end the run (status 70
-and 1)</p>
-<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#now"><code>now</code></a></p>
 <p><a id="__CORE__.lines_handle"></a></p>
 <h3
 id="__core__lines_handleh-core"><code>__CORE__.lines_handle(h)</code>
@@ -4530,6 +4510,88 @@ href="#error"><code>error</code></a></p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#not"><code>not</code></a></p>
+<p><a id="__CORE__.log_by"></a></p>
+<h3
+id="__core__log_byl-lv-v-core"><code>__CORE__.log_by(l, lv, @v)</code>
+(<strong>CORE</strong>)</h3>
+<p>the same of the logger l</p>
+<p>Calls: <a
+href="#__CORE__.log_failed"><code>__CORE__.log_failed</code></a>, <a
+href="#__CORE__.log_line"><code>__CORE__.log_line</code></a>, <a
+href="#__CORE__.log_words"><code>__CORE__.log_words</code></a>, <a
+href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.log_failed"></a></p>
+<h3 id="__core__log_failede-core"><code>__CORE__.log_failed(e)</code>
+(<strong>CORE</strong>)</h3>
+<p>what a line of a log says where its text could not be worked out:
+&lt;error("…")&gt;</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.log_line"></a></p>
+<h3
+id="__core__log_linelv-name-to-t-core"><code class="long">__CORE__.log_line(lv, name, to, t)</code>
+(<strong>CORE</strong>)</h3>
+<p>a line of a log: the time, the level, the place, the name where there
+is one, the text t on one line, a line break in it written \n. In one
+write to each handle</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#now"><code>now</code></a></p>
+<p><a id="__CORE__.log_said"></a></p>
+<h3
+id="__core__log_saidlv-v-core"><code>__CORE__.log_said(lv, @v)</code>
+(<strong>CORE</strong>)</h3>
+<p>logger.info(…); as a statement: below the level v is not worked out,
+and what fails in it is written, not raised, so that a level changes no
+outcome (AUP)</p>
+<p>Calls: <a
+href="#__CORE__.log_failed"><code>__CORE__.log_failed</code></a>, <a
+href="#__CORE__.log_line"><code>__CORE__.log_line</code></a>, <a
+href="#__CORE__.log_words"><code>__CORE__.log_words</code></a>, <a
+href="#guard"><code>guard</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.log_with"></a></p>
+<h3
+id="__core__log_withl-x-v-core"><code>__CORE__.log_with(l, x, v)</code>
+(<strong>CORE</strong>)</h3>
+<p>l.[x: v], a logger as l with its name, its level or where it writes
+(AUP)</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.logger"><code>__CORE__.logger</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_defined"><code>is_defined</code></a>, <a
+href="#split"><code>split</code></a></p>
+<p><a id="__CORE__.log_words"></a></p>
+<h3 id="__core__log_wordsv-core"><code>__CORE__.log_words(v)</code>
+(<strong>CORE</strong>)</h3>
+<p>the text of a line of a log: that of each of v, joined, as say writes
+them; an element that failed as it shows</p>
+<p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a>, <a
+href="#__CORE__.texts_faced"><code>__CORE__.texts_faced</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.logged"></a></p>
+<h3
+id="__core__loggedlv-name-level-to-v-core"><code class="long">__CORE__.logged(lv, name, level, to, v)</code>
+(<strong>CORE</strong>)</h3>
+<p>a line of the level lv by a logger of that name and level to those
+handles (AUP), or nothing below the level; its value the last of v</p>
+<p>Calls: <a
+href="#__CORE__.log_line"><code>__CORE__.log_line</code></a>, <a
+href="#__CORE__.log_words"><code>__CORE__.log_words</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.logger"></a></p>
+<h3
+id="__core__loggername-null-level-null-to-null-core"><code class="long">__CORE__.logger(name= null, level= null, to= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>a logger, the record logger.[name: …, level: …, to: …] makes (AUP);
+logger itself is one that sets nothing</p>
+<p>Calls: <a href="#__CORE__.logged"><code>__CORE__.logged</code></a>,
+<a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.main"></a></p>
 <h3 id="__core__mainr-core"><code>__CORE__.main(r)</code>
 (<strong>CORE</strong>)</h3>
@@ -4638,6 +4700,14 @@ href="#if"><code>if</code></a></p>
 that takes them all (batch 125): waited for as str(h) waits, eod at the
 end</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.no_logger"></a></p>
+<h3 id="__core__no_loggerx-core"><code>__CORE__.no_logger(x)</code>
+(<strong>CORE</strong>)</h3>
+<p>the error of x.[level: debug] where x is no logger: debug is a
+level's word there</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.no_number"></a></p>
 <h3
@@ -5821,6 +5891,17 @@ href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.warned"></a></p>
+<h3 id="__core__warnedv-core"><code>__CORE__.warned(v)</code>
+(<strong>CORE</strong>)</h3>
+<p>warn(…) (A59.6), a line on standard error as a logger writes one,
+whatever its level: the time, warn, the place, the text; its value the
+last of v</p>
+<p>Calls: <a
+href="#__CORE__.log_line"><code>__CORE__.log_line</code></a>, <a
+href="#__CORE__.log_words"><code>__CORE__.log_words</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.without"></a></p>
 <h3 id="__core__withoutl-k-core"><code>__CORE__.without(L, k)</code>
 (<strong>CORE</strong>)</h3>

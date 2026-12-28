@@ -170,15 +170,16 @@ A name never lands on one you have, nor on a bare one such as
 \f[B]parallel\f[R]: \f[CR]await\f[R]
 .IP \(bu 2
 \f[B]program\f[R]: \f[CR].default.task\f[R], \f[CR].env\f[R],
-\f[CR].id2msg\f[R], \f[CR].sys\f[R], \f[CR]abort\f[R], \f[CR]alert\f[R],
-\f[CR]cat\f[R], \f[CR]dbg\f[R], \f[CR]embed\f[R], \f[CR]embed.dir\f[R],
-\f[CR]env\f[R], \f[CR]env.get\f[R], \f[CR]err\f[R], \f[CR]error\f[R],
-\f[CR]errorf\f[R], \f[CR]exit\f[R], \f[CR]exit.status\f[R],
-\f[CR]info\f[R], \f[CR]mark\f[R], \f[CR]mark.once\f[R],
-\f[CR]mark.once.if\f[R], \f[CR]notice\f[R], \f[CR]now\f[R],
-\f[CR]opt\f[R], \f[CR]opt.usage\f[R], \f[CR]panic\f[R],
-\f[CR]process\f[R], \f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R],
-\f[CR]violation\f[R], \f[CR]warn\f[R]
+\f[CR].id2msg\f[R], \f[CR].sys\f[R], \f[CR]cat\f[R], \f[CR]embed\f[R],
+\f[CR]embed.dir\f[R], \f[CR]env\f[R], \f[CR]env.get\f[R],
+\f[CR]error\f[R], \f[CR]errorf\f[R], \f[CR]exit\f[R],
+\f[CR]exit.status\f[R], \f[CR]logger\f[R], \f[CR]mark\f[R],
+\f[CR]mark.once\f[R], \f[CR]mark.once.if\f[R], \f[CR]now\f[R],
+\f[CR]opt\f[R], \f[CR]opt.usage\f[R], \f[CR]process\f[R],
+\f[CR]time\f[R], \f[CR]today\f[R], \f[CR]use\f[R], \f[CR]violation\f[R],
+\f[CR]warn\f[R]
+.IP \(bu 2
+\f[B]rfc3986\f[R]: \f[CR]rfc3986\f[R]
 .IP \(bu 2
 \f[B]sql\f[R]: \f[CR]sql\f[R], \f[CR]sql.join\f[R], \f[CR]sql.sql\f[R],
 \f[CR]sql.str\f[R]
@@ -187,8 +188,6 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR].state\f[R], \f[CR].text\f[R], \f[CR]is_assigned\f[R],
 \f[CR]is_defined\f[R], \f[CR]is_missing\f[R], \f[CR]null\f[R],
 \f[CR]unset\f[R]
-.IP \(bu 2
-\f[B]syslog\f[R]: \f[CR]syslog\f[R]
 .IP \(bu 2
 \f[B]tasks\f[R]: \f[CR].alarm\f[R], \f[CR].alive\f[R],
 \f[CR].await\f[R], \f[CR].deadline\f[R], \f[CR].heritage\f[R],
@@ -666,14 +665,8 @@ fc \(-> str.[case: fold]
 ? use(_perlish); [[\(dqAb\(dq, \(dqcD\(dq]._lc(), str.fc(\(dqStra\(sse\(dq)]
 > [[\(dqab\(dq,\(dqcd\(dq],\(dqstrasse\(dq]
 .EE
-.SS \f[CB]abort(\(atv)\f[B] (program)
-writes the line of the level abort to standard error, then ends the run,
-status 1, the defers running
 .SS \f[CB]abs(x)\f[B] (numbers)
 the absolute value of the number x, exact
-.SS \f[CB]alert(\(atv)\f[B] (program)
-writes the line of the level alert to standard error: the time, the
-level, the place, the text; its value the last argument
 .SS \f[CB]alias\f[B] (control)
 a word of a declaration: my(.alias a= b), a is another name of b
 (gp\(aqs alias(a, b))
@@ -1286,9 +1279,6 @@ or fewer fields than it
 .PP
 Calls: \f[CR]and\f[R], \f[CR]csv.row\f[R], \f[CR]error\f[R],
 \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]split\f[R], \f[CR]str\f[R]
-.SS \f[CB]dbg(\(atv)\f[B] (program)
-writes the line of the level dbg to standard error in a debug build
-only; its value the last argument
 .SS \f[CB]decimal(x, \(atn)\f[B] (types)
 x as a decimal, exact: decimal(1/4) is 0.25, decimal(\(dq0.25\(dq) the
 str read; decimal(1/3, 2) is an error (no exact decimal)
@@ -1333,9 +1323,6 @@ whole record, [key](._env) its names
 .SS \f[CB]env.get(name)\f[B] (program)
 the value of the environment variable name, a str; undef where it is not
 set
-.SS \f[CB]err(\(atv)\f[B] (program)
-writes the line of the level err to standard error: the time, the level,
-the place, the text; its value the last argument
 .SS \f[CB]error(msg, \(atv)\f[B] (program)
 the error state with the message msg: the run ends with it unless a
 guard takes it
@@ -1678,9 +1665,6 @@ Calls: \f[CR]html.in_text\f[R]
 .SS \f[CB]if(c, a, b)\f[B] (control)
 a when the bool c is True, else b, only the arm taken evaluated; if(c1,
 a1, c2, a2, \&..., else) for more; c.if(a, b) the same
-.SS \f[CB]info(\(atv)\f[B] (program)
-writes the line of the level info to standard error: the time, the
-level, the place, the text; its value the last argument
 .SS \f[CB]int(x)\f[B] (types)
 an alias of sint (spec \(sc7a): int(x) is sint(x)
 .SS \f[CB]int.max(\(atv[1...])\f[B] (lists)
@@ -1813,6 +1797,19 @@ each element (gp\(aqs lift; AHP)
 the type of lists, list(); the cast list(x) is not built yet
 .SS \f[CB]log(x)\f[B] (numbers)
 the natural logarithm of x, exact: log(1) is 0, log(8) stays log(8)
+.SS \f[CB]logger\f[B] (program)
+a line of a log on standard error, by its level: logger.trace(\&...),
+logger.debug(\&...), logger.info(\&...), logger.warn(\&...),
+logger.error(\&...), logger.fatal(\&...): the time, the level, the
+place, the text on one line; its value the last argument,
+f(logger.debug(x)); a line below the level (info) is not written and
+what is only for it not worked out; logger.[name: \(dqshop.order\(dq,
+level: debug, to: h] a logger of its own, with a name shown in each
+line, a level, and the handle or the list of handles it writes to;
+\-p.logger.level=debug from outside, for those that set none;
+error(\&...)
+stops the run, logger.error(\&...)
+only writes
 .SS \f[CB]logint(x, b)\f[B] (numbers)
 the greatest whole e with b\(hae <= x, x above 0, b a whole number from
 2, exact (gp\(aqs logint; AHO)
@@ -1929,9 +1926,6 @@ next counting while loops only: next.while() starts the next round of
 the nearest while; no while around it is a compile error
 .SS \f[CB]not(a)\f[B] (control)
 the negation of the bool a, as !a
-.SS \f[CB]notice(\(atv)\f[B] (program)
-writes the line of the level notice to standard error: the time, the
-level, the place, the text; its value the last argument
 .SS \f[CB]now()\f[B] (program)
 the time in UTC, a str, 2026\-12\-12T18:52:57Z
 .SS \f[CB]null\f[B] (states)
@@ -2023,9 +2017,6 @@ texts as they were read; a template that reads text only writes a str as
 one: pack([\(dq\('e\(dq], t{a}), its counts and padding in characters:
 pack([\(dq\('e\(dq], t{a[3]}) is
 b\(dq\(rsx{c3}\(rsx{a9}\(rsx{00}\(rsx{00}\(dq
-.SS \f[CB]panic(\(atv)\f[B] (program)
-writes the line of the level panic to standard error (time, level,
-place, text), then ends the run, status 70, the defers running
 .SS \f[CB]pipe()\f[B] (tasks)
 a fresh anonymous pipe at a child\-process\(aqs start, its starter\(aqs
 end the handle\(aqs: my(c= cmd._run(out: pipe())); c.out._read()
@@ -2128,6 +2119,14 @@ the elements of the list L last first, or the characters of the str L
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R]
+.SS \f[CB]rfc3986\f[B] (rfc3986)
+patterns for templates, RFC 3986, URI Generic Syntax, January 2005
+(Appendix A. Collected ABNF for URI)
+.PP
+Made by tools/abnf.rud from the grammar in the standard\(aqs own text,
+not by hand: what is wrong is mended there, and it is made again: rud1
+\-w=1 tools/abnf.rud rfc3986.txt URI\-reference absolute\-URI path
+reserved > rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234\(aqs (B.1).
 .SS \f[CB]round(x, \(atstep[...1])\f[B] (numbers)
 to the nearest whole number, a half to the even one; with a step, to the
 nearest multiple of it (UF, VA)
@@ -2518,7 +2517,11 @@ whether s is its own upper case, str.[case: upper](s)
 .SS \f[CB]str.join(sep, L)\f[B] (text)
 the str of the list L, each element through str(x), sep between each
 two: str.join(\(dq\-\(dq, [\(dqa\(dq, 1]) is \(dqa\-1\(dq;
-\(dq\-\(dq._join(L) and L._join(\(dq\-\(dq) the same, L._join() L itself
+\(dq\-\(dq._join(L) and L._join(\(dq\-\(dq) the same; without a
+separator the straight cat of texts, of [byte]s or of lists:
+[\(dqab\(dq, \(dqc\(dq]._join() is \(dqabc\(dq, [[1, 2], [3]]._join() is
+[1, 2, 3], and of an empty list an error, for what it would give is not
+told
 .SS \f[CB]str.lc\f[B] (text)
 after use(_perlish): an alias of str.[case: lower] (spec \(sc7a)
 .SS \f[CB]str.lcfirst\f[B] (text)
@@ -2599,20 +2602,6 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
 \f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
 \f[CR]return\f[R]
-.SS \f[CB]syslog\f[B] (syslog)
-the levels of the system log as bare names (ARN, the author,
-2026\-12\-20: \(dqok\(dq)
-.PP
-use(syslog, __MAIN__) gives alert(x), err(x), notice(x), info(x),
-dbg(x), panic(x) and abort(x) to the program, each another name of the
-language\(aqs ._alert(x), ._err(x), \&...: a line of its level on
-standard error, with the time and the place of the call; panic and abort
-then end the program.
-A list lands a part: use(syslog, __MAIN__, [info, err]).
-After a plain use(syslog), syslog.info(x) is ._info(x).
-warn, error and errorf stay bare without it.
-Why a module: the bare modules stay small, and a program that logs says
-so at its top.
 .SS \f[CB]t(M)\f[B] (lists)
 M._t() is M\(rs, as \f[CR]transpose\f[R] (A94.8)
 .IP
@@ -2960,7 +2949,7 @@ uleb128)
 ends the run at once, status 70: nothing of the run is written, no guard
 or defer sees it; the report names name and the place
 .SS \f[CB]warn(\(atv)\f[B] (program)
-writes the line of the level warn to standard error:
+writes a line on standard error, whatever the level of a logger:
 2026\-11\-11T10:20:00Z warn prog.rud:12:3: disk at 90%; its value the
 last argument
 .SS \f[CB]while(c, e)\f[B] (control)
@@ -2990,6 +2979,11 @@ the language\(aqs core: the functions the compiler builds the language
 on, each the core of a user form a program writes (str.chomp(s) of
 __CORE__.str_chomp, M >>[j] of __CORE__.hyper_index); ?NAME of one names
 its user form
+.SS \f[CB]__CORE__.as_logger(x)\f[B] (\f[B]CORE\f[B])
+x of x.[\&...].info(\&...), where it is a logger
+.PP
+Calls: \f[CR]__CORE__.is_logger\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.as_part(v, x)\f[B] (\f[B]CORE\f[B])
 x as a part of v: of an aspect, an aspect of its type (spec \(sc7a.1,
 WF)
@@ -3493,6 +3487,11 @@ int.sum: the sum of the list L cast to int, sum(sint(L), \(atf) (spec
 \(sc7a.1: T.f(x) is f(T(x)))
 .PP
 Calls: \f[CR]sint\f[R], \f[CR]sum\f[R]
+.SS \f[CB]__CORE__.is_logger(x)\f[B] (\f[B]CORE\f[B])
+whether x is a logger (AUP)
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.item_part(x, i)\f[B] (\f[B]CORE\f[B])
 key(x), i 0, and value(x), i 1 (AUT, AUV, batch 131)
 .PP
@@ -3504,12 +3503,6 @@ the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
 decision 717), \(dqnull\(dq; \(dq\(dq if not defined
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
-.SS \f[CB]__CORE__.level(lv, place, on, v)\f[B] (\f[B]CORE\f[B])
-a line of the level lv (A59.6) on standard error: the time, the level,
-the place, the text; panic and abort then end the run (status 70 and 1)
-.PP
-Calls: \f[CR]__CORE__.texts\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
-\f[CR]now\f[R]
 .SS \f[CB]__CORE__.lines_handle(h)\f[B] (\f[B]CORE\f[B])
 the handle h a loop walks, for(x <\- h, \&...)
 or while(h, \&...)
@@ -3534,6 +3527,54 @@ whether str.[case: c](x) goes over the elements of x, a list of str
 (AUF, batch 128)
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]not\f[R]
+.SS \f[CB]__CORE__.log_by(l, lv, \(atv)\f[B] (\f[B]CORE\f[B])
+the same of the logger l
+.PP
+Calls: \f[CR]__CORE__.log_failed\f[R], \f[CR]__CORE__.log_line\f[R],
+\f[CR]__CORE__.log_words\f[R], \f[CR]guard\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.log_failed(e)\f[B] (\f[B]CORE\f[B])
+what a line of a log says where its text could not be worked out:
+<error(\(dq\&...\(dq)>
+.PP
+Calls: \f[CR]if\f[R]
+.SS \f[CB]__CORE__.log_line(lv, name, to, t)\f[B] (\f[B]CORE\f[B])
+a line of a log: the time, the level, the place, the name where there is
+one, the text t on one line, a line break in it written \(rsn.
+In one write to each handle
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
+\f[CR]now\f[R]
+.SS \f[CB]__CORE__.log_said(lv, \(atv)\f[B] (\f[B]CORE\f[B])
+logger.info(\&...); as a statement: below the level v is not worked out,
+and what fails in it is written, not raised, so that a level changes no
+outcome (AUP)
+.PP
+Calls: \f[CR]__CORE__.log_failed\f[R], \f[CR]__CORE__.log_line\f[R],
+\f[CR]__CORE__.log_words\f[R], \f[CR]guard\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.log_with(l, x, v)\f[B] (\f[B]CORE\f[B])
+l.[x: v], a logger as l with its name, its level or where it writes
+(AUP)
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.logger\f[R],
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
+\f[CR]split\f[R]
+.SS \f[CB]__CORE__.log_words(v)\f[B] (\f[B]CORE\f[B])
+the text of a line of a log: that of each of v, joined, as say writes
+them; an element that failed as it shows
+.PP
+Calls: \f[CR]__CORE__.texts\f[R], \f[CR]__CORE__.texts_faced\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.logged(lv, name, level, to, v)\f[B] (\f[B]CORE\f[B])
+a line of the level lv by a logger of that name and level to those
+handles (AUP), or nothing below the level; its value the last of v
+.PP
+Calls: \f[CR]__CORE__.log_line\f[R], \f[CR]__CORE__.log_words\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.logger(name= null, level= null, to= null)\f[B] (\f[B]CORE\f[B])
+a logger, the record logger.[name: \&..., level: \&..., to: \&...]
+makes (AUP); logger itself is one that sets nothing
+.PP
+Calls: \f[CR]__CORE__.logged\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.main(r)\f[B] (\f[B]CORE\f[B])
 __MAIN__, the program\(aqs process (A75.38): the descriptors of 0, 1, 2
 found closed at start ([] as a rule; each got /dev/null), its standard
@@ -3601,6 +3642,11 @@ the next items of the handle h, a list of one at least, for a walk that
 takes them all (batch 125): waited for as str(h) waits, eod at the end
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.no_logger(x)\f[B] (\f[B]CORE\f[B])
+the error of x.[level: debug] where x is no logger: debug is a
+level\(aqs word there
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.no_number(op, x)\f[B] (\f[B]CORE\f[B])
 why x, an argument of the call op, is no number
 .PP
@@ -4358,6 +4404,13 @@ walks no lazy list
 .PP
 Calls: \f[CR]__CORE__.seq\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+.SS \f[CB]__CORE__.warned(v)\f[B] (\f[B]CORE\f[B])
+warn(\&...)
+(A59.6), a line on standard error as a logger writes one, whatever its
+level: the time, warn, the place, the text; its value the last of v
+.PP
+Calls: \f[CR]__CORE__.log_line\f[R], \f[CR]__CORE__.log_words\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.without(L, k)\f[B] (\f[B]CORE\f[B])
 L without its part k, a position or a key, where one of its values is
 undef, which stays (batch 128; the rest as the core has it)

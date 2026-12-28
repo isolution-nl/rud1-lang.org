@@ -1,6 +1,6 @@
 # Goals
 
-<small>(v0.5.80af; released: 0.4.0)</small>
+<small>(v0.5.80ag; released: 0.4.0)</small>
 
 What rud1 wants to be. How far each part is, and how that is shown, stands below, under [Evidence](#evidence); a ○ marks what is not built yet.
 

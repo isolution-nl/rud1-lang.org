@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80af; released: 0.4.0)</small>
+<small>(v0.5.80ag; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -37,10 +37,10 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`abort`](#abort), [`alert`](#alert), [`cat`](#cat), [`dbg`](#dbg), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`err`](#err), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`info`](#info), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`notice`](#notice), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`panic`](#panic), [`process`](#process), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`now`](#now), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`time`](#time), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
-- **syslog**: [`syslog`](#syslog)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`key.value`](#key.value), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
@@ -652,20 +652,10 @@ Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, 
 > [["ab","cd"],"strasse"]
 ```
 
-<a id="abort"></a>
-### `abort(@v)` (program)
-
-writes the line of the level abort to standard error, then ends the run, status 1, the defers running
-
 <a id="abs"></a>
 ### `abs(x)` (numbers)
 
 the absolute value of the number x, exact
-
-<a id="alert"></a>
-### `alert(@v)` (program)
-
-writes the line of the level alert to standard error: the time, the level, the place, the text; its value the last argument
 
 <a id="alias"></a>
 ### `alias` (control)
@@ -1158,11 +1148,6 @@ the rows of the CSV or TSV text s, as row gives them, its first the header: refu
 
 Calls: [`and`](#and), [`csv.row`](#csv.row), [`error`](#error), [`for`](#for), [`if`](#if), [`split`](#split), [`str`](#str)
 
-<a id="dbg"></a>
-### `dbg(@v)` (program)
-
-writes the line of the level dbg to standard error in a debug build only; its value the last argument
-
 <a id="decimal"></a>
 ### `decimal(x, @n)` (types)
 
@@ -1224,11 +1209,6 @@ the name space of the process's environment: env.get(name); .\_env the whole rec
 ### `env.get(name)` (program)
 
 the value of the environment variable name, a str; undef where it is not set
-
-<a id="err"></a>
-### `err(@v)` (program)
-
-writes the line of the level err to standard error: the time, the level, the place, the text; its value the last argument
 
 <a id="error"></a>
 ### `error(msg, @v)` (program)
@@ -1587,11 +1567,6 @@ Calls: [`html.in_text`](#html.in_text)
 
 a when the bool c is True, else b, only the arm taken evaluated; if(c1, a1, c2, a2, …, else) for more; c.if(a, b) the same
 
-<a id="info"></a>
-### `info(@v)` (program)
-
-writes the line of the level info to standard error: the time, the level, the place, the text; its value the last argument
-
 <a id="int"></a>
 ### `int(x)` (types)
 
@@ -1800,6 +1775,11 @@ the type of lists, list(); the cast list(x) is not built yet
 
 the natural logarithm of x, exact: log(1) is 0, log(8) stays log(8)
 
+<a id="logger"></a>
+### `logger` (program)
+
+a line of a log on standard error, by its level: logger.trace(…), logger.debug(…), logger.info(…), logger.warn(…), logger.error(…), logger.fatal(…): the time, the level, the place, the text on one line; its value the last argument, f(logger.debug(x)); a line below the level (info) is not written and what is only for it not worked out; logger.\[name: "shop.order", level: debug, to: h\] a logger of its own, with a name shown in each line, a level, and the handle or the list of handles it writes to; -p.logger.level=debug from outside, for those that set none; error(…) stops the run, logger.error(…) only writes
+
 <a id="logint"></a>
 ### `logint(x, b)` (numbers)
 
@@ -1943,11 +1923,6 @@ next counting while loops only: next.while() starts the next round of the neares
 
 the negation of the bool a, as !a
 
-<a id="notice"></a>
-### `notice(@v)` (program)
-
-writes the line of the level notice to standard error: the time, the level, the place, the text; its value the last argument
-
 <a id="now"></a>
 ### `now()` (program)
 
@@ -2020,11 +1995,6 @@ True when either bool is, b evaluated only when a is False; int.\_or(a, b, …) 
 ### `pack(v, t)` (data)
 
 the bytes the template t writes of the value v (Perl's pack, as a tree): pack(\[\[65, 66\]\], t{C\*}); it takes what unpack(b, t) gave back, texts as they were read; a template that reads text only writes a str as one: pack(\["é"\], t{a}), its counts and padding in characters: pack(\["é"\], t{a\[3\]}) is b"\\x{c3}\\x{a9}\\x{00}\\x{00}"
-
-<a id="panic"></a>
-### `panic(@v)` (program)
-
-writes the line of the level panic to standard error (time, level, place, text), then ends the run, status 70, the defers running
 
 <a id="pipe"></a>
 ### `pipe()` (tasks)
@@ -2164,6 +2134,13 @@ the elements of the list L last first, or the characters of the str L
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if)
+
+<a id="rfc3986"></a>
+### `rfc3986` (rfc3986)
+
+patterns for templates, RFC 3986, URI Generic Syntax, January 2005 (Appendix A.  Collected ABNF for URI)
+
+Made by tools/abnf.rud from the grammar in the standard's own text, not by hand: what is wrong is mended there, and it is made again: rud1 -w=1 tools/abnf.rud rfc3986.txt URI-reference absolute-URI path reserved \> rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).
 
 <a id="round"></a>
 ### `round(x, @step[...1])` (numbers)
@@ -2637,7 +2614,7 @@ whether s is its own upper case, str.\[case: upper\](s)
 <a id="str.join"></a>
 ### `str.join(sep, L)` (text)
 
-the str of the list L, each element through str(x), sep between each two: str.join("-", \["a", 1\]) is "a-1"; "-".\_join(L) and L.\_join("-") the same, L.\_join() L itself
+the str of the list L, each element through str(x), sep between each two: str.join("-", \["a", 1\]) is "a-1"; "-".\_join(L) and L.\_join("-") the same; without a separator the straight cat of texts, of \[byte\]s or of lists: \["ab", "c"\].\_join() is "abc", \[\[1, 2\], \[3\]\].\_join() is \[1, 2, 3\], and of an empty list an error, for what it would give is not told
 
 <a id="str.lc"></a>
 ### `str.lc` (text)
@@ -2724,13 +2701,6 @@ v with the blocks at the ranges r1 and r2 traded (spec §5)
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if), [`return`](#return)
-
-<a id="syslog"></a>
-### `syslog` (syslog)
-
-the levels of the system log as bare names (ARN, the author, 2026-12-20: "ok")
-
-use(syslog, \_\_MAIN\_\_) gives alert(x), err(x), notice(x), info(x), dbg(x), panic(x) and abort(x) to the program, each another name of the language's .\_alert(x), .\_err(x), …: a line of its level on standard error, with the time and the place of the call; panic and abort then end the program. A list lands a part: use(syslog, \_\_MAIN\_\_, \[info, err\]). After a plain use(syslog), syslog.info(x) is .\_info(x). warn, error and errorf stay bare without it. Why a module: the bare modules stay small, and a program that logs says so at its top.
 
 <a id="t"></a>
 ### `t(M)` (lists)
@@ -3195,7 +3165,7 @@ ends the run at once, status 70: nothing of the run is written, no guard or defe
 <a id="warn"></a>
 ### `warn(@v)` (program)
 
-writes the line of the level warn to standard error: 2026-11-11T10:20:00Z warn prog.rud:12:3: disk at 90%; its value the last argument
+writes a line on standard error, whatever the level of a logger: 2026-11-11T10:20:00Z warn prog.rud:12:3: disk at 90%; its value the last argument
 
 <a id="while"></a>
 ### `while(c, e)` (control)
@@ -3245,6 +3215,13 @@ The core's functions (`__CORE__`), the REPL's and the modules' internal ones, wh
 ### `__CORE__` (__CORE__)
 
 the language's core: the functions the compiler builds the language on, each the core of a user form a program writes (str.chomp(s) of \_\_CORE\_\_.str\_chomp, M \>\>\[j\] of \_\_CORE\_\_.hyper\_index); ?NAME of one names its user form
+
+<a id="__CORE__.as_logger"></a>
+### `__CORE__.as_logger(x)` (__CORE__)
+
+x of x.\[…\].info(…), where it is a logger
+
+Calls: [`__CORE__.is_logger`](#__CORE__.is_logger), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.as_part"></a>
 ### `__CORE__.as_part(v, x)` (__CORE__)
@@ -3752,6 +3729,13 @@ int.sum: the sum of the list L cast to int, sum(sint(L), @f) (spec §7a.1: T.f(x
 
 Calls: [`sint`](#sint), [`sum`](#sum)
 
+<a id="__CORE__.is_logger"></a>
+### `__CORE__.is_logger(x)` (__CORE__)
+
+whether x is a logger (AUP)
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.item_part"></a>
 ### `__CORE__.item_part(x, i)` (__CORE__)
 
@@ -3765,13 +3749,6 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.values`](#__CORE__.values),
 the kind of x as a message names it: "a bool", "a str", "a list", "a \[byte\]", "a number" (oo and -oo too, decision 717), "null"; "" if not defined
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
-
-<a id="__CORE__.level"></a>
-### `__CORE__.level(lv, place, on, v)` (__CORE__)
-
-a line of the level lv (A59.6) on standard error: the time, the level, the place, the text; panic and abort then end the run (status 70 and 1)
-
-Calls: [`__CORE__.texts`](#__CORE__.texts), [`if`](#if), [`is_defined`](#is_defined), [`now`](#now)
 
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)` (__CORE__)
@@ -3798,6 +3775,62 @@ Calls: [`__CORE__.h_connection`](#__CORE__.h_connection), [`error`](#error)
 whether str.\[case: c\](x) goes over the elements of x, a list of str (AUF, batch 128)
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`not`](#not)
+
+<a id="__CORE__.log_by"></a>
+### `__CORE__.log_by(l, lv, @v)` (__CORE__)
+
+the same of the logger l
+
+Calls: [`__CORE__.log_failed`](#__CORE__.log_failed), [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`guard`](#guard), [`if`](#if)
+
+<a id="__CORE__.log_failed"></a>
+### `__CORE__.log_failed(e)` (__CORE__)
+
+what a line of a log says where its text could not be worked out: \<error("…")\>
+
+Calls: [`if`](#if)
+
+<a id="__CORE__.log_line"></a>
+### `__CORE__.log_line(lv, name, to, t)` (__CORE__)
+
+a line of a log: the time, the level, the place, the name where there is one, the text t on one line, a line break in it written \\n. In one write to each handle
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if), [`now`](#now)
+
+<a id="__CORE__.log_said"></a>
+### `__CORE__.log_said(lv, @v)` (__CORE__)
+
+logger.info(…); as a statement: below the level v is not worked out, and what fails in it is written, not raised, so that a level changes no outcome (AUP)
+
+Calls: [`__CORE__.log_failed`](#__CORE__.log_failed), [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`guard`](#guard), [`if`](#if)
+
+<a id="__CORE__.log_with"></a>
+### `__CORE__.log_with(l, x, v)` (__CORE__)
+
+l.\[x: v\], a logger as l with its name, its level or where it writes (AUP)
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.logger`](#__CORE__.logger), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
+
+<a id="__CORE__.log_words"></a>
+### `__CORE__.log_words(v)` (__CORE__)
+
+the text of a line of a log: that of each of v, joined, as say writes them; an element that failed as it shows
+
+Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.logged"></a>
+### `__CORE__.logged(lv, name, level, to, v)` (__CORE__)
+
+a line of the level lv by a logger of that name and level to those handles (AUP), or nothing below the level; its value the last of v
+
+Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.logger"></a>
+### `__CORE__.logger(name= null, level= null, to= null)` (__CORE__)
+
+a logger, the record logger.\[name: …, level: …, to: …\] makes (AUP); logger itself is one that sets nothing
+
+Calls: [`__CORE__.logged`](#__CORE__.logged), [`if`](#if)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)` (__CORE__)
@@ -3892,6 +3925,13 @@ Calls: [`error`](#error), [`guard`](#guard), [`if`](#if)
 the next items of the handle h, a list of one at least, for a walk that takes them all (batch 125): waited for as str(h) waits, eod at the end
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.no_logger"></a>
+### `__CORE__.no_logger(x)` (__CORE__)
+
+the error of x.\[level: debug\] where x is no logger: debug is a level's word there
+
+Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.no_number"></a>
 ### `__CORE__.no_number(op, x)` (__CORE__)
@@ -4758,6 +4798,13 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`]
 L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
 Calls: [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.warned"></a>
+### `__CORE__.warned(v)` (__CORE__)
+
+warn(…) (A59.6), a line on standard error as a logger writes one, whatever its level: the time, warn, the place, the text; its value the last of v
+
+Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.without"></a>
 ### `__CORE__.without(L, k)` (__CORE__)
