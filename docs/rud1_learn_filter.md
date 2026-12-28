@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80ae; released: 0.4.0)</small>
+<small>(v0.5.80af; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -129,12 +129,12 @@ front page has it.
 ```
 #!/usr/bin/env rud1
 \\ topn (filter); --ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
-seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
-[sayf("%2$3d %1$s", @_1) | seen];
-0; \\ exit
+[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \\ lines, split in words
+sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
+[sayf("%2$3d %1$s", @_1) | seen];  \\ render
+0;  \\ explicit exit-value
 ```
 
 It answers as before, and with `--ties` it also shows the words that come as often as the last
@@ -171,14 +171,14 @@ What changed:
   stay fixed.
 - `[… | stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
   it walks the words of that line, its own `_1`.
-- `_1._str.[case: lower].splitw()` reads left to right: the line, in lower case, split into words.
-- `seen._sort.[by: …]();` sorts `seen` itself and keeps in it what is left.
+- `splitw(str.[case: lower](_1))` reads from the inside out: the line, in lower case, split into words.
+- `sort.[by: …](seen);`, a statement of its own, sorts `seen` itself and keeps in it what is left.
 - `tie: o.ties, tie.column: -1`: "cat" and "log" may come equally often, and then the alphabet alone decides
   which one is shown. With `--ties` nobody is left out: all that equal the last one stay, by
   everything `by:` gives but the last thing, the word.
 - `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`
   the second, `%1$s` the first.
-- `\\ exit` is a comment: the `0;` at the end is still the status.
+- The `0;` at the end is still the status. The next version no longer needs it here.
 
 Neither form is the right one: the first says each step out loud, the second trusts you with
 the shortcuts. Write the first until the second reads as easily.

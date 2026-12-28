@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80ae; released: 0.4.0)</small>
+<small>(v0.5.80af; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -42,12 +42,12 @@ A small Unix filter, `topn.rud`: the words that come most often.
 ```
 #!/usr/bin/env rud1
 \\ topn (filter); --ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
-seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
-[sayf("%2$3d %1$s", @_1) | seen];
-0; \\ exit
+[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \\ lines, split in words
+sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
+[sayf("%2$3d %1$s", @_1) | seen];  \\ render
+0;  \\ explicit exit-value
 ```
 
 Its input, `poem.txt`:

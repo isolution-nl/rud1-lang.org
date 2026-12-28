@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80ae; released: 0.4.0)</small></p>
+<p><small>(v0.5.80af; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -241,12 +241,12 @@ are refused</li>
 often.</p>
 <pre><code>#!/usr/bin/env rud1
 \\ topn (filter); --ties: appends the words with the same count
-my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);
+my(o= opt(._sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | _1._str.[case: lower].splitw()] | stdin]; \\ lines, split in words
-seen._sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1]();
-[sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];
-0; \\ exit</code></pre>
+[[seen[_1]+= 1 | splitw(str.[case: lower](_1))] | stdin];  \\ lines, split in words
+sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
+[sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];  \\ render
+0;  \\ explicit exit-value</code></pre>
 <p>Its input, <code>poem.txt</code>:</p>
 <pre><code>the cat sat on the mat
 the dog sat on the log</code></pre>
