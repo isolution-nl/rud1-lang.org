@@ -193,33 +193,33 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80al; released: 0.4.0)</small></p>
+<p><small>(v0.5.80am; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
 and no silent ambiguity, checks before a program runs, errors that say
 where, and data formats described once for reading and writing. We aim
 for love.</p>
-<p><strong>Exact</strong> numbers, errors as <strong>states</strong> of
-a value, and one checked <strong>template</strong> language that reads
-and writes binary and text formats.</p>
+<p><strong>Exact</strong> numbers, errors as <strong>values</strong>,
+and one checked <strong>template</strong> language that reads and writes
+binary and text formats.</p>
 <div class="front">
 <div class="claims">
 
 <p><strong>Exact</strong></p>
 <ul>
 <li>whole numbers without a size limit, fractions, reals kept as surds:
-<code>1/10 + 2/10 == 3/10</code></li>
+<code>0.1 + 0.2 == 0.3</code></li>
 <li><code>/</code> gives a fraction when the division does not come out;
 a remainder is never negative</li>
 <li>rounding only when a value is written in a rounded form, as
 <code>"%.6f"</code></li>
 </ul>
-<p><strong>States</strong></p>
+<p><strong>Errors</strong></p>
 <ul>
-<li>a result that went wrong carries its state (<code>error</code>,
-<code>undef</code>, …) outward, nothing is thrown</li>
-<li><code>guard</code> gives a fallback, or reads the state by its
+<li>what fails is an error, a value that travels outward; nothing is
+thrown, no value made up</li>
+<li><code>guard</code> gives a fallback, or reads the error by its
 parts</li>
 <li>nothing is dropped silently: a compile error where it is seen, a
 stop at run time</li>
@@ -243,7 +243,7 @@ often.</p>
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
+[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];  \\ render
 0;  \\ explicit exit-value</code></pre>
@@ -275,11 +275,11 @@ beginning.</p>
 <p>rud1 (pronounced Rudi; <code>.rud</code>) started out inspired by
 pari/gp, Perl and C++, and keeps their terse one-liners. It has grown
 its own character: what can be decided before a program runs is decided
-then, a result that went wrong is a state that travels with it, and
-reading and writing data share one description. The prototype is written
-in <a href="https://lean-lang.org">Lean 4</a>, with proofs of parts of
-its semantics; a second runtime, trud1 (in C++), gives the same answers
-on the whole test corpus.</p>
+then, what goes wrong is a value that travels with it, and reading and
+writing data share one description. The prototype is written in <a
+href="https://lean-lang.org">Lean 4</a>, with proofs of parts of its
+semantics; a second runtime, trud1 (in C++), gives the same answers on
+the whole test corpus.</p>
 <p>rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number
 of the type specimen of <em>Rudapithecus hungaricus</em>, a jaw found at
 Rudabánya in 1965 (<a
@@ -297,33 +297,53 @@ types derived with a fixed width) remain available where speed matters.
 <code>/</code> gives a fraction when the division does not come out, and
 the remainder is never negative.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]</code></td><td class="r"><code>[3.5,1267650600228229401496703205376,1,True]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sqrt(53/8), sqrt(2)^2, str._printf(&quot;%.6f&quot;, sqrt(2))]</code></td><td class="r"><code>[1/4 * sqrt(106),2,&quot;1.414214&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7/2, 2^100, -7 % 2, 0.1 + 0.2 == 0.3]</code></td><td class="r"><code>[3.5,1267650600228229401496703205376,1,True]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sqrt(53/8), sqrt(2)^2]</code></td><td class="r"><code>[1/4 * sqrt(106),2]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;%.6f&quot;, sqrt(2));</code></td><td class="r"><code>1.414214</code></td></tr>
 </table></div>
-<p><strong>Errors are states, not exceptions.</strong> A result that
-went wrong carries its state (<code>error</code>, <code>undef</code>, …)
-and travels outward until something catches it: an <code>if</code>
-without "else" whose condition is false is <code>undef</code>, and
-<code>guard</code> gives a fallback.</p>
+<p><strong>Errors are values, not exceptions.</strong> What fails gives
+an error, and no value made up in its place. It travels outward until
+<code>guard</code> catches it, with a fallback or with a function that
+reads its parts.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))); [half(10), guard(half(7), 0)]</code></td><td class="r"><code>[5,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>guard(nat(&quot;x1&quot;), 0)</code></td><td class="r"><code>0</code></td></tr>
 </table></div>
 <p>Nothing is dropped silently: what the compiler sees is a compile
-error; at run time a statement whose result is thrown away while in a
-state other than <code>undef</code> stops the program. A
-<code>guard</code> handler that is a function reads the state by its
-parts.</p>
+error, and at run time a statement whose result is thrown away while it
+is an error stops the program.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); r; say(&quot;a&quot;)</code></td><td class="r"><code>1:8 error &#39;r&#39; is read before any value: my(r) gives it none (definite assignment), write my(r= …)</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(uint a= 1); [guard(a - 2, (e) -&gt; e.state), guard(a - 2, 0)]</code></td><td class="r"><code>[&quot;underflow&quot;,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); L._sort; say(L)</code></td><td class="r"><code>1:19 error &#39;L._sort&#39; says what to do and does nothing, its value a function that goes nowhere: L._sort() does it</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); say(2)</code></td><td class="r"><code>1:4 error &#39;a&#39; is bound and never read</code></td></tr>
+</table></div>
+<p><strong>Types as narrow as the data.</strong> A type says which
+values there are, and what does not fit is refused, before the program
+runs where that can be seen. A few fixed words are a type too.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type percent= uint {0 .. 100}; my(percent p= 120); p</code></td><td class="r"><code>1:35 error percent p= 120: 120 is outside 0..100, known when compiled [E0a1966]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; my(port p= https); [p, port.http]</code></td><td class="r"><code>[https,http]</code></td></tr>
+</table></div>
+<p><strong>Names before places.</strong> A record is read, changed and
+taken apart by its names.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(r= [name: &quot;Ada&quot;, city: &quot;London&quot;]); r.city= &quot;Paris&quot;; r</code></td><td class="r"><code>[name:&quot;Ada&quot;,city:&quot;Paris&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([city:, name:]= [name: &quot;Ada&quot;, city: &quot;Paris&quot;]); name ~ &quot; in &quot; ~ city</code></td><td class="r"><code>&quot;Ada in Paris&quot;</code></td></tr>
+</table></div>
+<p><strong>The place says what it gets.</strong> One <code>match</code>:
+a condition takes a yes or no, a record the parts by their names, a list
+every match.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>if(match(&quot;port: 80&quot;, re&quot;^\w+:&quot;), say(&quot;a setting&quot;))</code></td><td class="r"><code>a setting</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(record m= match(&quot;port: 80&quot;, re&quot;(?&lt;name&gt;\w+):[[:blank:]]+(?&lt;value&gt;\d+)&quot;)); [m.name.text, m.value.text]</code></td><td class="r"><code>[&quot;port&quot;,&quot;80&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([str] w= match(&quot;80, 443, 8080&quot;, re&quot;\d+&quot;)); w</code></td><td class="r"><code>[&quot;80&quot;,&quot;443&quot;,&quot;8080&quot;]</code></td></tr>
 </table></div>
 <p><strong>One description for reading and writing.</strong> A template
 <code>t{…}</code> is a checked literal: it is compiled with the program,
 and <code>unpack</code> reads bytes by it, <code>pack</code> writes
 them.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;, t{id:n flags:C size:V})</code></td><td class="r"><code>[id:258,flags:7,size:16]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack([id:258, flags:7, size:16], t{id:n flags:C size:V})</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;, t{id:n flag:C size:V})</code></td><td class="r"><code>[id:258,flag:7,size:16]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack([id:258, flag:7, size:16], t{id:n flag:C size:V})</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
 </table></div>
 <p><strong>Templates and comments are first-class.</strong> A template
 is a value of its own type, as an integer is: it is bound to a name,
@@ -331,7 +351,7 @@ kept in a list, joined with <code>~</code>, compared, shown. So is a doc
 comment <code>/*{ … }*/</code>: <code>._doc</code> gives the one of the
 block it stands in (a format handler can turn its text into data).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]</code></td><td class="r"><code>[&quot;id:n flags:C&quot;,t{id:n flags:C V}]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(t= t{id:n flag:C}); [str(t), t{[t, t{V}]}]</code></td><td class="r"><code>[&quot;id:n flag:C&quot;,t{id:n flag:C V}]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(help()= { /*{ prints help }*/ ._doc }); help()</code></td><td class="r"><code>&quot; prints help &quot;</code></td></tr>
 </table></div>
 <p><strong>No silent ambiguity.</strong> <code>unpack</code> gives one
@@ -355,26 +375,28 @@ another type, and case mapping is the Standard's full one.</p>
 hold both ends, placeholders, <code>defer</code>, named arguments, lazy
 lists.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 3)]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1 .. 10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
 </table></div>
-<p><strong>One rule for calls.</strong> <code>f(x, …)</code> is
-<code>x._f(…)</code>, for every method, the language's and the program's
-own: the value comes first, so there is no order to look up.
-<code>()</code> means "do it now": a chain says what to do, and its last
-<code>(…)</code> does it.</p>
+<p><strong>One rule for calls.</strong> The value worked on comes first,
+always. Options stand in brackets before the call, by name, so there is
+no order to look up.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [sort(L), L._sort(), L._sort.reverse()]</code></td><td class="r"><code>[[1,2,3], [1,2,3], [3,2,1]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [select(L, _1 &gt; 1), L._select(_1 &gt; 1), [x | x &lt;- L, x &gt; 1]]</code></td><td class="r"><code>[[3,2], [3,2], [3,2]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); L._sort; say(L)</code></td><td class="r"><code>1:19 error &#39;L._sort&#39; says what to do and does nothing, its value a function that goes nowhere: L._sort() does it</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [sort(L), sort.[by: -_1](L), sort.[by: -_1, size: 2](L)]</code></td><td class="r"><code>[[1,2,3], [3,2,1], [3,2]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [select(L, _1 &gt; 1), [x | x &lt;- L, x &gt; 1]]</code></td><td class="r"><code>[[3,2], [3,2]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>join.[sep: &quot;, &quot;, around: [&quot;(&quot;, &quot;)&quot;]]([&quot;a&quot;, &quot;b&quot;])</code></td><td class="r"><code>&quot;(a, b)&quot;</code></td></tr>
+</table></div>
+<p>Where a row of steps reads better from left to right, the call goes
+behind the value: <code>x._f()</code> is <code>f(x)</code>.</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;a b c&quot;._splitw.reverse.join(&quot;-&quot;)</code></td><td class="r"><code>&quot;c-b-a&quot;</code></td></tr>
 </table></div>
 <p><strong>Type the values.</strong> Text bound for HTML, a URL or SQL
-gets a type of its context, much higher quality code: raw inside,
-escaped when rendered (<code>say</code>, <code>%s</code>,
-<code>str(x)</code>), so an escape is never forgotten nor done twice: a
-text from data never becomes markup or a piece of a statement.</p>
+gets a type of its context: raw inside, escaped when rendered
+(<code>say</code>, <code>%s</code>, <code>str(x)</code>), so an escape
+is never forgotten nor done twice: a text from data never becomes
+markup.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html); str(html([tag: b, part: &quot;Tom &amp; &lt;Jerry&gt;&quot;]))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; &amp;lt;Jerry&gt;&lt;/b&gt;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(sql); str(sql([&quot;SELECT id FROM &quot;, sql.table(&quot;my table&quot;)]))</code></td><td class="r"><code>&quot;SELECT id FROM \&quot;my table\&quot;&quot;</code></td></tr>
 </table></div>
 <p><strong>Dry by default.</strong> A run changes nothing outside until
 it is told to: without <code>-w=1</code> an effect such as writing a
@@ -394,7 +416,7 @@ quiet); <code>-n</code> runs it once for each line of the input,
 language has, and rud1 writes otherwise, is an error that names rud1's
 form.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -=1] to count down [E067632]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [,] for an empty list, [7 .. 1; -=1] to count down [E067632]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, b= 0); a &amp;&amp; b</code></td><td class="r"><code>1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E03cd7e]</code></td></tr>
 </table></div>
 <h2 id="what-is-to-come-decided-or-planned">What is to come (decided or
@@ -405,8 +427,8 @@ static.</li>
 <li>The format translator, the first program written with templates;
 <code>printf</code> whose sub-formats are functions, so that modules add
 conversions; later <code>pandoc.rud</code>.</li>
-<li>Templates that change what they read next from the data (hooks), and
-the rest of text: word boundaries.</li>
+<li>SQL statements written as records,
+<code>[from: …, where: …, select: …]</code>, no longer as text.</li>
 <li>A compiler, and more runtimes beside the C++ one (Rust, the JVM); a
 compiled program that carries enough to give back its normalized
 source.</li>

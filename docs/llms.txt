@@ -78,7 +78,7 @@ row is a form and the core's form it is another way of writing.
 
 ### the types: reserved words, the core's, always there
 
-- `str(x)`: the text of a value (the cast); str() the type; the same for bool, bytes, sint, uint, srat, urat, list, f64, int, nat, rat
+- `str(x)`: the text of a value (the cast); str() the type; the same for bool, [byte], sint, uint, srat, urat, f64, int, nat, rat
   e.g. `str(3/4) ~ "!"` is `"0.75!"`
 - `str.[case: upper](s)`: a str function by its type's name space; Unicode's full case mapping
   e.g. `str.[case: upper]("straße")` is `"STRASSE"`
@@ -327,7 +327,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `prod([1, 2, 3, 4])` is `24`
 - `random(L, seed= oo, grid= oo)` (the same as `L._random(seed= oo, grid= oo)`): one element of the list L, each as likely: random([1 .. 6]) a throw of a die, random(["red", "blue"]) a colour. For more than one, or for draws that can be repeated, take a source and draw from it: L._random(seed: 1), whose ._shift() is the next draw and ._shift(n) the next n
   e.g. `random(["red", "red"])` is `"red"`
-- `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …), is_record(x); record(x) is x as one, an empty list the empty record [:] (AUV)
+- `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record [:] (AUV)
   e.g. `my(L= []); record(L)` is `[:]`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
   e.g. `regex("[0..9]+")` is `re"[0..9]+"`
@@ -395,13 +395,13 @@ $ printf 'a;b;c' | rud1 -e 'my(h= stdin.[sep: ";", does_chomp: True]); say([str(
 
 As a statement on a `my.mut` name a function whose result has the type of its first argument writes back: `sort(L);`,
 `chomp(s);`, `abs(x);`. Where its value is used it is a copy: `my(s= sort(L))`. `[:0]` is a record whose missing key reads 0, for
-counting; a key is any value, and `r[k]` never a place. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `is_null(x)`:
+counting; a key is any value, and `r[k]` never a place. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `x === null`:
 
 ```sh
 $ rud1 -e 'my.mut(L= [3, 1, 2]); my(s= sort(L)); say(L, " ", s); sort(L); say(L);'
 [3,1,2] [1,2,3]
 [1,2,3]
-$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x | x <- [1, null, 3], !is_null(x)]);'
+$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x | x <- [1, null, 3], x !== null]);'
 [on:2,a:1] ["on","a"]
 [1,3]
 ```
@@ -609,7 +609,15 @@ $ rud1 -e 'type row= alias [str]; my(row r= ["a", "b"], [str] l= r); say(r === l
 True
 ```
 
-A record is no list: `is_list(r)` is False, and a `list` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.
+A record is no list: a `[any]` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.
+
+What a value is, is asked by a case for each type, never by a test (there is no `is_str`): a value that no case takes is an error
+that names it. A number or a bool goes to a case `str` where it has none of its own, so give `num` and `bool` one too:
+
+```sh
+$ rud1 -e 'my(tell(num n)= "number " ~ str(n), tell(str s)= "text " ~ s, tell(!null n)= "nothing", tell([any] L)= "list of " ~ str(#L), tell(record r)= "record of " ~ str(#r)); say([tell(x) | x <- [3, "a", null, [1, "b"], [a: 1]]]);'
+["number 3","text a","nothing","list of 2","record of 1"]
+```
 
 Everything bound is read (`!x` marks one unread on purpose), and every value goes somewhere:
 

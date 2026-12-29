@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80al; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -569,7 +569,7 @@ of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever t
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); sort(L); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]</code></td><td class="r"><code>[[3,1,2], [1,2,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(seen= [:0]); for(n &lt;- [7, 4, 7], seen[n] += 1); seen</code></td><td class="r"><code>[7:2,4:1]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p &lt;- [value](price), !is_null(p)])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name | [name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
 </table></div>

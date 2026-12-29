@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80al; released: 0.4.0)</small>
+<small>(v0.5.80am; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -26,7 +26,7 @@ The script:
  */
 my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line <- stdin, for(word <- str.splitw(lower(line)), seen[word]+= 1));
+for(line <- stdin, for(word <- splitw(lower(line)), seen[(word):]+= 1));
 my(best= sort.[by: (e) -> [-e.v, e.k], size: o.n](seen));
 for([word, count] <- best, sayf("%3d %s", count, word));
 0;
@@ -65,7 +65,7 @@ Line by line:
 - `opt` reads the options: `[n: 3]` is an option given by its default, a whole number as 3 is;
   `-n 5` gives `o.n` the value 5.
 - `seen` is a dictionary from a word to its count; `[:0]` makes it read 0 for a word not seen
-  yet, so counting is just `+= 1`.
+  yet, so counting is just `+= 1`. A key that comes from data stands in parentheses, `[(word):]`.
 - `sort.[by: …]` sorts by what the function gives for each entry `e`, its key `e.k` and its
   value `e.v`: first the count, the larger one first (that is the `-`), then the word.
 - `size: o.n` says how many are wanted, at most. It is known before the sort starts, so `sort`
@@ -108,7 +108,7 @@ Output:
 ```
 
 ```
-$ printf 'Ann\n42\n' | rud1 -e 'my(str name= stdin, uint age= uint(stdin)); [str.chomp(name), age]'
+$ printf 'Ann\n42\n' | rud1 -e 'my(str name= stdin, uint age= uint(stdin)); [chomp(name), age]'
 ```
 
 Output:
@@ -131,7 +131,7 @@ front page has it.
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
+[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf("%2$3d %1$s", @_1) | seen];  \\ render
 0;  \\ explicit exit-value

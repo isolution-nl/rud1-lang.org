@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80al; released: 0.4.0)</small>
+<small>(v0.5.80am; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -460,7 +460,7 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > [[3,1,2], [1,2,3]]
 ? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[n] += 1); seen
 > [7:2,4:1]
-? my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p <- [value](price), !is_null(p)])]
+? my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p <- [value](price), p !== null])]
 > [null,True,3]
 ? my(r= [5: "five", ([1, 2]): "a list"]); [r[5], r[[1, 2]], [key](r)]
 > ["five","a list", [5, [1,2]]]

@@ -2,14 +2,14 @@
 
 # rud1
 
-<small>(v0.5.80al; released: 0.4.0)</small>
+<small>(v0.5.80am; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
 silent ambiguity, checks before a program runs, errors that say where, and data formats
 described once for reading and writing. We aim for love.
 
-**Exact** numbers, errors as **states** of a value, and one checked **template** language that
+**Exact** numbers, errors as **values**, and one checked **template** language that
 reads and writes binary and text formats.
 
 <div class="front">
@@ -17,14 +17,14 @@ reads and writes binary and text formats.
 
 **Exact**
 
-- whole numbers without a size limit, fractions, reals kept as surds: `1/10 + 2/10 == 3/10`
+- whole numbers without a size limit, fractions, reals kept as surds: `0.1 + 0.2 == 0.3`
 - `/` gives a fraction when the division does not come out; a remainder is never negative
 - rounding only when a value is written in a rounded form, as `"%.6f"`
 
-**States**
+**Errors**
 
-- a result that went wrong carries its state (`error`, `undef`, …) outward, nothing is thrown
-- `guard` gives a fallback, or reads the state by its parts
+- what fails is an error, a value that travels outward; nothing is thrown, no value made up
+- `guard` gives a fallback, or reads the error by its parts
 - nothing is dropped silently: a compile error where it is seen, a stop at run time
 
 **Templates**
@@ -44,7 +44,7 @@ A small Unix filter, `topn.rud`: the words that come most often.
 \\ topn (filter); --ties: appends the words with the same count
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
-[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
+[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf("%2$3d %1$s", @_1) | seen];  \\ render
 0;  \\ explicit exit-value
@@ -92,8 +92,8 @@ evidence. New to rud1? The [learning path](docs/rud1_learn_what.md) starts at th
 
 
 rud1 (pronounced Rudi; `.rud`) started out inspired by pari/gp, Perl and C++, and keeps their terse one-liners.
-It has grown its own character: what can be decided before a program runs is decided then, a result that
-went wrong is a state that travels with it, and reading and writing data share one
+It has grown its own character: what can be decided before a program runs is decided then, what goes
+wrong is a value that travels with it, and reading and writing data share one
 description. The prototype is written in [Lean 4](https://lean-lang.org), with proofs of
 parts of its semantics; a second runtime, trud1 (in C++), gives the same answers on the whole
 test corpus.
@@ -114,34 +114,58 @@ width) remain available where speed matters. `/` gives a fraction when the divis
 come out, and the remainder is never negative.
 
 ```
-[rud1] [7 / 2, 2^100, -7 % 2, 1/10 + 2/10 == 3/10]  \\ [3.5,1267650600228229401496703205376,1,True]
-[rud1] [sqrt(53/8), sqrt(2)^2, str._printf("%.6f", sqrt(2))]  \\ [1/4 * sqrt(106),2,"1.414214"]
+[rud1] [7/2, 2^100, -7 % 2, 0.1 + 0.2 == 0.3]  \\ [3.5,1267650600228229401496703205376,1,True]
+[rud1] [sqrt(53/8), sqrt(2)^2]  \\ [1/4 * sqrt(106),2]
+[rud1] sayf("%.6f", sqrt(2));  \\ 1.414214
 ```
 
-**Errors are states, not exceptions.** A result that went wrong carries its state (`error`,
-`undef`, …) and travels outward until something catches it: an `if` without "else" whose
-condition is false is `undef`, and `guard` gives a fallback.
+**Errors are values, not exceptions.** What fails gives an error, and no value made up in its
+place. It travels outward until `guard` catches it, with a fallback or with a function that
+reads its parts.
 
 ```
-[rud1] my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]  \\ [5,"odd"]
+[rud1] my(half(n)= if(0 == n % 2, n // 2, error("odd"))); [half(10), guard(half(7), 0)]  \\ [5,0]
+[rud1] guard(nat("x1"), 0)  \\ 0
 ```
 
-Nothing is dropped silently: what the compiler sees is a compile error; at run time a
-statement whose result is thrown away while in a state other than `undef` stops the
-program. A `guard` handler that is a function reads the state by
-its parts.
+Nothing is dropped silently: what the compiler sees is a compile error, and at run time a
+statement whose result is thrown away while it is an error stops the program.
 
 ```
-[rud1] my(r); r; say("a")  \\ 1:8 error 'r' is read before any value: my(r) gives it none (definite assignment), write my(r= …)
-[rud1] my(uint a= 1); [guard(a - 2, (e) -> e.state), guard(a - 2, 0)]  \\ ["underflow",0]
+[rud1] my(L= [3, 1, 2]); L._sort; say(L)  \\ 1:19 error 'L._sort' says what to do and does nothing, its value a function that goes nowhere: L._sort() does it
+[rud1] my(a= 1); say(2)  \\ 1:4 error 'a' is bound and never read
+```
+
+**Types as narrow as the data.** A type says which values there are, and what does not fit is
+refused, before the program runs where that can be seen. A few fixed words are a type too.
+
+```
+[rud1] type percent= uint {0 .. 100}; my(percent p= 120); p  \\ 1:35 error percent p= 120: 120 is outside 0..100, known when compiled [E0a1966]
+[rud1] type port= u16 [http: 80, https: 443]; my(port p= https); [p, port.http]  \\ [https,http]
+```
+
+**Names before places.** A record is read, changed and taken apart by its names.
+
+```
+[rud1] my.mut(r= [name: "Ada", city: "London"]); r.city= "Paris"; r  \\ [name:"Ada",city:"Paris"]
+[rud1] my([city:, name:]= [name: "Ada", city: "Paris"]); name ~ " in " ~ city  \\ "Ada in Paris"
+```
+
+**The place says what it gets.** One `match`: a condition takes a yes or no, a record the
+parts by their names, a list every match.
+
+```
+[rud1] if(match("port: 80", re"^\w+:"), say("a setting"))  \\ a setting
+[rud1] my(record m= match("port: 80", re"(?<name>\w+):[[:blank:]]+(?<value>\d+)")); [m.name.text, m.value.text]  \\ ["port","80"]
+[rud1] my([str] w= match("80, 443, 8080", re"\d+")); w  \\ ["80","443","8080"]
 ```
 
 **One description for reading and writing.** A template `t{…}` is a checked literal: it is
 compiled with the program, and `unpack` reads bytes by it, `pack` writes them.
 
 ```
-[rud1] unpack(b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}", t{id:n flags:C size:V})  \\ [id:258,flags:7,size:16]
-[rud1] pack([id:258, flags:7, size:16], t{id:n flags:C size:V})  \\ b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}"
+[rud1] unpack(b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}", t{id:n flag:C size:V})  \\ [id:258,flag:7,size:16]
+[rud1] pack([id:258, flag:7, size:16], t{id:n flag:C size:V})  \\ b"\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}"
 ```
 
 **Templates and comments are first-class.** A template is a value of its own type, as an
@@ -150,7 +174,7 @@ doc comment `/*{ … }*/`: `._doc` gives the one of the block it stands in (a fo
 can turn its text into data).
 
 ```
-[rud1] my(t= t{id:n flags:C}); [str(t), t{[t, t{V}]}]  \\ ["id:n flags:C",t{id:n flags:C V}]
+[rud1] my(t= t{id:n flag:C}); [str(t), t{[t, t{V}]}]  \\ ["id:n flag:C",t{id:n flag:C V}]
 [rud1] my(help()= { /*{ prints help }*/ ._doc }); help()  \\ " prints help "
 ```
 
@@ -176,25 +200,31 @@ another type, and case mapping is the Standard's full one.
 named arguments, lazy lists.
 
 ```
-[rud1] [x^2 | x <- [1..10], !(x % 3)]  \\ [9,36,81]
+[rud1] [x^2 | x <- [1 .. 10], 0 == x % 3]  \\ [9,36,81]
 ```
 
-**One rule for calls.** `f(x, …)` is `x._f(…)`, for every method, the language's and the program's own: the value comes
-first, so there is no order to look up. `()` means "do it now": a chain says what to do, and its last `(…)` does it.
+**One rule for calls.** The value worked on comes first, always. Options stand in brackets before
+the call, by name, so there is no order to look up.
 
 ```
-[rud1] my(L= [3, 1, 2]); [sort(L), L._sort(), L._sort.reverse()]  \\ [[1,2,3], [1,2,3], [3,2,1]]
-[rud1] my(L= [3, 1, 2]); [select(L, _1 > 1), L._select(_1 > 1), [x | x <- L, x > 1]]  \\ [[3,2], [3,2], [3,2]]
-[rud1] my(L= [3, 1, 2]); L._sort; say(L)  \\ 1:19 error 'L._sort' says what to do and does nothing, its value a function that goes nowhere: L._sort() does it
+[rud1] my(L= [3, 1, 2]); [sort(L), sort.[by: -_1](L), sort.[by: -_1, size: 2](L)]  \\ [[1,2,3], [3,2,1], [3,2]]
+[rud1] my(L= [3, 1, 2]); [select(L, _1 > 1), [x | x <- L, x > 1]]  \\ [[3,2], [3,2]]
+[rud1] join.[sep: ", ", around: ["(", ")"]](["a", "b"])  \\ "(a, b)"
 ```
 
-**Type the values.** Text bound for HTML, a URL or SQL gets a type of its context, much higher
-quality code: raw inside, escaped when rendered (`say`, `%s`, `str(x)`), so an escape is never
-forgotten nor done twice: a text from data never becomes markup or a piece of a statement.
+Where a row of steps reads better from left to right, the call goes behind the value: `x._f()` is
+`f(x)`.
+
+```
+[rud1] "a b c"._splitw.reverse.join("-")  \\ "c-b-a"
+```
+
+**Type the values.** Text bound for HTML, a URL or SQL gets a type of its context: raw inside,
+escaped when rendered (`say`, `%s`, `str(x)`), so an escape is never forgotten nor done twice: a
+text from data never becomes markup.
 
 ```
 [rud1] use(html); str(html([tag: b, part: "Tom & <Jerry>"]))  \\ "<b>Tom &amp; &lt;Jerry></b>"
-[rud1] use(sql); str(sql(["SELECT id FROM ", sql.table("my table")]))  \\ "SELECT id FROM \"my table\""
 ```
 
 **Dry by default.** A run changes nothing outside until it is told to: without `-w=1` an effect
@@ -215,7 +245,7 @@ $ printf 'a b\nc d\n' | rud1 -n -e 'say(splitw(_1)[1])'  \\ b, then d
 otherwise, is an error that names rud1's form.
 
 ```
-[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [] for an empty list, [7 .. 1; -=1] to count down [E067632]
+[rud1] [7 .. 1]  \\ 1:2 error the range 7 .. 1 is empty: write [,] for an empty list, [7 .. 1; -=1] to count down [E067632]
 [rud1] my(a= 1, b= 0); a && b  \\ 1:19 error '&&' is C's and JavaScript's; rud1 writes and(a, b) [E03cd7e]
 ```
 
@@ -224,8 +254,7 @@ otherwise, is an error that names rud1's form.
 - A type pass: types inferred, the run-time checks of today made static.
 - The format translator, the first program written with templates; `printf` whose
   sub-formats are functions, so that modules add conversions; later `pandoc.rud`.
-- Templates that change what they read next from the data (hooks), and the rest of text:
-  word boundaries.
+- SQL statements written as records, `[from: …, where: …, select: …]`, no longer as text.
 - A compiler, and more runtimes beside the C++ one (Rust, the JVM); a compiled program that
   carries enough to give back its normalized source.
 - A small core, with the rest written in rud1 itself: a port to a host language replaces a

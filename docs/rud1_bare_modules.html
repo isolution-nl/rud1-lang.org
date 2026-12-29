@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80al; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones, and every method its bare name, made from
 its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
@@ -218,10 +218,10 @@ do. The bare modules give only what no method of a value says: this one
 <code>my.sint(…)</code>, …), <code>use(…)</code> and <code>no(…)</code>
 are the core's own names (T04, batch 111): reserved, one fixed meaning,
 there whether this module is loaded or not. So are the types,
-<code>str</code>, <code>uint</code>, <code>list</code>, the short
-<code>int</code>, <code>nat</code>, <code>rat</code>, the native
-<code>s8</code> to <code>s128</code> and <code>u1</code> to
-<code>u128</code> (batch 117).</p>
+<code>str</code>, <code>uint</code>, the short <code>int</code>,
+<code>nat</code>, <code>rat</code>, the native <code>s8</code> to
+<code>s128</code> and <code>u1</code> to <code>u128</code> (batch
+117).</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):

@@ -31,7 +31,7 @@ The script:
  */
 my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
-for(line <\- stdin, for(word <\- str.splitw(lower(line)), seen[word]+= 1));
+for(line <\- stdin, for(word <\- splitw(lower(line)), seen[(word):]+= 1));
 my(best= sort.[by: (e) \-> [\-e.v, e.k], size: o.n](seen));
 for([word, count] <\- best, sayf(\(dq%3d %s\(dq, count, word));
 0;
@@ -74,6 +74,7 @@ by its default, a whole number as 3 is; \f[CR]\-n 5\f[R] gives
 \f[CR]seen\f[R] is a dictionary from a word to its count;
 \f[CR][:0]\f[R] makes it read 0 for a word not seen yet, so counting is
 just \f[CR]+= 1\f[R].
+A key that comes from data stands in parentheses, \f[CR][(word):]\f[R].
 .IP \(bu 2
 \f[CR]sort.[by: \&...]\f[R] sorts by what the function gives for each
 entry \f[CR]e\f[R], its key \f[CR]e.k\f[R] and its value \f[CR]e.v\f[R]:
@@ -160,7 +161,7 @@ Output:
 .EE
 .IP
 .EX
-$ printf \(aqAnn\(rsn42\(rsn\(aq | rud1 \-e \(aqmy(str name= stdin, uint age= uint(stdin)); [str.chomp(name), age]\(aq
+$ printf \(aqAnn\(rsn42\(rsn\(aq | rud1 \-e \(aqmy(str name= stdin, uint age= uint(stdin)); [chomp(name), age]\(aq
 .EE
 .PP
 Output:
@@ -182,7 +183,7 @@ Here is \f[CR]topn.rud\f[R] again, as the front page has it.
 \(rs\(rs topn (filter); \-\-ties: appends the words with the same count
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \(rs\(rs variables
 
-[[seen[_1]+= 1 | splitw(lower(_1))] | stdin];  \(rs\(rs lines, split in words
+[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \(rs\(rs lines, split in words
 sort.[by: [\-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: \-1](seen);  \(rs\(rs topn
 [sayf(\(dq%2$3d %1$s\(dq, \(at_1) | seen];  \(rs\(rs render
 0;  \(rs\(rs explicit exit\-value

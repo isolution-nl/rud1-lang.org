@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80al; released: 0.4.0)</small>
+<small>(v0.5.80am; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -45,7 +45,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`key.value`](#key.value), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
@@ -706,7 +706,7 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 
 embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
-Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
+Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
 A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope", so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
@@ -1182,7 +1182,7 @@ takes the part or the element p, r.\[city:\] or L.\[2\], out of the my.mut name 
 <a id="dict"></a>
 ### `dict(m)` (types)
 
-a record whose keys are all str, as a type: my(dict d= …), is\_dict(x); dict(m) is m as one, a \[:: …\] with one value for each key too (A95.7; ATW)
+a record whose keys are all str, as a type: my(dict d= …); dict(m) is m as one, a \[:: …\] with one value for each key too (A95.7; ATW)
 
 ```
 ? my(m= [:: a: 1, b: 2]); dict(m)
@@ -1688,11 +1688,6 @@ the elements in both the list s and t, each once, in the order of s; of a set a 
 > [1,2]
 ```
 
-<a id="is_T"></a>
-### `is_T(x)` (types)
-
-whether x is of the type T, a test for every type, the language's or the program's, made from the type (ARV): is\_str(x), is\_uint(x), is\_cp(x) after type cp = uint {0..55295, 57344..1114111}; a narrowed type runs its check, a union tests its members; False or True; a call form, not a value
-
 <a id="is_assigned"></a>
 ### `is_assigned(x)` (states)
 
@@ -1780,11 +1775,6 @@ the residue of the Mod m, in \[0, n); a whole number as it is; of a list each el
 ? lift(Mod(-1, 7))
 > 6
 ```
-
-<a id="list"></a>
-### `list(…)` (types)
-
-the type of lists, list(); the cast list(x) is not built yet
 
 <a id="log"></a>
 ### `log(x)` (numbers)
@@ -1932,7 +1922,7 @@ the negation of the bool a, as !a
 <a id="null"></a>
 ### `null` (states)
 
-the one value of the type null: there is nothing here, on purpose; a list, a record and a name of any type hold it, computing with it gives null, and is\_null(x) asks
+the one value of the type null: there is nothing here, on purpose; a list, a record and a name of any type hold it, computing with it gives null, and x === null asks
 
 <a id="num"></a>
 ### `num(x)` (types)
@@ -2090,13 +2080,13 @@ the number x, checked to have a real value
 <a id="record"></a>
 ### `record(x)` (types)
 
-a list whose every element has a key, as a type: my(record r= …), is\_record(x); record(x) is x as one, an empty list the empty record \[:\] (AUV)
+a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record \[:\] (AUV)
 
 ```
 ? my(L= []); record(L)
 > [:]
-? is_record([1, a: 2])
-> False
+? record([a: 1])
+> [a:1]
 ```
 
 <a id="reference"></a>
@@ -2489,7 +2479,7 @@ a statement of SQL, each value beside its text at a ?, never in it (ARM): type t
 A module: use(sql) gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.value its values, a list.   ? use(sql); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.value\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use(sql); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
 
 <a id="sql.join"></a>
-### `sql.join(sql word, list parts)` (sql)
+### `sql.join(sql word, [any] parts)` (sql)
 
 one statement of the parts, each a name (sql.table, sql.column) or a sql, word between them; the values of each stay beside it, in their order; L.\_join(", ") of such a list is it
 
@@ -2503,7 +2493,7 @@ one statement of the parts, each a name (sql.table, sql.column) or a sql, word b
 Calls: [`error`](#error), [`for`](#for), [`if`](#if), [`sql.made`](#sql.made), [`sql.part`](#sql.part)
 
 <a id="sql.sql"></a>
-### `sql.sql(x, list beside)` (sql)
+### `sql.sql(x, [any] beside)` (sql)
 
 a statement: a text known when compiled with a ? for each value, the values beside it; or one made of parts, each a text, a name (sql.table, sql.column) or a sql
 
@@ -2529,8 +2519,6 @@ sql.script(\[statement: \[s, …\]\]): for the mysql program, statements within 
 ? use(sql); my(tr= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); split(str(sql.script([statement: [tr]])), "\n")
 > ["DELIMITER $$","CREATE TRIGGER person_added AFTER INSERT ON \"person\" FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$","DELIMITER ;",""]
 ```
-
-Calls: [`if`](#if)
 
 <a id="sqrt"></a>
 ### `sqrt(x)` (numbers)
@@ -2846,7 +2834,7 @@ s with each character that stands in from changed into the one at the same place
 > "Uryyb"
 ```
 
-Calls: [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`str`](#str)
+Calls: [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="transpose"></a>
 ### `transpose(M)` (lists)
@@ -4598,7 +4586,7 @@ Calls: [`__CORE__.handle`](#__CORE__.handle)
 
 g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a real a real (a whole x with a step that is not whole gives a rational)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`error`](#error), [`if`](#if), [`srat`](#srat), [`urat`](#urat)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`return`](#return), [`srat`](#srat), [`urat`](#urat)
 
 <a id="__CORE__.str__print"></a>
 ### `__CORE__.str__print(@v)` (__CORE__)
@@ -5317,7 +5305,7 @@ Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.attribute`](#
 <a id="html.escaped"></a>
 ### `html.escaped(x, record become)` (html)
 
-the text of x, a value of a place (a str as it is, else its text, that of a number or an url), with each key of
+the text of x, a value of a place (that of a number or an url too), with each key of
 
 become changed into its value; refused when it holds a 0 byte. The bytes are read, not the characters: a mark behind a quote, "\\"\\u{301}", makes one character of the two, and a browser still ends the value at the quote
 
@@ -5368,7 +5356,7 @@ the text of s for the mysql program
 Calls: [`split`](#split), [`sql.statement`](#sql.statement), [`sql.str`](#sql.str), [`while`](#while)
 
 <a id="sql.form"></a>
-### `sql.form(sql q, list vs)` (sql)
+### `sql.form(sql q, [any] vs)` (sql)
 
 the statement of x and the values vs: a sql as it is (with no more values), a text with its values, a list of parts (with no values of its own)
 
@@ -5447,7 +5435,7 @@ Calls: [`split`](#split), [`url.str`](#url.str)
 <a id="url.text"></a>
 ### `url.text(x)` (url)
 
-x as a part's text: a str as it is, else its text (a number)
+x as a part's text: of a number too
 
 Calls: [`error`](#error), [`if`](#if), [`url.str`](#url.str)
 

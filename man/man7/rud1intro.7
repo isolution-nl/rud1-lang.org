@@ -679,7 +679,7 @@ holds.
 > [[3,1,2], [1,2,3]]
 ? my.mut(seen= [:0]); for(n <\- [7, 4, 7], seen[n] += 1); seen
 > [7:2,4:1]
-? my(price= [tea: 3, salt: null]); [price.salt, is_null(price.salt), sum([p | p <\- [value](price), !is_null(p)])]
+? my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p <\- [value](price), p !== null])]
 > [null,True,3]
 ? my(r= [5: \(dqfive\(dq, ([1, 2]): \(dqa list\(dq]); [r[5], r[[1, 2]], [key](r)]
 > [\(dqfive\(dq,\(dqa list\(dq, [5, [1,2]]]
