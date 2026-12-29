@@ -1,6 +1,6 @@
 # Learn rud1, step 2: install
 
-<small>(v0.5.80aj; released: 0.4.0)</small>
+<small>(v0.5.80ak; released: 0.4.0)</small>
 
 With Homebrew, on macOS and Linux:
 
@@ -39,7 +39,7 @@ $ rud1 --version
 Output:
 
 ```text
-rud1 0.5.80 (90118ae+dirty, lib sha256 0121dc510f3ac155ee9966c62de2d02b4704e73671373b9a4e864716efbf69c7)
+rud1 0.5.80 (1960d74+dirty, lib sha256 9e6c1680d18b9d89015f68df94c93ed34ff10895b7c620d6c882274f26ab1283)
 ```
 
 `rud1` alone starts the REPL; `man rud1` has every option. A release's archives and how to

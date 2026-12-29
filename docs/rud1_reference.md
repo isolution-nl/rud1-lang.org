@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80aj; released: 0.4.0)</small>
+<small>(v0.5.80ak; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -26,7 +26,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **bit**: [`binand`](#binand), [`binnot`](#binnot), [`binor`](#binor), [`binxor`](#binxor), [`bit`](#bit), [`bitand`](#bitand), [`bitclear`](#bitclear), [`bitflip`](#bitflip), [`bitneg`](#bitneg), [`bitnegimply`](#bitnegimply), [`bitor`](#bitor), [`bitset`](#bitset), [`bittest`](#bittest), [`bitxor`](#bitxor), [`shift`](#shift)
 - **bool.mode**: [`bool.mode`](#bool.mode)
 - **ccy**: [`ccy`](#ccy)
-- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`once`](#once), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
+- **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.column`](#csv.column), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.record`](#csv.record), [`csv.row`](#csv.row), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`lower`](#lower), [`pack`](#pack), [`splitw`](#splitw), [`template`](#template), [`unpack`](#unpack), [`upper`](#upper)
 - **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
@@ -38,13 +38,13 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
-- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`mark.once`](#mark.once), [`mark.once.if`](#mark.once.if), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
-- **reference**: [`reference`](#reference), [`reference.matchall`](#reference.matchall), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
+- **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
+- **reference**: [`reference`](#reference), [`reference.match`](#reference.match), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
 - **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
-- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`matchall`](#matchall), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
+- **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`is_T`](#is_T), [`key`](#key), [`key.value`](#key.value), [`list`](#list), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
@@ -708,7 +708,7 @@ embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
 Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
-A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `once`, `alias`), the error "'.mut' is forbidden in this scope"; `mut= False` forbids `.once` too, a `.once` being a change, so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
+A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope" so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
 Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for sure.
 
@@ -1821,34 +1821,14 @@ the str x in lower case, as str.\[case: lower\](x); of a \[byte\] the letters A 
 <a id="mark"></a>
 ### `mark(v)` (program)
 
-a fire-and-forget line with v to the marks' write-handle (-p.mark.fd=N), allowed in pure code; its value v
-
-<a id="mark.once"></a>
-### `mark.once("key", @v)` (program)
-
-the first call at this place writes its mark and sets its flag, the later ones nothing: it flags the unexpected without stopping
-
-<a id="mark.once.if"></a>
-### `mark.once.if(c, "key", @v)` (program)
-
-mark.once when the bool c is True; once the flag is set c is not evaluated
+a fire-and-forget line with v to the marks' write-handle (-p.mark.fd=N), allowed in pure code; its value v; mark.\[once: True\]("key", @v): the first call at this place writes its mark, the later ones nothing: it flags the unexpected without stopping; its value is 0 the first time, and only compared with 0; mark.\[once: True, if: c\]("key", @v) the same when the bool c is True; once it has written, c is not evaluated
 
 <a id="match"></a>
 ### `bool match(s, r)` (text)
 
 whether the template r, a regex or a t{…}, matches in the str or \[byte\] s; where a record is asked for, record m= … or a part, how: the leftmost match, the same parts on a hit and on a miss (AUR)
 
-\| matched:, whether it matched; text:, the match, null on a miss; reached:, how far it came: the match's end, on a miss the furthest place where a beginning of one ended; pre: and post:, what stands before and after it; capture:, the groups' texts; re: and subject:, the template and the text \| then 0, the whole match, each group of a regex by the number of its (, and each group or field of a t{…} with a name by that: \[pos:, len:, text:, kids:\], pos and len in characters on a str, in bytes on a \[byte\], kids the groups right inside; a group that took no part has null for the first three; one that repeats keeps its last round  ? \[match("ba", re"a$"), match("ab", re"a$")\]  \> \[True,False\]  ? my(record m= match("on 2024-12", re"(\\d+)-(\\d+)")); \[m.text, m\[1\].text, m\[2\].pos, m.pre, m.capture\]  \> \["2024-12","2024",8,"on ", \["2024","12"\]\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+}).y.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").\[matched:, text:, reached:\]  \> \[matched:False,text:null,reached:6\]
-
-<a id="matchall"></a>
-### `matchall(s, r)` (text)
-
-every match of the template r, a regex or a t{…}, in s, left to right, each as its tree (as match gives one with groups; AQM), a lazy list: a tree is made when it is read, the next match looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.matchall of use(reference)
-
-```
-? [m.text | m <- matchall("caaba", re"a+")]
-> ["aa","a"]
-```
+\| matched:, whether it matched; text:, the match, null on a miss; reached:, how far it came: the match's end, on a miss the furthest place where a beginning of one ended; pre: and post:, what stands before and after it; capture:, the groups' texts; re: and subject:, the template and the text \| then 0, the whole match, each group of a regex by the number of its (, and each group or field of a t{…} with a name by that: \[pos:, len:, text:, kids:\], pos and len in characters on a str, in bytes on a \[byte\], kids the groups right inside; a group that took no part has null for the first three; one that repeats keeps its last round \| where a list is asked for, every match, left to right: \[str\] dirs= … their texts, \[\[byte\]\] for a \[byte\]; \[record\] found= …, for(m \<- match(s, r), …), \#match(s, r) and a function that walks a list each match with its parts, a lazy list: the next match is looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.match of use(reference)  ? \[match("ba", re"a$"), match("ab", re"a$")\]  \> \[True,False\]  ? my(record m= match("on 2024-12", re"(\\d+)-(\\d+)")); \[m.text, m\[1\].text, m\[2\].pos, m.pre, m.capture\]  \> \["2024-12","2024",8,"on ", \["2024","12"\]\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+}).y.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").\[matched:, text:, reached:\]  \> \[matched:False,text:null,reached:6\]  ? my(\[str\] dirs= match("/usr/local/bin", re"\[\^/\]+")); dirs  \> \["usr","local","bin"\]  ? \[m.text \| m \<- match("caaba", re"a+")\]  \> \["aa","a"\]
 
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
@@ -1882,7 +1862,7 @@ a word of a declaration: my.mut(i= 0) or my(.mut i= 0), a name that may be assig
 <a id="my"></a>
 ### `my(x= e, …)` (control)
 
-declares names for the rest of the block: my(x= 1), my(f(x)= x + 1), my.mut(i= 0) a name that changes; the words mut, once, alias
+declares names for the rest of the block: my(x= 1), my(f(x)= x + 1), my.mut(i= 0) a name that changes; the words mut and alias
 
 <a id="named"></a>
 ### `named(p)` (lists)
@@ -1958,11 +1938,6 @@ the one value of the type null: there is nothing here, on purpose; a list, a rec
 ### `num(x)` (types)
 
 the number the str x writes, of the kind it writes, num("1/3") a rational, num("7") a whole number; of a number x itself, checked; num.NAME the name space of the numbers of any kind
-
-<a id="once"></a>
-### `once` (control)
-
-a word of a declaration: my.mut(.once f= 0), a flag that only mark.once sets (its flag: f), 0 or 1, a count in a debug build
 
 <a id="oo"></a>
 ### `oo` (numbers)
@@ -2127,9 +2102,9 @@ a list whose every element has a key, as a type: my(record r= …), is\_record(x
 <a id="reference"></a>
 ### `reference` (reference)
 
-what split, splitw, matchall and subst mean, written in rud1 (AVC addition 2, batch 135)
+what split, splitw, match and subst mean, written in rud1 (AVC addition 2, batch 135)
 
-The four words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on matchall, matchall on match. They are slow: for reading, not for use.
+The four words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on match, and match on the match of the language that finds one. They are slow: for reading, not for use.
 
 ```
 ? use(reference); reference.splitw(" to be  or ")
@@ -2140,23 +2115,23 @@ The four words run in the runtime itself, as they stand in many a loop. Here eac
 > [[1], [2], [,]]
 ```
 
-<a id="reference.matchall"></a>
-### `reference.matchall(s, r)` (reference)
+<a id="reference.match"></a>
+### `reference.match(s, r)` (reference)
 
 each match of the template r in s, a regex or a t{…}, with its place, its text and its groups: from place i
 
-on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.matchall("caaba", t{"a"+})\]  \> \[\[1,"aa"\], \[4,"a"\]\]
+on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.match("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.match("caaba", t{"a"+})\]  \> \[\[1,"aa"\], \[4,"a"\]\]
 
-Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`reference.cut`](#reference.cut), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
+Calls: [`if`](#if), [`or`](#or), [`reference.cut`](#reference.cut), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
 
 <a id="reference.split"></a>
 ### `reference.split(s, by)` (reference)
 
 the parts of s between the places where by stands. By a template, a regex or a t{…}: between its matches, the
 
-groups of each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null here, where the runtime leaves the place empty. A text is the template that reads it, t{\[by\]}. By a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
+groups of each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null. A text is the template that reads it, t{\[by\]}. By a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
 
-Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.matchall`](#reference.matchall), [`while`](#while)
+Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.match`](#reference.match), [`while`](#while)
 
 <a id="reference.splitw"></a>
 ### `reference.splitw(s)` (reference)
@@ -2180,7 +2155,7 @@ s with f(m) in the place of each match m of the template r
 > "a<1>b<22>"
 ```
 
-Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.matchall`](#reference.matchall)
+Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.match`](#reference.match)
 
 <a id="regex"></a>
 ### `regex(s)` (text)
@@ -3607,7 +3582,7 @@ Calls: [`error`](#error), [`if`](#if)
 
 what \_\_CORE\_\_.h\_part keeps, with new parts: x0 the text after the last whole part, n0 the bytes read so far; read on until there is a part, as much again as was there each time, at most the read maximum in all
 
-Calls: [`__CORE__.cut_at`](#__CORE__.cut_at), [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.str_splitw`](#__CORE__.str_splitw), [`and`](#and), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str), [`while`](#while)
+Calls: [`__CORE__.cut_at`](#__CORE__.cut_at), [`__CORE__.h_piece`](#__CORE__.h_piece), [`__CORE__.str_splitw`](#__CORE__.str_splitw), [`and`](#and), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str), [`while`](#while)
 
 <a id="__CORE__.h_first"></a>
 ### `__CORE__.h_first(h, p, k, count)` (__CORE__)
@@ -3640,9 +3615,9 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 <a id="__CORE__.h_number"></a>
 ### `__CORE__.h_number(h)` (__CORE__)
 
-the text of the next item of the handle h for a number, uint(h) (queue 352, batch 66): without its line end, which is no part of a number
+the text of the next item of the handle h for a number, uint(h) (queue 352, batch 66): without its line end, which is no part of a number; of a random source the item itself
 
-Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_number_of"></a>
 ### `__CORE__.h_number_of(x)` (__CORE__)
@@ -3671,6 +3646,13 @@ Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_
 the parts of the item of a handle without a separator, h.\[sep: null\].str.split(p) (ASL 2, batch 127), a part a round, as a handle of them: only what the parts asked for need is read. p: a str, False where splitw cuts, True for the characters. The item is all the rest and counts as taken from here on (ASL 2 f.); one that is not there gives its state
 
 Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_fill), [`__CORE__.h_part`](#__CORE__.h_part), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`if`](#if)
+
+<a id="__CORE__.h_piece"></a>
+### `__CORE__.h_piece(id, v, t)` (__CORE__)
+
+the next piece of the input id as it comes, in t seconds at most (\_\_CORE\_\_.h\_fill)
+
+Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`if`](#if)
 
 <a id="__CORE__.h_put"></a>
 ### `__CORE__.h_put(id, k, x)` (__CORE__)
@@ -3718,6 +3700,13 @@ Calls: [`if`](#if), [`is_defined`](#is_defined), [`str`](#str)
 a new key of the settings of the handle h, with x given as v (\_\_CORE\_\_.h\_with)
 
 Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_number_of`](#__CORE__.h_number_of), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.sep_checked`](#__CORE__.sep_checked), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`uint`](#uint)
+
+<a id="__CORE__.h_whole"></a>
+### `__CORE__.h_whole(h)` (__CORE__)
+
+what split(h, by) cuts of the handle h: its next item, of a random source all it gives (AVN 19, batch 137)
+
+Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_with"></a>
 ### `__CORE__.h_with(h, x, v)` (__CORE__)
@@ -3987,7 +3976,7 @@ Calls: [`__CORE__.map_values`](#__CORE__.map_values), [`if`](#if)
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)
 
-mark.once("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
+mark.\[once: True\]("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
 
 <a id="__CORE__.merged"></a>
 ### `__CORE__.merged(a, b, le)` (__CORE__)
@@ -4235,19 +4224,33 @@ the count of a source of random draws (AOO 17, batch 74): none, or a whole numbe
 
 Calls: [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or)
 
+<a id="__CORE__.rand_draw"></a>
+### `__CORE__.rand_draw(id, key, top, n)` (__CORE__)
+
+the next n whole numbers from 0 to top of the random source id (batch 137)
+
+<a id="__CORE__.rand_nth"></a>
+### `__CORE__.rand_nth(w, key, top, i)` (__CORE__)
+
+the item i of the walk w of a random source, a whole number from 0 to top (AVN 18, batch 137): the i-th drawn for that walk, drawn when it is first asked for, those before it with it, the same however often it is asked again
+
+Calls: [`while`](#while)
+
 <a id="__CORE__.random"></a>
 ### `__CORE__.random(L, seed, grid)` (__CORE__)
 
-L.\_random(seed: s): the source of draws from the list L, a handle (ATN, batch 132): r.\_shift(n) the next n draws, a list, r.\_shift() the next one, each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
+L.\_random(seed: s): the source of draws from the list L, a handle (ATN, batch 132): r.\_shift(n) the next n draws, a list, r.\_shift() the next one; as every handle for(x \<- r, …) reads one a round, without end, \[x \| x \<- r\] is all it will give, drawn as asked for, split(r, 6) the same by six, uint(r), str(r) the next one by its type (AVN 18 to 20, batch 137); each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
 
 ```
 ? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
 > [2,4,6,1,6]
 ? my(r= [0 .. 1]._random(seed: 42, grid: 8)); r._shift(3)
 > [0.125,0.375,0.75]
+? my(dice= [1 .. 6]._random(seed: 42)); my(hands= split(dice, 3)); my(a= hands[0], b= hands[1]); [a, b, dice._shift()]
+> [[2,4,6], [1,6,1],2]
 ```
 
-Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.rand_count`](#__CORE__.rand_count), [`__CORE__.rand_draw`](#__CORE__.rand_draw), [`__CORE__.rand_nth`](#__CORE__.rand_nth), [`__CORE__.sha256`](#__CORE__.sha256), [`and`](#and), [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or), [`str`](#str), [`value`](#value)
 
 <a id="__CORE__.range_chars"></a>
 ### `__CORE__.range_chars(a, c)` (__CORE__)
@@ -4528,7 +4531,7 @@ Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_de
 <a id="__CORE__.split"></a>
 ### `__CORE__.split(s, sep)` (__CORE__)
 
-split(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a template, the pieces between its matches and each match's groups or fields between them, a group that took no part missing; an empty match at the start or at the end gives no empty piece there (Go's rule)
+split(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a template, the pieces between its matches and each match's groups or fields between them, a group that took no part null; an empty match at the start or at the end gives no empty piece there (Go's rule)
 
 ```
 ? split("a1b22c", re"(\d+)")

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80aj; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ak; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -284,8 +284,7 @@ href="#next"><code>next</code></a>, <a
 href="#next.for"><code>next.for</code></a>, <a
 href="#next.until"><code>next.until</code></a>, <a
 href="#next.while"><code>next.while</code></a>, <a
-href="#not"><code>not</code></a>, <a href="#once"><code>once</code></a>,
-<a href="#or"><code>or</code></a>, <a
+href="#not"><code>not</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#return"><code>return</code></a>, <a
 href="#while"><code>while</code></a>, <a
 href="#xor"><code>xor</code></a></li>
@@ -508,11 +507,8 @@ href="#errorf"><code>errorf</code></a>, <a
 href="#exit"><code>exit</code></a>, <a
 href="#exit.status"><code>exit.status</code></a>, <a
 href="#logger"><code>logger</code></a>, <a
-href="#mark"><code>mark</code></a>, <a
-href="#mark.once"><code>mark.once</code></a>, <a
-href="#mark.once.if"><code>mark.once.if</code></a>, <a
-href="#opt"><code>opt</code></a>, <a
-href="#opt.usage"><code>opt.usage</code></a>, <a
+href="#mark"><code>mark</code></a>, <a href="#opt"><code>opt</code></a>,
+<a href="#opt.usage"><code>opt.usage</code></a>, <a
 href="#process"><code>process</code></a>, <a
 href="#sys"><code>sys</code></a>, <a
 href="#sys.now"><code>sys.now</code></a>, <a
@@ -522,7 +518,7 @@ href="#violation"><code>violation</code></a>, <a
 href="#warn"><code>warn</code></a></li>
 <li><strong>reference</strong>: <a
 href="#reference"><code>reference</code></a>, <a
-href="#reference.matchall"><code>reference.matchall</code></a>, <a
+href="#reference.match"><code>reference.match</code></a>, <a
 href="#reference.split"><code>reference.split</code></a>, <a
 href="#reference.splitw"><code>reference.splitw</code></a>, <a
 href="#reference.subst"><code>reference.subst</code></a></li>
@@ -581,7 +577,6 @@ href="#NFKD"><code>NFKD</code></a>, <a
 href="#codepoint"><code>codepoint</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#match"><code>match</code></a>, <a
-href="#matchall"><code>matchall</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
 href="#split"><code>split</code></a>, <a
 href="#str.chomp"><code>str.chomp</code></a>, <a
@@ -1290,10 +1285,8 @@ there whether this module is loaded or not. So are the types,
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
 <code>._my.words(mut= False)</code> forbids a word of a binding
-(<code>mut</code>, <code>once</code>, <code>alias</code>), the error
-"'.mut' is forbidden in this scope"; <code>mut= False</code> forbids
-<code>.once</code> too, a <code>.once</code> being a change, so a scope
-without <code>mut</code> is pure.
+(<code>mut</code>, <code>alias</code>), the error "'.mut' is forbidden
+in this scope" so a scope without <code>mut</code> is pure.
 <code>__CORE__.exit.allowed(False)</code> refuses the program's end
 there: an <code>exit(n)</code> written in the scope gives the error
 "exit is refused in this scope" back instead, as a library's scope
@@ -2424,18 +2417,12 @@ own</p>
 <p><a id="mark"></a></p>
 <h3 id="markv-program"><code>mark(v)</code> (program)</h3>
 <p>a fire-and-forget line with v to the marks' write-handle
-(-p.mark.fd=N), allowed in pure code; its value v</p>
-<p><a id="mark.once"></a></p>
-<h3 id="markoncekey-v-program"><code>mark.once("key", @v)</code>
-(program)</h3>
-<p>the first call at this place writes its mark and sets its flag, the
-later ones nothing: it flags the unexpected without stopping</p>
-<p><a id="mark.once.if"></a></p>
-<h3
-id="markonceifc-key-v-program"><code>mark.once.if(c, "key", @v)</code>
-(program)</h3>
-<p>mark.once when the bool c is True; once the flag is set c is not
-evaluated</p>
+(-p.mark.fd=N), allowed in pure code; its value v; mark.[once:
+True]("key", @v): the first call at this place writes its mark, the
+later ones nothing: it flags the unexpected without stopping; its value
+is 0 the first time, and only compared with 0; mark.[once: True, if:
+c]("key", @v) the same when the bool c is True; once it has written, c
+is not evaluated</p>
 <p><a id="match"></a></p>
 <h3 id="bool-matchs-r-text"><code>bool match(s, r)</code> (text)</h3>
 <p>whether the template r, a regex or a t{…}, matches in the str or
@@ -2449,24 +2436,21 @@ and the text | then 0, the whole match, each group of a regex by the
 number of its (, and each group or field of a t{…} with a name by that:
 [pos:, len:, text:, kids:], pos and len in characters on a str, in bytes
 on a [byte], kids the groups right inside; a group that took no part has
-null for the first three; one that repeats keeps its last round ?
-[match("ba", re"a$"), match("ab", re"a$")] &gt; [True,False] ? my(record
-m= match("on 2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos,
-m.pre, m.capture] &gt; ["2024-12","2024",8,"on ", ["2024","12"]] ?
-match("on 2024-12", t{y:&amp;digit+ "-" m:&amp;digit+}).y.text &gt;
-"2024" ? match("2024-1x", re"^(\d+)-(\d+)$").[matched:, text:, reached:]
-&gt; [matched:False,text:null,reached:6]</p>
-<p><a id="matchall"></a></p>
-<h3 id="matchalls-r-text"><code>matchall(s, r)</code> (text)</h3>
-<p>every match of the template r, a regex or a t{…}, in s, left to
-right, each as its tree (as match gives one with groups; AQM), a lazy
-list: a tree is made when it is read, the next match looked for when the
-walk gets there; an empty match right after a match is none (RE2's
-rule); written out in rud1 it is reference.matchall of
-use(reference)</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[m.text | m &lt;- matchall(&quot;caaba&quot;, re&quot;a+&quot;)]</code></td><td class="r"><code>[&quot;aa&quot;,&quot;a&quot;]</code></td></tr>
-</table></div>
+null for the first three; one that repeats keeps its last round | where
+a list is asked for, every match, left to right: [str] dirs= … their
+texts, [[byte]] for a [byte]; [record] found= …, for(m &lt;- match(s,
+r), …), #match(s, r) and a function that walks a list each match with
+its parts, a lazy list: the next match is looked for when the walk gets
+there; an empty match right after a match is none (RE2's rule); written
+out in rud1 it is reference.match of use(reference) ? [match("ba",
+re"a$"), match("ab", re"a$")] &gt; [True,False] ? my(record m= match("on
+2024-12", re"(\d+)-(\d+)")); [m.text, m[1].text, m[2].pos, m.pre,
+m.capture] &gt; ["2024-12","2024",8,"on ", ["2024","12"]] ? match("on
+2024-12", t{y:&amp;digit+ "-" m:&amp;digit+}).y.text &gt; "2024" ?
+match("2024-1x", re"^(\d+)-(\d+)$").[matched:, text:, reached:] &gt;
+[matched:False,text:null,reached:6] ? my([str] dirs=
+match("/usr/local/bin", re"[^/]+")); dirs &gt; ["usr","local","bin"] ?
+[m.text | m &lt;- match("caaba", re"a+")] &gt; ["aa","a"]</p>
 <p><a id="max"></a></p>
 <h3 id="maxv1-numbers"><code>max(@v[1...])</code> (numbers)</h3>
 <p>the greatest of the arguments, or of the elements of a single list,
@@ -2496,7 +2480,7 @@ may be assigned again</p>
 <p><a id="my"></a></p>
 <h3 id="myx-e--control"><code>my(x= e, …)</code> (control)</h3>
 <p>declares names for the rest of the block: my(x= 1), my(f(x)= x + 1),
-my.mut(i= 0) a name that changes; the words mut, once, alias</p>
+my.mut(i= 0) a name that changes; the words mut and alias</p>
 <p><a id="named"></a></p>
 <h3 id="namedp-lists"><code>named(p)</code> (lists)</h3>
 <p>the named elements of the list p only: named([1, b: 2]) is [b:2]</p>
@@ -2557,10 +2541,6 @@ null, and is_null(x) asks</p>
 <p>the number the str x writes, of the kind it writes, num("1/3") a
 rational, num("7") a whole number; of a number x itself, checked;
 num.NAME the name space of the numbers of any kind</p>
-<p><a id="once"></a></p>
-<h3 id="once-control"><code>once</code> (control)</h3>
-<p>a word of a declaration: my.mut(.once f= 0), a flag that only
-mark.once sets (its flag: f), 0 or 1, a count in a debug build</p>
 <p><a id="oo"></a></p>
 <h3 id="oo-numbers"><code>oo</code> (numbers)</h3>
 <p>the state inf, the size of what has no end: #[1 .. oo] is oo; a bound
@@ -2734,35 +2714,34 @@ is_record(x); record(x) is x as one, an empty list the empty record [:]
 </table></div>
 <p><a id="reference"></a></p>
 <h3 id="reference-reference"><code>reference</code> (reference)</h3>
-<p>what split, splitw, matchall and subst mean, written in rud1 (AVC
+<p>what split, splitw, match and subst mean, written in rud1 (AVC
 addition 2, batch 135)</p>
 <p>The four words run in the runtime itself, as they stand in many a
 loop. Here each is a few lines of rud1 on a more general word, so what
 it does at an edge, an empty match or a separator at the end, can be
 read and tried. scripts/check_reference.rud compares them with the
 runtime's own, on a str and on a [byte], in both runtimes. splitw rests
-on split, split and subst on matchall, matchall on match. They are slow:
-for reading, not for use.</p>
+on split, split and subst on match, and match on the match of the
+language that finds one. They are slow: for reading, not for use.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(reference); reference.splitw(&quot; to be  or &quot;)</code></td><td class="r"><code>[&quot;to&quot;,&quot;be&quot;,&quot;or&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(reference); reference.split(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(reference); reference.split([1, 0, 2, 0], [0])</code></td><td class="r"><code>[[1], [2], [,]]</code></td></tr>
 </table></div>
-<p><a id="reference.matchall"></a></p>
-<h3
-id="referencematchalls-r-reference"><code>reference.matchall(s, r)</code>
+<p><a id="reference.match"></a></p>
+<h3 id="referencematchs-r-reference"><code>reference.match(s, r)</code>
 (reference)</h3>
 <p>each match of the template r in s, a regex or a t{…}, with its place,
 its text and its groups: from place i</p>
 <p>on, the first one that match finds behind at least i units; an empty
 one right behind the last match is none. By a regex for an s of at most
 1000 units, as many as a regex counts ? use(reference); [[m[0].pos,
-m.text] | m &lt;- reference.matchall("caaba", re"a*")] &gt; [[0,""],
+m.text] | m &lt;- reference.match("caaba", re"a*")] &gt; [[0,""],
 [1,"aa"], [4,"a"]] ? use(reference); [[m[0].pos, m.text] | m &lt;-
-reference.matchall("caaba", t{"a"+})] &gt; [[1,"aa"], [4,"a"]]</p>
+reference.match("caaba", t{"a"+})] &gt; [[1,"aa"], [4,"a"]]</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
-href="#match"><code>match</code></a>, <a href="#or"><code>or</code></a>,
-<a href="#reference.cut"><code>reference.cut</code></a>, <a
+href="#or"><code>or</code></a>, <a
+href="#reference.cut"><code>reference.cut</code></a>, <a
 href="#regex"><code>regex</code></a>, <a
 href="#str"><code>str</code></a>, <a
 href="#template"><code>template</code></a>, <a
@@ -2775,14 +2754,13 @@ id="referencesplits-by-reference"><code>reference.split(s, by)</code>
 regex or a t{…}: between its matches, the</p>
 <p>groups of each match between the parts, no part before an empty match
 at the start nor behind one at the end; a group that took no part is
-null here, where the runtime leaves the place empty. A text is the
-template that reads it, t{[by]}. By a list: between the first places,
-one behind the other, where s holds its elements ? use(reference);
-reference.split("aaa", "aa") &gt; ["","a"]</p>
+null. A text is the template that reads it, t{[by]}. By a list: between
+the first places, one behind the other, where s holds its elements ?
+use(reference); reference.split("aaa", "aa") &gt; ["","a"]</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#reference.cut"><code>reference.cut</code></a>, <a
-href="#reference.matchall"><code>reference.matchall</code></a>, <a
+href="#reference.match"><code>reference.match</code></a>, <a
 href="#while"><code>while</code></a></p>
 <p><a id="reference.splitw"></a></p>
 <h3 id="referencesplitws-reference"><code>reference.splitw(s)</code>
@@ -2803,7 +2781,7 @@ id="referencesubsts-r-f-reference"><code>reference.subst(s, r, f)</code>
 </table></div>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#reference.cut"><code>reference.cut</code></a>, <a
-href="#reference.matchall"><code>reference.matchall</code></a></p>
+href="#reference.match"><code>reference.match</code></a></p>
 <p><a id="regex"></a></p>
 <h3 id="regexs-text"><code>regex(s)</code> (text)</h3>
 <p>the str s as a regular expression, compiled at run time, an invalid
@@ -4239,7 +4217,7 @@ last whole part, n0 the bytes read so far; read on until there is a
 part, as much again as was there each time, at most the read maximum in
 all</p>
 <p>Calls: <a href="#__CORE__.cut_at"><code>__CORE__.cut_at</code></a>,
-<a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>, <a
+<a href="#__CORE__.h_piece"><code>__CORE__.h_piece</code></a>, <a
 href="#__CORE__.str_splitw"><code>__CORE__.str_splitw</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
@@ -4305,9 +4283,10 @@ href="#if"><code>if</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>the text of the next item of the handle h for a number, uint(h)
 (queue 352, batch 66): without its line end, which is no part of a
-number</p>
+number; of a random source the item itself</p>
 <p>Calls: <a href="#__CORE__.h_text"><code>__CORE__.h_text</code></a>,
-<a href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
+<a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_number_of"></a></p>
@@ -4355,6 +4334,14 @@ state</p>
 href="#__CORE__.h_part"><code>__CORE__.h_part</code></a>, <a
 href="#__CORE__.h_read_all"><code>__CORE__.h_read_all</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.h_piece"></a></p>
+<h3
+id="__core__h_pieceid-v-t-core"><code>__CORE__.h_piece(id, v, t)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next piece of the input id as it comes, in t seconds at most
+(__CORE__.h_fill)</p>
+<p>Calls: <a href="#__CORE__.read_on"><code>__CORE__.read_on</code></a>,
+<a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_put"></a></p>
 <h3 id="__core__h_putid-k-x-core"><code>__CORE__.h_put(id, k, x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4442,6 +4429,15 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a
 href="#uint"><code>uint</code></a></p>
+<p><a id="__CORE__.h_whole"></a></p>
+<h3 id="__core__h_wholeh-core"><code>__CORE__.h_whole(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>what split(h, by) cuts of the handle h: its next item, of a random
+source all it gives (AVN 19, batch 137)</p>
+<p>Calls: <a href="#__CORE__.h_text"><code>__CORE__.h_text</code></a>,
+<a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.h_with"></a></p>
 <h3 id="__core__h_withh-x-v-core"><code>__CORE__.h_with(h, x, v)</code>
 (<strong>CORE</strong>)</h3>
@@ -4797,8 +4793,8 @@ href="#if"><code>if</code></a></p>
 <h3
 id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>
 (<strong>CORE</strong>)</h3>
-<p>mark.once("key", v...) at the first call: v, made by f only then, on
-standard error and as a mark, with the id (A17)</p>
+<p>mark.[once: True]("key", v...) at the first call: v, made by f only
+then, on standard error and as a mark, with the id (A17)</p>
 <p><a id="__CORE__.merged"></a></p>
 <h3
 id="__core__mergeda-b-le-core"><code>__CORE__.merged(a, b, le)</code>
@@ -5145,32 +5141,53 @@ never one value</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.rand_draw"></a></p>
+<h3
+id="__core__rand_drawid-key-top-n-core"><code class="long">__CORE__.rand_draw(id, key, top, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>the next n whole numbers from 0 to top of the random source id (batch
+137)</p>
+<p><a id="__CORE__.rand_nth"></a></p>
+<h3
+id="__core__rand_nthw-key-top-i-core"><code class="long">__CORE__.rand_nth(w, key, top, i)</code>
+(<strong>CORE</strong>)</h3>
+<p>the item i of the walk w of a random source, a whole number from 0 to
+top (AVN 18, batch 137): the i-th drawn for that walk, drawn when it is
+first asked for, those before it with it, the same however often it is
+asked again</p>
+<p>Calls: <a href="#while"><code>while</code></a></p>
 <p><a id="__CORE__.random"></a></p>
 <h3
 id="__core__randoml-seed-grid-core"><code>__CORE__.random(L, seed, grid)</code>
 (<strong>CORE</strong>)</h3>
 <p>L._random(seed: s): the source of draws from the list L, a handle
 (ATN, batch 132): r._shift(n) the next n draws, a list, r._shift() the
-next one, each element as likely (no modulo bias), whether drawn before
-or not; with seed: the same draws each time, in both runtimes (ChaCha20,
-RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's
-entropy, never the same twice; a range [a .. b] is drawn from by its
-ends, never walked; with grid: q, real numbers from a to b, b left out:
-a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact
-rationals</p>
+next one; as every handle for(x &lt;- r, …) reads one a round, without
+end, [x | x &lt;- r] is all it will give, drawn as asked for, split(r,
+6) the same by six, uint(r), str(r) the next one by its type (AVN 18 to
+20, batch 137); each element as likely (no modulo bias), whether drawn
+before or not; with seed: the same draws each time, in both runtimes
+(ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the
+system's entropy, never the same twice; a range [a .. b] is drawn from
+by its ends, never walked; with grid: q, real numbers from a to b, b
+left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as
+likely, exact rationals</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)</code></td><td class="r"><code>[2,4,6,1,6]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [0 .. 1]._random(seed: 42, grid: 8)); r._shift(3)</code></td><td class="r"><code>[0.125,0.375,0.75]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(dice= [1 .. 6]._random(seed: 42)); my(hands= split(dice, 3)); my(a= hands[0], b= hands[1]); [a, b, dice._shift()]</code></td><td class="r"><code>[[2,4,6], [1,6,1],2]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.rand_count"><code>__CORE__.rand_count</code></a>, <a
+href="#__CORE__.rand_draw"><code>__CORE__.rand_draw</code></a>, <a
+href="#__CORE__.rand_nth"><code>__CORE__.rand_nth</code></a>, <a
 href="#__CORE__.sha256"><code>__CORE__.sha256</code></a>, <a
 href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#or"><code>or</code></a>, <a
-href="#str"><code>str</code></a></p>
+<a href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a>,
+<a href="#value"><code>value</code></a></p>
 <p><a id="__CORE__.range_chars"></a></p>
 <h3
 id="__core__range_charsa-c-core"><code>__CORE__.range_chars(a, c)</code>
@@ -5544,7 +5561,7 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>split(s, sep) where the compiler does not know sep to be a str or a
 length (queue 173, 2026-12-02): with a template, the pieces between its
 matches and each match's groups or fields between them, a group that
-took no part missing; an empty match at the start or at the end gives no
+took no part null; an empty match at the start or at the end gives no
 empty piece there (Go's rule)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>split(&quot;a1b22c&quot;, re&quot;(\d+)&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;1&quot;,&quot;b&quot;,&quot;22&quot;,&quot;c&quot;]</code></td></tr>
