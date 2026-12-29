@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80ak; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80al; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones, and every method its bare name, made from
 its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
@@ -227,7 +227,7 @@ of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
 <code>._my.words(mut= False)</code> forbids a word of a binding
 (<code>mut</code>, <code>alias</code>), the error "'.mut' is forbidden
-in this scope" so a scope without <code>mut</code> is pure.
+in this scope", so a scope without <code>mut</code> is pure.
 <code>__CORE__.exit.allowed(False)</code> refuses the program's end
 there: an <code>exit(n)</code> written in the scope gives the error
 "exit is refused in this scope" back instead, as a library's scope

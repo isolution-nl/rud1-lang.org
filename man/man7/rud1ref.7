@@ -734,7 +734,7 @@ of the block and in the blocks inside it, tightened only
 (\f[CR]mut= True\f[R] below a \f[CR]False\f[R] is a compile error):
 \f[CR]._my.words(mut= False)\f[R] forbids a word of a binding
 (\f[CR]mut\f[R], \f[CR]alias\f[R]), the error \(dq\(aq.mut\(aq is
-forbidden in this scope\(dq so a scope without \f[CR]mut\f[R] is pure.
+forbidden in this scope\(dq, so a scope without \f[CR]mut\f[R] is pure.
 \f[CR]__CORE__.exit.allowed(False)\f[R] refuses the program\(aqs end
 there: an \f[CR]exit(n)\f[R] written in the scope gives the error
 \(dqexit is refused in this scope\(dq back instead, as a library\(aqs
@@ -2060,7 +2060,8 @@ b\(dq\(rsx{c3}\(rsx{a9}\(rsx{00}\(rsx{00}\(dq
 a fresh anonymous pipe at a child\-process\(aqs start, its starter\(aqs
 end the handle\(aqs: my(c= cmd._run(out: pipe())); c.out._read()
 .SS \f[CB]print(\(atv)\f[B] (io)
-print(\&...), standard output\(aqs print (A80.10)
+print(\&...), standard output\(aqs print (A80.10); with the options of
+say, print.[sep: x](\&...)
 .PP
 x = 3
 .IP
@@ -2314,13 +2315,20 @@ an alias of the aspect int64le (spec \(sc7a.1)
 the native type of whole numbers from \-2\(ha7 to 2\(ha7 \- 1 (queue
 177): s8(x) x checked into it
 .SS \f[CB]say(\(atv)\f[B] (io)
-say(\&...), standard output\(aqs say (A80.10)
+say(\&...), standard output\(aqs say (A80.10); sep: stands between the
+items of the one list given, or between several values, around: about
+them, quoted: False writes a text without its quotes: a line of a table,
+a list in signs of its own
 .PP
-x = 3
+x = 3 <1; \(dqb\(dq> [ab | 12]
 .IP
 .EX
 ? say(\(dqx = \(dq, 3)
 x = 3
+? say.[sep: \(dq; \(dq, around: [\(dq<\(dq, \(dq>\(dq]]([1, \(dqb\(dq])
+<1; \(dqb\(dq>
+? say.[sep: \(dq | \(dq, quoted: False]([\(dqab\(dq, 12])
+[ab | 12]
 .EE
 .PP
 Calls: \f[CR]__CORE__.h_output\f[R]
@@ -3949,6 +3957,12 @@ an option as the usage line and a message write it: \-n, else \-\-name
 Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.others(k)\f[B] (\f[B]CORE\f[B])
 the kinds of k that differ from the first
+.SS \f[CB]__CORE__.out_by(v, end, o, one)\f[B] (\f[B]CORE\f[B])
+standard output\(aqs say and print with options (AVV, batch 138), as
+__CORE__.h_output without
+.PP
+Calls: \f[CR]__CORE__.h_put\f[R], \f[CR]__CORE__.texts_by\f[R],
+\f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.output(v, end)\f[B] (\f[B]CORE\f[B])
 one write; value: the last of v, or what failed; a list with an element
 in a bad state (R3 [U], the author: \(dqmostly U, yes\(dq) is written
@@ -4497,6 +4511,13 @@ element in a state is that element\(aqs alone: an oo is written oo
 (decision 717)
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.texts_by(v, o, one, faced)\f[B] (\f[B]CORE\f[B])
+the text say writes of the arguments v with the options o, sep, around
+and quoted (AVV, batch 138): of one argument, a list or a record, sep
+stands between its items and around about them; of several between
+those; faced as in __CORE__.texts_faced
+.PP
+Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.texts_faced(v)\f[B] (\f[B]CORE\f[B])
 __CORE__.texts with an element in a bad state of a list in v written as
 its state in place (R3 [U])

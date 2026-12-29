@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ak; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80al; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1286,7 +1286,7 @@ of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
 <code>._my.words(mut= False)</code> forbids a word of a binding
 (<code>mut</code>, <code>alias</code>), the error "'.mut' is forbidden
-in this scope" so a scope without <code>mut</code> is pure.
+in this scope", so a scope without <code>mut</code> is pure.
 <code>__CORE__.exit.allowed(False)</code> refuses the program's end
 there: an <code>exit(n)</code> written in the scope gives the error
 "exit is refused in this scope" back instead, as a library's scope
@@ -2634,7 +2634,8 @@ pack(["é"], t{a[3]}) is b"\x{c3}\x{a9}\x{00}\x{00}"</p>
 the handle's: my(c= cmd._run(out: pipe())); c.out._read()</p>
 <p><a id="print"></a></p>
 <h3 id="printv-io"><code>print(@v)</code> (io)</h3>
-<p>print(…), standard output's print (A80.10)</p>
+<p>print(…), standard output's print (A80.10); with the options of say,
+print.[sep: x](…)</p>
 <p>x = 3</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>print(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
@@ -2929,11 +2930,18 @@ s64(x) x checked into it</p>
 s8(x) x checked into it</p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
-<p>say(…), standard output's say (A80.10)</p>
-<p>x = 3</p>
+<p>say(…), standard output's say (A80.10); sep: stands between the items
+of the one list given, or between several values, around: about them,
+quoted: False writes a text without its quotes: a line of a table, a
+list in signs of its own</p>
+<p>x = 3 &lt;1; "b"&gt; [ab | 12]</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say(&quot;x = &quot;, 3)</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>x = 3</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say.[sep: &quot;; &quot;, around: [&quot;&lt;&quot;, &quot;&gt;&quot;]]([1, &quot;b&quot;])</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>&lt;1; &quot;b&quot;&gt;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>say.[sep: &quot; | &quot;, quoted: False]([&quot;ab&quot;, 12])</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>[ab | 12]</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.h_output"><code>__CORE__.h_output</code></a></p>
@@ -5079,6 +5087,16 @@ href="#or"><code>or</code></a>, <a href="#sint"><code>sint</code></a>,
 <h3 id="__core__othersk-core"><code>__CORE__.others(k)</code>
 (<strong>CORE</strong>)</h3>
 <p>the kinds of k that differ from the first</p>
+<p><a id="__CORE__.out_by"></a></p>
+<h3
+id="__core__out_byv-end-o-one-core"><code class="long">__CORE__.out_by(v, end, o, one)</code>
+(<strong>CORE</strong>)</h3>
+<p>standard output's say and print with options (AVV, batch 138), as
+__CORE__.h_output without</p>
+<p>Calls: <a href="#__CORE__.h_put"><code>__CORE__.h_put</code></a>, <a
+href="#__CORE__.texts_by"><code>__CORE__.texts_by</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.output"></a></p>
 <h3 id="__core__outputv-end-core"><code>__CORE__.output(v, end)</code>
 (<strong>CORE</strong>)</h3>
@@ -5907,6 +5925,17 @@ read</p>
 an element in a state is that element's alone: an oo is written oo
 (decision 717)</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.texts_by"></a></p>
+<h3
+id="__core__texts_byv-o-one-faced-core"><code class="long">__CORE__.texts_by(v, o, one, faced)</code>
+(<strong>CORE</strong>)</h3>
+<p>the text say writes of the arguments v with the options o, sep,
+around and quoted (AVV, batch 138): of one argument, a list or a record,
+sep stands between its items and around about them; of several between
+those; faced as in __CORE__.texts_faced</p>
+<p>Calls: <a
+href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.texts_faced"></a></p>
 <h3 id="__core__texts_facedv-core"><code>__CORE__.texts_faced(v)</code>

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ak; released: 0.4.0)</small>
+<small>(v0.5.80al; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -708,7 +708,7 @@ embed and the name spaces env, fs, process, sys (A98.1; queue 175)
 
 Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, `list`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
 
-A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope" so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
+A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope", so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
 
 Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for sure.
 
@@ -2000,7 +2000,7 @@ a fresh anonymous pipe at a child-process's start, its starter's end the handle'
 <a id="print"></a>
 ### `print(@v)` (io)
 
-print(…), standard output's print (A80.10)
+print(…), standard output's print (A80.10); with the options of say, print.\[sep: x\](…)
 
 x = 3
 
@@ -2322,13 +2322,17 @@ the native type of whole numbers from -2\^7 to 2\^7 - 1 (queue 177): s8(x) x che
 <a id="say"></a>
 ### `say(@v)` (io)
 
-say(…), standard output's say (A80.10)
+say(…), standard output's say (A80.10); sep: stands between the items of the one list given, or between several values, around: about them, quoted: False writes a text without its quotes: a line of a table, a list in signs of its own
 
-x = 3
+x = 3 \<1; "b"\> \[ab \| 12\]
 
 ```
 ? say("x = ", 3)
 x = 3
+? say.[sep: "; ", around: ["<", ">"]]([1, "b"])
+<1; "b">
+? say.[sep: " | ", quoted: False](["ab", 12])
+[ab | 12]
 ```
 
 Calls: [`__CORE__.h_output`](#__CORE__.h_output)
@@ -4177,6 +4181,13 @@ Calls: [`if`](#if)
 
 the kinds of k that differ from the first
 
+<a id="__CORE__.out_by"></a>
+### `__CORE__.out_by(v, end, o, one)` (__CORE__)
+
+standard output's say and print with options (AVV, batch 138), as \_\_CORE\_\_.h\_output without
+
+Calls: [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.texts_by`](#__CORE__.texts_by), [`if`](#if), [`is_defined`](#is_defined)
+
 <a id="__CORE__.output"></a>
 ### `__CORE__.output(v, end)` (__CORE__)
 
@@ -4801,6 +4812,13 @@ the parts of a task-record as .\_task gives them (decision 725): each part is ke
 the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
 
 Calls: [`for`](#for), [`if`](#if)
+
+<a id="__CORE__.texts_by"></a>
+### `__CORE__.texts_by(v, o, one, faced)` (__CORE__)
+
+the text say writes of the arguments v with the options o, sep, around and quoted (AVV, batch 138): of one argument, a list or a record, sep stands between its items and around about them; of several between those; faced as in \_\_CORE\_\_.texts\_faced
+
+Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 
 <a id="__CORE__.texts_faced"></a>
 ### `__CORE__.texts_faced(v)` (__CORE__)

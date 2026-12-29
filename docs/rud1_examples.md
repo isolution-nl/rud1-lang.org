@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ak; released: 0.4.0)</small>
+<small>(v0.5.80al; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -237,9 +237,9 @@ out gets the next number, and `<` follows the order of the line. Names that are 
 type priority= u8 [high: 1, normal, low];
 type perm= u8 [read: 4, write: 2, exec: 1];
 
-my(job(str what, priority p= normal)= [p: p, what: what]);
-my(jobs= [job("water the plants"), job("put out the fire", high), job("sort the stamps", low)]);
-for(j <- jobs._sort((a, b) -> cmp(a.p, b.p)), ._sayf("%s: %s", j.p, j.what));
+my(chore(str what, priority p= normal)= [p: p, what: what]);
+my(todo= [chore("water the plants"), chore("put out the fire", high), chore("sort the stamps", low)]);
+for(j <- todo._sort((a, b) -> cmp(a.p, b.p)), ._sayf("%s: %s", j.p, j.what));
 
 my([perm] mine= [read, write]);
 ._sayf("%s is %d, and 5 is %s", mine, uint(mine), [perm](5));

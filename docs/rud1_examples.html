@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80ak; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80al; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -361,9 +361,9 @@ out gets the next number, and <code>&lt;</code> follows the order of the line. N
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type priority= u8 [high: 1, normal, low];
 type perm= u8 [read: 4, write: 2, exec: 1];
 
-my(job(str what, priority p= normal)= [p: p, what: what]);
-my(jobs= [job(&quot;water the plants&quot;), job(&quot;put out the fire&quot;, high), job(&quot;sort the stamps&quot;, low)]);
-for(j &lt;- jobs._sort((a, b) -&gt; cmp(a.p, b.p)), ._sayf(&quot;%s: %s&quot;, j.p, j.what));
+my(chore(str what, priority p= normal)= [p: p, what: what]);
+my(todo= [chore(&quot;water the plants&quot;), chore(&quot;put out the fire&quot;, high), chore(&quot;sort the stamps&quot;, low)]);
+for(j &lt;- todo._sort((a, b) -&gt; cmp(a.p, b.p)), ._sayf(&quot;%s: %s&quot;, j.p, j.what));
 
 my([perm] mine= [read, write]);
 ._sayf(&quot;%s is %d, and 5 is %s&quot;, mine, uint(mine), [perm](5));</code></td><td class="r"></td></tr>

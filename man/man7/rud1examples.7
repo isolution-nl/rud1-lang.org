@@ -281,9 +281,9 @@ and its names are two ways to write the same thing.
 type priority= u8 [high: 1, normal, low];
 type perm= u8 [read: 4, write: 2, exec: 1];
 
-my(job(str what, priority p= normal)= [p: p, what: what]);
-my(jobs= [job(\(dqwater the plants\(dq), job(\(dqput out the fire\(dq, high), job(\(dqsort the stamps\(dq, low)]);
-for(j <\- jobs._sort((a, b) \-> cmp(a.p, b.p)), ._sayf(\(dq%s: %s\(dq, j.p, j.what));
+my(chore(str what, priority p= normal)= [p: p, what: what]);
+my(todo= [chore(\(dqwater the plants\(dq), chore(\(dqput out the fire\(dq, high), chore(\(dqsort the stamps\(dq, low)]);
+for(j <\- todo._sort((a, b) \-> cmp(a.p, b.p)), ._sayf(\(dq%s: %s\(dq, j.p, j.what));
 
 my([perm] mine= [read, write]);
 \&._sayf(\(dq%s is %d, and 5 is %s\(dq, mine, uint(mine), [perm](5));

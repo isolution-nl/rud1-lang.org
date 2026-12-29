@@ -566,13 +566,17 @@ $ rud1 -e 'my(coin= ["heads", "tails"]._random(seed: 7)); say(coin._shift(3));'
 ```
 
 What two lists share is asked by name, on lists and sets, each element once, in the order of the first; `split` and `join` work on lists
-and on a `[byte]` as on a text; the separator of `join` may be an option, `join.[sep: ", "](L)`, `join(L, [sep: ", "])`:
+and on a `[byte]` as on a text; the separator of `join` may be an option, `join.[sep: ", "](L)`, `join(L, [sep: ", "])`. `join`, `say` and
+`print` take `sep:`, `around:` (what stands before and after the list) and `quoted:` (`False`: a text without its quotes):
 
 ```sh
 $ rud1 -e 'my(L= [3, 1, 3], M= [2, 1]); say(L._union(M), L._intersect(M), L._except(M), L._has(1));'
 [3,1,2][1][3]True
 $ rud1 -e 'say([1, 0, 2, 3]._split([0]), " ", [[1], [2, 3]]._join([0]), " ", [b"a", b"b"]._join(b","));'
 [[1], [2,3]] [1,0,2,3] b"a,b"
+$ rud1 -e 'my(row= [12, "a b", 2.5]); say.[sep: ";", around: ["", ""], quoted: False](row); say.[sep: ", ", around: ["(", ")"]](["a", "b"]);'
+12;a b;2.5
+("a", "b")
 ```
 
 `subst` by a record changes each key into its value in one walk, the longest key first; `tr` each character into the one at its place:
@@ -588,6 +592,14 @@ A type of your own says by what its values are compared, `to_cmp=`; `==`, `<`, `
 ```sh
 $ rud1 -e 'type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a= header("Accept"), b= header("ACCEPT")); say(a == b, a === b, #set([a, b]));'
 TrueFalse1
+```
+
+A definition with a type adds a case: to a name of an outer block, and, for a type of your own, to a name of the core (`abs`, `max`, `sort`,
+`say`, …); every other value goes on to the core's. A module gives its own types their methods the same way, and they come along with `use`:
+
+```sh
+$ rud1 -e 'type gauss= new [re: int, im: int]; my(abs(gauss g)= sqrt(g.re^2 + g.im^2)); my(g= gauss([re: 3, im: 4])); say(abs(g), " ", g._abs(), " ", apply([g, -7], abs));'
+5 5 [5,7]
 ```
 
 `type T= new S;` is a type of its own, `type T= alias S;` another name for `S`, the same type:
