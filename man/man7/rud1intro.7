@@ -76,8 +76,7 @@ T}@T{
 built
 T}
 T{
-results with a state (\f[CR]error\f[R], \f[CR]undef\f[R],
-\f[CR]underflow\f[R], \&...)
+results with a state (\f[CR]error\f[R], \f[CR]eod\f[R], \&...)
 instead of exceptions
 T}@T{
 built
@@ -275,8 +274,8 @@ its digits.
 .PP
 Sound all over: a value is what it says, or there is none.
 A \f[CR]uint\f[R] minus a larger \f[CR]uint\f[R] does not silently
-become a negative number, which protects an index; the result is the
-state \f[CR]underflow\f[R] (\(dqErrors are states\(dq).
+become a negative number, which protects an index; it is an
+\f[CR]error\f[R] at the subtraction (\(dqErrors are states\(dq).
 A sum with a negative number, a prefix \f[CR]+\f[R], or the cast
 \f[CR]sint(\&...)\f[R] gives the \f[CR]sint\f[R], and so do literals
 alone, folded when compiled:
@@ -496,8 +495,11 @@ Each part can be a sequence with \f[CR];\f[R].
 > [\(dqFizz\(dq,\(dqBuzz\(dq,11,\(dqFizz\(dq,13,14,\(dqFizzBuzz\(dq]
 .EE
 .PP
-An \f[CR]if\f[R] without an \(dqelse\(dq whose condition is false has no
-value: its result is \f[CR]undef\f[R] (\(dqErrors are states\(dq).
+An \f[CR]if\f[R] without an \(dqelse\(dq whose condition is false gives
+\f[CR]null\f[R], \(dqnothing there\(dq: \f[CR]x === null\f[R] asks for
+it, a condition takes it as \f[CR]False\f[R], and to compute with it is
+an \f[CR]error\f[R], so a forgotten \(dqelse\(dq shows itself where it
+was forgotten.
 .PP
 \f[CR]while(c, body)\f[R] runs \f[CR]body\f[R] as long as \f[CR]c\f[R]
 is true; \f[CR]do {body} until c\f[R] runs it and then tests (C\(aqs
@@ -533,12 +535,11 @@ compound assignment such as \f[CR]r\(ti= [\&...]\f[R] to a
 \f[CR]mut\f[R] that has no value yet is a compile error.
 .PP
 A loop has a value: that of its last round, or what
-\f[CR]leave(, v)\f[R] gives it, and \f[CR]undef\f[R] when no round ran.
+\f[CR]leave(, v)\f[R] gives it, and \f[CR]null\f[R] when no round ran.
 A script that ends in a loop is done, no round run or many; one that
-ends in an \f[CR]if\f[R] without \(dqelse\(dq can end without a value,
-which is a failure (\(dqErrors are states\(dq), and one that ends in a
-\f[CR]for\f[R] whose body gives a value in each round drops those values
-(a body that writes, \f[CR]say(\&...)\f[R], gives none to keep).
+ends in a \f[CR]for\f[R] whose body gives a value in each round drops
+those values (a body that writes, \f[CR]say(\&...)\f[R], gives none to
+keep).
 The compiler warns on every run:
 .IP
 .EX
@@ -822,16 +823,15 @@ Every result has a state.
 A value is a result in the state \f[CR]def\f[R].
 The states met first:
 .IP \(bu 2
-\f[CR]undef\f[R]: there is no value.
-An \f[CR]if\f[R] without \(dqelse\(dq whose condition was false, a loop
-without a round, \f[CR]max([])\f[R], \f[CR]str(stdin)\f[R] at the end of
+\f[CR]eod\f[R]: the end of the data, \f[CR]str(stdin)\f[R] at the end of
 the input.
 .IP \(bu 2
-\f[CR]underflow\f[R]: a \f[CR]uint\f[R] that would go below 0, or a read
-that runs short at the end of the input.
+\f[CR]underflow\f[R]: a read that runs short at the end of the input, or
+a machine number, a \f[CR]u8\f[R], below its bottom.
 .IP \(bu 2
 \f[CR]error\f[R]: something went wrong.
-\f[CR]1/0\f[R], a position outside a list, a text that is no number in
+\f[CR]1/0\f[R], a \f[CR]uint\f[R] that would go below 0, a position
+outside a list, a sum with \f[CR]null\f[R], a text that is no number in
 \f[CR]uint(s)\f[R], and \f[CR]error(\(dqmessage\(dq)\f[R] in your own
 code.
 .PP
@@ -848,14 +848,14 @@ needed.
 below \f[CR]error\f[R]; an \f[CR]error\f[R] passes through it.
 .IP
 .EX
-? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), \(dqodd\(dq)]
-> [5,\(dqodd\(dq]
+? my(half(n)= if(!(n % 2), n // 2)); [half(10), half(7), half(7) === null]
+> [5,null,True]
 
 ? my(v= [1, 2, 3]); [guard(v[5], \-1), guard(1/0, 0), guard(uint(\(dq12x\(dq), 0)]
 > [\-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), \(dqan error\(dq)]
-> [False,\(dqan error\(dq]
+> [True,\(dqan error\(dq]
 .EE
 .PP
 A program whose last value is not defined ends with the dying message on

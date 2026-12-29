@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -32,7 +32,7 @@ C++ runtime that gives the same answers on the whole test corpus.
 | C++ as the host language, whole numbers by GMP | built, its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) |
 | the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built, its lines edited by libedit on a terminal; a history file only when asked (`-p.repl.histfile=PATH`) |
 | the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built |
-| results with a state (`error`, `undef`, `underflow`, …) instead of exceptions | built |
+| results with a state (`error`, `eod`, …) instead of exceptions | built |
 | no silent rounding: a float that would round is an error | built |
 | a float of infinite precision as the default float | built: a real is kept exact (`0.1 + 0.2 == 0.3` is `True`, `sqrt(2)^2` is 2); `f64` by declaration |
 | templates: `unpack` and `pack` for binary data and text formats | built |
@@ -118,8 +118,8 @@ power. The REPL shows a whole number from $`10^{10}`$ on that is an exact power 
 ```
 
 Sound all over: a value is what it says, or there is none. A `uint` minus a larger `uint`
-does not silently become a negative number, which protects an index; the result is the state
-`underflow` ("Errors are states"). A sum with a negative number, a prefix `+`, or the cast
+does not silently become a negative number, which protects an index; it is an
+`error` at the subtraction ("Errors are states"). A sum with a negative number, a prefix `+`, or the cast
 `sint(…)` gives the `sint`, and so do literals alone, folded when compiled:
 
 ```text
@@ -305,8 +305,9 @@ Each part can be a sequence with `;`.
 > ["Fizz","Buzz",11,"Fizz",13,14,"FizzBuzz"]
 ```
 
-An `if` without an "else" whose condition is false has no value: its result is `undef`
-("Errors are states").
+An `if` without an "else" whose condition is false gives `null`, "nothing
+there": `x === null` asks for it, a condition takes it as `False`, and to compute with it is an `error`, so a
+forgotten "else" shows itself where it was forgotten.
 
 `while(c, body)` runs `body` as long as `c` is true; `do {body} until c` runs it and then
 tests (C's `do`, the body its own scope, `c` outside it). `for(i= a, b, body)` counts from `a` to `b`, both included; `for(x <- L, body)` walks a
@@ -335,9 +336,8 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 `r` gets its value, and so its kind, at its declaration: a compound assignment such as
 `r~= […]` to a `mut` that has no value yet is a compile error.
 
-A loop has a value: that of its last round, or what `leave(, v)` gives it, and `undef` when
-no round ran. A script that ends in a loop is done, no round run or many; one that ends in an `if` without
-"else" can end without a value, which is a failure ("Errors are states"), and one that ends in a `for` whose body gives a
+A loop has a value: that of its last round, or what `leave(, v)` gives it, and `null` when
+no round ran. A script that ends in a loop is done, no round run or many; one that ends in a `for` whose body gives a
 value in each round drops those values (a body that writes, `say(…)`, gives none to keep). The
 compiler warns on every run:
 
@@ -579,11 +579,9 @@ function of the `str` family, is decided.
 
 Every result has a state. A value is a result in the state `def`. The states met first:
 
-- `undef`: there is no value. An `if` without "else" whose condition was false, a loop
-  without a round, `max([])`, `str(stdin)` at the end of the input.
-- `underflow`: a `uint` that would go below 0, or a read that runs short at the end of
-  the input.
-- `error`: something went wrong. `1/0`, a position outside a list, a text
+- `eod`: the end of the data, `str(stdin)` at the end of the input.
+- `underflow`: a read that runs short at the end of the input, or a machine number, a `u8`, below its bottom.
+- `error`: something went wrong. `1/0`, a `uint` that would go below 0, a position outside a list, a sum with `null`, a text
   that is no number in `uint(s)`, and `error("message")` in your own code.
 
 A state is no value: there is no literal for one and no `==` against one. An `error` ends
@@ -594,14 +592,14 @@ are no exceptions, and no `return`: `guard(x, fallback)` is `x` when `x` is defi
 is there, for the states below `error`; an `error` passes through it.
 
 ```text
-? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]
-> [5,"odd"]
+? my(half(n)= if(!(n % 2), n // 2)); [half(10), half(7), half(7) === null]
+> [5,null,True]
 
 ? my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint("12x"), 0)]
 > [-1,0,0]
 
 ? [is_defined(max([])), guard(is_defined(1/0), "an error")]
-> [False,"an error"]
+> [True,"an error"]
 ```
 
 A program whose last value is not defined ends with the dying message on standard error,

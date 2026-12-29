@@ -1,6 +1,6 @@
 # Learn rud1, step 1: what rud1 is
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 rud1 (say "Rudi") is a mostly functional programming language with a REPL after pari/gp's. It
 is built to be calm to work with: numbers are exact unless you ask otherwise, what can be found
@@ -30,7 +30,7 @@ A taste, as the REPL shows it (`?` is its prompt, `>` a value):
 ? [x^2 | x <- [1..10], !(x % 3)]
 > [9,36,81]
 ? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]
-> [5,"odd"]
+> [5,null]
 ```
 
 Why so strict? Because a mistake found by the compiler costs a minute, and the same mistake

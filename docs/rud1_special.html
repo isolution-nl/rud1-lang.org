@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -874,9 +874,9 @@ the state: the compiler refuses it and names the language's call on the state's 
 <code>x [E08a3db]</code>.</li>
 <li><strong>A whole rational is a whole number.</strong> <code>4/2</code> is the <code>uint</code> 2 (<code>-4/2</code> the <code>sint</code> -2), as gp's
 <code>4/2</code> is a <code>t_INT</code>: <code>4/2 === 2</code> is <code>True</code>, and <code>[10, 20, 30][4/2]</code> is 30, as
-<code>[10, 20, 30][2]</code> is. So <code>my(a= 4); a/2 - 3</code> is an <code>underflow</code> (a <code>uint</code> less a
+<code>[10, 20, 30][2]</code> is. So <code>my(a= 4); a/2 - 3</code> is an <code>error</code> (a <code>uint</code> less a
 <code>uint</code> below 0), where gp gives -1. The same holds for two unsigned rationals:
-<code>my(a= 1/2); a - 3/2</code> is an <code>underflow</code>. Of literals alone it is folded when compiled, to a
+<code>my(a= 1/2); a - 3/2</code> is one too. Of literals alone it is folded when compiled, to a
 signed result: <code>(4/2) - 3</code> is the <code>sint</code> -1, <code>1/2 - 3/2</code> too, <code>-1/2 - 3/2</code> is -2.</li>
 <li><strong>A <code>bool</code> and a number are not ordered, also inside the startup functions.</strong>
 <code>True &lt; 1</code> is an <code>error</code>, and so is <code>max(True, 0)</code>; nor is a <code>bool</code> compared with a number under <code>==</code> (<code>1 == True</code> is a compile error, Audit 04, 2026-12-10). For <code>max</code> the comparison is

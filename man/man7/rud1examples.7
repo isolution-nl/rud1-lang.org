@@ -300,8 +300,8 @@ low: sort the stamps
 .SH Lists and records
 \f[B]Indexing.\f[R] Positions count from 0; a literal negative one
 counts from the end (\f[CR]v[\-1]\f[R] is \f[CR]v[#__ \- 1]\f[R],
-\f[CR]__\f[R] the list being indexed); a computed one below 0 is the
-state \f[CR]underflow\f[R].
+\f[CR]__\f[R] the list being indexed); a computed one below 0 is an
+\f[CR]error\f[R].
 .IP
 .EX
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[\-1], v[1..2], #v]  \(rs\(rs> [10,40, [20,30],4]
@@ -560,7 +560,7 @@ input are not defined (the second line: run with an empty standard
 input).
 .IP
 .EX
-[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \(rs\(rs> [False,True,False]
+[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \(rs\(rs> [False,True,True]
 [rud1] is_defined(str(stdin))  \(rs\(rs> False
 .EE
 .PP

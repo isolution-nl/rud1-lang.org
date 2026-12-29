@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -96,7 +96,7 @@ The names of the binary operators are built: `[rud1] _+_(1, 2) \\ 3`.
 | `[0..^3]` | open | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | open | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
 | `Map(["a", 42; "b", -1])` | decided | `1:1 error undeclared 'Map'`; no `Map` (A95.3, decision 670): a dictionary is a list by name | `my.mut(m= [:]); m.[a:]= 42; m.a \\ 42` |
-| `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is `we exited <underflow> at 1:11` (the state built in generation 38) | `+3 - 5 \\ -2` |
+| `3 - 5` | decided | `-2`, folded when compiled to a `sint` (generation 73); `my(a= 3); a - 5` is the compile error `3 - 5 is below 0, no nat: write +a - b, or give it a slot of the type int` (batch 140) | `+3 - 5 \\ -2` |
 | `2^0.5` | open | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | decided | `0.0` (no negative zero: a bug of the prototype's float) | — |
 | `oo // 2` | open | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` built in generation 55, spec §8.1) | — |
@@ -343,9 +343,8 @@ each with what it prints now:
 - Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
   `b"…"` literal of 240000 bytes. From the Handover: the Lean prototype writes its output after
   the run and fetches standard input whole at the first read, so it is not interactive.
-- Since generation 38 a `uint` below 0 is the state `underflow`, not an `error`; it carries no
-  message (of literals alone, `3 - 5`, the fold gives the `sint` -2).\
-  `[rud1] my(a= 3); a - 5 \\ we exited <underflow> at 1:11`
+- Since batch 140 a `uint` below 0 is an `error` at its subtraction, with its two numbers and both ways out
+  (of literals alone, `3 - 5`, the fold gives the `sint` -2).
 - Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.\
   `[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited <error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")> at 1:26`
 - Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they

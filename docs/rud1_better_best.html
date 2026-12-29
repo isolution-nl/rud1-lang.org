@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -263,7 +263,7 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 </tr>
 <tr>
 <td style="text-align: left;">6</td>
-<td style="text-align: left;"><code>3 - 5</code> of <code>uint</code>s is <code>underflow</code>, not a wrap</td>
+<td style="text-align: left;">a <code>uint</code> below 0 is an <code>error</code>, not a wrap</td>
 <td style="text-align: left;">Rust in a debug build (a panic)</td>
 <td style="text-align: left;">C++ (wraps), Java and Python (no unsigned type)</td>
 <td style="text-align: left;">built</td>
@@ -312,7 +312,7 @@ means C++, Rust, Java, Perl, Python and gp.</p>
 </tr>
 <tr>
 <td style="text-align: left;">13</td>
-<td style="text-align: left;">from 0; a literal <code>-1</code> from the end, a computed one <code>underflow</code></td>
+<td style="text-align: left;">from 0; a literal <code>-1</code> from the end, a computed one an <code>error</code></td>
 <td style="text-align: left;">Python, Perl (literal)</td>
 <td style="text-align: left;">gp (from 1), Python and Perl (computed)</td>
 <td style="text-align: left;">built</td>
@@ -615,7 +615,8 @@ panics in a debug build (“attempt to subtract with overflow'') and gives <code
 release build, as C++ does.</p>
 <p>Reason (history, generation 11): the author reasons from full types, <code>nat 3 - nat 5</code> "will
 of course error in nat-context but not in int-context"; a <code>uint - uint</code> of type <code>sint</code> with a
-checked narrowing was rejected as "too lax in several places". Status: the state <code>underflow</code> (generation 38) and the
+checked narrowing was rejected as "too lax in several places". Status: a <code>uint</code> below 0 is an <code>error</code> at its subtraction that names both ways out, <code>+a - b</code> and a slot
+of the type <code>int</code> (batch 140; the state <code>underflow</code> before), the
 prefix <code>+</code> are built, and so is a <code>sint</code> context from a declared type
 (<code>my(sint d= a - b)</code>, a <code>sint</code> parameter or return type), which widens the operands first (generation 45).</p>
 <h2 id="7-division-and-remainder-are-euclidean">7. Division and remainder are Euclidean</h2>
@@ -695,11 +696,11 @@ rustc refuses a chain (“comparison operators cannot be chained''), javac a <co
 number, GHC <code>1 &lt; 2 &lt; 3</code> (“cannot mix''); Raku and Julia chain, as Perl, in both directions.</p>
 <p>Status: built.</p>
 <h2 id="12-errors-are-states-of-a-value-not-exceptions">12. Errors are states of a value, not exceptions</h2>
-<p>A result is a value, or a state with an origin. <code>undef</code> is soft: it is bound, passed and
-combined, and the code around it goes on. <code>error</code> is hard: it ends each sequence, loop and
+<p>A result is a value, or a state with an origin. What is evaluated and has nothing to give, <code>max([])</code>, an
+<code>if</code> not taken, is the value <code>null</code>: it is bound and passed, and to compute with it is an <code>error</code>. <code>error</code> is hard: it ends each sequence, loop and
 call around it, up to the nearest <code>guard(x, h)</code>, which gives <code>h</code> in its place. Each call
 that an <code>error</code> ends is added to its stack. There is no <code>throw</code>, no <code>try</code>, no <code>return</code>. A
-state is no value: it has no literal and no <code>==</code>; <code>is_defined(x)</code> asks.</p>
+state is no value: it has no literal and no <code>==</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( half(n)= if(!(n % 2), n // 2, error(&quot;odd&quot;))
@@ -707,11 +708,11 @@ state is no value: it has no literal and no <code>==</code>; <code>is_defined(x)
 );
 say(guard(twice_half(7), -1));
 my(r= max([]));
-say(is_defined(r));
+say(r === null);
 _= twice_half(7);
 say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>-1
-False</code></td></tr>
+True</code></td></tr>
 <tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:33
   in (half at 3:22, twice_half at 8:4)</code></td></tr>
 </table></div>
@@ -721,11 +722,11 @@ full disk as the case (<code>write(f, d); say("saved")</code> must not say "save
 behaviour done with values: no new mechanism, <code>guard</code> is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: <code>state(x)</code>,
 <code>origin(x)</code>, a handler that is a function receiving the failure. A run-time error of an
-operator says why since generation 31 (<code>1/0</code> is <code class="long">error(1̈ /<wbr> 0: division by zero)̈</code>); <code>2 - 3</code>
-in section 6 is the state <code>underflow</code>, which carries no message.</p>
+operator says why since generation 31 (<code>1/0</code> is <code class="long">error(1̈ /<wbr> 0: division by zero)̈</code>); a <code>uint</code> below 0
+(section 6) says it with its two numbers.</p>
 <h2 id="13-positions-count-from-0-a-literal-negative-one-from-the-end">13. Positions count from 0, a literal negative one from the end</h2>
 <p>Lists are indexed from 0; a literal <code>-N</code> means <code>#__ - N</code>, where <code>__</code> is the list being
-indexed, so <code>v[-1]</code> is the last element; a computed position below 0 is the state <code>underflow</code>, not the
+indexed, so <code>v[-1]</code> is the last element; a computed position below 0 is an <code>error</code>, not the
 end of the list as in Python; several indices gather. A position
 out of range is an <code>error</code>, reading as well as storing.</p>
 <div class="ex"><table class="ex">
@@ -811,10 +812,10 @@ closed
 5</code></td></tr>
 </table></div>
 <p>A deferred function is called with the block's result, however the block ended; at an
-<code>exit</code> it gets <code>undef</code>.</p>
+<code>exit</code> it gets <code>null</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(log(r)= sayf(&quot;result %s&quot;, r)); { defer(log); 5 }</code></td><td class="r"><code>result 5, then 5</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer((r) -&gt; sayf(&quot;got %s&quot;, is_defined(r))); exit(3) }</code></td><td class="r"><code>got False</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer((r) -&gt; sayf(&quot;got %s&quot;, r)); exit(3) }</code></td><td class="r"><code>got null</code></td></tr>
 </table></div>
 <p>Reason (spec): a block is entered one way, at its top; "<code>defer</code> exists because there are
 many ways out". Status: built.</p>
@@ -823,9 +824,9 @@ many ways out". Status: built.</p>
 (the Unicode Standard's toUppercase is <code>str.[case: upper]</code>). A function that makes a text
 has <code>str.</code> in front; <code>to_</code> marks a new value, <code>is_</code> a question.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case: upper](&quot;abc&quot;), is_defined(max([]))]</code></td><td class="r"><code>[&quot;ABC&quot;,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.[case: upper](&quot;abc&quot;), max([]) === null]</code></td><td class="r"><code>[&quot;ABC&quot;,True]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.uc(&quot;abc&quot;)</code></td><td class="r"><code>1:1 error no function &#39;str.uc&#39;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(.alias isdef= is_defined); isdef(max([]))</code></td><td class="r"><code>False</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(.alias isdef= is_defined); my(line= str(stdin)); isdef(line)</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p>Reason (the author, generation 18): "The long names are the main names, the ones that the
 compiler will put in a normalized transformation of a script"; "shortnames leave the <code>core</code>, so
@@ -1048,7 +1049,7 @@ Rust keeps a mutable value on one thread too; C++, Java and Python leave the loc
 to the coder. Status: gp's names <code>parapply</code>, <code>parselect</code>, <code>parsum</code> and <code>parvector</code> were built and went again (2026-12-20), to keep the bare names few; <code>task(…)</code> and <code>t._await()</code> are built, <code>parfor</code> and <code>async</code> are not.</p>
 <h2 id="40-a-module-is-a-value">40. A module is a value</h2>
 <p><code>use</code> runs when the program is compiled and gives the module, a list of named fields; a
-module that ends undefined or <code>False</code> is refused, Perl's rule without its truthiness. A module
+module that ends in <code>null</code> or <code>False</code> is refused, Perl's rule without its truthiness. A module
 can't reach <code>__MAIN__</code>; there is no <code>our</code>, no <code>local</code>, no <code>CORE::GLOBAL</code>.
 <code>CORE.say</code> is the language's <code>say</code>, as Perl's <code>CORE::say</code>. Python's modules are objects
 that any code can change. Status: decided; the startup module is built, <code>__CORE__</code> is proposed and its spelling open

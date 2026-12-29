@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -278,7 +278,7 @@ the texts of v to the handle h, no newline; .\_print(…) standard output's
 <a id=".read"></a>
 ### `h._read(timeout)` (io)
 
-the rest of the handle h, read to its end, at most h.\[read.max:\] bytes (past it an error, never a cut); .\_read() standard input's; undef when nothing came within timeout seconds
+the rest of the handle h, read to its end, at most h.\[read.max:\] bytes (past it an error, never a cut); .\_read() standard input's; null when nothing came within timeout seconds
 
 <a id=".read.max"></a>
 ### `h.[read.max: n]` (io)
@@ -363,7 +363,7 @@ the text of the expression x as written, known when compiled
 <a id=".state"></a>
 ### `e.[state:]` (states)
 
-the name of the state e (in a guard's handler, the state taken): "error", "undef", "inf", …; several parts at once, e.\[state:, text:\], a record
+the name of the state e (in a guard's handler, the state taken): "error", "eod", "inf", …; several parts at once, e.\[state:, text:\], a record
 
 <a id=".sys"></a>
 ### `._sys` (program)
@@ -393,7 +393,7 @@ the id of the task t, a list of ints; .\_tid, the noun, the id of the task that 
 <a id=".timeout"></a>
 ### `._timeout(s, e)` (tasks)
 
-e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own; of a handle the setting h.\[timeout: s\], a new handle on the same stream whose reads are undef when nothing came within s seconds: str(stdin.\[timeout: 5\])
+e under a deadline s seconds on, never later than an outer one; past it the error \[timeout.expired\]; oo no deadline of its own; of a handle the setting h.\[timeout: s\], a new handle on the same stream whose reads are null when nothing came within s seconds: str(stdin.\[timeout: 5\])
 
 <a id=".try"></a>
 ### `t._try()` (tasks)
@@ -1049,8 +1049,6 @@ the column of v: a list of one-element rows (spec §7)
 > [[1], [2]]
 ```
 
-Calls: [`if`](#if)
-
 <a id="contfrac"></a>
 ### `contfrac(x)` (numbers)
 
@@ -1204,7 +1202,7 @@ the sum of the products of the elements of v and w at each place
 > 32
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`or`](#or), [`return`](#return), [`sum`](#sum)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`sum`](#sum)
 
 <a id="embed"></a>
 ### `embed("path")` (program)
@@ -1224,7 +1222,7 @@ the name space of the process's environment: env.get(name); .\_env the whole rec
 <a id="env.get"></a>
 ### `env.get(name)` (program)
 
-the value of the environment variable name, a str; undef where it is not set
+the value of the environment variable name, a str; null where it is not set
 
 <a id="error"></a>
 ### `error(msg, @v)` (program)
@@ -1256,7 +1254,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined)
 <a id="exit.status"></a>
 ### `exit.status()` (program)
 
-the status of the exit under way, in a defer or in a function a defer calls; undef while none is
+the status of the exit under way, in a defer or in a function a defer calls; null while none is
 
 <a id="exp"></a>
 ### `exp(x)` (numbers)
@@ -1285,7 +1283,7 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped)
 <a id="fold"></a>
 ### `fold(L, f, @a[...1])` (lists)
 
-f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: undef; of a record an element is its key and value together, .k and .v
+f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
 
 ```
 ? my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)
@@ -1473,7 +1471,7 @@ Calls: [`fs.tree.tree_below`](#fs.tree.tree_below), [`sort`](#sort)
 
 the first file in the folders of the search path path (PATH's
 
-form, split by ":", an empty one the folder the process works in) named name that this process may run, undef where none; a name with a / is itself: fs.tree.which("perl", env.get("PATH"))
+form, split by ":", an empty one the folder the process works in) named name that this process may run, null where none; a name with a / is itself: fs.tree.which("perl", env.get("PATH"))
 
 Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_runs`](#fs.tree.tree_runs), [`if`](#if), [`split`](#split)
 
@@ -1533,7 +1531,7 @@ the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, a has
 > 32
 ```
 
-Calls: [`__CORE__.sha256`](#__CORE__.sha256), [`if`](#if)
+Calls: [`__CORE__.sha256`](#__CORE__.sha256)
 
 <a id="hash.str"></a>
 ### `hash.str(hash.digest x)` (hash)
@@ -1696,7 +1694,7 @@ whether the name x has been assigned, unset otherwise
 <a id="is_defined"></a>
 ### `is_defined(x)` (states)
 
-whether x holds a value, no state (undef, unset, inf): a bool, the error passed on (is\_defined(1/0) is the error)
+whether x has a value, a bool: False for a slot none was given yet, my.mut(nat n), and past the end of an input; null is a value, x === null asks for it; an error is passed on (is\_defined(1/0) is the error)
 
 <a id="is_missing"></a>
 ### `is_missing(p)` (states)
@@ -1830,7 +1828,7 @@ the greatest of the arguments, or of the elements of a single list, all of one k
 > 7
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="min"></a>
 ### `min(@v[1...])` (numbers)
@@ -1842,7 +1840,7 @@ the least of the arguments, or of the elements of a single list, all of one kind
 > 3
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="mut"></a>
 ### `mut` (control)
@@ -2344,7 +2342,7 @@ the values a [`fold`](#fold) passes through, one per element of L
 > [b:2,a:3]
 ```
 
-Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if), [`return`](#return)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
 
 <a id="select"></a>
 ### `select(L, f)` (lists)
@@ -2397,7 +2395,7 @@ x times 2\^n, as in gp; of a whole x a negative n cuts towards 0
 <a id="signal"></a>
 ### `signal()` (tasks)
 
-the name of the signal that cancelled the run ("TERM", "INT", "HUP"), undef before; read in a defer
+the name of the signal that cancelled the run ("TERM", "INT", "HUP"), null before; read in a defer
 
 <a id="sint"></a>
 ### `sint(x)` (types)
@@ -2454,7 +2452,7 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [[b:3], [b:3,c:3]]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_le`](#__CORE__.sort_le), [`__CORE__.sorted_cmp`](#__CORE__.sorted_cmp), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="split"></a>
 ### `split(…)` (text)
@@ -2637,11 +2635,11 @@ after use(\_perlish): an alias of str.\[case: fold\] (spec §7a)
 <a id="str.index"></a>
 ### `str.index(s, t)` (text)
 
-the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); undef when s has none (2026-12-01, by the rules: no position stands for none)
+the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); null when s has none
 
 ```
-? [str.index("banana", "na"), str.index("banana", ""), is_defined(str.index("banana", "x"))]
-> [2,0,False]
+? [str.index("banana", "na"), str.index("banana", ""), str.index("banana", "x")]
+> [2,0,null]
 ```
 
 <a id="str.is_cased"></a>
@@ -2778,7 +2776,7 @@ v with the blocks at the ranges r1 and r2 traded (spec §5)
 > [4,5,3,1,2]
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if), [`return`](#return)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.part`](#__CORE__.part), [`__CORE__.range_ends`](#__CORE__.range_ends), [`__CORE__.slices`](#__CORE__.slices), [`__CORE__.slices_why`](#__CORE__.slices_why), [`error`](#error), [`if`](#if)
 
 <a id="sys"></a>
 ### `sys` (program)
@@ -3342,7 +3340,7 @@ Calls: [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 2\^n, n a bit number
 
-Calls: [`error`](#error), [`if`](#if)
+Calls: [`and`](#and), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.bit_sign"></a>
 ### `__CORE__.bit_sign(x, n)` (__CORE__)
@@ -3406,7 +3404,7 @@ Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#
 <a id="__CORE__.child_wait"></a>
 ### `__CORE__.child_wait(h, id, t)` (__CORE__)
 
-a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, undef or an error
+a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, nothing yet, or an error
 
 Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
@@ -3483,7 +3481,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.seq`](#__CORE__.seq), [`if`
 
 max and min: g over the elements, all of one kind (one compared with another)
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elements), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.others`](#__CORE__.others), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.far_down"></a>
 ### `__CORE__.far_down(L, i, s)` (__CORE__)
@@ -3518,7 +3516,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined)
 
 c = \[t, L\]: of a \[byte\] its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
+Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
 
 <a id="__CORE__.fmt_parts"></a>
 ### `__CORE__.fmt_parts(L, what)` (__CORE__)
@@ -3539,7 +3537,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
 
-Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`and`](#and), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
@@ -3593,7 +3591,7 @@ Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_no_settin
 <a id="__CORE__.h_item"></a>
 ### `__CORE__.h_item(id, k, name, t)` (__CORE__)
 
-the next item of the handle id, what str(h) gives (AJD, 2026-12-06; ASH 97, batch 127): up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set (ANS addition 4, batch 65); waited for at most t seconds (oo: for ever), undefined when nothing came in time; one read of the system asks for at most the buffer.size of k (356, batch 68)
+the next item of the handle id, what str(h) gives (AJD, 2026-12-06; ASH 97, batch 127): up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set (ANS addition 4, batch 65); waited for at most t seconds (oo: for ever), null when nothing came in time; one read of the system asks for at most the buffer.size of k (356, batch 68)
 
 Calls: [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.h_read_on`](#__CORE__.h_read_on), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3684,7 +3682,7 @@ Calls: [`__CORE__.cut_at`](#__CORE__.cut_at), [`__CORE__.h_cut`](#__CORE__.h_cut
 
 the caster of a handle into a str, str(h), a str slot, h.\_str in a chain (ASH 1, 97; batch 127): its next item; of open(…, raw: True), whose items are bytes, their text
 
-Calls: [`if`](#if), [`is_defined`](#is_defined), [`str`](#str)
+Calls: [`__CORE__.in_time`](#__CORE__.in_time), [`if`](#if), [`is_defined`](#is_defined), [`str`](#str)
 
 <a id="__CORE__.h_view_with"></a>
 ### `__CORE__.h_view_with(h, x, v)` (__CORE__)
@@ -3703,7 +3701,7 @@ Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.ha
 <a id="__CORE__.h_with"></a>
 ### `__CORE__.h_with(h, x, v)` (__CORE__)
 
-h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a template (re"…", t{…}), null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, undefined when nothing came in time, oo for ever (ARD); chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
+h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a template (re"…", t{…}), null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, null when nothing came in time, oo for ever (ARD); chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
 
 Calls: [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.h_view_with`](#__CORE__.h_view_with), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3801,6 +3799,13 @@ Calls: [`__CORE__.kind`](#__CORE__.kind)
 
 .\_id2msg(id) (decision 736), the text of a message id; built small: its input
 
+<a id="__CORE__.in_time"></a>
+### `__CORE__.in_time(r)` (__CORE__)
+
+what a cast of a handle gives where its read r gave no item (AVW, batch 140): the end of the input as it is, else the error that nothing came in time, as a str or a list takes no null
+
+Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.int_max"></a>
 ### `__CORE__.int_max(@v[1...])` (__CORE__)
 
@@ -3872,7 +3877,7 @@ the next item of the handle h for a round of a loop over it, for(x \<- h, …) o
 <a id="__CORE__.listen_handle"></a>
 ### `__CORE__.listen_handle(id, name)` (__CORE__)
 
-a listening socket, open(listen: \[port: n\]) (AOH, queue 369, batch 73): a handle whose items are connections, each a handle given once, for(c \<- srv, …); srv.\_read() waits for the next one, srv.\_read(timeout: s) at most s seconds, undefined when none came (batch 127); in a dry run none comes
+a listening socket, open(listen: \[port: n\]) (AOH, queue 369, batch 73): a handle whose items are connections, each a handle given once, for(c \<- srv, …); srv.\_read() waits for the next one, srv.\_read(timeout: s) at most s seconds, null when none came (batch 127); in a dry run none comes
 
 Calls: [`__CORE__.h_connection`](#__CORE__.h_connection), [`error`](#error)
 
@@ -4054,12 +4059,19 @@ the error of r.k= v where the record r has no part k, with the form how that add
 
 Calls: [`error`](#error), [`if`](#if), [`str`](#str)
 
+<a id="__CORE__.nonull"></a>
+### `__CORE__.nonull(ty, x)` (__CORE__)
+
+the error of a null in a slot of the type ty, which has none (AVH, batch 140); one word, as no\_null would tie every function that names null to it
+
+Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error)
+
 <a id="__CORE__.not_number"></a>
 ### `__CORE__.not_number(x)` (__CORE__)
 
-"" for a number, null or a value not defined, else what x is
+"" for a number or a value not defined, else what x is
 
-Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if)
 
 <a id="__CORE__.number"></a>
 ### `__CORE__.number(name, x)` (__CORE__)
@@ -4073,7 +4085,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 
 v, a value of the enum ty (queue 533): one of the values S; of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
+Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
 
 <a id="__CORE__.oo_parts"></a>
 ### `__CORE__.oo_parts(r, name, place)` (__CORE__)
@@ -4115,7 +4127,7 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 
 the program's name as opt writes it, the last part of its path; -e for -e (read only when needed: a core without .\_sys.program reads the rest)
 
-Calls: [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
+Calls: [`if`](#if), [`split`](#split)
 
 <a id="__CORE__.opt_spec"></a>
 ### `__CORE__.opt_spec(op, spec, operands)` (__CORE__)
@@ -4202,19 +4214,12 @@ Calls: [`if`](#if)
 
 v, a record of the type ty narrowed by its parts (queue 533): each part P names, \[\[part, values\], …\], one of its values
 
-Calls: [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for), [`if`](#if), [`return`](#return)
+Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for), [`if`](#if), [`return`](#return)
 
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)` (__CORE__)
 
 f of a and b, as a lazy element: an effect there is an error (YO.3)
-
-<a id="__CORE__.putundef"></a>
-### `__CORE__.putundef(L, k, v)` (__CORE__)
-
-L\[k\]= v where v, or another element of L, is undef, which a list and a record keep (batch 125); null is a value as any other (batch 131)
-
-Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`for`](#for), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.rand_count"></a>
 ### `__CORE__.rand_count(label, n)` (__CORE__)
@@ -4319,7 +4324,7 @@ Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`
 
 v, a number of the type ty (spec §6.3): inside one of the ranges R; of a list each element
 
-Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.retries_in"></a>
 ### `__CORE__.retries_in(r)` (__CORE__)
@@ -4492,7 +4497,7 @@ Calls: [`guard`](#guard), [`if`](#if)
 
 whether a goes before b, by r, what the comparison of a and b gave; op() the call as a message shows it
 
-Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.sort_size"></a>
 ### `__CORE__.sort_size(uint size)` (__CORE__)
@@ -4511,7 +4516,7 @@ what sort.\[tie: yes, tie.column: k\] says: whether those that equal the last on
 
 sort with options (ATG, batch 125), sort.\[by: f, size: n, tie: yes, tie.column: k\](L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.next_items`](#__CORE__.next_items), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_done`](#__CORE__.sort_done), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.next_items`](#__CORE__.next_items), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_done`](#__CORE__.sort_done), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.sorted"></a>
 ### `__CORE__.sorted(L, le)` (__CORE__)
@@ -4645,7 +4650,7 @@ str.contains: whether s holds t, as str.index finds it
 > [True,False]
 ```
 
-Calls: [`__CORE__.str_index`](#__CORE__.str_index), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.str_index`](#__CORE__.str_index)
 
 <a id="__CORE__.str_form"></a>
 ### `__CORE__.str_form(t, f)` (__CORE__)
@@ -4657,11 +4662,11 @@ Calls: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](
 <a id="__CORE__.str_index"></a>
 ### `__CORE__.str_index(s, t)` (__CORE__)
 
-str.index: the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); undef when s has none (2026-12-01, by the rules: no position stands for none)
+str.index: the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); null when s has none
 
 ```
-? [str.index("banana", "na"), str.index("banana", ""), is_defined(str.index("banana", "x"))]
-> [2,0,False]
+? [str.index("banana", "na"), str.index("banana", ""), str.index("banana", "x")]
+> [2,0,null]
 ```
 
 Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
@@ -4705,14 +4710,14 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 > [["one","two","three"], ["1","2"]]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if)
+Calls: [`__CORE__.str_args`](#__CORE__.str_args)
 
 <a id="__CORE__.str_substr"></a>
 ### `__CORE__.str_substr(s, i, @n[...1])` (__CORE__)
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`or`](#or), [`return`](#return), [`str`](#str)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.str_args`](#__CORE__.str_args), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.str_upper"></a>
 ### `__CORE__.str_upper(s)` (__CORE__)
@@ -4820,7 +4825,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 sum and prod: g over the elements of L (f\[0\] of each), from a
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.total_walk`](#__CORE__.total_walk), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`__CORE__.mapped`](#__CORE__.mapped), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.total_walk`](#__CORE__.total_walk), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.total_walk"></a>
 ### `__CORE__.total_walk(g, a, v)` (__CORE__)
@@ -4841,7 +4846,7 @@ Calls: [`__CORE__.transposed`](#__CORE__.transposed)
 
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
 
-Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if), [`return`](#return)
+Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.typed_rest"></a>
 ### `__CORE__.typed_rest(f, v)` (__CORE__)
@@ -4965,13 +4970,6 @@ warn(…) (A59.6), a line on standard error as a logger writes one, whatever its
 
 Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
 
-<a id="__CORE__.without"></a>
-### `__CORE__.without(L, k)` (__CORE__)
-
-L without its part k, a position or a key, where one of its values is undef, which stays (batch 128; the rest as the core has it)
-
-Calls: [`for`](#for), [`if`](#if)
-
 <a id="__CORE__.write_on"></a>
 ### `__CORE__.write_on(id, w)` (__CORE__)
 
@@ -5064,7 +5062,7 @@ Calls: [`floor`](#floor), [`if`](#if), [`while`](#while)
 <a id="format.fmt_digits"></a>
 ### `format.fmt_digits(c)` (format)
 
-the code of an unsigned conversion, or undef
+the code of an unsigned conversion, or null
 
 Calls: [`if`](#if)
 
@@ -5126,7 +5124,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`guard`](#guard), [`is
 
 a width and a precision at most 2\^31 - 1, printf's limit (queue 406, batch 75): never a wrap, an abort or a padding past what a process holds
 
-Calls: [`and`](#and), [`error`](#error), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`and`](#and), [`error`](#error), [`format.fmt_text`](#format.fmt_text), [`if`](#if)
 
 <a id="format.fmt_mark"></a>
 ### `format.fmt_mark(cv)` (format)
@@ -5159,7 +5157,7 @@ Calls: [`for`](#for), [`format.fmt_conv`](#format.fmt_conv), [`format.fmt_mark`]
 
 %s %c %u %x %X %o %b %B: \[text, value\]
 
-Calls: [`and`](#and), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_repeating`](#format.fmt_repeating), [`if`](#if), [`is_defined`](#is_defined), [`max`](#max), [`or`](#or), [`str`](#str)
+Calls: [`and`](#and), [`format.fmt_count`](#format.fmt_count), [`format.fmt_digits`](#format.fmt_digits), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_fraction`](#format.fmt_fraction), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_prefix`](#format.fmt_prefix), [`format.fmt_repeating`](#format.fmt_repeating), [`if`](#if), [`max`](#max), [`or`](#or), [`str`](#str)
 
 <a id="format.fmt_prefix"></a>
 ### `format.fmt_prefix(c)` (format)
@@ -5198,7 +5196,7 @@ Calls: [`and`](#and), [`if`](#if), [`or`](#or)
 
 %d %i %f %F %e %E %g %G: \[text, value\]
 
-Calls: [`and`](#and), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_round`](#format.fmt_round), [`if`](#if), [`is_defined`](#is_defined), [`max`](#max), [`or`](#or), [`pack`](#pack), [`sint`](#sint), [`str`](#str)
+Calls: [`and`](#and), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_exp10`](#format.fmt_exp10), [`format.fmt_frac`](#format.fmt_frac), [`format.fmt_none_of`](#format.fmt_none_of), [`format.fmt_round`](#format.fmt_round), [`if`](#if), [`max`](#max), [`or`](#or), [`pack`](#pack), [`sint`](#sint), [`str`](#str)
 
 <a id="format.fmt_text"></a>
 ### `format.fmt_text(cv)` (format)
@@ -5212,7 +5210,7 @@ Calls: [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_
 
 %T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy.EUR), with a width and - as %s; no precision, no other flag
 
-Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`grapheme`](#grapheme), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`grapheme`](#grapheme), [`if`](#if)
 
 <a id="format.fmt_unindex"></a>
 ### `format.fmt_unindex(s, v)` (format)
@@ -5233,7 +5231,7 @@ Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#fo
 
 %vd and its kin: the ordinals of the characters, joined by "."
 
-Calls: [`codepoint`](#codepoint), [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
+Calls: [`codepoint`](#codepoint), [`format.fmt_digits`](#format.fmt_digits), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str), [`template`](#template)
 
 <a id="fs.tree.tree_below"></a>
 ### `fs.tree.tree_below(d)` (fs.tree)

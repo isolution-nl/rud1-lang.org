@@ -341,13 +341,13 @@ ASCII.
 .SH EXIT STATUS
 .TP
 0
-the program ended with a defined value (\f[CR]False\f[R] too), or by
-\f[CR]exit(0)\f[R]; the REPL ended.
+the program ended with a value (\f[CR]False\f[R] and \f[CR]null\f[R]
+too), or by \f[CR]exit(0)\f[R]; the REPL ended.
 .TP
 1
-a compile error; a program whose last value is not defined
-(\f[CR]undef\f[R], an error: \f[CR]we exited <state> at L:C\f[R] on
-standard error); out of fuel or out of steps.
+a compile error; a program that ended in an error or another state
+(\f[CR]we exited <state> at L:C\f[R] on standard error); out of fuel or
+out of steps.
 .TP
 2
 a wrong command line: an unknown option, a missing argument, options

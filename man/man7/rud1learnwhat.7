@@ -43,7 +43,7 @@ a value):
 ? [x\(ha2 | x <\- [1..10], !(x % 3)]
 > [9,36,81]
 ? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), \(dqodd\(dq)]
-> [5,\(dqodd\(dq]
+> [5,null]
 .EE
 .PP
 Why so strict?

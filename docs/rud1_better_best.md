@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -32,14 +32,14 @@ means C++, Rust, Java, Perl, Python and gp.
 | 3 | immutable by default, `my.mut(…)` | Rust, Haskell | C++, Java, Perl, Python, gp | built |
 | 4 | undeclared names, call counts and argument names are compile errors | C++, Rust, Java; Perl's `strict` for names | Python, gp | built |
 | 5 | whole numbers of any size, exact rationals; no float that rounds | gp, Haskell, Raku; Python for whole numbers; Julia for rationals | C++, Rust, Java, Perl, Julia (`Int` wraps) | built |
-| 6 | `3 - 5` of `uint`s is `underflow`, not a wrap | Rust in a debug build (a panic) | C++ (wraps), Java and Python (no unsigned type) | built |
+| 6 | a `uint` below 0 is an `error`, not a wrap | Rust in a debug build (a panic) | C++ (wraps), Java and Python (no unsigned type) | built |
 | 7 | Euclidean `//` and `%` | gp, Rust's `rem_euclid` | C++, Java, Rust (truncate), Python, Raku, Lua (floor), Perl (both) | built |
 | 8 | `0177` is an error, octal `\o{177}`, hex `\x{7F}` | Python (refuses `0177`) | C++, Java, Perl (127), gp, Rust (177) | built |
 | 9 | a strict `bool`: no arithmetic, the only condition | Rust, Java | C++, Perl, Python, gp | built |
 | 10 | `==` across families an `error`, `===` identity | gp's `===`; Rust (a type error) | Python, Perl, Java | built |
 | 11 | comparisons chain in one direction | Python; Perl, Raku, Julia (both directions) | C++, Rust, Java, Haskell, gp | built |
 | 12 | errors are states of a value; `guard`, no exceptions | Rust's `Result`, Go | C++, Java, Perl, Python, gp | built |
-| 13 | from 0; a literal `-1` from the end, a computed one `underflow` | Python, Perl (literal) | gp (from 1), Python and Perl (computed) | built |
+| 13 | from 0; a literal `-1` from the end, a computed one an `error` | Python, Perl (literal) | gp (from 1), Python and Perl (computed) | built |
 | 14 | ranges hold both ends, a step after `;`, splice | gp, Perl, Raku | Python, Rust (half-open) | built |
 | 15 | lazy lists, endless ones | Haskell, Raku | gp, Perl, Python lists | built |
 | 16 | `_+_` is `+` as a value, sealed | Haskell `(+)`, Raku | the rest | built |
@@ -193,7 +193,8 @@ release build, as C++ does.
 
 Reason (history, generation 11): the author reasons from full types, `nat 3 - nat 5` "will
 of course error in nat-context but not in int-context"; a `uint - uint` of type `sint` with a
-checked narrowing was rejected as "too lax in several places". Status: the state `underflow` (generation 38) and the
+checked narrowing was rejected as "too lax in several places". Status: a `uint` below 0 is an `error` at its subtraction that names both ways out, `+a - b` and a slot
+of the type `int` (batch 140; the state `underflow` before), the
 prefix `+` are built, and so is a `sint` context from a declared type
 (`my(sint d= a - b)`, a `sint` parameter or return type), which widens the operands first (generation 45).
 
@@ -298,11 +299,11 @@ Status: built.
 
 ## 12. Errors are states of a value, not exceptions
 
-A result is a value, or a state with an origin. `undef` is soft: it is bound, passed and
-combined, and the code around it goes on. `error` is hard: it ends each sequence, loop and
+A result is a value, or a state with an origin. What is evaluated and has nothing to give, `max([])`, an
+`if` not taken, is the value `null`: it is bound and passed, and to compute with it is an `error`. `error` is hard: it ends each sequence, loop and
 call around it, up to the nearest `guard(x, h)`, which gives `h` in its place. Each call
 that an `error` ends is added to its stack. There is no `throw`, no `try`, no `return`. A
-state is no value: it has no literal and no `==`; `is_defined(x)` asks.
+state is no value: it has no literal and no `==`.
 
 ```text
 [rud1]
@@ -312,7 +313,7 @@ my
 );
 say(guard(twice_half(7), -1));
 my(r= max([]));
-say(is_defined(r));
+say(r === null);
 _= twice_half(7);
 say("not reached")
 ```
@@ -321,7 +322,7 @@ Output:
 
 ```text
 -1
-False
+True
 ```
 
 Standard error:
@@ -338,13 +339,13 @@ full disk as the case (`write(f, d); say("saved")` must not say "saved"). "It is
 behaviour done with values: no new mechanism, `guard` is the catch, a defer the cleanup."
 Status: built; the stopping is proved in Lean per evaluation step. Not built: `state(x)`,
 `origin(x)`, a handler that is a function receiving the failure. A run-time error of an
-operator says why since generation 31 (`1/0` is `error(1̈ / 0: division by zero)̈`); `2 - 3`
-in section 6 is the state `underflow`, which carries no message.
+operator says why since generation 31 (`1/0` is `error(1̈ / 0: division by zero)̈`); a `uint` below 0
+(section 6) says it with its two numbers.
 
 ## 13. Positions count from 0, a literal negative one from the end
 
 Lists are indexed from 0; a literal `-N` means `#__ - N`, where `__` is the list being
-indexed, so `v[-1]` is the last element; a computed position below 0 is the state `underflow`, not the
+indexed, so `v[-1]` is the last element; a computed position below 0 is an `error`, not the
 end of the list as in Python; several indices gather. A position
 out of range is an `error`, reading as well as storing.
 
@@ -465,11 +466,11 @@ closed
 ```
 
 A deferred function is called with the block's result, however the block ended; at an
-`exit` it gets `undef`.
+`exit` it gets `null`.
 
 ```text
 [rud1] my(log(r)= sayf("result %s", r)); { defer(log); 5 }  \\> result 5, then 5
-[rud1] { defer((r) -> sayf("got %s", is_defined(r))); exit(3) }  \\> got False
+[rud1] { defer((r) -> sayf("got %s", r)); exit(3) }  \\> got null
 ```
 
 Reason (spec): a block is entered one way, at its top; "`defer` exists because there are
@@ -482,9 +483,9 @@ The names of the language are full words, taken from the standards where they ha
 has `str.` in front; `to_` marks a new value, `is_` a question.
 
 ```text
-[rud1] [str.[case: upper]("abc"), is_defined(max([]))]  \\> ["ABC",False]
+[rud1] [str.[case: upper]("abc"), max([]) === null]  \\> ["ABC",True]
 [rud1] str.uc("abc")  \\> 1:1 error no function 'str.uc'
-[rud1] my(.alias isdef= is_defined); isdef(max([]))  \\> False
+[rud1] my(.alias isdef= is_defined); my(line= str(stdin)); isdef(line)  \\> False
 ```
 
 Reason (the author, generation 18): "The long names are the main names, the ones that the
@@ -795,7 +796,7 @@ to the coder. Status: gp's names `parapply`, `parselect`, `parsum` and `parvecto
 ## 40. A module is a value
 
 `use` runs when the program is compiled and gives the module, a list of named fields; a
-module that ends undefined or `False` is refused, Perl's rule without its truthiness. A module
+module that ends in `null` or `False` is refused, Perl's rule without its truthiness. A module
 can't reach `__MAIN__`; there is no `our`, no `local`, no `CORE::GLOBAL`.
 `CORE.say` is the language's `say`, as Perl's `CORE::say`. Python's modules are objects
 that any code can change. Status: decided; the startup module is built, `__CORE__` is proposed and its spelling open

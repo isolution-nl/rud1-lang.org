@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -257,7 +257,7 @@ low: sort the stamps
 ## Lists and records
 
 **Indexing.** Positions count from 0; a literal negative one counts from the end (`v[-1]` is
-`v[#__ - 1]`, `__` the list being indexed); a computed one below 0 is the state `underflow`.
+`v[#__ - 1]`, `__` the list being indexed); a computed one below 0 is an `error`.
 
 ```text
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]  \\> [10,40, [20,30],4]
@@ -495,7 +495,7 @@ Exit status: 1.
 at the end of input are not defined (the second line: run with an empty standard input).
 
 ```text
-[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,False]
+[rud1] my(r); [is_defined(r), is_defined(1), is_defined(max([]))]  \\> [False,True,True]
 [rud1] is_defined(str(stdin))  \\> False
 ```
 

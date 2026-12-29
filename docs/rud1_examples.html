@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -374,7 +374,7 @@ low: sort the stamps
 </table></div>
 <h2 id="lists-and-records">Lists and records</h2>
 <p><strong>Indexing.</strong> Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is
-<code>v[#__ - 1]</code>, <code>__</code> the list being indexed); a computed one below 0 is the state <code>underflow</code>.</p>
+<code>v[#__ - 1]</code>, <code>__</code> the list being indexed); a computed one below 0 is an <code>error</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]</code></td><td class="r"><code>[10,40, [20,30],4]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(v= [1, 2, 3]); v[1]= 9; v~= [4]; v</code></td><td class="r"><code>[1,9,3,4]</code></td></tr>
@@ -544,7 +544,7 @@ say(&quot;not reached&quot;);</code></td><td class="r"></td></tr>
 <p><strong><code>is_defined</code>.</strong> A name declared without a value, <code>max</code> of an empty list and <code>str(stdin)</code>
 at the end of input are not defined (the second line: run with an empty standard input).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); [is_defined(r), is_defined(1), is_defined(max([]))]</code></td><td class="r"><code>[False,True,False]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(r); [is_defined(r), is_defined(1), is_defined(max([]))]</code></td><td class="r"><code>[False,True,True]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>is_defined(str(stdin))</code></td><td class="r"><code>False</code></td></tr>
 </table></div>
 <p><strong><code>defer</code> and <code>exit</code>.</strong> What a block defers runs when the block ends, the last deferred

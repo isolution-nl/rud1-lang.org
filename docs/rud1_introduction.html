@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -215,7 +215,7 @@ holds the proofs about the language's rules; the release is the executable <code
 C++ runtime that gives the same answers on the whole test corpus.</p>
 <h2 id="the-first-release">The first release</h2>
 <div class="tw"><table>
-<colgroup><col style="width:56.8%"><col style="width:43.2%"></colgroup>
+<colgroup><col style="width:56.6%"><col style="width:43.4%"></colgroup>
 
 <thead>
 <tr>
@@ -241,7 +241,7 @@ C++ runtime that gives the same answers on the whole test corpus.</p>
 <td style="text-align: left;">built</td>
 </tr>
 <tr>
-<td style="text-align: left;">results with a state (<code>error</code>, <code>undef</code>, <code>underflow</code>, …) instead of exceptions</td>
+<td style="text-align: left;">results with a state (<code>error</code>, <code>eod</code>, …) instead of exceptions</td>
 <td style="text-align: left;">built</td>
 </tr>
 <tr>
@@ -358,8 +358,8 @@ power. The REPL shows a whole number from <math xmlns="http://www.w3.org/1998/Ma
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[2^100, 2^-3, -3^2]</code></td><td class="r"><code>[2^100,0.125,-9]</code></td></tr>
 </table></div>
 <p>Sound all over: a value is what it says, or there is none. A <code>uint</code> minus a larger <code>uint</code>
-does not silently become a negative number, which protects an index; the result is the state
-<code>underflow</code> ("Errors are states"). A sum with a negative number, a prefix <code>+</code>, or the cast
+does not silently become a negative number, which protects an index; it is an
+<code>error</code> at the subtraction ("Errors are states"). A sum with a negative number, a prefix <code>+</code>, or the cast
 <code>sint(…)</code> gives the <code>sint</code>, and so do literals alone, folded when compiled:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[3 + -5, sint(3) - 5, +3 - 5, 3 - 5]</code></td><td class="r"><code>[-2,-2,-2,-2]</code></td></tr>
@@ -475,8 +475,9 @@ Each part can be a sequence with <code>;</code>.</p>
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fizzbuzz(i) | i &lt;- [9..15]]</code></td><td class="r"><code>[&quot;Fizz&quot;,&quot;Buzz&quot;,11,&quot;Fizz&quot;,13,14,&quot;FizzBuzz&quot;]</code></td></tr>
 </table></div>
-<p>An <code>if</code> without an "else" whose condition is false has no value: its result is <code>undef</code>
-("Errors are states").</p>
+<p>An <code>if</code> without an "else" whose condition is false gives <code>null</code>, "nothing
+there": <code>x === null</code> asks for it, a condition takes it as <code>False</code>, and to compute with it is an <code>error</code>, so a
+forgotten "else" shows itself where it was forgotten.</p>
 <p><code>while(c, body)</code> runs <code>body</code> as long as <code>c</code> is true; <code>do {body} until c</code> runs it and then
 tests (C's <code>do</code>, the body its own scope, <code>c</code> outside it). <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
 list. The counter is immutable in the body; a loop that changes its counter is a <code>while</code>.</p>
@@ -497,9 +498,8 @@ list. The counter is immutable in the body; a loop that changes its counter is a
 </table></div>
 <p><code>r</code> gets its value, and so its kind, at its declaration: a compound assignment such as
 <code>r~= […]</code> to a <code>mut</code> that has no value yet is a compile error.</p>
-<p>A loop has a value: that of its last round, or what <code>leave(, v)</code> gives it, and <code>undef</code> when
-no round ran. A script that ends in a loop is done, no round run or many; one that ends in an <code>if</code> without
-"else" can end without a value, which is a failure ("Errors are states"), and one that ends in a <code>for</code> whose body gives a
+<p>A loop has a value: that of its last round, or what <code>leave(, v)</code> gives it, and <code>null</code> when
+no round ran. A script that ends in a loop is done, no round run or many; one that ends in a <code>for</code> whose body gives a
 value in each round drops those values (a body that writes, <code>say(…)</code>, gives none to keep). The
 compiler warns on every run:</p>
 <div class="ex"><table class="ex">
@@ -641,11 +641,9 @@ function of the <code>str</code> family, is decided.</p>
 <h2 id="errors-are-states">Errors are states</h2>
 <p>Every result has a state. A value is a result in the state <code>def</code>. The states met first:</p>
 <ul>
-<li><code>undef</code>: there is no value. An <code>if</code> without "else" whose condition was false, a loop
-without a round, <code>max([])</code>, <code>str(stdin)</code> at the end of the input.</li>
-<li><code>underflow</code>: a <code>uint</code> that would go below 0, or a read that runs short at the end of
-the input.</li>
-<li><code>error</code>: something went wrong. <code>1/0</code>, a position outside a list, a text
+<li><code>eod</code>: the end of the data, <code>str(stdin)</code> at the end of the input.</li>
+<li><code>underflow</code>: a read that runs short at the end of the input, or a machine number, a <code>u8</code>, below its bottom.</li>
+<li><code>error</code>: something went wrong. <code>1/0</code>, a <code>uint</code> that would go below 0, a position outside a list, a sum with <code>null</code>, a text
 that is no number in <code>uint(s)</code>, and <code>error("message")</code> in your own code.</li>
 </ul>
 <p>A state is no value: there is no literal for one and no <code>==</code> against one. An <code>error</code> ends
@@ -655,9 +653,9 @@ are no exceptions, and no <code>return</code>: <code>guard(x, fallback)</code> i
 <code>fallback</code>, which is not evaluated before it is needed. <code>is_defined(x)</code> tells whether a result
 is there, for the states below <code>error</code>; an <code>error</code> passes through it.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,&quot;odd&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), half(7), half(7) === null]</code></td><td class="r"><code>[5,null,True]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint(&quot;12x&quot;), 0)]</code></td><td class="r"><code>[-1,0,0]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[is_defined(max([])), guard(is_defined(1/0), &quot;an error&quot;)]</code></td><td class="r"><code>[False,&quot;an error&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[is_defined(max([])), guard(is_defined(1/0), &quot;an error&quot;)]</code></td><td class="r"><code>[True,&quot;an error&quot;]</code></td></tr>
 </table></div>
 <p>A program whose last value is not defined ends with the dying message on standard error,
 <code class="long">we exited &lt;state&gt; at file:line:column</code>, with the calls that led there, and with exit status 1.

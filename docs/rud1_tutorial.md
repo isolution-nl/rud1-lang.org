@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -78,11 +78,12 @@ say(1961 - born);
 Standard error:
 
 ```text
-we exited <underflow> at 004.rud:2:5
+004.rud:2:5 error 1961 - 1990 is below 0, no nat: write +a - b, or give it a slot of the type int, my(int d= a - b), known when compiled [E0dc916]
 ```
 
-A `nat` is a natural number; it has no -29. rud1 does not hand you a wrong number: the result
-is the state `underflow`, and the run stops where it was made. Say that a negative is meant:
+A `nat` is a natural number; it has no -29. rud1 does not hand you a wrong number: it
+stops at the subtraction and says what to write. Here it knows both years before the program runs, so it does not even
+start. Say that a negative is meant:
 
 ```text
 [rud1]
@@ -159,8 +160,8 @@ say(at_zero(shares));
 3
 ```
 
-Leave out the `int(…)` and it ends in `<underflow>`, as in step 3: `q[0] - p[0]` goes below
-zero on `nat`s. The state caught the mistake before it became a wrong secret.
+Leave out the `int(…)` and it ends in that same error, as in step 3: `q[0] - p[0]` goes below
+zero on `nat`s. The error caught the mistake before it became a wrong secret.
 
 ## Rules as data
 

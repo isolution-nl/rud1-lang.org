@@ -91,8 +91,8 @@ row is a form and the core's form it is another way of writing.
   (it reads a file beside the program)
 - `embed.dir("data")` (the core's `._embed.dir("data")`): the files of a folder, read when compiled, by their names
   (it reads a folder beside the program)
-- `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; undef when it is not set
-  e.g. `is_defined(env.get("HOME"))` is `True`
+- `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; null when it is not set
+  e.g. `env.get("HOME") !== null` is `True`
 - `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
   e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
 - `process.[start:]` (the core's `._process.[start:]`): when the run started
@@ -193,8 +193,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `xor(True, False)` is `True`
 - `guard(x, h)` (the same as `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
   e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
-- `is_defined(x)` (the same as `x._is_defined()`): whether x is a value (not undef)
-  e.g. `is_defined(str.index("banana", "x"))` is `False`
+- `is_defined(x)` (the same as `x._is_defined()`): whether x is a value: False past the end of an input, and of a .mut name not set yet; null is a value, x === null asks for it
+  e.g. `[is_defined(null), str.index("banana", "x") === null]` is `[True,True]`
 - `abs(x)` (the same as `x._abs()`): the absolute value
   e.g. `abs(-7/2)` is `3.5`
 - `warn(x)` (the same as `x._warn()`): writes x to standard error, with the time and the place; its value x; logger.info(x), logger.debug(x), … have levels, a name and a handle of their own (logger.[name: "shop", level: debug, to: h]); the bit functions come with use(bit, __MAIN__)
@@ -237,7 +237,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
 - `timer(s)` (the same as `s._timer()`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
   e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
-- `exit.status()`: the status of the exit under way, in a defer; undef while none
+- `exit.status()`: the status of the exit under way, in a defer; null while none
   (it is read while the run ends)
 - `round.half.even(x)`: round's name space: a half to the even one
   e.g. `round.half.even(5/2)` is `2`
@@ -305,7 +305,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `["web", "db", "mail"]._except(["db"])` is `["web","mail"]`
 - `floor(x, @step[...1])` (the same as `x._floor(@step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
   e.g. `floor(-1/2)` is `-1`
-- `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: undef; of a record an element is its key and value together, .k and .v
+- `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
 - `gcd(x, @y[...1])` (the same as `x._gcd(@y[...1])`): the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
   e.g. `gcd(12, 18)` is `6`
@@ -637,7 +637,7 @@ $ rud1 -e 'my.mut(n= 0); for(x <- [1, 2], n+= x); say(n);'
 3
 ```
 
-A slice takes both its bounds; an index outside the list is an error, not undef:
+A slice takes both its bounds; an index outside the list is an error, not null:
 
 ```sh
 $ rud1 -e 'my(L= [1, 2, 3]); say(L[1 ..]);'

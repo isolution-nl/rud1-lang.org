@@ -92,12 +92,14 @@ say(1961 \- born);
 Standard error:
 .IP
 .EX
-we exited <underflow> at 004.rud:2:5
+004.rud:2:5 error 1961 \- 1990 is below 0, no nat: write +a \- b, or give it a slot of the type int, my(int d= a \- b), known when compiled [E0dc916]
 .EE
 .PP
 A \f[CR]nat\f[R] is a natural number; it has no \-29.
-rud1 does not hand you a wrong number: the result is the state
-\f[CR]underflow\f[R], and the run stops where it was made.
+rud1 does not hand you a wrong number: it stops at the subtraction and
+says what to write.
+Here it knows both years before the program runs, so it does not even
+start.
 Say that a negative is meant:
 .IP
 .EX
@@ -175,10 +177,9 @@ say(at_zero(shares));
 3
 .EE
 .PP
-Leave out the \f[CR]int(\&...)\f[R] and it ends in
-\f[CR]<underflow>\f[R], as in step 3: \f[CR]q[0] \- p[0]\f[R] goes below
-zero on \f[CR]nat\f[R]s.
-The state caught the mistake before it became a wrong secret.
+Leave out the \f[CR]int(\&...)\f[R] and it ends in that same error, as
+in step 3: \f[CR]q[0] \- p[0]\f[R] goes below zero on \f[CR]nat\f[R]s.
+The error caught the mistake before it became a wrong secret.
 .SH Rules as data
 Ann writes her rule: herself, or Dee together with one of her children.
 A rule is a record, built by two small functions, and judged by a third:

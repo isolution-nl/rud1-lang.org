@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -243,9 +243,10 @@ say(1961 - born);</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code class="long">we exited &lt;underflow&gt; at 004.rud:2:5</code></pre>
-<p>A <code>nat</code> is a natural number; it has no -29. rud1 does not hand you a wrong number: the result
-is the state <code>underflow</code>, and the run stops where it was made. Say that a negative is meant:</p>
+<pre class="text"><code class="long">004.rud:2:5 error 1961 - 1990 is below 0, no nat: write +a - b, or give it a slot of the type int, my(int d= a - b), known when compiled [E0dc916]</code></pre>
+<p>A <code>nat</code> is a natural number; it has no -29. rud1 does not hand you a wrong number: it
+stops at the subtraction and says what to write. Here it knows both years before the program runs, so it does not even
+start. Say that a negative is meant:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(born= nat(1990));
 say(int(1961) - born);</code></td><td class="r"></td></tr>
@@ -295,8 +296,8 @@ at 0 is the secret. In exact fractions, Lagrange's formula fits on a screen:</p>
 say(at_zero(shares));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code>3</code></pre>
-<p>Leave out the <code>int(…)</code> and it ends in <code>&lt;underflow&gt;</code>, as in step 3: <code>q[0] - p[0]</code> goes below
-zero on <code>nat</code>s. The state caught the mistake before it became a wrong secret.</p>
+<p>Leave out the <code>int(…)</code> and it ends in that same error, as in step 3: <code>q[0] - p[0]</code> goes below
+zero on <code>nat</code>s. The error caught the mistake before it became a wrong secret.</p>
 <h2 id="rules-as-data">Rules as data</h2>
 <p>Ann writes her rule: herself, or Dee together with one of her children.
 A rule is a record, built by two small functions, and judged by a third:</p>

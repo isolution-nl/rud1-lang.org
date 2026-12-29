@@ -398,8 +398,8 @@ the texts of v to the handle h, no newline; ._print(\&...)
 standard output\(aqs
 .SS \f[CB]h._read(timeout)\f[B] (io)
 the rest of the handle h, read to its end, at most h.[read.max:] bytes
-(past it an error, never a cut); ._read() standard input\(aqs; undef
-when nothing came within timeout seconds
+(past it an error, never a cut); ._read() standard input\(aqs; null when
+nothing came within timeout seconds
 .SS \f[CB]h.[read.max: n]\f[B] (io)
 the most bytes h._read(), [str](h) and str(h.[sep: null]) take, 4 MiB
 (4194304) by default, past it an error naming the way out (read in
@@ -464,7 +464,7 @@ task
 the text of the expression x as written, known when compiled
 .SS \f[CB]e.[state:]\f[B] (states)
 the name of the state e (in a guard\(aqs handler, the state taken):
-\(dqerror\(dq, \(dqundef\(dq, \(dqinf\(dq, \&...; several parts at once,
+\(dqerror\(dq, \(dqeod\(dq, \(dqinf\(dq, \&...; several parts at once,
 e.[state:, text:], a record
 .SS \f[CB]._sys\f[B] (program)
 what the system gives, read only: [exit, signal, fd, arg, program];
@@ -486,7 +486,7 @@ task that runs
 e under a deadline s seconds on, never later than an outer one; past it
 the error [timeout.expired]; oo no deadline of its own; of a handle the
 setting h.[timeout: s], a new handle on the same stream whose reads are
-undef when nothing came within s seconds: str(stdin.[timeout: 5])
+null when nothing came within s seconds: str(stdin.[timeout: 5])
 .SS \f[CB]t._try()\f[B] (tasks)
 the tries of the child\-process t so far, its retries counted
 .SS \f[CB]h._write(x)\f[B] (io)
@@ -1178,8 +1178,6 @@ the column of v: a list of one\-element rows (spec \(sc7)
 ? my(v= [1, 2]); col(v)
 > [[1], [2]]
 .EE
-.PP
-Calls: \f[CR]if\f[R]
 .SS \f[CB]contfrac(x)\f[B] (numbers)
 the regular continued fraction of x: contfrac(1/3) is [0,3]
 .SS \f[CB]contfrac.nearest(x)\f[B] (numbers)
@@ -1342,7 +1340,7 @@ the sum of the products of the elements of v and w at each place
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R], \f[CR]return\f[R], \f[CR]sum\f[R]
+\f[CR]sum\f[R]
 .SS \f[CB]embed(\(dqpath\(dq)\f[B] (program)
 the bytes of the file at path, read when the program is compiled, so the
 run needs no file
@@ -1353,7 +1351,7 @@ bytes]
 the name space of the process\(aqs environment: env.get(name); ._env the
 whole record, [key](._env) its names
 .SS \f[CB]env.get(name)\f[B] (program)
-the value of the environment variable name, a str; undef where it is not
+the value of the environment variable name, a str; null where it is not
 set
 .SS \f[CB]error(msg, \(atv)\f[B] (program)
 the error state with the message msg: the run ends with it unless a
@@ -1375,7 +1373,7 @@ a message that is not defined: the host writes its dying message
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]exit.status()\f[B] (program)
 the status of the exit under way, in a defer or in a function a defer
-calls; undef while none is
+calls; null while none is
 .SS \f[CB]exp(x)\f[B] (numbers)
 e to the power x, exact: exp(0) is 1, exp(1) is e
 .SS \f[CB]f64(x)\f[B] (types)
@@ -1396,7 +1394,7 @@ Calls: \f[CR]__CORE__.stepped\f[R]
 .SS \f[CB]fold(L, f, \(ata[...1])\f[B] (lists)
 f of the result so far and each element of L in turn, from the first
 element\(aqs value or from the start a; fold(L, f) of an empty list:
-undef; of a record an element is its key and value together, .k and .v
+null; of a record an element is its key and value together, .k and .v
 .IP
 .EX
 ? my(L= [1, 2, 3, 4]); fold(L, (a, b) \-> a + b)
@@ -1562,7 +1560,7 @@ Calls: \f[CR]fs.tree.tree_below\f[R], \f[CR]sort\f[R]
 the first file in the folders of the search path path (PATH\(aqs
 .PP
 form, split by \(dq:\(dq, an empty one the folder the process works in)
-named name that this process may run, undef where none; a name with a /
+named name that this process may run, null where none; a name with a /
 is itself: fs.tree.which(\(dqperl\(dq, env.get(\(dqPATH\(dq))
 .PP
 Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
@@ -1624,7 +1622,7 @@ bytes x, a hash.digest of 32 bytes
 > 32
 .EE
 .PP
-Calls: \f[CR]__CORE__.sha256\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.sha256\f[R]
 .SS \f[CB]hash.str(hash.digest x)\f[B] (hash)
 a digest as lower\-case hex digits, two a byte
 .IP
@@ -1759,8 +1757,9 @@ a set a set
 .SS \f[CB]is_assigned(x)\f[B] (states)
 whether the name x has been assigned, unset otherwise
 .SS \f[CB]is_defined(x)\f[B] (states)
-whether x holds a value, no state (undef, unset, inf): a bool, the error
-passed on (is_defined(1/0) is the error)
+whether x has a value, a bool: False for a slot none was given yet,
+my.mut(nat n), and past the end of an input; null is a value, x === null
+asks for it; an error is passed on (is_defined(1/0) is the error)
 .SS \f[CB]is_missing(p)\f[B] (states)
 whether the optional parameter p was left out of the call
 .SS \f[CB]key(x)\f[B] (types)
@@ -1905,8 +1904,7 @@ of one kind
 > 7
 .EE
 .PP
-Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]or\f[R]
+Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]min(\(atv[1...])\f[B] (numbers)
 the least of the arguments, or of the elements of a single list, all of
 one kind
@@ -1916,8 +1914,7 @@ one kind
 > 3
 .EE
 .PP
-Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]or\f[R]
+Calls: \f[CR]__CORE__.extreme\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]mut\f[B] (control)
 a word of a declaration: my.mut(i= 0) or my(.mut i= 0), a name that may
 be assigned again
@@ -2338,7 +2335,7 @@ the values a \f[CR]fold\f[R] passes through, one per element of L
 .PP
 Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
 \f[CR]__CORE__.walked\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
-\f[CR]if\f[R], \f[CR]return\f[R]
+\f[CR]if\f[R]
 .SS \f[CB]select(L, f)\f[B] (lists)
 the elements of L for which f holds, lazily, as [x | x <\- L, f(x)];
 apply(select(L, f), g) as [g(x) | x <\- L, f(x)] (gp\(aqs select; ZN;
@@ -2385,7 +2382,7 @@ x times 2\(han, as in gp; of a whole x a negative n cuts towards 0
 .EE
 .SS \f[CB]signal()\f[B] (tasks)
 the name of the signal that cancelled the run (\(dqTERM\(dq,
-\(dqINT\(dq, \(dqHUP\(dq), undef before; read in a defer
+\(dqINT\(dq, \(dqHUP\(dq), null before; read in a defer
 .SS \f[CB]sint(x)\f[B] (types)
 x as a whole number with a sign, sint(\(dq\-12\(dq) \-12 (the str read),
 of bytes the signed bytes; sint() the type; int its alias
@@ -2442,8 +2439,7 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.packed\f[R],
 \f[CR]__CORE__.pure\f[R], \f[CR]__CORE__.seq\f[R],
 \f[CR]__CORE__.sort_le\f[R], \f[CR]__CORE__.sorted_cmp\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
-\f[CR]or\f[R]
+\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]split(\&...)\f[B] (text)
 an alias (spec \(sc7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split
@@ -2615,12 +2611,11 @@ after use(_perlish): an alias of str.[case: fold] (spec \(sc7a)
 .SS \f[CB]str.index(s, t)\f[B] (text)
 the position of the first t in s, counted in characters as str.substr
 counts them, a match being whole characters each == its own (canonically
-equivalent); undef when s has none (2026\-12\-01, by the rules: no
-position stands for none)
+equivalent); null when s has none
 .IP
 .EX
-? [str.index(\(dqbanana\(dq, \(dqna\(dq), str.index(\(dqbanana\(dq, \(dq\(dq), is_defined(str.index(\(dqbanana\(dq, \(dqx\(dq))]
-> [2,0,False]
+? [str.index(\(dqbanana\(dq, \(dqna\(dq), str.index(\(dqbanana\(dq, \(dq\(dq), str.index(\(dqbanana\(dq, \(dqx\(dq)]
+> [2,0,null]
 .EE
 .SS \f[CB]str.is_cased(s)\f[B] (text)
 whether case mapping changes s: it is not both its own lower and its own
@@ -2740,8 +2735,7 @@ v with the blocks at the ranges r1 and r2 traded (spec \(sc5)
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.part\f[R],
 \f[CR]__CORE__.range_ends\f[R], \f[CR]__CORE__.slices\f[R],
-\f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]return\f[R]
+\f[CR]__CORE__.slices_why\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]sys\f[B] (program)
 what the system gives, read only: sys.arg the program\(aqs arguments,
 sys.program its path, sys.exit.max the largest exit value,
@@ -3165,7 +3159,7 @@ Calls: \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.bit(op, n)\f[B] (\f[B]CORE\f[B])
 2\(han, n a bit number
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R]
+Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.bit_sign(x, n)\f[B] (\f[B]CORE\f[B])
 where bit n of the whole number x lies above every bit that is not its
 sign (Audit 05 M.15, batch 76), [x < 0], that bit (two\(aqs complement:
@@ -3237,8 +3231,8 @@ Calls: \f[CR]__CORE__.child_after\f[R], \f[CR]__CORE__.clone_run\f[R],
 \f[CR]__CORE__.task_before\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.child_wait(h, id, t)\f[B] (\f[B]CORE\f[B])
 a hooked child\(aqs wait or poll (A121): each event the host gives
-worked through by its hooks, then the wait again, until a status, undef
-or an error
+worked through by its hooks, then the wait again, until a status,
+nothing yet, or an error
 .PP
 Calls: \f[CR]__CORE__.child_event\f[R], \f[CR]__CORE__.has_name\f[R],
 \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
@@ -3322,7 +3316,7 @@ another)
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.elements\f[R],
 \f[CR]__CORE__.fold\f[R], \f[CR]__CORE__.kind\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.others\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.far_down(L, i, s)\f[B] (\f[B]CORE\f[B])
 the first limit i of L[i?
 \&..
@@ -3354,8 +3348,9 @@ c = [t, L]: of a [byte] its aspect (spec \(sc7a.1, WE); else v, a value
 the template t of one element packs, checked by L (WH); of a list each
 element
 .PP
-Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]guard\f[R],
-\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]pack\f[R]
+Calls: \f[CR]__CORE__.nonull\f[R], \f[CR]__CORE__.slot\f[R],
+\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]or\f[R],
+\f[CR]pack\f[R]
 .SS \f[CB]__CORE__.fmt_parts(L, what)\f[B] (\f[B]CORE\f[B])
 the format, the first element of L, and the values after it, for a
 format spread out of a list: sayf(\(atL) (batch 125)
@@ -3374,10 +3369,10 @@ input, no item left (batch 113); chomped True each without its line end,
 which is no part of a number, [uint](h); f, where given, of each: a [T]
 slot\(aqs cast T(x) (batch 127)
 .PP
-Calls: \f[CR]__CORE__.has_name\f[R], \f[CR]__CORE__.lines_handle\f[R],
+Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]__CORE__.has_name\f[R],
+\f[CR]__CORE__.in_time\f[R], \f[CR]__CORE__.lines_handle\f[R],
 \f[CR]__CORE__.str_chomp\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
-\f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R],
-\f[CR]str\f[R]
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.h_chunk(id, k, name, t, c)\f[B] (\f[B]CORE\f[B])
 the next chunk of a handle whose read maximum was given, h.[read.max: m,
 chunk: n] (T10, batch 127), c [n, m]: the chunks together give at most m
@@ -3433,9 +3428,9 @@ Calls: \f[CR]__CORE__.buffer_modes\f[R],
 the next item of the handle id, what str(h) gives (AJD, 2026\-12\-06;
 ASH 97, batch 127): up to and including the next match of its separator
 (the one of the key k); without it when the does_chomp of k is set (ANS
-addition 4, batch 65); waited for at most t seconds (oo: for ever),
-undefined when nothing came in time; one read of the system asks for at
-most the buffer.size of k (356, batch 68)
+addition 4, batch 65); waited for at most t seconds (oo: for ever), null
+when nothing came in time; one read of the system asks for at most the
+buffer.size of k (356, batch 68)
 .PP
 Calls: \f[CR]__CORE__.h_read_all\f[R], \f[CR]__CORE__.h_read_on\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
@@ -3531,7 +3526,8 @@ the caster of a handle into a str, str(h), a str slot, h._str in a chain
 (ASH 1, 97; batch 127): its next item; of open(\&..., raw: True), whose
 items are bytes, their text
 .PP
-Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.in_time\f[R], \f[CR]if\f[R],
+\f[CR]is_defined\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.h_view_with(h, x, v)\f[B] (\f[B]CORE\f[B])
 a new key of the settings of the handle h, with x given as v
 (__CORE__.h_with)
@@ -3554,11 +3550,11 @@ it was, also for the same v.
 sep: the separator of its items, a str or a template (re\(dq\&...\(dq,
 t{\&...}), null for none, one item that is all the rest (AUH b.);
 does_chomp: whether an item comes without it; timeout: the most seconds
-a read waits, undefined when nothing came in time, oo for ever (ARD);
-chunk: items of so many characters each, the last what is left, a read
-maximum given to h the limit of them all (T10); read.max: the most bytes
-a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode:
-how what is written is held, none, line (up to a line end), block (until
+a read waits, null when nothing came in time, oo for ever (ARD); chunk:
+items of so many characters each, the last what is left, a read maximum
+given to h the limit of them all (T10); read.max: the most bytes a read
+to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how
+what is written is held, none, line (up to a line end), block (until
 buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the
 bytes of a block written, or the most bytes one read of the system asks
 for, 64 KiB by default (356)
@@ -3638,6 +3634,12 @@ Calls: \f[CR]__CORE__.kind\f[R]
 .SS \f[CB]__CORE__.id2msg(id)\f[B] (\f[B]CORE\f[B])
 \&._id2msg(id) (decision 736), the text of a message id; built small:
 its input
+.SS \f[CB]__CORE__.in_time(r)\f[B] (\f[B]CORE\f[B])
+what a cast of a handle gives where its read r gave no item (AVW, batch
+140): the end of the input as it is, else the error that nothing came in
+time, as a str or a list takes no null
+.PP
+Calls: \f[CR]__CORE__.at_eod\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.int_max(\(atv[1...])\f[B] (\f[B]CORE\f[B])
 int.max: the greatest of v (or of the one list v) cast to int,
 max(sint(if(1 == #v, v[0], v))) (spec \(sc7a.1: T.f(x) is f(T(x)))
@@ -3694,8 +3696,8 @@ or while(h, \&...)
 a listening socket, open(listen: [port: n]) (AOH, queue 369, batch 73):
 a handle whose items are connections, each a handle given once, for(c
 <\- srv, \&...); srv._read() waits for the next one, srv._read(timeout:
-s) at most s seconds, undefined when none came (batch 127); in a dry run
-none comes
+s) at most s seconds, null when none came (batch 127); in a dry run none
+comes
 .PP
 Calls: \f[CR]__CORE__.h_connection\f[R], \f[CR]error\f[R]
 .SS \f[CB]__CORE__.lists(x)\f[B] (\f[B]CORE\f[B])
@@ -3831,10 +3833,16 @@ the error of r.k= v where the record r has no part k, with the form how
 that adds it (batch 132)
 .PP
 Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]str\f[R]
-.SS \f[CB]__CORE__.not_number(x)\f[B] (\f[B]CORE\f[B])
-\(dq\(dq for a number, null or a value not defined, else what x is
+.SS \f[CB]__CORE__.nonull(ty, x)\f[B] (\f[B]CORE\f[B])
+the error of a null in a slot of the type ty, which has none (AVH, batch
+140); one word, as no_null would tie every function that names null to
+it
 .PP
-Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
+Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R]
+.SS \f[CB]__CORE__.not_number(x)\f[B] (\f[B]CORE\f[B])
+\(dq\(dq for a number or a value not defined, else what x is
+.PP
+Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.number(name, x)\f[B] (\f[B]CORE\f[B])
 x, if a number; else an error that names the call name(x)
 .PP
@@ -3844,8 +3852,8 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.no_number\f[R],
 v, a value of the enum ty (queue 533): one of the values S; of a list
 each element
 .PP
-Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]str\f[R]
+Calls: \f[CR]__CORE__.nonull\f[R], \f[CR]__CORE__.slot\f[R],
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.oo_parts(r, name, place)\f[B] (\f[B]CORE\f[B])
 a start\(aqs option r as the host takes it (decision 715): oo is a state
 and no part of a list a host call can read, so a part named name (or the
@@ -3894,7 +3902,7 @@ the program\(aqs name as opt writes it, the last part of its path; \-e
 for \-e (read only when needed: a core without ._sys.program reads the
 rest)
 .PP
-Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]split\f[R]
+Calls: \f[CR]if\f[R], \f[CR]split\f[R]
 .SS \f[CB]__CORE__.opt_spec(op, spec, operands)\f[B] (\f[B]CORE\f[B])
 opt\(aqs spec and operands checked: [the options, each as opt_option
 gives it, the operands, each as opt_operand gives it]
@@ -3972,17 +3980,10 @@ Calls: \f[CR]if\f[R]
 v, a record of the type ty narrowed by its parts (queue 533): each part
 P names, [[part, values], \&...], one of its values
 .PP
-Calls: \f[CR]__CORE__.oneof\f[R], \f[CR]for\f[R], \f[CR]if\f[R],
-\f[CR]return\f[R]
+Calls: \f[CR]__CORE__.nonull\f[R], \f[CR]__CORE__.oneof\f[R],
+\f[CR]for\f[R], \f[CR]if\f[R], \f[CR]return\f[R]
 .SS \f[CB]__CORE__.pure(f, a, b)\f[B] (\f[B]CORE\f[B])
 f of a and b, as a lazy element: an effect there is an error (YO.3)
-.SS \f[CB]__CORE__.putundef(L, k, v)\f[B] (\f[B]CORE\f[B])
-L[k]= v where v, or another element of L, is undef, which a list and a
-record keep (batch 125); null is a value as any other (batch 131)
-.PP
-Calls: \f[CR]__CORE__.has_at\f[R], \f[CR]__CORE__.kind\f[R],
-\f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R], \f[CR]guard\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.rand_count(label, n)\f[B] (\f[B]CORE\f[B])
 the count of a source of random draws (AOO 17, batch 74): none, or a
 whole number from 0; oo and anything else is the error that names it,
@@ -4081,8 +4082,8 @@ Calls: \f[CR]__CORE__.children_stop\f[R], \f[CR]__CORE__.has_name\f[R],
 v, a number of the type ty (spec \(sc6.3): inside one of the ranges R;
 of a list each element
 .PP
-Calls: \f[CR]__CORE__.slot\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.nonull\f[R], \f[CR]__CORE__.slot\f[R],
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.retries_in(r)\f[B] (\f[B]CORE\f[B])
 a retry: value as the host takes it (decision 715): oo, and a record
 whose max: is oo, retries without end ([True, \&...],
@@ -4217,7 +4218,7 @@ whether a goes before b, by r, what the comparison of a and b gave; op()
 the call as a message shows it
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]__CORE__.not_number\f[R],
-\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
+\f[CR]error\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.sort_size(uint size)\f[B] (\f[B]CORE\f[B])
 the n of sort.[size: n], at most how many
 .PP
@@ -4236,7 +4237,7 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.h_all\f[R],
 \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.next_items\f[R],
 \f[CR]__CORE__.packed\f[R], \f[CR]__CORE__.seq\f[R],
 \f[CR]__CORE__.sort_done\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]while\f[R]
+\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]while\f[R]
 .SS \f[CB]__CORE__.sorted(L, le)\f[B] (\f[B]CORE\f[B])
 merge sort; the halves and the merge are built by \(ti=, so that an
 index into them is not computed again
@@ -4355,8 +4356,7 @@ str.contains: whether s holds t, as str.index finds it
 > [True,False]
 .EE
 .PP
-Calls: \f[CR]__CORE__.str_index\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R]
+Calls: \f[CR]__CORE__.str_index\f[R]
 .SS \f[CB]__CORE__.str_form(t, f)\f[B] (\f[B]CORE\f[B])
 str.[form: f]: the text t in the normal form f of Unicode, a name chosen
 when the program runs
@@ -4366,12 +4366,11 @@ Calls: \f[CR]NF1C\f[R], \f[CR]NFC\f[R], \f[CR]NFD\f[R], \f[CR]NFKC\f[R],
 .SS \f[CB]__CORE__.str_index(s, t)\f[B] (\f[B]CORE\f[B])
 str.index: the position of the first t in s, counted in characters as
 str.substr counts them, a match being whole characters each == its own
-(canonically equivalent); undef when s has none (2026\-12\-01, by the
-rules: no position stands for none)
+(canonically equivalent); null when s has none
 .IP
 .EX
-? [str.index(\(dqbanana\(dq, \(dqna\(dq), str.index(\(dqbanana\(dq, \(dq\(dq), is_defined(str.index(\(dqbanana\(dq, \(dqx\(dq))]
-> [2,0,False]
+? [str.index(\(dqbanana\(dq, \(dqna\(dq), str.index(\(dqbanana\(dq, \(dq\(dq), str.index(\(dqbanana\(dq, \(dqx\(dq)]
+> [2,0,null]
 .EE
 .PP
 Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
@@ -4408,13 +4407,13 @@ than a common helper.\(dq)
 > [[\(dqone\(dq,\(dqtwo\(dq,\(dqthree\(dq], [\(dq1\(dq,\(dq2\(dq]]
 .EE
 .PP
-Calls: \f[CR]__CORE__.str_args\f[R], \f[CR]if\f[R]
+Calls: \f[CR]__CORE__.str_args\f[R]
 .SS \f[CB]__CORE__.str_substr(s, i, \(atn[...1])\f[B] (\f[B]CORE\f[B])
 str.substr, Perl\(aqs rules: i < 0 from the end; n clamped
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
-\f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]nat\f[R], \f[CR]or\f[R],
-\f[CR]return\f[R], \f[CR]str\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.str_args\f[R],
+\f[CR]error\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R], \f[CR]nat\f[R],
+\f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]__CORE__.str_upper(s)\f[B] (\f[B]CORE\f[B])
 str.upper: s in upper case, str.[case: upper](s); of a [byte] the
 letters a to z only
@@ -4519,8 +4518,7 @@ Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.fold\f[R],
 \f[CR]__CORE__.mapped\f[R], \f[CR]__CORE__.never_ends\f[R],
 \f[CR]__CORE__.no_number\f[R], \f[CR]__CORE__.not_number\f[R],
 \f[CR]__CORE__.seq\f[R], \f[CR]__CORE__.total_walk\f[R], \f[CR]and\f[R],
-\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R], \f[CR]or\f[R]
+\f[CR]error\f[R], \f[CR]guard\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R]
 .SS \f[CB]__CORE__.total_walk(g, a, v)\f[B] (\f[B]CORE\f[B])
 g over the elements of v, from the first (a only for an empty list: an
 amount of a currency meets no plain 0, AKY U1); an error at an element
@@ -4536,8 +4534,7 @@ Calls: \f[CR]__CORE__.transposed\f[R]
 A94.6 (i): a row (a flat list) a column, a column a row, a matrix its
 transpose
 .PP
-Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]return\f[R]
+Calls: \f[CR]__CORE__.walked\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.typed_rest(f, v)\f[B] (\f[B]CORE\f[B])
 the arguments v of a typed rest parameter (sint \(atv), each cast by f;
 the first that fails is the result (521, batch 92)
@@ -4641,11 +4638,6 @@ level: the time, warn, the place, the text; its value the last of v
 .PP
 Calls: \f[CR]__CORE__.log_line\f[R], \f[CR]__CORE__.log_words\f[R],
 \f[CR]if\f[R], \f[CR]is_defined\f[R]
-.SS \f[CB]__CORE__.without(L, k)\f[B] (\f[B]CORE\f[B])
-L without its part k, a position or a key, where one of its values is
-undef, which stays (batch 128; the rest as the core has it)
-.PP
-Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.write_on(id, w)\f[B] (\f[B]CORE\f[B])
 what a write to the stream id gave, w (516, batch 91): where it stopped
 for children past their timeout, [children:, written:, left:], their
@@ -4718,7 +4710,7 @@ alone, so that the core runs it (batch 58)
 .PP
 Calls: \f[CR]floor\f[R], \f[CR]if\f[R], \f[CR]while\f[R]
 .SS \f[CB]format.fmt_digits(c)\f[B] (format)
-the code of an unsigned conversion, or undef
+the code of an unsigned conversion, or null
 .PP
 Calls: \f[CR]if\f[R]
 .SS \f[CB]format.fmt_digits_of(n, j)\f[B] (format)
@@ -4769,7 +4761,7 @@ a width and a precision at most 2\(ha31 \- 1, printf\(aqs limit (queue
 holds
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]format.fmt_text\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R]
+\f[CR]if\f[R]
 .SS \f[CB]format.fmt_mark(cv)\f[B] (format)
 the mark of a form between # and s, \(dq()\(dq or \(dq/\(dq (ALA), or
 \(dq\(dq
@@ -4796,8 +4788,8 @@ Calls: \f[CR]and\f[R], \f[CR]format.fmt_count\f[R],
 \f[CR]format.fmt_digits\f[R], \f[CR]format.fmt_exact\f[R],
 \f[CR]format.fmt_fraction\f[R], \f[CR]format.fmt_mark\f[R],
 \f[CR]format.fmt_none_of\f[R], \f[CR]format.fmt_prefix\f[R],
-\f[CR]format.fmt_repeating\f[R], \f[CR]if\f[R], \f[CR]is_defined\f[R],
-\f[CR]max\f[R], \f[CR]or\f[R], \f[CR]str\f[R]
+\f[CR]format.fmt_repeating\f[R], \f[CR]if\f[R], \f[CR]max\f[R],
+\f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]format.fmt_prefix(c)\f[B] (format)
 what the # flag puts before a value that is not 0
 .PP
@@ -4831,8 +4823,8 @@ Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 Calls: \f[CR]and\f[R], \f[CR]format.fmt_exact\f[R],
 \f[CR]format.fmt_exp10\f[R], \f[CR]format.fmt_frac\f[R],
 \f[CR]format.fmt_none_of\f[R], \f[CR]format.fmt_round\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]max\f[R], \f[CR]or\f[R],
-\f[CR]pack\f[R], \f[CR]sint\f[R], \f[CR]str\f[R]
+\f[CR]if\f[R], \f[CR]max\f[R], \f[CR]or\f[R], \f[CR]pack\f[R],
+\f[CR]sint\f[R], \f[CR]str\f[R]
 .SS \f[CB]format.fmt_text(cv)\f[B] (format)
 the conversion as written, its size letters too
 .PP
@@ -4844,8 +4836,7 @@ uint, str, list, ccy.EUR), with a width and \- as %s; no precision, no
 other flag
 .PP
 Calls: \f[CR]error\f[R], \f[CR]format.fmt_plain\f[R],
-\f[CR]format.fmt_text\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
-\f[CR]is_defined\f[R]
+\f[CR]format.fmt_text\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R]
 .SS \f[CB]format.fmt_unindex(s, v)\f[B] (format)
 AQE (queue 449, batch 79): the format with each field\(aqs index %N$
 taken out and the values in the fields\(aq order, a value as often as
@@ -4868,8 +4859,8 @@ Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
 %vd and its kin: the ordinals of the characters, joined by \(dq.\(dq
 .PP
 Calls: \f[CR]codepoint\f[R], \f[CR]format.fmt_digits\f[R],
-\f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R], \f[CR]pack\f[R],
-\f[CR]str\f[R], \f[CR]template\f[R]
+\f[CR]if\f[R], \f[CR]or\f[R], \f[CR]pack\f[R], \f[CR]str\f[R],
+\f[CR]template\f[R]
 .SS \f[CB]fs.tree.tree_below(d)\f[B] (fs.tree)
 the paths below the folder d, a folder before what it holds
 .PP

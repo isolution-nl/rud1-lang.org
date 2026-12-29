@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80am; released: 0.4.0)</small>
+<small>(v0.5.80an; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -386,9 +386,9 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `x [E08a3db]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as
-    `[10, 20, 30][2]` is. So `my(a= 4); a/2 - 3` is an `underflow` (a `uint` less a
+    `[10, 20, 30][2]` is. So `my(a= 4); a/2 - 3` is an `error` (a `uint` less a
     `uint` below 0), where gp gives -1. The same holds for two unsigned rationals:
-    `my(a= 1/2); a - 3/2` is an `underflow`. Of literals alone it is folded when compiled, to a
+    `my(a= 1/2); a - 3/2` is one too. Of literals alone it is folded when compiled, to a
     signed result: `(4/2) - 3` is the `sint` -1, `1/2 - 3/2` too, `-1/2 - 3/2` is -2.
 57. **A `bool` and a number are not ordered, also inside the startup functions.**
     `True < 1` is an `error`, and so is `max(True, 0)`; nor is a `bool` compared with a number under `==` (`1 == True` is a compile error, Audit 04, 2026-12-10). For `max` the comparison is

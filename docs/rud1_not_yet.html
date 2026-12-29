@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80am; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -408,7 +408,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <p>The names of the binary operators are built: <code>[rud1] _+_(1, 2) \\ 3</code>.</p>
 <h2 id="lists-and-numbers-spec-5-7-81">Lists and numbers (spec §5, §7, §8.1)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:12.6%"><col style="width:8.6%"><col style="width:66.1%"><col style="width:12.6%"></colgroup>
+<colgroup><col style="width:12.4%"><col style="width:8.4%"><col style="width:66.8%"><col style="width:12.4%"></colgroup>
 
 <thead>
 <tr>
@@ -446,7 +446,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code>3 - 5</code></td>
 <td style="text-align: left;">decided</td>
-<td style="text-align: left;"><code>-2</code>, folded when compiled to a <code>sint</code> (generation 73); <code>my(a= 3); a - 5</code> is <code class="long">we exited &lt;underflow&gt; at 1:11</code> (the state built in generation 38)</td>
+<td style="text-align: left;"><code>-2</code>, folded when compiled to a <code>sint</code> (generation 73); <code>my(a= 3); a - 5</code> is the compile error <code class="long">3 - 5 is below 0, no nat: write +a - b, or give it a slot of the type int</code> (batch 140)</td>
 <td style="text-align: left;"><code>+3 - 5 \\ -2</code></td>
 </tr>
 <tr>
@@ -997,9 +997,8 @@ That took 0.6 s beyond the startup with the Lean runtime; 16000 lines took 2.6 s
 <li>Not run again here, from the audit: no end within 20 s for 200000 lines; 35 s for a
 <code>b"…"</code> literal of 240000 bytes. From the Handover: the Lean prototype writes its output after
 the run and fetches standard input whole at the first read, so it is not interactive.</li>
-<li>Since generation 38 a <code>uint</code> below 0 is the state <code>underflow</code>, not an <code>error</code>; it carries no
-message (of literals alone, <code>3 - 5</code>, the fold gives the <code>sint</code> -2).<br />
-<code class="long">[rud1] my(a= 3); a - 5 \\ we exited &lt;underflow&gt; at 1:11</code></li>
+<li>Since batch 140 a <code>uint</code> below 0 is an <code>error</code> at its subtraction, with its two numbers and both ways out
+(of literals alone, <code>3 - 5</code>, the fold gives the <code>sint</code> -2).</li>
 <li>Some origins were terms of the core, not places in the source; a gather is strict since 2026-11-28 and names its place.<br />
 <code class="long">[rud1] my(v= [10, 20, 30, 40]); v[0, 9] \\ we exited &lt;error("[10, 20, 30, 40][9]: index 9 is outside 0 .. 3")&gt; at 1:26</code></li>
 <li>Values: a float is exact, its decimals shown in full (at least 15 significant digits) where they
