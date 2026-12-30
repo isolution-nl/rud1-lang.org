@@ -496,10 +496,11 @@ Each part can be a sequence with \f[CR];\f[R].
 .EE
 .PP
 An \f[CR]if\f[R] without an \(dqelse\(dq whose condition is false gives
-\f[CR]null\f[R], \(dqnothing there\(dq: \f[CR]x === null\f[R] asks for
-it, a condition takes it as \f[CR]False\f[R], and to compute with it is
-an \f[CR]error\f[R], so a forgotten \(dqelse\(dq shows itself where it
-was forgotten.
+\f[CR]null\f[R], \(dqnothing there\(dq: \f[CR]is_null(x)\f[R] asks for
+it, \f[CR]ifnull(x, y)\f[R] is \f[CR]y\f[R] in its place, a condition
+takes it as \f[CR]False\f[R], and to compute with it is an
+\f[CR]error\f[R], so a forgotten \(dqelse\(dq shows itself where it was
+forgotten.
 .PP
 \f[CR]while(c, body)\f[R] runs \f[CR]body\f[R] as long as \f[CR]c\f[R]
 is true; \f[CR]do {body} until c\f[R] runs it and then tests (C\(aqs
@@ -666,6 +667,10 @@ As a statement on a \f[CR]mut\f[R] name, \f[CR]sort(L);\f[R] sorts
 a copy and \f[CR]L\f[R] stays as it was.
 The same holds for \f[CR]reverse\f[R], \f[CR]chomp\f[R], \f[CR]abs\f[R]
 and every function that gives back what it was given.
+\f[CR]sort.[by: #_1](L)\f[R] sorts by length,
+\f[CR]sort.[by: [(>)#_1, _1]](L)\f[R] the longest first and those of one
+length by the alphabet: \f[CR](>)\f[R] before a key goes downward,
+whatever its type.
 \f[CR][:0]\f[R] is a record in which a missing key counts as 0, so
 counting needs no first time; and \f[CR]null\f[R] says that there is
 nothing, on purpose, as in a table with a gap.

@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80aq; released: 0.4.0)</small>
+<small>(v0.5.80ar; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -306,7 +306,7 @@ Each part can be a sequence with `;`.
 ```
 
 An `if` without an "else" whose condition is false gives `null`, "nothing
-there": `x === null` asks for it, a condition takes it as `False`, and to compute with it is an `error`, so a
+there": `is_null(x)` asks for it, `ifnull(x, y)` is `y` in its place, a condition takes it as `False`, and to compute with it is an `error`, so a
 forgotten "else" shows itself where it was forgotten.
 
 `while(c, body)` runs `body` as long as `c` is true; `do {body} until c` runs it and then
@@ -449,7 +449,8 @@ A step that does something has `(…)`, so a reader sees at a glance which one a
 
 What a line does with a list it says once. As a statement on a `mut` name, `sort(L);` sorts `L`;
 where the value is used, `my(s= sort(L))`, it is a copy and `L` stays as it was. The same holds for `reverse`,
-`chomp`, `abs` and every function that gives back what it was given. `[:0]` is a record in which a
+`chomp`, `abs` and every function that gives back what it was given. `sort.[by: #_1](L)` sorts by length,
+`sort.[by: [(>)#_1, _1]](L)` the longest first and those of one length by the alphabet: `(>)` before a key goes downward, whatever its type. `[:0]` is a record in which a
 missing key counts as 0, so counting needs no first time; and `null` says that there is nothing, on purpose, as in a table with a gap. A row
 of a table is taken apart by its names, `[name:, age: a]`, whatever their order and whatever else it holds.
 

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80aq; released: 0.4.0)</small>
+<small>(v0.5.80ar; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -42,7 +42,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **reference**: [`reference`](#reference), [`reference.match`](#reference.match), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
 - **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
-- **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`null`](#null), [`unset`](#unset)
+- **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`ifnull`](#ifnull), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`is_null`](#is_null), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
 - **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
@@ -1475,9 +1475,9 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask (ARX), permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
-### `gcd(x, num @y[...1])` (numbers)
+### `gcd(x, @y[...1])` (numbers)
 
-the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd(\[num\] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
 
 ```
 ? gcd(12, 18)
@@ -1574,6 +1574,11 @@ Calls: [`html.in_text`](#html.in_text)
 ### `if(c, a, b)` (control)
 
 a when the bool c is True, else b, only the arm taken evaluated; if(c1, a1, c2, a2, …, else) for more; c.if(a, b) the same
+
+<a id="ifnull"></a>
+### `ifnull(x, y)` (states)
+
+x, or y where x is null, y evaluated only then; ifnull(x, y, z, …) is the first that is not null: ifnull(max(L), 0); x.\_ifnull(y) the same
 
 <a id="int"></a>
 ### `int(x)` (types)
@@ -1695,6 +1700,11 @@ whether x has a value, a bool: False for a slot none was given yet, my.mut(nat n
 
 whether the optional parameter p was left out of the call
 
+<a id="is_null"></a>
+### `is_null(x)` (states)
+
+whether x is null, a bool, as x === null says it; an error where the type of x is known and has no null in it: select(L, is\_null) the nulls of a list
+
 <a id="key"></a>
 ### `key(x)` (types)
 
@@ -1715,9 +1725,9 @@ Calls: [`__CORE__.item_part`](#__CORE__.item_part)
 the type of an element of a record, its key and its value together, e.k and e.v: for(e \<- \[key.value\](r), say(e.k, e.v)), f(key.value e)= …
 
 <a id="lcm"></a>
-### `lcm(x, num @y[...1])` (numbers)
+### `lcm(x, @y[...1])` (numbers)
 
-the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
+the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm(\[num\] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
 
 ```
 ? lcm(4, 6)
@@ -1822,7 +1832,7 @@ the greatest of the arguments, or of the elements of a single list, all of one k
 > 7
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`ifnull`](#ifnull), [`is_defined`](#is_defined)
 
 <a id="min"></a>
 ### `min(@v[1...])` (numbers)
@@ -1834,7 +1844,7 @@ the least of the arguments, or of the elements of a single list, all of one kind
 > 3
 ```
 
-Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`__CORE__.extreme`](#__CORE__.extreme), [`if`](#if), [`ifnull`](#ifnull), [`is_defined`](#is_defined)
 
 <a id="mut"></a>
 ### `mut` (control)
@@ -2144,9 +2154,11 @@ Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.match`](#re
 
 the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
 
-White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained (AOC addition 14). A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself
+White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained (AOC addition 14). A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself re"…" uses a pattern bound outside it by its name, a regex or a template, (?&name), (?&module.name) (AOC addition 16, batch 144): as a whole, its \| and its flags its own, its groups not counted, so that no pattern is glued from texts
 
 ```
+? my(pet= re"cat|dog"); [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]
+> [False,True]
 ? regex("[0..9]+")
 > re"[0..9]+"
 ? unpack("12-34", regex("(\\d+)-(\\d+)"))
@@ -2435,7 +2447,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L.\_sort();, the my.mut name L gets it. Options stand before the list (ATG, batch 125): sort.\[by: -\_1.v\](L) by what each element gives, computed once, sort.\[size: n\](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.\[size: n, tie: True\](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L.\_sort.\[by: …\]()
+L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L.\_sort();, the my.mut name L gets it. Options stand before the list (ATG, batch 125): sort.\[by: -\_1.v\](L) by what each element gives, computed once, (\>) before a key downward, of any type (AWS, batch 144): sort.\[by: \[(\>)\#\_1, \_1\]\](L) the longest first, then by the alphabet, sort.\[size: n\](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.\[size: n, tie: True\](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L.\_sort.\[by: …\]()
 
 ```
 ? sort([3, 1, 2])
@@ -2448,6 +2460,8 @@ L in order; without a comparison any values in one line: null, bool, numbers, st
 > [b:1,a:2]
 ? my.mut(L= [3, 1, 2]); my(first= L._sort()[0]); sort(L); [first, L]
 > [1, [1,2,3]]
+? sort.[by: [(>)#_1, _1]](["b", "aa", "c"])
+> ["aa","b","c"]
 ? my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: -_1.v, size: 1](d), sort.[by: -_1.v, size: 1, tie: True](d)]
 > [[b:3], [b:3,c:3]]
 ```
@@ -3085,7 +3099,7 @@ the elements in the list s or in t, each once, those of s first, in their order;
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; a regex reads as well, all of the text, its groups by number and by name: unpack("12-34", re"(\\d+)-(\\d+)") is \[1: "12", 2: "34"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read, and so does a regex: with my(pet= re"cat\|dog"), unpack("dog:", t{at:&pet ":"}) is \[at: "dog", ":"\]; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; a regex reads as well, all of the text, its groups by number and by name: unpack("12-34", re"(\\d+)-(\\d+)") is \[1: "12", 2: "34"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)
@@ -4514,9 +4528,11 @@ the n of sort.\[size: n\], at most how many
 Calls: [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.sort_ties"></a>
-### `__CORE__.sort_ties(bool tie, int column= 0)` (__CORE__)
+### `__CORE__.sort_ties(bool tie, int column= 0, turns= "")` (__CORE__)
 
-what sort.\[tie: yes, tie.column: k\] says: whether those that equal the last one stay too, and in which columns of by: 0 all, k the first k, -k all but the last k
+what sort.\[tie: yes, tie.column: k\] says: "=" where those that equal the last one stay too, and in which columns of by: 0 all, k the first k, -k all but the last k; behind the "=" the directions (\>) and (\<) (AWS, batch 144): "!" the one key downward, "\>" or "\<" for each key of a list
+
+Calls: [`if`](#if)
 
 <a id="__CORE__.sort_with"></a>
 ### `__CORE__.sort_with(L, n, t, @f[...1])` (__CORE__)
@@ -5427,7 +5443,7 @@ Calls: [`split`](#split), [`url.str`](#url.str)
 
 x as a part's text: of a number too
 
-Calls: [`error`](#error), [`if`](#if), [`url.str`](#url.str)
+Calls: [`error`](#error), [`ifnull`](#ifnull), [`url.str`](#url.str)
 
 <a id="url.trimmed"></a>
 ### `url.trimmed(s)` (url)

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80aq; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -533,9 +533,11 @@ href="#.id"><code>.id</code></a>, <a
 href="#.origin"><code>.origin</code></a>, <a
 href="#.state"><code>.state</code></a>, <a
 href="#.text"><code>.text</code></a>, <a
+href="#ifnull"><code>ifnull</code></a>, <a
 href="#is_assigned"><code>is_assigned</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#is_missing"><code>is_missing</code></a>, <a
+href="#is_null"><code>is_null</code></a>, <a
 href="#null"><code>null</code></a>, <a
 href="#unset"><code>unset</code></a></li>
 <li><strong>tasks</strong>: <a href="#.alarm"><code>.alarm</code></a>,
@@ -2147,10 +2149,10 @@ in_place: other symlinks see it X / X, other hard links see it - / X
 (in_place warns, [file.hard_links]), mode kept X / X, owner kept - / X,
 atomic X / -</p>
 <p><a id="gcd"></a></p>
-<h3 id="gcdx-num-y1-numbers"><code>gcd(x, num @y[...1])</code>
-(numbers)</h3>
-<p>the greatest common divisor of whole numbers, of two or of a list's
-elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)</p>
+<h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
+<p>the greatest common divisor of whole numbers, in two cases: gcd(num
+x, num y) of two, gcd([num] L) of a list's elements; never negative,
+gcd(0, 0) 0 (gp's gcd; AHO)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd(12, 18)</code></td><td class="r"><code>6</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd([12, -18, 8])</code></td><td class="r"><code>2</code></td></tr>
@@ -2253,6 +2255,10 @@ from the inside out</p>
 <h3 id="ifc-a-b-control"><code>if(c, a, b)</code> (control)</h3>
 <p>a when the bool c is True, else b, only the arm taken evaluated;
 if(c1, a1, c2, a2, …, else) for more; c.if(a, b) the same</p>
+<p><a id="ifnull"></a></p>
+<h3 id="ifnullx-y-states"><code>ifnull(x, y)</code> (states)</h3>
+<p>x, or y where x is null, y evaluated only then; ifnull(x, y, z, …) is
+the first that is not null: ifnull(max(L), 0); x._ifnull(y) the same</p>
 <p><a id="int"></a></p>
 <h3 id="intx-types"><code>int(x)</code> (types)</h3>
 <p>an alias of sint (spec §7a): int(x) is sint(x)</p>
@@ -2343,6 +2349,11 @@ asks for it; an error is passed on (is_defined(1/0) is the error)</p>
 <p><a id="is_missing"></a></p>
 <h3 id="is_missingp-states"><code>is_missing(p)</code> (states)</h3>
 <p>whether the optional parameter p was left out of the call</p>
+<p><a id="is_null"></a></p>
+<h3 id="is_nullx-states"><code>is_null(x)</code> (states)</h3>
+<p>whether x is null, a bool, as x === null says it; an error where the
+type of x is known and has no null in it: select(L, is_null) the nulls
+of a list</p>
 <p><a id="key"></a></p>
 <h3 id="keyx-types"><code>key(x)</code> (types)</h3>
 <p>the key of an element of a record, or of a record of one part, e.k
@@ -2360,10 +2371,10 @@ href="#__CORE__.item_part"><code>__CORE__.item_part</code></a></p>
 e.k and e.v: for(e &lt;- [key.value](r), say(e.k, e.v)), f(key.value e)=
 …</p>
 <p><a id="lcm"></a></p>
-<h3 id="lcmx-num-y1-numbers"><code>lcm(x, num @y[...1])</code>
-(numbers)</h3>
-<p>the least common multiple of whole numbers, of two or of a list's
-elements, never negative, 0 with a 0 (gp's lcm; AHO)</p>
+<h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
+<p>the least common multiple of whole numbers, in two cases: lcm(num x,
+num y) of two, lcm([num] L) of a list's elements; never negative, 0 with
+a 0 (gp's lcm; AHO)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm(4, 6)</code></td><td class="r"><code>12</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm([2, 3, 4])</code></td><td class="r"><code>12</code></td></tr>
@@ -2485,6 +2496,7 @@ all of one kind</p>
 </table></div>
 <p>Calls: <a href="#__CORE__.extreme"><code>__CORE__.extreme</code></a>,
 <a href="#if"><code>if</code></a>, <a
+href="#ifnull"><code>ifnull</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="min"></a></p>
 <h3 id="minv1-numbers"><code>min(@v[1...])</code> (numbers)</h3>
@@ -2495,6 +2507,7 @@ of one kind</p>
 </table></div>
 <p>Calls: <a href="#__CORE__.extreme"><code>__CORE__.extreme</code></a>,
 <a href="#if"><code>if</code></a>, <a
+href="#ifnull"><code>ifnull</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="mut"></a></p>
 <h3 id="mut-control"><code>mut</code> (control)</h3>
@@ -2821,8 +2834,12 @@ end of its line, always, as with Perl's x: a pattern is read more often
 than written, so it may be laid out over lines and explained (AOC
 addition 14). A space that is meant is \ , a space or a tab [[:blank:]],
 any white space \s, a # is \#; between \Q and \E each character is
-itself</p>
+itself re"…" uses a pattern bound outside it by its name, a regex or a
+template, (?&amp;name), (?&amp;module.name) (AOC addition 16, batch
+144): as a whole, its | and its flags its own, its groups not counted,
+so that no pattern is glued from texts</p>
 <div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(pet= re&quot;cat|dog&quot;); [match(&quot;catalog&quot;, re&quot;^(?&amp;pet)$&quot;), match(&quot;dog&quot;, re&quot;^(?&amp;pet)$&quot;)]</code></td><td class="r"><code>[False,True]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;[0..9]+&quot;)</code></td><td class="r"><code>re&quot;[0..9]+&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;12-34&quot;, regex(&quot;(\\d+)-(\\d+)&quot;))</code></td><td class="r"><code>[1:&quot;12&quot;,2:&quot;34&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>match(&quot;Ada: 36&quot;, re&quot;(\w+) : [[:blank:]]+ (\d+)  # a name, a number&quot;).capture</code></td><td class="r"><code>[&quot;Ada&quot;,&quot;36&quot;]</code></td></tr>
@@ -3081,17 +3098,20 @@ value, the keys kept; f gets its elements, .k and .v; the value is a
 list of its own, L stays as it is; as a statement, sort(L); or
 L._sort();, the my.mut name L gets it. Options stand before the list
 (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives,
-computed once, sort.[size: n](L) the first n at most, which costs less
-than sorting all and of a stream keeps only those in memory, sort.[size:
-n, tie: True](L) also those equal to the last one, so that nothing is
-left out by chance (tie.column: k, equal in the first k things of by:,
--k: in all but the last k); also L._sort.[by: …]()</p>
+computed once, (&gt;) before a key downward, of any type (AWS, batch
+144): sort.[by: [(&gt;)#_1, _1]](L) the longest first, then by the
+alphabet, sort.[size: n](L) the first n at most, which costs less than
+sorting all and of a stream keeps only those in memory, sort.[size: n,
+tie: True](L) also those equal to the last one, so that nothing is left
+out by chance (tie.column: k, equal in the first k things of by:, -k: in
+all but the last k); also L._sort.[by: …]()</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([3, 1, 2])</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [3, &quot;a&quot;, True, 2.5]); sort(L)</code></td><td class="r"><code>[True,2.5,3,&quot;a&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort([b: 1, a: 2])</code></td><td class="r"><code>[a:2,b:1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 2, b: 1]); sort(d, (x, y) -&gt; x.v &lt;=&gt; y.v)</code></td><td class="r"><code>[b:1,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); my(first= L._sort()[0]); sort(L); [first, L]</code></td><td class="r"><code>[1, [1,2,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sort.[by: [(&gt;)#_1, _1]]([&quot;b&quot;, &quot;aa&quot;, &quot;c&quot;])</code></td><td class="r"><code>[&quot;aa&quot;,&quot;b&quot;,&quot;c&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 3, c: 3, d: 2]); [sort.[by: -_1.v, size: 1](d), sort.[by: -_1.v, size: 1, tie: True](d)]</code></td><td class="r"><code>[[b:3], [b:3,c:3]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
@@ -3669,15 +3689,17 @@ text fields str (AOC addition 7): unpack("e\u{301}x", t{a1 a*}) is ["é",
 "x"]; a template bound to a name is a pattern in another, &amp;name
 (&amp;module.name): with my(ip= t{%[0..9]+ "." %[0..9]+}),
 unpack("10.2", t{at:&amp;ip}) is [at: "10.2"], a pattern of texts gives
-the text it read; a repeat that took too much gives back by itself, and
-of the ways that fit the first comes out, more rounds before fewer:
-unpack("banal", t{%[a..z]* "a" x*}) is ["ban", "a", b"l"]; a ? behind a
-repeat asks for fewer rounds first: unpack("<code>a``b</code>", t{"&lt;"
-n:a*? "&gt;" r:a*}) is ["&lt;", n: "a", "&gt;", r: "<code>b</code>"]; a
-regex reads as well, all of the text, its groups by number and by name:
-unpack("12-34", re"(\d+)-(\d+)") is [1: "12", 2: "34"]; unpack.[stats:
-True](t, b) is the list of that value and what each item did (its tries,
-misses, bytes read, characters given back)</p>
+the text it read, and so does a regex: with my(pet= re"cat|dog"),
+unpack("dog:", t{at:&amp;pet ":"}) is [at: "dog", ":"]; a repeat that
+took too much gives back by itself, and of the ways that fit the first
+comes out, more rounds before fewer: unpack("banal", t{%[a..z]* "a" x*})
+is ["ban", "a", b"l"]; a ? behind a repeat asks for fewer rounds first:
+unpack("<code>a``b</code>", t{"&lt;" n:a*? "&gt;" r:a*}) is ["&lt;", n:
+"a", "&gt;", r: "<code>b</code>"]; a regex reads as well, all of the
+text, its groups by number and by name: unpack("12-34", re"(\d+)-(\d+)")
+is [1: "12", 2: "34"]; unpack.[stats: True](t, b) is the list of that
+value and what each item did (its tries, misses, bytes read, characters
+given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
@@ -5585,11 +5607,14 @@ id="__core__sort_sizeuint-size-core"><code>__CORE__.sort_size(uint size)</code>
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.sort_ties"></a></p>
 <h3
-id="__core__sort_tiesbool-tie-int-column-0-core"><code class="long">__CORE__.sort_ties(bool tie, int column= 0)</code>
+id="__core__sort_tiesbool-tie-int-column-0-turns--core"><code class="long">__CORE__.sort_ties(bool tie, int column= 0, turns= "")</code>
 (<strong>CORE</strong>)</h3>
-<p>what sort.[tie: yes, tie.column: k] says: whether those that equal
+<p>what sort.[tie: yes, tie.column: k] says: "=" where those that equal
 the last one stay too, and in which columns of by: 0 all, k the first k,
--k all but the last k</p>
+-k all but the last k; behind the "=" the directions (&gt;) and (&lt;)
+(AWS, batch 144): "!" the one key downward, "&gt;" or "&lt;" for each
+key of a list</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.sort_with"></a></p>
 <h3
 id="__core__sort_withl-n-t-f1-core"><code class="long">__CORE__.sort_with(L, n, t, @f[...1])</code>
@@ -6742,7 +6767,7 @@ href="#url.str"><code>url.str</code></a></p>
 <h3 id="urltextx-url"><code>url.text(x)</code> (url)</h3>
 <p>x as a part's text: of a number too</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
-href="#if"><code>if</code></a>, <a
+href="#ifnull"><code>ifnull</code></a>, <a
 href="#url.str"><code>url.str</code></a></p>
 <p><a id="url.trimmed"></a></p>
 <h3 id="urltrimmeds-url"><code>url.trimmed(s)</code> (url)</h3>

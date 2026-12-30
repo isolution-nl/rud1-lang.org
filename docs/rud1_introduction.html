@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80aq; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -476,7 +476,7 @@ Each part can be a sequence with <code>;</code>.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fizzbuzz(i) | i &lt;- [9..15]]</code></td><td class="r"><code>[&quot;Fizz&quot;,&quot;Buzz&quot;,11,&quot;Fizz&quot;,13,14,&quot;FizzBuzz&quot;]</code></td></tr>
 </table></div>
 <p>An <code>if</code> without an "else" whose condition is false gives <code>null</code>, "nothing
-there": <code>x === null</code> asks for it, a condition takes it as <code>False</code>, and to compute with it is an <code>error</code>, so a
+there": <code>is_null(x)</code> asks for it, <code>ifnull(x, y)</code> is <code>y</code> in its place, a condition takes it as <code>False</code>, and to compute with it is an <code>error</code>, so a
 forgotten "else" shows itself where it was forgotten.</p>
 <p><code>while(c, body)</code> runs <code>body</code> as long as <code>c</code> is true; <code>do {body} until c</code> runs it and then
 tests (C's <code>do</code>, the body its own scope, <code>c</code> outside it). <code>for(i= a, b, body)</code> counts from <code>a</code> to <code>b</code>, both included; <code>for(x &lt;- L, body)</code> walks a
@@ -562,7 +562,8 @@ A step that does something has <code>(…)</code>, so a reader sees at a glance 
 </table></div>
 <p>What a line does with a list it says once. As a statement on a <code>mut</code> name, <code>sort(L);</code> sorts <code>L</code>;
 where the value is used, <code>my(s= sort(L))</code>, it is a copy and <code>L</code> stays as it was. The same holds for <code>reverse</code>,
-<code>chomp</code>, <code>abs</code> and every function that gives back what it was given. <code>[:0]</code> is a record in which a
+<code>chomp</code>, <code>abs</code> and every function that gives back what it was given. <code>sort.[by: #_1](L)</code> sorts by length,
+<code>sort.[by: [(&gt;)#_1, _1]](L)</code> the longest first and those of one length by the alphabet: <code>(&gt;)</code> before a key goes downward, whatever its type. <code>[:0]</code> is a record in which a
 missing key counts as 0, so counting needs no first time; and <code>null</code> says that there is nothing, on purpose, as in a table with a gap. A row
 of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever their order and whatever else it holds.</p>
 <div class="ex"><table class="ex">
