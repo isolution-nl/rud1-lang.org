@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ap; released: 0.4.0)</small>
+<small>(v0.5.80aq; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -797,6 +797,10 @@ among them the policy that moves the warning out of sight.
 A policy is set on the command line as `-p.NAME=N` (`--policy.NAME=N`): the level of a
 warning, the warnings shown (`-p.warning=0` shows none), a trace of each `uint` that went
 below 0, the most bytes `unpack(t)` keeps of a pipe.
+
+Some warnings say `this is rud0`. That is no scolding: as baby Perl is Perl, `rud0` is rud1, the way all of us
+write in the first weeks. The program runs, and the message shows the shorter way for the line at hand:
+`my(s= str(n))` may be `my(str s= n)`, and `s ~ ""` is just `s`.
 
 ## Deterministic
 

@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ap; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aq; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1113,7 +1113,7 @@ first</p>
 <p>runs before the program, after the BEGINs, each in the order met;
 sees the startup's names only; stands for its value</p>
 <p><a id="Mod"></a></p>
-<h3 id="moda-n-numbers"><code>Mod(a, n)</code> (numbers)</h3>
+<h3 id="moda-num-n-numbers"><code>Mod(a, num n)</code> (numbers)</h3>
 <p>a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - * /
 and ^ stay modular (Mod(3, 7)^200 by modular powering), a whole number
 with a Mod joins its modulus, == with a whole number compares within it,
@@ -1126,20 +1126,20 @@ else an error names why</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>(Mod(1, 6) + Mod(1, 4)) == Mod(0, 2)</code></td><td class="r"><code>True</code></td></tr>
 </table></div>
 <p><a id="NF1C"></a></p>
-<h3 id="nf1cs-text"><code>NF1C(s)</code> (text)</h3>
+<h3 id="nf1cstr-s-text"><code>NF1C(str s)</code> (text)</h3>
 <p>s in NF1C: each cluster in NFKC where that is shorter in code points
 and one cluster, else in NFC</p>
 <p><a id="NFC"></a></p>
-<h3 id="nfcs-text"><code>NFC(s)</code> (text)</h3>
+<h3 id="nfcstr-s-text"><code>NFC(str s)</code> (text)</h3>
 <p>s in Unicode normalization form C, composed</p>
 <p><a id="NFD"></a></p>
-<h3 id="nfds-text"><code>NFD(s)</code> (text)</h3>
+<h3 id="nfdstr-s-text"><code>NFD(str s)</code> (text)</h3>
 <p>s in Unicode normalization form D, decomposed</p>
 <p><a id="NFKC"></a></p>
-<h3 id="nfkcs-text"><code>NFKC(s)</code> (text)</h3>
+<h3 id="nfkcstr-s-text"><code>NFKC(str s)</code> (text)</h3>
 <p>s in Unicode normalization form KC, compatibility composed</p>
 <p><a id="NFKD"></a></p>
-<h3 id="nfkds-text"><code>NFKD(s)</code> (text)</h3>
+<h3 id="nfkdstr-s-text"><code>NFKD(str s)</code> (text)</h3>
 <p>s in Unicode normalization form KD, compatibility decomposed</p>
 <p><a id="Pi"></a></p>
 <h3 id="pi-numbers"><code>Pi</code> (numbers)</h3>
@@ -1221,7 +1221,7 @@ titlecase too: "ǆemal" gives "ǅemal"</li>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(_perlish); [[&quot;Ab&quot;, &quot;cD&quot;]._lc(), str.fc(&quot;Straße&quot;)]</code></td><td class="r"><code>[[&quot;ab&quot;,&quot;cd&quot;],&quot;strasse&quot;]</code></td></tr>
 </table></div>
 <p><a id="abs"></a></p>
-<h3 id="absx-numbers"><code>abs(x)</code> (numbers)</h3>
+<h3 id="absnum-x-numbers"><code>abs(num x)</code> (numbers)</h3>
 <p>the absolute value of the number x, exact</p>
 <p><a id="alias"></a></p>
 <h3 id="alias-control"><code>alias</code> (control)</h3>
@@ -1416,20 +1416,22 @@ between white space, none empty</li>
 <p>the aspect of bytes as ASN.1's BER compressed integers (Perl's w),
 the high group first</p>
 <p><a id="binand"></a></p>
-<h3 id="binanda-b-bit"><code>binand(a, b)</code> (bit)</h3>
+<h3 id="binandnum-a-num-b-bit"><code>binand(num a, num b)</code>
+(bit)</h3>
 <p>the bits of a and b both set; a negative number as in two's
 complement</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
 <p><a id="binnot"></a></p>
-<h3 id="binnota-bit"><code>binnot(a)</code> (bit)</h3>
+<h3 id="binnotnum-a-bit"><code>binnot(num a)</code> (bit)</h3>
 <p>every bit flipped, two's complement</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binnot(5)</code></td><td class="r"><code>-6</code></td></tr>
 </table></div>
 <p><a id="binomial"></a></p>
-<h3 id="binomialn-k-numbers"><code>binomial(n, k)</code> (numbers)</h3>
+<h3 id="binomialnum-n-num-k-numbers"><code>binomial(num n, num k)</code>
+(numbers)</h3>
 <p>the binomial coefficient of whole numbers n and k, n negative too, 0
 for k below 0 (gp's binomial; AHO)</p>
 <div class="ex"><table class="ex">
@@ -1437,13 +1439,15 @@ for k below 0 (gp's binomial; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>binomial(-1, 3)</code></td><td class="r"><code>-1</code></td></tr>
 </table></div>
 <p><a id="binor"></a></p>
-<h3 id="binora-b-bit"><code>binor(a, b)</code> (bit)</h3>
+<h3 id="binornum-a-num-b-bit"><code>binor(num a, num b)</code>
+(bit)</h3>
 <p>the bits of a or b set</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
 <p><a id="binxor"></a></p>
-<h3 id="binxora-b-bit"><code>binxor(a, b)</code> (bit)</h3>
+<h3 id="binxornum-a-num-b-bit"><code>binxor(num a, num b)</code>
+(bit)</h3>
 <p>the bits set in one of a and b</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._binxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
@@ -1463,14 +1467,15 @@ stay small, and few programs work on bits.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(bit, __MAIN__); [bitand(6, 3), bitor(6, 3), bitxor(6, 3)]</code></td><td class="r"><code>[2,7,5]</code></td></tr>
 </table></div>
 <p><a id="bitand"></a></p>
-<h3 id="bitanda-b-bit"><code>bitand(a, b)</code> (bit)</h3>
+<h3 id="bitandnum-a-num-b-bit"><code>bitand(num a, num b)</code>
+(bit)</h3>
 <p>the same as <a href="#binand"><code>binand</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitand(12, 10)</code></td><td class="r"><code>8</code></td></tr>
 </table></div>
-<p>Calls: <a href="#binand"><code>binand</code></a></p>
 <p><a id="bitclear"></a></p>
-<h3 id="bitclearx-n-bit"><code>bitclear(x, n)</code> (bit)</h3>
+<h3 id="bitclearnum-x-num-n-bit"><code>bitclear(num x, num n)</code>
+(bit)</h3>
 <p>x with bit n off; <a href="#binxor"><code>binxor</code></a>, for no
 number of all but one bit (A03)</p>
 <div class="ex"><table class="ex">
@@ -1480,7 +1485,8 @@ number of all but one bit (A03)</p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bitflip"></a></p>
-<h3 id="bitflipx-n-bit"><code>bitflip(x, n)</code> (bit)</h3>
+<h3 id="bitflipnum-x-num-n-bit"><code>bitflip(num x, num n)</code>
+(bit)</h3>
 <p>x with bit n the other way</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitflip(8, 0)</code></td><td class="r"><code>9</code></td></tr>
@@ -1488,7 +1494,8 @@ href="#if"><code>if</code></a></p>
 <p>Calls: <a href="#__CORE__.bit"><code>__CORE__.bit</code></a>, <a
 href="#binxor"><code>binxor</code></a></p>
 <p><a id="bitneg"></a></p>
-<h3 id="bitnegx-n1-bit"><code>bitneg(x, @n[...1])</code> (bit)</h3>
+<h3 id="bitnegnum-x-num-n1-bit"><code>bitneg(num x, num @n[...1])</code>
+(bit)</h3>
 <p>every bit flipped; of n[0] &gt;= 0 only the low n[0] bits are kept
 (gp)</p>
 <div class="ex"><table class="ex">
@@ -1499,7 +1506,9 @@ href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p><a id="bitnegimply"></a></p>
-<h3 id="bitnegimplyx-y-bit"><code>bitnegimply(x, y)</code> (bit)</h3>
+<h3
+id="bitnegimplynum-x-num-y-bit"><code>bitnegimply(num x, num y)</code>
+(bit)</h3>
 <p>the bits of x not in y</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitnegimply(12, 10)</code></td><td class="r"><code>4</code></td></tr>
@@ -1507,14 +1516,15 @@ href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>
 <p>Calls: <a href="#binand"><code>binand</code></a>, <a
 href="#binnot"><code>binnot</code></a></p>
 <p><a id="bitor"></a></p>
-<h3 id="bitora-b-bit"><code>bitor(a, b)</code> (bit)</h3>
+<h3 id="bitornum-a-num-b-bit"><code>bitor(num a, num b)</code>
+(bit)</h3>
 <p>the same as <a href="#binor"><code>binor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitor(12, 10)</code></td><td class="r"><code>14</code></td></tr>
 </table></div>
-<p>Calls: <a href="#binor"><code>binor</code></a></p>
 <p><a id="bitset"></a></p>
-<h3 id="bitsetx-n-bit"><code>bitset(x, n)</code> (bit)</h3>
+<h3 id="bitsetnum-x-num-n-bit"><code>bitset(num x, num n)</code>
+(bit)</h3>
 <p>x with bit n on</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitset(8, 1)</code></td><td class="r"><code>10</code></td></tr>
@@ -1523,7 +1533,8 @@ href="#binnot"><code>binnot</code></a></p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bittest"></a></p>
-<h3 id="bittestx-n-bit"><code>bittest(x, n)</code> (bit)</h3>
+<h3 id="bittestnum-x-num-n-bit"><code>bittest(num x, num n)</code>
+(bit)</h3>
 <p>whether bit n of x is on</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[._bittest(5, 0), ._bittest(5, 1)]</code></td><td class="r"><code>[True,False]</code></td></tr>
@@ -1532,12 +1543,12 @@ href="#if"><code>if</code></a></p>
 href="#__CORE__.bit_sign"><code>__CORE__.bit_sign</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="bitxor"></a></p>
-<h3 id="bitxora-b-bit"><code>bitxor(a, b)</code> (bit)</h3>
+<h3 id="bitxornum-a-num-b-bit"><code>bitxor(num a, num b)</code>
+(bit)</h3>
 <p>the same as <a href="#binxor"><code>binxor</code></a> (gp's name)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>._bitxor(12, 10)</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
-<p>Calls: <a href="#binxor"><code>binxor</code></a></p>
 <p><a id="bool"></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; of a str the bool it
@@ -1623,7 +1634,8 @@ c &lt;- ccy()] &gt;
 ["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"] ? use(ccy);
 str(ccy.XTS("0.125") + ccy.XTS(1)) &gt; "1.125"</p>
 <p><a id="ceil"></a></p>
-<h3 id="ceilx-step1-numbers"><code>ceil(x, @step[...1])</code>
+<h3
+id="ceilnum-x-num-step1-numbers"><code>ceil(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>the least whole number not below x; with a step, the least multiple
 of it (UF, VA)</p>
@@ -1662,10 +1674,12 @@ str of the code points L, str([65]) is "A"</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [1, 2]); col(v)</code></td><td class="r"><code>[[1], [2]]</code></td></tr>
 </table></div>
 <p><a id="contfrac"></a></p>
-<h3 id="contfracx-numbers"><code>contfrac(x)</code> (numbers)</h3>
+<h3 id="contfracnum-x-numbers"><code>contfrac(num x)</code>
+(numbers)</h3>
 <p>the regular continued fraction of x: contfrac(1/3) is [0,3]</p>
 <p><a id="contfrac.nearest"></a></p>
-<h3 id="contfracnearestx-numbers"><code>contfrac.nearest(x)</code>
+<h3
+id="contfracnearestnum-x-numbers"><code>contfrac.nearest(num x)</code>
 (numbers)</h3>
 <p>the continued fraction of the nearest of x's convergents:
 contfrac.nearest(1/3) is [0,3]</p>
@@ -1711,7 +1725,8 @@ is invited to deliver more): a separator of more than one character,
 other quote or escape characters, comments, the types of the fields
 (they stay str).</p>
 <p><a id="csv.column"></a></p>
-<h3 id="csvcolumnh-cols-csv"><code>csv.column(h, cols)</code> (csv)</h3>
+<h3 id="csvcolumnh-str-cols-csv"><code>csv.column(h, str cols)</code>
+(csv)</h3>
 <p>the columns that the str cols names in the header h, as indexes from
 0 in the order named: a list split by ",", each a name of h, a number
 from 1, or a range of numbers, 2-4, 3- (to the last); a number that is
@@ -1727,7 +1742,9 @@ href="#split"><code>split</code></a>, <a
 href="#str"><code>str</code></a>, <a
 href="#uint"><code>uint</code></a></p>
 <p><a id="csv.field"></a></p>
-<h3 id="csvfieldf-sep-csv"><code>csv.field(f, sep)</code> (csv)</h3>
+<h3
+id="csvfieldstr-f-str-sep-csv"><code>csv.field(str f, str sep)</code>
+(csv)</h3>
 <p>the field f (a str) as a CSV or TSV line writes it with the separator
 sep: in quotes, each " doubled, where it holds sep, a ", a CR or a
 LF</p>
@@ -1736,13 +1753,13 @@ LF</p>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#csv.check"><code>csv.check</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#match"><code>match</code></a>, <a
-href="#split"><code>split</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#split"><code>split</code></a>, <a
 href="#str"><code>str</code></a>, <a
 href="#subst"><code>subst</code></a></p>
 <p><a id="csv.line"></a></p>
-<h3 id="csvlinefs-sep-csv"><code>csv.line(fs, sep)</code> (csv)</h3>
+<h3 id="csvlinefs-str-sep-csv"><code>csv.line(fs, str sep)</code>
+(csv)</h3>
 <p>the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end</p>
 <div class="ex"><table class="ex">
@@ -1750,7 +1767,7 @@ written by field, without the line end</p>
 </table></div>
 <p>Calls: <a href="#csv.field"><code>csv.field</code></a></p>
 <p><a id="csv.number"></a></p>
-<h3 id="csvnumbers-csv"><code>csv.number(s)</code> (csv)</h3>
+<h3 id="csvnumberstr-s-csv"><code>csv.number(str s)</code> (csv)</h3>
 <p>the str s read as a number when it is one, [x], else []: an optional
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
@@ -1762,7 +1779,9 @@ href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#uint"><code>uint</code></a></p>
 <p><a id="csv.record"></a></p>
-<h3 id="csvrecords-sep-csv"><code>csv.record(s, sep)</code> (csv)</h3>
+<h3
+id="csvrecordstr-s-str-sep-csv"><code>csv.record(str s, str sep)</code>
+(csv)</h3>
 <p>the rows of the CSV or TSV text s after its first, the header: each a
 dict of its fields by the header's names, in their order; refused as
 table refuses</p>
@@ -1772,7 +1791,8 @@ table refuses</p>
 <p>Calls: <a href="#csv.table"><code>csv.table</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="csv.row"></a></p>
-<h3 id="csvrows-sep-csv"><code>csv.row(s, sep)</code> (csv)</h3>
+<h3 id="csvrowstr-s-str-sep-csv"><code>csv.row(str s, str sep)</code>
+(csv)</h3>
 <p>the rows of the CSV or TSV text s (RFC 4180) with the separator sep,
 each a list of its fields (str); an empty s has none</p>
 <div class="ex"><table class="ex">
@@ -1787,7 +1807,9 @@ href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
 href="#str"><code>str</code></a></p>
 <p><a id="csv.table"></a></p>
-<h3 id="csvtables-sep-csv"><code>csv.table(s, sep)</code> (csv)</h3>
+<h3
+id="csvtablestr-s-str-sep-csv"><code>csv.table(str s, str sep)</code>
+(csv)</h3>
 <p>the rows of the CSV or TSV text s, as row gives them, its first the
 header: refused where the header names a column twice or a row has more
 or fewer fields than it</p>
@@ -1801,7 +1823,8 @@ href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#split"><code>split</code></a>, <a
 href="#str"><code>str</code></a></p>
 <p><a id="decimal"></a></p>
-<h3 id="decimalx-n-types"><code>decimal(x, @n)</code> (types)</h3>
+<h3 id="decimalx-num-n-types"><code>decimal(x, num @n)</code>
+(types)</h3>
 <p>x as a decimal, exact: decimal(1/4) is 0.25, decimal("0.25") the str
 read; decimal(1/3, 2) is an error (no exact decimal)</p>
 <p><a id="defer"></a></p>
@@ -1849,7 +1872,8 @@ bytes]</p>
 <p>the name space of the process's environment: env.get(name); ._env the
 whole record, [key](._env) its names</p>
 <p><a id="env.get"></a></p>
-<h3 id="envgetname-program"><code>env.get(name)</code> (program)</h3>
+<h3 id="envgetstr-name-program"><code>env.get(str name)</code>
+(program)</h3>
 <p>the value of the environment variable name, a str; null where it is
 not set</p>
 <p><a id="error"></a></p>
@@ -1868,7 +1892,8 @@ of s; of a set a set</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;web&quot;, &quot;db&quot;, &quot;mail&quot;]._except([&quot;db&quot;])</code></td><td class="r"><code>[&quot;web&quot;,&quot;mail&quot;]</code></td></tr>
 </table></div>
 <p><a id="exit"></a></p>
-<h3 id="exitn-msg1-program"><code>exit(n, @msg[...1])</code>
+<h3
+id="exitnum-n-str-msg1-program"><code>exit(num n, str @msg[...1])</code>
 (program)</h3>
 <p>a message that is not defined: the host writes its dying message</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
@@ -1878,14 +1903,15 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>the status of the exit under way, in a defer or in a function a defer
 calls; null while none is</p>
 <p><a id="exp"></a></p>
-<h3 id="expx-numbers"><code>exp(x)</code> (numbers)</h3>
+<h3 id="expnum-x-numbers"><code>exp(num x)</code> (numbers)</h3>
 <p>e to the power x, exact: exp(0) is 1, exp(1) is e</p>
 <p><a id="f64"></a></p>
 <h3 id="f64x-types"><code>f64(x)</code> (types)</h3>
 <p>the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not
 built yet</p>
 <p><a id="floor"></a></p>
-<h3 id="floorx-step1-numbers"><code>floor(x, @step[...1])</code>
+<h3
+id="floornum-x-num-step1-numbers"><code>floor(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>the greatest whole number not above x; with a step, the greatest
 multiple of it (UF, VA)</p>
@@ -1976,13 +2002,16 @@ href="#or"><code>or</code></a>, <a href="#pack"><code>pack</code></a>,
 <p>the name space of the file system: fs.read, fs.write, fs.list,
 fs.stat, fs.exists, …</p>
 <p><a id="fs.can_read"></a></p>
-<h3 id="fscan_readpath-io"><code>fs.can_read(path)</code> (io)</h3>
+<h3 id="fscan_readstr-path-io"><code>fs.can_read(str path)</code>
+(io)</h3>
 <p>whether this process may read path, access(2)</p>
 <p><a id="fs.can_run"></a></p>
-<h3 id="fscan_runpath-io"><code>fs.can_run(path)</code> (io)</h3>
+<h3 id="fscan_runstr-path-io"><code>fs.can_run(str path)</code>
+(io)</h3>
 <p>whether this process may run path (a folder: enter it), access(2)</p>
 <p><a id="fs.can_write"></a></p>
-<h3 id="fscan_writepath-io"><code>fs.can_write(path)</code> (io)</h3>
+<h3 id="fscan_writestr-path-io"><code>fs.can_write(str path)</code>
+(io)</h3>
 <p>whether this process may write path, access(2)</p>
 <p><a id="fs.cat"></a></p>
 <h3 id="fscatl-io"><code>fs.cat(L)</code> (io)</h3>
@@ -1990,32 +2019,36 @@ fs.stat, fs.exists, …</p>
 cat(L): "-" is standard input, a file that does not open is told on
 standard error and passed over, the status 1 at the end</p>
 <p><a id="fs.chmod"></a></p>
-<h3 id="fschmodpath-mode-io"><code>fs.chmod(path, mode)</code> (io)</h3>
+<h3
+id="fschmodstr-path-num-mode-io"><code>fs.chmod(str path, num mode)</code>
+(io)</h3>
 <p>sets the permission bits of path to mode (0 .. \o{7777}),
 chmod(2)</p>
 <p><a id="fs.cwd"></a></p>
 <h3 id="fscwd-io"><code>fs.cwd()</code> (io)</h3>
 <p>the path of the folder the process works in</p>
 <p><a id="fs.exists"></a></p>
-<h3 id="fsexistspath-io"><code>fs.exists(path)</code> (io)</h3>
+<h3 id="fsexistsstr-path-io"><code>fs.exists(str path)</code> (io)</h3>
 <p>whether there is something at path</p>
 <p><a id="fs.list"></a></p>
-<h3 id="fslistpath-io"><code>fs.list(path)</code> (io)</h3>
+<h3 id="fsliststr-path-io"><code>fs.list(str path)</code> (io)</h3>
 <p>the names in the folder at path, sorted, without . and ..</p>
 <p><a id="fs.mkdir"></a></p>
-<h3 id="fsmkdirpath-io"><code>fs.mkdir(path)</code> (io)</h3>
+<h3 id="fsmkdirstr-path-io"><code>fs.mkdir(str path)</code> (io)</h3>
 <p>makes the folder path, 0770 cut by the umask</p>
 <p><a id="fs.read"></a></p>
-<h3 id="fsreadpath-io"><code>fs.read(path)</code> (io)</h3>
+<h3 id="fsreadstr-path-io"><code>fs.read(str path)</code> (io)</h3>
 <p>the bytes of the file at path, read whole</p>
 <p><a id="fs.remove"></a></p>
-<h3 id="fsremovepath-io"><code>fs.remove(path)</code> (io)</h3>
+<h3 id="fsremovestr-path-io"><code>fs.remove(str path)</code> (io)</h3>
 <p>removes the file (or the empty folder) at path</p>
 <p><a id="fs.rename"></a></p>
-<h3 id="fsrenamefrom-to-io"><code>fs.rename(from, to)</code> (io)</h3>
+<h3
+id="fsrenamestr-from-str-to-io"><code>fs.rename(str from, str to)</code>
+(io)</h3>
 <p>renames from to to, rename(2)</p>
 <p><a id="fs.stat"></a></p>
-<h3 id="fsstatpath-io"><code>fs.stat(path)</code> (io)</h3>
+<h3 id="fsstatstr-path-io"><code>fs.stat(str path)</code> (io)</h3>
 <p>what stat(2) tells of path: [kind: "file" or "dir" or …, size:,
 modified: seconds since 1970, mode:]</p>
 <p><a id="fs.temp"></a></p>
@@ -2041,7 +2074,8 @@ href="#fs.tree.which"><code>fs.tree.which</code></a>(name, path) the
 file this process may run that the search path path (PATH's form) finds
 for name.</p>
 <p><a id="fs.tree.copy"></a></p>
-<h3 id="fstreecopya-b-fstree"><code>fs.tree.copy(a, b)</code>
+<h3
+id="fstreecopystr-a-str-b-fstree"><code>fs.tree.copy(str a, str b)</code>
 (fs.tree)</h3>
 <p>copies the file a, or the folder a with all below it, to b, a path
 not</p>
@@ -2052,7 +2086,8 @@ copies too): True</p>
 href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="fs.tree.glob"></a></p>
-<h3 id="fstreeglobp-fstree"><code>fs.tree.glob(p)</code> (fs.tree)</h3>
+<h3 id="fstreeglobstr-p-fstree"><code>fs.tree.glob(str p)</code>
+(fs.tree)</h3>
 <p>the paths the pattern p names, sorted: in each part between / a *
 any</p>
 <p>characters, ? one, […] one of a set, [a-f] a range too, [!…] one not
@@ -2070,7 +2105,7 @@ href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
 <a href="#set"><code>set</code></a>, <a
 href="#split"><code>split</code></a></p>
 <p><a id="fs.tree.remove"></a></p>
-<h3 id="fstreeremovep-fstree"><code>fs.tree.remove(p)</code>
+<h3 id="fstreeremovestr-p-fstree"><code>fs.tree.remove(str p)</code>
 (fs.tree)</h3>
 <p>removes p and all below it, a link itself (rm -r p): True</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
@@ -2078,7 +2113,8 @@ href="#fs.tree.tree_join"><code>fs.tree.tree_join</code></a>, <a
 href="#fs.tree.tree_kind"><code>fs.tree.tree_kind</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="fs.tree.walk"></a></p>
-<h3 id="fstreewalkd-fstree"><code>fs.tree.walk(d)</code> (fs.tree)</h3>
+<h3 id="fstreewalkstr-d-fstree"><code>fs.tree.walk(str d)</code>
+(fs.tree)</h3>
 <p>every path below the folder d, sorted (find d -mindepth 1, its order
 by</p>
 <p>bytes): fs.tree.walk("doc")</p>
@@ -2087,7 +2123,7 @@ href="#fs.tree.tree_below"><code>fs.tree.tree_below</code></a>, <a
 href="#sort"><code>sort</code></a></p>
 <p><a id="fs.tree.which"></a></p>
 <h3
-id="fstreewhichname-path-fstree"><code>fs.tree.which(name, path)</code>
+id="fstreewhichstr-name-str-path-fstree"><code class="long">fs.tree.which(str name, str path)</code>
 (fs.tree)</h3>
 <p>the first file in the folders of the search path path (PATH's</p>
 <p>form, split by ":", an empty one the folder the process works in)
@@ -2100,7 +2136,8 @@ href="#fs.tree.tree_runs"><code>fs.tree.tree_runs</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#split"><code>split</code></a></p>
 <p><a id="fs.write"></a></p>
-<h3 id="fswritepath-b-io"><code>fs.write(path, b)</code> (io)</h3>
+<h3 id="fswritestr-path-b-io"><code>fs.write(str path, b)</code>
+(io)</h3>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
 fs.write.[mode: in_place](path, b) writes the file itself, mode: append
@@ -2110,7 +2147,8 @@ in_place: other symlinks see it X / X, other hard links see it - / X
 (in_place warns, [file.hard_links]), mode kept X / X, owner kept - / X,
 atomic X / -</p>
 <p><a id="gcd"></a></p>
-<h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
+<h3 id="gcdx-num-y1-numbers"><code>gcd(x, num @y[...1])</code>
+(numbers)</h3>
 <p>the greatest common divisor of whole numbers, of two or of a list's
 elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)</p>
 <div class="ex"><table class="ex">
@@ -2322,7 +2360,8 @@ href="#__CORE__.item_part"><code>__CORE__.item_part</code></a></p>
 e.k and e.v: for(e &lt;- [key.value](r), say(e.k, e.v)), f(key.value e)=
 …</p>
 <p><a id="lcm"></a></p>
-<h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
+<h3 id="lcmx-num-y1-numbers"><code>lcm(x, num @y[...1])</code>
+(numbers)</h3>
 <p>the least common multiple of whole numbers, of two or of a list's
 elements, never negative, 0 with a 0 (gp's lcm; AHO)</p>
 <div class="ex"><table class="ex">
@@ -2369,7 +2408,7 @@ list each element (gp's lift; AHP)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lift(Mod(-1, 7))</code></td><td class="r"><code>6</code></td></tr>
 </table></div>
 <p><a id="log"></a></p>
-<h3 id="logx-numbers"><code>log(x)</code> (numbers)</h3>
+<h3 id="lognum-x-numbers"><code>log(num x)</code> (numbers)</h3>
 <p>the natural logarithm of x, exact: log(1) is 0, log(8) stays
 log(8)</p>
 <p><a id="logger"></a></p>
@@ -2384,7 +2423,8 @@ with a name shown in each line, a level, and the handle or the list of
 handles it writes to; -p.logger.level=debug from outside, for those that
 set none; error(…) stops the run, logger.error(…) only writes</p>
 <p><a id="logint"></a></p>
-<h3 id="logintx-b-numbers"><code>logint(x, b)</code> (numbers)</h3>
+<h3 id="logintnum-x-num-b-numbers"><code>logint(num x, num b)</code>
+(numbers)</h3>
 <p>the greatest whole e with b^e &lt;= x, x above 0, b a whole number
 from 2, exact (gp's logint; AHO)</p>
 <div class="ex"><table class="ex">
@@ -2392,8 +2432,8 @@ from 2, exact (gp's logint; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>logint(999, 10)</code></td><td class="r"><code>2</code></td></tr>
 </table></div>
 <p><a id="lower"></a></p>
-<h3 id="lowerx-data"><code>lower(x)</code> (data)</h3>
-<p>the str x in lower case, as str.[case: lower](x); of a [byte] the
+<h3 id="lowerstr-s-data"><code>lower(str s)</code> (data)</h3>
+<p>the str s in lower case, as str.[case: lower](s); of a [byte] the
 letters A to Z only; a word of bare_003, so a program may define its
 own</p>
 <div class="ex"><table class="ex">
@@ -2493,7 +2533,9 @@ T.f(x) is f(T(x)))</p>
 <p>the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
 <p><a id="near"></a></p>
-<h3 id="nearx-y-e-numbers"><code>near(x, y, e)</code> (numbers)</h3>
+<h3
+id="nearnum-x-num-y-num-e-numbers"><code>near(num x, num y, num e)</code>
+(numbers)</h3>
 <p>whether the numbers x and y differ by at most e</p>
 <p><a id="next"></a></p>
 <h3 id="next-control"><code>next()</code> (control)</h3>
@@ -2534,7 +2576,7 @@ of a range</p>
 [-1,-2]); s op&lt;&lt; a, op of s and each element: 2 *&lt;&lt; [1,2] is
 [2,4]; recursive on nested lists</p>
 <p><a id="open"></a></p>
-<h3 id="openpath-io"><code>open(path)</code> (io)</h3>
+<h3 id="openstr-path-io"><code>open(str path)</code> (io)</h3>
 <p>a handle on the file at path, for reading; open.[mode: k](path)
 another kind, a file_mode by its name: write, append, read_write or new,
 open.[mode: k, permission: n](path) with n the permission bits of a file
@@ -2644,7 +2686,7 @@ Perl's printf</p>
 <p>Calls: <a href="#__CORE__.total"><code>__CORE__.total</code></a></p>
 <p><a id="random"></a></p>
 <h3
-id="randoml-seed-oo-grid-oo-numbers"><code>random(L, seed= oo, grid= oo)</code>
+id="randoml-seed-oo-num-grid-oo-numbers"><code class="long">random(L, seed= oo, num grid= oo)</code>
 (numbers)</h3>
 <p>one element of the list L, each as likely: random([1 .. 6]) a throw
 of a die, random(["red", "blue"]) a colour. For more than one, or for
@@ -2787,7 +2829,7 @@ itself</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;\\Q&quot; ~ &quot;a #1&quot; ~ &quot;\\E&quot;)</code></td><td class="r"><code>re&quot;\Qa #1\E&quot;</code></td></tr>
 </table></div>
 <p><a id="repeat"></a></p>
-<h3 id="repeats-n-lists"><code>repeat(s, n)</code> (lists)</h3>
+<h3 id="repeats-num-n-lists"><code>repeat(s, num n)</code> (lists)</h3>
 <p>s repeated n times, a str, a list or a [byte], as s ~* n</p>
 <p><a id="return"></a></p>
 <h3 id="returnv-control"><code>return(v)</code> (control)</h3>
@@ -2813,7 +2855,8 @@ not by hand: what is wrong is mended there, and it is made again: rud1
 -w=1 tools/abnf.rud rfc3986.txt URI-reference absolute-URI path reserved
 &gt; rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).</p>
 <p><a id="round"></a></p>
-<h3 id="roundx-step1-numbers"><code>round(x, @step[...1])</code>
+<h3
+id="roundnum-x-num-step1-numbers"><code>round(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>to the nearest whole number, a half to the even one; with a step, to
 the nearest multiple of it (UF, VA)</p>
@@ -2827,31 +2870,31 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="round.half.away"></a></p>
 <h3
-id="roundhalfawayx-step1-numbers"><code class="long">round.half.away(x, @step[...1])</code>
+id="roundhalfawaynum-x-num-step1-numbers"><code class="long">round.half.away(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 away from 0</p>
 <p><a id="round.half.down"></a></p>
 <h3
-id="roundhalfdownx-step1-numbers"><code class="long">round.half.down(x, @step[...1])</code>
+id="roundhalfdownnum-x-num-step1-numbers"><code class="long">round.half.down(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 down, towards -oo</p>
 <p><a id="round.half.even"></a></p>
 <h3
-id="roundhalfevenx-step1-numbers"><code class="long">round.half.even(x, @step[...1])</code>
+id="roundhalfevennum-x-num-step1-numbers"><code class="long">round.half.even(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 to the even one</p>
 <p><a id="round.half.odd"></a></p>
 <h3
-id="roundhalfoddx-step1-numbers"><code>round.half.odd(x, @step[...1])</code>
+id="roundhalfoddnum-x-num-step1-numbers"><code class="long">round.half.odd(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 to the odd one</p>
 <p><a id="round.half.random"></a></p>
 <h3
-id="roundhalfrandomx-step1-numbers"><code class="long">round.half.random(x, @step[...1])</code>
+id="roundhalfrandomnum-x-num-step1-numbers"><code class="long">round.half.random(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a tie up
 or down as the process's random stream says (AOE, batch 71; WW's
@@ -2860,13 +2903,13 @@ system's entropy; other values as round; impure: a lazy context refuses
 it, a task claimed pure too [async.impure]</p>
 <p><a id="round.half.up"></a></p>
 <h3
-id="roundhalfupx-step1-numbers"><code>round.half.up(x, @step[...1])</code>
+id="roundhalfupnum-x-num-step1-numbers"><code class="long">round.half.up(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 up, towards oo</p>
 <p><a id="round.half.zero"></a></p>
 <h3
-id="roundhalfzerox-step1-numbers"><code class="long">round.half.zero(x, @step[...1])</code>
+id="roundhalfzeronum-x-num-step1-numbers"><code class="long">round.half.zero(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 towards 0</p>
@@ -2986,7 +3029,8 @@ in does not count</p>
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.seq"><code>__CORE__.seq</code></a></p>
 <p><a id="shift"></a></p>
-<h3 id="shiftx-n-bit"><code>shift(x, n)</code> (bit)</h3>
+<h3 id="shiftnum-x-num-n-bit"><code>shift(num x, num n)</code>
+(bit)</h3>
 <p>x times 2^n, as in gp; of a whole x a negative n cuts towards 0</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>shift(5, 2)</code></td><td class="r"><code>20</code></td></tr>
@@ -3066,7 +3110,7 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <p>an alias (spec §7a), by the number of arguments: with 1 argument
 grapheme, with 2 arguments str.split, with 3 arguments str.split</p>
 <p><a id="splitw"></a></p>
-<h3 id="splitws-data"><code>splitw(s)</code> (data)</h3>
+<h3 id="splitwstr-s-data"><code>splitw(str s)</code> (data)</h3>
 <p>the words of the str s, what stands between its white space, none
 empty, one by one as they are asked for; a word of bare_003, so a
 program may define its own</p>
@@ -3142,11 +3186,11 @@ no values)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statement: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
 </table></div>
 <p><a id="sqrt"></a></p>
-<h3 id="sqrtx-numbers"><code>sqrt(x)</code> (numbers)</h3>
+<h3 id="sqrtnum-x-numbers"><code>sqrt(num x)</code> (numbers)</h3>
 <p>the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its
 digits on demand</p>
 <p><a id="sqrtint"></a></p>
-<h3 id="sqrtintx-numbers"><code>sqrtint(x)</code> (numbers)</h3>
+<h3 id="sqrtintnum-x-numbers"><code>sqrtint(num x)</code> (numbers)</h3>
 <p>the greatest whole number whose square is not above x, x not below 0
 (gp's sqrtint; AHO)</p>
 <div class="ex"><table class="ex">
@@ -3154,7 +3198,8 @@ digits on demand</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrtint(10^20)</code></td><td class="r"><code>10^10</code></td></tr>
 </table></div>
 <p><a id="sqrtnint"></a></p>
-<h3 id="sqrtnintx-k-numbers"><code>sqrtnint(x, k)</code> (numbers)</h3>
+<h3 id="sqrtnintnum-x-num-k-numbers"><code>sqrtnint(num x, num k)</code>
+(numbers)</h3>
 <p>the whole k-th root of x, the greatest whole number whose k-th power
 is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)</p>
 <div class="ex"><table class="ex">
@@ -3213,7 +3258,7 @@ v joined, what print writes (spec §7a.1)</p>
 <p>the memory handle's say (ZE): the texts of v joined and a newline,
 what say writes</p>
 <p><a id="str.chomp"></a></p>
-<h3 id="strchomps-text"><code>str.chomp(s)</code> (text)</h3>
+<h3 id="strchompstr-s-text"><code>str.chomp(str s)</code> (text)</h3>
 <p>s without the line end it ends in, if any: an LF, or a CR LF, which
 is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two);
 nothing else taken off</p>
@@ -3221,7 +3266,9 @@ nothing else taken off</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\u{0a}&quot;]</code></td></tr>
 </table></div>
 <p><a id="str.contains"></a></p>
-<h3 id="strcontainss-t-text"><code>str.contains(s, t)</code> (text)</h3>
+<h3
+id="strcontainsstr-s-str-t-text"><code>str.contains(str s, str t)</code>
+(text)</h3>
 <p>whether s holds t, as str.index finds it</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]</code></td><td class="r"><code>[True,False]</code></td></tr>
@@ -3230,7 +3277,8 @@ nothing else taken off</p>
 <h3 id="strfc-text"><code>str.fc</code> (text)</h3>
 <p>after use(_perlish): an alias of str.[case: fold] (spec §7a)</p>
 <p><a id="str.index"></a></p>
-<h3 id="strindexs-t-text"><code>str.index(s, t)</code> (text)</h3>
+<h3 id="strindexstr-s-str-t-text"><code>str.index(str s, str t)</code>
+(text)</h3>
 <p>the position of the first t in s, counted in characters as str.substr
 counts them, a match being whole characters each == its own (canonically
 equivalent); null when s has none</p>
@@ -3238,15 +3286,17 @@ equivalent); null when s has none</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.index(&quot;banana&quot;, &quot;na&quot;), str.index(&quot;banana&quot;, &quot;&quot;), str.index(&quot;banana&quot;, &quot;x&quot;)]</code></td><td class="r"><code>[2,0,null]</code></td></tr>
 </table></div>
 <p><a id="str.is_cased"></a></p>
-<h3 id="stris_caseds-text"><code>str.is_cased(s)</code> (text)</h3>
+<h3 id="stris_casedstr-s-text"><code>str.is_cased(str s)</code>
+(text)</h3>
 <p>whether case mapping changes s: it is not both its own lower and its
 own upper case</p>
 <p><a id="str.is_casefolded"></a></p>
-<h3 id="stris_casefoldeds-text"><code>str.is_casefolded(s)</code>
+<h3
+id="stris_casefoldedstr-s-text"><code>str.is_casefolded(str s)</code>
 (text)</h3>
 <p>whether s is its own case fold</p>
 <p><a id="str.is_lowercase"></a></p>
-<h3 id="stris_lowercases-text"><code>str.is_lowercase(s)</code>
+<h3 id="stris_lowercasestr-s-text"><code>str.is_lowercase(str s)</code>
 (text)</h3>
 <p>whether s is its own lower case, str.[case: lower](s)</p>
 <p><a id="str.is_titlecase"></a></p>
@@ -3254,7 +3304,7 @@ own upper case</p>
 (text)</h3>
 <p>whether s is its own title case</p>
 <p><a id="str.is_uppercase"></a></p>
-<h3 id="stris_uppercases-text"><code>str.is_uppercase(s)</code>
+<h3 id="stris_uppercasestr-s-text"><code>str.is_uppercase(str s)</code>
 (text)</h3>
 <p>whether s is its own upper case, str.[case: upper](s)</p>
 <p><a id="str.join"></a></p>
@@ -3272,7 +3322,7 @@ and of an empty list an error, for what it would give is not told</p>
 <p>after use(_perlish): an alias of str.[case.first: lower] (spec
 §7a)</p>
 <p><a id="str.lower"></a></p>
-<h3 id="strlowers-text"><code>str.lower(s)</code> (text)</h3>
+<h3 id="strlowerstr-s-text"><code>str.lower(str s)</code> (text)</h3>
 <p>s in lower case, str.[case: lower](s); of a [byte] the letters A to Z
 only</p>
 <div class="ex"><table class="ex">
@@ -3289,7 +3339,7 @@ the last one shorter; split(s) its characters. Lazy: a piece is cut when
 it is asked for, so split(s, x)[0] of a large text costs one piece;
 written out in rud1 it is reference.split of use(reference)</p>
 <p><a id="str.splitw"></a></p>
-<h3 id="strsplitws-text"><code>str.splitw(s)</code> (text)</h3>
+<h3 id="strsplitwstr-s-text"><code>str.splitw(str s)</code> (text)</h3>
 <p>the parts of s between White_Space characters (a line end one of
 them), none empty; a common helper beside str.split(s), the characters,
 and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename
@@ -3299,7 +3349,8 @@ common helper.")</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;], [&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
 <p><a id="str.substr"></a></p>
-<h3 id="strsubstrs-i-n1-text"><code>str.substr(s, i, @n[...1])</code>
+<h3
+id="strsubstrs-num-i-num-n1-text"><code class="long">str.substr(s, num i, num @n[...1])</code>
 (text)</h3>
 <p>Perl's rules: i &lt; 0 from the end; n clamped</p>
 <p><a id="str.uc"></a></p>
@@ -3310,7 +3361,7 @@ common helper.")</p>
 <p>after use(_perlish): an alias of str.[case.first: title] (spec
 §7a)</p>
 <p><a id="str.upper"></a></p>
-<h3 id="struppers-text"><code>str.upper(s)</code> (text)</h3>
+<h3 id="strupperstr-s-text"><code>str.upper(str s)</code> (text)</h3>
 <p>s in upper case, str.[case: upper](s); of a [byte] the letters a to z
 only</p>
 <div class="ex"><table class="ex">
@@ -3394,7 +3445,7 @@ t._await() waits for it; a program starts by cmd._run(…)</p>
 <p>the template of parts written in the str s, as the literal t{…}
 writes it: template("C*") is t{C*}</p>
 <p><a id="timer"></a></p>
-<h3 id="timers-tasks"><code>timer(s)</code> (tasks)</h3>
+<h3 id="timernum-s-tasks"><code>timer(num s)</code> (tasks)</h3>
 <p>a task that waits: timer(s)._await() ends True after s seconds, any
 number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
 n) after n rounds of the tasks, pure; awaited as any task (AQJ)</p>
@@ -3425,7 +3476,8 @@ href="#str"><code>str</code></a></p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="truncate"></a></p>
-<h3 id="truncatex-step1-numbers"><code>truncate(x, @step[...1])</code>
+<h3
+id="truncatenum-x-num-step1-numbers"><code class="long">truncate(num x, num @step[...1])</code>
 (numbers)</h3>
 <p>x without its fraction, towards 0; with a step, the multiple of it
 towards 0 (UF, VA)</p>
@@ -3630,8 +3682,8 @@ misses, bytes read, characters given back)</p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>
 <p><a id="upper"></a></p>
-<h3 id="upperx-data"><code>upper(x)</code> (data)</h3>
-<p>the str x in upper case, as str.[case: upper](x); of a [byte] the
+<h3 id="upperstr-s-data"><code>upper(str s)</code> (data)</h3>
+<p>the str s in upper case, as str.[case: upper](s); of a [byte] the
 letters a to z only; a word of bare_003, so a program may define its
 own</p>
 <div class="ex"><table class="ex">
@@ -3743,7 +3795,8 @@ the rest of the block; its names as MODULE.NAME</p>
 <p>the lax sibling of UTF_8: what is no scalar value as
 policy.utf.nonscalar says</p>
 <p><a id="valuation"></a></p>
-<h3 id="valuationx-p-numbers"><code>valuation(x, p)</code>
+<h3
+id="valuationnum-x-num-p-numbers"><code>valuation(num x, num p)</code>
 (numbers)</h3>
 <p>the p-adic valuation of x, the exponent of p in it, p a whole number
 from 2 (the 2-adic valuation(x, 2) the common case), negative for a
@@ -4165,7 +4218,7 @@ slot's cast T(x) (batch 127)</p>
 <a href="#__CORE__.has_name"><code>__CORE__.has_name</code></a>, <a
 href="#__CORE__.in_time"><code>__CORE__.in_time</code></a>, <a
 href="#__CORE__.lines_handle"><code>__CORE__.lines_handle</code></a>, <a
-href="#__CORE__.str_chomp"><code>__CORE__.str_chomp</code></a>, <a
+href="#__CORE__.no_eol"><code>__CORE__.no_eol</code></a>, <a
 href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
@@ -4876,6 +4929,15 @@ that takes them all (batch 125): waited for as str(h) waits, eod at the
 end</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.no_eol"></a></p>
+<h3 id="__core__no_eols-core"><code>__CORE__.no_eol(s)</code>
+(<strong>CORE</strong>)</h3>
+<p>str.chomp of a str or a [byte]; the end of the input stays that</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#nat"><code>nat</code></a>, <a
+href="#split"><code>split</code></a></p>
 <p><a id="__CORE__.no_logger"></a></p>
 <h3 id="__core__no_loggerx-core"><code>__CORE__.no_logger(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -5309,7 +5371,7 @@ one below; through floor, so the result keeps the sign of x's type</p>
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.round_half_away"></a></p>
 <h3
-id="__core__round_half_awayx-step1-core"><code class="long">__CORE__.round_half_away(x, @step[...1])</code>
+id="__core__round_half_awaynum-x-num-step1-core"><code class="long">__CORE__.round_half_away(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.away: x rounded to the nearest whole number (or multiple
 of step), a half away from 0</p>
@@ -5318,7 +5380,7 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_down"></a></p>
 <h3
-id="__core__round_half_downx-step1-core"><code class="long">__CORE__.round_half_down(x, @step[...1])</code>
+id="__core__round_half_downnum-x-num-step1-core"><code class="long">__CORE__.round_half_down(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.down: x rounded to the nearest whole number (or multiple
 of step), a half down, towards -oo</p>
@@ -5327,7 +5389,7 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_even"></a></p>
 <h3
-id="__core__round_half_evenx-step1-core"><code class="long">__CORE__.round_half_even(x, @step[...1])</code>
+id="__core__round_half_evennum-x-num-step1-core"><code class="long">__CORE__.round_half_even(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.even: x rounded to the nearest whole number (or multiple
 of step), a half to the even one</p>
@@ -5336,7 +5398,7 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_odd"></a></p>
 <h3
-id="__core__round_half_oddx-step1-core"><code class="long">__CORE__.round_half_odd(x, @step[...1])</code>
+id="__core__round_half_oddnum-x-num-step1-core"><code class="long">__CORE__.round_half_odd(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.odd: x rounded to the nearest whole number (or multiple of
 step), a half to the odd one</p>
@@ -5345,7 +5407,7 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_random"></a></p>
 <h3
-id="__core__round_half_randomx-step1-core"><code class="long">__CORE__.round_half_random(x, @step[...1])</code>
+id="__core__round_half_randomnum-x-num-step1-core"><code class="long">__CORE__.round_half_random(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.random: x rounded to the nearest whole number (or multiple
 of step), a tie up or down as the process's random stream says (AOE,
@@ -5359,7 +5421,7 @@ href="#__CORE__.round_half_up"><code>__CORE__.round_half_up</code></a>,
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.round_half_up"></a></p>
 <h3
-id="__core__round_half_upx-step1-core"><code class="long">__CORE__.round_half_up(x, @step[...1])</code>
+id="__core__round_half_upnum-x-num-step1-core"><code class="long">__CORE__.round_half_up(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.up: x rounded to the nearest whole number (or multiple of
 step), a half up, towards oo</p>
@@ -5368,7 +5430,7 @@ href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
 <p><a id="__CORE__.round_half_zero"></a></p>
 <h3
-id="__core__round_half_zerox-step1-core"><code class="long">__CORE__.round_half_zero(x, @step[...1])</code>
+id="__core__round_half_zeronum-x-num-step1-core"><code class="long">__CORE__.round_half_zero(num x, num @step[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.zero: x rounded to the nearest whole number (or multiple
 of step), a half towards 0</p>
@@ -5661,19 +5723,6 @@ the texts of v joined, what print writes (spec §7a.1)</p>
 <p>str._say, the memory handle's say (ZE): the texts of v joined and a
 newline, what say writes</p>
 <p>Calls: <a href="#__CORE__.texts"><code>__CORE__.texts</code></a></p>
-<p><a id="__CORE__.str_args"></a></p>
-<h3
-id="__core__str_argsname-l-core"><code>__CORE__.str_args(name, L)</code>
-(<strong>CORE</strong>)</h3>
-<p>the error of a call of str.NAME whose arguments are not all str, else
-True; a state among them named as what came (queue 294, 2026-12-10:
-stdin._str.chomp() at the end of input is "str.chomp(…): a str was
-asked, the end of input came (<code>eod</code> from 1:1)"), an error
-spread as it is</p>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#error"><code>error</code></a>, <a
-href="#guard"><code>guard</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_case"></a></p>
 <h3 id="__core__str_caset-c-core"><code>__CORE__.str_case(t, c)</code>
 (<strong>CORE</strong>)</h3>
@@ -5692,7 +5741,8 @@ id="__core__str_case_firstt-c-core"><code>__CORE__.str_case_first(t, c)</code>
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_chomp"></a></p>
-<h3 id="__core__str_chomps-core"><code>__CORE__.str_chomp(s)</code>
+<h3
+id="__core__str_chompstr-s-core"><code>__CORE__.str_chomp(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.chomp: s without the line end it ends in, if any: an LF, or a CR
 LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme
@@ -5701,21 +5751,15 @@ cut in two); nothing else taken off</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.chomp(&quot;one\n&quot;), str.chomp(&quot;two&quot;), str.chomp(&quot;three\r\n&quot;), str.chomp(&quot;\n\n&quot;)]</code></td><td class="r"><code>[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;,&quot;\u{0a}&quot;]</code></td></tr>
 </table></div>
 <p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
-href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#nat"><code>nat</code></a>, <a
-href="#split"><code>split</code></a></p>
+href="#__CORE__.no_eol"><code>__CORE__.no_eol</code></a></p>
 <p><a id="__CORE__.str_contains"></a></p>
 <h3
-id="__core__str_containss-t-core"><code>__CORE__.str_contains(s, t)</code>
+id="__core__str_containsstr-s-str-t-core"><code class="long">__CORE__.str_contains(str s, str t)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.contains: whether s holds t, as str.index finds it</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.contains(&quot;banana&quot;, &quot;nan&quot;), str.contains(&quot;banana&quot;, &quot;nab&quot;)]</code></td><td class="r"><code>[True,False]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.str_index"><code>__CORE__.str_index</code></a></p>
 <p><a id="__CORE__.str_form"></a></p>
 <h3 id="__core__str_formt-f-core"><code>__CORE__.str_form(t, f)</code>
 (<strong>CORE</strong>)</h3>
@@ -5728,7 +5772,8 @@ href="#NFKD"><code>NFKD</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
 <p><a id="__CORE__.str_index"></a></p>
-<h3 id="__core__str_indexs-t-core"><code>__CORE__.str_index(s, t)</code>
+<h3
+id="__core__str_indexstr-s-str-t-core"><code class="long">__CORE__.str_index(str s, str t)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.index: the position of the first t in s, counted in characters as
 str.substr counts them, a match being whole characters each == its own
@@ -5736,45 +5781,38 @@ str.substr counts them, a match being whole characters each == its own
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.index(&quot;banana&quot;, &quot;na&quot;), str.index(&quot;banana&quot;, &quot;&quot;), str.index(&quot;banana&quot;, &quot;x&quot;)]</code></td><td class="r"><code>[2,0,null]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
-href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a></p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.str_is_cased"></a></p>
 <h3
-id="__core__str_is_caseds-core"><code>__CORE__.str_is_cased(s)</code>
+id="__core__str_is_casedstr-s-core"><code>__CORE__.str_is_cased(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.is_cased: whether case mapping changes s: it is not both its own
 lower and its own upper case</p>
 <p>Calls: <a href="#and"><code>and</code></a></p>
 <p><a id="__CORE__.str_is_lowercase"></a></p>
 <h3
-id="__core__str_is_lowercases-core"><code>__CORE__.str_is_lowercase(s)</code>
+id="__core__str_is_lowercasestr-s-core"><code class="long">__CORE__.str_is_lowercase(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.is_lowercase: whether s is its own lower case, str.[case:
 lower](s)</p>
 <p><a id="__CORE__.str_is_uppercase"></a></p>
 <h3
-id="__core__str_is_uppercases-core"><code>__CORE__.str_is_uppercase(s)</code>
+id="__core__str_is_uppercasestr-s-core"><code class="long">__CORE__.str_is_uppercase(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.is_uppercase: whether s is its own upper case, str.[case:
 upper](s)</p>
 <p><a id="__CORE__.str_lower"></a></p>
-<h3 id="__core__str_lowers-core"><code>__CORE__.str_lower(s)</code>
+<h3
+id="__core__str_lowerstr-s-core"><code>__CORE__.str_lower(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.lower: s in lower case, str.[case: lower](s); of a [byte] the
 letters A to Z only</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[lower(&quot;ÀB Σ&quot;), lower(b&quot;AB\x{c0}&quot;)]</code></td><td class="r"><code>[&quot;àb σ&quot;,b&quot;ab\x{c0}&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.str_splitw"></a></p>
-<h3 id="__core__str_splitws-core"><code>__CORE__.str_splitw(s)</code>
+<h3
+id="__core__str_splitwstr-s-core"><code>__CORE__.str_splitw(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.splitw: the parts of s between White_Space characters (a line end
 one of them), none empty; a common helper beside str.split(s), the
@@ -5784,32 +5822,25 @@ common helper.")</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str.splitw(&quot;  one\ttwo  three &quot;), str.splitw(&quot;1 2\n&quot;)]</code></td><td class="r"><code>[[&quot;one&quot;,&quot;two&quot;,&quot;three&quot;], [&quot;1&quot;,&quot;2&quot;]]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a></p>
 <p><a id="__CORE__.str_substr"></a></p>
 <h3
-id="__core__str_substrs-i-n1-core"><code class="long">__CORE__.str_substr(s, i, @n[...1])</code>
+id="__core__str_substrs-num-i-num-n1-core"><code class="long">__CORE__.str_substr(s, num i, num @n[...1])</code>
 (<strong>CORE</strong>)</h3>
 <p>str.substr, Perl's rules: i &lt; 0 from the end; n clamped</p>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#nat"><code>nat</code></a>, <a
 href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
 <p><a id="__CORE__.str_upper"></a></p>
-<h3 id="__core__str_uppers-core"><code>__CORE__.str_upper(s)</code>
+<h3
+id="__core__str_upperstr-s-core"><code>__CORE__.str_upper(str s)</code>
 (<strong>CORE</strong>)</h3>
 <p>str.upper: s in upper case, str.[case: upper](s); of a [byte] the
 letters a to z only</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[upper(&quot;àb ß&quot;), upper(b&quot;ab\x{e0}&quot;)]</code></td><td class="r"><code>[&quot;ÀB SS&quot;,b&quot;AB\x{e0}&quot;]</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.str_args"><code>__CORE__.str_args</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a>, <a
-href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx-core"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code>
@@ -5986,7 +6017,8 @@ id="__core__typed_restf-v-core"><code>__CORE__.typed_rest(f, v)</code>
 the first that fails is the result (521, batch 92)</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a>, <a
-href="#is_defined"><code>is_defined</code></a></p>
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#or"><code>or</code></a></p>
 <p><a id="__CORE__.uint_max"></a></p>
 <h3
 id="__core__uint_maxv1-core"><code>__CORE__.uint_max(@v[1...])</code>

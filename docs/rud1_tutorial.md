@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ap; released: 0.4.0)</small>
+<small>(v0.5.80aq; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -68,7 +68,7 @@ How many years before Bob was born was Ann born? Written backwards:
 
 ```text
 [rud1]
-my(born= nat(1990));
+my(born= 1990);
 say(1961 - born);
 ```
 
@@ -87,7 +87,7 @@ start. Say that a negative is meant:
 
 ```text
 [rud1]
-my(born= nat(1990));
+my(born= 1990);
 say(int(1961) - born);
 ```
 

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ap; released: 0.4.0)</small>
+<small>(v0.5.80aq; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -531,7 +531,7 @@ Euler's constant γ (gp's Euler), exact; e is exp(1)
 runs before the program, after the BEGINs, each in the order met; sees the startup's names only; stands for its value
 
 <a id="Mod"></a>
-### `Mod(a, n)` (numbers)
+### `Mod(a, num n)` (numbers)
 
 a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ stay modular (Mod(3, 7)\^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) \< 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
 
@@ -545,27 +545,27 @@ a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ sta
 ```
 
 <a id="NF1C"></a>
-### `NF1C(s)` (text)
+### `NF1C(str s)` (text)
 
 s in NF1C: each cluster in NFKC where that is shorter in code points and one cluster, else in NFC
 
 <a id="NFC"></a>
-### `NFC(s)` (text)
+### `NFC(str s)` (text)
 
 s in Unicode normalization form C, composed
 
 <a id="NFD"></a>
-### `NFD(s)` (text)
+### `NFD(str s)` (text)
 
 s in Unicode normalization form D, decomposed
 
 <a id="NFKC"></a>
-### `NFKC(s)` (text)
+### `NFKC(str s)` (text)
 
 s in Unicode normalization form KC, compatibility composed
 
 <a id="NFKD"></a>
-### `NFKD(s)` (text)
+### `NFKD(str s)` (text)
 
 s in Unicode normalization form KD, compatibility decomposed
 
@@ -655,7 +655,7 @@ Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, 
 ```
 
 <a id="abs"></a>
-### `abs(x)` (numbers)
+### `abs(num x)` (numbers)
 
 the absolute value of the number x, exact
 
@@ -781,7 +781,7 @@ A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` 
 the aspect of bytes as ASN.1's BER compressed integers (Perl's w), the high group first
 
 <a id="binand"></a>
-### `binand(a, b)` (bit)
+### `binand(num a, num b)` (bit)
 
 the bits of a and b both set; a negative number as in two's complement
 
@@ -791,7 +791,7 @@ the bits of a and b both set; a negative number as in two's complement
 ```
 
 <a id="binnot"></a>
-### `binnot(a)` (bit)
+### `binnot(num a)` (bit)
 
 every bit flipped, two's complement
 
@@ -801,7 +801,7 @@ every bit flipped, two's complement
 ```
 
 <a id="binomial"></a>
-### `binomial(n, k)` (numbers)
+### `binomial(num n, num k)` (numbers)
 
 the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
 
@@ -813,7 +813,7 @@ the binomial coefficient of whole numbers n and k, n negative too, 0 for k below
 ```
 
 <a id="binor"></a>
-### `binor(a, b)` (bit)
+### `binor(num a, num b)` (bit)
 
 the bits of a or b set
 
@@ -823,7 +823,7 @@ the bits of a or b set
 ```
 
 <a id="binxor"></a>
-### `binxor(a, b)` (bit)
+### `binxor(num a, num b)` (bit)
 
 the bits set in one of a and b
 
@@ -845,7 +845,7 @@ use(bit, \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bi
 ```
 
 <a id="bitand"></a>
-### `bitand(a, b)` (bit)
+### `bitand(num a, num b)` (bit)
 
 the same as [`binand`](#binand) (gp's name)
 
@@ -854,10 +854,8 @@ the same as [`binand`](#binand) (gp's name)
 > 8
 ```
 
-Calls: [`binand`](#binand)
-
 <a id="bitclear"></a>
-### `bitclear(x, n)` (bit)
+### `bitclear(num x, num n)` (bit)
 
 x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 
@@ -869,7 +867,7 @@ x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitflip"></a>
-### `bitflip(x, n)` (bit)
+### `bitflip(num x, num n)` (bit)
 
 x with bit n the other way
 
@@ -881,7 +879,7 @@ x with bit n the other way
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binxor`](#binxor)
 
 <a id="bitneg"></a>
-### `bitneg(x, @n[...1])` (bit)
+### `bitneg(num x, num @n[...1])` (bit)
 
 every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 
@@ -893,7 +891,7 @@ every bit flipped; of n\[0\] \>= 0 only the low n\[0\] bits are kept (gp)
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`binand`](#binand), [`binnot`](#binnot), [`if`](#if), [`or`](#or)
 
 <a id="bitnegimply"></a>
-### `bitnegimply(x, y)` (bit)
+### `bitnegimply(num x, num y)` (bit)
 
 the bits of x not in y
 
@@ -905,7 +903,7 @@ the bits of x not in y
 Calls: [`binand`](#binand), [`binnot`](#binnot)
 
 <a id="bitor"></a>
-### `bitor(a, b)` (bit)
+### `bitor(num a, num b)` (bit)
 
 the same as [`binor`](#binor) (gp's name)
 
@@ -914,10 +912,8 @@ the same as [`binor`](#binor) (gp's name)
 > 14
 ```
 
-Calls: [`binor`](#binor)
-
 <a id="bitset"></a>
-### `bitset(x, n)` (bit)
+### `bitset(num x, num n)` (bit)
 
 x with bit n on
 
@@ -929,7 +925,7 @@ x with bit n on
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bittest"></a>
-### `bittest(x, n)` (bit)
+### `bittest(num x, num n)` (bit)
 
 whether bit n of x is on
 
@@ -941,7 +937,7 @@ whether bit n of x is on
 Calls: [`__CORE__.bit`](#__CORE__.bit), [`__CORE__.bit_sign`](#__CORE__.bit_sign), [`if`](#if)
 
 <a id="bitxor"></a>
-### `bitxor(a, b)` (bit)
+### `bitxor(num a, num b)` (bit)
 
 the same as [`binxor`](#binxor) (gp's name)
 
@@ -949,8 +945,6 @@ the same as [`binxor`](#binxor) (gp's name)
 ? ._bitxor(12, 10)
 > 6
 ```
-
-Calls: [`binxor`](#binxor)
 
 <a id="bool"></a>
 ### `bool(x)` (types)
@@ -999,7 +993,7 @@ currencies of ISO 4217, each a type of decimals of its own (AGM; the author, 202
 A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix (A05): ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum. The generator and its check per release come later.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
-### `ceil(x, @step[...1])` (numbers)
+### `ceil(num x, num @step[...1])` (numbers)
 
 the least whole number not below x; with a step, the least multiple of it (UF, VA)
 
@@ -1050,12 +1044,12 @@ the column of v: a list of one-element rows (spec §7)
 ```
 
 <a id="contfrac"></a>
-### `contfrac(x)` (numbers)
+### `contfrac(num x)` (numbers)
 
 the regular continued fraction of x: contfrac(1/3) is \[0,3\]
 
 <a id="contfrac.nearest"></a>
-### `contfrac.nearest(x)` (numbers)
+### `contfrac.nearest(num x)` (numbers)
 
 the continued fraction of the nearest of x's convergents: contfrac.nearest(1/3) is \[0,3\]
 
@@ -1079,7 +1073,7 @@ CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author, 2026-12-01: "A,
 A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a dict by it; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. The bytes are read, not the characters, as every other program reads a CSV: a mark behind a separator or a quote leaves it one. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
 <a id="csv.column"></a>
-### `csv.column(h, cols)` (csv)
+### `csv.column(h, str cols)` (csv)
 
 the columns that the str cols names in the header h, as indexes from 0 in the order named: a list split by ",", each a name of h, a number from 1, or a range of numbers, 2-4, 3- (to the last); a number that is also a name of h is refused, as is a name not in h
 
@@ -1091,7 +1085,7 @@ the columns that the str cols names in the header h, as indexes from 0 in the or
 Calls: [`and`](#and), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`split`](#split), [`str`](#str), [`uint`](#uint)
 
 <a id="csv.field"></a>
-### `csv.field(f, sep)` (csv)
+### `csv.field(str f, str sep)` (csv)
 
 the field f (a str) as a CSV or TSV line writes it with the separator sep: in quotes, each " doubled, where it holds sep, a ", a CR or a LF
 
@@ -1100,10 +1094,10 @@ the field f (a str) as a CSV or TSV line writes it with the separator sep: in qu
 > ["a","\"a,b\"","\"say \"\"hi\"\"\""]
 ```
 
-Calls: [`and`](#and), [`csv.check`](#csv.check), [`error`](#error), [`if`](#if), [`match`](#match), [`split`](#split), [`str`](#str), [`subst`](#subst)
+Calls: [`and`](#and), [`csv.check`](#csv.check), [`if`](#if), [`match`](#match), [`split`](#split), [`str`](#str), [`subst`](#subst)
 
 <a id="csv.line"></a>
-### `csv.line(fs, sep)` (csv)
+### `csv.line(fs, str sep)` (csv)
 
 the fields fs as one line of CSV or TSV with the separator sep, each written by field, without the line end
 
@@ -1115,7 +1109,7 @@ the fields fs as one line of CSV or TSV with the separator sep, each written by 
 Calls: [`csv.field`](#csv.field)
 
 <a id="csv.number"></a>
-### `csv.number(s)` (csv)
+### `csv.number(str s)` (csv)
 
 the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact, a rational (1.5 is 3/2)
 
@@ -1127,7 +1121,7 @@ the str s read as a number when it is one, \[x\], else \[\]: an optional sign, d
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
 
 <a id="csv.record"></a>
-### `csv.record(s, sep)` (csv)
+### `csv.record(str s, str sep)` (csv)
 
 the rows of the CSV or TSV text s after its first, the header: each a dict of its fields by the header's names, in their order; refused as table refuses
 
@@ -1139,7 +1133,7 @@ the rows of the CSV or TSV text s after its first, the header: each a dict of it
 Calls: [`csv.table`](#csv.table), [`for`](#for), [`if`](#if)
 
 <a id="csv.row"></a>
-### `csv.row(s, sep)` (csv)
+### `csv.row(str s, str sep)` (csv)
 
 the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list of its fields (str); an empty s has none
 
@@ -1151,7 +1145,7 @@ the rows of the CSV or TSV text s (RFC 4180) with the separator sep, each a list
 Calls: [`and`](#and), [`csv.check`](#csv.check), [`csv.parts`](#csv.parts), [`error`](#error), [`for`](#for), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`str`](#str)
 
 <a id="csv.table"></a>
-### `csv.table(s, sep)` (csv)
+### `csv.table(str s, str sep)` (csv)
 
 the rows of the CSV or TSV text s, as row gives them, its first the header: refused where the header names a column twice or a row has more or fewer fields than it
 
@@ -1163,7 +1157,7 @@ the rows of the CSV or TSV text s, as row gives them, its first the header: refu
 Calls: [`and`](#and), [`csv.row`](#csv.row), [`error`](#error), [`for`](#for), [`if`](#if), [`split`](#split), [`str`](#str)
 
 <a id="decimal"></a>
-### `decimal(x, @n)` (types)
+### `decimal(x, num @n)` (types)
 
 x as a decimal, exact: decimal(1/4) is 0.25, decimal("0.25") the str read; decimal(1/3, 2) is an error (no exact decimal)
 
@@ -1220,7 +1214,7 @@ the files of the folder at path, read when compiled: a list of \[name, bytes\]
 the name space of the process's environment: env.get(name); .\_env the whole record, \[key\](.\_env) its names
 
 <a id="env.get"></a>
-### `env.get(name)` (program)
+### `env.get(str name)` (program)
 
 the value of the environment variable name, a str; null where it is not set
 
@@ -1245,7 +1239,7 @@ the elements of the list s that are not in t, each once, in the order of s; of a
 ```
 
 <a id="exit"></a>
-### `exit(n, @msg[...1])` (program)
+### `exit(num n, str @msg[...1])` (program)
 
 a message that is not defined: the host writes its dying message
 
@@ -1257,7 +1251,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined)
 the status of the exit under way, in a defer or in a function a defer calls; null while none is
 
 <a id="exp"></a>
-### `exp(x)` (numbers)
+### `exp(num x)` (numbers)
 
 e to the power x, exact: exp(0) is 1, exp(1) is e
 
@@ -1267,7 +1261,7 @@ e to the power x, exact: exp(0) is 1, exp(1) is e
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
 
 <a id="floor"></a>
-### `floor(x, @step[...1])` (numbers)
+### `floor(num x, num @step[...1])` (numbers)
 
 the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
 
@@ -1356,17 +1350,17 @@ Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#fo
 the name space of the file system: fs.read, fs.write, fs.list, fs.stat, fs.exists, …
 
 <a id="fs.can_read"></a>
-### `fs.can_read(path)` (io)
+### `fs.can_read(str path)` (io)
 
 whether this process may read path, access(2)
 
 <a id="fs.can_run"></a>
-### `fs.can_run(path)` (io)
+### `fs.can_run(str path)` (io)
 
 whether this process may run path (a folder: enter it), access(2)
 
 <a id="fs.can_write"></a>
-### `fs.can_write(path)` (io)
+### `fs.can_write(str path)` (io)
 
 whether this process may write path, access(2)
 
@@ -1376,7 +1370,7 @@ whether this process may write path, access(2)
 one handle over the files the list L names, read one after the other, cat(L): "-" is standard input, a file that does not open is told on standard error and passed over, the status 1 at the end
 
 <a id="fs.chmod"></a>
-### `fs.chmod(path, mode)` (io)
+### `fs.chmod(str path, num mode)` (io)
 
 sets the permission bits of path to mode (0 .. \\o{7777}), chmod(2)
 
@@ -1386,37 +1380,37 @@ sets the permission bits of path to mode (0 .. \\o{7777}), chmod(2)
 the path of the folder the process works in
 
 <a id="fs.exists"></a>
-### `fs.exists(path)` (io)
+### `fs.exists(str path)` (io)
 
 whether there is something at path
 
 <a id="fs.list"></a>
-### `fs.list(path)` (io)
+### `fs.list(str path)` (io)
 
 the names in the folder at path, sorted, without . and ..
 
 <a id="fs.mkdir"></a>
-### `fs.mkdir(path)` (io)
+### `fs.mkdir(str path)` (io)
 
 makes the folder path, 0770 cut by the umask
 
 <a id="fs.read"></a>
-### `fs.read(path)` (io)
+### `fs.read(str path)` (io)
 
 the bytes of the file at path, read whole
 
 <a id="fs.remove"></a>
-### `fs.remove(path)` (io)
+### `fs.remove(str path)` (io)
 
 removes the file (or the empty folder) at path
 
 <a id="fs.rename"></a>
-### `fs.rename(from, to)` (io)
+### `fs.rename(str from, str to)` (io)
 
 renames from to to, rename(2)
 
 <a id="fs.stat"></a>
-### `fs.stat(path)` (io)
+### `fs.stat(str path)` (io)
 
 what stat(2) tells of path: \[kind: "file" or "dir" or …, size:, modified: seconds since 1970, mode:\]
 
@@ -1433,7 +1427,7 @@ folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67). The bare
 use(fs.tree, grant: \[fs\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
 
 <a id="fs.tree.copy"></a>
-### `fs.tree.copy(a, b)` (fs.tree)
+### `fs.tree.copy(str a, str b)` (fs.tree)
 
 copies the file a, or the folder a with all below it, to b, a path not
 
@@ -1442,7 +1436,7 @@ there yet, each with its mode (cp -Rp a b, the times not kept; a folder's mode s
 Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`if`](#if)
 
 <a id="fs.tree.glob"></a>
-### `fs.tree.glob(p)` (fs.tree)
+### `fs.tree.glob(str p)` (fs.tree)
 
 the paths the pattern p names, sorted: in each part between / a \* any
 
@@ -1451,14 +1445,14 @@ characters, ? one, \[…\] one of a set, \[a-f\] a range too, \[!…\] one not i
 Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set), [`split`](#split)
 
 <a id="fs.tree.remove"></a>
-### `fs.tree.remove(p)` (fs.tree)
+### `fs.tree.remove(str p)` (fs.tree)
 
 removes p and all below it, a link itself (rm -r p): True
 
 Calls: [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`if`](#if)
 
 <a id="fs.tree.walk"></a>
-### `fs.tree.walk(d)` (fs.tree)
+### `fs.tree.walk(str d)` (fs.tree)
 
 every path below the folder d, sorted (find d -mindepth 1, its order by
 
@@ -1467,7 +1461,7 @@ bytes): fs.tree.walk("doc")
 Calls: [`fs.tree.tree_below`](#fs.tree.tree_below), [`sort`](#sort)
 
 <a id="fs.tree.which"></a>
-### `fs.tree.which(name, path)` (fs.tree)
+### `fs.tree.which(str name, str path)` (fs.tree)
 
 the first file in the folders of the search path path (PATH's
 
@@ -1476,12 +1470,12 @@ form, split by ":", an empty one the folder the process works in) named name tha
 Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_runs`](#fs.tree.tree_runs), [`if`](#if), [`split`](#split)
 
 <a id="fs.write"></a>
-### `fs.write(path, b)` (io)
+### `fs.write(str path, b)` (io)
 
 writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask (ARX), permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
-### `gcd(x, @y[...1])` (numbers)
+### `gcd(x, num @y[...1])` (numbers)
 
 the greatest common divisor of whole numbers, of two or of a list's elements, never negative, gcd(0, 0) 0 (gp's gcd; AHO)
 
@@ -1721,7 +1715,7 @@ Calls: [`__CORE__.item_part`](#__CORE__.item_part)
 the type of an element of a record, its key and its value together, e.k and e.v: for(e \<- \[key.value\](r), say(e.k, e.v)), f(key.value e)= …
 
 <a id="lcm"></a>
-### `lcm(x, @y[...1])` (numbers)
+### `lcm(x, num @y[...1])` (numbers)
 
 the least common multiple of whole numbers, of two or of a list's elements, never negative, 0 with a 0 (gp's lcm; AHO)
 
@@ -1775,7 +1769,7 @@ the residue of the Mod m, in \[0, n); a whole number as it is; of a list each el
 ```
 
 <a id="log"></a>
-### `log(x)` (numbers)
+### `log(num x)` (numbers)
 
 the natural logarithm of x, exact: log(1) is 0, log(8) stays log(8)
 
@@ -1785,7 +1779,7 @@ the natural logarithm of x, exact: log(1) is 0, log(8) stays log(8)
 a line of a log on standard error, by its level: logger.trace(…), logger.debug(…), logger.info(…), logger.warn(…), logger.error(…), logger.fatal(…): the time, the level, the place, the text on one line; its value the last argument, f(logger.debug(x)); a line below the level (info) is not written and what is only for it not worked out; logger.\[name: "shop.order", level: debug, to: h\] a logger of its own, with a name shown in each line, a level, and the handle or the list of handles it writes to; -p.logger.level=debug from outside, for those that set none; error(…) stops the run, logger.error(…) only writes
 
 <a id="logint"></a>
-### `logint(x, b)` (numbers)
+### `logint(num x, num b)` (numbers)
 
 the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
 
@@ -1797,9 +1791,9 @@ the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact 
 ```
 
 <a id="lower"></a>
-### `lower(x)` (data)
+### `lower(str s)` (data)
 
-the str x in lower case, as str.\[case: lower\](x); of a \[byte\] the letters A to Z only; a word of bare\_003, so a program may define its own
+the str s in lower case, as str.\[case: lower\](s); of a \[byte\] the letters A to Z only; a word of bare\_003, so a program may define its own
 
 ```
 ? lower("MÜNCHEN")
@@ -1888,7 +1882,7 @@ the list L cast to nat, sorted as sort sorts, sort(uint(L), @f) (spec §7a.1: T.
 the sum of the list L cast to nat, sum(uint(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
 
 <a id="near"></a>
-### `near(x, y, e)` (numbers)
+### `near(num x, num y, num e)` (numbers)
 
 whether the numbers x and y differ by at most e
 
@@ -1938,7 +1932,7 @@ the state inf, the size of what has no end: \#\[1 .. oo\] is oo; a bound of a ra
 op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op\<\< a, op of s and each element: 2 \*\<\< \[1,2\] is \[2,4\]; recursive on nested lists
 
 <a id="open"></a>
-### `open(path)` (io)
+### `open(str path)` (io)
 
 a handle on the file at path, for reading; open.\[mode: k\](path) another kind, a file\_mode by its name: write, append, read\_write or new, open.\[mode: k, permission: n\](path) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
 
@@ -2024,7 +2018,7 @@ the product of the elements of L, or of f\[0\] of each; 1 for none
 Calls: [`__CORE__.total`](#__CORE__.total)
 
 <a id="random"></a>
-### `random(L, seed= oo, grid= oo)` (numbers)
+### `random(L, seed= oo, num grid= oo)` (numbers)
 
 one element of the list L, each as likely: random(\[1 .. 6\]) a throw of a die, random(\["red", "blue"\]) a colour. For more than one, or for draws that can be repeated, take a source and draw from it: L.\_random(seed: 1), whose .\_shift() is the next draw and .\_shift(n) the next n
 
@@ -2164,7 +2158,7 @@ White space outside a set \[…\] is layout and \# begins a comment to the end o
 ```
 
 <a id="repeat"></a>
-### `repeat(s, n)` (lists)
+### `repeat(s, num n)` (lists)
 
 s repeated n times, a str, a list or a \[byte\], as s \~\* n
 
@@ -2193,7 +2187,7 @@ patterns for templates, RFC 3986, URI Generic Syntax, January 2005 (Appendix A. 
 Made by tools/abnf.rud from the grammar in the standard's own text, not by hand: what is wrong is mended there, and it is made again: rud1 -w=1 tools/abnf.rud rfc3986.txt URI-reference absolute-URI path reserved \> rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).
 
 <a id="round"></a>
-### `round(x, @step[...1])` (numbers)
+### `round(num x, num @step[...1])` (numbers)
 
 to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
 
@@ -2209,37 +2203,37 @@ to the nearest whole number, a half to the even one; with a step, to the nearest
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="round.half.away"></a>
-### `round.half.away(x, @step[...1])` (numbers)
+### `round.half.away(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half away from 0
 
 <a id="round.half.down"></a>
-### `round.half.down(x, @step[...1])` (numbers)
+### `round.half.down(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
 
 <a id="round.half.even"></a>
-### `round.half.even(x, @step[...1])` (numbers)
+### `round.half.even(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half to the even one
 
 <a id="round.half.odd"></a>
-### `round.half.odd(x, @step[...1])` (numbers)
+### `round.half.odd(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half to the odd one
 
 <a id="round.half.random"></a>
-### `round.half.random(x, @step[...1])` (numbers)
+### `round.half.random(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 <a id="round.half.up"></a>
-### `round.half.up(x, @step[...1])` (numbers)
+### `round.half.up(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
 <a id="round.half.zero"></a>
-### `round.half.zero(x, @step[...1])` (numbers)
+### `round.half.zero(num x, num @step[...1])` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half towards 0
 
@@ -2387,7 +2381,7 @@ L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103)
 Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.seq`](#__CORE__.seq)
 
 <a id="shift"></a>
-### `shift(x, n)` (bit)
+### `shift(num x, num n)` (bit)
 
 x times 2\^n, as in gp; of a whole x a negative n cuts towards 0
 
@@ -2466,7 +2460,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [
 an alias (spec §7a), by the number of arguments: with 1 argument grapheme, with 2 arguments str.split, with 3 arguments str.split
 
 <a id="splitw"></a>
-### `splitw(s)` (data)
+### `splitw(str s)` (data)
 
 the words of the str s, what stands between its white space, none empty, one by one as they are asked for; a word of bare\_003, so a program may define its own
 
@@ -2525,12 +2519,12 @@ sql.script(\[statement: \[s, …\]\]): for the mysql program, statements within 
 ```
 
 <a id="sqrt"></a>
-### `sqrt(x)` (numbers)
+### `sqrt(num x)` (numbers)
 
 the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its digits on demand
 
 <a id="sqrtint"></a>
-### `sqrtint(x)` (numbers)
+### `sqrtint(num x)` (numbers)
 
 the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
 
@@ -2542,7 +2536,7 @@ the greatest whole number whose square is not above x, x not below 0 (gp's sqrti
 ```
 
 <a id="sqrtnint"></a>
-### `sqrtnint(x, k)` (numbers)
+### `sqrtnint(num x, num k)` (numbers)
 
 the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
 
@@ -2614,7 +2608,7 @@ the memory handle's print (ZE, the author, 2026-11-28): the texts of v joined, w
 the memory handle's say (ZE): the texts of v joined and a newline, what say writes
 
 <a id="str.chomp"></a>
-### `str.chomp(s)` (text)
+### `str.chomp(str s)` (text)
 
 s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
 
@@ -2624,7 +2618,7 @@ s without the line end it ends in, if any: an LF, or a CR LF, which is one graph
 ```
 
 <a id="str.contains"></a>
-### `str.contains(s, t)` (text)
+### `str.contains(str s, str t)` (text)
 
 whether s holds t, as str.index finds it
 
@@ -2639,7 +2633,7 @@ whether s holds t, as str.index finds it
 after use(\_perlish): an alias of str.\[case: fold\] (spec §7a)
 
 <a id="str.index"></a>
-### `str.index(s, t)` (text)
+### `str.index(str s, str t)` (text)
 
 the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); null when s has none
 
@@ -2649,17 +2643,17 @@ the position of the first t in s, counted in characters as str.substr counts the
 ```
 
 <a id="str.is_cased"></a>
-### `str.is_cased(s)` (text)
+### `str.is_cased(str s)` (text)
 
 whether case mapping changes s: it is not both its own lower and its own upper case
 
 <a id="str.is_casefolded"></a>
-### `str.is_casefolded(s)` (text)
+### `str.is_casefolded(str s)` (text)
 
 whether s is its own case fold
 
 <a id="str.is_lowercase"></a>
-### `str.is_lowercase(s)` (text)
+### `str.is_lowercase(str s)` (text)
 
 whether s is its own lower case, str.\[case: lower\](s)
 
@@ -2669,7 +2663,7 @@ whether s is its own lower case, str.\[case: lower\](s)
 whether s is its own title case
 
 <a id="str.is_uppercase"></a>
-### `str.is_uppercase(s)` (text)
+### `str.is_uppercase(str s)` (text)
 
 whether s is its own upper case, str.\[case: upper\](s)
 
@@ -2689,7 +2683,7 @@ after use(\_perlish): an alias of str.\[case: lower\] (spec §7a)
 after use(\_perlish): an alias of str.\[case.first: lower\] (spec §7a)
 
 <a id="str.lower"></a>
-### `str.lower(s)` (text)
+### `str.lower(str s)` (text)
 
 s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
 
@@ -2704,7 +2698,7 @@ s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
 the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator, split("a,b", ",") is \["a","b"\]; a template, re"…" or t{…}, the pieces between its matches, each match's groups or fields between them, split("a1b", t{&digit+}) is \["a","b"\]; a whole number, the pieces of that many characters, all whole, split("abcde", 2, rest: True) the last one shorter; split(s) its characters. Lazy: a piece is cut when it is asked for, so split(s, x)\[0\] of a large text costs one piece; written out in rud1 it is reference.split of use(reference)
 
 <a id="str.splitw"></a>
-### `str.splitw(s)` (text)
+### `str.splitw(str s)` (text)
 
 the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
 
@@ -2714,7 +2708,7 @@ the parts of s between White\_Space characters (a line end one of them), none em
 ```
 
 <a id="str.substr"></a>
-### `str.substr(s, i, @n[...1])` (text)
+### `str.substr(s, num i, num @n[...1])` (text)
 
 Perl's rules: i \< 0 from the end; n clamped
 
@@ -2729,7 +2723,7 @@ after use(\_perlish): an alias of str.\[case: upper\] (spec §7a)
 after use(\_perlish): an alias of str.\[case.first: title\] (spec §7a)
 
 <a id="str.upper"></a>
-### `str.upper(s)` (text)
+### `str.upper(str s)` (text)
 
 s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
 
@@ -2817,7 +2811,7 @@ starts a task by the record r: \[do: f\] the code of a task of this process, \[c
 the template of parts written in the str s, as the literal t{…} writes it: template("C\*") is t{C\*}
 
 <a id="timer"></a>
-### `timer(s)` (tasks)
+### `timer(num s)` (tasks)
 
 a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step: n) after n rounds of the tasks, pure; awaited as any task (AQJ)
 
@@ -2853,7 +2847,7 @@ M\\ by name (gp mattranspose)
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
 
 <a id="truncate"></a>
-### `truncate(x, @step[...1])` (numbers)
+### `truncate(num x, num @step[...1])` (numbers)
 
 x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
 
@@ -3099,9 +3093,9 @@ the value the template t reads from the bytes b, all it read kept: unpack(b"A", 
 the state unset, of a name not assigned yet: is\_assigned tells it
 
 <a id="upper"></a>
-### `upper(x)` (data)
+### `upper(str s)` (data)
 
-the str x in upper case, as str.\[case: upper\](x); of a \[byte\] the letters a to z only; a word of bare\_003, so a program may define its own
+the str s in upper case, as str.\[case: upper\](s); of a \[byte\] the letters a to z only; a word of bare\_003, so a program may define its own
 
 ```
 ? upper("straße")
@@ -3224,7 +3218,7 @@ an alias of the aspect uint32le (spec §7a.1)
 the lax sibling of UTF\_8: what is no scalar value as policy.utf.nonscalar says
 
 <a id="valuation"></a>
-### `valuation(x, p)` (numbers)
+### `valuation(num x, num p)` (numbers)
 
 the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
 
@@ -3543,7 +3537,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
 
-Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.no_eol`](#__CORE__.no_eol), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
@@ -4044,6 +4038,13 @@ the next items of the handle h, a list of one at least, for a walk that takes th
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="__CORE__.no_eol"></a>
+### `__CORE__.no_eol(s)` (__CORE__)
+
+str.chomp of a str or a \[byte\]; the end of the input stays that
+
+Calls: [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`nat`](#nat), [`split`](#split)
+
 <a id="__CORE__.no_logger"></a>
 ### `__CORE__.no_logger(x)` (__CORE__)
 
@@ -4347,49 +4348,49 @@ the nearest whole number to x; a half goes up when up(f) for f the one below; th
 Calls: [`floor`](#floor), [`if`](#if)
 
 <a id="__CORE__.round_half_away"></a>
-### `__CORE__.round_half_away(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_away(num x, num @step[...1])` (__CORE__)
 
 round.half.away: x rounded to the nearest whole number (or multiple of step), a half away from 0
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.round_half_down"></a>
-### `__CORE__.round_half_down(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_down(num x, num @step[...1])` (__CORE__)
 
 round.half.down: x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.round_half_even"></a>
-### `__CORE__.round_half_even(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_even(num x, num @step[...1])` (__CORE__)
 
 round.half.even: x rounded to the nearest whole number (or multiple of step), a half to the even one
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.round_half_odd"></a>
-### `__CORE__.round_half_odd(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_odd(num x, num @step[...1])` (__CORE__)
 
 round.half.odd: x rounded to the nearest whole number (or multiple of step), a half to the odd one
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.round_half_random"></a>
-### `__CORE__.round_half_random(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_random(num x, num @step[...1])` (__CORE__)
 
 round.half.random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_up`](#__CORE__.round_half_up), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
 
 <a id="__CORE__.round_half_up"></a>
-### `__CORE__.round_half_up(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_up(num x, num @step[...1])` (__CORE__)
 
 round.half.up: x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
 
 <a id="__CORE__.round_half_zero"></a>
-### `__CORE__.round_half_zero(x, @step[...1])` (__CORE__)
+### `__CORE__.round_half_zero(num x, num @step[...1])` (__CORE__)
 
 round.half.zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
 
@@ -4613,13 +4614,6 @@ str.\_say, the memory handle's say (ZE): the texts of v joined and a newline, wh
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
-<a id="__CORE__.str_args"></a>
-### `__CORE__.str_args(name, L)` (__CORE__)
-
-the error of a call of str.NAME whose arguments are not all str, else True; a state among them named as what came (queue 294, 2026-12-10: stdin.\_str.chomp() at the end of input is "str.chomp(…): a str was asked, the end of input came (`eod` from 1:1)"), an error spread as it is
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
-
 <a id="__CORE__.str_case"></a>
 ### `__CORE__.str_case(t, c)` (__CORE__)
 
@@ -4635,7 +4629,7 @@ str.\[case.first: c\](t) where c is known at run time only (AUF, batch 128)
 Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_chomp"></a>
-### `__CORE__.str_chomp(s)` (__CORE__)
+### `__CORE__.str_chomp(str s)` (__CORE__)
 
 str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
 
@@ -4644,10 +4638,10 @@ str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which i
 > ["one","two","three","\u{0a}"]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`nat`](#nat), [`split`](#split)
+Calls: [`__CORE__.no_eol`](#__CORE__.no_eol)
 
 <a id="__CORE__.str_contains"></a>
-### `__CORE__.str_contains(s, t)` (__CORE__)
+### `__CORE__.str_contains(str s, str t)` (__CORE__)
 
 str.contains: whether s holds t, as str.index finds it
 
@@ -4655,8 +4649,6 @@ str.contains: whether s holds t, as str.index finds it
 ? [str.contains("banana", "nan"), str.contains("banana", "nab")]
 > [True,False]
 ```
-
-Calls: [`__CORE__.str_index`](#__CORE__.str_index)
 
 <a id="__CORE__.str_form"></a>
 ### `__CORE__.str_form(t, f)` (__CORE__)
@@ -4666,7 +4658,7 @@ str.\[form: f\]: the text t in the normal form f of Unicode, a name chosen when 
 Calls: [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_index"></a>
-### `__CORE__.str_index(s, t)` (__CORE__)
+### `__CORE__.str_index(str s, str t)` (__CORE__)
 
 str.index: the position of the first t in s, counted in characters as str.substr counts them, a match being whole characters each == its own (canonically equivalent); null when s has none
 
@@ -4675,27 +4667,27 @@ str.index: the position of the first t in s, counted in characters as str.substr
 > [2,0,null]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
+Calls: [`if`](#if)
 
 <a id="__CORE__.str_is_cased"></a>
-### `__CORE__.str_is_cased(s)` (__CORE__)
+### `__CORE__.str_is_cased(str s)` (__CORE__)
 
 str.is\_cased: whether case mapping changes s: it is not both its own lower and its own upper case
 
 Calls: [`and`](#and)
 
 <a id="__CORE__.str_is_lowercase"></a>
-### `__CORE__.str_is_lowercase(s)` (__CORE__)
+### `__CORE__.str_is_lowercase(str s)` (__CORE__)
 
 str.is\_lowercase: whether s is its own lower case, str.\[case: lower\](s)
 
 <a id="__CORE__.str_is_uppercase"></a>
-### `__CORE__.str_is_uppercase(s)` (__CORE__)
+### `__CORE__.str_is_uppercase(str s)` (__CORE__)
 
 str.is\_uppercase: whether s is its own upper case, str.\[case: upper\](s)
 
 <a id="__CORE__.str_lower"></a>
-### `__CORE__.str_lower(s)` (__CORE__)
+### `__CORE__.str_lower(str s)` (__CORE__)
 
 str.lower: s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A to Z only
 
@@ -4704,10 +4696,8 @@ str.lower: s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A 
 > ["àb σ",b"ab\x{c0}"]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
-
 <a id="__CORE__.str_splitw"></a>
-### `__CORE__.str_splitw(s)` (__CORE__)
+### `__CORE__.str_splitw(str s)` (__CORE__)
 
 str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
 
@@ -4716,17 +4706,15 @@ str.splitw: the parts of s between White\_Space characters (a line end one of th
 > [["one","two","three"], ["1","2"]]
 ```
 
-Calls: [`__CORE__.str_args`](#__CORE__.str_args)
-
 <a id="__CORE__.str_substr"></a>
-### `__CORE__.str_substr(s, i, @n[...1])` (__CORE__)
+### `__CORE__.str_substr(s, num i, num @n[...1])` (__CORE__)
 
 str.substr, Perl's rules: i \< 0 from the end; n clamped
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.str_args`](#__CORE__.str_args), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`or`](#or), [`str`](#str)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`nat`](#nat), [`or`](#or), [`str`](#str)
 
 <a id="__CORE__.str_upper"></a>
-### `__CORE__.str_upper(s)` (__CORE__)
+### `__CORE__.str_upper(str s)` (__CORE__)
 
 str.upper: s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
 
@@ -4734,8 +4722,6 @@ str.upper: s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a 
 ? [upper("àb ß"), upper(b"ab\x{e0}")]
 > ["ÀB SS",b"AB\x{e0}"]
 ```
-
-Calls: [`__CORE__.str_args`](#__CORE__.str_args), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)
@@ -4859,7 +4845,7 @@ Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
 the arguments v of a typed rest parameter (sint @v), each cast by f; the first that fails is the result (521, batch 92)
 
-Calls: [`for`](#for), [`if`](#if), [`is_defined`](#is_defined)
+Calls: [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.uint_max"></a>
 ### `__CORE__.uint_max(@v[1...])` (__CORE__)
