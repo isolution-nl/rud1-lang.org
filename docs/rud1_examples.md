@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -58,7 +58,7 @@ A generator without a name gives its element as `_1`.
 ```text
 [rud1] [x^2 | x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
 [rud1] [_1^2 | [1..8]]  \\> [1,4,9,16,25,36,49,64]
-[rud1] [x | x <- [1..30], !(x % 7)]  \\> [7,14,21,28]
+[rud1] [x | x <- [1..30], 0 == x % 7]  \\> [7,14,21,28]
 [rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
 [rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
 ```
@@ -77,8 +77,8 @@ A generator without a name gives its element as `_1`.
 ```text
 [rud1] ["abc" ~ "def", "ab" ~* 3, #"héllo"]  \\> ["abcdef","ababab",5]
 [rud1] [str(42) ~ "!", sint("42") + 1]  \\> ["42!",43]
-[rud1] str.split("a,b,c", ",")  \\> ["a","b","c"]
-[rud1] str.join("-", ["a", "b", "c"])  \\> "a-b-c"
+[rud1] split("a,b,c", ",")  \\> ["a","b","c"]
+[rud1] join(["a", "b", "c"], "-")  \\> "a-b-c"
 [rud1] sayf("x = %s", 5);  \\> x = 5
 ```
 
@@ -87,9 +87,9 @@ it with a line end. `%s` writes a number in its normalized form; a mark between 
 
 ```text
 [rud1] my(x= 5/6); str._printf("%.3f", x)  \\> "0.833"
-[rud1] my(x= 5/6); say(str._printf("%.3f", x));  \\> 0.833
+[rud1] my(x= 5/6); sayf("%.3f", x);  \\> 0.833
 [rud1] my(L= [5/6, 1/4, -1/7]); [str._printf("%#()s", x) | x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
-[rud1] my(x= 5/6); say(str._printf("%#()s", x));  \\> 0.8(3)
+[rud1] my(x= 5/6); sayf("%#()s", x);  \\> 0.8(3)
 ```
 
 ## Functions
@@ -112,7 +112,7 @@ my
   { for
     ( d <- [2..n]
     , if(d * d > n, return(True));
-      if(!(n % d), return(False))
+      if(0 == n % d, return(False))
     );
     False
   }
@@ -309,7 +309,7 @@ list of one element; a part after it is a condition; `~` joins two lists into on
 [rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L, M]]  \\> [0,0]
 [rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | L ~ M]  \\> [0,0,0,0,0]
 [rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L ~ M]]  \\> [0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [_ <- L, _ <- M]]  \\> [0,0,0,0,0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [!any <- L, !any <- M]]  \\> [0,0,0,0,0,0]
 ```
 
 `_1` is the element of a list without a name; over a group of `_` generators
@@ -318,7 +318,7 @@ list of one element; a part after it is a condition; `~` joins two lists into on
 ```text
 [rud1] my(L= [1, 2]); [_1 | L]  \\> [1,2]
 [rud1] my(L= [1, 2]); [_1 | [L]]  \\> [[1,2]]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | [_ <- L, _ <- M]]  \\> [11,21,31,12,22,32]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [l + m | [l <- L, m <- M]]  \\> [11,21,31,12,22,32]
 [rud1] my(L= [1, 2], M= [10, 20, 30]); [x + y | [x <- L, y <- M]]  \\> [11,21,31,12,22,32]
 ```
 
@@ -326,7 +326,7 @@ Over one list without a name only `_1` names the element; a higher number is a c
 error that shows both ways.
 
 ```text
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]  \\> 141.rud:1:33 error '_2' in a comprehension over one list without a name: only _1 names its element; over several, a group: [_1 + _2 | [_ <- L, _ <- M]], or names: [x + y | [x <- L, y <- M]]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]  \\> 141.rud:1:33 error '_2' in a comprehension over one list without a name: only _1 names its element; over several, names: [x + y | [x <- L, y <- M]]
 ```
 
 ## Loops
@@ -343,7 +343,7 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 ```text
 [rud1]
 my(N= 3);
-for(i= 1, N, say(str.join(" ", [str(i * j) | j <- [1..N]])));
+for(i= 1, N, say(join([str(i * j) | j <- [1..N]], " ")));
 ```
 
 Output:
@@ -385,7 +385,7 @@ big  \\> 14
 loop one level up: below, a negative number ends its row.
 
 ```text
-[rud1] my(L= [1..10]); my.mut(s= 0); for(x <- L, if(!(x % 2), next()); s+= x); s  \\> 25
+[rud1] my(L= [1..10]); my.mut(s= 0); for(x <- L, if(0 == x % 2, next()); s+= x); s  \\> 25
 ```
 
 ```text
@@ -413,9 +413,9 @@ two code points. A function of the family is also called on the value, with `._`
 ```text
 [rud1] grapheme("héllo")  \\> ["h","é","l","l","o"]
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
-[rud1] [str.split("a,,b", ","), str.split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
+[rud1] [split("a,,b", ","), split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
 [rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -=1]._join("")  \\> "olleh"
-[rud1] str.join(" ", [str.[case.first: title](w) | w <- str.split("a red fox", " ")])  \\> "A Red Fox"
+[rud1] join([str.[case.first: title](w) | w <- split("a red fox", " ")], " ")  \\> "A Red Fox"
 [rud1] " "._join([_1._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join([._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join("a red fox"._splitw.str.[case.first: title]())  \\> "A Red Fox"
@@ -526,11 +526,11 @@ Exit status: 2.
 ## Reading standard input
 
 `str(stdin)` gives the input up to and including the next line feed, unchanged, and is not
-defined at the end of input; `str.chomp` takes the line feed off. Run as `rud1 FILE < input`.
+defined at the end of input; `chomp` takes the line feed off. Run as `rud1 FILE < input`.
 
 ```text
 [rud1]
-my(name= str.chomp(str(stdin)));
+my(name= chomp(str(stdin)));
 sayf("Hello, %s.", name);
 ```
 
@@ -547,7 +547,7 @@ Hello, Ada.
 ```
 
 Every line, to the end of input: `while(stdin, body)` reads one line a round, the line `_1`
-in the body, with its line feed; `str.splitw` gives its words.
+in the body, with its line feed; `splitw` gives its words.
 
 ```text
 [rud1]
@@ -555,7 +555,7 @@ my.mut(n= 0, int total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint(w) | w <- str.splitw(_1)])
+  total+= sum([sint(w) | w <- splitw(_1)])
 );
 say(n, " lines, total ", total);
 ```
@@ -924,7 +924,7 @@ pieces in the order of the target. A text of bytes is written `b"…"`.
 
 `v._swap(r1, r2)` is `swap(v, r1, r2)`: the list `v` with the blocks at the two ranges
 traded, which may differ in length. Here the swaps work on the list of characters, and
-`str.join` makes a text of them again; a `str` takes the same swaps by character. A search found no way with four swaps.
+`join` makes a text of them again; a `str` takes the same swaps by character. A search found no way with four swaps.
 
 ```text
 ? my
@@ -1153,9 +1153,9 @@ language writes, `seasoned` as one who knows it.
 /* Rosetta Code: FizzBuzz */
 my
 ( fizzbuzz(n)= if
-  ( !(n % 15), "FizzBuzz"
-  , !(n %  5), "Buzz"
-  , !(n %  3), "Fizz"
+  ( 0 == n % 15, "FizzBuzz"
+  , 0 == n % 5, "Buzz"
+  , 0 == n % 3, "Fizz"
   , n
   )
 );
@@ -1294,7 +1294,7 @@ Its standard input is `rosetta/in/A+B.in`.
 ```text
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int(w) | w <- str.splitw(s)]);
+my(numbers(s)= [int(w) | w <- splitw(s)]);
 say(numbers(str(stdin)).sum());
 ```
 

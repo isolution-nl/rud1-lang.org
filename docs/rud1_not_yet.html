@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: not yet implemented</h1>
-<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ao; released: 0.4.0)</small></p>
 <p>A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
 and what to write meanwhile.</p>
@@ -326,7 +326,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </table></div>
 <h2 id="functions-spec-4a-8">Functions (spec §4a, §8)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:22.9%"><col style="width:7.1%"><col style="width:53.0%"><col style="width:17.0%"></colgroup>
+<colgroup><col style="width:23.0%"><col style="width:7.1%"><col style="width:52.9%"><col style="width:17.0%"></colgroup>
 
 <thead>
 <tr>
@@ -370,7 +370,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <tr>
 <td style="text-align: left;"><code class="long">my(f(x, y)= x - y, g= f(_, 2)); g(5)</code></td>
 <td style="text-align: left;">open</td>
-<td style="text-align: left;"><code class="long">1:25 error '_' is the sink, _= e: it is never bound and never read</code> (AAE)</td>
+<td style="text-align: left;"><code class="long">1:25 error '_': names starting with '_' belong to the language</code> (AWF)</td>
 <td style="text-align: left;"><code class="long">my(f(x, y)= x - y, g= x -&gt; f(x, 2)); g(5) \\ 3</code></td>
 </tr>
 <tr>
@@ -798,7 +798,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 </tbody>
 </table></div>
 <ul>
-<li>(a) <code class="long">[rud1] my(divisors(n)= [d | d &lt;- [1..n], !(n % d)]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
+<li>(a) <code class="long">[rud1] my(divisors(n)= [d | d &lt;- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
 </ul>
 <p>Certified modules and capabilities (spec §9b) are proposed and have no form to try
 beyond <code>use</code>.</p>

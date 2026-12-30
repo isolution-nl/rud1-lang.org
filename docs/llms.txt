@@ -94,7 +94,7 @@ row is a form and the core's form it is another way of writing.
 - `env.get(k)` (the core's `._env.get(k)`): an environment variable's value; null when it is not set
   e.g. `env.get("HOME") !== null` is `True`
 - `fs.read(p)` (the core's `._fs.read(p)`): a file's content as a str
-  e.g. `guard(fs.read("/no/such/file"), (!e) -> "no file")` is `"no file"`
+  e.g. `guard(fs.read("/no/such/file"), (!any) -> "no file")` is `"no file"`
 - `process.[start:]` (the core's `._process.[start:]`): when the run started
   e.g. `is_defined(process.[start:].v)` is `True`
 - `sys.arg` (the core's `._sys.arg`): the program's arguments, a [str]; sys.program its path, sys.exit.max the largest exit value, sys.signal.kill a signal's number, sys.fd.max; read only
@@ -508,7 +508,7 @@ $ rud1 -e 'my(n= uint(sys.arg[0])); say(100 / n);' 0; echo "status $?"
 we exited <error("100 / 0: division by zero")> at 1:30
   in say at 1:26
 status 1
-$ rud1 -e 'say(guard(uint("x"), (!e) -> "not a number"));'
+$ rud1 -e 'say(guard(uint("x"), (!any) -> "not a number"));'
 not a number
 ```
 
@@ -612,27 +612,27 @@ True
 A record is no list: a `[any]` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.
 
 What a value is, is asked by a case for each type, never by a test (there is no `is_str`): a value that no case takes is an error
-that names it. A number or a bool goes to a case `str` where it has none of its own, so give `num` and `bool` one too:
+that names it. Among cases nothing is cast, so give `num` and `bool` one too; a case `!any` takes what is left:
 
 ```sh
-$ rud1 -e 'my(tell(num n)= "number " ~ str(n), tell(str s)= "text " ~ s, tell(!null n)= "nothing", tell([any] L)= "list of " ~ str(#L), tell(record r)= "record of " ~ str(#r)); say([tell(x) | x <- [3, "a", null, [1, "b"], [a: 1]]]);'
+$ rud1 -e 'my(tell(num n)= "number " ~ str(n), tell(str s)= "text " ~ s, tell(!null)= "nothing", tell([any] L)= "list of " ~ str(#L), tell(record r)= "record of " ~ str(#r)); say([tell(x) | x <- [3, "a", null, [1, "b"], [a: 1]]]);'
 ["number 3","text a","nothing","list of 2","record of 1"]
 ```
 
-Everything bound is read (`!x` marks one unread on purpose), and every value goes somewhere:
+Everything bound is read (what nobody reads has its type alone, `!any`), and every value goes somewhere:
 
 ```sh
 $ rud1 -e 'my(a= 1, b= 2); say(a);'
 1:10 error 'b' is bound and never read
 $ rud1 -e 'my(L= [3, 1, 2]); L._reverse(); say(L);'
-1:19 error 'L._reverse()': its value goes nowhere (void context): write _= L._reverse()
+1:19 error 'L._reverse()': its value goes nowhere (void context): write my(!any= L._reverse())
 ```
 
 A lambda does not assign an outer variable; a `for` loop does:
 
 ```sh
-$ rud1 -e 'my.mut(n= 0); _= [1, 2].apply((x) -> n+= x); say(n);'
-1:38 error closure assigns captured 'n'
+$ rud1 -e 'my.mut(n= 0); my(!any= [1, 2].apply((x) -> n+= x)); say(n);'
+1:44 error closure assigns captured 'n'
 $ rud1 -e 'my.mut(n= 0); for(x <- [1, 2], n+= x); say(n);'
 3
 ```
@@ -664,11 +664,11 @@ $ rud1 -e 'my(f(x)= { return x + 1 }); say(f(1));'
 ```
 
 A script that ends in a loop ends well, a round run or none. A `for` there whose body gives a value (dropped in each round) is warned; write
-the values, or drop them with `_=`:
+the values, or drop them with `my(!any= …)`:
 
 ```sh
 $ rud1 -e 'for(x <- [1, 2], x * 2);'
-1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with '_= …' [W06dff3]
+1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with 'my(!any= …)' [W06dff3]
 ```
 
 Division is exact (`//` and `%` for whole numbers); a str counts grapheme clusters

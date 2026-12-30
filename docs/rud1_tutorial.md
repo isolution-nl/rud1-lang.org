@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -173,15 +173,15 @@ A rule is a record, built by two small functions, and judged by a third:
 my
 ( has(L, x)= #[1 | h <- L, h == x] > 0
 , who(n)= [who: n]
-, any(k, L)= [any: k, of: L]
+, need(k, L)= [any: k, of: L]
 , rule=
-  any
+  need
   ( 1
   , [ who("Ann")
-    , any
+    , need
       ( 2
       , [ who("Dee")
-        , any(1, [who("Bob"), who("Cas")])
+        , need(1, [who("Bob"), who("Cas")])
         ]
       )
     ]
@@ -211,15 +211,15 @@ The loop needs no name for its element: without one, `_1` is the element, at any
 my
 ( has(L, x)= #[1 | h <- L, h == x] > 0
 , who(n)= [who: n]
-, any(k, L)= [any: k, of: L]
+, need(k, L)= [any: k, of: L]
 , rule=
-  any
+  need
   ( 1
   , [ who("Ann")
-    , any
+    , need
       ( 2
       , [ who("Dee")
-        , any(1, [who("Bob"), who("Cas")])
+        , need(1, [who("Bob"), who("Cas")])
         ]
       )
     ]
@@ -243,15 +243,15 @@ Shortest of all, the `@` of the spread in front of the list, which calls
 my
 ( has(L, x)= #[1 | h <- L, h == x] > 0
 , who(n)= [who: n]
-, any(k, L)= [any: k, of: L]
+, need(k, L)= [any: k, of: L]
 , rule=
-  any
+  need
   ( 1
   , [ who("Ann")
-    , any
+    , need
       ( 2
       , [ who("Dee")
-        , any(1, [who("Bob"), who("Cas")])
+        , need(1, [who("Bob"), who("Cas")])
         ]
       )
     ]

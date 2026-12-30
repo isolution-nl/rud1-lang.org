@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -308,13 +308,13 @@ state is no value: it has no literal and no `==`.
 ```text
 [rud1]
 my
-( half(n)= if(!(n % 2), n // 2, error("odd"))
+( half(n)= if(0 == n % 2, n // 2, error("odd"))
 , twice_half(n)= 2 * half(n)
 );
 say(guard(twice_half(7), -1));
 my(r= max([]));
 say(r === null);
-_= twice_half(7);
+my(!any= twice_half(7));
 say("not reached")
 ```
 
@@ -328,8 +328,8 @@ True
 Standard error:
 
 ```text
-we exited <error("odd [E065208]")> at 2:33
-  in (half at 3:22, twice_half at 8:4)
+we exited <error("odd [E065208]")> at 2:35
+  in (half at 3:22, twice_half at 8:10)
 ```
 
 A program whose last value is not defined ends with such a message and exit status 1.
@@ -383,7 +383,7 @@ A range and a comprehension `[e | x <- L, filter, …]` give their elements when
 list may be endless (`oo` as a bound).
 
 ```text
-[rud1] [x^2 | x <- [1..oo], !(x % 3)][0..3]  \\> [9,36,81,144]
+[rud1] [x^2 | x <- [1..oo], 0 == x % 3][0..3]  \\> [9,36,81,144]
 ```
 
 gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,

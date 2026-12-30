@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -295,9 +295,9 @@ Each part can be a sequence with `;`.
 ```text
 ? my
   ( fizzbuzz(n)= if
-    ( !(n % 15), "FizzBuzz"
-    , !(n %  5), "Buzz"
-    , !(n %  3), "Fizz"
+    ( 0 == n % 15, "FizzBuzz"
+    , 0 == n % 5, "Buzz"
+    , 0 == n % 3, "Fizz"
     , n
     )
   );
@@ -354,10 +354,10 @@ Output:
 Standard error:
 
 ```text
-019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with '_= …' [W06dff3]
+019.rud:1:1 warning: the script ends in a 'for' whose body's value is dropped in each round: write it with say(…), or drop it with 'my(!any= …)' [W06dff3]
 ```
 
-Write the values, `for(i <- [1, 2, 3], say(i^2))`, or drop them on purpose, `_= i^2`.
+Write the values, `for(i <- [1, 2, 3], say(i^2))`, or drop them on purpose, `my(!any= i^2)`.
 A program that ends in a loop needs nothing after it.
 
 ## Lists
@@ -381,7 +381,7 @@ Several generators stand in an inner pair of brackets. A list is lazy, so a rang
 to `oo` when only a part of it is used.
 
 ```text
-? [x^2 | x <- [1..10], !(x % 2)]
+? [x^2 | x <- [1..10], 0 == x % 2]
 > [4,16,36,64,100]
 
 ? [[i, j] | [i <- [1..3], j <- [i..3]]]
@@ -458,7 +458,7 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > [1,2,3]
 ? my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]
 > [[3,1,2], [1,2,3]]
-? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[n] += 1); seen
+? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[(n):]+= 1); seen
 > [7:2,4:1]
 ? my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p <- [value](price), p !== null])]
 > [null,True,3]
@@ -505,7 +505,7 @@ A string has no index. The functions on strings carry the type's name in front, 
 family:
 
 ```text
-? [str.split("a,b,c", ","), str.join("-", ["a", "b"])]
+? [split("a,b,c", ","), join(["a", "b"], "-")]
 > [["a","b","c"],"a-b"]
 
 ? [str.substr("héllo", 1, 3), str.substr("héllo", -2)]
@@ -592,7 +592,7 @@ are no exceptions, and no `return`: `guard(x, fallback)` is `x` when `x` is defi
 is there, for the states below `error`; an `error` passes through it.
 
 ```text
-? my(half(n)= if(!(n % 2), n // 2)); [half(10), half(7), half(7) === null]
+? my(half(n)= if(0 == n % 2, n // 2)); [half(10), half(7), half(7) === null]
 > [5,null,True]
 
 ? my(v= [1, 2, 3]); [guard(v[5], -1), guard(1/0, 0), guard(uint("12x"), 0)]
@@ -670,7 +670,7 @@ With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 
 ```text
 [rud1]
-my(numbers(s)= [sint(w) | w <- str.splitw(s)]);
+my(numbers(s)= [sint(w) | w <- splitw(s)]);
 for(line <- stdin, say(numbers(line), " sum ", sum(numbers(line))));
 ```
 

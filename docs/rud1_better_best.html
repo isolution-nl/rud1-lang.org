@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ao; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -703,18 +703,18 @@ that an <code>error</code> ends is added to its stack. There is no <code>throw</
 state is no value: it has no literal and no <code>==</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( half(n)= if(!(n % 2), n // 2, error(&quot;odd&quot;))
+( half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))
 , twice_half(n)= 2 * half(n)
 );
 say(guard(twice_half(7), -1));
 my(r= max([]));
 say(r === null);
-_= twice_half(7);
+my(!any= twice_half(7));
 say(&quot;not reached&quot;)</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>-1
 True</code></td></tr>
-<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:33
-  in (half at 3:22, twice_half at 8:4)</code></td></tr>
+<tr><td class="e" title="standard error"><code>we exited &lt;error(&quot;odd [E065208]&quot;)&gt; at 2:35
+  in (half at 3:22, twice_half at 8:10)</code></td></tr>
 </table></div>
 <p>A program whose last value is not defined ends with such a message and exit status 1.</p>
 <p>Reason (history, generation 11): the author, "evaluation should stop at <code>1/0</code>", with a
@@ -754,7 +754,7 @@ generation 26). The splice is the rule an index had already (<code>v[1, 3..5]</c
 <p>A range and a comprehension <code>[e | x &lt;- L, filter, …]</code> give their elements when asked, so a
 list may be endless (<code>oo</code> as a bound).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], !(x % 3)][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
 </table></div>
 <p>gp's comprehensions are eager. Status: built: an element is computed once, at the first ask,
 then kept; <code class="long">my(L= [._mark(x) x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.mark.fd=2</code>

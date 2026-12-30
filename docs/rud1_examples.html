@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80an; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ao; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -236,7 +236,7 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[_1^2 | [1..8]]</code></td><td class="r"><code>[1,4,9,16,25,36,49,64]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x | x &lt;- [1..30], !(x % 7)]</code></td><td class="r"><code>[7,14,21,28]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x | x &lt;- [1..30], 0 == x % 7]</code></td><td class="r"><code>[7,14,21,28]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[a, b] | [a &lt;- [1..3], b &lt;- [a..3]]]</code></td><td class="r"><code>[[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[[i * j | j &lt;- [1..4]] | i &lt;- [1..3]]</code></td><td class="r"><code>[[1,2,3,4], [2,4,6,8], [3,6,9,12]]</code></td></tr>
 </table></div>
@@ -251,17 +251,17 @@ A generator without a name gives its element as <code>_1</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[&quot;abc&quot; ~ &quot;def&quot;, &quot;ab&quot; ~* 3, #&quot;héllo&quot;]</code></td><td class="r"><code>[&quot;abcdef&quot;,&quot;ababab&quot;,5]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str(42) ~ &quot;!&quot;, sint(&quot;42&quot;) + 1]</code></td><td class="r"><code>[&quot;42!&quot;,43]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.split(&quot;a,b,c&quot;, &quot;,&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join(&quot;-&quot;, [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;])</code></td><td class="r"><code>&quot;a-b-c&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>split(&quot;a,b,c&quot;, &quot;,&quot;)</code></td><td class="r"><code>[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;)</code></td><td class="r"><code>&quot;a-b-c&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;x = %s&quot;, 5);</code></td><td class="r"><code>x = 5</code></td></tr>
 </table></div>
 <p><strong>Formatting.</strong> <code>str._printf(format, …)</code> makes a <code>str</code> by a C format, exactly; <code>say</code> writes
 it with a line end. <code>%s</code> writes a number in its normalized form; a mark between <code>#</code> and <code>s</code> chooses another form: <code>%#()s</code> the repeating decimal form, <code>%#/s</code> the fraction.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); str._printf(&quot;%.3f&quot;, x)</code></td><td class="r"><code>&quot;0.833&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); say(str._printf(&quot;%.3f&quot;, x));</code></td><td class="r"><code>0.833</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); sayf(&quot;%.3f&quot;, x);</code></td><td class="r"><code>0.833</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [5/6, 1/4, -1/7]); [str._printf(&quot;%#()s&quot;, x) | x &lt;- L]</code></td><td class="r"><code>[&quot;0.8(3)&quot;,&quot;0.25&quot;,&quot;-0.(142857)&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); say(str._printf(&quot;%#()s&quot;, x));</code></td><td class="r"><code>0.8(3)</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(x= 5/6); sayf(&quot;%#()s&quot;, x);</code></td><td class="r"><code>0.8(3)</code></td></tr>
 </table></div>
 <h2 id="functions">Functions</h2>
 <p><strong>Recursion.</strong> A function calls itself as <code>._self(…)</code>; the functions of one <code>my(…)</code>
@@ -278,7 +278,7 @@ from inside a loop too.</p>
   { for
     ( d &lt;- [2..n]
     , if(d * d &gt; n, return(True));
-      if(!(n % d), return(False))
+      if(0 == n % d, return(False))
     );
     False
   }
@@ -415,20 +415,20 @@ list of one element; a part after it is a condition; <code>~</code> joins two li
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [L, M]]</code></td><td class="r"><code>[0,0]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | L ~ M]</code></td><td class="r"><code>[0,0,0,0,0]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [L ~ M]]</code></td><td class="r"><code>[0]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [_ &lt;- L, _ &lt;- M]]</code></td><td class="r"><code>[0,0,0,0,0,0]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [!any &lt;- L, !any &lt;- M]]</code></td><td class="r"><code>[0,0,0,0,0,0]</code></td></tr>
 </table></div>
 <p><code>_1</code> is the element of a list without a name; over a group of <code>_</code> generators
 <code>_k</code> is the element of the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th of them, as names would be (2026-12-10).</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | L]</code></td><td class="r"><code>[1,2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | [L]]</code></td><td class="r"><code>[[1,2]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | [_ &lt;- L, _ &lt;- M]]</code></td><td class="r"><code>[11,21,31,12,22,32]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [l + m | [l &lt;- L, m &lt;- M]]</code></td><td class="r"><code>[11,21,31,12,22,32]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [x + y | [x &lt;- L, y &lt;- M]]</code></td><td class="r"><code>[11,21,31,12,22,32]</code></td></tr>
 </table></div>
 <p>Over one list without a name only <code>_1</code> names the element; a higher number is a compile
 error that shows both ways.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]</code></td><td class="r"><code>141.rud:1:33 error &#39;_2&#39; in a comprehension over one list without a name: only _1 names its element; over several, a group: [_1 + _2 | [_ &lt;- L, _ &lt;- M]], or names: [x + y | [x &lt;- L, y &lt;- M]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]</code></td><td class="r"><code>141.rud:1:33 error &#39;_2&#39; in a comprehension over one list without a name: only _1 names its element; over several, names: [x + y | [x &lt;- L, y &lt;- M]]</code></td></tr>
 </table></div>
 <h2 id="loops">Loops</h2>
 <p>A script that ends in a loop is ended with <code>0;</code>: a loop that ran no round has no value.</p>
@@ -439,7 +439,7 @@ error that shows both ways.</p>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(N= 3);
-for(i= 1, N, say(str.join(&quot; &quot;, [str(i * j) | j &lt;- [1..N]])));</code></td><td class="r"></td></tr>
+for(i= 1, N, say(join([str(i * j) | j &lt;- [1..N]], &quot; &quot;)));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>1 2 3
 2 4 6
 3 6 9</code></td></tr>
@@ -470,7 +470,7 @@ big</code></td><td class="r"><code>14</code></td></tr>
 <p><strong><code>next</code>.</strong> <code>next()</code> goes to the next round of its loop, <code>next(2)</code> to the next round of the
 loop one level up: below, a negative number ends its row.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..10]); my.mut(s= 0); for(x &lt;- L, if(!(x % 2), next()); s+= x); s</code></td><td class="r"><code>25</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1..10]); my.mut(s= 0); for(x &lt;- L, if(0 == x % 2, next()); s+= x); s</code></td><td class="r"><code>25</code></td></tr>
 </table></div>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(rows= [[1, 2, -1, 4], [5, -1, 7], [8, 9]]);
@@ -488,9 +488,9 @@ two code points. A function of the family is also called on the value, with <cod
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>grapheme(&quot;héllo&quot;)</code></td><td class="r"><code>[&quot;h&quot;,&quot;é&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.substr(&quot;hello&quot;, 1, 3), &quot;hello&quot;._substr(-3)]</code></td><td class="r"><code>[&quot;ell&quot;,&quot;llo&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[str.split(&quot;a,,b&quot;, &quot;,&quot;), str.split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;], [&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[split(&quot;a,,b&quot;, &quot;,&quot;), split(&quot;héé&quot;, &quot;&quot;)]</code></td><td class="r"><code>[[&quot;a&quot;,&quot;&quot;,&quot;b&quot;], [&quot;h&quot;,&quot;é&quot;,&quot;é&quot;]]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(c= grapheme(&quot;hello&quot;)); c[#c - 1 .. 0; -=1]._join(&quot;&quot;)</code></td><td class="r"><code>&quot;olleh&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>str.join(&quot; &quot;, [str.[case.first: title](w) | w &lt;- str.split(&quot;a red fox&quot;, &quot; &quot;)])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>join([str.[case.first: title](w) | w &lt;- split(&quot;a red fox&quot;, &quot; &quot;)], &quot; &quot;)</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([_1._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join([._str.[case.first: title]() | &quot;a red fox&quot;._splitw()])</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot; &quot;._join(&quot;a red fox&quot;._splitw.str.[case.first: title]())</code></td><td class="r"><code>&quot;A Red Fox&quot;</code></td></tr>
@@ -564,21 +564,21 @@ d1</code></td></tr>
 <p>Exit status: 2.</p>
 <h2 id="reading-standard-input">Reading standard input</h2>
 <p><code>str(stdin)</code> gives the input up to and including the next line feed, unchanged, and is not
-defined at the end of input; <code>str.chomp</code> takes the line feed off. Run as <code>rud1 FILE &lt; input</code>.</p>
+defined at the end of input; <code>chomp</code> takes the line feed off. Run as <code>rud1 FILE &lt; input</code>.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= str.chomp(str(stdin)));
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(name= chomp(str(stdin)));
 sayf(&quot;Hello, %s.&quot;, name);</code></td><td class="r"></td></tr>
 <tr><td class="i" title="standard input"><code>Ada</code></td></tr>
 <tr><td class="o" title="standard output"><code>Hello, Ada.</code></td></tr>
 </table></div>
 <p>Every line, to the end of input: <code>while(stdin, body)</code> reads one line a round, the line <code>_1</code>
-in the body, with its line feed; <code>str.splitw</code> gives its words.</p>
+in the body, with its line feed; <code>splitw</code> gives its words.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(n= 0, int total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint(w) | w &lt;- str.splitw(_1)])
+  total+= sum([sint(w) | w &lt;- splitw(_1)])
 );
 say(n, &quot; lines, total &quot;, total);</code></td><td class="r"></td></tr>
 <tr><td class="i" title="standard input"><code>1 2 3
@@ -919,7 +919,7 @@ pieces in the order of the target. A text of bytes is written <code>b"…"</code
 <h3 id="five-swaps">Five swaps</h3>
 <p><code>v._swap(r1, r2)</code> is <code>swap(v, r1, r2)</code>: the list <code>v</code> with the blocks at the two ranges
 traded, which may differ in length. Here the swaps work on the list of characters, and
-<code>str.join</code> makes a text of them again; a <code>str</code> takes the same swaps by character. A search found no way with four swaps.</p>
+<code>join</code> makes a text of them again; a <code>str</code> takes the same swaps by character. A search found no way with four swaps.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
 ( c= &quot;piet mondrian &quot;._grapheme()
@@ -1120,9 +1120,9 @@ language writes, <code>seasoned</code> as one who knows it.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: FizzBuzz */
 my
 ( fizzbuzz(n)= if
-  ( !(n % 15), &quot;FizzBuzz&quot;
-  , !(n %  5), &quot;Buzz&quot;
-  , !(n %  3), &quot;Fizz&quot;
+  ( 0 == n % 15, &quot;FizzBuzz&quot;
+  , 0 == n % 5, &quot;Buzz&quot;
+  , 0 == n % 3, &quot;Fizz&quot;
   , n
   )
 );
@@ -1213,7 +1213,7 @@ esøøm</code></td></tr>
 <p>Its standard input is <code>rosetta/in/A+B.in</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>/* Rosetta Code: A+B */
-my(numbers(s)= [int(w) | w &lt;- str.splitw(s)]);
+my(numbers(s)= [int(w) | w &lt;- splitw(s)]);
 say(numbers(str(stdin)).sum());</code></td><td class="r"></td></tr>
 <tr><td class="i" title="standard input"><code> 2  -3 </code></td></tr>
 <tr><td class="o" title="standard output"><code>-1</code></td></tr>

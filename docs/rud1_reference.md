@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -4483,7 +4483,7 @@ Calls: [`__CORE__.slice_why`](#__CORE__.slice_why), [`and`](#and), [`if`](#if), 
 
 a slot of the type ty as a message names it: Pct(150), Pct p= 150
 
-Calls: [`if`](#if)
+Calls: [`if`](#if), [`split`](#split)
 
 <a id="__CORE__.sort_done"></a>
 ### `__CORE__.sort_done(b, s)` (__CORE__)

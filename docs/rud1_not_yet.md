@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80an; released: 0.4.0)</small>
+<small>(v0.5.80ao; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -79,7 +79,7 @@ The check that `my(uint x= -1)` does not make, written out:
 | `x -> x^2` | decided | `<function (x) at 1:1>` (TE, 2026-11-26: a lambda shows its parameters and place) | — |
 | `my(sint diff(x, y)= x - y); diff(3, 5)` | decided | `-2` (the return type is built; variants by return type are not) | `my(diff(x, y)= +x - y); diff(3, 5) \\ -2` |
 | `my(f(sint n, str s)= s ~* n); f("ab", 2)` | decided | `1:39 error f(2): a uint is no str by itself: write "2" or str(2)` (binding by type) | `my(f(sint n, str s)= s ~* n); f(s: "ab", n: 2) \\ "abab"` |
-| `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error '_' is the sink, _= e: it is never bound and never read` (AAE) | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` |
+| `my(f(x, y)= x - y, g= f(_, 2)); g(5)` | open | `1:25 error '_': names starting with '_' belong to the language` (AWF) | `my(f(x, y)= x - y, g= x -> f(x, 2)); g(5) \\ 3` |
 | `len(today())` | decided | `10` (decided: `10`, the top level's impurity inferred, spec §2, generation 53; a compile error under `policy.main.impure=1`) | — |
 | `my(f()= len(today())); f()` | decided | `10` (decided: `10`, `f` inferred impure; a compile error under `policy.main.impure=1`) | — |
 | `state.set(impure); my.impure(f()= len(today())); f()` | decided | `1:1 error undeclared 'state'` | `my(f()= len(today())); f() \\ 10` |
@@ -206,7 +206,7 @@ All of §9a is proposed. A program is one file; the startup module (`sum`, `max`
 | `naming(p_= {private}); 1` | proposed | `1:1 error undeclared 'naming'` | — |
 | `const(1 + 2)` | proposed | `1:1 error undeclared 'const'` | — |
 
-- \(a\) `[rud1] my(divisors(n)= [d | d <- [1..n], !(n % d)]); divisors(12) \\ [1,2,3,4,6,12]`
+- \(a\) `[rud1] my(divisors(n)= [d | d <- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]`
 
 Certified modules and capabilities (spec §9b) are proposed and have no form to try
 beyond `use`.
