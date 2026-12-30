@@ -425,6 +425,31 @@ with a warning; a space is \f[CR]\(rs \f[R] or \f[CR]\(rsx{20}\f[R];
 additions 12, 13)
 T}
 T{
+\f[CR]a b\f[R]
+T}@T{
+\f[CR]\(dqa b\(dq\f[R]
+T}@T{
+X
+T}@T{
+T}@T{
+white space outside a set is layout, and \f[CR]#\f[R] begins a comment
+to the end of its line: Perl\(aqs \f[CR]/x\f[R], always on (AOC addition
+14).
+A space is \f[CR]\(rs \f[R], a \f[CR]#\f[R] is \f[CR]\(rs#\f[R].
+Why: a pattern is read more often than written
+T}
+T{
+\f[CR]a b\f[R]
+T}@T{
+\f[CR]\(dqab\(dq\f[R]
+T}@T{
+T}@T{
+X
+T}@T{
+the same; \f[CR]re\(dq \(dq\f[R] alone is an error,
+\f[CR]re\(dq\(rs \(dq\f[R] one space
+T}
+T{
 \f[CR]\(rsw+\f[R]
 T}@T{
 \f[CR]\(dqcafe\(rsu{301}s\(dq\f[R]

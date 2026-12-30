@@ -438,6 +438,20 @@ $ rud1 -e 'my(record m= match("on 2024-12", re"(\d+)-(\d+)")); say(m[1].text, " 
 f0 b0
 ```
 
+White space outside `[…]` is layout and `#` begins a comment to the end of its line, always, as with Perl's `x`, so that a pattern can be read and explained. A space
+that is meant is written: `\ ` one space, `[[:blank:]]` a space or a tab, `\h`, `\s`; a `#` is `\#`. `re" "` alone is an error. A text from elsewhere is
+no pattern but a template that holds it, `match(line, t{[s]})`:
+
+```rud1
+my(setting= re"
+  (?<name> \w+ ) :         # what is set, up to the colon
+  [[:blank:]]+             # a space or a tab, at least one
+  (?<value> \d+ )          # a number
+");
+my(record m= match("port: 80", setting));
+[m.name.text, m.value.text]                 \\ ["port","80"]
+```
+
 Where a list is wanted `match` gives every match: `my([str] w= match(s, re))` their texts, and in a loop, a comprehension, `#match(s, re)`
 or `my([record] L= match(s, re))` the records, one at a time, so a large text is walked once:
 

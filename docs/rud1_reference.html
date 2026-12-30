@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ao; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ap; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -2774,9 +2774,17 @@ time, leftmost-first; on a str by grapheme clusters (. is one cluster, a
 class takes one), on a [byte] by bytes. A regex is a template written
 otherwise, as both say how a text reads: what takes a t{…} takes it too
 (AUY, batch 136)</p>
+<p>White space outside a set […] is layout and # begins a comment to the
+end of its line, always, as with Perl's x: a pattern is read more often
+than written, so it may be laid out over lines and explained (AOC
+addition 14). A space that is meant is \ , a space or a tab [[:blank:]],
+any white space \s, a # is \#; between \Q and \E each character is
+itself</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;[0..9]+&quot;)</code></td><td class="r"><code>re&quot;[0..9]+&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;12-34&quot;, regex(&quot;(\\d+)-(\\d+)&quot;))</code></td><td class="r"><code>[1:&quot;12&quot;,2:&quot;34&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>match(&quot;Ada: 36&quot;, re&quot;(\w+) : [[:blank:]]+ (\d+)  # a name, a number&quot;).capture</code></td><td class="r"><code>[&quot;Ada&quot;,&quot;36&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>regex(&quot;\\Q&quot; ~ &quot;a #1&quot; ~ &quot;\\E&quot;)</code></td><td class="r"><code>re&quot;\Qa #1\E&quot;</code></td></tr>
 </table></div>
 <p><a id="repeat"></a></p>
 <h3 id="repeats-n-lists"><code>repeat(s, n)</code> (lists)</h3>
@@ -3325,7 +3333,7 @@ in is not changed again: the "&amp;" of "&lt;" stays as it is. A str is
 read by characters, a [byte] by bytes</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;ann@ bob@&quot;, re&quot;(\w+)@&quot;, q&quot;[\1]&quot;)</code></td><td class="r"><code>&quot;[ann] [bob]&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;Ada Lovelace&quot;, re&quot;(?P&lt;first&gt;\w+) (?P&lt;last&gt;\w+)&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>subst(&quot;Ada Lovelace&quot;, re&quot;(?P&lt;first&gt;\w+)\ (?P&lt;last&gt;\w+)&quot;, (m) -&gt; m.last.text ~ &quot;, &quot; ~ m.first.text)</code></td><td class="r"><code>&quot;Lovelace, Ada&quot;</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>&quot;a &lt; b &amp; c&quot;._subst([&quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;])</code></td><td class="r"><code>&quot;a &amp;lt; b &amp;amp; c&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
@@ -6507,8 +6515,8 @@ href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a
 href="#fs.tree.tree_set_re"><code>fs.tree.tree_set_re</code></a>, <a
 href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a>, <a
-href="#regex"><code>regex</code></a></p>
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#regex"><code>regex</code></a></p>
 <p><a id="fs.tree.tree_runs"></a></p>
 <h3 id="fstreetree_runsp-fstree"><code>fs.tree.tree_runs(p)</code>
 (fs.tree)</h3>

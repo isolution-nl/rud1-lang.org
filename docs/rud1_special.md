@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ao; released: 0.4.0)</small>
+<small>(v0.5.80ap; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -70,6 +70,8 @@ A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and
 | `(?[ \w - \d & [:ascii:] ])`, rud1 `[\w - \d & [:ascii:]]` | `"a"` | X | | Perl's `&` binds closer; rud1 takes one kind of operator per level, the mix an error that says to nest: `[[\w - \d] & [:ascii:]]` |
 | `[\w+]` | `"+"` | X | X | an operator next to no operand is a member, as before |
 | `[a-f 0-9]`, rud1 `[a..f 0..9]` | `" "` | X | | a bare blank in a set is no member, ignored as in `%[…]`, with a warning; a space is `\ ` or `\x{20}`; `-p.warning.regex.allow_blank_in_set=1` allows it (AOC additions 12, 13) |
+| `a b` | `"a b"` | X | | white space outside a set is layout, and `#` begins a comment to the end of its line: Perl's `/x`, always on (AOC addition 14). A space is `\ `, a `#` is `\#`. Why: a pattern is read more often than written |
+| `a b` | `"ab"` | | X | the same; `re" "` alone is an error, `re"\ "` one space |
 | `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
 | `é` | `"e\u{301}"` | | X | NFC, as `==` |

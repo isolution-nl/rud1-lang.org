@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ao; released: 0.4.0)</small>
+<small>(v0.5.80ap; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -2150,11 +2150,17 @@ Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.match`](#re
 
 the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
 
+White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained (AOC addition 14). A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself
+
 ```
 ? regex("[0..9]+")
 > re"[0..9]+"
 ? unpack("12-34", regex("(\\d+)-(\\d+)"))
 > [1:"12",2:"34"]
+? match("Ada: 36", re"(\w+) : [[:blank:]]+ (\d+)  # a name, a number").capture
+> ["Ada","36"]
+? regex("\\Q" ~ "a #1" ~ "\\E")
+> re"\Qa #1\E"
 ```
 
 <a id="repeat"></a>
@@ -2740,7 +2746,7 @@ s with each match of the template r, a regex or a t{…} (the first count of the
 ```
 ? subst("ann@ bob@", re"(\w+)@", q"[\1]")
 > "[ann] [bob]"
-? subst("Ada Lovelace", re"(?P<first>\w+) (?P<last>\w+)", (m) -> m.last.text ~ ", " ~ m.first.text)
+? subst("Ada Lovelace", re"(?P<first>\w+)\ (?P<last>\w+)", (m) -> m.last.text ~ ", " ~ m.first.text)
 > "Lovelace, Ada"
 ? "a < b & c"._subst(["&": "&amp;", "<": "&lt;"])
 > "a &lt; b &amp; c"
@@ -5259,7 +5265,7 @@ the regex of one part of a pattern, a name of a folder: \* any characters, ?
 
 one, \[…\] one of a set (\[!…\] one not in it), the rest as written
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`fs.tree.tree_set_re`](#fs.tree.tree_set_re), [`grapheme`](#grapheme), [`if`](#if), [`regex`](#regex)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`fs.tree.tree_set_re`](#fs.tree.tree_set_re), [`grapheme`](#grapheme), [`if`](#if), [`match`](#match), [`regex`](#regex)
 
 <a id="fs.tree.tree_runs"></a>
 ### `fs.tree.tree_runs(p)` (fs.tree)

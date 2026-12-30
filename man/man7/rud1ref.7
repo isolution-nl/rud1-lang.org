@@ -2200,12 +2200,24 @@ clusters (.
 is one cluster, a class takes one), on a [byte] by bytes.
 A regex is a template written otherwise, as both say how a text reads:
 what takes a t{\&...} takes it too (AUY, batch 136)
+.PP
+White space outside a set [\&...]
+is layout and # begins a comment to the end of its line, always, as with
+Perl\(aqs x: a pattern is read more often than written, so it may be
+laid out over lines and explained (AOC addition 14).
+A space that is meant is \(rs , a space or a tab [[:blank:]], any white
+space \(rss, a # is \(rs#; between \(rsQ and \(rsE each character is
+itself
 .IP
 .EX
 ? regex(\(dq[0..9]+\(dq)
 > re\(dq[0..9]+\(dq
 ? unpack(\(dq12\-34\(dq, regex(\(dq(\(rs\(rsd+)\-(\(rs\(rsd+)\(dq))
 > [1:\(dq12\(dq,2:\(dq34\(dq]
+? match(\(dqAda: 36\(dq, re\(dq(\(rsw+) : [[:blank:]]+ (\(rsd+)  # a name, a number\(dq).capture
+> [\(dqAda\(dq,\(dq36\(dq]
+? regex(\(dq\(rs\(rsQ\(dq \(ti \(dqa #1\(dq \(ti \(dq\(rs\(rsE\(dq)
+> re\(dq\(rsQa #1\(rsE\(dq
 .EE
 .SS \f[CB]repeat(s, n)\f[B] (lists)
 s repeated n times, a str, a list or a [byte], as s \(ti* n
@@ -2702,7 +2714,7 @@ A str is read by characters, a [byte] by bytes
 .EX
 ? subst(\(dqann\(at bob\(at\(dq, re\(dq(\(rsw+)\(at\(dq, q\(dq[\(rs1]\(dq)
 > \(dq[ann] [bob]\(dq
-? subst(\(dqAda Lovelace\(dq, re\(dq(?P<first>\(rsw+) (?P<last>\(rsw+)\(dq, (m) \-> m.last.text \(ti \(dq, \(dq \(ti m.first.text)
+? subst(\(dqAda Lovelace\(dq, re\(dq(?P<first>\(rsw+)\(rs (?P<last>\(rsw+)\(dq, (m) \-> m.last.text \(ti \(dq, \(dq \(ti m.first.text)
 > \(dqLovelace, Ada\(dq
 ? \(dqa < b & c\(dq._subst([\(dq&\(dq: \(dq&amp;\(dq, \(dq<\(dq: \(dq&lt;\(dq])
 > \(dqa &lt; b &amp; c\(dq
@@ -4883,7 +4895,7 @@ one not in it), the rest as written
 .PP
 Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
 \f[CR]fs.tree.tree_set_re\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
-\f[CR]regex\f[R]
+\f[CR]match\f[R], \f[CR]regex\f[R]
 .SS \f[CB]fs.tree.tree_runs(p)\f[B] (fs.tree)
 whether p is a file this process may run (access(2) with X_OK: its
 owner,
