@@ -335,7 +335,7 @@ row is a form and the core's form it is another way of writing.
 - `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record [:] (AUV)
   e.g. `my(L= []); record(L)` is `[:]`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
-  e.g. `my(pet= re"cat|dog"); [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]` is `[False,True]`
+  e.g. `my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole` is `[False,True]`
 - `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
 - `round(num x, num @step[...1])` (the same as `num x._round(num @step[...1])`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
@@ -352,7 +352,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `sqrtint(99)` is `9`
 - `sqrtnint(num x, num k)` (the same as `num x._sqrtnint(num k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
   e.g. `sqrtnint(1000, 3)` is `10`
-- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match as its tree (AQM: m.text the whole match, m[1].text a group's text, m.y.text the group or field named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
+- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match, a re.match as match gives it (m[0] its first capture, m[y:].v the one named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
   e.g. `subst("ann@ bob@", re"(\w+)@", q"[\1]")` is `"[ann] [bob]"`
 - `sum(L, @f[...1])` (the same as `L._sum(@f[...1])`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
@@ -442,18 +442,21 @@ $ rud1 -e 'say(split("a,b,,c", ",")); say(splitw("  two  words "));'
 ```
 
 Both are lazy: a piece is cut when it is asked for, so `split(s, "\n")[0]` of a large text costs one line, and an endless list
-comes apart too. What they, `match` where a list is wanted and `subst` mean stands written in rud1 in the module `reference` (`use(reference)`).
+comes apart too. What they and `subst` mean stands written in rud1 in the module `reference` (`use(reference)`).
 
-A regular expression (RE2: no backreferences, linear time). `match` is a bool in a condition, `if(match(s, re"\d"), …)`, and a
-record where one is asked for, `my(record m= match(s, re))`, with the same parts on a hit and a miss: `m.matched`, `m.text`,
-`m[1].text` a group's text, `m[1].pos` where, `m.pre`, `m.post`; what is not there is `null`. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
+A regular expression (RE2: no backreferences, linear time). `match(s, re)` finds the first match and gives one value: in a condition whether,
+`if(match(s, re"\d"), …)`; taken apart its captures, the groups `( )` in their order, `my([name, port]= match(s, re));`; kept, `my(m= match(s, re));`,
+it has `m.pos` and `m.len`, the captures `m._1` (that is `m[0]`), `m[-1]`, `m[left:].v` of `(?<left>…)`, their number `#m`, and `for(c <- m, …)`. There is no
+whole text in it: `s[m.pos .. # - 1][<m.len]`. A capture has `pos`, `len` and `text`, and goes into a `str` by itself; an operator and a function with cases
+cast nothing: `m._1.text ~ "!"`, `nat(m._1.text)`. A miss has the same shape with nulls in it, and a group that took no part is `null`: `ifnull(m._2, "none")`. A group that repeats is
+one capture, the list of its rounds where a list is asked for, `my([str] dir= m._1);`, else its last. On a str it reads clusters, a class by the cluster's base character in any script (`\d` any
 decimal digit, `\w` any letter, digit or `_`, `\s` White_Space); the POSIX classes `[[:digit:]]` and so on
 take one ASCII character, and on bytes every class is ASCII; a range is `[a..z]`, and sets combine inside
 `[…]` by `-`, `&` and `+`, one kind per level (`[[a..z] - [aeiou]]` the consonants, `[\w - \d]`):
 
 ```sh
-$ rud1 -e 'my(record m= match("on 2024-12", re"(\d+)-(\d+)")); say(m[1].text, " ", m[2].text); say(subst("foo boo", re"o+", "0"));'
-2024 12
+$ rud1 -e 'my([year, month]= match("on 2024-12", re"(\d+)-(\d+)")); say(month, " ", year); say(subst("foo boo", re"o+", "0"));'
+12 2024
 f0 b0
 ```
 
@@ -464,7 +467,7 @@ no pattern but a template that holds it, `match(line, t{[s]})`. A pattern uses a
 
 ```rud1
 my(name= re"[a..z]+", number= re"\d+");
-[match("port=80", re"^(?&name)=(?&number)$"), unpack("port=80", t{left:&name "=" right:&number})]   \\ [True, [left:"port","=",right:"80"]]
+[match("port=80", re"^(?&name)=(?&number)$").len, unpack("port=80", t{left:&name "=" right:&number})]   \\ [7, [left:"port","=",right:"80"]]
 ```
 
 ```rud1
@@ -473,19 +476,17 @@ my(setting= re"
   [[:blank:]]+             # a space or a tab, at least one
   (?<value> \d+ )          # a number
 ");
-my(record m= match("port: 80", setting));
-[m.name.text, m.value.text]                 \\ ["port","80"]
+my(m= match("port: 80", setting));
+[m[name:].v.text, m[value:].v.text]         \\ ["port","80"]
 ```
 
-Where a list is wanted `match` gives every match: `my([str] w= match(s, re))` their texts, and in a loop, a comprehension, `#match(s, re)`
-or `my([record] L= match(s, re))` the records, one at a time, so a large text is walked once:
+There is no "all matches": words are `splitw(s)`, lines `split(s, "\n")` or `[str](h)`, what stands here and there is one pattern that repeats and skips what is between, some parts
+each time are a template that repeats, and `subst` takes a function of the match:
 
 ```sh
-$ rud1 -e 'my(s= "a1 b22 c333"); my([str] n= match(s, re"\d+")); say(n); for(m <- match(s, re"(\w)(\d+)"), say(m[1].text, ":", m[2].text));'
+$ rud1 -e 'my(s= "a1 b22 c333"); my([str] n= match(s, re"(?s)^(?:.*?(\d+))*")._1); say(n); say(subst(s, re"(\w)(\d+)", (m) -> m._2.text ~ m._1.text));'
 ["1","22","333"]
-a:1
-b:22
-c:333
+1a 22b 333c
 ```
 
 CSV (quoted fields, CRLF, a line end in quotes): `csv.table(text, sep)`, a list of rows:

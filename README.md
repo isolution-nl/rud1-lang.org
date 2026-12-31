@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80at; released: 0.4.0)</small>
+<small>(v0.5.80au; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -152,13 +152,13 @@ refused, before the program runs where that can be seen. A few fixed words are a
 [rud1] my([city:, name:]= [name: "Ada", city: "Paris"]); name ~ " in " ~ city  \\ "Ada in Paris"
 ```
 
-**The place says what it gets.** One `match`: a condition takes a yes or no, a record the
-parts by their names, a list every match.
+**The place says what it gets.** One `match`: a condition takes a yes or no, names take its
+captures, a list each round of a part that repeats.
 
 ```
 [rud1] if(match("port: 80", re"^\w+:"), say("a setting"))  \\ a setting
-[rud1] my(record m= match("port: 80", re"(?<name>\w+):[[:blank:]]+(?<value>\d+)")); [m.name.text, m.value.text]  \\ ["port","80"]
-[rud1] my([str] w= match("80, 443, 8080", re"\d+")); w  \\ ["80","443","8080"]
+[rud1] my([name, number]= match("port: 80", re"^(\w+):[[:blank:]]+(\d+)$")); say(name, " is ", number)  \\ port is 80
+[rud1] my([str] dir= match("/usr/local/bin", re"^(?:/([^/]+))*$")._1); dir  \\ ["usr","local","bin"]
 ```
 
 **One description for reading and writing.** A template `t{…}` is a checked literal: it is

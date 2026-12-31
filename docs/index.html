@@ -193,7 +193,7 @@
 <p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
 
 <h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80at; released: 0.4.0)</small></p>
+<p><small>(v0.5.80au; released: 0.4.0)</small></p>
 <p>rud1 is a software development system that is meant for more than
 coders. Auditors, companies and AI tools are expected to welcome it too,
 because it caters for their needs wherever feasible: no silent limits
@@ -331,12 +331,12 @@ taken apart by its names.</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([city:, name:]= [name: &quot;Ada&quot;, city: &quot;Paris&quot;]); name ~ &quot; in &quot; ~ city</code></td><td class="r"><code>&quot;Ada in Paris&quot;</code></td></tr>
 </table></div>
 <p><strong>The place says what it gets.</strong> One <code>match</code>:
-a condition takes a yes or no, a record the parts by their names, a list
-every match.</p>
+a condition takes a yes or no, names take its captures, a list each
+round of a part that repeats.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>if(match(&quot;port: 80&quot;, re&quot;^\w+:&quot;), say(&quot;a setting&quot;))</code></td><td class="r"><code>a setting</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(record m= match(&quot;port: 80&quot;, re&quot;(?&lt;name&gt;\w+):[[:blank:]]+(?&lt;value&gt;\d+)&quot;)); [m.name.text, m.value.text]</code></td><td class="r"><code>[&quot;port&quot;,&quot;80&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([str] w= match(&quot;80, 443, 8080&quot;, re&quot;\d+&quot;)); w</code></td><td class="r"><code>[&quot;80&quot;,&quot;443&quot;,&quot;8080&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([name, number]= match(&quot;port: 80&quot;, re&quot;^(\w+):[[:blank:]]+(\d+)$&quot;)); say(name, &quot; is &quot;, number)</code></td><td class="r"><code>port is 80</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([str] dir= match(&quot;/usr/local/bin&quot;, re&quot;^(?:/([^/]+))*$&quot;)._1); dir</code></td><td class="r"><code>[&quot;usr&quot;,&quot;local&quot;,&quot;bin&quot;]</code></td></tr>
 </table></div>
 <p><strong>One description for reading and writing.</strong> A template
 <code>t{…}</code> is a checked literal: it is compiled with the program,

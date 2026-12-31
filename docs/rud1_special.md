@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80at; released: 0.4.0)</small>
+<small>(v0.5.80au; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -103,6 +103,23 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
 | `[[:upper:]]` | 26 (0x41..0x5a) |
 | `[[:word:]]` | 63 (0x30..0x39, 0x41..0x5a, 0x5f, 0x61..0x7a) |
 | `[[:xdigit:]]` | 22 (0x30..0x39, 0x41..0x46, 0x61..0x66) |
+
+After a match Perl fills variables, which the next match fills anew. Here a match is a value, `my(m= match(s, re));`, and keeps what it says:
+
+| Perl | rud1 | Mind |
+|---|---|---|
+| `if ($s =~ /…/)` | `if(match(s, re"…"), …)` | |
+| `my ($a, $b) = $s =~ /…/` | `my([a, b]= match(s, re"…"));` | on a miss both are `null` |
+| `$1`, `$2` | `m._1`, `m._2` | the text in an operator: `m._1.text` |
+| `$+{left}` | `m[left:].v` | any name, `pos` too |
+| `$&` | `s[m.pos .. # - 1][<m.len]` | a match keeps no text |
+| `$``, `$'` \| `s[<m.pos]`, `s[m.pos + m.len .. # - 1]` | |
+| `$-[0]`, `$+[0]` | `m.pos`, `m.pos + m.len` | |
+| `$-[1]`, `$+[1]` | `m._1.pos`, `m._1.pos + m._1.len` | |
+| `$#+` | `#m` | the groups of the pattern, on a miss too |
+| `defined $2` | `m._2 !== null` | or `ifnull(m._2, "none")` |
+| `my @w = $s =~ /(\w+)/g` | `splitw(s)`, `split(s, re"…")` | or a pattern that repeats: its capture is the list of its rounds |
+| `while ($s =~ /…/g)` | `subst(s, re"…", (m) -> …)` | or `unpack` by a template that repeats |
 
 ## Templates: reading
 
@@ -380,8 +397,8 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `my(h(n)= n * 10); apply([2, 3], h(_1) + 1)` is `[21,31]`; with a name it is `my(h(n)= n * 10, f= d -> h(d) + 1); f(2)`, 21. Where `h` itself takes a
     function, the argument of `h` is that function: `my(h(f)= f(1)); h(_1) + 1` is 2. A `_1` with nothing around it
     that has one is a compile error, `my(inc= _1 + 1);`, and so is one in a call of which the compiler cannot tell
-    whether it takes a function: names say it, `x -> …`. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
-    the `_1` is the failed result itself, not a function, so a part read on it would only spread
+    whether it takes a function: names say it, `x -> …`. The handler of `guard` is a place that asks for a function as well,
+    of the failed result: in `guard(error("x"), say(_1.message));` the `_1` is that result, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
     `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:].v))` writes
     `x [E08a3db]`.

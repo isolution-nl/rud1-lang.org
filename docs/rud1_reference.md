@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80at; released: 0.4.0)</small>
+<small>(v0.5.80au; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -39,7 +39,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`_1`](#_1), [`_n`](#_n), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
 - **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
-- **reference**: [`reference`](#reference), [`reference.match`](#reference.match), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
+- **reference**: [`reference`](#reference), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst), [`reference.walk`](#reference.walk)
 - **rfc3986**: [`rfc3986`](#rfc3986)
 - **sql**: [`sql`](#sql), [`sql.join`](#sql.join), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str)
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`ifnull`](#ifnull), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`is_null`](#is_null), [`null`](#null), [`unset`](#unset)
@@ -1104,7 +1104,7 @@ the field f (a str) as a CSV or TSV line writes it with the separator sep: in qu
 > ["a","\"a,b\"","\"say \"\"hi\"\"\""]
 ```
 
-Calls: [`and`](#and), [`csv.check`](#csv.check), [`if`](#if), [`match`](#match), [`split`](#split), [`str`](#str), [`subst`](#subst)
+Calls: [`and`](#and), [`bool`](#bool), [`csv.check`](#csv.check), [`if`](#if), [`match`](#match), [`split`](#split), [`str`](#str), [`subst`](#subst)
 
 <a id="csv.line"></a>
 ### `csv.line(fs, str sep)` (csv)
@@ -1452,7 +1452,7 @@ the paths the pattern p names, sorted: in each part between / a \* any
 
 characters, ? one, \[…\] one of a set, \[a-f\] a range too, \[!…\] one not in it, and a part \*\* any number of folders (none too), each path below there when it ends p; a name with a dot first only where the part has one (the shell's rule): fs.tree.glob("doc/fpov/\*.tex")
 
-Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set), [`split`](#split)
+Calls: [`and`](#and), [`bool`](#bool), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), [`fs.tree.tree_kind`](#fs.tree.tree_kind), [`fs.tree.tree_part_re`](#fs.tree.tree_part_re), [`fs.tree.tree_shown`](#fs.tree.tree_shown), [`if`](#if), [`match`](#match), [`not`](#not), [`or`](#or), [`set`](#set), [`split`](#split)
 
 <a id="fs.tree.remove"></a>
 ### `fs.tree.remove(str p)` (fs.tree)
@@ -1822,11 +1822,11 @@ the str s in lower case, as str.\[case: lower\](s); of a \[byte\] the letters A 
 a fire-and-forget line with v to the marks' write-handle (-p.mark.fd=N), allowed in pure code; its value v; mark.\[once: True\]("key", @v): the first call at this place writes its mark, the later ones nothing: it flags the unexpected without stopping; its value is 0 the first time, and only compared with 0; mark.\[once: True, if: c\]("key", @v) the same when the bool c is True; once it has written, c is not evaluated
 
 <a id="match"></a>
-### `bool match(s, r)` (text)
+### `re.match match(s, r)` (text)
 
-whether the template r, a regex or a t{…}, matches in the str or \[byte\] s; where a record is asked for, record m= … or a part, how: the leftmost match, the same parts on a hit and on a miss (AUR)
+where the template r, a regex or a t{…}, matches first in the str or \[byte\] s: a re.match, of the same shape on a hit and on a miss (AVZ, AWJ, batch 147)
 
-\| matched:, whether it matched; text:, the match, null on a miss; reached:, how far it came: the match's end, on a miss the furthest place where a beginning of one ended; pre: and post:, what stands before and after it; capture:, the groups' texts; re: and subject:, the template and the text \| then 0, the whole match, each group of a regex by the number of its (, and each group or field of a t{…} with a name by that: \[pos:, len:, text:, kids:\], pos and len in characters on a str, in bytes on a \[byte\], kids the groups right inside; a group that took no part has null for the first three; one that repeats keeps its last round \| where a list is asked for, every match, left to right: \[str\] dirs= … their texts, \[\[byte\]\] for a \[byte\]; \[record\] found= …, for(m \<- match(s, r), …), \#match(s, r) and a function that walks a list each match with its parts, a lazy list: the next match is looked for when the walk gets there; an empty match right after a match is none (RE2's rule); written out in rud1 it is reference.match of use(reference)  ? \[match("ba", re"a$"), match("ab", re"a$")\]  \> \[True,False\]  ? my(record m= match("on 2024-12", re"(\\d+)-(\\d+)")); \[m.text, m\[1\].text, m\[2\].pos, m.pre, m.capture\]  \> \["2024-12","2024",8,"on ", \["2024","12"\]\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+}).y.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").\[matched:, text:, reached:\]  \> \[matched:False,text:null,reached:6\]  ? my(\[str\] dirs= match("/usr/local/bin", re"\[\^/\]+")); dirs  \> \["usr","local","bin"\]  ? \[m.text \| m \<- match("caaba", re"a+")\]  \> \["aa","a"\]
+\| in a condition it is True where it matched, so if(match(s, r), …) asks no more; m.pos and m.len are where, in characters on a str, in bytes on a \[byte\], null on a miss \| it is the list of its captures, the groups ( ) of a regex or the fields of a t{…}, in the order of their (: m\[0\] the first, also m.\_1, and m\[name:\].v the one named so; a group that took no part is null; no \\0, as s is there: s\[m.pos .. \# - 1\]\[\<m.len\] is what matched \| a capture has pos, len and text, and where a str is asked for it is its text; one that repeats is its last round, and all of them where a \[str\] is asked for \| m.reached is how far it came, its end, on a miss the furthest place where a beginning of one ended; m.group the groups (?:…), a list for each with its rounds, \[pos, len\], and m.group.\[all: True\]() of every group  ? if(match("ab", re"a$"), "yes", "no")  \> "no"  ? my(\[year, month\]= match("on 2024-12", re"(\\d+)-(\\d+)")); \[month.text, year.text\]  \> \["12","2024"\]  ? my(m= match("port=80", re"\^(?`name`\\w+)=(?[`value`](#value)\\d+)$")); \[m\[name:\].v.text, m\[value:\].v.pos, m.len\]  \> \["port",5,7\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+})\[y:\].v.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").reached  \> 6  ? my(\[str\] dir= match("/usr/local/bin", re"\^(?:/(\[\^/\]+))\*$").\_1); dir  \> \["usr","local","bin"\]
 
 <a id="max"></a>
 ### `max(@v[1...])` (numbers)
@@ -2100,9 +2100,9 @@ a list whose every element has a key, as a type: my(record r= …); record(x) is
 <a id="reference"></a>
 ### `reference` (reference)
 
-what split, splitw, match and subst mean, written in rud1 (AVC addition 2, batch 135)
+what split, splitw and subst mean, written in rud1 (AVC addition 2, batch 135)
 
-The four words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on match, and match on the match of the language that finds one. They are slow: for reading, not for use.
+The words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on walk, and walk on the match of the language, which finds one. They are slow: for reading, not for use.
 
 ```
 ? use(reference); reference.splitw(" to be  or ")
@@ -2113,15 +2113,6 @@ The four words run in the runtime itself, as they stand in many a loop. Here eac
 > [[1], [2], [,]]
 ```
 
-<a id="reference.match"></a>
-### `reference.match(s, r)` (reference)
-
-each match of the template r in s, a regex or a t{…}, with its place, its text and its groups: from place i
-
-on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.match("caaba", re"a\*")\]  \> \[\[0,""\], \[1,"aa"\], \[4,"a"\]\]  ? use(reference); \[\[m\[0\].pos, m.text\] \| m \<- reference.match("caaba", t{"a"+})\]  \> \[\[1,"aa"\], \[4,"a"\]\]
-
-Calls: [`if`](#if), [`or`](#or), [`reference.cut`](#reference.cut), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
-
 <a id="reference.split"></a>
 ### `reference.split(s, by)` (reference)
 
@@ -2129,7 +2120,7 @@ the parts of s between the places where by stands. By a template, a regex or a t
 
 groups of each match between the parts, no part before an empty match at the start nor behind one at the end; a group that took no part is null. A text is the template that reads it, t{\[by\]}. By a list: between the first places, one behind the other, where s holds its elements  ? use(reference); reference.split("aaa", "aa")  \> \["","a"\]
 
-Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.match`](#reference.match), [`while`](#while)
+Calls: [`for`](#for), [`if`](#if), [`reference.cut`](#reference.cut), [`reference.walk`](#reference.walk), [`while`](#while)
 
 <a id="reference.splitw"></a>
 ### `reference.splitw(s)` (reference)
@@ -2149,11 +2140,20 @@ Calls: [`reference.split`](#reference.split)
 s with f(m) in the place of each match m of the template r
 
 ```
-? use(reference); reference.subst("a1b22", re"\d+", (m) -> "<" ~ m.text ~ ">")
+? use(reference); reference.subst("a1b22", re"(\d+)", (m) -> "<" ~ m._1.text ~ ">")
 > "a<1>b<22>"
 ```
 
-Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.match`](#reference.match)
+Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.walk`](#reference.walk)
+
+<a id="reference.walk"></a>
+### `reference.walk(s, r)` (reference)
+
+each match of the template r in s, a regex or a t{…}, by its place, its length and its captures: from place i
+
+on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m.pos, m.len\] \| m \<- reference.walk("caaba", re"a\*")\]  \> \[\[0,0\], \[1,2\], \[4,1\]\]  ? use(reference); \[m.\_1.text \| m \<- reference.walk("ab, cd", re"(\\w+)")\]  \> \["ab","cd"\]
+
+Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
 
 <a id="regex"></a>
 ### `regex(s)` (text)
@@ -2163,14 +2163,14 @@ the str s as a regular expression, compiled at run time, an invalid one an error
 White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained (AOC addition 14). A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself re"…" uses a pattern bound outside it by its name, a regex or a template, (?&name), (?&module.name) (AOC addition 16, batch 144): as a whole, its \| and its flags its own, its groups not counted, so that no pattern is glued from texts
 
 ```
-? my(pet= re"cat|dog"); [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]
+? my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole
 > [False,True]
 ? regex("[0..9]+")
 > re"[0..9]+"
 ? unpack("12-34", regex("(\\d+)-(\\d+)"))
 > [1:"12",2:"34"]
-? match("Ada: 36", re"(\w+) : [[:blank:]]+ (\d+)  # a name, a number").capture
-> ["Ada","36"]
+? my([name, age]= match("Ada: 36", re"(\w+) : [[:blank:]]+ (\d+)  # a name, a number")); [age.text, name.text]
+> ["36","Ada"]
 ? regex("\\Q" ~ "a #1" ~ "\\E")
 > re"\Qa #1\E"
 ```
@@ -2755,12 +2755,12 @@ s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
 <a id="subst"></a>
 ### `subst(s, r, t= oo, count= oo)` (text)
 
-s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups of a regex and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match as its tree (AQM: m.text the whole match, m\[1\].text a group's text, m.y.text the group or field named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
+s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups of a regex and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match, a re.match as match gives it (m\[0\] its first capture, m\[y:\].v the one named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
 
 ```
 ? subst("ann@ bob@", re"(\w+)@", q"[\1]")
 > "[ann] [bob]"
-? subst("Ada Lovelace", re"(?P<first>\w+)\ (?P<last>\w+)", (m) -> m.last.text ~ ", " ~ m.first.text)
+? subst("Ada Lovelace", re"(?P<first>\w+)\ (?P<last>\w+)", (m) -> m[last:].v.text ~ ", " ~ m[first:].v.text)
 > "Lovelace, Ada"
 ? "a < b & c"._subst(["&": "&amp;", "<": "&lt;"])
 > "a &lt; b &amp; c"
@@ -3355,6 +3355,11 @@ x when a list, else \[\] (a hook's value that is no record changes nothing)
 
 Calls: [`if`](#if)
 
+<a id="__CORE__.asked_match"></a>
+### `__CORE__.asked_match(s, r)` (__CORE__)
+
+match(s, r) where no more than a bool is asked (batch 147): the search stops at the first match it meets
+
 <a id="__CORE__.at_eod"></a>
 ### `__CORE__.at_eod(r)` (__CORE__)
 
@@ -3385,6 +3390,13 @@ how what is written is held, by the host's number of it: none, line up to a line
 ### `__CORE__.call(name, L)` (__CORE__)
 
 a call as a message shows it: str.substr("abc", 5, 1)
+
+<a id="__CORE__.capture_texts"></a>
+### `__CORE__.capture_texts(c)` (__CORE__)
+
+the texts of a capture's rounds, of one that stands in no repeat the one it has (AWK, batch 147)
+
+Calls: [`if`](#if)
 
 <a id="__CORE__.child_after"></a>
 ### `__CORE__.child_after(h, id, k, o)` (__CORE__)
@@ -5334,7 +5346,7 @@ the regex of one part of a pattern, a name of a folder: \* any characters, ?
 
 one, \[…\] one of a set (\[!…\] one not in it), the rest as written
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`fs.tree.tree_set_re`](#fs.tree.tree_set_re), [`grapheme`](#grapheme), [`if`](#if), [`match`](#match), [`regex`](#regex)
+Calls: [`and`](#and), [`bool`](#bool), [`error`](#error), [`for`](#for), [`fs.tree.tree_set_re`](#fs.tree.tree_set_re), [`grapheme`](#grapheme), [`if`](#if), [`match`](#match), [`regex`](#regex)
 
 <a id="fs.tree.tree_runs"></a>
 ### `fs.tree.tree_runs(p)` (fs.tree)
@@ -5382,7 +5394,7 @@ the text of x, a value of a place (that of a number or an url too), with each ke
 
 become changed into its value; refused when it holds a 0 byte. The bytes are read, not the characters: a mark behind a quote, "\\"\\u{301}", makes one character of the two, and a browser still ends the value at the quote
 
-Calls: [`error`](#error), [`html.str`](#html.str), [`if`](#if), [`match`](#match), [`subst`](#subst)
+Calls: [`bool`](#bool), [`error`](#error), [`html.str`](#html.str), [`if`](#if), [`match`](#match), [`subst`](#subst)
 
 <a id="html.in_text"></a>
 ### `html.in_text(html h, bool ink)` (html)
@@ -5405,7 +5417,7 @@ Calls: [`html.escaped`](#html.escaped), [`if`](#if)
 
 whether n is the name of an attribute of your own: data- and then a..z, 0..9 or -; nothing can be escaped in a name
 
-Calls: [`match`](#match)
+Calls: [`bool`](#bool), [`match`](#match)
 
 <a id="html.no_attribute"></a>
 ### `html.no_attribute(n)` (html)
@@ -5440,7 +5452,7 @@ Calls: [`error`](#error), [`if`](#if)
 
 the statement of the parts ps, each a text or a name, and the values vs, one for each ? of its texts; a text that holds a 0 byte refused
 
-Calls: [`error`](#error), [`if`](#if), [`match`](#match), [`sql.places`](#sql.places), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str), [`sum`](#sum)
+Calls: [`bool`](#bool), [`error`](#error), [`if`](#if), [`match`](#match), [`sql.places`](#sql.places), [`sql.sql`](#sql.sql), [`sql.str`](#sql.str), [`sum`](#sum)
 
 <a id="sql.named"></a>
 ### `sql.named(s)` (sql)
@@ -5449,7 +5461,7 @@ the name s in "…", each " doubled; no name, or one that holds a 0 byte, refuse
 
 characters: a mark behind a quote makes one character of the two, and a database still ends the name at the quote
 
-Calls: [`error`](#error), [`if`](#if), [`match`](#match), [`sql.str`](#sql.str), [`subst`](#subst)
+Calls: [`bool`](#bool), [`error`](#error), [`if`](#if), [`match`](#match), [`sql.str`](#sql.str), [`subst`](#subst)
 
 <a id="sql.part"></a>
 ### `sql.part(str t)` (sql)

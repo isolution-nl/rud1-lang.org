@@ -181,9 +181,9 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]sys\f[R], \f[CR]sys.now\f[R], \f[CR]today\f[R], \f[CR]use\f[R],
 \f[CR]violation\f[R], \f[CR]warn\f[R]
 .IP \(bu 2
-\f[B]reference\f[R]: \f[CR]reference\f[R], \f[CR]reference.match\f[R],
-\f[CR]reference.split\f[R], \f[CR]reference.splitw\f[R],
-\f[CR]reference.subst\f[R]
+\f[B]reference\f[R]: \f[CR]reference\f[R], \f[CR]reference.split\f[R],
+\f[CR]reference.splitw\f[R], \f[CR]reference.subst\f[R],
+\f[CR]reference.walk\f[R]
 .IP \(bu 2
 \f[B]rfc3986\f[R]: \f[CR]rfc3986\f[R]
 .IP \(bu 2
@@ -1256,8 +1256,9 @@ LF
 > [\(dqa\(dq,\(dq\(rs\(dqa,b\(rs\(dq\(dq,\(dq\(rs\(dqsay \(rs\(dq\(rs\(dqhi\(rs\(dq\(rs\(dq\(rs\(dq\(dq]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]if\f[R],
-\f[CR]match\f[R], \f[CR]split\f[R], \f[CR]str\f[R], \f[CR]subst\f[R]
+Calls: \f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]csv.check\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]split\f[R], \f[CR]str\f[R],
+\f[CR]subst\f[R]
 .SS \f[CB]csv.line(fs, str sep)\f[B] (csv)
 the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end
@@ -1547,10 +1548,11 @@ one not in it, and a part ** any number of folders (none too), each path
 below there when it ends p; a name with a dot first only where the part
 has one (the shell\(aqs rule): fs.tree.glob(\(dqdoc/fpov/*.tex\(dq)
 .PP
-Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
-\f[CR]fs.tree.tree_kind\f[R], \f[CR]fs.tree.tree_part_re\f[R],
-\f[CR]fs.tree.tree_shown\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
-\f[CR]not\f[R], \f[CR]or\f[R], \f[CR]set\f[R], \f[CR]split\f[R]
+Calls: \f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]for\f[R],
+\f[CR]fs.tree.tree_join\f[R], \f[CR]fs.tree.tree_kind\f[R],
+\f[CR]fs.tree.tree_part_re\f[R], \f[CR]fs.tree.tree_shown\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]not\f[R], \f[CR]or\f[R],
+\f[CR]set\f[R], \f[CR]split\f[R]
 .SS \f[CB]fs.tree.remove(str p)\f[B] (fs.tree)
 removes p and all below it, a link itself (rm \-r p): True
 .PP
@@ -1870,42 +1872,37 @@ the later ones nothing: it flags the unexpected without stopping; its
 value is 0 the first time, and only compared with 0; mark.[once: True,
 if: c](\(dqkey\(dq, \(atv) the same when the bool c is True; once it has
 written, c is not evaluated
-.SS \f[CB]bool match(s, r)\f[B] (text)
-whether the template r, a regex or a t{\&...}, matches in the str or
-[byte] s; where a record is asked for, record m= \&...
-or a part, how: the leftmost match, the same parts on a hit and on a
-miss (AUR)
+.SS \f[CB]re.match match(s, r)\f[B] (text)
+where the template r, a regex or a t{\&...}, matches first in the str or
+[byte] s: a re.match, of the same shape on a hit and on a miss (AVZ,
+AWJ, batch 147)
 .PP
-| matched:, whether it matched; text:, the match, null on a miss;
-reached:, how far it came: the match\(aqs end, on a miss the furthest
-place where a beginning of one ended; pre: and post:, what stands before
-and after it; capture:, the groups\(aq texts; re: and subject:, the
-template and the text | then 0, the whole match, each group of a regex
-by the number of its (, and each group or field of a t{\&...} with a
-name by that: [pos:, len:, text:, kids:], pos and len in characters on a
-str, in bytes on a [byte], kids the groups right inside; a group that
-took no part has null for the first three; one that repeats keeps its
-last round | where a list is asked for, every match, left to right:
-[str] dirs= \&...
-their texts, [[byte]] for a [byte]; [record] found= \&..., for(m <\-
-match(s, r), \&...), #match(s, r) and a function that walks a list each
-match with its parts, a lazy list: the next match is looked for when the
-walk gets there; an empty match right after a match is none (RE2\(aqs
-rule); written out in rud1 it is reference.match of use(reference) ?
-[match(\(dqba\(dq, re\(dqa$\(dq), match(\(dqab\(dq, re\(dqa$\(dq)] >
-[True,False] ?
-my(record m= match(\(dqon 2024\-12\(dq, re\(dq(\(rsd+)\-(\(rsd+)\(dq));
-[m.text, m[1].text, m[2].pos, m.pre, m.capture] >
-[\(dq2024\-12\(dq,\(dq2024\(dq,8,\(dqon \(dq, [\(dq2024\(dq,\(dq12\(dq]]
-?
-match(\(dqon 2024\-12\(dq, t{y:&digit+ \(dq\-\(dq m:&digit+}).y.text >
-\(dq2024\(dq ?
-match(\(dq2024\-1x\(dq, re\(dq\(ha(\(rsd+)\-(\(rsd+)$\(dq).[matched:,
-text:, reached:] > [matched:False,text:null,reached:6] ?
-my([str] dirs= match(\(dq/usr/local/bin\(dq, re\(dq[\(ha/]+\(dq)); dirs
-> [\(dqusr\(dq,\(dqlocal\(dq,\(dqbin\(dq] ?
-[m.text | m <\- match(\(dqcaaba\(dq, re\(dqa+\(dq)] >
-[\(dqaa\(dq,\(dqa\(dq]
+| in a condition it is True where it matched, so if(match(s, r), \&...)
+asks no more; m.pos and m.len are where, in characters on a str, in
+bytes on a [byte], null on a miss | it is the list of its captures, the
+groups ( ) of a regex or the fields of a t{\&...}, in the order of their
+(: m[0] the first, also m._1, and m[name:].v the one named so; a group
+that took no part is null; no \(rs0, as s is there: s[m.pos ..
+# \- 1][<m.len] is what matched | a capture has pos, len and text, and
+where a str is asked for it is its text; one that repeats is its last
+round, and all of them where a [str] is asked for | m.reached is how far
+it came, its end, on a miss the furthest place where a beginning of one
+ended; m.group the groups (?:\&...), a list for each with its rounds,
+[pos, len], and m.group.[all: True]() of every group ?
+if(match(\(dqab\(dq, re\(dqa$\(dq), \(dqyes\(dq, \(dqno\(dq) >
+\(dqno\(dq ?
+my([year, month]= match(\(dqon 2024\-12\(dq,
+re\(dq(\(rsd+)\-(\(rsd+)\(dq)); [month.text, year.text] >
+[\(dq12\(dq,\(dq2024\(dq] ?
+my(m= match(\(dqport=80\(dq,
+re\(dq\(ha(?\f[CR]name\f[R]\(rsw+)=(?\f[CR]value\f[R]\(rsd+)$\(dq));
+[m[name:].v.text, m[value:].v.pos, m.len] > [\(dqport\(dq,5,7] ?
+match(\(dqon 2024\-12\(dq, t{y:&digit+ \(dq\-\(dq m:&digit+})[y:].v.text
+> \(dq2024\(dq ?
+match(\(dq2024\-1x\(dq, re\(dq\(ha(\(rsd+)\-(\(rsd+)$\(dq).reached > 6 ?
+my([str] dir= match(\(dq/usr/local/bin\(dq,
+re\(dq\(ha(?:/([\(ha/]+))*$\(dq)._1); dir >
+[\(dqusr\(dq,\(dqlocal\(dq,\(dqbin\(dq]
 .SS \f[CB]max(\(atv[1...])\f[B] (numbers)
 the greatest of the arguments, or of the elements of a single list, all
 of one kind
@@ -2134,17 +2131,17 @@ record(x) is x as one, an empty list the empty record [:] (AUV)
 > [a:1]
 .EE
 .SS \f[CB]reference\f[B] (reference)
-what split, splitw, match and subst mean, written in rud1 (AVC addition
-2, batch 135)
+what split, splitw and subst mean, written in rud1 (AVC addition 2,
+batch 135)
 .PP
-The four words run in the runtime itself, as they stand in many a loop.
+The words run in the runtime itself, as they stand in many a loop.
 Here each is a few lines of rud1 on a more general word, so what it does
 at an edge, an empty match or a separator at the end, can be read and
 tried.
 scripts/check_reference.rud compares them with the runtime\(aqs own, on
 a str and on a [byte], in both runtimes.
-splitw rests on split, split and subst on match, and match on the match
-of the language that finds one.
+splitw rests on split, split and subst on walk, and walk on the match of
+the language, which finds one.
 They are slow: for reading, not for use.
 .IP
 .EX
@@ -2155,22 +2152,6 @@ They are slow: for reading, not for use.
 ? use(reference); reference.split([1, 0, 2, 0], [0])
 > [[1], [2], [,]]
 .EE
-.SS \f[CB]reference.match(s, r)\f[B] (reference)
-each match of the template r in s, a regex or a t{\&...}, with its
-place, its text and its groups: from place i
-.PP
-on, the first one that match finds behind at least i units; an empty one
-right behind the last match is none.
-By a regex for an s of at most 1000 units, as many as a regex counts ?
-use(reference); [[m[0].pos, m.text] | m <\-
-reference.match(\(dqcaaba\(dq, re\(dqa*\(dq)] > [[0,\(dq\(dq],
-[1,\(dqaa\(dq], [4,\(dqa\(dq]] ?
-use(reference); [[m[0].pos, m.text] | m <\-
-reference.match(\(dqcaaba\(dq, t{\(dqa\(dq+})] > [[1,\(dqaa\(dq],
-[4,\(dqa\(dq]]
-.PP
-Calls: \f[CR]if\f[R], \f[CR]or\f[R], \f[CR]reference.cut\f[R],
-\f[CR]regex\f[R], \f[CR]str\f[R], \f[CR]template\f[R], \f[CR]while\f[R]
 .SS \f[CB]reference.split(s, by)\f[B] (reference)
 the parts of s between the places where by stands.
 By a template, a regex or a t{\&...}: between its matches, the
@@ -2184,7 +2165,7 @@ use(reference); reference.split(\(dqaaa\(dq, \(dqaa\(dq) >
 [\(dq\(dq,\(dqa\(dq]
 .PP
 Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]reference.cut\f[R],
-\f[CR]reference.match\f[R], \f[CR]while\f[R]
+\f[CR]reference.walk\f[R], \f[CR]while\f[R]
 .SS \f[CB]reference.splitw(s)\f[B] (reference)
 split at white space, without the empty parts
 .IP
@@ -2198,12 +2179,26 @@ Calls: \f[CR]reference.split\f[R]
 s with f(m) in the place of each match m of the template r
 .IP
 .EX
-? use(reference); reference.subst(\(dqa1b22\(dq, re\(dq\(rsd+\(dq, (m) \-> \(dq<\(dq \(ti m.text \(ti \(dq>\(dq)
+? use(reference); reference.subst(\(dqa1b22\(dq, re\(dq(\(rsd+)\(dq, (m) \-> \(dq<\(dq \(ti m._1.text \(ti \(dq>\(dq)
 > \(dqa<1>b<22>\(dq
 .EE
 .PP
 Calls: \f[CR]for\f[R], \f[CR]reference.cut\f[R],
-\f[CR]reference.match\f[R]
+\f[CR]reference.walk\f[R]
+.SS \f[CB]reference.walk(s, r)\f[B] (reference)
+each match of the template r in s, a regex or a t{\&...}, by its place,
+its length and its captures: from place i
+.PP
+on, the first one that match finds behind at least i units; an empty one
+right behind the last match is none.
+By a regex for an s of at most 1000 units, as many as a regex counts ?
+use(reference); [[m.pos, m.len] | m <\- reference.walk(\(dqcaaba\(dq,
+re\(dqa*\(dq)] > [[0,0], [1,2], [4,1]] ?
+use(reference); [m._1.text | m <\- reference.walk(\(dqab, cd\(dq,
+re\(dq(\(rsw+)\(dq)] > [\(dqab\(dq,\(dqcd\(dq]
+.PP
+Calls: \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]or\f[R], \f[CR]regex\f[R],
+\f[CR]str\f[R], \f[CR]template\f[R], \f[CR]while\f[R]
 .SS \f[CB]regex(s)\f[B] (text)
 the str s as a regular expression, compiled at run time, an invalid one
 an error; re\(dq\&...\(dq is one compiled when compiled.
@@ -2226,14 +2221,14 @@ regex or a template, (?&name), (?&module.name) (AOC addition 16, batch
 so that no pattern is glued from texts
 .IP
 .EX
-? my(pet= re\(dqcat|dog\(dq); [match(\(dqcatalog\(dq, re\(dq\(ha(?&pet)$\(dq), match(\(dqdog\(dq, re\(dq\(ha(?&pet)$\(dq)]
+? my(pet= re\(dqcat|dog\(dq); my([bool] whole= [match(\(dqcatalog\(dq, re\(dq\(ha(?&pet)$\(dq), match(\(dqdog\(dq, re\(dq\(ha(?&pet)$\(dq)]); whole
 > [False,True]
 ? regex(\(dq[0..9]+\(dq)
 > re\(dq[0..9]+\(dq
 ? unpack(\(dq12\-34\(dq, regex(\(dq(\(rs\(rsd+)\-(\(rs\(rsd+)\(dq))
 > [1:\(dq12\(dq,2:\(dq34\(dq]
-? match(\(dqAda: 36\(dq, re\(dq(\(rsw+) : [[:blank:]]+ (\(rsd+)  # a name, a number\(dq).capture
-> [\(dqAda\(dq,\(dq36\(dq]
+? my([name, age]= match(\(dqAda: 36\(dq, re\(dq(\(rsw+) : [[:blank:]]+ (\(rsd+)  # a name, a number\(dq)); [age.text, name.text]
+> [\(dq36\(dq,\(dqAda\(dq]
 ? regex(\(dq\(rs\(rsQ\(dq \(ti \(dqa #1\(dq \(ti \(dq\(rs\(rsE\(dq)
 > re\(dq\(rsQa #1\(rsE\(dq
 .EE
@@ -2722,10 +2717,9 @@ s with each match of the template r, a regex or a t{\&...} (the first
 count of them) replaced by the rewrite t, in which \(rs0 is the whole
 match, \(rs1 to \(rs9 the groups of a regex and \(rs\(rs a backslash
 (RE2\(aqs); t is of s\(aqs kind, str or [byte]; or t a function, called
-with each match as its tree (AQM: m.text the whole match, m[1].text a
-group\(aqs text, m.y.text the group or field named y), its value, of
-s\(aqs kind, put in as it is (queue 384, as Python\(aqs re.sub with a
-function).
+with each match, a re.match as match gives it (m[0] its first capture,
+m[y:].v the one named y), its value, of s\(aqs kind, put in as it is
+(queue 384, as Python\(aqs re.sub with a function).
 With a record in the place of r, s with each key changed into its value,
 the longest key that stands there first, each place of s looked at once,
 so what is put in is not changed again: the \(dq&\(dq of \(dq<\(dq stays
@@ -2735,7 +2729,7 @@ A str is read by characters, a [byte] by bytes
 .EX
 ? subst(\(dqann\(at bob\(at\(dq, re\(dq(\(rsw+)\(at\(dq, q\(dq[\(rs1]\(dq)
 > \(dq[ann] [bob]\(dq
-? subst(\(dqAda Lovelace\(dq, re\(dq(?P<first>\(rsw+)\(rs (?P<last>\(rsw+)\(dq, (m) \-> m.last.text \(ti \(dq, \(dq \(ti m.first.text)
+? subst(\(dqAda Lovelace\(dq, re\(dq(?P<first>\(rsw+)\(rs (?P<last>\(rsw+)\(dq, (m) \-> m[last:].v.text \(ti \(dq, \(dq \(ti m[first:].v.text)
 > \(dqLovelace, Ada\(dq
 ? \(dqa < b & c\(dq._subst([\(dq&\(dq: \(dq&amp;\(dq, \(dq<\(dq: \(dq&lt;\(dq])
 > \(dqa &lt; b &amp; c\(dq
@@ -3191,6 +3185,9 @@ x when a list, else [] (a hook\(aqs value that is no record changes
 nothing)
 .PP
 Calls: \f[CR]if\f[R]
+.SS \f[CB]__CORE__.asked_match(s, r)\f[B] (\f[B]CORE\f[B])
+match(s, r) where no more than a bool is asked (batch 147): the search
+stops at the first match it meets
 .SS \f[CB]__CORE__.at_eod(r)\f[B] (\f[B]CORE\f[B])
 whether r is the end of the input
 .PP
@@ -3212,6 +3209,11 @@ how what is written is held, by the host\(aqs number of it: none, line
 up to a line end, block until buffer.size bytes (A75.38)
 .SS \f[CB]__CORE__.call(name, L)\f[B] (\f[B]CORE\f[B])
 a call as a message shows it: str.substr(\(dqabc\(dq, 5, 1)
+.SS \f[CB]__CORE__.capture_texts(c)\f[B] (\f[B]CORE\f[B])
+the texts of a capture\(aqs rounds, of one that stands in no repeat the
+one it has (AWK, batch 147)
+.PP
+Calls: \f[CR]if\f[R]
 .SS \f[CB]__CORE__.child_after(h, id, k, o)\f[B] (\f[B]CORE\f[B])
 a hooked child\(aqs hooks after its kth try (A121), o its outcome [ok,
 status or message, auto, moment, max]: a retry made due
@@ -4948,9 +4950,9 @@ one, [\&...]
 one of a set ([!\&...]
 one not in it), the rest as written
 .PP
-Calls: \f[CR]and\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
-\f[CR]fs.tree.tree_set_re\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
-\f[CR]match\f[R], \f[CR]regex\f[R]
+Calls: \f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]error\f[R],
+\f[CR]for\f[R], \f[CR]fs.tree.tree_set_re\f[R], \f[CR]grapheme\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]regex\f[R]
 .SS \f[CB]fs.tree.tree_runs(p)\f[B] (fs.tree)
 whether p is a file this process may run (access(2) with X_OK: its
 owner,
@@ -4996,8 +4998,8 @@ The bytes are read, not the characters: a mark behind a quote,
 \(dq\(rs\(dq\(rsu{301}\(dq, makes one character of the two, and a
 browser still ends the value at the quote
 .PP
-Calls: \f[CR]error\f[R], \f[CR]html.str\f[R], \f[CR]if\f[R],
-\f[CR]match\f[R], \f[CR]subst\f[R]
+Calls: \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]html.str\f[R],
+\f[CR]if\f[R], \f[CR]match\f[R], \f[CR]subst\f[R]
 .SS \f[CB]html.in_text(html h, bool ink)\f[B] (html)
 the place between tags: an html rendered, the parts of a list one after
 the other, a record with a tag: an element,
@@ -5015,7 +5017,7 @@ Calls: \f[CR]html.escaped\f[R], \f[CR]if\f[R]
 whether n is the name of an attribute of your own: data\- and then a..z,
 0..9 or \-; nothing can be escaped in a name
 .PP
-Calls: \f[CR]match\f[R]
+Calls: \f[CR]bool\f[R], \f[CR]match\f[R]
 .SS \f[CB]html.no_attribute(n)\f[B] (html)
 why n is no name of an attribute
 .PP
@@ -5041,9 +5043,9 @@ the statement of the parts ps, each a text or a name, and the values vs,
 one for each ?
 of its texts; a text that holds a 0 byte refused
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
-\f[CR]sql.places\f[R], \f[CR]sql.sql\f[R], \f[CR]sql.str\f[R],
-\f[CR]sum\f[R]
+Calls: \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]match\f[R], \f[CR]sql.places\f[R], \f[CR]sql.sql\f[R],
+\f[CR]sql.str\f[R], \f[CR]sum\f[R]
 .SS \f[CB]sql.named(s)\f[B] (sql)
 the name s in \(dq\&...\(dq, each \(dq doubled; no name, or one that
 holds a 0 byte, refused.
@@ -5052,8 +5054,8 @@ The bytes are read, not the
 characters: a mark behind a quote makes one character of the two, and a
 database still ends the name at the quote
 .PP
-Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]match\f[R],
-\f[CR]sql.str\f[R], \f[CR]subst\f[R]
+Calls: \f[CR]bool\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
+\f[CR]match\f[R], \f[CR]sql.str\f[R], \f[CR]subst\f[R]
 .SS \f[CB]sql.part(str t)\f[B] (sql)
 a part of a statement, as its parts and its values: a text, a name
 (sql.table, sql.column) or a sql; any other refused

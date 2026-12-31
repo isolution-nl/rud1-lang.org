@@ -1,6 +1,6 @@
 # rud1: not yet implemented
 
-<small>(v0.5.80at; released: 0.4.0)</small>
+<small>(v0.5.80au; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is not built. This
 file lists those forms by area, in the order of the spec: what the prototype says today,
@@ -123,7 +123,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.substr("hello", 1, 2, "XX")` | decided | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
 | `my(f= str.is_cased); f("a")` | decided | `True` (built, batch 130: a function of a name space by its name) | `my(f(s)= str.is_cased(s)); f("a") \\ True` |
 | `str.uc("a")` | proposed | `1:1 error no function 'str.uc'` (short names: a module, which needs `use`) | `my(.alias uc= str.[case: upper]); str.uc("a") \\ "A"` |
-| `match("caab", re"a+")` | decided | `True` (built 2026-12-01: `re"…"`, `regex`, `match`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core; without groups `match` gives a bool, AQK) | `unpack(b"caab", t{%[^a]* "a"+ x*}) \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
+| `match("caab", re"a+").pos` | decided | `1` (built 2026-12-01: `re"…"`, `regex`, `match`, `subst`, `split`, RE2's semantics by grapheme clusters; not in the core) | `unpack(b"caab", t{%[^a]* "a"+ x*}) \\ [b"c", [b"a",b"a"],b"b"]` (a template) |
 | `"ab"._grapheme()` | decided | `["a","b"]` (AQP, batch 87: the view of a type is `._T(x)`, every `_r_w` name goes; dispatch on the type of the first argument) | `grapheme("ab") \\ ["a","b"]` |
 | `uint.split(91, base: 2)` | open | `1:1 error no function 'uint.split'` | \(a\) below |
 

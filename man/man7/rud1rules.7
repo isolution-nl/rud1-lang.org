@@ -193,6 +193,21 @@ T}@T{
 \f[CR][4,3]\f[R]
 T}
 T{
+A type of your own has parts it works out when asked
+T}@T{
+\f[CR]type pace= new [m: nat, s: nat]; .pace. { speed= _1[m:].v / _1[s:].v }; pace([m: 100, s: 8]).speed\f[R]
+T}@T{
+\f[CR]12.5\f[R]
+T}
+T{
+One \f[CR]match\f[R]: the place says what it gives, a yes or no, or what
+the parts in ( ) took
+T}@T{
+\f[CR]my([name, port]= match(\(dqweb 80\(dq, re\(dq\(ha(\(rsw+)\(rs (\(rsd+)$\(dq)); say(name, \(dq at \(dq, port)\f[R]
+T}@T{
+\f[CR]web at 80\f[R]
+T}
+T{
 Nothing is written to disk until you ask for it
 T}@T{
 \f[CR]rud1 \-w=1 program.rud\f[R]

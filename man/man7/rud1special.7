@@ -626,6 +626,105 @@ T}@T{
 22 (0x30..0x39, 0x41..0x46, 0x61..0x66)
 T}
 .TE
+.PP
+After a match Perl fills variables, which the next match fills anew.
+Here a match is a value, \f[CR]my(m= match(s, re));\f[R], and keeps what
+it says:
+.PP
+.TS
+tab(@);
+lb lb lb
+l l l.
+T{
+Perl
+T}@T{
+rud1
+T}@T{
+Mind
+T}
+_
+T{
+\f[CR]if ($s =\(ti /\&.../)\f[R]
+T}@T{
+\f[CR]if(match(s, re\(dq\&...\(dq), \&...)\f[R]
+T}@T{
+T}
+T{
+\f[CR]my ($a, $b) = $s =\(ti /\&.../\f[R]
+T}@T{
+\f[CR]my([a, b]= match(s, re\(dq\&...\(dq));\f[R]
+T}@T{
+on a miss both are \f[CR]null\f[R]
+T}
+T{
+\f[CR]$1\f[R], \f[CR]$2\f[R]
+T}@T{
+\f[CR]m._1\f[R], \f[CR]m._2\f[R]
+T}@T{
+the text in an operator: \f[CR]m._1.text\f[R]
+T}
+T{
+\f[CR]$+{left}\f[R]
+T}@T{
+\f[CR]m[left:].v\f[R]
+T}@T{
+any name, \f[CR]pos\f[R] too
+T}
+T{
+\f[CR]$&\f[R]
+T}@T{
+\f[CR]s[m.pos .. # \- 1][<m.len]\f[R]
+T}@T{
+a match keeps no text
+T}
+T{
+\f[CR]$\(ga\(ga, \f[R]$\(aq\f[CR]|\f[R]s[<m.pos]\f[CR], \f[R]s[m.pos +
+m.len ..
+# \- 1]\(ga
+T}@T{
+T}@T{
+T}
+T{
+\f[CR]$\-[0]\f[R], \f[CR]$+[0]\f[R]
+T}@T{
+\f[CR]m.pos\f[R], \f[CR]m.pos + m.len\f[R]
+T}@T{
+T}
+T{
+\f[CR]$\-[1]\f[R], \f[CR]$+[1]\f[R]
+T}@T{
+\f[CR]m._1.pos\f[R], \f[CR]m._1.pos + m._1.len\f[R]
+T}@T{
+T}
+T{
+\f[CR]$#+\f[R]
+T}@T{
+\f[CR]#m\f[R]
+T}@T{
+the groups of the pattern, on a miss too
+T}
+T{
+\f[CR]defined $2\f[R]
+T}@T{
+\f[CR]m._2 !== null\f[R]
+T}@T{
+or \f[CR]ifnull(m._2, \(dqnone\(dq)\f[R]
+T}
+T{
+\f[CR]my \(atw = $s =\(ti /(\(rsw+)/g\f[R]
+T}@T{
+\f[CR]splitw(s)\f[R], \f[CR]split(s, re\(dq\&...\(dq)\f[R]
+T}@T{
+or a pattern that repeats: its capture is the list of its rounds
+T}
+T{
+\f[CR]while ($s =\(ti /\&.../g)\f[R]
+T}@T{
+\f[CR]subst(s, re\(dq\&...\(dq, (m) \-> \&...)\f[R]
+T}@T{
+or \f[CR]unpack\f[R] by a template that repeats
+T}
+.TE
 .SH Templates: reading
 .IP " 1." 4
 \f[B]Two variants of a \f[CB]|\f[B] can read the same bytes.\f[R] With
@@ -1144,13 +1243,13 @@ A \f[CR]_1\f[R] with nothing around it that has one is a compile error,
 \f[CR]my(inc= _1 + 1);\f[R], and so is one in a call of which the
 compiler cannot tell whether it takes a function: names say it,
 \f[CR]x \-> \&...\f[R].
-The handler of \f[CR]guard\f[R] is the exception: in
+The handler of \f[CR]guard\f[R] is a place that asks for a function as
+well, of the failed result: in
 \f[CR]guard(error(\(dqx\(dq), say(_1.message));\f[R] the \f[CR]_1\f[R]
-is the failed result itself, not a function, so a part read on it would
-only spread the state: the compiler refuses it and names the
-language\(aqs call on the state\(aqs container, \f[CR]?1.[state:]\f[R]
-(2026\-11\-26, WK: \f[CR]?1\f[R] the container of the state of group 1,
-the guard\(aqs own parenthesis), so
+is that result, so a part read on it would only spread the state: the
+compiler refuses it and names the language\(aqs call on the state\(aqs
+container, \f[CR]?1.[state:]\f[R] (2026\-11\-26, WK: \f[CR]?1\f[R] the
+container of the state of group 1, the guard\(aqs own parenthesis), so
 \f[CR]guard(error(\(dqx\(dq), say(?1.[text:].v))\f[R] writes
 \f[CR]x [E08a3db]\f[R].
 .IP "56." 4

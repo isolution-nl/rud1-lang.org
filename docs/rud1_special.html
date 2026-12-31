@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80at; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80au; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -624,6 +624,80 @@ backslash form exists only inside a quote or a set.</p>
 </tr>
 </tbody>
 </table></div>
+<p>After a match Perl fills variables, which the next match fills anew. Here a match is a value, <code>my(m= match(s, re));</code>, and keeps what it says:</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:22.8%"><col style="width:37.8%"><col style="width:39.4%"></colgroup>
+
+<thead>
+<tr>
+<th style="text-align: left;">Perl</th>
+<th style="text-align: left;">rud1<span class="mark-rud1" aria-hidden="true"></span></th>
+<th style="text-align: left;">Mind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>if ($s =~ /…/)</code></td>
+<td style="text-align: left;"><code>if(match(s, re"…"), …)</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>my ($a, $b) = $s =~ /…/</code></td>
+<td style="text-align: left;"><code>my([a, b]= match(s, re"…"));</code></td>
+<td style="text-align: left;">on a miss both are <code>null</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$1</code>, <code>$2</code></td>
+<td style="text-align: left;"><code>m._1</code>, <code>m._2</code></td>
+<td style="text-align: left;">the text in an operator: <code>m._1.text</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$+{left}</code></td>
+<td style="text-align: left;"><code>m[left:].v</code></td>
+<td style="text-align: left;">any name, <code>pos</code> too</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$&amp;</code></td>
+<td style="text-align: left;"><code>s[m.pos .. # - 1][&lt;m.len]</code></td>
+<td style="text-align: left;">a match keeps no text</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$`</code>, <code>$'</code></td>
+<td style="text-align: left;"><code>s[&lt;m.pos]</code>, <code>s[m.pos + m.len .. # - 1]</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$-[0]</code>, <code>$+[0]</code></td>
+<td style="text-align: left;"><code>m.pos</code>, <code>m.pos + m.len</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$-[1]</code>, <code>$+[1]</code></td>
+<td style="text-align: left;"><code>m._1.pos</code>, <code>m._1.pos + m._1.len</code></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$#+</code></td>
+<td style="text-align: left;"><code>#m</code></td>
+<td style="text-align: left;">the groups of the pattern, on a miss too</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>defined $2</code></td>
+<td style="text-align: left;"><code>m._2 !== null</code></td>
+<td style="text-align: left;">or <code>ifnull(m._2, "none")</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>my @w = $s =~ /(\w+)/g</code></td>
+<td style="text-align: left;"><code>splitw(s)</code>, <code>split(s, re"…")</code></td>
+<td style="text-align: left;">or a pattern that repeats: its capture is the list of its rounds</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>while ($s =~ /…/g)</code></td>
+<td style="text-align: left;"><code>subst(s, re"…", (m) -&gt; …)</code></td>
+<td style="text-align: left;">or <code>unpack</code> by a template that repeats</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="templates-reading">Templates: reading</h2>
 <ol>
 <li><strong>Two variants of a <code>|</code> can read the same bytes.</strong> With <code class="long">&amp;hex ::= %[0..9A..Fa..f]+ ;</code> and
@@ -880,8 +954,8 @@ Where a length is known only at run time it is an <code>error</code>, <code clas
 <code class="long">my(h(n)= n * 10); apply([2, 3], h(_1) + 1)</code> is <code>[21,31]</code>; with a name it is <code class="long">my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code>, 21. Where <code>h</code> itself takes a
 function, the argument of <code>h</code> is that function: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2. A <code>_1</code> with nothing around it
 that has one is a compile error, <code>my(inc= _1 + 1);</code>, and so is one in a call of which the compiler cannot tell
-whether it takes a function: names say it, <code>x -&gt; …</code>. The handler of <code>guard</code> is the exception: in <code class="long">guard(error("x"), say(_1.message));</code>
-the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
+whether it takes a function: names say it, <code>x -&gt; …</code>. The handler of <code>guard</code> is a place that asks for a function as well,
+of the failed result: in <code class="long">guard(error("x"), say(_1.message));</code> the <code>_1</code> is that result, so a part read on it would only spread
 the state: the compiler refuses it and names the language's call on the state's container,
 <code>?1.[state:]</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1.[text:].v))</code> writes
 <code>x [E08a3db]</code>.</li>

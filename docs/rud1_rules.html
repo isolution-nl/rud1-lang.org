@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html" class="here">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rules">Rules</h1>
-<p class="version"><small>(v0.5.80at; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80au; released: 0.4.0)</small></p>
 <p>rud1 rests on a small number of rules. Learn these and you can guess
 the rest. Where a guess goes wrong there is an exception, and those
 stand below, every one we know of. Each example is run when this page is
@@ -202,7 +202,7 @@ of another type, <code>str(42)</code>; a <em>handle</em> is an open file
 or stream.</p>
 <h2 id="the-rules">The rules</h2>
 <div class="tw"><table>
-<colgroup><col style="width:52.3%"><col style="width:37.0%"><col style="width:10.7%"></colgroup>
+<colgroup><col style="width:50.6%"><col style="width:39.5%"><col style="width:9.9%"></colgroup>
 
 <thead>
 <tr>
@@ -329,6 +329,17 @@ arguments</td>
 which</td>
 <td><code class="long">type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x | x &lt;- road([song: ["Come", "Sun"]])]</code></td>
 <td><code>[4,3]</code></td>
+</tr>
+<tr>
+<td>A type of your own has parts it works out when asked</td>
+<td><code class="long">type pace= new [m: nat, s: nat]; .pace. { speed= _1[m:].v /<wbr> _1[s:].v }; pace([m: 100, s: 8]).speed</code></td>
+<td><code>12.5</code></td>
+</tr>
+<tr>
+<td>One <code>match</code>: the place says what it gives, a yes or no,
+or what the parts in ( ) took</td>
+<td><code class="long">my([name, port]= match("web 80", re"^(\w+)\ (\d+)$")); say(name, " at ", port)</code></td>
+<td><code>web at 80</code></td>
 </tr>
 <tr>
 <td>Nothing is written to disk until you ask for it</td>
