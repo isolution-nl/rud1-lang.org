@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs as shown. What is to come is listed in the document "Not yet".</em></p>
@@ -363,7 +363,7 @@ type perm= u8 [read: 4, write: 2, exec: 1];
 
 my(chore(str what, priority p= normal)= [p: p, what: what]);
 my(todo= [chore(&quot;water the plants&quot;), chore(&quot;put out the fire&quot;, high), chore(&quot;sort the stamps&quot;, low)]);
-for(j &lt;- todo._sort((a, b) -&gt; cmp(a.p, b.p)), ._sayf(&quot;%s: %s&quot;, j.p, j.what));
+for(j &lt;- todo._sort((a, b) -&gt; cmp(a[p:].v, b[p:].v)), ._sayf(&quot;%s: %s&quot;, j[p:].v, j[what:].v));
 
 my([perm] mine= [read, write]);
 ._sayf(&quot;%s is %d, and 5 is %s&quot;, mine, uint(mine), [perm](5));</code></td><td class="r"></td></tr>
@@ -394,10 +394,10 @@ second element, the reverse.</p>
 </table></div>
 <p><strong>Named lists.</strong> A record is a list with names on its elements.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(p= [x: 1, y: 2], k= &quot;y&quot;); [p.x, p[k], #p, [key](p)]</code></td><td class="r"><code>[1,2,2, [&quot;x&quot;,&quot;y&quot;]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(p= [x: 1, y: 2]); p.x+= 10; p</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(p= [x: 1, y: 2], k= &quot;y&quot;); [p[x:].v, p[k], #p, [key](p)]</code></td><td class="r"><code>[1,2,2, [&quot;x&quot;,&quot;y&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(p= [x: 1, y: 2]); p[x:]+= 10; p</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x: 1] ~ [2, y: 3]</code></td><td class="r"><code>[x:1,2,y:3]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p &lt;- L]</code></td><td class="r"><code>[2,12]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p[x:].v * p[y:].v | p &lt;- L]</code></td><td class="r"><code>[2,12]</code></td></tr>
 </table></div>
 <p><strong>Destructuring.</strong></p>
 <div class="ex"><table class="ex">
@@ -628,7 +628,7 @@ of the result too. The other two end a text at a mark.</p>
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(b&quot;\x{03}Ada\x{24}&quot;, tpl_name_age));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[3,name:b&quot;Ada&quot;,age:36]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(r.name), r.age]</code></td><td class="r"><code>[&quot;Ada&quot;,36]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(r[name:].v), r[age:].v]</code></td><td class="r"><code>[&quot;Ada&quot;,36]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;abc\x{00}\x{07}&quot;, tpl_cstring_byte)</code></td><td class="r"><code>[name:b&quot;abc&quot;,b&quot;\x{00}&quot;,n:7]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;one\ntwo\nlast&quot;, tpl_two_lines_rest)</code></td><td class="r"><code>[b&quot;one\x{0a}&quot;,b&quot;two\x{0a}&quot;,b&quot;last&quot;]</code></td></tr>
 </table></div>
@@ -637,9 +637,9 @@ of the result too. The other two end a text at a mark.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(tpl_pk_files= t{&quot;PK&quot; =n:C files:(name:C/a size:v)[=n]});</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(bytes_pk= b&quot;PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}&quot;);</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(f= unpack(bytes_pk, tpl_pk_files));</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.n</code></td><td class="r"><code>2</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(e.name) | e &lt;- f.files]</code></td><td class="r"><code>[&quot;a&quot;,&quot;bc&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f.files[1]</code></td><td class="r"><code>[2,name:b&quot;bc&quot;,size:7]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f[n:].v</code></td><td class="r"><code>2</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(e[name:].v) | e &lt;- f[files:].v]</code></td><td class="r"><code>[&quot;a&quot;,&quot;bc&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f[files:].v[1]</code></td><td class="r"><code>[2,name:b&quot;bc&quot;,size:7]</code></td></tr>
 </table></div>
 <p><strong>A struct with names.</strong> A struct <code>{…}</code> names every member and reports them in the order of
 the names.</p>
@@ -649,7 +649,7 @@ the names.</p>
 , tpl_head_rest=       t{head:{id:n flags:C} x*}
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{07}\x{01}&quot;, tpl_struct_id_flags)</code></td><td class="r"><code>[[flags:1,id:7]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{07}\x{01}abc&quot;, tpl_head_rest).head.id</code></td><td class="r"><code>7</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;\x{00}\x{07}\x{01}abc&quot;, tpl_head_rest)[head:].v[id:].v</code></td><td class="r"><code>7</code></td></tr>
 </table></div>
 <p><strong>Bit fields.</strong> <code>B4</code> takes the high bits of a byte first, <code>b4</code> the low bits; bit fields in a
 row share bytes.</p>
@@ -686,7 +686,7 @@ and <code>$hex</code> read digits as a number; <code>&amp;s</code> is a white sp
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;width=640&quot;, tpl_key_digits)</code></td><td class="r"><code>[key:b&quot;width&quot;,b&quot;=&quot;,value:b&quot;640&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;#ff8000&quot;, tpl_rgb_hex)</code></td><td class="r"><code>[b&quot;#&quot;,r:255,g:128,b:0]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;HOST: example&quot;, tpl_host_header)</code></td><td class="r"><code>[b&quot;HOST:&quot;,b&quot; &quot;,name:b&quot;example&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p.key), p.value] | p &lt;- kv.pairs]</code></td><td class="r"><code>[[&quot;max_w&quot;,640], [&quot;h&quot;,480]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[str(p[key:].v), p[value:].v] | p &lt;- kv[pairs:].v]</code></td><td class="r"><code>[[&quot;max_w&quot;,640], [&quot;h&quot;,480]]</code></td></tr>
 </table></div>
 <p><strong>Alternatives.</strong> <code>|</code> reads the variant that fits; <code>||</code> is "or else"; a test <code>??[…]</code> at the head
 of a variant chooses by a count read before. A pattern <code>&amp;name ::= … ;</code> is defined once and
@@ -713,7 +713,7 @@ texts gives the text it read, one with names gives its record.</p>
 , pair= t{a:&amp;peer &quot; &gt; &quot; b:&amp;peer}
 );</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;10.0.0.2:80&quot;, peer)</code></td><td class="r"><code>[from:&quot;10.0.0.2&quot;,&quot;:&quot;,port:80]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;10.0.0.2:80 &gt; 10.0.0.7:443&quot;, pair).b.port</code></td><td class="r"><code>443</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(&quot;10.0.0.2:80 &gt; 10.0.0.7:443&quot;, pair)[b:].v[port:].v</code></td><td class="r"><code>443</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>pack(unpack(&quot;10.0.0.2:80&quot;, peer), peer)</code></td><td class="r"><code>b&quot;10.0.0.2:80&quot;</code></td></tr>
 </table></div>
 <h3 id="a-png-signature-and-chunks">A PNG: signature and chunks</h3>
@@ -740,11 +740,11 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
      }
 , r= unpack(PNG, tpl_png)
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.ihdr.width, r.ihdr.height, r.ihdr.depth]</code></td><td class="r"><code>[2,1,8]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(c.type) | c &lt;- r.chunks]</code></td><td class="r"><code>[&quot;tEXt&quot;,&quot;IDAT&quot;,&quot;IEND&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.len | c &lt;- r.chunks]</code></td><td class="r"><code>[16,11,0]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c.crc | c &lt;- r.chunks]</code></td><td class="r"><code>[1143025191,1119796328,2923585666]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r.chunks[0].data</code></td><td class="r"><code>b&quot;Title\x{00}two pixels&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r[ihdr:].v[width:].v, r[ihdr:].v[height:].v, r[ihdr:].v[depth:].v]</code></td><td class="r"><code>[2,1,8]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[str(c[type:].v) | c &lt;- r[chunks:].v]</code></td><td class="r"><code>[&quot;tEXt&quot;,&quot;IDAT&quot;,&quot;IEND&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c[len:].v | c &lt;- r[chunks:].v]</code></td><td class="r"><code>[16,11,0]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[c[crc:].v | c &lt;- r[chunks:].v]</code></td><td class="r"><code>[1143025191,1119796328,2923585666]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r[chunks:].v[0][data:].v</code></td><td class="r"><code>b&quot;Title\x{00}two pixels&quot;</code></td></tr>
 </table></div>
 <h3 id="a-gzip-member">A gzip member</h3>
 <p>The bytes are <code>hello hello hello</code> and a line feed, 18 bytes, compressed with python 3.12.3
@@ -770,10 +770,10 @@ may span lines and hold comments, <code>\\</code> as in rud1 code (Perl's <code>
      }
 , r= unpack(GZ, tpl_gzip_member)
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r.method, r.mtime, r.os]</code></td><td class="r"><code>[8,1,255]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name[0][0])</code></td><td class="r"><code>&quot;hi.txt&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#r.data</code></td><td class="r"><code>11</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[crc: r.crc, isize: r.isize]</code></td><td class="r"><code>[crc:3750394939,isize:18]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[r[method:].v, r[mtime:].v, r[os:].v]</code></td><td class="r"><code>[8,1,255]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r[name:].v[0][0])</code></td><td class="r"><code>&quot;hi.txt&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#r[data:].v</code></td><td class="r"><code>11</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[crc: r[crc:].v, isize: r[isize:].v]</code></td><td class="r"><code>[crc:3750394939,isize:18]</code></td></tr>
 </table></div>
 <h3 id="the-templates-of-this-section">The templates of this section</h3>
 <p>Every template above, by name, with what it reads.</p>
@@ -957,8 +957,8 @@ my
     my.mut(s= buf, int c= 0, hand= b&quot;&quot;);
     my(p= unpack(prog, tpl_program));
     for
-    ( o &lt;- p.ops
-    , my(k= count(o.n), op= str(o.op));
+    ( o &lt;- p[ops:].v
+    , my(k= count(o[n:].v), op= str(o[op:].v));
       if
       ( &quot;R&quot; == op, c= (c + k) % (len - #hand)
       , &quot;L&quot; == op, c= (sint(c) - k) % (len - #hand)
@@ -966,23 +966,23 @@ my
       , if
         ( c + k &lt;= len
         , my(r= unpack(s, tpl_cut3, given: [at: c, k: k]));
-          hand= r.blk;
-          s= r.head ~ r.tail;
+          hand= r[blk:].v;
+          s= r[head:].v ~ r[tail:].v;
           c= c % (len - k)
         , my(m= c + k - len);
           my(r= unpack(s, tpl_cut3, given: [at: m, k: c - m]));
-          hand= r.tail ~ r.head;
-          s= r.blk;
+          hand= r[tail:].v ~ r[head:].v;
+          s= r[blk:].v;
           c= 0
         )
       , my(r= unpack(s, tpl_cut, given: [at: c]));
-        s= r.head ~ hand ~ r.tail;
+        s= r[head:].v ~ hand ~ r[tail:].v;
         c= (c + #hand) % len;
         hand= b&quot;&quot;
       )
     );
-    my(r= unpack(s, tpl_cut, given: [at: p.end]));
-    str(r.tail ~ r.head)
+    my(r= unpack(s, tpl_cut, given: [at: p[end:].v]));
+    str(r[tail:].v ~ r[head:].v)
   }
 );
 for
@@ -1103,10 +1103,10 @@ statement is a tree of parts, so statements can be joined.</p>
 my(name= &quot;O&#39;Brien&quot;, born= 1970);
 my(q= sql(&quot;SELECT id, name FROM person WHERE name = ?&quot;, [name]));
 say(q);
-say(q.value);
+say(q[value:].v);
 my(older= sql([&quot;SELECT id FROM &quot;, sql.table(&quot;person&quot;), sql(&quot; WHERE year_birth &lt; ?&quot;, [born])]));
 say(older);
-say(older.value);</code></td><td class="r"></td></tr>
+say(older[value:].v);</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>SELECT id, name FROM person WHERE name = ?
 [&quot;O&#39;Brien&quot;]
 SELECT id FROM &quot;person&quot; WHERE year_birth &lt; ?
@@ -1193,7 +1193,7 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n &lt;= N */
-    [[x.n, x.size] | x &lt;- sort.[by: -_1.size, size: 1]([[n: n, size: #hailstone(n)] | n &lt;- [1 .. N]])][0]
+    [[x[n:].v, x[size:].v] | x &lt;- sort.[by: -_1[size:].v, size: 1]([[n: n, size: #hailstone(n)] | n &lt;- [1 .. N]])][0]
 , h= hailstone(27)
 );
 say(#h, &quot; elements: &quot;, h[&lt;4], &quot; ... &quot;, h[-4 .. -1]);

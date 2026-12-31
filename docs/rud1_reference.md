@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -533,7 +533,7 @@ runs before the program, after the BEGINs, each in the order met; sees the start
 <a id="Mod"></a>
 ### `Mod(a, num n)` (numbers)
 
-a modulo n, a value carrying its modulus, as gp's Mod (AHP): + - \* / and \^ stay modular (Mod(3, 7)\^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) \< 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
+a modulo n, a value carrying its modulus, as gp's Mod: + - \* / and \^ stay modular (Mod(3, 7)\^200 by modular powering), a whole number with a Mod joins its modulus, == with a whole number compares within it, no order (lift(m) \< 3); Mods with different moduli make a pending value, known modulo their gcd: what that knowledge answers is answered, else an error names why
 
 ```
 ? Mod(3, 7)^200
@@ -647,7 +647,7 @@ the count of the items a walk has read, 1 at the first: for(line \<- stdin, prin
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
 
-Perl's case names as aliases of rud1's (AHB A, AHE; the author, 2026-12-03: "A, as (almost user-level) aliases. So `._str.[case.first: title]` remains the canonical name. use(perlish)", then "Maybe make it `use(_perlish)` ?")
+Perl's case names as aliases of rud1's
 
 `use(_perlish)`, a statement, gives to the end of its block each alias as a dot-underscore name, `s._ucfirst()` and `.ucfirst` in a `._` chain, and in the name space `str`, `str.ucfirst(s)`; the canonical names stay, and the normalized form shows them. Each takes a str or a list of str, as its canonical name does.
 
@@ -682,7 +682,7 @@ True when both bools are, b evaluated only when a is True
 <a id="apply"></a>
 ### `apply(L, f)` (lists)
 
-f of each element of L, lazily, as \[f(x) \| x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
+f of each element of L, lazily, as \[f(x) \| x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
 
 ```
 ? my(L= [1, 2, 3]); apply(L, (x) -> x^2)
@@ -700,7 +700,7 @@ Calls: [`__CORE__.walked`](#__CORE__.walked), [`if`](#if)
 <a id="await"></a>
 ### `await(L, @mode[...1])` (parallel)
 
-a run's result, or a list's by its mode (A72, A73.4; spec §9a): L.\_await(), L.\_await("first\_ok")
+a run's result, or a list's by its mode (spec §9a): L.\_await(), L.\_await("first\_ok")
 
 ```
 ? my(r= task(() -> 1 + 2)._run()); r._await()
@@ -714,11 +714,11 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__COR
 <a id="bare_000"></a>
 ### `bare_000` (bare_000)
 
-embed and the name spaces env, fs, process, sys (A98.1; queue 175)
+embed and the name spaces env, fs, process, sys
 
-Every method of the language has its bare name by itself (ASH addition 104): `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names (T04, batch 111): reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128` (batch 117).
+Every method of the language has its bare name by itself: `f(x, …)` is `x._f(…)`, the value first, `sort(L)` is `L._sort()`, `fold(L, f, a)` is `L._fold(f, a)`, `exit(n)` ends the program. No list says so, the definitions do. The bare modules give only what no method of a value says: this one `embed(…)` (with `embed.dir(…)`), the core's `._embed(…)`, and the name spaces `env`, `fs`, `process` and `sys`. `my(…)`, with its chain (`my.mut(…)`, `my.sint(…)`, …), `use(…)` and `no(…)` are the core's own names: reserved, one fixed meaning, there whether this module is loaded or not. So are the types, `str`, `uint`, the short `int`, `nat`, `rat`, the native `s8` to `s128` and `u1` to `u128`.
 
-A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope", so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style` (A98.2).
+A scope's rules come from the core, from where they stand to the end of the block and in the blocks inside it, tightened only (`mut= True` below a `False` is a compile error): `._my.words(mut= False)` forbids a word of a binding (`mut`, `alias`), the error "'.mut' is forbidden in this scope", so a scope without `mut` is pure. `__CORE__.exit.allowed(False)` refuses the program's end there: an `exit(n)` written in the scope gives the error "exit is refused in this scope" back instead, as a library's scope wants. rud1's own startup and modules are not bound by a program's rules. Naming rules (a prefix, a case per kind of name) are style, left to a site's style check outside the compiler, `rud1 --check-style`.
 
 Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for sure.
 
@@ -732,13 +732,13 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 <a id="bare_001"></a>
 ### `bare_001` (bare_001)
 
-the bare I/O on the standard handles (A105)
+the bare I/O on the standard handles
 
-The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `str(stdin)` (its next item, ASH 97; the items to the end are `[str](stdin)`, ASH 87), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)` (ALS, 2026-12-09, the author: "Where our bare say exists, our bare sayf should always also exist."). Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's (A76.2).
+The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `str(stdin)` (its next item; the items to the end are `[str](stdin)`), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)`: where there is a bare `say`, there is a bare `sayf`. Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's.
 
-A leading `._` names the language's own (2026-11-26): `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
+A leading `._` names the language's own: `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
 
-The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too (queue 175, the author, 2026-12-02), the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()` (AOD addition 4, queue 363), the core's `._pipe()`.
+The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too, the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()`, the core's `._pipe()`.
 
 Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
 
@@ -754,9 +754,9 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
 
-the loops and the jumps (A87.1, A87.6, A87.7, A105)
+the loops and the jumps
 
-The core has the methods only; this module gives the bare spellings no definition of a method says: `for(x <- L, s)` binds a name, `while(c, s)` takes its condition again each round, and a jump belongs to no value. The other forms, `if(c, a, b)`, `and(a, b)`, `guard(x, h)`, `is_defined(x)`, are methods and have their bare names by themselves (ASH addition 104), with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
+The core has the methods only; this module gives the bare spellings no definition of a method says: `for(x <- L, s)` binds a name, `while(c, s)` takes its condition again each round, and a jump belongs to no value. The other forms, `if(c, a, b)`, `and(a, b)`, `guard(x, h)`, `is_defined(x)`, are methods and have their bare names by themselves, with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
 Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
 
@@ -775,7 +775,7 @@ Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer
 <a id="bare_003"></a>
 ### `bare_003` (bare_003)
 
-words for a text, lower, upper and splitw (AVC, 2026-12-28)
+words for a text, lower, upper and splitw
 
 Three short names for what every filter does: a text in lower or in upper case, and its words. They are no more than convenience, so they stand here and not in the core: `lower(s)` is `str.[case: lower](s)`, and what else there is to say of a case, `case.first:`, `form:`, stays with `str.[…]`. Of a `[byte]`, `lower` and `upper` change the letters A to Z only, as the protocols written in bytes mean them; `splitw` cuts it at ASCII white space.
 
@@ -813,7 +813,7 @@ every bit flipped, two's complement
 <a id="binomial"></a>
 ### `binomial(num n, num k)` (numbers)
 
-the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
+the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial)
 
 ```
 ? binomial(5, 2)
@@ -845,7 +845,7 @@ the bits set in one of a and b
 <a id="bit"></a>
 ### `bit` (bit)
 
-the bit functions as bare names (ARN, the author, 2026-12-20: "yes")
+the bit functions as bare names ("yes")
 
 use(bit, \_\_MAIN\_\_) gives binand, binnot, binor, binxor, bitand, bitclear, bitflip, bitneg, bitnegimply, bitor, bitset, bittest and bitxor to the program, each another name of the language's .\_bitand(a, b), …; a list lands a part: use(bit, \_\_MAIN\_\_, \[bitand, bitor\]). After a plain use(bit), bit.bitand(a, b) is .\_bitand(a, b). Without either, a.\_bitand(b) and .\_bitand(a, b) work. Why a module: the bare modules stay small, and few programs work on bits.
 
@@ -867,7 +867,7 @@ the same as [`binand`](#binand) (gp's name)
 <a id="bitclear"></a>
 ### `bitclear(num x, num n)` (bit)
 
-x with bit n off; [`binxor`](#binxor), for no number of all but one bit (A03)
+x with bit n off; [`binxor`](#binxor), for no number of all but one bit
 
 ```
 ? ._bitclear(15, 1)
@@ -964,9 +964,9 @@ x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("F
 <a id="bool.mode"></a>
 ### `bool.mode` (bool.mode)
 
-what a condition takes (ARW, 2026-12-21; before, lax\_bool and -p.condition)
+what a condition takes
 
-The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (AQP: a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or \[byte\]), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … } (ASH 96); under strict a condition takes a bool only (decision 521), and bool(x) is written. From outside, -p.bool.mode=strict, it binds the code; in code use(bool.mode).strict() asks strict conditions to the end of the block, and use(bool.mode).lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use(bool.mode).strict();) moved the default to strict. The normalized code shows each condition under use(bool.mode).lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or \[byte\] literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs" (ALU), and so is a list written out (479). The module itself binds nothing: the two switches are all there is to it.
+The mode is on the policy scale: dflt (0, rud1's own and the default), strict (1), lax (2). Under dflt and lax a condition (of if, while, !, and, or, a guard) takes a value of any type by that type's view bool(x) (a view named by its target type): False for the type's zero or empty (0, "", \[\], an empty record, set or \[byte\]), True for everything else ("0", \[0\], \[\[\]\] are True); a type of the program's by the caster its block gives, .bool. { T= … }; under strict a condition takes a bool only, and bool(x) is written. From outside, -p.bool.mode=strict, it binds the code; in code use(bool.mode).strict() asks strict conditions to the end of the block, and use(bool.mode).lax() lax ones, written out where a company policy (a file of an overlay's \_\_h/init\_leave/ with use(bool.mode).strict();) moves the default to strict. The normalized code shows each condition under use(bool.mode).lax() as its comparison (n != 0, \#L != 0), or as bool(x) where the type is not seen in the code; a text or \[byte\] literal as written. A literal condition is fixed when compiled, the compile error "this branch never runs", and so is a list written out. The module itself binds nothing: the two switches are all there is to it.
 
 ```
 ? use(bool.mode).lax(); my(f(L)= if(L, "y", "n")); f([0])
@@ -986,7 +986,7 @@ f with the elements of L as its arguments, f(@L)
 <a id="cat"></a>
 ### `cat(L)` (program)
 
-one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat(\[,\]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: \[h \<- \[open(p) \| p \<- L\], line \<- h\]
+one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat(\[,\]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: \[h \<- \[open(p) \| p \<- L\], line \<- h\]
 
 ```
 ? #[str](cat([,]))
@@ -998,14 +998,14 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 <a id="ccy"></a>
 ### `ccy` (ccy)
 
-currencies of ISO 4217, each a type of decimals of its own (AGM; the author, 2026-12-02: "we could start with a minimal implementation: CNY, EUR, GBP, JPY, USD, XTS, XXX."; 2026-12-03: "Add one per different nr of decimals than 0 or 2.")
+currencies of ISO 4217, each a type of decimals of its own
 
-A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix (A05): ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum. The generator and its check per release come later.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
+A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix: ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator (to come) from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
 ### `ceil(num x, num @step[...1])` (numbers)
 
-the least whole number not below x; with a step, the least multiple of it (UF, VA)
+the least whole number not below x; with a step, the least multiple of it
 
 ```
 ? ceil(-1/2)
@@ -1019,7 +1019,7 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
 <a id="centerlift"></a>
 ### `centerlift(m)` (numbers)
 
-the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of a list each element (gp's centerlift; AHP)
+the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of a list each element (gp's centerlift)
 
 ```
 ? centerlift(Mod(6, 7))
@@ -1029,7 +1029,7 @@ the residue of the Mod m nearest 0, in (-n/2, n/2\]; a whole number as it is; of
 <a id="cmp"></a>
 ### `cmp(a, b)` (lists)
 
--1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
+-1, 0 or 1 by the order of comparable items, 0 exactly when a === b; two kinds, or two numbers not told apart, are an error
 
 ```
 ? cmp(1, 2)
@@ -1066,7 +1066,7 @@ the continued fraction of the nearest of x's convergents: contfrac.nearest(1/3) 
 <a id="convert"></a>
 ### `convert(x, p)` (data)
 
-x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on (A05.8); x a str or a \[byte\], the result a \[byte\]
+x through the pair p= \[r, w\]: read by r, written by w, its named fields passed on; x a str or a \[byte\], the result a \[byte\]
 
 ```
 ? my(s= "2026-31"); convert(s, [t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}])
@@ -1078,9 +1078,9 @@ Calls: [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
 <a id="csv"></a>
 ### `csv` (csv)
 
-CSV and TSV text as rows of fields, RFC 4180 (AFJ A; the author, 2026-12-01: "A, an then ask the community-to-be, to deliver more.")
+CSV and TSV text as rows of fields, RFC 4180
 
-A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a dict by it; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. The bytes are read, not the characters, as every other program reads a CSV: a mark behind a separator or a quote leaves it one. Refused, never guessed (rule 9): a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
+A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a dict by it; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. The bytes are read, not the characters, as every other program reads a CSV: a mark behind a separator or a quote leaves it one. Refused, never guessed: a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
 <a id="csv.column"></a>
 ### `csv.column(h, str cols)` (csv)
@@ -1184,7 +1184,7 @@ takes the part or the element p, r.\[city:\] or L.\[2\], out of the my.mut name 
 <a id="dict"></a>
 ### `dict(m)` (types)
 
-a record whose keys are all str, as a type: my(dict d= …); dict(m) is m as one, a \[:: …\] with one value for each key too (A95.7; ATW)
+a record whose keys are all str, as a type: my(dict d= …); dict(m) is m as one, a \[:: …\] with one value for each key too
 
 ```
 ? my(m= [:: a: 1, b: 2]); dict(m)
@@ -1273,7 +1273,7 @@ the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
 <a id="floor"></a>
 ### `floor(num x, num @step[...1])` (numbers)
 
-the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
+the greatest whole number not above x; with a step, the greatest multiple of it
 
 ```
 ? floor(-1/2)
@@ -1308,16 +1308,16 @@ e for each element x of the list (or the items of the handle) L, in order
 <a id="format"></a>
 ### `format` (format)
 
-printf formats as templates of parts (Handover 0c; decisions 323 to 328)
+printf formats as templates of parts
 
-[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module (decision 651): use(format); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
+[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module: use(format); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
 
 <a id="format.format"></a>
 ### `format.format(s)` (format)
 
 the template of parts that writes what Perl's sprintf(s, ...) writes;
 
-it reads too, and its tree holds the padding: plain values go through sprintf (A117)
+it reads too, and its tree holds the padding: plain values go through sprintf
 
 ```
 ? use(format);
@@ -1338,7 +1338,7 @@ Calls: [`format.fmt_pieces`](#format.fmt_pieces)
 
 the text of the values w0 by the format s0, as Perl's sprintf writes it
 
-A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name (APH), with a width and - as %s, no precision: %N$ takes value N, a value as often as fields take it (AQE):
+A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name, with a width and - as %s, no precision: %N$ takes value N, a value as often as fields take it:
 
 ```
 ? use(format);
@@ -1432,7 +1432,7 @@ makes a new folder under the system's temporary folder (TMPDIR, else /tmp), its 
 <a id="fs.tree"></a>
 ### `fs.tree` (fs.tree)
 
-folders as trees, on fs.list and fs.stat (ANX, queue 341, batch 67). The bare
+folders as trees, on fs.list and fs.stat. The bare
 
 use(fs.tree, grant: \[fs\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
 
@@ -1487,7 +1487,7 @@ writes the bytes (or the str) b to the file at path, whole, replacing what was t
 <a id="gcd"></a>
 ### `gcd(num x, num y)` (numbers)
 
-the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd(\[num\] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd(\[num\] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd)
 
 ```
 ? gcd(12, 18)
@@ -1519,9 +1519,9 @@ whether x is an element of the list or the set s, == to one of them; a value of 
 <a id="hash"></a>
 ### `hash` (hash)
 
-the hashes of a str or a \[byte\] (queue 328, batch 67), each the runtime's own behind a \_\_CORE\_\_
+the hashes of a str or a \[byte\], each the runtime's own behind a \_\_CORE\_\_
 
-function (ANP.2): use(hash); str(hash.sha256("abc")). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, a hash.digest: a type of its own, so a digest is never taken for any other bytes. Written, say(d), str(d), it is lower-case hex digits, as sha256sum writes them; its bytes are d.byte. Two of them compare, d == e.   ? use(hash); str(hash.sha256("abc"))   \> "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+function: use(hash); str(hash.sha256("abc")). [`hash.sha256`](#hash.sha256)(x) the SHA-256 of x, a hash.digest: a type of its own, so a digest is never taken for any other bytes. Written, say(d), str(d), it is lower-case hex digits, as sha256sum writes them; its bytes are d\[byte:\].v. Two of them compare, d == e.   ? use(hash); str(hash.sha256("abc"))   \> "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 
 <a id="hash.sha256"></a>
 ### `hash.sha256(x)` (hash)
@@ -1529,7 +1529,7 @@ function (ANP.2): use(hash); str(hash.sha256("abc")). [`hash.sha256`](#hash.sha2
 the SHA-256 (FIPS 180-4) of the str x (its UTF-8 bytes) or of the bytes x, a hash.digest of 32 bytes
 
 ```
-? use(hash); #hash.sha256("abc").byte
+? use(hash); #hash.sha256("abc")[byte:].v
 > 32
 ```
 
@@ -1550,9 +1550,9 @@ Calls: [`grapheme`](#grapheme), [`uint`](#uint)
 <a id="html"></a>
 ### `html` (html)
 
-HTML by types, each value kept as it is and written at its place when rendered (AQU, ARH): type the values, much higher quality code
+HTML by types, each value kept as it is and written at its place when rendered: type the values, much higher quality code
 
-A module: use(html) gives the type html. An element is a record, plain data as any other: tag: its tag, the standard's attributes by their names, part: what is inside, a str, a number, an element, or a list of them (a list in it is read as if it stood open). html(x) casts it, and str(html(x)), say, %s and write give its text. The words are known when compiled: tag: p is the enum html.tag's, dir: rtl that of html.dir, disabled: True a bool; a tag, an attribute or a word that doesn't exist is an error before the program runs. A record made from data (tag: "p") is checked when html(…) takes it. A name of the program's own that is a tag too is an error there, as in every slot: write html.tag.i. An attribute of your own has a name that starts with data-, "data-price": 12. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is the standard's, or data- and then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. There is no raw door (AQV): nothing takes markup as text, and the tags script and style, whose text no place escapes, are none of it, nor is the attribute style.   ? use(html); my(name= "Tom & Jerry"); str(html(\[tag: p, class: "cast", part: \["Hi ", \[tag: b, part: name\]\]\]))   \> "\<p class=\\"cast\\"\>Hi `b`Tom &amp; Jerry\</b\>\</p\>"   ? use(html); use(url); str(html(\[tag: a, href: url("/").query("page", 2).query("size", 10), part: "next"\]))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
+A module: use(html) gives the type html. An element is a record, plain data as any other: tag: its tag, the standard's attributes by their names, part: what is inside, a str, a number, an element, or a list of them (a list in it is read as if it stood open). html(x) casts it, and str(html(x)), say, %s and write give its text. The words are known when compiled: tag: p is the enum html.tag's, dir: rtl that of html.dir, disabled: True a bool; a tag, an attribute or a word that doesn't exist is an error before the program runs. A record made from data (tag: "p") is checked when html(…) takes it. A name of the program's own that is a tag too is an error there, as in every slot: write html.tag.i. An attribute of your own has a name that starts with data-, "data-price": 12. The places write each value once, when the page is rendered, from the inside out: between tags a value's text with & and \< escaped (an html is rendered, never escaped twice); in an attribute in double quotes with & \< " ' escaped; a name only when it is the standard's, or data- and then a..z, 0..9 or - (nothing can be escaped in a name: another is refused); an address only as an url whose scheme is http, https, mailto or none (a javascript: address is refused, however disguised). A 0 byte is refused at every place. There is no raw door: nothing takes markup as text, and the tags script and style, whose text no place escapes, are none of it, nor is the attribute style.   ? use(html); my(name= "Tom & Jerry"); str(html(\[tag: p, class: "cast", part: \["Hi ", \[tag: b, part: name\]\]\]))   \> "\<p class=\\"cast\\"\>Hi `b`Tom &amp; Jerry\</b\>\</p\>"   ? use(html); use(url); str(html(\[tag: a, href: url("/").query("page", 2).query("size", 10), part: "next"\]))   \> "\<a href=\\"/?page=2&amp;size=10\\"\>next\</a\>" Not here yet: what may stand within what (no p within a p), and html read from outside.
 
 <a id="html.html"></a>
 ### `html.html(html h)` (html)
@@ -1716,7 +1716,7 @@ whether x is null, a bool, as x === null says it; an error where the type of x i
 <a id="key"></a>
 ### `key(x)` (types)
 
-the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; \[key\](r) is the keys of a record (AUV)
+the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; \[key\](r) is the keys of a record
 
 ```
 ? my(r= [a: 1, 5: 2]); [key](r)
@@ -1735,7 +1735,7 @@ the type of an element of a record, its key and its value together, e.k and e.v:
 <a id="lcm"></a>
 ### `lcm(num x, num y)` (numbers)
 
-the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm(\[num\] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
+the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm(\[num\] L) of a list's elements; never negative, 0 with a 0 (gp's lcm)
 
 ```
 ? lcm(4, 6)
@@ -1777,7 +1777,7 @@ the length of v, as \#v: the elements of a list, the characters (grapheme cluste
 <a id="lift"></a>
 ### `lift(m)` (numbers)
 
-the residue of the Mod m, in \[0, n); a whole number as it is; of a list each element (gp's lift; AHP)
+the residue of the Mod m, in \[0, n); a whole number as it is; of a list each element (gp's lift)
 
 ```
 ? lift(Mod(-1, 7))
@@ -1797,7 +1797,7 @@ a line of a log on standard error, by its level: logger.trace(…), logger.debug
 <a id="logint"></a>
 ### `logint(num x, num b)` (numbers)
 
-the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
+the greatest whole e with b\^e \<= x, x above 0, b a whole number from 2, exact (gp's logint)
 
 ```
 ? logint(1000, 10)
@@ -1824,7 +1824,7 @@ a fire-and-forget line with v to the marks' write-handle (-p.mark.fd=N), allowed
 <a id="match"></a>
 ### `re.match match(s, r)` (text)
 
-where the template r, a regex or a t{…}, matches first in the str or \[byte\] s: a re.match, of the same shape on a hit and on a miss (AVZ, AWJ, batch 147)
+where the template r, a regex or a t{…}, matches first in the str or \[byte\] s: a re.match, of the same shape on a hit and on a miss
 
 \| in a condition it is True where it matched, so if(match(s, r), …) asks no more; m.pos and m.len are where, in characters on a str, in bytes on a \[byte\], null on a miss \| it is the list of its captures, the groups ( ) of a regex or the fields of a t{…}, in the order of their (: m\[0\] the first, also m.\_1, and m\[name:\].v the one named so; a group that took no part is null; no \\0, as s is there: s\[m.pos .. \# - 1\]\[\<m.len\] is what matched \| a capture has pos, len and text, and where a str is asked for it is its text; one that repeats is its last round, and all of them where a \[str\] is asked for \| m.reached is how far it came, its end, on a miss the furthest place where a beginning of one ended; m.group the groups (?:…), a list for each with its rounds, \[pos, len\], and m.group.\[all: True\]() of every group  ? if(match("ab", re"a$"), "yes", "no")  \> "no"  ? my(\[year, month\]= match("on 2024-12", re"(\\d+)-(\\d+)")); \[month.text, year.text\]  \> \["12","2024"\]  ? my(m= match("port=80", re"\^(?`name`\\w+)=(?[`value`](#value)\\d+)$")); \[m\[name:\].v.text, m\[value:\].v.pos, m.len\]  \> \["port",5,7\]  ? match("on 2024-12", t{y:&digit+ "-" m:&digit+})\[y:\].v.text  \> "2024"  ? match("2024-1x", re"\^(\\d+)-(\\d+)$").reached  \> 6  ? my(\[str\] dir= match("/usr/local/bin", re"\^(?:/(\[\^/\]+))\*$").\_1); dir  \> \["usr","local","bin"\]
 
@@ -1955,7 +1955,7 @@ a handle on the file at path, for reading; open.\[mode: k\](path) another kind, 
 <a id="opt"></a>
 ### `opt(args, spec, @operands[...1])` (program)
 
-the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, \[file: str\], for one that must be there; its default, \[out: "-"\], for one that may be left out; a list of its type, \[file: \[str\]\], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+the options in args by spec, a record of options by their long names, each \[short: "n", type: uint(), default: 10\], or its default alone, \[n: 10\] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w; "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name: its type, \[file: str\], for one that must be there; its default, \[out: "-"\], for one that may be left out; a list of its type, \[file: \[str\]\], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2
 
 ```
 ? opt(["-n", "5", "x"], [n: 10], [word: str])
@@ -1973,7 +1973,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.opt_prog`](#__CORE__.opt_pr
 <a id="opt.usage"></a>
 ### `opt.usage(spec, @operands[...1])` (program)
 
-the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
+the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2
 
 ```
 ? opt.usage([n: 10, v: False], [file: [str]])
@@ -1998,7 +1998,7 @@ a fresh anonymous pipe at a child-process's start, its starter's end the handle'
 <a id="print"></a>
 ### `print(@v)` (io)
 
-print(…), standard output's print (A80.10); with the options of say, print.\[sep: x\](…)
+print(…), standard output's print; with the options of say, print.\[sep: x\](…)
 
 x = 3
 
@@ -2088,7 +2088,7 @@ the number x, checked to have a real value
 <a id="record"></a>
 ### `record(x)` (types)
 
-a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record \[:\] (AUV)
+a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record \[:\]
 
 ```
 ? my(L= []); record(L)
@@ -2100,9 +2100,9 @@ a list whose every element has a key, as a type: my(record r= …); record(x) is
 <a id="reference"></a>
 ### `reference` (reference)
 
-what split, splitw and subst mean, written in rud1 (AVC addition 2, batch 135)
+what split, splitw and subst mean, written in rud1
 
-The words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\], in both runtimes. splitw rests on split, split and subst on walk, and walk on the match of the language, which finds one. They are slow: for reading, not for use.
+The words run in the runtime itself, as they stand in many a loop. Here each is a few lines of rud1 on a more general word, so what it does at an edge, an empty match or a separator at the end, can be read and tried. scripts/check\_reference.rud compares them with the runtime's own, on a str and on a \[byte\]. splitw rests on split, split and subst on walk, and walk on the match of the language, which finds one. They are slow: for reading, not for use.
 
 ```
 ? use(reference); reference.splitw(" to be  or ")
@@ -2158,9 +2158,9 @@ Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`regex`](#regex), [`str`](#
 <a id="regex"></a>
 ### `regex(s)` (text)
 
-the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
+the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics: no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a \[byte\] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too
 
-White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained (AOC addition 14). A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself re"…" uses a pattern bound outside it by its name, a regex or a template, (?&name), (?&module.name) (AOC addition 16, batch 144): as a whole, its \| and its flags its own, its groups not counted, so that no pattern is glued from texts
+White space outside a set \[…\] is layout and \# begins a comment to the end of its line, always, as with Perl's x: a pattern is read more often than written, so it may be laid out over lines and explained. A space that is meant is \\ , a space or a tab \[\[:blank:\]\], any white space \\s, a \# is \\\#; between \\Q and \\E each character is itself re"…" uses a pattern bound outside it by its name, a regex or a template, (?&name), (?&module.name): as a whole, its \| and its flags its own, its groups not counted, so that no pattern is glued from texts
 
 ```
 ? my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole
@@ -2207,7 +2207,7 @@ Made by tools/abnf.rud from the grammar in the standard's own text, not by hand:
 <a id="round"></a>
 ### `round(num x, num @step[...1])` (numbers)
 
-to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
+to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
 
 ```
 ? round(5/2)
@@ -2243,7 +2243,7 @@ x rounded to the nearest whole number (or multiple of step), a half to the odd o
 <a id="round.half.random"></a>
 ### `round.half.random(num x, num @step[...1])` (numbers)
 
-x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says, the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 <a id="round.half.up"></a>
 ### `round.half.up(num x, num @step[...1])` (numbers)
@@ -2328,7 +2328,7 @@ the native type of whole numbers from -2\^7 to 2\^7 - 1 (queue 177): s8(x) x che
 <a id="say"></a>
 ### `say(@v)` (io)
 
-say(…), standard output's say (A80.10); sep: stands between the items of the one list given, or between several values, around: about them, quoted: False writes a text without its quotes: a line of a table, a list in signs of its own
+say(…), standard output's say; sep: stands between the items of the one list given, or between several values, around: about them, quoted: False writes a text without its quotes: a line of a table, a list in signs of its own
 
 x = 3 \<1; "b"\> \[ab \| 12\]
 
@@ -2365,7 +2365,7 @@ Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE_
 <a id="select"></a>
 ### `select(L, f)` (lists)
 
-the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(select(L, f), g) as \[g(x) \| x \<- L, f(x)\] (gp's select; ZN; queue 594)
+the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(select(L, f), g) as \[g(x) \| x \<- L, f(x)\] (gp's select)
 
 ```
 ? my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)
@@ -2387,7 +2387,7 @@ Calls: [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.walked`](#__CORE__.walk
 <a id="set"></a>
 ### `set(L)` (lists)
 
-L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones (A103); its elements comparable (AKP); a dictionary by key, then value, the keys kept, so the order its keys came in does not count
+L sorted by [`cmp`](#cmp), each element once, the widest kind of === ones; its elements comparable; a dictionary by key, then value, the keys kept, so the order its keys came in does not count
 
 ```
 ? set([2, 1, 2])
@@ -2453,7 +2453,7 @@ the aspect of bytes as the signed LEB128, two's complement, the low group first
 <a id="sort"></a>
 ### `sort(L, @f[...1])` (lists)
 
-L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L.\_sort();, the my.mut name L gets it. Options stand before the list (ATG, batch 125): sort.\[by: -\_1.v\](L) by what each element gives, computed once, (\>) before a key downward, of any type (AWS, batch 144): sort.\[by: \[(\>)\#\_1, \_1\]\](L) the longest first, then by the alphabet, sort.\[size: n\](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.\[size: n, tie: True\](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L.\_sort.\[by: …\]()
+L in order; without a comparison any values in one line: null, bool, numbers, str, \[byte\], lists, records, functions, handles, each kind by its values; with f by f\[0\], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L.\_sort();, the my.mut name L gets it. Options stand before the list: sort.\[by: -\_1.v\](L) by what each element gives, computed once, (\>) before a key downward, of any type: sort.\[by: \[(\>)\#\_1, \_1\]\](L) the longest first, then by the alphabet, sort.\[size: n\](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.\[size: n, tie: True\](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L.\_sort.\[by: …\]()
 
 ```
 ? sort([3, 1, 2])
@@ -2492,9 +2492,9 @@ the words of the str s, what stands between its white space, none empty, one by 
 <a id="sql"></a>
 ### `sql` (sql)
 
-a statement of SQL, each value beside its text at a ?, never in it (ARM): type the values, much higher quality code
+a statement of SQL, each value beside its text at a ?, never in it: type the values, much higher quality code
 
-A module: use(sql) gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q.value its values, a list.   ? use(sql); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q.value\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use(sql); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" This is the form of 0.4.0, a text with its places. After it a statement becomes a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by the module of the database: the conditions and the chains come with that higher-level module. Not here yet: a module per database (its own quoting of names, LIMIT and the like).
+A module: use(sql) gives the type sql, a statement: a text known when compiled with a ? for each value, and the values beside it, which the database's driver binds; and the types of the names, sql.table and sql.column, each written in "…" with every " doubled when the statement is rendered (a 0 byte, or no name at all, refused). sql(text) is a statement without values, sql(text, \[values\]) one with a value for each ?, and sql(\[parts\]) one made of parts, each a text, a name or another sql (its values come along, in their places). A text that is only known when run is refused when compiled: no value from outside gets into a statement, so nothing needs escaping and nothing can be forgotten. Every ? of a text is a place. The number of places against the number of values is checked when compiled where both are known, else when the statement is made. str(q) is its text, q\[value:\].v its values, a list.   ? use(sql); my(who= "O'Brien"); my(q= sql("SELECT id, name FROM person WHERE name = ?", \[who\])); \[str(q), q\[value:\].v\]   \> \["SELECT id, name FROM person WHERE name = ?", \["O'Brien"\]\]   ? use(sql); my(t= "person"); str(sql(\["SELECT id FROM ", sql.table(t), sql(" WHERE year\_birth \< ?", \[1970\])\]))   \> "SELECT id FROM \\"person\\" WHERE year\_birth \< ?" To come: a statement is a tree of parts (the table, the columns, the conditions, the order), and its text is made only when rendered, by a module per database (its own quoting of names, LIMIT and the like).
 
 <a id="sql.join"></a>
 ### `sql.join(sql word, [any] parts)` (sql)
@@ -2502,7 +2502,7 @@ A module: use(sql) gives the type sql, a statement: a text known when compiled w
 one statement of the parts, each a name (sql.table, sql.column) or a sql, word between them; the values of each stay beside it, in their order; L.\_join(", ") of such a list is it
 
 ```
-? use(sql); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q.value]
+? use(sql); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q[value:].v]
 > ["id = ? OR id = ?", [7,9]]
 ? use(sql); str(sql.join(sql(", "), [sql.column("id"), sql.column("name")]))
 > "\"id\", \"name\""
@@ -2518,7 +2518,7 @@ a statement: a text known when compiled with a ? for each value, the values besi
 ```
 ? use(sql); str(sql("SELECT 1"))
 > "SELECT 1"
-? use(sql); my(q= sql(["SELECT name FROM ", sql.table("my \"t\""), sql(" WHERE id = ?", [7])])); [str(q), q.value]
+? use(sql); my(q= sql(["SELECT name FROM ", sql.table("my \"t\""), sql(" WHERE id = ?", [7])])); [str(q), q[value:].v]
 > ["SELECT name FROM \"my \"\"t\"\"\" WHERE id = ?", [7]]
 ```
 
@@ -2527,7 +2527,7 @@ Calls: [`sql.form`](#sql.form)
 <a id="sql.str"></a>
 ### `sql.str(sql x)` (sql)
 
-the views of the module's types: a statement its text, each name in "…" (its values go beside it, q.value); a name in "…", each " doubled; a script for the mysql program
+the views of the module's types: a statement its text, each name in "…" (its values go beside it, q\[value:\].v); a name in "…", each " doubled; a script for the mysql program
 
 sql.script(\[statement: \[s, …\]\]): for the mysql program, statements within a statement: DELIMITER d, each statement then d, DELIMITER ; at the end; d the first of $$, $$1, $$2 … that no statement holds (as a MIME boundary); a statement with values is none of it (the program sends no values)
 
@@ -2546,7 +2546,7 @@ the square root of x, exact: sqrt(4) is 2, sqrt(2) stays sqrt(2), its digits on 
 <a id="sqrtint"></a>
 ### `sqrtint(num x)` (numbers)
 
-the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
+the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint)
 
 ```
 ? sqrtint(99)
@@ -2558,7 +2558,7 @@ the greatest whole number whose square is not above x, x not below 0 (gp's sqrti
 <a id="sqrtnint"></a>
 ### `sqrtnint(num x, num k)` (numbers)
 
-the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
+the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint)
 
 ```
 ? sqrtnint(1000, 3)
@@ -2620,17 +2620,17 @@ the text of x, as say writes it: str(12) is "12"; str() the type; the name space
 <a id="str._print"></a>
 ### `str._print(@v)` (io)
 
-the memory handle's print (ZE, the author, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
+the memory handle's print: the texts of v joined, what print writes (spec §7a.1)
 
 <a id="str._say"></a>
 ### `str._say(@v)` (io)
 
-the memory handle's say (ZE): the texts of v joined and a newline, what say writes
+the memory handle's say: the texts of v joined and a newline, what say writes
 
 <a id="str.chomp"></a>
 ### `str.chomp(str s)` (text)
 
-s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
+s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (never a grapheme cut in two); nothing else taken off
 
 ```
 ? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
@@ -2720,7 +2720,7 @@ the pieces of the str s as a list, bare split(s, x), s.\_split(x): x a separator
 <a id="str.splitw"></a>
 ### `str.splitw(str s)` (text)
 
-the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep)
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
@@ -2755,7 +2755,7 @@ s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a to z only
 <a id="subst"></a>
 ### `subst(s, r, t= oo, count= oo)` (text)
 
-s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups of a regex and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match, a re.match as match gives it (m\[0\] its first capture, m\[y:\].v the one named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
+s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \\0 is the whole match, \\1 to \\9 the groups of a regex and \\\\ a backslash (RE2's); t is of s's kind, str or \[byte\]; or t a function, called with each match, a re.match as match gives it (m\[0\] its first capture, m\[y:\].v the one named y), its value, of s's kind, put in as it is (as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a \[byte\] by bytes
 
 ```
 ? subst("ann@ bob@", re"(\w+)@", q"[\1]")
@@ -2811,7 +2811,7 @@ the seconds since 1970-01-01 UTC, exact, a rat with every digit the clock gave, 
 <a id="t"></a>
 ### `t(M)` (lists)
 
-M.\_t() is M\\, as [`transpose`](#transpose) (A94.8)
+M.\_t() is M\\, as [`transpose`](#transpose)
 
 ```
 ? my(M= [[1, 2], [3, 4]]); M._t()
@@ -2869,7 +2869,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.tran
 <a id="truncate"></a>
 ### `truncate(num x, num @step[...1])` (numbers)
 
-x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
+x without its fraction, towards 0; with a step, the multiple of it towards 0
 
 ```
 ? truncate(-7/2)
@@ -3155,9 +3155,9 @@ the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T
 <a id="url"></a>
 ### `url` (url)
 
-URLs by types, each part its raw text, percent-encoded when rendered (AQU; RFC 3986): type the values, much higher quality code
+URLs by types, each part its raw text, percent-encoded when rendered (RFC 3986): type the values, much higher quality code
 
-A module: use(url) gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use(url); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use(url); url("Java\\tScript:alert(1)").scheme   \> "javascript"
+A module: use(url) gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use(url); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use(url); url("Java\\tScript:alert(1)")\[scheme:\].v   \> "javascript"
 
 <a id="url.fragment"></a>
 ### `url.fragment(url u, f)` (url)
@@ -3203,7 +3203,7 @@ Calls: [`url.encoded`](#url.encoded)
 an url as it is; a str read as the program writes an address, its parts raw
 
 ```
-? use(url); my(u= url("https://example.org/a b?x=1#top")); [u.scheme, u.authority, u.path, u.param, u.anchor]
+? use(url); my(u= url("https://example.org/a b?x=1#top")); my([scheme:, authority:, path:, param:, anchor:]= u); [scheme, authority, path, param, anchor]
 > ["https","example.org", ["","a b"], [["x","1"]], ["top"]]
 ```
 
@@ -3240,7 +3240,7 @@ the lax sibling of UTF\_8: what is no scalar value as policy.utf.nonscalar says
 <a id="valuation"></a>
 ### `valuation(num x, num p)` (numbers)
 
-the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
+the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation)
 
 ```
 ? valuation(48, 2)
@@ -3252,7 +3252,7 @@ the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the
 <a id="value"></a>
 ### `value(x)` (types)
 
-the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; \[value\](r) is the values of a record (AUV)
+the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; \[value\](r) is the values of a record
 
 ```
 ? my(r= [a: 1, 5: 2]); [value](r)
@@ -3344,7 +3344,7 @@ Calls: [`__CORE__.is_logger`](#__CORE__.is_logger), [`error`](#error), [`if`](#i
 <a id="__CORE__.as_part"></a>
 ### `__CORE__.as_part(v, x)` (__CORE__)
 
-x as a part of v: of an aspect, an aspect of its type (spec §7a.1, WF)
+x as a part of v: of an aspect, an aspect of its type (spec §7a.1)
 
 Calls: [`if`](#if)
 
@@ -3358,7 +3358,7 @@ Calls: [`if`](#if)
 <a id="__CORE__.asked_match"></a>
 ### `__CORE__.asked_match(s, r)` (__CORE__)
 
-match(s, r) where no more than a bool is asked (batch 147): the search stops at the first match it meets
+match(s, r) where no more than a bool is asked: the search stops at the first match it meets
 
 <a id="__CORE__.at_eod"></a>
 ### `__CORE__.at_eod(r)` (__CORE__)
@@ -3377,14 +3377,14 @@ Calls: [`and`](#and), [`error`](#error), [`if`](#if)
 <a id="__CORE__.bit_sign"></a>
 ### `__CORE__.bit_sign(x, n)` (__CORE__)
 
-where bit n of the whole number x lies above every bit that is not its sign (Audit 05 M.15, batch 76), \[x \< 0\], that bit (two's complement: 1 for a negative x); else \[\]; no 2\^n is made, so a bit number past 2\^64 has its answer
+where bit n of the whole number x lies above every bit that is not its sign, \[x \< 0\], that bit (two's complement: 1 for a negative x); else \[\]; no 2\^n is made, so a bit number past 2\^64 has its answer
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.buffer_modes"></a>
 ### `__CORE__.buffer_modes()` (__CORE__)
 
-how what is written is held, by the host's number of it: none, line up to a line end, block until buffer.size bytes (A75.38)
+how what is written is held, by the host's number of it: none, line up to a line end, block until buffer.size bytes
 
 <a id="__CORE__.call"></a>
 ### `__CORE__.call(name, L)` (__CORE__)
@@ -3394,84 +3394,84 @@ a call as a message shows it: str.substr("abc", 5, 1)
 <a id="__CORE__.capture_texts"></a>
 ### `__CORE__.capture_texts(c)` (__CORE__)
 
-the texts of a capture's rounds, of one that stands in no repeat the one it has (AWK, batch 147)
+the texts of a capture's rounds, of one that stands in no repeat the one it has
 
 Calls: [`if`](#if)
 
 <a id="__CORE__.child_after"></a>
 ### `__CORE__.child_after(h, id, k, o)` (__CORE__)
 
-a hooked child's hooks after its kth try (A121), o its outcome \[ok, status or message, auto, moment, max\]: a retry made due (after\_result's retry: too, AF), else its end
+a hooked child's hooks after its kth try, o its outcome \[ok, status or message, auto, moment, max\]: a retry made due (after\_result's retry: too), else its end
 
 Calls: [`__CORE__.task_after`](#__CORE__.task_after), [`if`](#if)
 
 <a id="__CORE__.child_await"></a>
 ### `__CORE__.child_await(hs, id)` (__CORE__)
 
-t.\_await() of a child-process, cmd.\_run(…), or a clone: task (decision 733): waits for its end, which is met here and does not enter the queue (QD); its dressed ending when one came (2026-11-25): the value, or the state with its origin in the child; else its exit value, any value (RN), or the error of an end by a signal or of a start that failed
+t.\_await() of a child-process, cmd.\_run(…), or a clone: task: waits for its end, which is met here and does not enter the queue; its dressed ending when one came: the value, or the state with its origin in the child; else its exit value, any value, or the error of an end by a signal or of a start that failed
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_event"></a>
 ### `__CORE__.child_event(h, id, e)` (__CORE__)
 
-an event of a hooked child given to its hooks (A121): a run due started, before\_stop observed (AK), a run's end to after\_result or after\_fail
+an event of a hooked child given to its hooks: a run due started, before\_stop observed, a run's end to after\_result or after\_fail
 
 Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.task_hook`](#__CORE__.task_hook), [`if`](#if)
 
 <a id="__CORE__.child_handle"></a>
 ### `__CORE__.child_handle(aw, hs, r)` (__CORE__)
 
-the handle of a child-process, cmd.\_run(…), or a clone: task (decision 733), one handle for a child-process, a clone and a do: task: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal (decision 734), tid() its starter's .\_tid with the pid of its run, alive() whether it runs. Its ends given by name (in:, out:, err:), the starter's end of each pipe() is the part of that name; given by place beyond descriptor 2 (fd: \[...\]), they are the part fd:, by number, null where no pipe was made, as a task's (AOD addition 4, queue 363)
+the handle of a child-process, cmd.\_run(…), or a clone: task, one handle for a child-process, a clone and a do: task: run() starts it once and gives the handle (with await: True its exit value), await() its exit value when it has ended (an error when a signal ended it or it could not be started), signal(n) sends the system's signal, tid() its starter's .\_tid with the pid of its run, alive() whether it runs. Its ends given by name (in:, out:, err:), the starter's end of each pipe() is the part of that name; given by place beyond descriptor 2 (fd: \[...\]), they are the part fd:, by number, null where no pipe was made, as a task's
 
 Calls: [`__CORE__.child_await`](#__CORE__.child_await), [`__CORE__.child_try`](#__CORE__.child_try), [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_task"></a>
 ### `__CORE__.child_task(aw, h, code, r, rec)` (__CORE__)
 
-a child-process, cmd.\_run(…), or a clone: task defined (decisions 730 to 733): aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], the starter's ends of its pipes by descriptor (r\[2\] on, 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
+a child-process, cmd.\_run(…), or a clone: task defined: aw whether its run awaits, h its hooks (False for none), code the clone's code (False for a program), r what the host gives: its number r\[0\], the starter's ends of its pipes by descriptor (r\[2\] on, 0 for none), rec the clone's task-record (.\_task in the clone: its parts each a function of no parameter; False for a program); the handle
 
 Calls: [`__CORE__.child_handle`](#__CORE__.child_handle), [`__CORE__.hooks_check`](#__CORE__.hooks_check), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.child_try"></a>
 ### `__CORE__.child_try(h, id)` (__CORE__)
 
-a hooked child's next try (A121): its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
+a hooked child's next try: its hooks before it, then its start; a refused or failed start its after\_fail, a retry made due after the pause, else its end; a hook's error its end
 
 Calls: [`__CORE__.child_after`](#__CORE__.child_after), [`__CORE__.clone_run`](#__CORE__.clone_run), [`__CORE__.task_before`](#__CORE__.task_before), [`if`](#if)
 
 <a id="__CORE__.child_wait"></a>
 ### `__CORE__.child_wait(h, id, t)` (__CORE__)
 
-a hooked child's wait or poll (A121): each event the host gives worked through by its hooks, then the wait again, until a status, nothing yet, or an error
+a hooked child's wait or poll: each event the host gives worked through by its hooks, then the wait again, until a status, nothing yet, or an error
 
 Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
 <a id="__CORE__.children_end"></a>
 ### `__CORE__.children_end()` (__CORE__)
 
-the program's end (A121, AN): each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM (decision 721), a warning naming it (AQ); with -p.child.unmanaged=strict the program fails
+the program's end: each child not detached and not over gets a last poll, its hooks given what it saw; one still running (or a run due) is not managed: its before\_stop (observed), then SIGTERM, a warning naming it; with -p.child.unmanaged=strict the program fails
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`__CORE__.task_hook`](#__CORE__.task_hook), [`error`](#error), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.children_harvest"></a>
 ### `__CORE__.children_harvest()` (__CORE__)
 
-before a look at the queue of reports (decision 735): each started child-process (cmd.\_run(…)) or clone: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
+before a look at the queue of reports: each started child-process (cmd.\_run(…)) or clone: task of the task that runs gets a poll, its hooks given what it saw; one that ended enters the queue, \[tid:, at:, state:, value:\]
 
 Calls: [`__CORE__.child_wait`](#__CORE__.child_wait), [`for`](#for)
 
 <a id="__CORE__.children_stop"></a>
 ### `__CORE__.children_stop(L)` (__CORE__)
 
-children past their timeout while their starter reads or writes (516, batch 91), L: \[number, hooks, event\] each: the before\_stop of each, then its end, as an await gives them
+children past their timeout while their starter reads or writes, L: \[number, hooks, event\] each: the before\_stop of each, then its end, as an await gives them
 
 Calls: [`__CORE__.child_event`](#__CORE__.child_event), [`for`](#for)
 
 <a id="__CORE__.clone_run"></a>
 ### `__CORE__.clone_run(f, t)` (__CORE__)
 
-the code of a clone (decision 731, RL), t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter (2026-11-25): the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end; the Linux gate, 2026-12-01: a cancelled clone left them running), whose failure (-p.child.unmanaged=strict) is the clone's when its code did not fail
+the code of a clone, t its task-record (.\_task from here on): what its code gives is its ending, dressed for its starter: the value whole, or the state with its origin; the exit value the uint itself, 1 or 0 for a bool, 0 for another value, 1 for a state, which is told on the clone's standard error too; a value that cannot travel (a function) is told, and the clone ends with 255; its own children are stopped as at the program's end (children\_end), whose failure (-p.child.unmanaged=strict) is the clone's when its code did not fail
 
 Calls: [`__CORE__.children_end`](#__CORE__.children_end), [`and`](#and), [`if`](#if)
 
@@ -3485,26 +3485,26 @@ Calls: [`__CORE__.str_splitw`](#__CORE__.str_splitw), [`grapheme`](#grapheme), [
 <a id="__CORE__.debug"></a>
 ### `__CORE__.debug(id, v)` (__CORE__)
 
-a DEBUG line (A17)
+a DEBUG line
 
 <a id="__CORE__.decimals"></a>
 ### `__CORE__.decimals(ty, x, v, d)` (__CORE__)
 
-v, of a type with the presentation %.dd: any value, the places are writing only (AHR, 2026-12-03, the author: "Yes, let's make values holy, and any rounding must be explicit."); of %s (d -1; %.\*d before ALA) the same, any exact value (ALL, 2026-12-09, the author: "b for sure"; it was item 195's finite decimal only); of a list each element
+v, of a type with the presentation %.dd: any value, the places are writing only; of %s (d -1) the same, any exact value; of a list each element
 
 Calls: [`if`](#if)
 
 <a id="__CORE__.default_of"></a>
 ### `__CORE__.default_of(x)` (__CORE__)
 
-x.\_default read as a value (ANV.5, batch 65): a handle's x.\_default(), the part of another record as it is
+x.\_default read as a value: a handle's x.\_default(), the part of another record as it is
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.dup2"></a>
 ### `__CORE__.dup2(h1, h2)` (__CORE__)
 
-.\_dup2(h1, h2) (AOD addition 5, queue 367, batch 72): both flushed, a copy of h2's target kept, then h2 reads or writes where h1 does (dup2(2)); the copy comes back as a handle, so .\_dup2(old, h2) undoes it; what it makes is closed on exec (AOD addition 6), the standard descriptors stay a child's; an error for a closed handle, another's (handle.not\_owner), a value with no descriptor: my(old= .\_dup2(stdout, stderr)); …; .\_dup2(old, stderr);
+.\_dup2(h1, h2): both flushed, a copy of h2's target kept, then h2 reads or writes where h1 does (dup2(2)); the copy comes back as a handle, so .\_dup2(old, h2) undoes it; what it makes is closed on exec, the standard descriptors stay a child's; an error for a closed handle, another's (handle.not\_owner), a value with no descriptor: my(old= .\_dup2(stdout, stderr)); …; .\_dup2(old, stderr);
 
 Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`error`](#error), [`if`](#if)
 
@@ -3525,42 +3525,42 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.elements`](#__CORE__.elemen
 <a id="__CORE__.far_down"></a>
 ### `__CORE__.far_down(L, i, s)` (__CORE__)
 
-the first limit i of L\[i? .. b; -=s\]: i, or where L ends before it the last position the steps of the range come to (ATE, batch 125)
+the first limit i of L\[i? .. b; -=s\]: i, or where L ends before it the last position the steps of the range come to
 
 Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.far_first"></a>
 ### `__CORE__.far_first(i)` (__CORE__)
 
-the last limit i of L\[a .. i?; -=s\], a range that goes down: i, or 0 where i is before the first position (ATE, batch 125)
+the last limit i of L\[a .. i?; -=s\], a range that goes down: i, or 0 where i is before the first position
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.far_last"></a>
 ### `__CORE__.far_last(L, i)` (__CORE__)
 
-the last limit i of L\[a .. i?\], a range that goes up: i, or the last position where L ends before it (ATE, batch 125)
+the last limit i of L\[a .. i?\], a range that goes up: i, or the last position where L ends before it
 
 Calls: [`__CORE__.has_at`](#__CORE__.has_at), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.far_up"></a>
 ### `__CORE__.far_up(i, s)` (__CORE__)
 
-the first limit i of L\[i? .. b; +=s\]: i, or where it is before the first position the first one the steps of the range come to (ATE, batch 125)
+the first limit i of L\[i? .. b; +=s\]: i, or where it is before the first position the first one the steps of the range come to
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.fits"></a>
 ### `__CORE__.fits(ty, x, v, c)` (__CORE__)
 
-c = \[t, L\]: of a \[byte\] its aspect (spec §7a.1, WE); else v, a value the template t of one element packs, checked by L (WH); of a list each element
+c = \[t, L\]: of a \[byte\] its aspect (spec §7a.1); else v, a value the template t of one element packs, checked by L; of a list each element
 
 Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`guard`](#guard), [`if`](#if), [`or`](#or), [`pack`](#pack)
 
 <a id="__CORE__.fmt_parts"></a>
 ### `__CORE__.fmt_parts(L, what)` (__CORE__)
 
-the format, the first element of L, and the values after it, for a format spread out of a list: sayf(@L) (batch 125)
+the format, the first element of L, and the values after it, for a format spread out of a list: sayf(@L)
 
 Calls: [`and`](#and), [`error`](#error), [`if`](#if)
 
@@ -3581,7 +3581,7 @@ Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__COR
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
 
-the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
+the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\]: the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left; chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x)
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.no_eol`](#__CORE__.no_eol), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
 
@@ -3595,21 +3595,21 @@ Calls: [`if`](#if)
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
 
-the next chunk of a handle whose read maximum was given, h.\[read.max: m, chunk: n\] (T10, batch 127), c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
+the next chunk of a handle whose read maximum was given, h.\[read.max: m, chunk: n\], c \[n, m\]: the chunks together give at most m bytes, past that an error, as a read to the end gives it
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_connection"></a>
 ### `__CORE__.h_connection(id, name, timeout)` (__CORE__)
 
-the next connection of the listening socket id, waited for at most timeout seconds (AOH, queue 369, batch 73)
+the next connection of the listening socket id, waited for at most timeout seconds
 
 Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_count"></a>
 ### `__CORE__.h_count(h, n)` (__CORE__)
 
-\_n in a walk over the handle h (AWI, batch 145): how many items were read of its stream so far, by whichever read; n, the count of this walk, where h is no stream of the host's
+\_n in a walk over the handle h: how many items were read of its stream so far, by whichever read; n, the count of this walk, where h is no stream of the host's
 
 Calls: [`if`](#if)
 
@@ -3637,21 +3637,21 @@ Calls: [`__CORE__.cut_at`](#__CORE__.cut_at), [`__CORE__.h_piece`](#__CORE__.h_p
 <a id="__CORE__.h_first"></a>
 ### `__CORE__.h_first(h, p, k, count)` (__CORE__)
 
-the parts of h.str.split(p) up to the position k, or k of them where count is True, all where there are fewer (ASL 2, batch 127), the rest of the item left unread and counted as taken; all of them where k is no position counted from the start
+the parts of h.str.split(p) up to the position k, or k of them where count is True, all where there are fewer, the rest of the item left unread and counted as taken; all of them where k is no position counted from the start
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.h_split`](#__CORE__.h_split), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 
 <a id="__CORE__.h_has"></a>
 ### `__CORE__.h_has(h, x)` (__CORE__)
 
-the value of h.\[x:\], the setting x of the handle h read (AUA, batch 128), as \_\_CORE\_\_.h\_with sets it; chunk: null where its items are not cut by a number of characters, sep: null where they are not cut by a separator; buffer: the bytes held now: read ahead and not yet read, or written and not yet written out (AOB)
+the value of h.\[x:\], the setting x of the handle h read, as \_\_CORE\_\_.h\_with sets it; chunk: null where its items are not cut by a number of characters, sep: null where they are not cut by a separator; buffer: the bytes held now: read ahead and not yet read, or written and not yet written out
 
 Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_number_of`](#__CORE__.h_number_of), [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_item"></a>
 ### `__CORE__.h_item(id, k, name, t)` (__CORE__)
 
-the next item of the handle id, what str(h) gives (AJD, 2026-12-06; ASH 97, batch 127): up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set (ANS addition 4, batch 65); waited for at most t seconds (oo: for ever), null when nothing came in time; one read of the system asks for at most the buffer.size of k (356, batch 68)
+the next item of the handle id, what str(h) gives: up to and including the next match of its separator (the one of the key k); without it when the does\_chomp of k is set; waited for at most t seconds (oo: for ever), null when nothing came in time; one read of the system asks for at most the buffer.size of k
 
 Calls: [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.h_read_on`](#__CORE__.h_read_on), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3665,21 +3665,21 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 <a id="__CORE__.h_number"></a>
 ### `__CORE__.h_number(h)` (__CORE__)
 
-the text of the next item of the handle h for a number, uint(h) (queue 352, batch 66): without its line end, which is no part of a number; of a random source the item itself
+the text of the next item of the handle h for a number, uint(h): without its line end, which is no part of a number; of a random source the item itself
 
 Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.str_chomp`](#__CORE__.str_chomp), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_number_of"></a>
 ### `__CORE__.h_number_of(x)` (__CORE__)
 
-the host's number of the setting x of a handle's key: buffer.size 3, read.max 4 (AOB, batch 66); buffer.mode is 2
+the host's number of the setting x of a handle's key: buffer.size 3, read.max 4; buffer.mode is 2
 
 Calls: [`if`](#if)
 
 <a id="__CORE__.h_output"></a>
 ### `__CORE__.h_output(id, v, end, k= id)` (__CORE__)
 
-a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the author: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
+a handle's say and print: one write; value: the last of v, or what failed; a list with an element in a bad state is written with that element shown as its state in place, and its value is that state
 
 Calls: [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -3693,7 +3693,7 @@ Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_
 <a id="__CORE__.h_parts"></a>
 ### `__CORE__.h_parts(id, k, name, t, p)` (__CORE__)
 
-the parts of the item of a handle without a separator, h.\[sep: null\].str.split(p) (ASL 2, batch 127), a part a round, as a handle of them: only what the parts asked for need is read. p: a str, False where splitw cuts, True for the characters. The item is all the rest and counts as taken from here on (ASL 2 f.); one that is not there gives its state
+the parts of the item of a handle without a separator, h.\[sep: null\].str.split(p), a part a round, as a handle of them: only what the parts asked for need is read. p: a str, False where splitw cuts, True for the characters. The item is all the rest and counts as taken from here on; one that is not there gives its state
 
 Calls: [`__CORE__.h_ended`](#__CORE__.h_ended), [`__CORE__.h_fill`](#__CORE__.h_fill), [`__CORE__.h_part`](#__CORE__.h_part), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`if`](#if)
 
@@ -3707,21 +3707,21 @@ Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`if`](#if)
 <a id="__CORE__.h_put"></a>
 ### `__CORE__.h_put(id, k, x)` (__CORE__)
 
-the write of x to the stream id by the handle of the key k (AOB, batch 66): held as the buffer mode and size of k say, the stream's own (the host's rule) again after it
+the write of x to the stream id by the handle of the key k: held as the buffer mode and size of k say, the stream's own (the host's rule) again after it
 
 Calls: [`__CORE__.write_on`](#__CORE__.write_on), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_read_all"></a>
 ### `__CORE__.h_read_all(id, k, name, what, timeout, raw)` (__CORE__)
 
-h.\_read(timeout) (ANS additions 5 to 8, batches 66, 68; also the read of \[str\](h), ASH 87): the rest of the handle id to its end; past the most bytes of the key k (h.\[read.max:\].v) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
+h.\_read(timeout) (also the read of \[str\](h)): the rest of the handle id to its end; past the most bytes of the key k (h.\[read.max:\].v) an error, never a cut, checked by the read as it goes: what it read stays for a later read; a source that knows its size (a file) tells it before reading (the host gives the size, a nat), another (a pipe, a terminal) is read to one byte past the maximum at most (the host gives -1)
 
 Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.h_read_on"></a>
 ### `__CORE__.h_read_on(id, k, name, t, r)` (__CORE__)
 
-the item of \_\_CORE\_\_.h\_item where its first read r of the host is no text and no state yet (batch 128: apart, so that str(stdin) asks the host straight)
+the item of \_\_CORE\_\_.h\_item where its first read r of the host is no text and no state yet (apart, so that str(stdin) asks the host straight)
 
 Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.h_chunk`](#__CORE__.h_chunk), [`__CORE__.h_read_all`](#__CORE__.h_read_all), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.read_on`](#__CORE__.read_on), [`if`](#if)
 
@@ -3733,14 +3733,14 @@ a setting of a handle as a message shows it: stdout.\[buffer.mode: 9\]
 <a id="__CORE__.h_split"></a>
 ### `__CORE__.h_split(h, p)` (__CORE__)
 
-h.str.split(p) where a loop walks it or a part of it is taken (ASL 2, batch 127), p False for splitw, True for the characters: of a handle whose item is all the rest its parts one by one (\_\_CORE\_\_.h\_parts); of any other the parts of its item
+h.str.split(p) where a loop walks it or a part of it is taken, p False for splitw, True for the characters: of a handle whose item is all the rest its parts one by one (\_\_CORE\_\_.h\_parts); of any other the parts of its item
 
 Calls: [`__CORE__.cut_at`](#__CORE__.cut_at), [`__CORE__.h_cut`](#__CORE__.h_cut), [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.h_text"></a>
 ### `__CORE__.h_text(h)` (__CORE__)
 
-the caster of a handle into a str, str(h), a str slot, h.\_str in a chain (ASH 1, 97; batch 127): its next item; of open(…, raw: True), whose items are bytes, their text
+the caster of a handle into a str, str(h), a str slot, h.\_str in a chain: its next item; of open(…, raw: True), whose items are bytes, their text
 
 Calls: [`__CORE__.in_time`](#__CORE__.in_time), [`if`](#if), [`is_defined`](#is_defined), [`str`](#str)
 
@@ -3754,28 +3754,28 @@ Calls: [`__CORE__.buffer_modes`](#__CORE__.buffer_modes), [`__CORE__.h_number_of
 <a id="__CORE__.h_whole"></a>
 ### `__CORE__.h_whole(h)` (__CORE__)
 
-what split(h, by) cuts of the handle h: its next item, of a random source all it gives (AVN 19, batch 137)
+what split(h, by) cuts of the handle h: its next item, of a random source all it gives
 
 Calls: [`__CORE__.h_text`](#__CORE__.h_text), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.h_with"></a>
 ### `__CORE__.h_with(h, x, v)` (__CORE__)
 
-h.\[x: v\] (AUA, batch 128; AOB, batch 66): a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a template (re"…", t{…}), null for none, one item that is all the rest (AUH b.); does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, null when nothing came in time, oo for ever (ARD); chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all (T10); read.max: the most bytes a read to the end takes, 4 MiB by default (ANS addition 6); buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr (A75.38); buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default (356)
+h.\[x: v\]: a new handle on the stream of h, on its buffer and its position, with the setting x given as v, h as it was, also for the same v. sep: the separator of its items, a str or a template (re"…", t{…}), null for none, one item that is all the rest; does\_chomp: whether an item comes without it; timeout: the most seconds a read waits, null when nothing came in time, oo for ever; chunk: items of so many characters each, the last what is left, a read maximum given to h the limit of them all; read.max: the most bytes a read to the end takes, 4 MiB by default; buffer.mode: how what is written is held, none, line (up to a line end), block (until buffer.size bytes), on stdout and stderr; buffer.size: the bytes of a block written, or the most bytes one read of the system asks for, 64 KiB by default
 
 Calls: [`__CORE__.h_no_setting`](#__CORE__.h_no_setting), [`__CORE__.h_said`](#__CORE__.h_said), [`__CORE__.h_view_with`](#__CORE__.h_view_with), [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.wait_time`](#__CORE__.wait_time), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.handle"></a>
 ### `__CORE__.handle(id, name= "", k= id, t= oo)` (__CORE__)
 
-a handle (A59.4): a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as, \<handle stdin\> (ANS addition 1, batch 65); k the key of its settings (its separator, does\_chomp, buffer mode and size, read maximum): id itself, or one \_\_CORE\_\_.h\_view gave for a handle made from another on the same stream (ANV.5): one fd, one buffer, one position for all of them; a setting given gives a new handle (AOB, batch 66)
+a handle: a record of functions over the host's number id: 0 stdin, 1 stdout, 2 stderr, an open file from 3; name what it shows as, \<handle stdin\>; k the key of its settings (its separator, does\_chomp, buffer mode and size, read maximum): id itself, or one \_\_CORE\_\_.h\_view gave for a handle made from another on the same stream: one fd, one buffer, one position for all of them; a setting given gives a new handle
 
 Calls: [`__CORE__.h_item`](#__CORE__.h_item), [`__CORE__.h_output`](#__CORE__.h_output), [`__CORE__.h_parts`](#__CORE__.h_parts), [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.h_read_all`](#__CORE__.h_read_all)
 
 <a id="__CORE__.has_at"></a>
 ### `__CORE__.has_at(L, i)` (__CORE__)
 
-whether L has the position i, an endless or lazy list walked no further than there (ATE, batch 125)
+whether L has the position i, an endless or lazy list walked no further than there
 
 Calls: [`guard`](#guard)
 
@@ -3789,33 +3789,33 @@ Calls: [`and`](#and)
 <a id="__CORE__.heartbeat_in"></a>
 ### `__CORE__.heartbeat_in(h)` (__CORE__)
 
-a heartbeat: value as the host takes it (decision 715): oo none, as 0; a record whose miss: is oo ends by no number of misses (\[True, …\], \_\_CORE\_\_.oo\_parts)
+a heartbeat: value as the host takes it: oo none, as 0; a record whose miss: is oo ends by no number of misses (\[True, …\], \_\_CORE\_\_.oo\_parts)
 
 Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts), [`if`](#if)
 
 <a id="__CORE__.holds_sql"></a>
 ### `__CORE__.holds_sql(L)` (__CORE__)
 
-whether the list L begins with a statement or a name of the module sql, so that L.\_join(", ") is one too (batch 125)
+whether the list L begins with a statement or a name of the module sql, so that L.\_join(", ") is one too
 
 Calls: [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.hook_default"></a>
 ### `__CORE__.hook_default(st)` (__CORE__)
 
-after\_hook's default (A121): the record st is the decision, its parts retry:, pause:, stop:, start:, exit: the ones the machinery knows; a hook\_error: stops the task; the final call decides nothing
+after\_hook's default: the record st is the decision, its parts retry:, pause:, stop:, start:, exit: the ones the machinery knows; a hook\_error: stops the task; the final call decides nothing
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 
 <a id="__CORE__.hook_names"></a>
 ### `__CORE__.hook_names()` (__CORE__)
 
-the hook points of a task (A121)
+the hook points of a task
 
 <a id="__CORE__.hooks_check"></a>
 ### `__CORE__.hooks_check(h)` (__CORE__)
 
-h, a hook: record whose parts are named by hook points (A121); else an error naming the first other
+h, a hook: record whose parts are named by hook points; else an error naming the first other
 
 Calls: [`__CORE__.hook_names`](#__CORE__.hook_names), [`error`](#error), [`if`](#if)
 
@@ -3857,12 +3857,12 @@ Calls: [`__CORE__.kind`](#__CORE__.kind)
 <a id="__CORE__.id2msg"></a>
 ### `__CORE__.id2msg(id)` (__CORE__)
 
-.\_id2msg(id) (decision 736), the text of a message id; built small: its input
+.\_id2msg(id), the text of a message id; built small: its input
 
 <a id="__CORE__.in_time"></a>
 ### `__CORE__.in_time(r)` (__CORE__)
 
-what a cast of a handle gives where its read r gave no item (AVW, batch 140): the end of the input as it is, else the error that nothing came in time, as a str or a list takes no null
+what a cast of a handle gives where its read r gave no item: the end of the input as it is, else the error that nothing came in time, as a str or a list takes no null
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`error`](#error), [`if`](#if)
 
@@ -3904,47 +3904,47 @@ Calls: [`sint`](#sint), [`sum`](#sum)
 <a id="__CORE__.is_logger"></a>
 ### `__CORE__.is_logger(x)` (__CORE__)
 
-whether x is a logger (AUP)
+whether x is a logger
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.item_part"></a>
 ### `__CORE__.item_part(x, i)` (__CORE__)
 
-key(x), i 0, and value(x), i 1 (AUT, AUV, batch 131)
+key(x), i 0, and value(x), i 1
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.values`](#__CORE__.values), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
-the kind of x as a message names it: "a bool", "a str", "a list", "a \[byte\]", "a number" (oo and -oo too, decision 717), "null"; "" if not defined
+the kind of x as a message names it: "a bool", "a str", "a list", "a \[byte\]", "a number" (oo and -oo too), "null"; "" if not defined
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)` (__CORE__)
 
-the handle h a loop walks, for(x \<- h, …) or while(h, …) (AHU, 2026-12-03), checked
+the handle h a loop walks, for(x \<- h, …) or while(h, …), checked
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.lines_next"></a>
 ### `__CORE__.lines_next(h)` (__CORE__)
 
-the next item of the handle h for a round of a loop over it, for(x \<- h, …) or while(h, …) (AHU, AJD)
+the next item of the handle h for a round of a loop over it, for(x \<- h, …) or while(h, …)
 
 <a id="__CORE__.listen_handle"></a>
 ### `__CORE__.listen_handle(id, name)` (__CORE__)
 
-a listening socket, open(listen: \[port: n\]) (AOH, queue 369, batch 73): a handle whose items are connections, each a handle given once, for(c \<- srv, …); srv.\_read() waits for the next one, srv.\_read(timeout: s) at most s seconds, null when none came (batch 127); in a dry run none comes
+a listening socket, open(listen: \[port: n\]): a handle whose items are connections, each a handle given once, for(c \<- srv, …); srv.\_read() waits for the next one, srv.\_read(timeout: s) at most s seconds, null when none came; in a dry run none comes
 
 Calls: [`__CORE__.h_connection`](#__CORE__.h_connection), [`error`](#error)
 
 <a id="__CORE__.lists"></a>
 ### `__CORE__.lists(x)` (__CORE__)
 
-whether str.\[case: c\](x) goes over the elements of x, a list of str (AUF, batch 128)
+whether str.\[case: c\](x) goes over the elements of x, a list of str
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`not`](#not)
 
@@ -3972,14 +3972,14 @@ Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`for`](#for), [`if`](#if)
 <a id="__CORE__.log_said"></a>
 ### `__CORE__.log_said(lv, @v)` (__CORE__)
 
-logger.info(…); as a statement: below the level v is not worked out, and what fails in it is written, not raised, so that a level changes no outcome (AUP)
+logger.info(…); as a statement: below the level v is not worked out, and what fails in it is written, not raised, so that a level changes no outcome
 
 Calls: [`__CORE__.log_failed`](#__CORE__.log_failed), [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`guard`](#guard), [`if`](#if)
 
 <a id="__CORE__.log_with"></a>
 ### `__CORE__.log_with(l, x, v)` (__CORE__)
 
-l.\[x: v\], a logger as l with its name, its level or where it writes (AUP)
+l.\[x: v\], a logger as l with its name, its level or where it writes
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.logger`](#__CORE__.logger), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`split`](#split)
 
@@ -3993,28 +3993,28 @@ Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.t
 <a id="__CORE__.logged"></a>
 ### `__CORE__.logged(lv, name, level, to, v)` (__CORE__)
 
-a line of the level lv by a logger of that name and level to those handles (AUP), or nothing below the level; its value the last of v
+a line of the level lv by a logger of that name and level to those handles, or nothing below the level; its value the last of v
 
 Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.logger"></a>
 ### `__CORE__.logger(name= null, level= null, to= null)` (__CORE__)
 
-a logger, the record logger.\[name: …, level: …, to: …\] makes (AUP); logger itself is one that sets nothing
+a logger, the record logger.\[name: …, level: …, to: …\] makes; logger itself is one that sets nothing
 
 Calls: [`__CORE__.logged`](#__CORE__.logged), [`if`](#if)
 
 <a id="__CORE__.main"></a>
 ### `__CORE__.main(r)` (__CORE__)
 
-\_\_MAIN\_\_, the program's process (A75.38): the descriptors of 0, 1, 2 found closed at start (\[\] as a rule; each got /dev/null), its standard handles
+\_\_MAIN\_\_, the program's process: the descriptors of 0, 1, 2 found closed at start (\[\] as a rule; each got /dev/null), its standard handles
 
 Calls: [`__CORE__.std_handle`](#__CORE__.std_handle)
 
 <a id="__CORE__.map_values"></a>
 ### `__CORE__.map_values(f, L)` (__CORE__)
 
-f of the value of each element of L, the keys kept: a function on T over a list of T (ASH 10, 16), the elements of a cast to a list type
+f of the value of each element of L, the keys kept: a function on T over a list of T, the elements of a cast to a list type
 
 <a id="__CORE__.mapped"></a>
 ### `__CORE__.mapped(L, f)` (__CORE__)
@@ -4026,14 +4026,14 @@ Calls: [`__CORE__.mapped_by`](#__CORE__.mapped_by), [`if`](#if)
 <a id="__CORE__.mapped_by"></a>
 ### `__CORE__.mapped_by(L, f)` (__CORE__)
 
-f of each element of L (of a record its key and value together, ASH 102), the keys kept
+f of each element of L (of a record its key and value together), the keys kept
 
 Calls: [`__CORE__.map_values`](#__CORE__.map_values), [`if`](#if)
 
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)
 
-mark.\[once: True\]("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id (A17)
+mark.\[once: True\]("key", v...) at the first call: v, made by f only then, on standard error and as a mark, with the id
 
 <a id="__CORE__.merged"></a>
 ### `__CORE__.merged(a, b, le)` (__CORE__)
@@ -4087,14 +4087,14 @@ Calls: [`sum`](#sum), [`uint`](#uint)
 <a id="__CORE__.never_ends"></a>
 ### `__CORE__.never_ends(name, L)` (__CORE__)
 
-the error of a whole-list function on a list made endless whose length is oo (Audit 04 q49), at once, never the endless walk
+the error of a whole-list function on a list made endless whose length is oo, at once, never the endless walk
 
 Calls: [`error`](#error), [`guard`](#guard), [`if`](#if)
 
 <a id="__CORE__.next_items"></a>
 ### `__CORE__.next_items(h)` (__CORE__)
 
-the next items of the handle h, a list of one at least, for a walk that takes them all (batch 125): waited for as str(h) waits, eod at the end
+the next items of the handle h, a list of one at least, for a walk that takes them all: waited for as str(h) waits, eod at the end
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4119,17 +4119,10 @@ why x, an argument of the call op, is no number
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`if`](#if)
 
-<a id="__CORE__.no_part"></a>
-### `__CORE__.no_part(r, k, how)` (__CORE__)
-
-the error of r.k= v where the record r has no part k, with the form how that adds it (batch 132)
-
-Calls: [`error`](#error), [`if`](#if), [`str`](#str)
-
 <a id="__CORE__.nonull"></a>
 ### `__CORE__.nonull(ty, x)` (__CORE__)
 
-the error of a null in a slot of the type ty, which has none (AVH, batch 140); one word, as no\_null would tie every function that names null to it
+the error of a null in a slot of the type ty, which has none; one word, as no\_null would tie every function that names null to it
 
 Calls: [`__CORE__.slot`](#__CORE__.slot), [`error`](#error)
 
@@ -4150,21 +4143,21 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_nu
 <a id="__CORE__.oneof"></a>
 ### `__CORE__.oneof(ty, x, v, S)` (__CORE__)
 
-v, a value of the enum ty (queue 533): one of the values S; of a list each element
+v, a value of the enum ty: one of the values S; of a list each element
 
 Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot), [`error`](#error), [`if`](#if), [`str`](#str)
 
 <a id="__CORE__.oo_parts"></a>
 ### `__CORE__.oo_parts(r, name, place)` (__CORE__)
 
-a start's option r as the host takes it (decision 715): oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
+a start's option r as the host takes it: oo is a state and no part of a list a host call can read, so a part named name (or the unnamed one at place) that is oo is told apart: \[False, r\] for what is no list; for a list \[ever, names, values, flags\], such a part that is oo 0 among the values and True among the flags (a message shows oo where it was written), ever whether the last such part is oo
 
 Calls: [`and`](#and), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.opt_given"></a>
 ### `__CORE__.opt_given(op, n, o)` (__CORE__)
 
-an option of opt's spec given by its default alone (ASI 2, batch 109), \[n: 3\], as its record: the type from the value (a whole number 0 or more uint(), a negative one sint(), a str str(), False a bool() one), the default the value, a one-letter name its own short option (-n), a longer one the long form only (--count); a record (a list) stays as it is
+an option of opt's spec given by its default alone, \[n: 3\], as its record: the type from the value (a whole number 0 or more uint(), a negative one sint(), a str str(), False a bool() one), the default the value, a one-letter name its own short option (-n), a longer one the long form only (--count); a record (a list) stays as it is
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`bool`](#bool), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if), [`sint`](#sint), [`str`](#str), [`uint`](#uint)
 
@@ -4178,7 +4171,7 @@ Calls: [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32)
 <a id="__CORE__.opt_operand"></a>
 ### `__CORE__.opt_operand(op, n, v)` (__CORE__)
 
-the operand n of opt's operands, given by v, as \[name, kind, type, default\] (batch 130): its type, str, is one that must be there (kind 0); its default, "-" or 3, one that may be left out (1), the type from the value; a list of its type, \[str\], any number (2)
+the operand n of opt's operands, given by v, as \[name, kind, type, default\]: its type, str, is one that must be there (kind 0); its default, "-" or 3, one that may be left out (1), the type from the value; a list of its type, \[str\], any number (2)
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.opt_type`](#__CORE__.opt_type), [`and`](#and), [`error`](#error), [`if`](#if), [`or`](#or)
 
@@ -4206,14 +4199,14 @@ Calls: [`__CORE__.opt_given`](#__CORE__.opt_given), [`__CORE__.opt_operand`](#__
 <a id="__CORE__.opt_type"></a>
 ### `__CORE__.opt_type(op, what, t)` (__CORE__)
 
-the name of the type t of opt's spec, given by its name, uint (a builtin is a value, ASH 108), or as a value, uint() (ACU; queue 158); the native types too (queue 177)
+the name of the type t of opt's spec, given by its name, uint (a builtin is a value), or as a value, uint(); the native types too
 
 Calls: [`bool`](#bool), [`error`](#error), [`if`](#if), [`s128`](#s128), [`s16`](#s16), [`s24`](#s24), [`s32`](#s32), [`s64`](#s64), [`s8`](#s8), [`sint`](#sint), [`str`](#str), [`u128`](#u128), [`u16`](#u16), [`u24`](#u24), [`u32`](#u32), [`u64`](#u64), [`u8`](#u8), [`uint`](#uint)
 
 <a id="__CORE__.opt_usage"></a>
 ### `__CORE__.opt_usage(spec, @operands[...1])` (__CORE__)
 
-opt.usage: the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2 (queue 166)
+opt.usage: the usage line opt writes for spec and operands, for a program's own checks of its arguments, which then write it on standard error and end with status 2
 
 ```
 ? opt.usage([n: 10, v: False], [file: [str]])
@@ -4251,21 +4244,21 @@ the kinds of k that differ from the first
 <a id="__CORE__.out_by"></a>
 ### `__CORE__.out_by(v, end, o, one)` (__CORE__)
 
-standard output's say and print with options (AVV, batch 138), as \_\_CORE\_\_.h\_output without
+standard output's say and print with options, as \_\_CORE\_\_.h\_output without
 
 Calls: [`__CORE__.h_put`](#__CORE__.h_put), [`__CORE__.texts_by`](#__CORE__.texts_by), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.output"></a>
 ### `__CORE__.output(v, end)` (__CORE__)
 
-one write; value: the last of v, or what failed; a list with an element in a bad state (R3 \[U\], the author: "mostly U, yes") is written with that element shown as its state in place, and its value is that state
+one write; value: the last of v, or what failed; a list with an element in a bad state is written with that element shown as its state in place, and its value is that state
 
 Calls: [`__CORE__.texts`](#__CORE__.texts), [`__CORE__.texts_faced`](#__CORE__.texts_faced), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.packed"></a>
 ### `__CORE__.packed(r)` (__CORE__)
 
-r, elements of a \[byte\], as one: sort and select give a \[byte\] of a \[byte\], as a \[T\] of a \[T\] (ASM addition 4, batch 120)
+r, elements of a \[byte\], as one: sort and select give a \[byte\] of a \[byte\], as a \[T\] of a \[T\]
 
 Calls: [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4279,7 +4272,7 @@ Calls: [`if`](#if)
 <a id="__CORE__.parts_in"></a>
 ### `__CORE__.parts_in(ty, x, v, P)` (__CORE__)
 
-v, a record of the type ty narrowed by its parts (queue 533): each part P names, \[\[part, values\], …\], one of its values
+v, a record of the type ty narrowed by its parts: each part P names, \[\[part, values\], …\], one of its values
 
 Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for), [`if`](#if), [`return`](#return)
 
@@ -4293,36 +4286,36 @@ Calls: [`__CORE__.apply_n`](#__CORE__.apply_n), [`prod`](#prod)
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)` (__CORE__)
 
-f of a and b, as a lazy element: an effect there is an error (YO.3)
+f of a and b, as a lazy element: an effect there is an error
 
 <a id="__CORE__.pure_n"></a>
 ### `__CORE__.pure_n(f, a, b, n)` (__CORE__)
 
-f of a, b and the count n, as a lazy element: an effect there is an error (YO.3)
+f of a, b and the count n, as a lazy element: an effect there is an error
 
 <a id="__CORE__.rand_count"></a>
 ### `__CORE__.rand_count(label, n)` (__CORE__)
 
-the count of a source of random draws (AOO 17, batch 74): none, or a whole number from 0; oo and anything else is the error that names it, never one value
+the count of a source of random draws: none, or a whole number from 0; oo and anything else is the error that names it, never one value
 
 Calls: [`error`](#error), [`floor`](#floor), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.rand_draw"></a>
 ### `__CORE__.rand_draw(id, key, top, n)` (__CORE__)
 
-the next n whole numbers from 0 to top of the random source id (batch 137)
+the next n whole numbers from 0 to top of the random source id
 
 <a id="__CORE__.rand_nth"></a>
 ### `__CORE__.rand_nth(w, key, top, i)` (__CORE__)
 
-the item i of the walk w of a random source, a whole number from 0 to top (AVN 18, batch 137): the i-th drawn for that walk, drawn when it is first asked for, those before it with it, the same however often it is asked again
+the item i of the walk w of a random source, a whole number from 0 to top: the i-th drawn for that walk, drawn when it is first asked for, those before it with it, the same however often it is asked again
 
 Calls: [`while`](#while)
 
 <a id="__CORE__.random"></a>
 ### `__CORE__.random(L, seed, grid)` (__CORE__)
 
-L.\_random(seed: s): the source of draws from the list L, a handle (ATN, batch 132): r.\_shift(n) the next n draws, a list, r.\_shift() the next one; as every handle for(x \<- r, …) reads one a round, without end, \[x \| x \<- r\] is all it will give, drawn as asked for, split(r, 6) the same by six, uint(r), str(r) the next one by its type (AVN 18 to 20, batch 137); each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time, in both runtimes (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
+L.\_random(seed: s): the source of draws from the list L, a handle: r.\_shift(n) the next n draws, a list, r.\_shift() the next one; as every handle for(x \<- r, …) reads one a round, without end, \[x \| x \<- r\] is all it will give, drawn as asked for, split(r, 6) the same by six, uint(r), str(r) the next one by its type; each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
 
 ```
 ? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)
@@ -4394,7 +4387,7 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 <a id="__CORE__.read_on"></a>
 ### `__CORE__.read_on(t, f)` (__CORE__)
 
-the read f(t), t its seconds (516, batch 91): where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself gives no list but the \[byte\] of a raw one
+the read f(t), t its seconds: where it stopped for children past their timeout, \[children:, left:\], their before\_stop, then the read again with the time that is left; a read itself gives no list but the \[byte\] of a raw one
 
 Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`__CORE__.has_name`](#__CORE__.has_name), [`and`](#and), [`is_defined`](#is_defined), [`while`](#while)
 
@@ -4408,7 +4401,7 @@ Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.slot`](#__CORE__.slot),
 <a id="__CORE__.retries_in"></a>
 ### `__CORE__.retries_in(r)` (__CORE__)
 
-a retry: value as the host takes it (decision 715): oo, and a record whose max: is oo, retries without end (\[True, …\], \_\_CORE\_\_.oo\_parts); any other state, null too, goes as it is
+a retry: value as the host takes it: oo, and a record whose max: is oo, retries without end (\[True, …\], \_\_CORE\_\_.oo\_parts); any other state, null too, goes as it is
 
 Calls: [`__CORE__.oo_parts`](#__CORE__.oo_parts), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -4450,7 +4443,7 @@ Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CO
 <a id="__CORE__.round_half_random"></a>
 ### `__CORE__.round_half_random(num x, num @step[...1])` (__CORE__)
 
-round.half.random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says (AOE, batch 71; WW's stand-in, each tie the other way, before), the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
+round.half.random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says, the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_up`](#__CORE__.round_half_up), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
 
@@ -4485,14 +4478,14 @@ Calls: [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.walked`](#__CORE__.walk
 <a id="__CORE__.sep_checked"></a>
 ### `__CORE__.sep_checked(what, p)` (__CORE__)
 
-p as a handle's separator (AJD, 2026-12-06): a str that is not empty, or a template, a regex (ANV.4, batch 65) or a t{…}, which may match empty (re"(?m)\^"): no item is ever empty, a match where an item starts is not taken
+p as a handle's separator: a str that is not empty, or a template, a regex or a t{…}, which may match empty (re"(?m)\^"): no item is ever empty, a match where an item starts is not taken
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.seq"></a>
 ### `__CORE__.seq(x)` (__CORE__)
 
-the elements of a str or a \[byte\] as a list (spec §7a.1, VQ), the items of a value of a new type that is walked (AWX, batch 146), else x
+the elements of a str or a \[byte\] as a list (spec §7a.1), the items of a value of a new type that is walked, else x
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 
@@ -4602,14 +4595,14 @@ Calls: [`error`](#error), [`if`](#if)
 <a id="__CORE__.sort_ties"></a>
 ### `__CORE__.sort_ties(bool tie, int column= 0, turns= "")` (__CORE__)
 
-what sort.\[tie: yes, tie.column: k\] says: "=" where those that equal the last one stay too, and in which columns of by: 0 all, k the first k, -k all but the last k; behind the "=" the directions (\>) and (\<) (AWS, batch 144): "!" the one key downward, "\>" or "\<" for each key of a list
+what sort.\[tie: yes, tie.column: k\] says: "=" where those that equal the last one stay too, and in which columns of by: 0 all, k the first k, -k all but the last k; behind the "=" the directions (\>) and (\<): "!" the one key downward, "\>" or "\<" for each key of a list
 
 Calls: [`if`](#if)
 
 <a id="__CORE__.sort_with"></a>
 ### `__CORE__.sort_with(L, n, t, @f[...1])` (__CORE__)
 
-sort with options (ATG, batch 125), sort.\[by: f, size: n, tie: yes, tie.column: k\](L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
+sort with options, sort.\[by: f, size: n, tie: yes, tie.column: k\](L): L by f\[0\] of each element, computed once, by the element where none is given; n the most it keeps (False: all), t \[yes, k\]; L a handle: its items, only those kept in memory
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.h_all`](#__CORE__.h_all), [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.next_items`](#__CORE__.next_items), [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.seq`](#__CORE__.seq), [`__CORE__.sort_done`](#__CORE__.sort_done), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
 
@@ -4623,14 +4616,14 @@ Calls: [`__CORE__.merged`](#__CORE__.merged), [`for`](#for), [`if`](#if)
 <a id="__CORE__.sorted_cmp"></a>
 ### `__CORE__.sorted_cmp(L, le, @f[...1])` (__CORE__)
 
-L sorted at once (\_\_CORE\_\_.sort\_cmp), in sort's own order (batch 114), null first (ASH 65, 66) and oo last, an element in another state the result, or by f\[0\], called once per comparison (batch 56); where a comparison by f fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
+L sorted at once (\_\_CORE\_\_.sort\_cmp), in sort's own order, null first and oo last, an element in another state the result, or by f\[0\], called once per comparison; where a comparison by f fails or gives no number, by le one pair at a time, which gives what the first failed comparison gives
 
 Calls: [`__CORE__.sorted`](#__CORE__.sorted), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.split"></a>
 ### `__CORE__.split(s, sep)` (__CORE__)
 
-split(s, sep) where the compiler does not know sep to be a str or a length (queue 173, 2026-12-02): with a template, the pieces between its matches and each match's groups or fields between them, a group that took no part null; an empty match at the start or at the end gives no empty piece there (Go's rule)
+split(s, sep) where the compiler does not know sep to be a str or a length: with a template, the pieces between its matches and each match's groups or fields between them, a group that took no part null; an empty match at the start or at the end gives no empty piece there (Go's rule)
 
 ```
 ? split("a1b22c", re"(\d+)")
@@ -4677,49 +4670,49 @@ Calls: [`srat`](#srat), [`sum`](#sum)
 <a id="__CORE__.std_handle"></a>
 ### `__CORE__.std_handle(id, r)` (__CORE__)
 
-a standard handle (A59.4, A75.38): \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\]); the host's buffering is its .\[buffer.mode:\].v (AOB, batch 66)
+a standard handle: \_\_CORE\_\_.handle(id) with what the host told at start (r: \_\_CORE\_\_.std\_info's \[missing, tty, buffering\]); the host's buffering is its .\[buffer.mode:\].v
 
 Calls: [`__CORE__.handle`](#__CORE__.handle)
 
 <a id="__CORE__.stepped"></a>
 ### `__CORE__.stepped(name, g, x, s)` (__CORE__)
 
-g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\] (UF, VA), the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a real a real (a whole x with a step that is not whole gives a rational)
+g, a rounding to a whole number, of the number x, the call name(x); with a step s\[0\], the multiple of the step that g picks, g(x / s\[0\]) \* s\[0\]: a negative step gives the same multiples, a step of 0 is an error; the result then has the type of x, a real a real (a whole x with a step that is not whole gives a rational)
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.no_number`](#__CORE__.no_number), [`__CORE__.not_number`](#__CORE__.not_number), [`abs`](#abs), [`and`](#and), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined), [`return`](#return), [`srat`](#srat), [`urat`](#urat)
 
 <a id="__CORE__.str__print"></a>
 ### `__CORE__.str__print(@v)` (__CORE__)
 
-str.\_print, the memory handle's print (ZE, the author, 2026-11-28): the texts of v joined, what print writes (spec §7a.1)
+str.\_print, the memory handle's print: the texts of v joined, what print writes (spec §7a.1)
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.str__say"></a>
 ### `__CORE__.str__say(@v)` (__CORE__)
 
-str.\_say, the memory handle's say (ZE): the texts of v joined and a newline, what say writes
+str.\_say, the memory handle's say: the texts of v joined and a newline, what say writes
 
 Calls: [`__CORE__.texts`](#__CORE__.texts)
 
 <a id="__CORE__.str_case"></a>
 ### `__CORE__.str_case(t, c)` (__CORE__)
 
-str.\[case: c\](t) where the case c is known at run time only (AUF, batch 128)
+str.\[case: c\](t) where the case c is known at run time only
 
 Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_case_first"></a>
 ### `__CORE__.str_case_first(t, c)` (__CORE__)
 
-str.\[case.first: c\](t) where c is known at run time only (AUF, batch 128)
+str.\[case.first: c\](t) where c is known at run time only
 
 Calls: [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.str_chomp"></a>
 ### `__CORE__.str_chomp(str s)` (__CORE__)
 
-str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (Audit 04 q52, P9: never a grapheme cut in two); nothing else taken off
+str.chomp: s without the line end it ends in, if any: an LF, or a CR LF, which is one grapheme cluster (never a grapheme cut in two); nothing else taken off
 
 ```
 ? [str.chomp("one\n"), str.chomp("two"), str.chomp("three\r\n"), str.chomp("\n\n")]
@@ -4787,7 +4780,7 @@ str.lower: s in lower case, str.\[case: lower\](s); of a \[byte\] the letters A 
 <a id="__CORE__.str_splitw"></a>
 ### `__CORE__.str_splitw(str s)` (__CORE__)
 
-str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep) (AHA, the author, 2026-12-03: "Rename `words` to `splitw`, and see it as no more than a common helper.")
+str.splitw: the parts of s between White\_Space characters (a line end one of them), none empty; a common helper beside str.split(s), the characters, and str.split(s, sep)
 
 ```
 ? [str.splitw("  one\ttwo  three "), str.splitw("1 2\n")]
@@ -4821,89 +4814,89 @@ Calls: [`__CORE__.apply_n`](#__CORE__.apply_n), [`sum`](#sum)
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)
 
-a task's hooks after its kth try (A121), o: \[ok, value or message, again by retry: alone\]: after\_result or after\_fail, before\_retry when it goes again, after\_end when not; whether it goes again, or a hook's error
+a task's hooks after its kth try, o: \[ok, value or message, again by retry: alone\]: after\_result or after\_fail, before\_retry when it goes again, after\_end when not; whether it goes again, or a hook's error
 
 Calls: [`__CORE__.task_again`](#__CORE__.task_again), [`__CORE__.task_hook`](#__CORE__.task_hook), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.task_again"></a>
 ### `__CORE__.task_again(d, auto, k, rv, mx)` (__CORE__)
 
-whether a task goes again after its kth try (A121): no after a stop: or a refused retry:, a retry: asked within retry: (else the setting retry.max, HR), else auto, what retry: alone says
+whether a task goes again after its kth try: no after a stop: or a refused retry:, a retry: asked within retry: (else the setting retry.max), else auto, what retry: alone says
 
 Calls: [`if`](#if)
 
 <a id="__CORE__.task_before"></a>
 ### `__CORE__.task_before(h, k)` (__CORE__)
 
-a task's hooks before its kth try (A121): before\_start, asked before each try (AI); then after\_start, and after\_retry from the second; True to run it, False when the start is refused (\[start: False\]: that try's soft failure, \[task.refused\]), or a hook's error
+a task's hooks before its kth try: before\_start, asked before each try; then after\_start, and after\_retry from the second; True to run it, False when the start is refused (\[start: False\]: that try's soft failure, \[task.refused\]), or a hook's error
 
 Calls: [`__CORE__.task_hook`](#__CORE__.task_hook), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.task_fd"></a>
 ### `__CORE__.task_fd(k)` (__CORE__)
 
-a descriptor of a task's fd: list as a value (A72.6, decision 710): null for nothing (k 0), else the handle of the host's number k - 1
+a descriptor of a task's fd: list as a value: null for nothing (k 0), else the handle of the host's number k - 1
 
 Calls: [`__CORE__.handle`](#__CORE__.handle), [`if`](#if)
 
 <a id="__CORE__.task_fds"></a>
 ### `__CORE__.task_fds(L)` (__CORE__)
 
-a task's fd: list as the host takes it (A72.6, decision 710): 0 where it is null, each other element as it is (an error stays one); what is no list as it is, which the host refuses
+a task's fd: list as the host takes it: 0 where it is null, each other element as it is (an error stays one); what is no list as it is, which the host refuses
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 <a id="__CORE__.task_given"></a>
 ### `__CORE__.task_given(ids)` (__CORE__)
 
-what a task's function receives (A72.6, decision 710): fd, its descriptors by number (ids: \[the starter's ends, the task's, the task's token and 0, 1, 2\]); the empty record without one
+what a task's function receives: fd, its descriptors by number (ids: \[the starter's ends, the task's, the task's token and 0, 1, 2\]); the empty record without one
 
 Calls: [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if)
 
 <a id="__CORE__.task_hook"></a>
 ### `__CORE__.task_hook(h, name, k, w)` (__CORE__)
 
-a hook point of a task (A121): h's hook name, when given, called with the moment \[hook:, try:, value: or message:\]; its record (or \[hook\_error: message\]) goes on the stack, which after\_hook (h's, given the default as its second argument, or the default) works through one record at a time, then once more with \[final: True\] (a record it gives then is the next round's); exit: carried out here; value: the decision \[start, retry, stop\], retry 0 not asked, 1 asked, 2 refused; a hook\_error: left in it the error that ends the task
+a hook point of a task: h's hook name, when given, called with the moment \[hook:, try:, value: or message:\]; its record (or \[hook\_error: message\]) goes on the stack, which after\_hook (h's, given the default as its second argument, or the default) works through one record at a time, then once more with \[final: True\] (a record it gives then is the next round's); exit: carried out here; value: the decision \[start, retry, stop\], retry 0 not asked, 1 asked, 2 refused; a hook\_error: left in it the error that ends the task
 
 Calls: [`__CORE__.as_record`](#__CORE__.as_record), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.named_last`](#__CORE__.named_last), [`error`](#error), [`exit`](#exit), [`if`](#if), [`while`](#while)
 
 <a id="__CORE__.task_record"></a>
 ### `__CORE__.task_record(t, ids)` (__CORE__)
 
-a task with pipes made at its start (A72.6, decision 710): the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made (its parts names, so the record is made whole and await sees the task in it); t itself without a pipe
+a task with pipes made at its start: the task t, which await takes from the record, and fd, the starter's ends by number, null where no pipe was made (its parts names, so the record is made whole and await sees the task in it); t itself without a pipe
 
 Calls: [`__CORE__.task_fd`](#__CORE__.task_fd), [`if`](#if)
 
 <a id="__CORE__.task_refused"></a>
 ### `__CORE__.task_refused()` (__CORE__)
 
-a try whose start its before\_start hook refused (A121, \[start: False\]): a soft failure
+a try whose start its before\_start hook refused (\[start: False\]): a soft failure
 
 Calls: [`error`](#error)
 
 <a id="__CORE__.task_vals"></a>
 ### `__CORE__.task_vals(l)` (__CORE__)
 
-the parts of a task-record as .\_task gives them (decision 725): each part is kept as a function of no parameter, called where the part is read
+the parts of a task-record as .\_task gives them: each part is kept as a function of no parameter, called where the part is read
 
 <a id="__CORE__.texts"></a>
 ### `__CORE__.texts(v)` (__CORE__)
 
-the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo (decision 717)
+the texts of the elements of the list v joined; v is one argument, so an element in a state is that element's alone: an oo is written oo
 
 Calls: [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.texts_by"></a>
 ### `__CORE__.texts_by(v, o, one, faced)` (__CORE__)
 
-the text say writes of the arguments v with the options o, sep, around and quoted (AVV, batch 138): of one argument, a list or a record, sep stands between its items and around about them; of several between those; faced as in \_\_CORE\_\_.texts\_faced
+the text say writes of the arguments v with the options o, sep, around and quoted: of one argument, a list or a record, sep stands between its items and around about them; of several between those; faced as in \_\_CORE\_\_.texts\_faced
 
 Calls: [`__CORE__.has_name`](#__CORE__.has_name), [`if`](#if)
 
 <a id="__CORE__.texts_faced"></a>
 ### `__CORE__.texts_faced(v)` (__CORE__)
 
-\_\_CORE\_\_.texts with an element in a bad state of a list in v written as its state in place (R3 \[U\])
+\_\_CORE\_\_.texts with an element in a bad state of a list in v written as its state in place
 
 Calls: [`for`](#for), [`if`](#if)
 
@@ -4917,28 +4910,28 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.fold`](#__CORE__.fold), [`_
 <a id="__CORE__.total_walk"></a>
 ### `__CORE__.total_walk(g, a, v)` (__CORE__)
 
-g over the elements of v, from the first (a only for an empty list: an amount of a currency meets no plain 0, AKY U1); an error at an element that is no number, which \_\_CORE\_\_.total then names
+g over the elements of v, from the first (a only for an empty list: an amount of a currency meets no plain 0); an error at an element that is no number, which \_\_CORE\_\_.total then names
 
 Calls: [`__CORE__.not_number`](#__CORE__.not_number), [`error`](#error), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.transpose"></a>
 ### `__CORE__.transpose(M)` (__CORE__)
 
-M\\ (A94.8)
+M\\
 
 Calls: [`__CORE__.transposed`](#__CORE__.transposed)
 
 <a id="__CORE__.transposed"></a>
 ### `__CORE__.transposed(op, M)` (__CORE__)
 
-A94.6 (i): a row (a flat list) a column, a column a row, a matrix its transpose
+a row (a flat list) a column, a column a row, a matrix its transpose
 
 Calls: [`__CORE__.walked`](#__CORE__.walked), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.typed_rest"></a>
 ### `__CORE__.typed_rest(f, v)` (__CORE__)
 
-the arguments v of a typed rest parameter (sint @v), each cast by f; the first that fails is the result (521, batch 92)
+the arguments v of a typed rest parameter (sint @v), each cast by f; the first that fails is the result
 
 Calls: [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
@@ -4980,7 +4973,7 @@ Calls: [`sum`](#sum), [`uint`](#uint)
 <a id="__CORE__.unicode_of"></a>
 ### `__CORE__.unicode_of(x)` (__CORE__)
 
-unicode(c): what Unicode says of the code point c (AOF addition 2, batch 71), from UnicodeData.txt: a record \[name:, category:, decomposition:, tag:\], the name ("" for a control, a private use, a surrogate or an unassigned code point; an ideograph and a Hangul syllable by the rules NR1 and NR2), the General\_Category by its short name (Lu, Ll … Cn), the decomposition one level deep, a list of codepoints, and its tag (none, canonical, compat, font, noBreak, initial, medial, final, isolated, circle, super, sub, vertical, wide, narrow, small, square, fraction); the other way, of a name (or of such a record) the code point it names
+unicode(c): what Unicode says of the code point c, from UnicodeData.txt: a record \[name:, category:, decomposition:, tag:\], the name ("" for a control, a private use, a surrogate or an unassigned code point; an ideograph and a Hangul syllable by the rules NR1 and NR2), the General\_Category by its short name (Lu, Ll … Cn), the decomposition one level deep, a list of codepoints, and its tag (none, canonical, compat, font, noBreak, initial, medial, final, isolated, circle, super, sub, vertical, wide, narrow, small, square, fraction); the other way, of a name (or of such a record) the code point it names
 
 ```
 ? unicode(\x{FB01})
@@ -5034,33 +5027,33 @@ Calls: [`if`](#if), [`str`](#str)
 <a id="__CORE__.values"></a>
 ### `__CORE__.values(x)` (__CORE__)
 
-\[value\](x), the elements of x without their keys (AUV, batch 131)
+\[value\](x), the elements of x without their keys
 
 <a id="__CORE__.wait_time"></a>
 ### `__CORE__.wait_time(what, t)` (__CORE__)
 
-the timeout t of a wait or a read as the host takes it (A72.6, decision 715): oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
+the timeout t of a wait or a read as the host takes it: oo, for ever, is the host's own -1 (oo is a state and no argument of a host call); a program's -1 is refused as every number below 0 is
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`error`](#error), [`if`](#if), [`or`](#or)
 
 <a id="__CORE__.walked"></a>
 ### `__CORE__.walked(name, L)` (__CORE__)
 
-L, refused when it is a handle (Audit 05 K1.2, batch 81): a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
+L, refused when it is a handle: a handle is a stream of its items, no list, so apply, fold, scan, select and transpose do not walk its record; its part handle\_id looked up by name, which walks no lazy list
 
 Calls: [`__CORE__.seq`](#__CORE__.seq), [`and`](#and), [`error`](#error), [`guard`](#guard), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.warned"></a>
 ### `__CORE__.warned(v)` (__CORE__)
 
-warn(…) (A59.6), a line on standard error as a logger writes one, whatever its level: the time, warn, the place, the text; its value the last of v
+warn(…), a line on standard error as a logger writes one, whatever its level: the time, warn, the place, the text; its value the last of v
 
 Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
 
 <a id="__CORE__.write_on"></a>
 ### `__CORE__.write_on(id, w)` (__CORE__)
 
-what a write to the stream id gave, w (516, batch 91): where it stopped for children past their timeout, \[children:, written:, left:\], their before\_stop, then the rest written; the bytes written in all
+what a write to the stream id gave, w: where it stopped for children past their timeout, \[children:, written:, left:\], their before\_stop, then the rest written; the bytes written in all
 
 Calls: [`__CORE__.children_stop`](#__CORE__.children_stop), [`if`](#if), [`is_defined`](#is_defined)
 
@@ -5079,7 +5072,7 @@ Calls: [`split`](#split)
 <a id="__REPL__.fix"></a>
 ### `__REPL__.fix(t, n)` (__REPL__)
 
-the tree with % and %` … numbered: n values so far (A52.4)
+the tree with % and %` … numbered: n values so far
 
 Calls: [`and`](#and), [`if`](#if)
 
@@ -5098,7 +5091,7 @@ Calls: [`if`](#if), [`split`](#split), [`str`](#str)
 <a id="__REPL__.run"></a>
 ### `__REPL__.run(prompt, mark, cont, indent, short)` (__REPL__)
 
-the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark; a whole number \>= short as its shortest perfect power found cheaply (AQH)
+the REPL (spec §4a): entries read until the input ends or \\q, each value shown after the mark; a whole number \>= short as its shortest perfect power found cheaply
 
 Calls: [`__REPL__.chomp`](#__REPL__.chomp), [`__REPL__.fix`](#__REPL__.fix), [`__REPL__.line`](#__REPL__.line), [`__REPL__.mark`](#__REPL__.mark), [`__REPL__.silent`](#__REPL__.silent), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`while`](#while)
 
@@ -5142,7 +5135,7 @@ Calls: [`if`](#if), [`str`](#str)
 
 the denominator of the rational q, the last of its convergents' denominators, by floor
 
-alone, so that the core runs it (batch 58)
+alone, so that the core runs it
 
 Calls: [`floor`](#floor), [`if`](#if), [`while`](#while)
 
@@ -5163,9 +5156,9 @@ Calls: [`if`](#if)
 <a id="format.fmt_exact"></a>
 ### `format.fmt_exact(x)` (format)
 
-a real with a decimal text as the exact rational it is (A21.6); another number, a
+a real with a decimal text as the exact rational it is; another number, a
 
-surd among them, as is (item 176, 2026-12-02); a native whole number, u8(200), as the int it is (batch 123)
+surd among them, as is; a native whole number, u8(200), as the int it is
 
 Calls: [`and`](#and), [`grapheme`](#grapheme), [`guard`](#guard), [`if`](#if), [`int`](#int), [`srat`](#srat)
 
@@ -5186,7 +5179,7 @@ Calls: [`and`](#and), [`if`](#if), [`pack`](#pack), [`while`](#while)
 <a id="format.fmt_fraction"></a>
 ### `format.fmt_fraction(x)` (format)
 
-%\#/s, the fraction form of a rational (ALA): numerator / denominator, a whole
+%\#/s, the fraction form of a rational: numerator / denominator, a whole
 
 number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
 
@@ -5195,7 +5188,7 @@ Calls: [`format.fmt_den`](#format.fmt_den), [`if`](#if), [`srat`](#srat), [`str`
 <a id="format.fmt_index"></a>
 ### `format.fmt_index(i)` (format)
 
-a field's index as written, its subscripts too (AQE addition 5): 1\[0\]\[2\]$
+a field's index as written, its subscripts too: 1\[0\]\[2\]$
 
 Calls: [`str`](#str)
 
@@ -5209,14 +5202,14 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`guard`](#guard), [`is
 <a id="format.fmt_limits"></a>
 ### `format.fmt_limits(cv, prec)` (format)
 
-a width and a precision at most 2\^31 - 1, printf's limit (queue 406, batch 75): never a wrap, an abort or a padding past what a process holds
+a width and a precision at most 2\^31 - 1, printf's limit: never a wrap, an abort or a padding past what a process holds
 
 Calls: [`and`](#and), [`error`](#error), [`format.fmt_text`](#format.fmt_text), [`if`](#if)
 
 <a id="format.fmt_mark"></a>
 ### `format.fmt_mark(cv)` (format)
 
-the mark of a form between \# and s, "()" or "/" (ALA), or ""
+the mark of a form between \# and s, "()" or "/", or ""
 
 Calls: [`str`](#str)
 
@@ -5265,7 +5258,7 @@ Calls: [`grapheme`](#grapheme)
 <a id="format.fmt_repeating"></a>
 ### `format.fmt_repeating(x)` (format)
 
-%\#()s, the repeating decimal form of a rational (ALA, AHX): the exact decimal
+%\#()s, the repeating decimal form of a rational: the exact decimal
 
 where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
 
@@ -5295,14 +5288,14 @@ Calls: [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_
 <a id="format.fmt_type"></a>
 ### `format.fmt_type(cv, f, prec, left)` (format)
 
-%T, the name of the value's type as rud1 writes it (APH, batch 78: uint, str, list, ccy.EUR), with a width and - as %s; no precision, no other flag
+%T, the name of the value's type as rud1 writes it (uint, str, list, ccy.EUR), with a width and - as %s; no precision, no other flag
 
 Calls: [`error`](#error), [`format.fmt_plain`](#format.fmt_plain), [`format.fmt_text`](#format.fmt_text), [`grapheme`](#grapheme), [`if`](#if)
 
 <a id="format.fmt_unindex"></a>
 ### `format.fmt_unindex(s, v)` (format)
 
-AQE (queue 449, batch 79): the format with each field's index %N$ taken out and the values in the fields' order, a value as often as its fields take it; a field past the values, fields with and without an index together: an error each; a value no field takes is none (AQE addition 3)
+the format with each field's index %N$ taken out and the values in the fields' order, a value as often as its fields take it; a field past the values, fields with and without an index together: an error each; a value no field takes is none
 
 Calls: [`error`](#error), [`for`](#for), [`format.fmt_index`](#format.fmt_index), [`format.fmt_mark`](#format.fmt_mark), [`format.fmt_text`](#format.fmt_text), [`if`](#if), [`or`](#or), [`pack`](#pack), [`str`](#str), [`sum`](#sum), [`unpack`](#unpack)
 

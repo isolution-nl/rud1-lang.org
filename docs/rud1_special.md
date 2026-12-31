@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; what is to come is the
@@ -170,7 +170,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     digits is a count or a repeat (`$dec[4]`, `$dec+`).
 12. **A part that is there 0 or 1 times is a list of rounds.** `name:(a["\x{0}"])[=fname]`
     (with `=fname:C` before it) gives `name:[[b"name.txt\x{00}"]]` or `name:[]`: the value
-    is `r.name[0][0]`.
+    is `r[name:].v[0][0]`.
 13. **A required round may be empty.** `(%[0..9]*)+` on `x` is one empty round, no `error`:
     with `x*` after it for the `x`, `[[[b""]],b"x"]`. The empty round that ends an open repeat
     shows in the uncondensed tree only.
@@ -239,7 +239,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
 ## The language
 
 29. **A list that holds an undefined element is not a plain value.** Showing it whole ends
-    the program (`we exited <missing(…)>`); `is_defined(r.name)` on it works.
+    the program (`we exited <missing(…)>`); `is_defined(r[name:].v)` on it works.
 30. **gp's `v[^i]` has no counterpart.** In gp `[10, 20, 30][^2]` is `[10, 30]` (run); here
     `^` before a name is the outer-name prefix, and `v[^1]` is the compile error "'^' needs
     a name". Write `[v[i] | i <- [0..#v-1], 1 != i]`.
@@ -348,7 +348,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
 
 48. **A text field is `[byte]`, not a `str`.** `unpack(b"\x{02}hi", t{name:C/a})` is
     `[2, name:b"hi"]`: what was read is bytes, and nothing says they are UTF-8.
-    `str(r.name)` is the checked way to a `str` (an `error` when they are not). Hex digits
+    `str(r[name:].v)` is the checked way to a `str` (an `error` when they are not). Hex digits
     (`h`, `H`) are a `str`. On a `str`, `unpack("hi", t{a2})`, it is a `str`:
     the data is read by grapheme clusters.
 

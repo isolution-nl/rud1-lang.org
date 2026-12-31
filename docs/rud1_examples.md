@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -239,7 +239,7 @@ type perm= u8 [read: 4, write: 2, exec: 1];
 
 my(chore(str what, priority p= normal)= [p: p, what: what]);
 my(todo= [chore("water the plants"), chore("put out the fire", high), chore("sort the stamps", low)]);
-for(j <- todo._sort((a, b) -> cmp(a.p, b.p)), ._sayf("%s: %s", j.p, j.what));
+for(j <- todo._sort((a, b) -> cmp(a[p:].v, b[p:].v)), ._sayf("%s: %s", j[p:].v, j[what:].v));
 
 my([perm] mine= [read, write]);
 ._sayf("%s is %d, and 5 is %s", mine, uint(mine), [perm](5));
@@ -284,10 +284,10 @@ second element, the reverse.
 **Named lists.** A record is a list with names on its elements.
 
 ```text
-[rud1] my(p= [x: 1, y: 2], k= "y"); [p.x, p[k], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
-[rud1] my.mut(p= [x: 1, y: 2]); p.x+= 10; p  \\> [x:11,y:2]
+[rud1] my(p= [x: 1, y: 2], k= "y"); [p[x:].v, p[k], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
+[rud1] my.mut(p= [x: 1, y: 2]); p[x:]+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
-[rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p.x * p.y | p <- L]  \\> [2,12]
+[rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p[x:].v * p[y:].v | p <- L]  \\> [2,12]
 ```
 
 **Destructuring.**
@@ -635,7 +635,7 @@ of the result too. The other two end a text at a mark.
 ? r
 > [3,name:b"Ada",age:36]
 
-? [str(r.name), r.age]
+? [str(r[name:].v), r[age:].v]
 > ["Ada",36]
 
 ? unpack(b"abc\x{00}\x{07}", tpl_cstring_byte)
@@ -651,13 +651,13 @@ of the result too. The other two end a text at a mark.
 ? my(tpl_pk_files= t{"PK" =n:C files:(name:C/a size:v)[=n]});
 ? my(bytes_pk= b"PK\x{02}\x{01}a\x{05}\x{00}\x{02}bc\x{07}\x{00}");
 ? my(f= unpack(bytes_pk, tpl_pk_files));
-? f.n
+? f[n:].v
 > 2
 
-? [str(e.name) | e <- f.files]
+? [str(e[name:].v) | e <- f[files:].v]
 > ["a","bc"]
 
-? f.files[1]
+? f[files:].v[1]
 > [2,name:b"bc",size:7]
 ```
 
@@ -672,7 +672,7 @@ the names.
 ? unpack(b"\x{00}\x{07}\x{01}", tpl_struct_id_flags)
 > [[flags:1,id:7]]
 
-? unpack(b"\x{00}\x{07}\x{01}abc", tpl_head_rest).head.id
+? unpack(b"\x{00}\x{07}\x{01}abc", tpl_head_rest)[head:].v[id:].v
 > 7
 ```
 
@@ -730,7 +730,7 @@ and `$hex` read digits as a number; `&s` is a white space byte, `&w` a word byte
 ? unpack(b"HOST: example", tpl_host_header)
 > [b"HOST:",b" ",name:b"example"]
 
-? [[str(p.key), p.value] | p <- kv.pairs]
+? [[str(p[key:].v), p[value:].v] | p <- kv[pairs:].v]
 > [["max_w",640], ["h",480]]
 ```
 
@@ -771,7 +771,7 @@ texts gives the text it read, one with names gives its record.
 ? unpack("10.0.0.2:80", peer)
 > [from:"10.0.0.2",":",port:80]
 
-? unpack("10.0.0.2:80 > 10.0.0.7:443", pair).b.port
+? unpack("10.0.0.2:80 > 10.0.0.7:443", pair)[b:].v[port:].v
 > 443
 
 ? pack(unpack("10.0.0.2:80", peer), peer)
@@ -804,19 +804,19 @@ may span lines and hold comments, `\\` as in rud1 code (Perl's `#` with a blank 
        }
   , r= unpack(PNG, tpl_png)
   );
-? [r.ihdr.width, r.ihdr.height, r.ihdr.depth]
+? [r[ihdr:].v[width:].v, r[ihdr:].v[height:].v, r[ihdr:].v[depth:].v]
 > [2,1,8]
 
-? [str(c.type) | c <- r.chunks]
+? [str(c[type:].v) | c <- r[chunks:].v]
 > ["tEXt","IDAT","IEND"]
 
-? [c.len | c <- r.chunks]
+? [c[len:].v | c <- r[chunks:].v]
 > [16,11,0]
 
-? [c.crc | c <- r.chunks]
+? [c[crc:].v | c <- r[chunks:].v]
 > [1143025191,1119796328,2923585666]
 
-? r.chunks[0].data
+? r[chunks:].v[0][data:].v
 > b"Title\x{00}two pixels"
 ```
 
@@ -846,16 +846,16 @@ The bytes are `hello hello hello` and a line feed, 18 bytes, compressed with pyt
        }
   , r= unpack(GZ, tpl_gzip_member)
   );
-? [r.method, r.mtime, r.os]
+? [r[method:].v, r[mtime:].v, r[os:].v]
 > [8,1,255]
 
-? str(r.name[0][0])
+? str(r[name:].v[0][0])
 > "hi.txt"
 
-? #r.data
+? #r[data:].v
 > 11
 
-? [crc: r.crc, isize: r.isize]
+? [crc: r[crc:].v, isize: r[isize:].v]
 > [crc:3750394939,isize:18]
 ```
 
@@ -969,8 +969,8 @@ my
     my.mut(s= buf, int c= 0, hand= b"");
     my(p= unpack(prog, tpl_program));
     for
-    ( o <- p.ops
-    , my(k= count(o.n), op= str(o.op));
+    ( o <- p[ops:].v
+    , my(k= count(o[n:].v), op= str(o[op:].v));
       if
       ( "R" == op, c= (c + k) % (len - #hand)
       , "L" == op, c= (sint(c) - k) % (len - #hand)
@@ -978,23 +978,23 @@ my
       , if
         ( c + k <= len
         , my(r= unpack(s, tpl_cut3, given: [at: c, k: k]));
-          hand= r.blk;
-          s= r.head ~ r.tail;
+          hand= r[blk:].v;
+          s= r[head:].v ~ r[tail:].v;
           c= c % (len - k)
         , my(m= c + k - len);
           my(r= unpack(s, tpl_cut3, given: [at: m, k: c - m]));
-          hand= r.tail ~ r.head;
-          s= r.blk;
+          hand= r[tail:].v ~ r[head:].v;
+          s= r[blk:].v;
           c= 0
         )
       , my(r= unpack(s, tpl_cut, given: [at: c]));
-        s= r.head ~ hand ~ r.tail;
+        s= r[head:].v ~ hand ~ r[tail:].v;
         c= (c + #hand) % len;
         hand= b""
       )
     );
-    my(r= unpack(s, tpl_cut, given: [at: p.end]));
-    str(r.tail ~ r.head)
+    my(r= unpack(s, tpl_cut, given: [at: p[end:].v]));
+    str(r[tail:].v ~ r[head:].v)
   }
 );
 for
@@ -1126,10 +1126,10 @@ use(sql);
 my(name= "O'Brien", born= 1970);
 my(q= sql("SELECT id, name FROM person WHERE name = ?", [name]));
 say(q);
-say(q.value);
+say(q[value:].v);
 my(older= sql(["SELECT id FROM ", sql.table("person"), sql(" WHERE year_birth < ?", [born])]));
 say(older);
-say(older.value);
+say(older[value:].v);
 ```
 
 Output:
@@ -1257,7 +1257,7 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-    [[x.n, x.size] | x <- sort.[by: -_1.size, size: 1]([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
+    [[x[n:].v, x[size:].v] | x <- sort.[by: -_1[size:].v, size: 1]([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
 , h= hailstone(27)
 );
 say(#h, " elements: ", h[<4], " ... ", h[-4 .. -1]);

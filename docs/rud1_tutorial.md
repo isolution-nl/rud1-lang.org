@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -40,8 +40,8 @@ my
   , [name: "Cas", born: 1993, nr: 3]
   ]
 );
-my(age(m, year)= year - m.born);
-say([[m.name, age(m, 2026)] | m <- family]);
+my(age(m, year)= year - m[born:].v);
+say([[m[name:].v, age(m, 2026)] | m <- family]);
 ```
 
 ```text
@@ -189,8 +189,8 @@ my
 , meets(r, here)=
   if
   ( [key](r) == ["who"]
-  , has(here, r.who)
-  , #[1 | p <- r.of, ._self(p, here)] >= r.any
+  , has(here, r[who:].v)
+  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
@@ -227,8 +227,8 @@ my
 , meets(r, here)=
   if
   ( [key](r) == ["who"]
-  , has(here, r.who)
-  , #[1 | p <- r.of, ._self(p, here)] >= r.any
+  , has(here, r[who:].v)
+  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
@@ -259,8 +259,8 @@ my
 , meets(r, here)=
   if
   ( [key](r) == ["who"]
-  , has(here, r.who)
-  , #[1 | p <- r.of, ._self(p, here)] >= r.any
+  , has(here, r[who:].v)
+  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 @[ ["Bob", "Cas"], ["Dee", "Cas"], ["Ann"] ]
@@ -379,14 +379,14 @@ my
 , a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
 , b= Mod(floor(sqrt(2) * 10^18), p)           \\ 1414213562373095048
 , f(x)= secret + a*x + b*x^2
-, holders= [[name: m.name, x: m.nr] | m <- family]
+, holders= [[name: m[name:].v, x: m[nr:].v] | m <- family]
 );
 
 for
 ( h <- holders
 , fs.write
-  ( h.name ~ ".share"
-  , format.sprintf("%d %d\n", h.x, lift(f(h.x)))
+  ( h[name:].v ~ ".share"
+  , format.sprintf("%d %d\n", h[x:].v, lift(f(h[x:].v)))
   )
 );
 ```
@@ -450,7 +450,7 @@ answer within two seconds ends that task with an error instead of a wait forever
 my
 ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |@ people ]
-, holders= [m.name | m <- family]
+, holders= [m[name:].v | m <- family]
 , ask(name)= fs.read(name ~ ".share")
 );
 

@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
 line: it is sound all over, strict where it must be, and fast where it
@@ -397,7 +397,7 @@ run in order, so a later one sees the earlier names.</p>
 <tr><td class="e" title="standard error"><code>010.rud:1:11 error assignment to immutable &#39;x&#39;</code></td></tr>
 </table></div>
 <p>The assignment forms are <code>=</code>, the compound ones (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>^=</code>,
-<code>~=</code>, <code>~*=</code>), an element (<code>v[i]= e</code>), a field (<code>p.x= e</code>) and a list of names. An assignment
+<code>~=</code>, <code>~*=</code>), an element (<code>v[i]= e</code>), a key (<code>p[x:]= e</code>) and a list of names. An assignment
 is an expression, with the assigned value as its value. The layout used here, no space
 before the <code>=</code> and one after, is the style of the language, not a rule of the parser.
 <code>{ … }</code> is a block: a sequence with its own names, whose value is that of its last
@@ -528,20 +528,20 @@ A list is a value: a copy does not change with the original.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]</code></td><td class="r"><code>[[9,2,3,4], [1,2,3]]</code></td></tr>
 </table></div>
-<p>An element can have a name; a list of named elements is a record. A field is read
-and assigned as <code>p.name</code>, and its key can be any value, not only a name. A matrix is a list of rows,
+<p>An element can have a name; a list of named elements is a record. A key is read
+by its colon, <code>p[name:].v</code>, and assigned as <code>p[name:]= e</code>; it can be any value, not only a name. A matrix is a list of rows,
 written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p.name, [key](p), [value](p)]</code></td><td class="r"><code>[&quot;Ada&quot;, [&quot;name&quot;,&quot;born&quot;], [&quot;Ada&quot;,1815]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q.x+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p[name:].v, [key](p), [value](p)]</code></td><td class="r"><code>[&quot;Ada&quot;, [&quot;name&quot;,&quot;born&quot;], [&quot;Ada&quot;,1815]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
-<p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> is the record of that part alone, where <code>x.name</code> is its value,
+<p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> is the record of that part alone, where <code>x[name:].v</code> is its value,
 <code>x.[name: value]</code> gives a new value with that part changed, and the options of a call stand there too.
 A step that does something has <code>(…)</code>, so a reader sees at a glance which one acts.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(server= [host: &quot;db&quot;, port: 5432, secure: True]);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.port</code></td><td class="r"><code>5432</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server[port:].v</code></td><td class="r"><code>5432</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port:]</code></td><td class="r"><code>[port:5432]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[host:, port:]</code></td><td class="r"><code>[host:&quot;db&quot;,port:5432]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>server.[port: 80]</code></td><td class="r"><code>[host:&quot;db&quot;,port:80,secure:True]</code></td></tr>
@@ -559,7 +559,7 @@ of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever t
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); sort(L); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]</code></td><td class="r"><code>[[3,1,2], [1,2,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(seen= [:0]); for(n &lt;- [7, 4, 7], seen[(n):]+= 1); seen</code></td><td class="r"><code>[7:2,4:1]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p | p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name | [name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
 </table></div>
@@ -724,7 +724,7 @@ text; the count is part of the result. A quoted text has to be there as it is wr
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= unpack(b&quot;ID\x{03}Ada\x{24}rest&quot;, t{&quot;ID&quot; name:C/a age:C x*}));</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>r</code></td><td class="r"><code>[b&quot;ID&quot;,3,name:b&quot;Ada&quot;,age:36,b&quot;rest&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r.name) ~ &quot; is &quot; ~ str(r.age)</code></td><td class="r"><code>&quot;Ada is 36&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(r[name:].v) ~ &quot; is &quot; ~ str(r[age:].v)</code></td><td class="r"><code>&quot;Ada is 36&quot;</code></td></tr>
 </table></div>
 <p><code>unpack</code> has to cover its data, and the data has to cover the template: bytes left over,
 or data that ends too early, are an <code>error</code> whose message says where.</p>

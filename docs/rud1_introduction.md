@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -197,7 +197,7 @@ Standard error:
 ```
 
 The assignment forms are `=`, the compound ones (`+=`, `-=`, `*=`, `/=`, `//=`, `%=`, `^=`,
-`~=`, `~*=`), an element (`v[i]= e`), a field (`p.x= e`) and a list of names. An assignment
+`~=`, `~*=`), an element (`v[i]= e`), a key (`p[x:]= e`) and a list of names. An assignment
 is an expression, with the assigned value as its value. The layout used here, no space
 before the `=` and one after, is the style of the language, not a rule of the parser.
 `{ … }` is a block: a sequence with its own names, whose value is that of its last
@@ -398,28 +398,28 @@ A list is a value: a copy does not change with the original.
 > [[9,2,3,4], [1,2,3]]
 ```
 
-An element can have a name; a list of named elements is a record. A field is read
-and assigned as `p.name`, and its key can be any value, not only a name. A matrix is a list of rows,
+An element can have a name; a list of named elements is a record. A key is read
+by its colon, `p[name:].v`, and assigned as `p[name:]= e`; it can be any value, not only a name. A matrix is a list of rows,
 written with `;` between the rows.
 
 ```text
-? my(p= [name: "Ada", born: 1815]); [p.name, [key](p), [value](p)]
+? my(p= [name: "Ada", born: 1815]); [p[name:].v, [key](p), [value](p)]
 > ["Ada", ["name","born"], ["Ada",1815]]
 
-? my.mut(q= [x: 1, y: 2]); q.x+= 10; q
+? my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q
 > [x:11,y:2]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <- M]]
 > [6, [4,5,6], [1,4]]
 ```
 
-Brackets after a dot say what a thing has, or how it is to be: `x.[name:]` is the record of that part alone, where `x.name` is its value,
+Brackets after a dot say what a thing has, or how it is to be: `x.[name:]` is the record of that part alone, where `x[name:].v` is its value,
 `x.[name: value]` gives a new value with that part changed, and the options of a call stand there too.
 A step that does something has `(…)`, so a reader sees at a glance which one acts.
 
 ```text
 ? my.mut(server= [host: "db", port: 5432, secure: True]);
-? server.port
+? server[port:].v
 > 5432
 ? server.[port:]
 > [port:5432]
@@ -449,7 +449,7 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > [[3,1,2], [1,2,3]]
 ? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[(n):]+= 1); seen
 > [7:2,4:1]
-? my(price= [tea: 3, salt: null]); [price.salt, price.salt === null, sum([p | p <- [value](price), p !== null])]
+? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p | p <- [value](price), p !== null])]
 > [null,True,3]
 ? my(r= [5: "five", ([1, 2]): "a list"]); [r[5], r[[1, 2]], [key](r)]
 > ["five","a list", [5, [1,2]]]
@@ -696,7 +696,7 @@ text; the count is part of the result. A quoted text has to be there as it is wr
 ? r
 > [b"ID",3,name:b"Ada",age:36,b"rest"]
 
-? str(r.name) ~ " is " ~ str(r.age)
+? str(r[name:].v) ~ " is " ~ str(r[age:].v)
 > "Ada is 36"
 ```
 

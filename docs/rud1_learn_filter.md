@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -27,7 +27,7 @@ The script:
 my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <- stdin, for(word <- splitw(lower(line)), seen[(word):]+= 1));
-my(best= sort.[by: (e) -> [-e.v, e.k], size: o.n](seen));
+my(best= sort.[by: (e) -> [-e.v, e.k], size: o[n:].v](seen));
 for([word, count] <- best, sayf("%3d %s", count, word));
 0;
 ```
@@ -63,12 +63,12 @@ Output:
 Line by line:
 
 - `opt` reads the options: `[n: 3]` is an option given by its default, a whole number as 3 is;
-  `-n 5` gives `o.n` the value 5.
+  `-n 5` gives `o[n:].v` the value 5.
 - `seen` is a dictionary from a word to its count; `[:0]` makes it read 0 for a word not seen
   yet, so counting is just `+= 1`. A key that comes from data stands in parentheses, `[(word):]`.
 - `sort.[by: …]` sorts by what the function gives for each entry `e`, its key `e.k` and its
   value `e.v`: first the count, the larger one first (that is the `-`), then the word.
-- `size: o.n` says how many are wanted, at most. It is known before the sort starts, so `sort`
+- `size: o[n:].v` says how many are wanted, at most. It is known before the sort starts, so `sort`
   keeps only the best few while it reads, instead of putting all the words of a library in
   order for three of them. Fewer words than that is fine too.
 - `[word, count] <- best` gives the key and the value of each entry a name.
@@ -132,7 +132,7 @@ front page has it.
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
 [[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
-sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
+sort.[by: [-_1.v, _1.k], size: o[n:].v, tie: o[ties:].v, tie.column: -1](seen);  \\ topn
 [sayf("%2$3d %1$s", @_1) | seen];  \\ render
 0;  \\ explicit exit-value
 ```
@@ -173,7 +173,7 @@ What changed:
   it walks the words of that line, its own `_1`.
 - `splitw(lower(_1))` reads from the inside out: the line, in lower case, split into words.
 - `sort.[by: …](seen);`, a statement of its own, sorts `seen` itself and keeps in it what is left.
-- `tie: o.ties, tie.column: -1`: "cat" and "log" may come equally often, and then the alphabet alone decides
+- `tie: o[ties:].v, tie.column: -1`: "cat" and "log" may come equally often, and then the alphabet alone decides
   which one is shown. With `--ties` nobody is left out: all that equal the last one stay, by
   everything `by:` gives but the last thing, the word.
 - `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`

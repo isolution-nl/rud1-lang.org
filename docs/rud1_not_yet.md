@@ -1,6 +1,6 @@
 # rud1: what is to come
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 A program written from the spec can end in an error because the form is still to come. This
 file lists those forms by area, in the order of the spec: what rud1 says today,
@@ -89,7 +89,7 @@ The names of the binary operators run: `[rud1] _+_(1, 2) \\ 3`.
 | `my(L= [10, 20, 30]); L[1..]` | — | `1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` |
 | `[0..^3]` | — | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | — | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
-| `Map(["a", 42; "b", -1])` | — | `1:1 error undeclared 'Map'`; no `Map`: a dictionary is a record | `my.mut(m= [:]); m.[a:]= 42; m.a \\ 42` |
+| `Map(["a", 42; "b", -1])` | — | `1:1 error undeclared 'Map'`; no `Map`: a dictionary is a record | `my.mut(m= [:]); m[a:]= 42; m[a:].v \\ 42` |
 | `3 - 5` | is | `-2`, folded when compiled to a `sint`; `my(a= 3); a - 5` is the compile error `3 - 5 is below 0, no nat: write +a - b, or give it a slot of the type int` | `+3 - 5 \\ -2` |
 | `2^0.5` | to come | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | to come | `0.0` (to come: a negative zero) | — |

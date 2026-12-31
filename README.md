@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80av; released: 0.4.0)</small>
+<small>(v0.5.80aw; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -45,7 +45,7 @@ A small Unix filter, `topn.rud`: the words that come most often.
 my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 
 [[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
-sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
+sort.[by: [-_1.v, _1.k], size: o[n:].v, tie: o[ties:].v, tie.column: -1](seen);  \\ topn
 [sayf("%2$3d %1$s", @_1) | seen];  \\ render
 0;  \\ explicit exit-value
 ```
@@ -148,7 +148,7 @@ refused, before the program runs where that can be seen. A few fixed words are a
 **Names before places.** A record is read, changed and taken apart by its names.
 
 ```
-[rud1] my.mut(r= [name: "Ada", city: "London"]); r.city= "Paris"; r  \\ [name:"Ada",city:"Paris"]
+[rud1] my.mut(r= [name: "Ada", city: "London"]); r[city:]= "Paris"; r  \\ [name:"Ada",city:"Paris"]
 [rud1] my([city:, name:]= [name: "Ada", city: "Paris"]); name ~ " in " ~ city  \\ "Ada in Paris"
 ```
 

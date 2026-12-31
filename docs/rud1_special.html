@@ -192,7 +192,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run today too; what is to come is the
 document "Not yet".</em></p>
@@ -747,7 +747,7 @@ of <code>0177</code> the <code>0</code>, and the three bytes left over are an <c
 digits is a count or a repeat (<code>$dec[4]</code>, <code>$dec+</code>).</li>
 <li><strong>A part that is there 0 or 1 times is a list of rounds.</strong> <code>name:(a["\x{0}"])[=fname]</code>
 (with <code>=fname:C</code> before it) gives <code>name:[[b"name.txt\x{00}"]]</code> or <code>name:[]</code>: the value
-is <code>r.name[0][0]</code>.</li>
+is <code>r[name:].v[0][0]</code>.</li>
 <li><strong>A required round may be empty.</strong> <code>(%[0..9]*)+</code> on <code>x</code> is one empty round, no <code>error</code>:
 with <code>x*</code> after it for the <code>x</code>, <code>[[[b""]],b"x"]</code>. The empty round that ends an open repeat
 shows in the uncondensed tree only.</li>
@@ -816,7 +816,7 @@ stays out of the result (but entry 17).</li>
 <h2 id="the-language">The language</h2>
 <ol start="29">
 <li><strong>A list that holds an undefined element is not a plain value.</strong> Showing it whole ends
-the program (<code>we exited &lt;missing(…)&gt;</code>); <code>is_defined(r.name)</code> on it works.</li>
+the program (<code>we exited &lt;missing(…)&gt;</code>); <code>is_defined(r[name:].v)</code> on it works.</li>
 <li><strong>gp's <code>v[^i]</code> has no counterpart.</strong> In gp <code>[10, 20, 30][^2]</code> is <code>[10, 30]</code> (run); here
 <code>^</code> before a name is the outer-name prefix, and <code>v[^1]</code> is the compile error "'^' needs
 a name". Write <code class="long">[v[i] | i &lt;- [0..#v-1], 1 != i]</code>.</li>
@@ -909,7 +909,7 @@ piece and used in the next (<code>t{ a[=n]}</code> alone is a compile error). A 
 template is an <code>error</code> at run time, a compile error when every part is a literal.</li>
 <li><strong>A text field is <code>[byte]</code>, not a <code>str</code>.</strong> <code class="long">unpack(b"\x{02}hi", t{name:C/<wbr>a})</code> is
 <code>[2, name:b"hi"]</code>: what was read is bytes, and nothing says they are UTF-8.
-<code>str(r.name)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
+<code>str(r[name:].v)</code> is the checked way to a <code>str</code> (an <code>error</code> when they are not). Hex digits
 (<code>h</code>, <code>H</code>) are a <code>str</code>. On a <code>str</code>, <code>unpack("hi", t{a2})</code>, it is a <code>str</code>:
 the data is read by grapheme clusters.</li>
 <li><strong><code>C3</code> is a list, and so is <code>C1</code>.</strong> A count on a number code gives a list of that many

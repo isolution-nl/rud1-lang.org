@@ -39,7 +39,7 @@ hi
 
 - Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable of its first
   value's type, here `uint` (`int n= 0`, `rat n= 0`, `any n= 0` take more), `n+= 1`; `~` joins
-  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r.a`, its names `[key](r)`),
+  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r[a:].v`, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
   `my(.alias up= str.[case: upper])` another name for a function), `use(csv)` (a module, its names under its
@@ -86,7 +86,7 @@ row is a form and the core's form it is another way of writing.
 - `s128()`: a native type (s8 to s128, u8 to u128), as a value
   e.g. `s128()` is `s128()`
 
-### bare_000: embed and the name spaces env, fs, process, sys (A98.1; queue 175)
+### bare_000: embed and the name spaces env, fs, process, sys
 
 - `embed("data.txt")` (the core's `._embed("data.txt")`): the file's content as a value, read when compiled
   (it reads a file beside the program)
@@ -101,7 +101,7 @@ row is a form and the core's form it is another way of writing.
 - `sys.arg` (the core's `._sys.arg`): the program's arguments, a [str]; sys.program its path, sys.exit.max the largest exit value, sys.signal.kill a signal's number, sys.fd.max; read only
   e.g. `#sys.arg` is `0`
 
-### bare_001: the bare I/O on the standard handles (A105)
+### bare_001: the bare I/O on the standard handles
 
 - `say(a, b)` (the core's `._stdout._say(a, b)`): writes its arguments' texts and a line end to standard output; its value is its last argument
   e.g. `my(r= say("a", "b")); r` is `"b"`
@@ -120,7 +120,7 @@ row is a form and the core's form it is another way of writing.
 - `pipe()` (the core's `._pipe()`): a fresh anonymous pipe at a child-process's start, the starter's end in its handle (c.out)
   (it starts a child-process: see the idioms)
 
-### bare_002: the loops and the jumps (A87.1, A87.6, A87.7, A105)
+### bare_002: the loops and the jumps
 
 - `while(c, s)` (the core's `{c}._while(s)`): runs s as long as c is True
   e.g. `my.mut(i= 1); while(i < 100, i*= 2); i` is `128`
@@ -145,7 +145,7 @@ row is a form and the core's form it is another way of writing.
 - `return(v)` (the core's `._return(v)`): ends the function with v; a leave never crosses a function boundary
   e.g. `my(f(L)= { for(x <- L, if(x > 2, return(x))); 0 }); f([1, 5, 9])` is `5`
 
-### bare_003: words for a text, lower, upper and splitw (AVC, 2026-12-28)
+### bare_003: words for a text, lower, upper and splitw
 
 - `lower(x)` (the core's `str.[case: lower](x)`): x in lower case, as str.[case: lower](x); of a [byte] the letters A to Z only; a program may define its own
   e.g. `lower("MÜNCHEN")` is `"münchen"`
@@ -165,7 +165,7 @@ row is a form and the core's form it is another way of writing.
 - `grapheme(s)` (the same as `s._grapheme()`): the characters (grapheme clusters) of the str s, a list of str; L._join("") joins them back
   e.g. `grapheme("née")` is `["n","é","e"]`
 - `unicode(c)` (the same as `c._unicode()`): what Unicode says of the code point c, a record (name, category, decomposition); the code point of a name
-  e.g. `unicode(65).name` is `"LATIN CAPITAL LETTER A"`
+  e.g. `unicode(65)[name:].v` is `"LATIN CAPITAL LETTER A"`
 - `NFC(s)` (the same as `s._NFC()`): s in Unicode normalization form C, composed
   e.g. `NFC("e\u{301}") == "é"` is `True`
 - `NFD(s)` (the same as `s._NFD()`): s in Unicode normalization form D, decomposed
@@ -192,8 +192,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `not(1 > 2)` is `True`
 - `xor(a, b)` (the same as `a._xor(b)`): True when exactly one is True
   e.g. `xor(True, False)` is `True`
-- `guard(x, h)` (the same as `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e.text its message)
-  e.g. `guard(1 / 0, (e) -> "failed: " ~ e.text)` is `"failed: 1 / 0: division by zero"`
+- `guard(x, h)` (the same as `x._guard(h)`): x, or h's value when x is an error (h a value or a lambda taking the error, e[text:].v its message)
+  e.g. `guard(1 / 0, (e) -> "failed: " ~ e[text:].v)` is `"failed: 1 / 0: division by zero"`
 - `is_defined(x)` (the same as `x._is_defined()`): whether x is a value: False past the end of an input, and of a .mut name not set yet; null is a value, is_null(x) asks for it
   e.g. `[is_defined(null), str.index("banana", "x") === null]` is `[True,True]`
 - `is_null(x)` (the same as `x._is_null()`): whether x is null
@@ -205,15 +205,15 @@ row is a form and the core's form it is another way of writing.
 - `warn(x)` (the same as `x._warn()`): writes x to standard error, with the time and the place; its value x; logger.info(x), logger.debug(x), … have levels, a name and a handle of their own (logger.[name: "shop", level: debug, to: h]); the bit functions come with use(bit, __MAIN__)
   e.g. `warn("careful")` is `"careful"`
 - `error(x)` (the same as `x._error()`): an error with the message x, which a guard catches
-  e.g. `guard(error("bad"), (e) -> e.text)` is `"bad [E0a41c9]"`
+  e.g. `guard(error("bad"), (e) -> e[text:].v)` is `"bad [E0a41c9]"`
 - `errorf(f, a)` (the same as `f._errorf(a)`): an error with a message by a format, as str._printf
-  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e.text)` is `"bad 3 of x [E0a08f2]"`
+  e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e[text:].v)` is `"bad 3 of x [E0a08f2]"`
 - `len(x)` (the same as `x._len()`): the length, as #x: a str's in grapheme clusters
   e.g. `len("née")` is `3`
 - `pack(x, t)` (the same as `x._pack(t)`): the bytes a template t{…} writes of a value
   e.g. `pack([n: 12, m: 34], t{n:$uint "," m:$uint})` is `b"12,34"`
 - `open(p)` (the same as `p._open()`): a file opened for reading (a handle); an error when it is not there
-  e.g. `guard(open("/no/such/file"), (e) -> e.text)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
+  e.g. `guard(open("/no/such/file"), (e) -> e[text:].v)` is `"open(\"/no/such/file\"): no such file or folder [file.missing]"`
 - `signal()`: the signals by name, as numbers
   e.g. `signal.term` is `15`
 - `repeat(s, k)` (the same as `s._repeat(k)`): s repeated k times, as s ~* k
@@ -248,8 +248,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `round.half.even(5/2)` is `2`
 - `mark.[once: True](k, x)`: a mark by a literal key, written once for this place, by the option once; mark.[once: True, if: c](k, x) the first time c holds
   (its value is only compared with 0)
-- `r.k, r[k], r.[k:]`: the value of the part k of the record r; r[k] by a key that comes from data, of any type; r.[k:] the record of that part alone
-  e.g. `my(r= [a: 1, b: 2], k= "b"); [r.a, r[k], r.[a:]]` is `[1,2, [a:1]]`
+- `r[k:].v, r[(k):].v, r[k:]`: the value of the key k of the record r, read by its colon; r[(k):].v by a key that comes from data, of any type; r[k:] the record of that part alone
+  e.g. `my(r= [a: 1, b: 2], k= "b"); [r[a:].v, r[(k):].v, r[a:]]` is `[1,2, [a:1]]`
 - `dict(x)` (the same as `x._dict()`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
 - `set(x)` (the same as `x._set()`): L sorted by cmp, each element once
@@ -258,15 +258,15 @@ row is a form and the core's form it is another way of writing.
   e.g. `opt.usage([n: 10], [word: str])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a template (re"…", t{…}) or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
-- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply; generation 68, ZN; queue 594)
+- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
   e.g. `my(L= [1, 2, 3]); apply(L, (x) -> x^2)` is `[1,4,9]`
-- `await(L, @mode[...1])` (the same as `L._await(@mode[...1])`): a run's result, or a list's by its mode (A72, A73.4; spec §9a): L._await(), L._await("first_ok")
+- `await(L, @mode[...1])` (the same as `L._await(@mode[...1])`): a run's result, or a list's by its mode (spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
 - `binand(num a, num b)` (the same as `num a._binand(num b)`): the bits of a and b both set; a negative number as in two's complement
   e.g. `._binand(12, 10)` is `8`
 - `binnot(num a)` (the same as `num a._binnot()`): every bit flipped, two's complement
   e.g. `._binnot(5)` is `-6`
-- `binomial(num n, num k)` (the same as `num n._binomial(num k)`): the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial; AHO)
+- `binomial(num n, num k)` (the same as `num n._binomial(num k)`): the binomial coefficient of whole numbers n and k, n negative too, 0 for k below 0 (gp's binomial)
   e.g. `binomial(5, 2)` is `10`
 - `binor(num a, num b)` (the same as `num a._binor(num b)`): the bits of a or b set
   e.g. `._binor(12, 10)` is `14`
@@ -274,7 +274,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `._binxor(12, 10)` is `6`
 - `bitand(num a, num b)` (the same as `num a._bitand(num b)`): the same as binand (gp's name)
   e.g. `._bitand(12, 10)` is `8`
-- `bitclear(num x, num n)` (the same as `num x._bitclear(num n)`): x with bit n off; binxor, for no number of all but one bit (A03)
+- `bitclear(num x, num n)` (the same as `num x._bitclear(num n)`): x with bit n off; binxor, for no number of all but one bit
   e.g. `._bitclear(15, 1)` is `13`
 - `bitflip(num x, num n)` (the same as `num x._bitflip(num n)`): x with bit n the other way
   e.g. `._bitflip(8, 0)` is `9`
@@ -292,85 +292,85 @@ row is a form and the core's form it is another way of writing.
   e.g. `._bitxor(12, 10)` is `6`
 - `call(f, L)` (the same as `f._call(L)`): f with the elements of L as its arguments, f(@L)
   e.g. `call(max, [2, 9])` is `9`
-- `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them (ATH, batch 125): "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
+- `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
   e.g. `#[str](cat([,]))` is `0`
-- `ceil(num x, num @step[...1])` (the same as `num x._ceil(num @step[...1])`): the least whole number not below x; with a step, the least multiple of it (UF, VA)
+- `ceil(num x, num @step[...1])` (the same as `num x._ceil(num @step[...1])`): the least whole number not below x; with a step, the least multiple of it
   e.g. `ceil(-1/2)` is `0`
-- `centerlift(m)` (the same as `m._centerlift()`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift; AHP)
+- `centerlift(m)` (the same as `m._centerlift()`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift)
   e.g. `centerlift(Mod(6, 7))` is `-1`
-- `cmp(a, b)` (the same as `a._cmp(b)`): -1, 0 or 1 by the order of comparable items (AKP, 2026-12-09), 0 exactly when a === b (A103); two kinds, or two numbers not told apart, are an error
+- `cmp(a, b)` (the same as `a._cmp(b)`): -1, 0 or 1 by the order of comparable items, 0 exactly when a === b; two kinds, or two numbers not told apart, are an error
   e.g. `cmp(1, 2)` is `-1`
 - `col(v)` (the same as `v._col()`): the column of v: a list of one-element rows (spec §7)
   e.g. `my(v= [1, 2]); col(v)` is `[[1], [2]]`
-- `convert(x, p)` (the same as `x._convert(p)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on (A05.8); x a str or a [byte], the result a [byte]
+- `convert(x, p)` (the same as `x._convert(p)`): x through the pair p= [r, w]: read by r, written by w, its named fields passed on; x a str or a [byte], the result a [byte]
   e.g. `my(s= "2026-31"); convert(s, [t{y:$uint "-" d:$uint}, t{d:$uint "/" y:$uint}])` is `b"31/2026"`
 - `dot(v, w)` (the same as `v._dot(w)`): the sum of the products of the elements of v and w at each place
   e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
 - `except(s, t)` (the same as `s._except(t)`): the elements of the list s that are not in t, each once, in the order of s; of a set a set
   e.g. `["web", "db", "mail"]._except(["db"])` is `["web","mail"]`
-- `floor(num x, num @step[...1])` (the same as `num x._floor(num @step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it (UF, VA)
+- `floor(num x, num @step[...1])` (the same as `num x._floor(num @step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it
   e.g. `floor(-1/2)` is `-1`
 - `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
-- `gcd(num x, num y)` (the same as `num x._gcd(num y)`): the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd([num] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+- `gcd(num x, num y)` (the same as `num x._gcd(num y)`): the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd([num] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd)
   e.g. `gcd(12, 18)` is `6`
 - `has(s, x)` (the same as `s._has(x)`): whether x is an element of the list or the set s, == to one of them; a value of another kind never is
   e.g. `[[1, 2]._has(2), [1, 2]._has("2"), set(["a", "b"])._has("b")]` is `[True,False,True]`
 - `intersect(s, t)` (the same as `s._intersect(t)`): the elements in both the list s and t, each once, in the order of s; of a set a set
   e.g. `[3, 1, 2, 1]._intersect([1, 2, 7])` is `[1,2]`
-- `key(x)` (the same as `x._key()`): the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; [key](r) is the keys of a record (AUV)
+- `key(x)` (the same as `x._key()`): the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; [key](r) is the keys of a record
   e.g. `my(r= [a: 1, 5: 2]); [key](r)` is `["a",5]`
-- `lcm(num x, num y)` (the same as `num x._lcm(num y)`): the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm([num] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
+- `lcm(num x, num y)` (the same as `num x._lcm(num y)`): the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm([num] L) of a list's elements; never negative, 0 with a 0 (gp's lcm)
   e.g. `lcm(4, 6)` is `12`
-- `lift(m)` (the same as `m._lift()`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
+- `lift(m)` (the same as `m._lift()`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift)
   e.g. `lift(Mod(-1, 7))` is `6`
-- `logint(num x, num b)` (the same as `num x._logint(num b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint; AHO)
+- `logint(num x, num b)` (the same as `num x._logint(num b)`): the greatest whole e with b^e <= x, x above 0, b a whole number from 2, exact (gp's logint)
   e.g. `logint(1000, 10)` is `3`
-- `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool; ASI 2); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w (queue 166); "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name (batch 130): its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2 (queue 155)
+- `opt(args, spec, @operands[...1])` (the same as `args._opt(spec, @operands[...1])`): the options in args by spec, a record of options by their long names, each [short: "n", type: uint(), default: 10], or its default alone, [n: 10] (a one-letter name its own short option, the type from the value: uint, sint, str, False a bool); short: and default: may be left out, type: is a type by its name, str (when left out), uint, sint or bool, or a native type, s8 to u128 (a value outside its range is a wrong argument); one without default: is required, a bool one takes no value and is False when not given. The value: spec's names with their values, and the names of the operands with theirs. Written -n V, -nV, --name V, --name=V, a bool one -v or --name, bool ones bundled, -lw for -l -w; "--" ends the options, and so does the first operand ("-" is one). operands: a record too, each operand by its name: its type, [file: str], for one that must be there; its default, [out: "-"], for one that may be left out; a list of its type, [file: [str]], for any number, last; none when left out. A wrong argument (an unknown option, one given twice, one without its value, a value not of its type, a valued one in a bundle, a required one missing, an operand too many or too few): on standard error the program's name and what is wrong, then the usage line (opt.usage), and the program ends with status 2
   e.g. `opt(["-n", "5", "x"], [n: 10], [word: str])` is `[n:5,word:"x"]`
 - `prod(L, @f[...1])` (the same as `L._prod(@f[...1])`): the product of the elements of L, or of f[0] of each; 1 for none
   e.g. `prod([1, 2, 3, 4])` is `24`
 - `random(L, seed= oo, num grid= oo)` (the same as `L._random(seed= oo, num grid= oo)`): one element of the list L, each as likely: random([1 .. 6]) a throw of a die, random(["red", "blue"]) a colour. For more than one, or for draws that can be repeated, take a source and draw from it: L._random(seed: 1), whose ._shift() is the next draw and ._shift(n) the next n
   e.g. `random(["red", "red"])` is `"red"`
-- `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record [:] (AUV)
+- `record(x)` (the same as `x._record()`): a list whose every element has a key, as a type: my(record r= …); record(x) is x as one, an empty list the empty record [:]
   e.g. `my(L= []); record(L)` is `[:]`
-- `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics (AFW A, 2026-12-01): no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too (AUY, batch 136)
+- `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics: no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too
   e.g. `my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole` is `[False,True]`
 - `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
-- `round(num x, num @step[...1])` (the same as `num x._round(num @step[...1])`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it (UF, VA)
+- `round(num x, num @step[...1])` (the same as `num x._round(num @step[...1])`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
   e.g. `round(5/2)` is `2`
 - `scan(L, f, @a[...1])` (the same as `L._scan(f, @a[...1])`): the values a fold passes through, one per element of L
   e.g. `scan([1, 2, 3], (a, b) -> a + b)` is `[1,3,6]`
-- `select(L, f)` (the same as `L._select(f)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(select(L, f), g) as [g(x) | x <- L, f(x)] (gp's select; ZN; queue 594)
+- `select(L, f)` (the same as `L._select(f)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(select(L, f), g) as [g(x) | x <- L, f(x)] (gp's select)
   e.g. `my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)` is `[2,4]`
 - `shift(num x, num n)` (the same as `num x._shift(num n)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
-- `sort(L, @f[...1])` (the same as `L._sort(@f[...1])`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values (ASH 63 to 66); with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L._sort();, the my.mut name L gets it. Options stand before the list (ATG, batch 125): sort.[by: -_1.v](L) by what each element gives, computed once, (>) before a key downward, of any type (AWS, batch 144): sort.[by: [(>)#_1, _1]](L) the longest first, then by the alphabet, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
+- `sort(L, @f[...1])` (the same as `L._sort(@f[...1])`): L in order; without a comparison any values in one line: null, bool, numbers, str, [byte], lists, records, functions, handles, each kind by its values; with f by f[0], which decides alone; stable: equal elements (1 and 1.0) keep their order; a dictionary by key, then value, the keys kept; f gets its elements, .k and .v; the value is a list of its own, L stays as it is; as a statement, sort(L); or L._sort();, the my.mut name L gets it. Options stand before the list: sort.[by: -_1.v](L) by what each element gives, computed once, (>) before a key downward, of any type: sort.[by: [(>)#_1, _1]](L) the longest first, then by the alphabet, sort.[size: n](L) the first n at most, which costs less than sorting all and of a stream keeps only those in memory, sort.[size: n, tie: True](L) also those equal to the last one, so that nothing is left out by chance (tie.column: k, equal in the first k things of by:, -k: in all but the last k); also L._sort.[by: …]()
   e.g. `sort([3, 1, 2])` is `[1,2,3]`
-- `sqrtint(num x)` (the same as `num x._sqrtint()`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint; AHO)
+- `sqrtint(num x)` (the same as `num x._sqrtint()`): the greatest whole number whose square is not above x, x not below 0 (gp's sqrtint)
   e.g. `sqrtint(99)` is `9`
-- `sqrtnint(num x, num k)` (the same as `num x._sqrtnint(num k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint; AHO)
+- `sqrtnint(num x, num k)` (the same as `num x._sqrtnint(num k)`): the whole k-th root of x, the greatest whole number whose k-th power is not above x, x not below 0, k from 1 (gp's sqrtnint)
   e.g. `sqrtnint(1000, 3)` is `10`
-- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match, a re.match as match gives it (m[0] its first capture, m[y:].v the one named y), its value, of s's kind, put in as it is (queue 384, as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
+- `subst(s, r, t= oo, count= oo)` (the same as `s._subst(r, t= oo, count= oo)`): s with each match of the template r, a regex or a t{…} (the first count of them) replaced by the rewrite t, in which \0 is the whole match, \1 to \9 the groups of a regex and \\ a backslash (RE2's); t is of s's kind, str or [byte]; or t a function, called with each match, a re.match as match gives it (m[0] its first capture, m[y:].v the one named y), its value, of s's kind, put in as it is (as Python's re.sub with a function). With a record in the place of r, s with each key changed into its value, the longest key that stands there first, each place of s looked at once, so what is put in is not changed again: the "&" of "&lt;" stays as it is. A str is read by characters, a [byte] by bytes
   e.g. `subst("ann@ bob@", re"(\w+)@", q"[\1]")` is `"[ann] [bob]"`
 - `sum(L, @f[...1])` (the same as `L._sum(@f[...1])`): the sum of the elements of L, or of f[0] of each; 0 for none
   e.g. `sum([1, 2, 3])` is `6`
 - `swap(v, r1, r2)` (the same as `v._swap(r1, r2)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
   e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
-- `t(M)` (the same as `M._t()`): M._t() is M\, as transpose (A94.8)
+- `t(M)` (the same as `M._t()`): M._t() is M\, as transpose
   e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
 - `tr(s, from, to)` (the same as `s._tr(from, to)`): s with each character that stands in from changed into the one at the same place in to; the others stay. Both are a text, or a list of characters, so a range is written as the language has it: ["a" .. "z"]. The two are of one length. Of a [byte] s the bytes
   e.g. `"banana"._tr("abn", "ABN")` is `"BANANA"`
 - `transpose(M)` (the same as `M._transpose()`): M\ by name (gp mattranspose)
   e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
-- `truncate(num x, num @step[...1])` (the same as `num x._truncate(num @step[...1])`): x without its fraction, towards 0; with a step, the multiple of it towards 0 (UF, VA)
+- `truncate(num x, num @step[...1])` (the same as `num x._truncate(num @step[...1])`): x without its fraction, towards 0; with a step, the multiple of it towards 0
   e.g. `truncate(-7/2)` is `-3`
 - `union(s, t)` (the same as `s._union(t)`): the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: [key](r) and [value](r) are the lists of what it holds
   e.g. `[1, 2]._union([3, 2, 5])` is `[1,2,3,5]`
-- `valuation(num x, num p)` (the same as `num x._valuation(num p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation; AHO)
+- `valuation(num x, num p)` (the same as `num x._valuation(num p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation)
   e.g. `valuation(48, 2)` is `4`
-- `value(x)` (the same as `x._value()`): the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; [value](r) is the values of a record (AUV)
+- `value(x)` (the same as `x._value()`): the value of an element of a record, or of a record of one part, e.v for short; of a record of more parts the list of their values; as a type any value; [value](r) is the values of a record
   e.g. `my(r= [a: 1, 5: 2]); [value](r)` is `[1,2]`
 
 ## Idioms
@@ -399,7 +399,7 @@ my(tens(x)= x * 10);
 
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
 numbers on all the lines left.
-Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r.city` its
+Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r[city:].v` its
 value, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
 stand there too, `sort.[by: -_1, size: 10](L)` (`(>)` before a key goes downward, of any type: `sort.[by: [(>)#_1, _1]](L)`), `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
@@ -538,7 +538,7 @@ make ended with 2
 ```
 
 Exit statuses: `exit(n)` ends the program with status n; an error that nothing guards is
-status 1, a wrong argument to `opt` status 2; `guard(x, (e) -> …)` catches an error, `e.text` its
+status 1, a wrong argument to `opt` status 2; `guard(x, (e) -> …)` catches an error, `e[text:].v` its
 message:
 
 ```sh
@@ -648,7 +648,7 @@ A definition with a type adds a case: to a name of an outer block, and, for a ty
 `say`, …); every other value goes on to the core's. A module gives its own types their methods the same way, and they come along with `use`:
 
 ```sh
-$ rud1 -e 'type gauss= new [re: int, im: int]; my(abs(gauss g)= sqrt(g.re^2 + g.im^2)); my(g= gauss([re: 3, im: 4])); say(abs(g), " ", g._abs(), " ", apply([g, -7], abs));'
+$ rud1 -e 'type gauss= new [re: int, im: int]; my(abs(gauss g)= sqrt(g[re:].v^2 + g[im:].v^2)); my(g= gauss([re: 3, im: 4])); say(abs(g), " ", g._abs(), " ", apply([g, -7], abs));'
 5 5 [5,7]
 ```
 
@@ -675,7 +675,7 @@ text, `sqrt(num x)` a bool as 0 or 1, and a type of your own by its caster. One 
 `split` and `subst` have a case for `str` and one for `[byte]`, so there you write the cast:
 
 ```sh
-$ rud1 -e 'type person= new [name: str]; .str. { person= _1.name }; my(p= person([name: "Ada"])); say([join([p, p], " and "), upper(str(p))]);'
+$ rud1 -e 'type person= new [name: str]; .str. { person= _1[name:].v }; my(p= person([name: "Ada"])); say([join([p, p], " and "), upper(str(p))]);'
 ["Ada and Ada","ADA"]
 $ rud1 -e 'my(n= 1234); say(upper(n));'
 1:18 error upper(n): n is no str and no bytes, and none casts: write upper(str(n))

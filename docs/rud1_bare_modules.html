@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones, and every method its bare name, made from
 its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
@@ -203,11 +203,11 @@ document is written with them; a program skips one with
 one. Each table shows a form with the module and without it. Made from
 the modules' doc comments.</p>
 <h2
-id="bare_000-embed-and-the-name-spaces-env-fs-process-sys-a981-queue-175"><code>bare_000</code>:
-embed and the name spaces env, fs, process, sys (A98.1; queue 175)</h2>
-<p>Every method of the language has its bare name by itself (ASH
-addition 104): <code>f(x, …)</code> is <code>x._f(…)</code>, the value
-first, <code>sort(L)</code> is <code>L._sort()</code>,
+id="bare_000-embed-and-the-name-spaces-env-fs-process-sys"><code>bare_000</code>:
+embed and the name spaces env, fs, process, sys</h2>
+<p>Every method of the language has its bare name by itself:
+<code>f(x, …)</code> is <code>x._f(…)</code>, the value first,
+<code>sort(L)</code> is <code>L._sort()</code>,
 <code>fold(L, f, a)</code> is <code>L._fold(f, a)</code>,
 <code>exit(n)</code> ends the program. No list says so, the definitions
 do. The bare modules give only what no method of a value says: this one
@@ -216,12 +216,11 @@ do. The bare modules give only what no method of a value says: this one
 <code>fs</code>, <code>process</code> and <code>sys</code>.
 <code>my(…)</code>, with its chain (<code>my.mut(…)</code>,
 <code>my.sint(…)</code>, …), <code>use(…)</code> and <code>no(…)</code>
-are the core's own names (T04, batch 111): reserved, one fixed meaning,
-there whether this module is loaded or not. So are the types,
-<code>str</code>, <code>uint</code>, the short <code>int</code>,
-<code>nat</code>, <code>rat</code>, the native <code>s8</code> to
-<code>s128</code> and <code>u1</code> to <code>u128</code> (batch
-117).</p>
+are the core's own names: reserved, one fixed meaning, there whether
+this module is loaded or not. So are the types, <code>str</code>,
+<code>uint</code>, the short <code>int</code>, <code>nat</code>,
+<code>rat</code>, the native <code>s8</code> to <code>s128</code> and
+<code>u1</code> to <code>u128</code>.</p>
 <p>A scope's rules come from the core, from where they stand to the end
 of the block and in the blocks inside it, tightened only
 (<code>mut= True</code> below a <code>False</code> is a compile error):
@@ -234,7 +233,7 @@ there: an <code>exit(n)</code> written in the scope gives the error
 wants. rud1's own startup and modules are not bound by a program's
 rules. Naming rules (a prefix, a case per kind of name) are style, left
 to a site's style check outside the compiler,
-<code>rud1 --check-style</code> (A98.2).</p>
+<code>rud1 --check-style</code>.</p>
 <p>Skipped, <code>embed("f")</code> gives "undeclared 'embed'";
 <code>._embed("f")</code> names it for sure.</p>
 <div class="tw"><table class="key">
@@ -276,31 +275,31 @@ sys.now())</td>
 </tbody>
 </table></div>
 <h2
-id="bare_001-the-bare-io-on-the-standard-handles-a105"><code>bare_001</code>:
-the bare I/O on the standard handles (A105)</h2>
+id="bare_001-the-bare-io-on-the-standard-handles"><code>bare_001</code>:
+the bare I/O on the standard handles</h2>
 <p>The core has the standard handles' methods only:
 <code>._stdout._say(…)</code>, <code>._stdout._print(…)</code>,
 <code>._stdout._write(s)</code>, <code>._stdin._read()</code>,
-<code>str(stdin)</code> (its next item, ASH 97; the items to the end are
-<code>[str](stdin)</code>, ASH 87), and <code>._stdout._flush()</code>;
-this module gives the bare spellings, each another way of writing its
-method; <code>sayf</code> and <code>printf</code> too, for
+<code>str(stdin)</code> (its next item; the items to the end are
+<code>[str](stdin)</code>), and <code>._stdout._flush()</code>; this
+module gives the bare spellings, each another way of writing its method;
+<code>sayf</code> and <code>printf</code> too, for
 <code>._stdout._sayf(f, …)</code> and
-<code>._stdout._printf(f, …)</code> (ALS, 2026-12-09, the author: "Where
-our bare say exists, our bare sayf should always also exist."). Inside a
-DEBUG block <code>say</code>, <code>print</code>, <code>sayf</code> and
-<code>printf</code> are the debug handle's (A76.2).</p>
-<p>A leading <code>._</code> names the language's own (2026-11-26):
+<code>._stdout._printf(f, …)</code>: where there is a bare
+<code>say</code>, there is a bare <code>sayf</code>. Inside a DEBUG
+block <code>say</code>, <code>print</code>, <code>sayf</code> and
+<code>printf</code> are the debug handle's.</p>
+<p>A leading <code>._</code> names the language's own:
 <code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
 <code>._now</code>, …, and the core's and this module's top names,
 <code>._say(…)</code> this module's <code>say</code> even where a
 program binds its own; skipped, <code>._say(1)</code> gives "undeclared
 '._say'".</p>
 <p>The standard handles themselves, <code>stdin</code>,
-<code>stdout</code>, <code>stderr</code>, are this module's too (queue
-175, the author, 2026-12-02), the core's <code>._stdin</code>,
-<code>._stdout</code>, <code>._stderr</code>; and <code>pipe()</code>
-(AOD addition 4, queue 363), the core's <code>._pipe()</code>.</p>
+<code>stdout</code>, <code>stderr</code>, are this module's too, the
+core's <code>._stdin</code>, <code>._stdout</code>,
+<code>._stderr</code>; and <code>pipe()</code>, the core's
+<code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
 <code>stdout._say(1)</code> "undeclared 'stdout'";
 <code>._stdout._say(1)</code> names it for sure, and a program may still
@@ -354,18 +353,16 @@ reads, the starter writing, ._pipe.writer() one the child writes,
 </tr>
 </tbody>
 </table></div>
-<h2
-id="bare_002-the-loops-and-the-jumps-a871-a876-a877-a105"><code>bare_002</code>:
-the loops and the jumps (A87.1, A87.6, A87.7, A105)</h2>
+<h2 id="bare_002-the-loops-and-the-jumps"><code>bare_002</code>: the
+loops and the jumps</h2>
 <p>The core has the methods only; this module gives the bare spellings
 no definition of a method says: <code>for(x &lt;- L, s)</code> binds a
 name, <code>while(c, s)</code> takes its condition again each round, and
 a jump belongs to no value. The other forms, <code>if(c, a, b)</code>,
 <code>and(a, b)</code>, <code>guard(x, h)</code>,
 <code>is_defined(x)</code>, are methods and have their bare names by
-themselves (ASH addition 104), with the method's laziness
-(<code>and(a, b)</code> evaluates <code>b</code> only where
-<code>a</code> is True).</p>
+themselves, with the method's laziness (<code>and(a, b)</code> evaluates
+<code>b</code> only where <code>a</code> is True).</p>
 <p>Skipped, <code>while(c, s)</code> gives "undeclared 'while'",
 <code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
 of the names itself:
@@ -439,8 +436,8 @@ the same)</td>
 </tbody>
 </table></div>
 <h2
-id="bare_003-words-for-a-text-lower-upper-and-splitw-avc-2026-12-28"><code>bare_003</code>:
-words for a text, lower, upper and splitw (AVC, 2026-12-28)</h2>
+id="bare_003-words-for-a-text-lower-upper-and-splitw"><code>bare_003</code>:
+words for a text, lower, upper and splitw</h2>
 <p>Three short names for what every filter does: a text in lower or in
 upper case, and its words. They are no more than convenience, so they
 stand here and not in the core: <code>lower(s)</code> is
