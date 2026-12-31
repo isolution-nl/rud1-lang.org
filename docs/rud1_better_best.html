@@ -190,9 +190,9 @@
 <link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
 <blockquote>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. We want to be good, and better is in the eye
 of the beholder. (The author.)</p>
@@ -770,25 +770,21 @@ function as a value. The names are sealed: a script can't rebind <code>_+_</code
 The spec's example of what sealing prevents: <code>_+_</code> rebound to a concatenation. Status: the
 binary names as values are built; the prefix names (<code>-_</code>, <code>#_</code>) and operators declared by
 a module are not.</p>
-<h2 id="17-placeholders-make-a-function-of-an-argument">17. Placeholders make a function of an argument</h2>
-<p><code>_1</code>, <code>_2</code>, … inside an argument turn that argument into a function of as many parameters
-as the highest number. The function is the whole argument the placeholder stands in, and a
-call around a placeholder takes it as its own argument: <code>h(_1) + 1</code> is <code>h(x -&gt; x) + 1</code>.
-The second line shows both readings; here they happen to agree, and the compiler still warns
-on <code>h(_1) + 1</code>, since a bare placeholder argument of a call that is itself an operand or an
-argument is seldom meant so. Scala's <code>List(1, 2, 3).map(_ * 10)</code> gives
+<h2 id="17-placeholders-make-a-function-of-an-argument">17. <code>_1</code> is an argument of the function around it</h2>
+<p>Where a function is asked for, <code>_1</code>, <code>_2</code>, … make one of what is written there, of as many parameters
+as the highest number: <code>apply(L, h(_1) + 1)</code> is <code>apply(L, x -&gt; h(x) + 1)</code>. Elsewhere <code>_1</code> belongs to what stands
+around it, a method, a caster, a walk. <code>^_1</code> is the <code>_1</code> one function further out, as in the second line, where
+<code>^_1</code> is the item of the outer list. Scala's <code>List(1, 2, 3).map(_ * 10)</code> gives
 <code>List(10, 20, 30)</code>, Elixir's <code class="long">Enum.map([1,2,3], &amp;(&amp;1 * 10))</code> gives <code>[10, 20, 30]</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sum([1..10], _1^2), fold([1, 2, 3], _1 + 2 * _2)]</code></td><td class="r"><code>[385,11]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\&gt; [2,2]
-1:29 warning: &#39;_1&#39; alone makes the argument of &#39;h&#39; the function x -&gt; x: for a function of the whole, write &#39;x -&gt; …&#39; around the call [W0e88ef]</code></td><td class="r"></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 | [1, 2]] | [3, 4]]]</code></td><td class="r"><code>[[21,31], [[3,6], [4,8]]]</code></td></tr>
 </table></div>
-<p>Where it matters, the arrow form names the variable: <code>d -&gt; h(d) + 1</code>. The handler of
+<p>Where a name reads better, the arrow gives one: <code>d -&gt; h(d) + 1</code>. The handler of
 <code>guard</code> is the exception: <code>_1</code> there is the failed result itself (<code>guard(v[i], str(_1))</code>).</p>
 <p>Reason (history, generation 12): rud1 is to be as short as gp, whose iterator forms
-(<code>sum(i=1, 10, i^2)</code>) win otherwise; on the extent: "no rule without a delimiter is right
-in every nesting, this one is short". Status: built. A policy switch on placeholders is
-proposed.</p>
+(<code>sum(i=1, 10, i^2)</code>) win otherwise; the first rule, the nearest call
+takes it, made <code>h(_1) + 1</code> something nobody meant, so now the place tells. Status: built.</p>
 <h2 id="18-rest-parameters-spreads-named-arguments">18. Rest parameters, spreads, named arguments</h2>
 <p>One parameter, anywhere in the list, may collect the arguments the others leave: <code>@v</code>.
 An argument <code>@L</code> spreads a list into a call. Every parameter can be given by name

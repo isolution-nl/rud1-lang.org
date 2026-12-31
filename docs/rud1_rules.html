@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>rud1: Rules</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+<link rel="stylesheet" href="site.css?v=5f994124" />
+</head>
+<body>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html" class="here">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<h1 id="rules">Rules</h1>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
+<p>rud1 rests on a small number of rules. Learn these and you can guess
+the rest. Where a guess goes wrong there is an exception, and those
+stand below, every one we know of. Each example is run when this page is
+made; a ○ marks what is decided and not built yet.</p>
+<p>Three words you will meet: a <em>slot</em> is a place with a type, as
+a parameter or a name declared with one; a <em>cast</em> makes a value
+of another type, <code>str(42)</code>; a <em>handle</em> is an open file
+or stream.</p>
+<h2 id="the-rules">The rules</h2>
+<div class="tw"><table>
+<colgroup><col style="width:54.8%"><col style="width:33.5%"><col style="width:11.7%"></colgroup>
+
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numbers are exact</td>
+<td><code>0.1 + 0.2 == 0.3</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td>Rounding is written, never done for you</td>
+<td><code>round(123.456, 0.01)</code></td>
+<td><code>123.46</code></td>
+</tr>
+<tr>
+<td>Places in a list count from 0</td>
+<td><code>[5, 6, 7][0]</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>A text counts what a reader sees as one character</td>
+<td><code>#"é"</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>The value worked on comes first</td>
+<td><code>join(["a", "b"], ", ")</code></td>
+<td><code>a, b</code></td>
+</tr>
+<tr>
+<td>Everything gives a value</td>
+<td><code>my(b= if(#sys.arg, 1, 2)); b</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>A name is bound once</td>
+<td><code>my(x= 3); x= 4</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>One that may change says so</td>
+<td><code>my.mut(x= 3); x= 4; x</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>Values don't change, names do</td>
+<td><code class="long">my.mut(L= [1, 2]); my(old= L); L[0]= 9; [old, L]</code></td>
+<td><code>[[1,2], [9,2]]</code></td>
+</tr>
+<tr>
+<td>What you bind, you read</td>
+<td><code>my(a= 1); say(2)</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>Nothing is dropped in silence</td>
+<td><code>[1, 2]; 3</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>What fails is an error, never a made-up value</td>
+<td><code>nat("x")</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>You say what comes in its place</td>
+<td><code>guard(nat("x"), 0)</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>What the compiler can see, it tells before the run</td>
+<td><code>1/0</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td><code>null</code> means there is nothing there</td>
+<td><code>max([])</code></td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>You can't compute with <code>null</code></td>
+<td><code>null + 1</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>A slot with a type casts by itself, where nothing can fail</td>
+<td><code>my(n= 42); my(str s= n); s</code></td>
+<td><code>42</code></td>
+</tr>
+<tr>
+<td>An operator never casts</td>
+<td><code>"a" ~ 3</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>An operator on a list works on each item</td>
+<td><code>[1, 2] + 1</code></td>
+<td><code>[2,3]</code></td>
+</tr>
+<tr>
+<td><code>_1</code> is an argument of the function around it,
+<code>_2</code> the next</td>
+<td><code>fold([1, 2, 3], _1 + _2, 0)</code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td><code>_n</code> counts the items of a walk</td>
+<td><code>[[_n, _1] | ["a", "b"]]</code></td>
+<td><code>[[1,"a"], [2,"b"]]</code></td>
+</tr>
+<tr>
+<td>A function has a case for each type, and for each number of
+arguments</td>
+<td><code class="long">my(area(rat side)= side^2, area(rat width, rat height)= width * height); [area(3), area(3, 4)]</code></td>
+<td><code>[9,12]</code></td>
+</tr>
+<tr>
+<td>Nothing is written to disk until you ask for it</td>
+<td><code>rud1 -w=1 program.rud</code></td>
+<td>it writes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-exceptions">The exceptions</h2>
+<p>Exceptions put people off, so we want them gone by version 2.0.0.
+These are left.</p>
+<div class="tw"><table class="key">
+<colgroup><col style="width:2.6%"><col style="width:28.2%"><col style="width:35.9%"><col style="width:26.9%"><col style="width:6.3%"></colgroup>
+
+<thead>
+<tr>
+<th>#</th>
+<th>The rule</th>
+<th>The exception</th>
+<th>Example</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A slot casts by itself where nothing can fail</td>
+<td>a list never goes into a text</td>
+<td><code>my(L= ["a"]); my(str s= L); s</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A slot casts a name</td>
+<td>but no literal; a number in the slot of another number is fine</td>
+<td><code>my(str s= 42); s</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A slot casts</td>
+<td>but not in a function that has more cases; you write the cast,
+<code>upper(str(n))</code></td>
+<td><code>my(n= 42); upper(n)</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>x.f()</code> is <code>f(x)</code></td>
+<td>but only <code>f(x)</code> casts</td>
+<td><code class="long">my(greet(str name)= "Hi " ~ name); my(n= 42); n.greet()</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A key is of any type</td>
+<td>but in a <code>dict</code> it is a text ○</td>
+<td><code>[(1.5): "a"][(1.5):].v</code></td>
+<td><code>a</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>You may give a value the name of a function of rud1</td>
+<td>but not the name of one of its values, as <code>stdout</code> ○</td>
+<td><code>my(upper= 100); upper</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>An effect inside a list is an error</td>
+<td>but not where the list is a statement of its own</td>
+<td><code>my(L= [say(_1) | [1, 2]]); L</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A value that goes nowhere is an error</td>
+<td>but <code>sort(L);</code> writes back to an <code>L</code> that may
+change</td>
+<td><code>my.mut(L= [3, 1]); sort(L); L</code></td>
+<td><code>[1,3]</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>A type can be narrowed by a pattern ○</td>
+<td>but only a text</td>
+<td><code>type word= str {re"^\S+$"};</code></td>
+<td>○</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A name without a value yet can't be used</td>
+<td>but you can ask whether it has one</td>
+<td><code class="long">my.mut(nat n); if(#sys.arg, n= 1); is_defined(n)</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>A <code>nat</code> below 0 is an error where it turns up</td>
+<td>but the written numbers of a sum are added first</td>
+<td><code>my(a= 3); a - 5 + 4</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>A sign works on any value</td>
+<td>but <code>(&gt;)</code>, for downward, stands only before a key of
+<code>sort</code></td>
+<td><code class="long">sort.[by: (&gt;)_1](["b", "a", "c"])</code></td>
+<td><code>["c","b","a"]</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>An argument is any expression</td>
+<td>but the key of <code>mark.[once: True]</code> is a text as
+written</td>
+<td><code class="long">my(mine= "K"); 0 == mark.[once: True](mine)</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>14</td>
+<td>The first value of a name that may change sets its type</td>
+<td>but <code>null</code> and the empty list set none</td>
+<td><code>my.mut(n= null); n= "a"; n</code></td>
+<td><code>a</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>A value never changes</td>
+<td>but a handle and a random source move on when they are used</td>
+<td><code class="long">my(dice= [1 .. 6]._random(seed: 1)); dice._shift(2) == dice._shift(2)</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>An operator works on each item of a list</td>
+<td>but only of the list on its left ○</td>
+<td><code>[1, 2] * 10</code></td>
+<td><code>[10,20]</code></td>
+</tr>
+</tbody>
+</table></div>
+</body>
+</html>

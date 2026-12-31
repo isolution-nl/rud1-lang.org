@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -88,7 +88,8 @@ Output:
 
 Each claim is shown by an example below, and each example was run when this page was made;
 the [goals](docs/rud1_goals.md) mark every aim verified, preliminary or stated, with its
-evidence. New to rud1? The [learning path](docs/rud1_learn_what.md) starts at the beginning.
+evidence. New to rud1? The [learning path](docs/rud1_learn_what.md) starts at the beginning;
+the [rules](docs/rud1_rules.md), with every exception to them, fit on one page.
 
 
 rud1 (pronounced Rudi; `.rud`) started out inspired by pari/gp, Perl and C++, and keeps their terse one-liners.

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -36,7 +36,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **io**: [`.buffer`](#.buffer), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunk`](#.chunk), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`except`](#except), [`fold`](#fold), [`has`](#has), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`intersect`](#intersect), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`union`](#union), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
-- **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
+- **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`_1`](#_1), [`_n`](#_n), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
 - **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **reference**: [`reference`](#reference), [`reference.match`](#reference.match), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst)
@@ -633,6 +633,16 @@ a to the power b, exact, right-associative: 2\^3\^2 is 2\^9; its right operand b
 ### `x^= e` (operators)
 
 x= x \^ e: x a mut name or a place, evaluated once
+
+<a id="_1"></a>
+### `_1, _2, …` (operators)
+
+the arguments of the function without a name around it, where a function is asked for: select(\[1, 2, 3\], \_1 \> 1), fold(\[1, 2, 3\], \_1 + \_2, 0); in a method and a caster the value it is for, in a walk the item, \[\_1 \* 2 \| \[1, 2, 3\]\]; \^\_1 the \_1 one function further out
+
+<a id="_n"></a>
+### `_n` (operators)
+
+the count of the items a walk has read, 1 at the first: for(line \<- stdin, print(\_n, "\\t", line)), \[\[\_n, \_1\] \| \["a", "b"\]\]; of a handle all that was read from it; \^\_n that of the walk around
 
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
@@ -1475,7 +1485,7 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask (ARX), permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
-### `gcd(x, @y[...1])` (numbers)
+### `gcd(num x, num y)` (numbers)
 
 the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd(\[num\] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
 
@@ -1485,8 +1495,6 @@ the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of
 ? gcd([12, -18, 8])
 > 2
 ```
-
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 
 <a id="grapheme"></a>
 ### `grapheme(s)` (text)
@@ -1725,7 +1733,7 @@ Calls: [`__CORE__.item_part`](#__CORE__.item_part)
 the type of an element of a record, its key and its value together, e.k and e.v: for(e \<- \[key.value\](r), say(e.k, e.v)), f(key.value e)= …
 
 <a id="lcm"></a>
-### `lcm(x, @y[...1])` (numbers)
+### `lcm(num x, num y)` (numbers)
 
 the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm(\[num\] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
 
@@ -1735,8 +1743,6 @@ the least common multiple of whole numbers, in two cases: lcm(num x, num y) of t
 ? lcm([2, 3, 4])
 > 12
 ```
-
-Calls: [`__CORE__.fold`](#__CORE__.fold), [`if`](#if)
 
 <a id="leave"></a>
 ### `leave(v)` (control)
@@ -3321,6 +3327,13 @@ The core's functions (`__CORE__`), the REPL's and the modules' internal ones, wh
 
 the language's core: the functions the compiler builds the language on, each the core of a user form a program writes (str.chomp(s) of \_\_CORE\_\_.str\_chomp, M \>\>\[j\] of \_\_CORE\_\_.hyper\_index); ?NAME of one names its user form
 
+<a id="__CORE__.apply_n"></a>
+### `__CORE__.apply_n(L, f)` (__CORE__)
+
+apply(L, f) with an f that reads \_n
+
+Calls: [`__CORE__.walked`](#__CORE__.walked), [`if`](#if)
+
 <a id="__CORE__.as_logger"></a>
 ### `__CORE__.as_logger(x)` (__CORE__)
 
@@ -3546,12 +3559,26 @@ f over the values of v, the startup module's own f known to be pure
 
 Calls: [`for`](#for), [`if`](#if)
 
+<a id="__CORE__.fold_n"></a>
+### `__CORE__.fold_n(L, f, @a[...1])` (__CORE__)
+
+fold(L, f, @a) with an f that reads \_n: the start a is no item of L
+
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__CORE__.pure_n), [`__CORE__.values`](#__CORE__.values), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if), [`nat`](#nat)
+
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
 
 the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\] (ASH 19, 87; batch 113, where h.\_lines() went): the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left (batch 113); chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x) (batch 127)
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.no_eol`](#__CORE__.no_eol), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
+
+<a id="__CORE__.h_before"></a>
+### `__CORE__.h_before(h)` (__CORE__)
+
+how many items were read of the stream of the handle h before a walk that takes all the rest at once
+
+Calls: [`if`](#if)
 
 <a id="__CORE__.h_chunk"></a>
 ### `__CORE__.h_chunk(id, k, name, t, c)` (__CORE__)
@@ -3566,6 +3593,13 @@ Calls: [`__CORE__.read_on`](#__CORE__.read_on), [`error`](#error), [`if`](#if), 
 the next connection of the listening socket id, waited for at most timeout seconds (AOH, queue 369, batch 73)
 
 Calls: [`__CORE__.handle`](#__CORE__.handle), [`__CORE__.wait_time`](#__CORE__.wait_time), [`if`](#if), [`is_defined`](#is_defined)
+
+<a id="__CORE__.h_count"></a>
+### `__CORE__.h_count(h, n)` (__CORE__)
+
+\_n in a walk over the handle h (AWI, batch 145): how many items were read of its stream so far, by whichever read; n, the count of this walk, where h is no stream of the host's
+
+Calls: [`if`](#if)
 
 <a id="__CORE__.h_cut"></a>
 ### `__CORE__.h_cut(x, p)` (__CORE__)
@@ -4237,10 +4271,22 @@ v, a record of the type ty narrowed by its parts (queue 533): each part P names,
 
 Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for), [`if`](#if), [`return`](#return)
 
+<a id="__CORE__.prod_n"></a>
+### `__CORE__.prod_n(L, f)` (__CORE__)
+
+prod(L, f) with an f that reads \_n
+
+Calls: [`__CORE__.apply_n`](#__CORE__.apply_n), [`prod`](#prod)
+
 <a id="__CORE__.pure"></a>
 ### `__CORE__.pure(f, a, b)` (__CORE__)
 
 f of a and b, as a lazy element: an effect there is an error (YO.3)
+
+<a id="__CORE__.pure_n"></a>
+### `__CORE__.pure_n(f, a, b, n)` (__CORE__)
+
+f of a, b and the count n, as a lazy element: an effect there is an error (YO.3)
 
 <a id="__CORE__.rand_count"></a>
 ### `__CORE__.rand_count(label, n)` (__CORE__)
@@ -4409,6 +4455,20 @@ Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CO
 round.half.zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
 
 Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+
+<a id="__CORE__.scan_n"></a>
+### `__CORE__.scan_n(L, f, @a[...1])` (__CORE__)
+
+scan(L, f, @a) with an f that reads \_n
+
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__CORE__.pure_n), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`for`](#for), [`if`](#if)
+
+<a id="__CORE__.select_n"></a>
+### `__CORE__.select_n(L, f)` (__CORE__)
+
+select(L, f) with an f that reads \_n
+
+Calls: [`__CORE__.packed`](#__CORE__.packed), [`__CORE__.walked`](#__CORE__.walked), [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`use`](#use)
 
 <a id="__CORE__.sep_checked"></a>
 ### `__CORE__.sep_checked(what, p)` (__CORE__)
@@ -4738,6 +4798,13 @@ str.upper: s in upper case, str.\[case: upper\](s); of a \[byte\] the letters a 
 ? [upper("àb ß"), upper(b"ab\x{e0}")]
 > ["ÀB SS",b"AB\x{e0}"]
 ```
+
+<a id="__CORE__.sum_n"></a>
+### `__CORE__.sum_n(L, f)` (__CORE__)
+
+sum(L, f) with an f that reads \_n
+
+Calls: [`__CORE__.apply_n`](#__CORE__.apply_n), [`sum`](#sum)
 
 <a id="__CORE__.task_after"></a>
 ### `__CORE__.task_after(h, k, o, rv, mx)` (__CORE__)

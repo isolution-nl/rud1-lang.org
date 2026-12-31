@@ -190,9 +190,9 @@
 <link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
@@ -331,8 +331,8 @@ for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));</code></td><
 <pre class="text"><code>[&quot;Bob&quot;,&quot;Cas&quot;]: False
 [&quot;Dee&quot;,&quot;Cas&quot;]: True
 [&quot;Ann&quot;]: True</code></pre>
-<p>The loop needs no name for its element: without one, <code>_1</code> is the element, at any depth
-(here also inside <code>meets(…)</code>):</p>
+<p>The loop needs no name for its element: without one, <code>_1</code> is the element, also as
+an argument of <code>meets(…)</code>, which asks for a value and no function:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0

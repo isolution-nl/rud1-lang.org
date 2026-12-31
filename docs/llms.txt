@@ -45,7 +45,8 @@ hi
   `my(.alias up= str.[case: upper])` another name for a function), `use(csv)` (a module, its names under its
   own name, `csv.number("-1.5")`), `no(bare_002)`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
   same way; `(x) -> x + 1` a lambda,
-  `my(f(x)= x + 1)` a function; `my(f(int a)= …); my(f(str s)= …);`, in one `my(…, …)` or on lines of their own, one function by cases; `{ a; b }` a block, its value the last;
+  `my(f(x)= x + 1)` a function; `my(f(int a)= …); my(f(str s)= …);`, in one `my(…, …)` or on lines of their own, one function by cases,
+  which may differ in how many arguments they take, `my(area(rat side)= side^2, area(rat width, rat height)= width * height);`; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
   `re"…"` a regex, `b"…"` bytes, `t{…}` a template; a regex is a template written otherwise, so `match`, `split`, `subst` take a `t{…}` and `unpack` a `re"…"`. A method is `x._name(…)`, and
   every method has its bare name, the value first: `f(x, …)` is `x._f(…)`, always.
@@ -311,7 +312,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `floor(-1/2)` is `-1`
 - `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
-- `gcd(x, @y[...1])` (the same as `x._gcd(@y[...1])`): the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd([num] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
+- `gcd(num x, num y)` (the same as `num x._gcd(num y)`): the greatest common divisor of whole numbers, in two cases: gcd(num x, num y) of two, gcd([num] L) of a list's elements; never negative, gcd(0, 0) 0 (gp's gcd; AHO)
   e.g. `gcd(12, 18)` is `6`
 - `has(s, x)` (the same as `s._has(x)`): whether x is an element of the list or the set s, == to one of them; a value of another kind never is
   e.g. `[[1, 2]._has(2), [1, 2]._has("2"), set(["a", "b"])._has("b")]` is `[True,False,True]`
@@ -319,7 +320,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `[3, 1, 2, 1]._intersect([1, 2, 7])` is `[1,2]`
 - `key(x)` (the same as `x._key()`): the key of an element of a record, or of a record of one part, e.k for short; as a type any value that can be a key, one that tells its equals; [key](r) is the keys of a record (AUV)
   e.g. `my(r= [a: 1, 5: 2]); [key](r)` is `["a",5]`
-- `lcm(x, @y[...1])` (the same as `x._lcm(@y[...1])`): the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm([num] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
+- `lcm(num x, num y)` (the same as `num x._lcm(num y)`): the least common multiple of whole numbers, in two cases: lcm(num x, num y) of two, lcm([num] L) of a list's elements; never negative, 0 with a 0 (gp's lcm; AHO)
   e.g. `lcm(4, 6)` is `12`
 - `lift(m)` (the same as `m._lift()`): the residue of the Mod m, in [0, n); a whole number as it is; of a list each element (gp's lift; AHP)
   e.g. `lift(Mod(-1, 7))` is `6`
@@ -380,6 +381,20 @@ Read standard input line by line (each line keeps its line end; `str.chomp(l)` d
 $ printf 'one\ntwo\n' | rud1 -e 'for(line <- stdin, write(upper(line)));'
 ONE
 TWO
+$ printf 'one\ntwo\n' | rud1 -n -e 'print(_n, " ", _1)'
+1 one
+2 two
+```
+
+`_1` is an argument of the function around it, `_2` the next. The place tells which function that is: where one is asked for, `apply(L, …)`,
+`fold(L, …)`, `sort.[by: …]`, a parameter that the function calls, what is written there becomes one, however deep `_1` stands in it; elsewhere
+`_1` is that of the method, the caster or the walk around it. `^_1` is the `_1` one function further out. `_n` counts the items of a walk, from 1
+(a loop, a comprehension, `apply`, `select`, `fold`), on a handle all that was read from it. Where nothing asks for a function, `my(inc= _1 + 1);`,
+it is an error: `my(inc= x -> x + 1);`.
+
+```rud1
+my(tens(x)= x * 10);
+[apply([1, 2], tens(_1) + 1), [[^_1 * _1 | [1, 2, 3]] | [10, 20]], [[_n, _1] | ["a", "b"]]]   \\ [[11,21], [[10,20,30], [20,40,60]], [[1,"a"], [2,"b"]]]
 ```
 
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
@@ -451,7 +466,6 @@ no pattern but a template that holds it, `match(line, t{[s]})`. A pattern uses a
 my(name= re"[a..z]+", number= re"\d+");
 [match("port=80", re"^(?&name)=(?&number)$"), unpack("port=80", t{left:&name "=" right:&number})]   \\ [True, [left:"port","=",right:"80"]]
 ```
-
 
 ```rud1
 my(setting= re"

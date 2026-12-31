@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
@@ -375,13 +375,12 @@ The code points each class takes on a `str` (`scripts/check_regex_classes.rud`, 
     `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; a right side that is too short too (`my.mut(a, b); [a, b]= [1]; [a, b]`: `1 value for 2 names`).
     A scatter assignment as well: `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` is `scatter assignment: 3 values for 2 positions`.
     Where a length is known only at run time it is an `error`, `error("scatter assignment: more than 2 values for 2 positions")`, before any element is written.
-55. **A placeholder makes the nearest enclosing argument the function.** With
-    `my(h(n)= n * 10)`, `h(_1) + 1` is `h(x -> x) + 1`, an `error` (a function times 10),
-    and the compiler warns: "'_1' alone makes the argument of 'h' the function x -\> x: for a
-    function of the whole, write 'x -\> …' around the call"; the function of `d` is
-    `d -> h(d) + 1` (`my(h(n)= n * 10, f= d -> h(d) + 1); f(2)` is 21). Where `h` takes a
-    function nothing tells the two apart: `my(h(f)= f(1)); h(_1) + 1` is 2, with the same
-    warning. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
+55. **`_1` belongs to the function around it, not to the nearest call.** With
+    `my(h(n)= n * 10)`, `h(_1) + 1` in `apply` is one function, `x -> h(x) + 1`:
+    `my(h(n)= n * 10); apply([2, 3], h(_1) + 1)` is `[21,31]`; with a name it is `my(h(n)= n * 10, f= d -> h(d) + 1); f(2)`, 21. Where `h` itself takes a
+    function, the argument of `h` is that function: `my(h(f)= f(1)); h(_1) + 1` is 2. A `_1` with nothing around it
+    that has one is a compile error, `my(inc= _1 + 1);`, and so is one in a call of which the compiler cannot tell
+    whether it takes a function: names say it, `x -> …`. The handler of `guard` is the exception: in `guard(error("x"), say(_1.message));`
     the `_1` is the failed result itself, not a function, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
     `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:].v))` writes

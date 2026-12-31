@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
@@ -203,8 +203,8 @@ for(g <- groups, ._sayf("%s: %s", g, meets(rule, g)));
 ["Ann"]: True
 ```
 
-The loop needs no name for its element: without one, `_1` is the element, at any depth
-(here also inside `meets(…)`):
+The loop needs no name for its element: without one, `_1` is the element, also as
+an argument of `meets(…)`, which asks for a value and no function:
 
 ```text
 [rud1]

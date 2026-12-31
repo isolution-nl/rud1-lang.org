@@ -190,9 +190,9 @@
 <link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
 summary: "The rud1-language is sound all over, and strict where we must, and fast where we
@@ -444,7 +444,7 @@ item per line.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[count(1), count(1, 2, @L)]</code></td><td class="r"><code>[[1,0, [,]], [1,3, [2,3,4]]]</code></td></tr>
 </table></div>
 <p>A function that takes a function is called with a lambda, with a placeholder (<code>_1</code> is the
-first argument, <code>_2</code> the second) or with an operator's name (<code>_+_</code>, <code>_*_</code>). The startup
+first argument, <code>_2</code> the second, as deep in the expression as you like: <code>apply(L, upper(_1) ~ "!")</code>) or with an operator's name (<code>_+_</code>, <code>_*_</code>). The startup
 functions <code>fold</code>, <code>prod</code>, <code>scan</code> and <code>sum</code> work so; <code>max</code> and <code>min</code> take the elements
 only (<code>max(apply(v, f))</code>, the same as <code>max([f(x) | x &lt;- v])</code>, for a function). A lambda neither reads
 nor assigns a <code>mut</code> of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.</p>

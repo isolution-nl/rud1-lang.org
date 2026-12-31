@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 > As we all know, *better* is the enemy of *good*. We want to be good, and better is in the eye
 > of the beholder. (The author.)
@@ -405,29 +405,25 @@ The spec's example of what sealing prevents: `_+_` rebound to a concatenation. S
 binary names as values are built; the prefix names (`-_`, `#_`) and operators declared by
 a module are not.
 
-## 17. Placeholders make a function of an argument
+## 17. `_1` is an argument of the function around it
 
-`_1`, `_2`, … inside an argument turn that argument into a function of as many parameters
-as the highest number. The function is the whole argument the placeholder stands in, and a
-call around a placeholder takes it as its own argument: `h(_1) + 1` is `h(x -> x) + 1`.
-The second line shows both readings; here they happen to agree, and the compiler still warns
-on `h(_1) + 1`, since a bare placeholder argument of a call that is itself an operand or an
-argument is seldom meant so. Scala's `List(1, 2, 3).map(_ * 10)` gives
+Where a function is asked for, `_1`, `_2`, … make one of what is written there, of as many parameters
+as the highest number: `apply(L, h(_1) + 1)` is `apply(L, x -> h(x) + 1)`. Elsewhere `_1` belongs to what stands
+around it, a method, a caster, a walk. `^_1` is the `_1` one function further out, as in the second line, where
+`^_1` is the item of the outer list. Scala's `List(1, 2, 3).map(_ * 10)` gives
 `List(10, 20, 30)`, Elixir's `Enum.map([1,2,3], &(&1 * 10))` gives `[10, 20, 30]`.
 
 ```text
 [rud1] [sum([1..10], _1^2), fold([1, 2, 3], _1 + 2 * _2)]  \\> [385,11]
-[rud1] my(h(f)= f(1)); [h(_1 + 1), h(_1) + 1]  \\> [2,2]
-1:29 warning: '_1' alone makes the argument of 'h' the function x -> x: for a function of the whole, write 'x -> …' around the call [W0e88ef]
+[rud1] my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 | [1, 2]] | [3, 4]]]  \\> [[21,31], [[3,6], [4,8]]]
 ```
 
-Where it matters, the arrow form names the variable: `d -> h(d) + 1`. The handler of
+Where a name reads better, the arrow gives one: `d -> h(d) + 1`. The handler of
 `guard` is the exception: `_1` there is the failed result itself (`guard(v[i], str(_1))`).
 
 Reason (history, generation 12): rud1 is to be as short as gp, whose iterator forms
-(`sum(i=1, 10, i^2)`) win otherwise; on the extent: "no rule without a delimiter is right
-in every nesting, this one is short". Status: built. A policy switch on placeholders is
-proposed.
+(`sum(i=1, 10, i^2)`) win otherwise; the first rule, the nearest call
+takes it, made `h(_1) + 1` something nobody meant, so now the place tells. Status: built.
 
 ## 18. Rest parameters, spreads, named arguments
 

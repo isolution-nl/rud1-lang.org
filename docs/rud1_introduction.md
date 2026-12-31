@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces its first
 release: what it will hold and offer, and how a program in it looks and runs. The author's
@@ -262,7 +262,7 @@ item per line.
 ```
 
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
-first argument, `_2` the second) or with an operator's name (`_+_`, `_*_`). The startup
+first argument, `_2` the second, as deep in the expression as you like: `apply(L, upper(_1) ~ "!")`) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
 only (`max(apply(v, f))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
 nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.

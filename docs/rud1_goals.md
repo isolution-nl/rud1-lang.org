@@ -1,6 +1,6 @@
 # Goals
 
-<small>(v0.5.80ar; released: 0.4.0)</small>
+<small>(v0.5.80as; released: 0.4.0)</small>
 
 What rud1 wants to be. How far each part is, and how that is shown, stands below, under [Evidence](#evidence); a ○ marks what is not built yet.
 
@@ -18,6 +18,9 @@ What rud1 wants to be. How far each part is, and how that is shown, stands below
 | **From a one-line script to a whole system** | Scripts first, then server programs, and one day an operating system. |
 | **Auditor-friendly** | An auditor can read the source, run it without changing anything, and follow a value from where it came in to where it went out ○. |
 | **Quantum-ready** ○ | Encryption that a quantum computer cannot break, and the mathematics to work with one. |
+| **Music, down to the instrument** ○ | From exact intervals to the firmware of a pocket synthesizer: read its sound banks, make its tunings, and improve the code that makes the sound. |
+| **Calculations that lives depend on** ○ | Safer traffic, and better sums on what to do about climate change. Such a program has to say how sure it is, what it assumed, and in which units it counts: [more below](#calculations-that-lives-depend-on). |
+| **A box of building blocks** | Coding should feel like playing with Lego, the kind from before 2000: a few blocks, each fitting every other, and no piece that is good for one model only. |
 | **We aim for love** | People should enjoy using it, each in the notation of their own field. |
 
 ## As little cultural bias as possible
@@ -50,6 +53,20 @@ The branches as in [Branches of science](https://en.wikipedia.org/wiki/Branches_
 | Philosophy, ethics | reasoning step by step, and seeing how a decision came about |
 | Music | exact intervals: twelve pure fifths are not seven octaves, `(3/2)^12 / 2^7` is exactly `1.0136432647705078125`, not 1 |
 | Arts, crafts | colours, proportions, sizes with their tolerance |
+
+## Calculations that lives depend on
+
+| What goes wrong today | What rud1 wants | How far |
+|---|---|---|
+| a number without its unit: in 1999 a Mars probe was lost, as one program counted in pound-force and the other in newton | the unit belongs to the number, and nothing drops it in silence | ○ |
+| a result with ten digits, of which two mean something | a margin goes along through the whole calculation, `9.81 ± 0.02` | ○ |
+| an assumption that nobody remembers | it stands in the result | ○ |
+| rounding that adds up in a long run | exact numbers; rounding only where it is written | built |
+| a case nobody thought of | an error before the run where that can be seen, otherwise a result that says what went wrong | built in part |
+| a result that can't be repeated | the same program and the same data give the same answer | built |
+| "the model says so" | an auditor can follow a value back to where it came from | ○ |
+
+A language does not make a road safe or a climate model right. It can take away a number of ways in which they go wrong without anyone seeing it.
 
 ## Evidence
 

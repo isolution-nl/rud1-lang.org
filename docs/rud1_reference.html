@@ -189,9 +189,9 @@
 <link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -486,6 +486,7 @@ href="#op-3e-3e-6f-70-3c-3c"><code>&gt;&gt;op&lt;&lt;</code></a>, <a
 href="#op-5b-5d"><code>[]</code></a>, <a
 href="#op-5c"><code>\</code></a>, <a href="#op-5e"><code>^</code></a>,
 <a href="#op-5e-3d"><code>^=</code></a>, <a
+href="#_1"><code>_1</code></a>, <a href="#_n"><code>_n</code></a>, <a
 href="#op-6f-70-3c-3c"><code>op&lt;&lt;</code></a>, <a
 href="#op-7e"><code>~</code></a>, <a
 href="#op-7e-2a"><code>~*</code></a>, <a
@@ -1198,6 +1199,17 @@ operand binds the prefix -: 2^-3/8 is (2^-3)/8</p>
 <p><a id="op-5e-3d"></a></p>
 <h3 id="x-e-operators-8"><code>x^= e</code> (operators)</h3>
 <p>x= x ^ e: x a mut name or a place, evaluated once</p>
+<p><a id="_1"></a></p>
+<h3 id="_1-_2--operators"><code>_1, _2, …</code> (operators)</h3>
+<p>the arguments of the function without a name around it, where a
+function is asked for: select([1, 2, 3], _1 &gt; 1), fold([1, 2, 3], _1
++ _2, 0); in a method and a caster the value it is for, in a walk the
+item, [_1 * 2 | [1, 2, 3]]; ^_1 the _1 one function further out</p>
+<p><a id="_n"></a></p>
+<h3 id="_n-operators"><code>_n</code> (operators)</h3>
+<p>the count of the items a walk has read, 1 at the first: for(line
+&lt;- stdin, print(_n, "\t", line)), [[_n, _1] | ["a", "b"]]; of a
+handle all that was read from it; ^_n that of the walk around</p>
 <p><a id="_perlish"></a></p>
 <h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
 <p>Perl's case names as aliases of rud1's (AHB A, AHE; the author,
@@ -2149,7 +2161,8 @@ in_place: other symlinks see it X / X, other hard links see it - / X
 (in_place warns, [file.hard_links]), mode kept X / X, owner kept - / X,
 atomic X / -</p>
 <p><a id="gcd"></a></p>
-<h3 id="gcdx-y1-numbers"><code>gcd(x, @y[...1])</code> (numbers)</h3>
+<h3 id="gcdnum-x-num-y-numbers"><code>gcd(num x, num y)</code>
+(numbers)</h3>
 <p>the greatest common divisor of whole numbers, in two cases: gcd(num
 x, num y) of two, gcd([num] L) of a list's elements; never negative,
 gcd(0, 0) 0 (gp's gcd; AHO)</p>
@@ -2157,8 +2170,6 @@ gcd(0, 0) 0 (gp's gcd; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd(12, 18)</code></td><td class="r"><code>6</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>gcd([12, -18, 8])</code></td><td class="r"><code>2</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="grapheme"></a></p>
 <h3 id="graphemes-text"><code>grapheme(s)</code> (text)</h3>
 <p>the characters (grapheme clusters) of the str s, a list of str;
@@ -2371,7 +2382,8 @@ href="#__CORE__.item_part"><code>__CORE__.item_part</code></a></p>
 e.k and e.v: for(e &lt;- [key.value](r), say(e.k, e.v)), f(key.value e)=
 …</p>
 <p><a id="lcm"></a></p>
-<h3 id="lcmx-y1-numbers"><code>lcm(x, @y[...1])</code> (numbers)</h3>
+<h3 id="lcmnum-x-num-y-numbers"><code>lcm(num x, num y)</code>
+(numbers)</h3>
 <p>the least common multiple of whole numbers, in two cases: lcm(num x,
 num y) of two, lcm([num] L) of a list's elements; never negative, 0 with
 a 0 (gp's lcm; AHO)</p>
@@ -2379,8 +2391,6 @@ a 0 (gp's lcm; AHO)</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm(4, 6)</code></td><td class="r"><code>12</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>lcm([2, 3, 4])</code></td><td class="r"><code>12</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.fold"><code>__CORE__.fold</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="leave"></a></p>
 <h3 id="leavev-control"><code>leave(v)</code> (control)</h3>
 <p>ends the nearest loop (leave.for, leave.while, … a loop of that
@@ -3889,6 +3899,12 @@ modules' internal ones, which a program does not call.</p>
 on, each the core of a user form a program writes (str.chomp(s) of
 __CORE__.str_chomp, M &gt;&gt;[j] of __CORE__.hyper_index); ?NAME of one
 names its user form</p>
+<p><a id="__CORE__.apply_n"></a></p>
+<h3 id="__core__apply_nl-f-core"><code>__CORE__.apply_n(L, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>apply(L, f) with an f that reads _n</p>
+<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
+<a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.as_logger"></a></p>
 <h3 id="__core__as_loggerx-core"><code>__CORE__.as_logger(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4225,6 +4241,19 @@ href="#if"><code>if</code></a></p>
 pure</p>
 <p>Calls: <a href="#for"><code>for</code></a>, <a
 href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.fold_n"></a></p>
+<h3
+id="__core__fold_nl-f-a1-core"><code class="long">__CORE__.fold_n(L, f, @a[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>fold(L, f, @a) with an f that reads _n: the start a is no item of
+L</p>
+<p>Calls: <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
+href="#__CORE__.pure_n"><code>__CORE__.pure_n</code></a>, <a
+href="#__CORE__.values"><code>__CORE__.values</code></a>, <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#nat"><code>nat</code></a></p>
 <p><a id="__CORE__.h_all"></a></p>
 <h3
 id="__core__h_allh-chomped-false-f-false-core"><code class="long">__CORE__.h_all(h, chomped= False, f= False)</code>
@@ -4245,6 +4274,12 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
+<p><a id="__CORE__.h_before"></a></p>
+<h3 id="__core__h_beforeh-core"><code>__CORE__.h_before(h)</code>
+(<strong>CORE</strong>)</h3>
+<p>how many items were read of the stream of the handle h before a walk
+that takes all the rest at once</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_chunk"></a></p>
 <h3
 id="__core__h_chunkid-k-name-t-c-core"><code class="long">__CORE__.h_chunk(id, k, name, t, c)</code>
@@ -4266,6 +4301,13 @@ timeout seconds (AOH, queue 369, batch 73)</p>
 <a href="#__CORE__.wait_time"><code>__CORE__.wait_time</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.h_count"></a></p>
+<h3 id="__core__h_counth-n-core"><code>__CORE__.h_count(h, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>_n in a walk over the handle h (AWI, batch 145): how many items were
+read of its stream so far, by whichever read; n, the count of this walk,
+where h is no stream of the host's</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.h_cut"></a></p>
 <h3 id="__core__h_cutx-p-core"><code>__CORE__.h_cut(x, p)</code>
 (<strong>CORE</strong>)</h3>
@@ -5222,11 +5264,23 @@ part P names, [[part, values], …], one of its values</p>
 <a href="#__CORE__.oneof"><code>__CORE__.oneof</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#return"><code>return</code></a></p>
+<p><a id="__CORE__.prod_n"></a></p>
+<h3 id="__core__prod_nl-f-core"><code>__CORE__.prod_n(L, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>prod(L, f) with an f that reads _n</p>
+<p>Calls: <a href="#__CORE__.apply_n"><code>__CORE__.apply_n</code></a>,
+<a href="#prod"><code>prod</code></a></p>
 <p><a id="__CORE__.pure"></a></p>
 <h3 id="__core__puref-a-b-core"><code>__CORE__.pure(f, a, b)</code>
 (<strong>CORE</strong>)</h3>
 <p>f of a and b, as a lazy element: an effect there is an error
 (YO.3)</p>
+<p><a id="__CORE__.pure_n"></a></p>
+<h3
+id="__core__pure_nf-a-b-n-core"><code>__CORE__.pure_n(f, a, b, n)</code>
+(<strong>CORE</strong>)</h3>
+<p>f of a, b and the count n, as a lazy element: an effect there is an
+error (YO.3)</p>
 <p><a id="__CORE__.rand_count"></a></p>
 <h3
 id="__core__rand_countlabel-n-core"><code>__CORE__.rand_count(label, n)</code>
@@ -5459,6 +5513,26 @@ of step), a half towards 0</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p><a id="__CORE__.scan_n"></a></p>
+<h3
+id="__core__scan_nl-f-a1-core"><code class="long">__CORE__.scan_n(L, f, @a[...1])</code>
+(<strong>CORE</strong>)</h3>
+<p>scan(L, f, @a) with an f that reads _n</p>
+<p>Calls: <a
+href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
+href="#__CORE__.pure_n"><code>__CORE__.pure_n</code></a>, <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
+<a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.select_n"></a></p>
+<h3 id="__core__select_nl-f-core"><code>__CORE__.select_n(L, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>select(L, f) with an f that reads _n</p>
+<p>Calls: <a href="#__CORE__.packed"><code>__CORE__.packed</code></a>,
+<a href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>, <a
+href="#is_defined"><code>is_defined</code></a>, <a
+href="#use"><code>use</code></a></p>
 <p><a id="__CORE__.sep_checked"></a></p>
 <h3
 id="__core__sep_checkedwhat-p-core"><code>__CORE__.sep_checked(what, p)</code>
@@ -5866,6 +5940,12 @@ letters a to z only</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[upper(&quot;àb ß&quot;), upper(b&quot;ab\x{e0}&quot;)]</code></td><td class="r"><code>[&quot;ÀB SS&quot;,b&quot;AB\x{e0}&quot;]</code></td></tr>
 </table></div>
+<p><a id="__CORE__.sum_n"></a></p>
+<h3 id="__core__sum_nl-f-core"><code>__CORE__.sum_n(L, f)</code>
+(<strong>CORE</strong>)</h3>
+<p>sum(L, f) with an f that reads _n</p>
+<p>Calls: <a href="#__CORE__.apply_n"><code>__CORE__.apply_n</code></a>,
+<a href="#sum"><code>sum</code></a></p>
 <p><a id="__CORE__.task_after"></a></p>
 <h3
 id="__core__task_afterh-k-o-rv-mx-core"><code class="long">__CORE__.task_after(h, k, o, rv, mx)</code>

@@ -190,9 +190,9 @@
 <link rel="stylesheet" href="site.css?v=5f994124" />
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80ar; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run on today's prototype too; what the prototype does not do yet is the
 document "Not yet".</em></p>
@@ -875,13 +875,12 @@ Where the lengths are written in the code it is a compile error (2026-12-01):
 <code class="long">my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]</code>; a right side that is too short too (<code class="long">my.mut(a, b); [a, b]= [1]; [a, b]</code>: <code>1 value for 2 names</code>).
 A scatter assignment as well: <code class="long">my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v</code> is <code class="long">scatter assignment: 3 values for 2 positions</code>.
 Where a length is known only at run time it is an <code>error</code>, <code class="long">error("scatter assignment: more than 2 values for 2 positions")</code>, before any element is written.</li>
-<li><strong>A placeholder makes the nearest enclosing argument the function.</strong> With
-<code>my(h(n)= n * 10)</code>, <code>h(_1) + 1</code> is <code>h(x -&gt; x) + 1</code>, an <code>error</code> (a function times 10),
-and the compiler warns: "'_1' alone makes the argument of 'h' the function x -&gt; x: for a
-function of the whole, write 'x -&gt; …' around the call"; the function of <code>d</code> is
-<code>d -&gt; h(d) + 1</code> (<code class="long">my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code> is 21). Where <code>h</code> takes a
-function nothing tells the two apart: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2, with the same
-warning. The handler of <code>guard</code> is the exception: in <code class="long">guard(error("x"), say(_1.message));</code>
+<li><strong><code>_1</code> belongs to the function around it, not to the nearest call.</strong> With
+<code>my(h(n)= n * 10)</code>, <code>h(_1) + 1</code> in <code>apply</code> is one function, <code>x -&gt; h(x) + 1</code>:
+<code class="long">my(h(n)= n * 10); apply([2, 3], h(_1) + 1)</code> is <code>[21,31]</code>; with a name it is <code class="long">my(h(n)= n * 10, f= d -&gt; h(d) + 1); f(2)</code>, 21. Where <code>h</code> itself takes a
+function, the argument of <code>h</code> is that function: <code>my(h(f)= f(1)); h(_1) + 1</code> is 2. A <code>_1</code> with nothing around it
+that has one is a compile error, <code>my(inc= _1 + 1);</code>, and so is one in a call of which the compiler cannot tell
+whether it takes a function: names say it, <code>x -&gt; …</code>. The handler of <code>guard</code> is the exception: in <code class="long">guard(error("x"), say(_1.message));</code>
 the <code>_1</code> is the failed result itself, not a function, so a part read on it would only spread
 the state: the compiler refuses it and names the language's call on the state's container,
 <code>?1.[state:]</code> (2026-11-26, WK: <code>?1</code> the container of the state of group 1, the guard's own parenthesis), so <code class="long">guard(error("x"), say(?1.[text:].v))</code> writes
