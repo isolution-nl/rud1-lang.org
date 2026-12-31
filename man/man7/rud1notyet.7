@@ -3,31 +3,24 @@
 .\"
 .TH "RUD1NOTYET" "7" "December 31, 2026" "rud1 0.5.80" "rud1 manual"
 .SH NAME
-rud1notyet \- rud1: not yet implemented
+rud1notyet \- rud1: what is to come
 .SH DESCRIPTION
 A program written from the spec can end in an error because the form is
-not built.
-This file lists those forms by area, in the order of the spec: what the
-prototype says today, and what to write meanwhile.
+still to come.
+This file lists those forms by area, in the order of the spec: what rud1
+says today, and what to write meanwhile.
 .PP
-Three words are used with one meaning each:
+The Status column has two words, with one meaning each:
 .IP \(bu 2
-\f[B]built\f[R]: the prototype does it.
+\f[B]is\f[R]: it runs; the note in Today says what belongs to it.
 .IP \(bu 2
-\f[B]decided\f[R]: designed, a rule of the spec; it waits for a build.
-.IP \(bu 2
-\f[B]proposed\f[R]: written in the spec, not confirmed by the author.
+\f[B]to come\f[R]: a rule of the spec that does not run yet.
 .PP
-The Status column has two more: \f[B]backlog\f[R] (wanted, not designed)
-and \f[B]open\f[R] (the spec lists the question as open, or two of its
-lines disagree).
-A rule that the spec states without a mark counts as decided here.
-A dash in Status: the spec has no plan for the form as written; the note
-in Today says more.
+A dash in Status: no form of rud1; Meanwhile has what to write.
 .PP
-The prototype is the one written in Lean, rud1 version 0.5.80; a second
-runtime, trud1 (in C++), gives the same answers on the whole test
-corpus.
+All of it was tried with rud1 version 0.5.80; its two runtimes,
+\f[CR]rud1_by_lean\f[R] (in Lean) and \f[CR]trud1\f[R] (in C++), give
+the same answers on the whole test corpus.
 The release is the executable \f[CR]rud1\f[R], from the C++ runtime;
 files end in \f[CR].rud\f[R], and \f[CR]rud1 \-e \(aqcode\(aq\f[R] and
 \f[CR]rud1 file.rud\f[R] below run them.
@@ -48,15 +41,14 @@ Meanwhile is a program that works today, with its result after
 \f[CR]\(rs\(rs>\f[R].
 A dash: nothing shorter than writing it out yourself.
 .IP \(bu 2
-The binding to libpari is the separate package \f[CR]pari.rud\f[R],
-written for the C++ runtime alone (the author, 2026\-11\-19: \(dqtrud1
-only\(aq\(aq; decided 2026\-12\-01), the Lean prototype refusing
-\f[CR]use(pari)\f[R]; \f[CR]pari.factorint(n)\f[R], its values of the
-type \f[CR]GEN_\f[R] (kinds \f[CR]t_INT_\f[R], \f[CR]t_FRAC_\f[R],
-\&...).
+The binding to libpari is to come as the separate package
+\f[CR]pari.rud\f[R], for the C++ runtime alone, \f[CR]rud1_by_lean\f[R]
+refusing \f[CR]use(pari)\f[R]: \f[CR]pari.factorint(n)\f[R], its values
+of the type \f[CR]GEN_\f[R] (kinds \f[CR]t_INT_\f[R],
+\f[CR]t_FRAC_\f[R], \&...).
 .IP \(bu 2
-A form without a row is not thereby built: the list follows the audit of
-generation 30 and the spec\(aqs own marks.
+A form without a row does not run for that reason alone: the spec marks
+more of them, \(dqto come\(dq.
 .SH Lexical and literals (spec \(sc1)
 .TS
 tab(@);
@@ -85,21 +77,21 @@ T}
 T{
 \f[CR]my(_<+>_ : _+_ = (a, b) \-> a + b); 1 <+> 2\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:10 error expected \(aq)\(aq, got punct \(aq:\(aq\f[R] (the
-borrowed level \f[CR]: _+_\f[R] not built;
-\f[CR]my(_<+>_(a, b)= a + b)\f[R] is, 2026\-12\-03)
+borrowed level \f[CR]: _+_\f[R] is to come;
+\f[CR]my(_<+>_(a, b)= a + b)\f[R] runs)
 T}@T{
 \f[CR]my(plus(a, b)= a + b); plus(1, 2) \(rs\(rs 3\f[R]
 T}
 T{
 \f[CR]my(x= 5); f\(dqx = {x}\(dq\f[R]
 T}@T{
-proposed
+\(em
 T}@T{
 \f[CR]1:11 error \(aqf\(dq\&...\(dq\(aq is Python\(aqs formatted text; rud1 writes \(dq\&...\(dq \(ti str(x), or say(x) for print(f\(dq{x}\(dq) [E010940]\f[R]
-(the rud1 form named, 2026\-12\-02)
+(the rud1 form named)
 T}@T{
 \f[CR]my(x= 5); \(dqx = \(dq \(ti str(x) \(rs\(rs \(dqx = 5\(dq\f[R]
 T}
@@ -110,8 +102,8 @@ The other hyper operators (\f[CR]>>*\f[R], \f[CR]*<<\f[R],
 A number in a base can be read by a template today (\f[CR]$bin\f[R],
 \f[CR]$oct\f[R], \f[CR]$dec\f[R], \f[CR]$hex\f[R]).
 .SH Declarations and types (spec \(sc4, \(sc6)
-Declared types are built (generation 45): a declaration, a parameter, a
-return type (\f[CR]my(sint f(uint a)= a + 1)\f[R]) and a group type
+Declared types run: a declaration, a parameter, a return type
+(\f[CR]my(sint f(uint a)= a + 1)\f[R]) and a group type
 (\f[CR]my.sint(a= 1, b= 2)\f[R]) cast the value to the type, along the
 promotion diamond.
 Where the compiler knows the kind of the value, one that does not fit is
@@ -137,19 +129,19 @@ _
 T{
 \f[CR]type T = uint {default: none}; my(T dn); dn= 1\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:25 error type T: the part \(aqdefault\(aq is a literal, a str or a whole number\f[R]
-(a type\(aqs braces hold its own parts since 2026\-12\-03,
-\f[CR]{code: \(dqEUR\(dq}\f[R]) (decided: a compile error at
-\f[CR]my(T dn)\f[R], the value is given at the declaration)
+(a type\(aqs braces hold its own parts, \f[CR]{code: \(dqEUR\(dq}\f[R];
+to come: a compile error at \f[CR]my(T dn)\f[R], the value is given at
+the declaration)
 T}@T{
 \f[CR]my(dn= 1); dn \(rs\(rs 1\f[R]
 T}
 T{
 \f[CR]my(x); x= 1; x\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:8 error assignment to immutable \(aqx\(aq\f[R] (late init)
 T}@T{
@@ -158,42 +150,38 @@ T}
 T{
 \f[CR]type Pct = uint {0..100}; my(f(uint a)= a); f(Pct(5))\f[R]
 T}@T{
-decided
+to come
 T}@T{
-\f[CR]5\f[R] (the type is built, generation 65; a \f[CR]Pct\f[R] passes
-where a \f[CR]uint\f[R] is wanted until the type pass of spec \(sc10
-refuses it, H1)
+\f[CR]5\f[R] (the type runs; to come: a \f[CR]Pct\f[R] where a
+\f[CR]uint\f[R] is wanted is refused)
 T}@T{
 \(em
 T}
 T{
 \f[CR]s64(5)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]5\f[R]: \f[CR]s64\f[R] names the native signed 64\-bit type of AAI
-(2026\-11\-28, was \f[CR]i64\f[R]), built 2026\-12\-03; the aspect
-\f[CR]int64le\f[R] no longer takes \f[CR]s64\f[R] as its short name
-(2026\-11\-29; \f[CR]int64le(5)\f[R] and \f[CR]s64le(5)\f[R] reach it;
-\f[CR]f64\f[R] undeclared)
+\f[CR]5\f[R]: \f[CR]s64\f[R] names the native signed 64\-bit type; the
+aspect \f[CR]int64le\f[R] is reached by \f[CR]int64le(5)\f[R] and
+\f[CR]s64le(5)\f[R]; \f[CR]f64\f[R] is to come
 T}@T{
 \(em
 T}
 T{
 \f[CR]#bool()\f[R]
 T}@T{
-built
+is
 T}@T{
-\f[CR]2\f[R] (since 2026\-11\-30, ACU and AAZ: \f[CR]bool()\f[R] is the
-type as a value, \f[CR]#\f[R] the number of its values; multis and index
-types, spec \(sc6.4)
+\f[CR]2\f[R] (\f[CR]bool()\f[R] is the type as a value, \f[CR]#\f[R] the
+number of its values; multis and index types, spec \(sc6.4)
 T}@T{
 \(em
 T}
 T{
 \f[CR]my(r); state(r)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:8 error undeclared \(aqstate\(aq\f[R]
 T}@T{
@@ -202,7 +190,7 @@ T}
 T{
 \f[CR]my(x= [1][5]); origin(x)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:16 error undeclared \(aqorigin\(aq\f[R]
 T}@T{
@@ -233,7 +221,7 @@ _
 T{
 \f[CR]my(f(sym \(atv)= 1); f(1, 2)\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:6 error not in the core yet: a sym rest parameter\f[R]
 T}@T{
@@ -242,37 +230,36 @@ T}
 T{
 \f[CR]my(sq(x)= x\(ha2); sq\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]<function sq(x) at 1:4>\f[R] (decided by TE, 2026\-11\-26: a
-function shows its name, parameters and place)
+\f[CR]<function sq(x) at 1:4>\f[R] (a function shows its name,
+parameters and place)
 T}@T{
 \(em
 T}
 T{
 \f[CR]x \-> x\(ha2\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]<function (x) at 1:1>\f[R] (TE, 2026\-11\-26: a lambda shows its
-parameters and place)
+\f[CR]<function (x) at 1:1>\f[R] (a lambda shows its parameters and
+place)
 T}@T{
 \(em
 T}
 T{
 \f[CR]my(sint diff(x, y)= x \- y); diff(3, 5)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]\-2\f[R] (the return type is built; variants by return type are
-not)
+\f[CR]\-2\f[R] (the return type; cases may differ in it alone)
 T}@T{
 \f[CR]my(diff(x, y)= +x \- y); diff(3, 5) \(rs\(rs \-2\f[R]
 T}
 T{
 \f[CR]my(f(sint n, str s)= s \(ti* n); f(\(dqab\(dq, 2)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:39 error f(2): a uint is no str by itself: write \(dq2\(dq or str(2)\f[R]
 (binding by type)
@@ -282,38 +269,36 @@ T}
 T{
 \f[CR]my(f(x, y)= x \- y, g= f(_, 2)); g(5)\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:25 error \(aq_\(aq: names starting with \(aq_\(aq belong to the language\f[R]
-(AWF)
 T}@T{
 \f[CR]my(f(x, y)= x \- y, g= x \-> f(x, 2)); g(5) \(rs\(rs 3\f[R]
 T}
 T{
 \f[CR]len(today())\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]10\f[R] (decided: \f[CR]10\f[R], the top level\(aqs impurity
-inferred, spec \(sc2, generation 53; a compile error under
-\f[CR]policy.main.impure=1\f[R])
+\f[CR]10\f[R] (the top level\(aqs impurity is inferred, spec \(sc2; to
+come: a compile error under \f[CR]policy.main.impure=1\f[R])
 T}@T{
 \(em
 T}
 T{
 \f[CR]my(f()= len(today())); f()\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]10\f[R] (decided: \f[CR]10\f[R], \f[CR]f\f[R] inferred impure; a
-compile error under \f[CR]policy.main.impure=1\f[R])
+\f[CR]10\f[R] (\f[CR]f\f[R] is inferred impure; to come: a compile error
+under \f[CR]policy.main.impure=1\f[R])
 T}@T{
 \(em
 T}
 T{
 \f[CR]state.set(impure); my.impure(f()= len(today())); f()\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqstate\(aq\f[R]
 T}@T{
@@ -322,17 +307,17 @@ T}
 T{
 \f[CR]my(main()= 144)\f[R]
 T}@T{
-decided
+to come
 T}@T{
-\f[CR]1:4 error \(aqmain\(aq is bound and never read\f[R] (decided:
-\f[CR]main()\f[R] runs, \f[CR]144\f[R]; spec \(sc5b, generation 37)
+\f[CR]1:4 error \(aqmain\(aq is bound and never read\f[R] (to come:
+\f[CR]main()\f[R] runs, \f[CR]144\f[R]; spec \(sc5b)
 T}@T{
 \f[CR]my(main()= 144); main() \(rs\(rs 144\f[R]
 T}
 T{
 \f[CR]my(at.main_start= () \-> 1); 2\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:6 error expected \(aq)\(aq, got punct \(aq.\(aq\f[R]
 T}@T{
@@ -340,7 +325,7 @@ T}@T{
 T}
 .TE
 .PP
-The names of the binary operators are built:
+The names of the binary operators run:
 \f[CR][rud1] _+_(1, 2) \(rs\(rs 3\f[R].
 .SH Lists and numbers (spec \(sc5, \(sc7, \(sc8.1)
 .TS
@@ -360,7 +345,7 @@ _
 T{
 \f[CR]my(L= [10, 20, 30]); L[1..]\f[R]
 T}@T{
-decided (AAU, 2026\-11\-28)
+\(em
 T}@T{
 \f[CR]1:24 error a slice takes both its bounds (AAU): write L[1 .. \-1]\f[R]
 T}@T{
@@ -369,7 +354,7 @@ T}
 T{
 \f[CR][0..\(ha3]\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:6 error \(aq\(ha\(aq needs a name, got uint \(aq3\(aq\f[R]
 T}@T{
@@ -378,7 +363,7 @@ T}
 T{
 \f[CR]my(v= [10, 20, 30]); v[\(ha1]\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:25 error \(aq\(ha\(aq needs a name, got uint \(aq1\(aq\f[R]
 T}@T{
@@ -387,29 +372,28 @@ T}
 T{
 \f[CR]Map([\(dqa\(dq, 42; \(dqb\(dq, \-1])\f[R]
 T}@T{
-decided
+\(em
 T}@T{
-\f[CR]1:1 error undeclared \(aqMap\(aq\f[R]; no \f[CR]Map\f[R] (A95.3,
-decision 670): a dictionary is a list by name
+\f[CR]1:1 error undeclared \(aqMap\(aq\f[R]; no \f[CR]Map\f[R]: a
+dictionary is a record
 T}@T{
 \f[CR]my.mut(m= [:]); m.[a:]= 42; m.a \(rs\(rs 42\f[R]
 T}
 T{
 \f[CR]3 \- 5\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]\-2\f[R], folded when compiled to a \f[CR]sint\f[R] (generation
-73); \f[CR]my(a= 3); a \- 5\f[R] is the compile error
+\f[CR]\-2\f[R], folded when compiled to a \f[CR]sint\f[R];
+\f[CR]my(a= 3); a \- 5\f[R] is the compile error
 \f[CR]3 \- 5 is below 0, no nat: write +a \- b, or give it a slot of the type int\f[R]
-(batch 140)
 T}@T{
 \f[CR]+3 \- 5 \(rs\(rs \-2\f[R]
 T}
 T{
 \f[CR]2\(ha0.5\f[R]
 T}@T{
-open
+to come
 T}@T{
 \f[CR]we exited <error(\(dq2 \(ha 0.5: an exponent that is not whole is not in the core yet\(dq)> at 1:1\f[R]
 (a float exponent)
@@ -419,46 +403,43 @@ T}
 T{
 \f[CR]\-0.0\f[R]
 T}@T{
-decided
+to come
 T}@T{
-\f[CR]0.0\f[R] (no negative zero: a bug of the prototype\(aqs float)
+\f[CR]0.0\f[R] (to come: a negative zero)
 T}@T{
 \(em
 T}
 T{
 \f[CR]oo // 2\f[R]
 T}@T{
-open
+to come
 T}@T{
 \f[CR]we exited <error(\(dqnot in the core yet: \(aq//\(aq with oo\(dq)> at 1:1\f[R]
 (also \f[CR]%\f[R], \f[CR]\(ha\f[R], \f[CR]sqrt\f[R]; the other
-operations on \f[CR]oo\f[R] built in generation 55, spec \(sc8.1)
+operations on \f[CR]oo\f[R] run, spec \(sc8.1)
 T}@T{
 \(em
 T}
 T{
 \f[CR]#[x | x <\- [1..oo]]\f[R]
 T}@T{
-built (queue 294 (2), 2026\-12\-10)
+is
 T}@T{
-\f[CR]oo\f[R], at \f[CR]\-s 100000\f[R] too: a comprehension that only
-maps a range without an end has its length, \f[CR]+oo\f[R], without a
-walk; with a condition it is still walked (open: it walks without an
-end, never a hang wanted, P3); a range of floats, a list of steps are
-walked
+\f[CR]oo\f[R]: a comprehension that only maps a range without an end has
+its length, \f[CR]+oo\f[R], without a walk; with a condition it is
+walked, without an end; a range of floats, a list of steps are walked
 T}@T{
 \f[CR]#[1..oo] > 1000 \(rs\(rs True\f[R]
 T}
 T{
 \f[CR]my(pow(str s, uint k)= s \(ti* k); \(dq2\(dq\(ha3\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:33 error \(aq\(dq2\(dq \(ha 3\(aq: no \(aq\(ha\(aq for a str and a uint\f[R]
 (dispatch through the lexical scope: \f[CR]\(ha\f[R] does not see the
 \f[CR]pow\f[R], so it is \f[CR]\(ha\f[R] of a \f[CR]str\f[R], refused
-when compiled, 2026\-11\-29; without it the \f[CR]pow\f[R] is unread,
-YJ)
+when compiled)
 T}@T{
 \f[CR]\(dq2\(dq \(ti* 3 \(rs\(rs \(dq222\(dq\f[R]
 T}
@@ -469,8 +450,6 @@ T}
 .PP
 The comprehensions with \f[CR]#a\-1\f[R] are an \f[CR]error\f[R] for an
 empty list (\f[CR]uint \- uint\f[R] below 0).
-\(sc8.1 of the spec gives rules for \f[CR]inf\f[R]; its \(sc11 lists the
-\f[CR]inf\f[R] algebra as open.
 .SH Strings (spec \(sc7a, \(sc5a)
 .TS
 tab(@);
@@ -489,7 +468,7 @@ _
 T{
 \f[CR]str.[case: title](\(dqo\(aqneil\(dq)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:12 error \(aqstr.[case: title]\(aq is not built yet (it waits for the word boundaries of UAX #29); case.first: title is, the first character alone\f[R]
 T}@T{
@@ -498,7 +477,7 @@ T}
 T{
 \f[CR]str.is_titlecase(\(dqA\(dq)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]we exited <error(\(dqstr.is_titlecase(\(rs\(dqA\(rs\(dq): not built yet (it waits for the word boundaries of UAX #29)\(dq)> at 1:1\f[R]
 T}@T{
@@ -507,9 +486,9 @@ T}
 T{
 \f[CR]str.is_casefolded(\(dqa\(dq)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]True\f[R] (built in generation 67, YN: D142, on the NFD form)
+\f[CR]True\f[R] (the Unicode Standard\(aqs D142, on the NFD form)
 T}@T{
 \f[CR]\(dqa\(dq == str.[case: fold](\(dqa\(dq) \(rs\(rs True\f[R]
 (without normalization)
@@ -517,29 +496,28 @@ T}
 T{
 \f[CR]\(dq\('e\(dq == str([101, 769])\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]True\f[R] (built in generation 66, YA; \f[CR]===\f[R] stays False)
+\f[CR]True\f[R] (\f[CR]===\f[R] is False)
 T}@T{
 \(em
 T}
 T{
 \f[CR]grapheme(\(dqx\(dq)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR][\(dqx\(dq]\f[R] (built in generation 67, YD, YG: \f[CR]#s\f[R]
-and \f[CR]s[i]\f[R] count these)
+\f[CR][\(dqx\(dq]\f[R] (\f[CR]#s\f[R] and \f[CR]s[i]\f[R] count these)
 T}@T{
-\f[CR]grapheme(\(dqx\(dq) \(rs\(rs [\(dqx\(dq]\f[R] (the same since YK)
+\f[CR]grapheme(\(dqx\(dq) \(rs\(rs [\(dqx\(dq]\f[R]
 T}
 T{
 \f[CR]str._printf(\(dq%5d\(dq, 42)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]\(dq 42\(dq\f[R] (built in stage 3: \f[CR]format.sprintf\f[R],
-found without a \f[CR]use\f[R])
+\f[CR]\(dq 42\(dq\f[R] (\f[CR]format.sprintf\f[R], found without a
+\f[CR]use\f[R])
 T}@T{
 \f[CR]my(s= str(42)); \(dq \(dq \(ti* (5 \- #s) \(ti s \(rs\(rs \(dq   42\(dq\f[R]
 (by hand)
@@ -547,17 +525,17 @@ T}
 T{
 \f[CR]printf(\(dq%d\(rsn\(dq, 42)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]42\f[R] (built 2026\-12\-09, ALS: bare \f[CR]printf\f[R] and
-\f[CR]sayf\f[R] wherever bare \f[CR]print\f[R] and \f[CR]say\f[R] are)
+\f[CR]42\f[R] (bare \f[CR]printf\f[R] and \f[CR]sayf\f[R] wherever bare
+\f[CR]print\f[R] and \f[CR]say\f[R] are)
 T}@T{
 \f[CR]say(42); \(rs\(rs 42\f[R]
 T}
 T{
 \f[CR]str.pretty([1, 2])\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error no function \(aqstr.pretty\(aq\f[R]
 T}@T{
@@ -566,7 +544,7 @@ T}
 T{
 \f[CR]str.substr(\(dqhello\(dq, 1, 2, \(dqXX\(dq)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error call of \(aqstr.substr\(aq: takes 2 to 3 arguments, got 4\f[R]
 T}@T{
@@ -575,31 +553,30 @@ T}
 T{
 \f[CR]my(f= str.is_cased); f(\(dqa\(dq)\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]True\f[R] (built, batch 130: a function of a name space by its
-name)
+\f[CR]True\f[R] (a function of a name space by its name)
 T}@T{
 \f[CR]my(f(s)= str.is_cased(s)); f(\(dqa\(dq) \(rs\(rs True\f[R]
 T}
 T{
 \f[CR]str.uc(\(dqa\(dq)\f[R]
 T}@T{
-proposed
+\(em
 T}@T{
-\f[CR]1:1 error no function \(aqstr.uc\(aq\f[R] (short names: a module,
-which needs \f[CR]use\f[R])
+\f[CR]1:1 error no function \(aqstr.uc\(aq\f[R] (the short name is
+\f[CR]upper\f[R])
 T}@T{
 \f[CR]my(.alias uc= str.[case: upper]); str.uc(\(dqa\(dq) \(rs\(rs \(dqA\(dq\f[R]
 T}
 T{
 \f[CR]match(\(dqcaab\(dq, re\(dqa+\(dq).pos\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR]1\f[R] (built 2026\-12\-01: \f[CR]re\(dq\&...\(dq\f[R],
-\f[CR]regex\f[R], \f[CR]match\f[R], \f[CR]subst\f[R], \f[CR]split\f[R],
-RE2\(aqs semantics by grapheme clusters; not in the core)
+\f[CR]1\f[R] (\f[CR]re\(dq\&...\(dq\f[R], \f[CR]regex\f[R],
+\f[CR]match\f[R], \f[CR]subst\f[R], \f[CR]split\f[R], RE2\(aqs semantics
+by grapheme clusters; not in the core)
 T}@T{
 \f[CR]unpack(b\(dqcaab\(dq, t{%[\(haa]* \(dqa\(dq+ x*}) \(rs\(rs [b\(dqc\(dq, [b\(dqa\(dq,b\(dqa\(dq],b\(dqb\(dq]\f[R]
 (a template)
@@ -607,18 +584,17 @@ T}
 T{
 \f[CR]\(dqab\(dq._grapheme()\f[R]
 T}@T{
-decided
+is
 T}@T{
-\f[CR][\(dqa\(dq,\(dqb\(dq]\f[R] (AQP, batch 87: the view of a type is
-\f[CR]._T(x)\f[R], every \f[CR]_r_w\f[R] name goes; dispatch on the type
-of the first argument)
+\f[CR][\(dqa\(dq,\(dqb\(dq]\f[R] (the view of a type is
+\f[CR]._T(x)\f[R]; dispatch on the type of the first argument)
 T}@T{
 \f[CR]grapheme(\(dqab\(dq) \(rs\(rs [\(dqa\(dq,\(dqb\(dq]\f[R]
 T}
 T{
 \f[CR]uint.split(91, base: 2)\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:1 error no function \(aquint.split\(aq\f[R]
 T}@T{
@@ -634,7 +610,7 @@ my(BASE= 2, digits(n)= if(n < BASE, [n], ._self(n // BASE) \(ti [n % BASE]));
 digits(91)  \(rs\(rs> [1,0,1,1,0,1,1]
 .EE
 .SH Input and output (spec \(sc5a, \(sc5c)
-Built: \f[CR]str(stdin)\f[R] on standard input, \f[CR]say\f[R] and
+What runs: \f[CR]str(stdin)\f[R] on standard input, \f[CR]say\f[R] and
 \f[CR]print\f[R] on standard output, \f[CR]exit(n)\f[R] and
 \f[CR]exit(n, msg)\f[R] (the message goes to standard error);
 \f[CR]unpack(t)\f[R] on standard input (spec \(sc5d);
@@ -663,7 +639,7 @@ T}@T{
 \(em
 T}@T{
 \f[CR]127.rud:1:1 error call of \(aqstdout._write\(aq: too many arguments\f[R]
-(the bare \f[CR]write\f[R] is standard output\(aqs, A105)
+(the bare \f[CR]write\f[R] is standard output\(aqs)
 T}@T{
 \f[CR]stdout._write(\(dqx\(dq) \(rs\(rs x\f[R]
 T}
@@ -673,7 +649,7 @@ T}@T{
 \(em
 T}@T{
 \f[CR]131.rud:1:26 error \(aqread(f)\(aq: the argument of read() is its timeout, seconds or oo, no handle: h._read() reads the handle h\f[R]
-(the bare \f[CR]read\f[R] is standard input\(aqs, A105)
+(the bare \f[CR]read\f[R] is standard input\(aqs)
 T}@T{
 \f[CR]f._read()\f[R], or the shell:
 \f[CR]rud1 file.rud < data.txt > out.txt\f[R], and (a) below
@@ -681,18 +657,18 @@ T}
 T{
 \f[CR]str(stdin.[sep: \(dq;\(dq, timeout: 1])\f[R]
 T}@T{
-open
+is
 T}@T{
 \f[CR]\(dqa;\(dq\f[R], of the input \f[CR]a;b\f[R]
 (\f[CR]str(h.[sep: p, timeout: s])\f[R] reads by a separator and with a
-time limit; the other ways to read and the layers: their names are open)
+time limit; other ways to read and the layers are to come)
 T}@T{
 \(em
 T}
 T{
 \f[CR]x._f.T.g()\f[R], a cast in the middle of a chain
 T}@T{
-partly
+is
 T}@T{
 (the answer is right; only what \f[CR]g\f[R] needs of the \f[CR]T\f[R]
 is made for \f[CR].str\f[R] followed by \f[CR].split(p)\f[R] with a
@@ -708,10 +684,10 @@ T{
 \f[CR]sys.now()\f[R], \f[CR]today()\f[R], \f[CR]process.\&...\f[R] in a
 function not marked \f[CR]impure\f[R], or a hook
 T}@T{
-decided
+is
 T}@T{
-(runs: effects are not inferred yet; decided: the function inferred
-impure, in a hook a compile error, spec \(sc2, generation 53)
+(the function is inferred impure, spec \(sc2; to come: a compile error
+in a hook)
 T}@T{
 \(em
 T}
@@ -725,15 +701,13 @@ T}
 sum([uint](stdin))  \(rs\(rs> 12
 .EE
 .SH Templates (spec \(sc5d)
-Built: \f[CR]unpack(b, t)\f[R] and \f[CR]unpack(b, t, given: g)\f[R] on
-a \f[CR][byte]\f[R], with every form that the template parser reads;
-\f[CR]pack(r, t)\f[R], the simple version (generation 41, spec \(sc5d
-\(dqThe writer\(aqs rules\(dq); the template parser reads, and the
+What runs: \f[CR]unpack(b, t)\f[R] and \f[CR]unpack(b, t, given: g)\f[R]
+on a \f[CR][byte]\f[R], with every form that the template parser reads;
+\f[CR]pack(r, t)\f[R], the simple version (spec \(sc5d \(dqThe
+writer\(aqs rules\(dq); the template parser reads, and the
 \f[CR]template\f[R] value (\f[CR]t{\&...}\f[R], \f[CR]template(s)\f[R],
 the join \f[CR]t{[t, u]}\f[R]; \f[CR]\(ti\f[R] and \f[CR]\(ti*\f[R] of
 templates are an error, spec \(sc5d).
-Sentences of the spec that still say \(dq\f[CR]unpack\f[R] is not
-built\(dq are older than that build.
 .PP
 .TS
 tab(@);
@@ -752,7 +726,7 @@ _
 T{
 the uncondensed tree (every item with position and length)
 T}@T{
-decided; how it is asked for: open
+to come
 T}@T{
 no form to try
 T}@T{
@@ -761,7 +735,7 @@ T}
 T{
 \f[CR]unpack(b\(dq1\(dq, t{\(dq\(rsN{DIGIT ONE}\(dq})\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:14 error template 1:1: \(rsN{name} is not built yet (it waits for the table of names)\f[R]
 T}@T{
@@ -770,7 +744,7 @@ T}
 T{
 \f[CR]unpack(b\(dqe\(rsx{cc}\(rsx{81}\(dq, t{&X})\f[R]
 T}@T{
-built (2026\-12\-12)
+is
 T}@T{
 \f[CR][\(dq\('e\(dq]\f[R]
 T}@T{
@@ -781,7 +755,7 @@ T}
 T{
 \f[CR]unpack(b\(dqA\(rsx{00}\(rsx{01}\(dq, b\(dqC n\(dq)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error unpack(\&..., b\(dqC n\(dq): a [byte] is not a template (template(s) makes one of a str)\f[R]
 (a template in a \f[CR][byte]\f[R])
@@ -791,7 +765,7 @@ T}
 T{
 \f[CR]unpack(b\(dqA\(rsx{00}\(rsx{01}\(dq, q{C n})\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error unpack(\&..., q{C n}): a str is not a template (template(s) makes one of a str)\f[R]
 T}@T{
@@ -800,7 +774,7 @@ T}
 T{
 \f[CR]my(hex= t{%[0..9a..f]}); unpack(b\(dqa\(dq, t{&hex})\f[R]
 T}@T{
-built (2026\-12\-25)
+is
 T}@T{
 \f[CR][b\(dqa\(dq]\f[R] (a template bound to a name is a pattern in
 another)
@@ -810,12 +784,11 @@ T}
 T{
 \f[CR]template(t{C}, ranking: 2)\f[R]
 T}@T{
-built (2026\-12\-01)
+is
 T}@T{
 \f[CR]template(\(dqC\(dq, ranking: 2)\f[R] (a setting from a program:
 \f[CR]ranking: 2\f[R] lets a tie through; from outside the ranking only
-goes down; \f[CR]use template(\&...)\f[R], a configuration, is not
-built)
+goes down; \f[CR]use template(\&...)\f[R], a configuration, is to come)
 T}@T{
 \(dqor else\(dq between the variants: (a) below
 T}
@@ -832,7 +805,7 @@ T}
 T{
 hooks (a function on a group or a brace pair)
 T}@T{
-open: not designed
+to come
 T}@T{
 no form to try
 T}@T{
@@ -841,10 +814,10 @@ T}
 T{
 \f[CR]P\(dq%d\(dq\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:1 error not in the core yet: prefixed literal \(aqP\(dq\&...\(dq\(aq\f[R]
-(formats as templates: ideas, not decided)
+(a format is \f[CR]f\(dq\&...\(dq\f[R], to come)
 T}@T{
 \(em
 T}
@@ -863,10 +836,10 @@ one wins:
 [rud1] unpack(b\(dq15\(dq, t{&hex ::= %[0..9A..Fa..f]+ ; &dec ::= %[0..9]+ ; &hex || &dec})  \(rs\(rs> [b\(dq15\(dq]
 .EE
 .SH Modules (spec \(sc9a, \(sc9b)
-All of \(sc9a is proposed.
-A program is one file; the startup module (\f[CR]sum\f[R],
-\f[CR]max\f[R], \f[CR]say\f[R], \&...)
-is the only module, and it is always there.
+Modules run (\f[CR]use(csv)\f[R], spec \(sc9a), and the startup module
+(\f[CR]sum\f[R], \f[CR]max\f[R], \f[CR]say\f[R], \&...)
+is always there.
+These forms are to come.
 .PP
 .TS
 tab(@);
@@ -885,7 +858,7 @@ _
 T{
 \f[CR]divisors(12)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqdivisors\(aq\f[R] (a name of gp)
 T}@T{
@@ -894,27 +867,27 @@ T}
 T{
 \f[CR]CORE.say(\(dqhi\(dq)\f[R]
 T}@T{
-decided
+to come
 T}@T{
-\f[CR]1:1 error undeclared \(aqCORE\(aq\f[R] (spec \(sc9a, generation
-37: \f[CR]CORE.x\f[R] names the startup binding)
+\f[CR]1:1 error undeclared \(aqCORE\(aq\f[R] (spec \(sc9a:
+\f[CR]CORE.x\f[R] names the startup binding)
 T}@T{
 \f[CR]say(\(dqhi\(dq) \(rs\(rs hi\f[R]
 T}
 T{
 \f[CR]__DIE__\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aq__DIE__\(aq\f[R] (\f[CR]__NAME__\f[R] and
-\f[CR]__MAIN__\f[R] are built)
+\f[CR]__MAIN__\f[R] run)
 T}@T{
 \(em
 T}
 T{
 \f[CR]__CORE__.sum([1, 2])\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aq__CORE__.sum\(aq\f[R]
 T}@T{
@@ -923,7 +896,7 @@ T}
 T{
 \f[CR]CORE.exit.status()\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqCORE\(aq\f[R]
 T}@T{
@@ -933,7 +906,7 @@ T}
 T{
 \f[CR]exit.max\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]<function:exit>.<function:max>\f[R] (the largest exit status, a
 constant of the host)
@@ -943,7 +916,7 @@ T}
 T{
 \f[CR]naming(p_= {private}); 1\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqnaming\(aq\f[R]
 T}@T{
@@ -952,7 +925,7 @@ T}
 T{
 \f[CR]const(1 + 2)\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqconst\(aq\f[R]
 T}@T{
@@ -963,21 +936,21 @@ T}
 (a)
 \f[CR][rud1] my(divisors(n)= [d | d <\- [1..n], 0 == n % d]); divisors(12) \(rs\(rs [1,2,3,4,6,12]\f[R]
 .PP
-Certified modules and capabilities (spec \(sc9b) are proposed and have
+Certified modules and capabilities (spec \(sc9b) are to come; there is
 no form to try beyond \f[CR]use\f[R].
 .SH Policies and configuration (spec \(sc8, \(sc9a)
 The spec lets a policy (of a company, of a project) turn a warning into
 an error or into silence.
-Built: the switches of \f[CR]rud1\f[R] (\f[CR]rud1 \-h\f[R] lists them):
-\f[CR]\-p.warning=N\f[R] and \f[CR]\-p.warning.NAME=N\f[R] (a warning
-silenced or kept), \f[CR]\-p.warning=strict\f[R] and
+What runs: the switches of \f[CR]rud1\f[R] (\f[CR]rud1 \-h\f[R] lists
+them): \f[CR]\-p.warning=N\f[R] and \f[CR]\-p.warning.NAME=N\f[R] (a
+warning silenced or kept), \f[CR]\-p.warning=strict\f[R] and
 \f[CR]\-p.warning.NAME=strict\f[R] (a warning made a compile error),
 \f[CR]\-p.underflow.trace=1\f[R], \f[CR]\-p.debug.fd=N\f[R],
 \f[CR]\-p.mark.fd=N\f[R], \f[CR]\-p.kept_byte.max=N\f[R],
 \f[CR]\-p.message.funny=N\f[R], and several in one argument,
 \f[CR]\-p.{NAME=N:\&...}\f[R].
-Not built: the configuration file (its format is open), strict mode
-(open), and a form in a program that sets a policy.
+To come: the configuration file and a form in a program that sets a
+policy.
 The one policy that a program can ask for today stands in the header of
 a template:
 .IP
@@ -990,12 +963,9 @@ a template:
 [rud1] unpack(b\(dq.\(dq, t{(*policy.punctuation.bare: 2) %[.]})  \(rs\(rs> [b\(dq.\(dq]
 .EE
 .SH Concurrency (spec \(sc9a)
-Built: \f[CR]task(\&...)\f[R], \f[CR]t._run()\f[R] and
+What runs: \f[CR]task(\&...)\f[R], \f[CR]t._run()\f[R] and
 \f[CR]t._await()\f[R].
-Gone (2026\-12\-20): \f[CR]parapply\f[R], \f[CR]parselect\f[R],
-\f[CR]parsum\f[R] and \f[CR]parvector\f[R], gp\(aqs names, built in A19,
-to keep the bare names few.
-Not built: \f[CR]parfor\f[R], the state \f[CR]pending\f[R].
+To come: \f[CR]parfor\f[R], the state \f[CR]pending\f[R].
 .PP
 .TS
 tab(@);
@@ -1014,7 +984,7 @@ _
 T{
 \f[CR]parfor(i <\- [1..3], say(i))\f[R]
 T}@T{
-proposed
+to come
 T}@T{
 \f[CR]1:1 error undeclared \(aqparfor\(aq\f[R]
 T}@T{
@@ -1023,7 +993,7 @@ T}@T{
 T}
 .TE
 .SH The symbolic layer (spec \(sc9)
-\(sc9 states it; \(sc11 lists the quoting as open (\(dqtentative\(dq).
+What the spec gives in \(sc9, and what of it runs.
 .PP
 .TS
 tab(@);
@@ -1042,7 +1012,7 @@ _
 T{
 \f[CR]\(aq(1 + 2)\f[R]
 T}@T{
-open
+to come
 T}@T{
 \f[CR]1:1 error not in the core yet: \(aq\(aq\(aq\f[R] (a quoted
 expression; also \f[CR]\(aqx\f[R])
@@ -1052,7 +1022,7 @@ T}
 T{
 \f[CR]my(y= 1); $y\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:11 error not in the core yet: \(aq$\(aq\f[R] (a splice)
 T}@T{
@@ -1063,7 +1033,7 @@ T{
 T}@T{
 \(em
 T}@T{
-\f[CR]1:1 error undeclared \(aqeval\(aq\f[R] (decided: no
+\f[CR]1:1 error undeclared \(aqeval\(aq\f[R] (rud1 has no
 \f[CR]eval\f[R])
 T}@T{
 a function value: \f[CR]my(f()= 1); f() \(rs\(rs 1\f[R]
@@ -1071,7 +1041,7 @@ T}
 T{
 \f[CR]my(f(sym e)= e[0]); f(1 + 2)\f[R]
 T}@T{
-decided
+to come
 T}@T{
 \f[CR]we exited <error(\(dq3[0]: a uint has no positions\(dq)> at 1:14\f[R]
 \f[CR]  in f at 1:21\f[R] (a \f[CR]sym\f[R] parameter is by name; its
@@ -1082,7 +1052,7 @@ T}
 T{
 \f[CR]x\(ha2 + 1\f[R]
 T}@T{
-open
+\(em
 T}@T{
 \f[CR]1:1 error undeclared \(aqx\(aq\f[R] (a free variable; polynomials
 are to be a library)
@@ -1108,7 +1078,7 @@ _
 T{
 a compiler mode that writes the standard version of a program
 T}@T{
-backlog
+to come
 T}@T{
 no such mode
 T}@T{
@@ -1118,134 +1088,42 @@ T{
 a tool that finds holes in templates (two templates that read one text
 differently, bytes that do not come back)
 T}@T{
-backlog: not designed
+to come
 T}@T{
 nothing
 T}@T{
 the compile error for two variants that read one text (Templates, (a))
 T}
-T{
-a REPL (spec \(sc4a: \f[CR]x= 1\f[R] at its top level declares)
-T}@T{
-decided
-T}@T{
-no executable
-T}@T{
-\f[CR]rud1 \-e \(aqcode\(aq\f[R]
-T}
 .TE
 .PP
-(a) \f[CR]rud1 \-c \-e \(aqmy(x= 1); x + 2\(aq\f[R] (\f[CR]1 + 2\f[R]
-alone is folded when compiled, to \f[CR]3\f[R]):
+(a) \f[CR]rud1 \-\-core \-e \(aqmy(x= 1); x + 2\(aq\f[R]
+(\f[CR]1 + 2\f[R] alone is folded when compiled, to \f[CR]3\f[R]):
 .IP
 .EX
 [rud1] my(x= 1); x + 2
 \(rs\(rs (seq (seq (decl x 1)) (add x 2))
 \(rs\(rs 3
 .EE
-.SH Built, but different from the spec today
-None of the confirmed bugs of the audit of generation 30 is left.
-.PP
-Repaired in generation 37: output lost on a full disk is told (spec
-\(sc5a).
-\f[CR]rud1 \-e \(aq.say(\(dqhi\(dq); 5\(aq > /dev/full\f[R] gave status
-0 and nothing on \f[CR]stderr\f[R]; now
-\f[CR]rud1: cannot write standard output: resource exhausted (error code: 28, no space left on device)\f[R]
-and status 1 (an \f[CR]exit(n)\f[R] with n not 0 keeps its status).
-A name twice in a destructuring assignment is a compile error (spec
-\(sc2):
-.br
-\f[CR][rud1] my.mut(a= 0); [a, a]= [3, 4]; a \(rs\(rs 1:15 error name \(aqa\(aq twice in one destructuring assignment\f[R]
-.PP
-Repaired in generation 32: \f[CR]defer\f[R] evaluates the strict
-arguments of its call when the \f[CR]defer\f[R] is met (spec \(sc8,
-\(dqGo rule\(dq); since 2026\-11\-30 (ACO, the author: \(dqACO\(dq) an
-argument that reads a \f[CR]mut\f[R] is read when the defer runs.
-.br
-\f[CR][rud1] my(f(x)= sayf(\(dqf %s\(dq, x)); my.mut(a= 1); { defer(f(a)); a= 2; say(\(dqbody\(dq) }; 0\f[R]
-.br
-\f[CR]\(rs\(rs body\f[R]
-.br
-\f[CR]\(rs\(rs f 2\f[R]
-.br
-\f[CR]\(rs\(rs 0\f[R]
-.PP
-Repaired in generation 31 (the other ten items of this list as it stood
-after the audit), each with what it prints now:
-.IP \(bu 2
-Two spreads in one call: a compile error from generation 31 on, one list
-since batch 125, as in a list literal (spec \(sc4a).
-.br
-\f[CR][rud1] my(f(a, b, c)= [a, b, c]); f(\(at[1], 0, \(at[3])\f[R]
-.br
-\f[CR]\(rs\(rs [1,0,3]\f[R]
-.IP \(bu 2
-The same name twice in one destructuring declaration is a compile error
-(spec \(sc4).
-.br
-\f[CR][rud1] my([q, q]= [1, 2]); q \(rs\(rs 1:1 error duplicate declaration \(aqq\(aq\f[R]
-.IP \(bu 2
-A template can be made of a \f[CR][byte]\f[R] (spec \(sc5d: the way to
-names that are not UTF\-8).
-.br
-\f[CR][rud1] template(b\(dqC n\(dq) \(rs\(rs t{C n}\f[R]
-.IP \(bu 2
-A pattern that is recursive through another pattern can be a variant.
-.br
-\f[CR][rud1] unpack(b\(dq7\(dq, t{&val ::= &arr | $dec+ ; &arr ::= \(dq[\(dq &val \(dq]\(dq ; &val}) \(rs\(rs [7]\f[R]
-.IP \(bu 2
-A repeat of a pattern inside itself ends.
-.br
-\f[CR][rud1] unpack(b\(dq()\(dq, t{&p ::= \(dq(\(dq &p* \(dq)\(dq ; &p}) \(rs\(rs [b\(dq()\(dq]\f[R]
-.IP \(bu 2
-A failure deep inside a recursive pattern is final: once a variant or a
-round has read bytes and then enters a recursive pattern, nothing else
-takes over.
-.br
-\f[CR][rud1] unpack(b\(dq((a\(dq, t{&r ::= \(dq(\(dq &r \(dq)\(dq | \(dqa\(dq ; &r || x*})\f[R]
-.br
-\f[CR]\(rs\(rs we exited <error(\(dqunpack(b\(rs\(dq((a\(rs\(dq, t{&r ::= \(rs\(dq(\(rs\(dq &r \(rs\(dq)\(rs\(dq | \(rs\(dqa\(rs\(dq ; &r || x*}): template 1:15: the data ends inside the literal \(rs\(dq)\(rs\(dq: 1 wanted at byte 3, 0 left\(dq)> at 1:1\f[R]
-.IP \(bu 2
-A failure after \f[CR](*commit)\f[R] is final out of alternatives and
-repeats too.
-.br
-\f[CR][rud1] unpack(b\(dqad\(dq, t{\(dqa\(dq (*commit) (\(dqb\(dq | \(dqc\(dq) || x*})\f[R]
-.br
-\f[CR]\(rs\(rs we exited <error(\(dqunpack(b\(rs\(dqad\(rs\(dq, t{\(rs\(dqa\(rs\(dq (*commit) (\(rs\(dqb\(rs\(dq | \(rs\(dqc\(rs\(dq) || x*}): template 1:16: the literal \(rs\(dqb\(rs\(dq is not at byte 1: \(rs\(dqd\(rs\(dq\(dq)> at 1:1\f[R]
-.IP \(bu 2
-A size on a pattern that is one set is applied.
-.br
-\f[CR][rud1] unpack(b\(dq1\(dq, t{&[3]d})\f[R]
-.br
-\f[CR]\(rs\(rs we exited <error(\(dqunpack(b\(rs\(dq1\(rs\(dq, t{&[3]d}): template 1:1: the size 3 at byte 0 goes beyond the end, 1 left\(dq)> at 1:1\f[R]
-.IP \(bu 2
-A value of the call used as a count is a whole number.
-.br
-\f[CR][rud1] unpack(b\(dqhello\(dq, t{(*given: at) \(at[=at] x*}, given: [at: \(dqabc\(dq])\f[R]
-.br
-\f[CR]\(rs\(rs we exited <error(\(dqunpack(b\(rs\(dqhello\(rs\(dq, t{(*given: at) \(at[=at] x*}, given: [at: \(rs\(dqabc\(rs\(dq]): template 1:14: =at is a value of the call that is no whole number\(dq)> at 1:1\f[R]
-.IP \(bu 2
-Inside \f[CR](?u: \&... )\f[R] the room that \f[CR]*\f[R] leaves for
-what follows is counted in code points where the items count them.
-.br
-\f[CR][rud1] unpack(b\(dqab\(rsx{c3}\(rsx{a9}\(rsx{c3}\(rsx{a9}\(dq, t{(?u: s:a* t:a2)}) \(rs\(rs [s:\(dqab\(dq,t:\(dq\('e\('e\(dq]\f[R]
-.SH Known limits of the prototype
+.SH Known limits
 .IP \(bu 2
 Fuel and steps.
 A run has a budget of evaluation depth, 100000 by default, and one of
 steps, 1000000000 by default: a round of a loop and a call take a step
 each.
 A loop and a chain of tail calls take no depth; a recursion that is not
-a tail call does, and about 15000 levels of it use the budget up, and
-what was written before is lost with it.
+a tail call does, and about 15000 levels of it use the budget up; what
+was written before stands.
 .br
-\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000) \(rs\(rs out of fuel\f[R]
+\f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000)\f[R]
+.br
+\f[CR]\(rs\(rs start\f[R]
+.br
+\f[CR]\(rs\(rs we exited <overflow(\(dqdepth: the evaluation goes deeper than 100000 levels\(dq)>\f[R]
 .IP \(bu 2
 \f[CR]\-p.fuel=N\f[R] sets the depth, only lower (a setting from outside
-only tightens, 2026\-12\-09), \f[CR]\-p.step.max=N\f[R] the steps; a
-deeper limit is written in the code, \f[CR]._default.fuel= N\f[R], a
-line of the program\(aqs top level (ALU, 2026\-12\-09), a value above
-100000 the run\(aqs own risk.
+only tightens), \f[CR]\-p.step.max=N\f[R] the steps; a deeper limit is
+written in the code, \f[CR]._default.fuel= N\f[R], a line of the
+program\(aqs top level, a value above 100000 the run\(aqs own risk.
 The same program with \f[CR]\-p.fuel=1000000\f[R]:
 .br
 \f[CR][rud1] say(\(dqstart\(dq); my(f(n)= if(!n, 0, 1 + ._self(n \- 1))); f(20000)\f[R]
@@ -1265,9 +1143,8 @@ A walk is linear.
 .br
 \f[CR][rud1] my(N= 2000, L= [1..N]); my.mut(s= 0); for(x <\- L, s+= x); s \(rs\(rs 2001000\f[R]
 .br
-On the machine of this run, beyond the startup of 0.14 s, the first took
-0.04 s and the second 0.02 s; with \f[CR]N= 4000\f[R] the first took
-0.09 s (22 s before the memo).
+On one machine, beyond the startup of 0.14 s, the first takes 0.04 s and
+the second 0.02 s; with \f[CR]N= 4000\f[R] the first takes 0.09 s.
 .IP \(bu 2
 \f[CR]str(stdin)\f[R] in a loop is linear too.
 On 4000 lines \f[CR]abcdefghij\f[R]
@@ -1275,42 +1152,33 @@ On 4000 lines \f[CR]abcdefghij\f[R]
 .br
 \f[CR][rud1] my.mut(n= 0, l= str(stdin)); while(is_defined(l), n+= 1; l= str(stdin)); n \(rs\(rs 4000\f[R]
 .br
-That took 0.6 s beyond the startup with the Lean runtime; 16000 lines
-took 2.6 s (batch 127).
+That takes 0.6 s beyond the startup with \f[CR]rud1_by_lean\f[R]; 16000
+lines take 2.6 s.
 .IP \(bu 2
-Not run again here, from the audit: no end within 20 s for 200000 lines;
-35 s for a \f[CR]b\(dq\&...\(dq\f[R] literal of 240000 bytes.
-From the Handover: the Lean prototype writes its output after the run
-and fetches standard input whole at the first read, so it is not
-interactive.
-.IP \(bu 2
-Since batch 140 a \f[CR]uint\f[R] below 0 is an \f[CR]error\f[R] at its
-subtraction, with its two numbers and both ways out (of literals alone,
+A \f[CR]uint\f[R] below 0 is an \f[CR]error\f[R] at its subtraction,
+with its two numbers and both ways out (of literals alone,
 \f[CR]3 \- 5\f[R], the fold gives the \f[CR]sint\f[R] \-2).
 .IP \(bu 2
-Some origins were terms of the core, not places in the source; a gather
-is strict since 2026\-11\-28 and names its place.
+A gather is strict and names its place.
 .br
 \f[CR][rud1] my(v= [10, 20, 30, 40]); v[0, 9] \(rs\(rs we exited <error(\(dq[10, 20, 30, 40][9]: index 9 is outside 0 .. 3\(dq)> at 1:26\f[R]
 .IP \(bu 2
-Values: a float is exact, its decimals shown in full (at least 15
-significant digits) where they end, else as a continued fraction
-(\f[CR]1.0 / 3\f[R] is \f[CR]0.[3]\f[R]); there is no negative zero; a
-function shows as its name or as a core term (rows above).
+Values: a number with a point is exact, its decimals shown in full where
+they end, else as a fraction (\f[CR]1.0 / 3\f[R] is \f[CR]1/3\f[R]);
+there is no negative zero; a function shows its name, parameters and
+place (rows above).
 .IP \(bu 2
-A task\(aqs handles (A72.6, decision 710): a task reads and writes what
-it opened or was given (\f[CR]fd:\f[R]); a starter\(aqs handle it was
-not given halts it at run time, the violation
-\f[CR]handle.not_owner\f[R].
+A task\(aqs handles: a task reads and writes what it opened or was given
+(\f[CR]fd:\f[R]); a starter\(aqs handle it was not given halts it at run
+time, the violation \f[CR]handle.not_owner\f[R].
 The compiler does not see that yet: a starter\(aqs handle named in a
 task\(aqs function compiles and halts when it runs.
-\f[CR]fd:\f[R] is the low\-level way; friendlier forms are not built.
+\f[CR]fd:\f[R] is the low\-level way; friendlier forms are to come.
 A list or a record is forced whole only by using it whole: no word
-forces one where it is made (decisions 625 and 711).
-The REPL\(aqs prompt is not read while tasks run (CZ).
-The outside\(aqs part of a start\(aqs defaults (A123, decision 713) is
-not built: no configuration locks, blocks or limits a line of
-\f[CR]._default\f[R]; the settings \f[CR]task.NAME\f[R] tune from
-outside.
+forces one where it is made.
+The REPL\(aqs prompt is not read while tasks run.
+The outside\(aqs part of a start\(aqs defaults is to come: no
+configuration locks, blocks or limits a line of \f[CR]._default\f[R];
+the settings \f[CR]task.NAME\f[R] tune from outside.
 .br
 \f[CR][rud1] my(h= open(\(dqdata.txt\(dq)); my(t= task((c) \-> str(h))._run()); \(rs\(rs 1:47 violation \(aqhandle.not_owner\(aq (nothing after it ran, nothing written)\f[R]

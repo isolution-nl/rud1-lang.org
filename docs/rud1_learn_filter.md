@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -137,7 +137,7 @@ sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 0;  \\ explicit exit-value
 ```
 
-It answers as before, and with `--ties` it also shows the words that come as often as the last
+It gives the same answer, and with `--ties` it also shows the words that come as often as the last
 one:
 
 ```
@@ -178,11 +178,11 @@ What changed:
   everything `by:` gives but the last thing, the word.
 - `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`
   the second, `%1$s` the first.
-- The `0;` at the end is still the status. The next version no longer needs it here.
+- The `0;` at the end is still the status. To come: a script that ends so well does not need it.
 
 Neither form is the right one: the first says each step out loud, the second trusts you with
 the shortcuts. Write the first until the second reads as easily.
 
 That is the learning path. From here: the [tutorial](rud1_tutorial.html) walks through rud1 in
-13 steps, the [introduction](rud1_introduction.html) shows what the first release holds, and
+13 steps, the [introduction](rud1_introduction.html) shows what rud1 holds, and
 the [reference](rud1_reference.html) has every function with its examples.

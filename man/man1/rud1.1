@@ -302,9 +302,8 @@ Its names are folders \f[CR][0\-9a\-z_]+\f[R] and files
 \f[CR]$XDG_CONFIG_HOME/rud1/\f[R] (default \f[CR]\(ti/.config/rud1/\f[R])
 the user\(aqs config, layered as the library is: \f[CR]___0/\f[R], then
 \f[CR]rud1/\f[R], \f[CR]trud1/\f[R] and \f[CR]rud1d/\f[R] (the daemon,
-later).
-Its names are checked at the start; nothing is read from it yet (the
-config\(aqs format is open).
+to come).
+Its names are checked at the start; reading a config from it is to come.
 .TP
 \f[CR]$XDG_STATE_HOME/rud1/\f[R] (default \f[CR]\(ti/.local/state/rud1/\f[R])
 the user\(aqs state: a history file given by a bare name
@@ -313,7 +312,7 @@ the user\(aqs state: a history file given by a bare name
 REPL\(aqs line editor starts.
 .TP
 \f[CR]$XDG_CACHE_HOME/rud1/\f[R] (default \f[CR]\(ti/.cache/rud1/\f[R])
-the cache: compiled modules, later.
+the cache: compiled modules, to come.
 .TP
 \f[CR]\(ti/.editrc\f[R]
 the line editor\(aqs settings (libedit), read when the REPL edits its
@@ -333,7 +332,7 @@ library\(aqs \f[CR]__m/\f[R].
 the user\(aqs folders (FILES), by the XDG Base Directory specification,
 on macOS too; a variable unset, empty or holding a relative path is
 passed over for the default under \f[CR]HOME\f[R].
-\f[CR]XDG_RUNTIME_DIR\f[R] is to hold the daemon\(aqs socket (later).
+\f[CR]XDG_RUNTIME_DIR\f[R] is to hold the daemon\(aqs socket (to come).
 .TP
 \f[CR]HOME\f[R]
 the defaults of the user\(aqs folders, \f[CR]\(ti/\f[R] in

@@ -1,18 +1,17 @@
 # What is special in rud1
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release, `v2.0.0`. Its examples run on today's prototype too; what the prototype does not do yet is the
+release, `v2.0.0`. Its examples run today too; what is to come is the
 document "Not yet".*
 
 The special cases of rud1: what it does where a coder may expect something else, why, and, for those
-that feel weird at first, what makes them right; each with the smallest case (APM, queue 425, batch 77:
-this document was "rud1 gotchas"). Most
+that feel weird at first, what makes them right; each with the smallest case. Most
 entries are about the template language of `unpack` and `pack` (spec §5d). "Run"
-marks a counterpart in another language that was run: in Perl 5.38.2 and gp 2.15.4, and again
-in Perl 5.44.0 and gp 2.19.0 with the same results; other languages and versions are named where
-they were used.
+marks a counterpart in another language that is run: in Perl 5.38.2 and 5.44.0 and gp 2.15.4
+and 2.19.0, with the same results; other languages and versions are named where
+they are used.
 
 ## From Perl's regex to a template
 
@@ -22,7 +21,7 @@ backslash form exists only inside a quote or a set.
 | Perl | rud1 | Mind |
 |---|---|---|
 | `\d \D \s \S \w \W` | `&d &D &s &S &w &W` | ASCII only, always (Perl: 680 digits without `/a` at Unicode 15.0.0, 770 at 17.0.0; run) |
-| `unpack "A3", $s` on a decoded string | `unpack(s, t{a3})` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a..z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a..z])` takes é both ways, `(?b: &d)` the keycap 3; APK, queue 422, batch 77); values are `str` (AOC addition 7) |
+| `unpack "A3", $s` on a decoded string | `unpack(s, t{a3})` on a `str` | three clusters, not code points: `"cafe\u{301}s"` gives `"caf"`, then `a*` `"és"`; a set or `&d` compares a cluster exactly, as `re"…"` does (`%[a..z]` misses é), and by its base in NFD only inside `(?b: … )` (`(?b: %[a..z])` takes é both ways, `(?b: &d)` the keycap 3); values are `str` |
 | `pack "A5", $s` on a decoded string | `pack(["é"], t{A5})` | five characters, one and four blanks, as UTF-8: six bytes; so it reads back as it was. By bytes where the list holds a `[byte]` that is no text, or the template has more than text in it |
 | `\h \H \v \V` | `&h &H &v &V` | ASCII only (entry 8) |
 | `\N` | `&N` | any byte but LF |
@@ -52,25 +51,25 @@ backslash form exists only inside a quote or a set.
 ## From Perl's regex to `re"…"`
 
 A `str` is clusters (spec §5): `re"…"` reads clusters, never code points, and matches as
-`==` does, in NFC. X: it matches; Perl 5.44.0 under `use v5.36`, run (queue 361, batch 69).
+`==` does, in NFC. X: it matches; Perl 5.44.0 under `use v5.36`, run.
 
 | Pattern | Subject | Perl | rud1 | Mind |
 |---|---|---|---|---|
 | `^.$` | `"e\u{301}"` (é) | | X | clusters, never code points: `.` takes é whole (Perl's `\X`) |
-| `\w` | `"é"` | X | X | `\d`, `\w`, `\s`, `\h`, `\v` and a set take a cluster by its base character, its first code point in NFD, any script (queues 370, 373) |
+| `\w` | `"é"` | X | X | `\d`, `\w`, `\s`, `\h`, `\v` and a set take a cluster by its base character, its first code point in NFD, any script |
 | `\d` | `"\u{663}"` | X | X | a decimal digit of any script (Nd) |
-| `[a-z]`, rud1 `[a..z]` | `"e\u{301}"` | X | X | Perl takes the `e` alone; rud1 the whole cluster, its base in NFD `e` (queue 373) |
+| `[a-z]`, rud1 `[a..z]` | `"e\u{301}"` | X | X | Perl takes the `e` alone; rud1 the whole cluster, its base in NFD `e` |
 | `[a-z]`, rud1 `[a..z]` | `"\u{E9}"` (é) | | X | both spellings alike: the base is the first code point in NFD; `[à..ÿ]` takes both too |
-| `[a-z]` | `"-"` | | | an error that names `..`: a range is `[a..z]`, as rud1's `[1 .. 6]`; a `-` only as `\-`; a lone `.` a member (AOC addition 11) |
+| `[a-z]` | `"-"` | | | an error that names `..`: a range is `[a..z]`, as rud1's `[1 .. 6]`; a `-` only as `\-`; a lone `.` a member |
 | `\d` | `"3\u{FE0F}\u{20E3}"` (keycap 3) | X | X | by its base `3`; the whole keycap is the match |
 | `[[:digit:]]` | the same | X | | a POSIX class takes exactly one ASCII character |
 | `\h` | `"\u{A0}"` | X | X | `\h` and `\v` are classes, White_Space's two parts; on `[byte]` the classes are ASCII only |
-| `[]a]` | `"]"` | X | | an error: a `]` or `[` in a set only escaped, `[\]a]` (AOC addition 9) |
-| `(?[ [a-z] - [aeiou] ])`, rud1 `[[a..z] - [aeiou]]` | `"e"` | | | set operations inside `[…]`: `-` difference, `&` intersection, `+` union; operands a set, `[:name:]` or a class escape; plain members only inside a nested set, `[\w - [_]]` (AOI addition 1, queue 374) |
+| `[]a]` | `"]"` | X | | an error: a `]` or `[` in a set only escaped, `[\]a]` |
+| `(?[ [a-z] - [aeiou] ])`, rud1 `[[a..z] - [aeiou]]` | `"e"` | | | set operations inside `[…]`: `-` difference, `&` intersection, `+` union; operands a set, `[:name:]` or a class escape; plain members only inside a nested set, `[\w - [_]]` |
 | `(?[ \w - \d & [:ascii:] ])`, rud1 `[\w - \d & [:ascii:]]` | `"a"` | X | | Perl's `&` binds closer; rud1 takes one kind of operator per level, the mix an error that says to nest: `[[\w - \d] & [:ascii:]]` |
-| `[\w+]` | `"+"` | X | X | an operator next to no operand is a member, as before |
-| `[a-f 0-9]`, rud1 `[a..f 0..9]` | `" "` | X | | a bare blank in a set is no member, ignored as in `%[…]`, with a warning; a space is `\ ` or `\x{20}`; `-p.warning.regex.allow_blank_in_set=1` allows it (AOC additions 12, 13) |
-| `a b` | `"a b"` | X | | white space outside a set is layout, and `#` begins a comment to the end of its line: Perl's `/x`, always on (AOC addition 14). A space is `\ `, a `#` is `\#`. Why: a pattern is read more often than written |
+| `[\w+]` | `"+"` | X | X | an operator next to no operand is a member |
+| `[a-f 0-9]`, rud1 `[a..f 0..9]` | `" "` | X | | a bare blank in a set is no member, ignored as in `%[…]`, with a warning; a space is `\ ` or `\x{20}`; `-p.warning.regex.allow_blank_in_set=1` allows it |
+| `a b` | `"a b"` | X | | white space outside a set is layout, and `#` begins a comment to the end of its line: Perl's `/x`, always on. A space is `\ `, a `#` is `\#`. Why: a pattern is read more often than written |
 | `a b` | `"ab"` | | X | the same; `re" "` alone is an error, `re"\ "` one space |
 | `\w+` | `"cafe\u{301}s"` | X | X | the whole word: Perl its 6 code points, rud1 its 5 clusters |
 | `\p{L}+` | the same | X | X | Perl `"cafe"`; rud1 `"cafés"` |
@@ -130,8 +129,8 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     through, a tie goes to the first listed; and `pack` reads back what it wrote. With
     ranking lax the first listed wins silently: the decimal 15 is written as `15` and read as
     hex. Write `||` where one variant is meant to win (`&hex || &dec` reads `15` as
-    `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler, and only the code asks for it
-    (2026-12-01): `template(t{…}, ranking: 2)` takes the `|`. From outside a setting
+    `[b"15"]`). Only `policy.ranking` 2 lets a tie through the compiler, and only the code asks for it:
+    `template(t{…}, ranking: 2)` takes the `|`. From outside a setting
     only goes toward strict: `-p.ranking=lax` is an error that names that form, `-p.ranking=strict` binds the code (`template(t, ranking: 2)` then a compile error), and a
     template's header can't ask for it ("policy.ranking comes from outside a template").
 2.  **`|` takes the longest variant; Perl's takes the first listed.** `"foo" | "foot"` on
@@ -150,7 +149,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     (`%[^\(\)]`) or stands in an inner bracket (`%[^[()]]`), and the normalized form writes
     the backslash: `%[^\,]`, not `%[^,]`. The setting is `policy.punctuation.bare`: a
     template asks for lax with the header `(*policy.punctuation.bare: 2)` at its top,
-    `-p.punctuation.bare=S` gives the value from outside (only toward strict: `dflt` or `strict`; ALM, 2026-12-09; `strict` binds the code, so a header asking `lax` is then a compile error), and a `t{…}` in a
+    `-p.punctuation.bare=S` gives the value from outside (only toward strict: `dflt` or `strict`; `strict` binds the code, so a header asking `lax` is then a compile error), and a `t{…}` in a
     program is strict unless its header asks.
 7.  **`(?i: … )` does not reach into a pattern used inside it.** `(?i: &kw)` with
     `&kw ::= "select" ;` refuses `SELECT`; the definition carries its own group:
@@ -218,9 +217,9 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
 23. **`b` and `B` give a number of that many bits**, not Perl's text of `0`s and `1`s; `b`
     takes the low bits of a byte first. Bit fields in a row share bytes: on the byte `0d`,
     `b3 b5` is `[5,1]` and `B3 B5` is `[0,13]`.
-24. **`s S l L q Q` are little-endian without a mark**, never the machine's order; `i I j J`, `p P` and `!` are gone. `unpack(b"\x{01}\x{00}\x{01}\x{00}", t{s S})` is `[1,1]`.
+24. **`s S l L q Q` are little-endian without a mark**, never the machine's order; `i I j J`, `p P` and `!` are no codes. `unpack(b"\x{01}\x{00}\x{01}\x{00}", t{s S})` is `[1,1]`.
 25. **`W` is the varint with the low group first** (300 is `AC 02`); Perl's `w` has the
-    high group first and stays; Perl's own `W` is gone. `unpack(b"\x{ac}\x{02}", t{W})` and
+    high group first and is here too; Perl's own `W` is not. `unpack(b"\x{ac}\x{02}", t{W})` and
     `unpack(b"\x{82}\x{2c}", t{w})` are both `[300]`. A varint written longer than
     needed (`AC 82 00`) is an `error`, where Perl's `w` reads it; the template's header
     `(*policy.varint.overlong: 2)` reads it too:
@@ -351,7 +350,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     `[2, name:b"hi"]`: what was read is bytes, and nothing says they are UTF-8.
     `str(r.name)` is the checked way to a `str` (an `error` when they are not). Hex digits
     (`h`, `H`) are a `str`. On a `str`, `unpack("hi", t{a2})`, it is a `str`:
-    the data is read by grapheme clusters (AOC addition 7).
+    the data is read by grapheme clusters.
 
 49. **`C3` is a list, and so is `C1`.** A count on a number code gives a list of that many
     numbers (`[1,2,3]`, `[1]`); without a count it is the number itself. Perl gives a flat
@@ -387,7 +386,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
 ## The language: values and messages
 
 54. **A surplus value in a destructuring or scatter assignment is an `error`.**
-    Where the lengths are written in the code it is a compile error (2026-12-01):
+    Where the lengths are written in the code it is a compile error:
     `my([a, b]= [1, 2, 3]); [a, b]` is `destructuring [a, b]: 3 values for 2 names`, and so is
     `my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]`; a right side that is too short too (`my.mut(a, b); [a, b]= [1]; [a, b]`: `1 value for 2 names`).
     A scatter assignment as well: `my.mut(v= [1, 2, 3]); v[0, 1]= [5, 6, 7]; v` is `scatter assignment: 3 values for 2 positions`.
@@ -400,7 +399,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     whether it takes a function: names say it, `x -> …`. The handler of `guard` is a place that asks for a function as well,
     of the failed result: in `guard(error("x"), say(_1.message));` the `_1` is that result, so a part read on it would only spread
     the state: the compiler refuses it and names the language's call on the state's container,
-    `?1.[state:]` (2026-11-26, WK: `?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:].v))` writes
+    `?1.[state:]` (`?1` the container of the state of group 1, the guard's own parenthesis), so `guard(error("x"), say(?1.[text:].v))` writes
     `x [E08a3db]`.
 56. **A whole rational is a whole number.** `4/2` is the `uint` 2 (`-4/2` the `sint` -2), as gp's
     `4/2` is a `t_INT`: `4/2 === 2` is `True`, and `[10, 20, 30][4/2]` is 30, as
@@ -409,14 +408,14 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     `my(a= 1/2); a - 3/2` is one too. Of literals alone it is folded when compiled, to a
     signed result: `(4/2) - 3` is the `sint` -1, `1/2 - 3/2` too, `-1/2 - 3/2` is -2.
 57. **A `bool` and a number are not ordered, also inside the startup functions.**
-    `True < 1` is an `error`, and so is `max(True, 0)`; nor is a `bool` compared with a number under `==` (`1 == True` is a compile error, Audit 04, 2026-12-10). For `max` the comparison is
+    `True < 1` is an `error`, and so is `max(True, 0)`; nor is a `bool` compared with a number under `==` (`1 == True` is a compile error). For `max` the comparison is
     in the startup module, the message points at the call of `max`. Nor is a `bool` a number
     in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(u1(True)) + 1`, and
     `sum([True, True])` an `error` that names the count of the trues,
     `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
     `my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };` writes `body 2`, then
-    `defer 2` (ACO, the author 2026-11-30: an argument that reads a `mut` is read when the defer runs; before, `defer 1`, the "Go rule"). An argument that reads no `mut` is taken where the `defer` is met. A block
+    `defer 2` (an argument that reads a `mut` is read when the defer runs). An argument that reads no `mut` is taken where the `defer` is met. A block
     is read at the exit: `defer({ sayf("defer %s", a) })` writes `defer 2`. So `exit.status()`
     belongs in a block: `defer(say(exit.status()))` is a compile error that says so.
 59. **`%[[:alpha:]]` is not Perl's class.** It is a set with an inner bracket that holds the
@@ -430,7 +429,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(b"abc", t{a["\x{0}"]})`
     is `[b"abc"]`, no `error`.
 61. **A run-time error of an operator says what and why.** `my(inv(z)= 1/z); inv(0)` ends the program with
-    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled` (YR, the author, 2026-11-28: "What the compiler can catch, it should.'').
+    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled`: what the compiler can catch, it should.
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
 
@@ -468,31 +467,29 @@ manual's.
     is one token, the arrow of a generator (`[x | x <- L]`), so `if(n<-1, …)` is the compile
     error `a generator 'x <- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n < -1'`. With the blank, `n < -1`, it is the comparison.
 68. **`v\2` is not gp's quotient.** In gp `\` is the Euclidean quotient (`[3,9,27]\2`
-    gives `[1, 4, 13]`, the author's run of gp). In rud1 a `\` after a value is the transpose
-    (A94.8), so `v\2` is the compile error `'\' after a value is the transpose; the quotient is '//': a // b`; but `v\-2` and `v\+2` compile, as `v` transposed minus 2: no
+    gives `[1, 4, 13]`, run). In rud1 a `\` after a value is the transpose,
+    so `v\2` is the compile error `'\' after a value is the transpose; the quotient is '//': a // b`; but `v\-2` and `v\+2` compile, as `v` transposed minus 2: no
     quotient. The quotient is `//`: `[3,9,27] // 2`.
 
 ## The language: order, captures and conditions
 
 69. **A str that holds a number is no number.** An order is of comparable items, and an operator never
-    converts (2026-12-09): `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num(s) < 9`, and `sort`, `min`, `max`, `cmp` and
+    converts: `my(s= "8"); s < 9` is the compile error `'s < 9': a str and a uint are not compared: an operator never converts; write the read, num(s) < 9`, and `sort`, `min`, `max`, `cmp` and
     `set` refuse a `str` among numbers the same way. The read is written: `my(s= "8"); num(s) < 9` is `True`.
     A line read from input ends in its line end, which is no part of a number: `num(stdin._str.chomp())`.
 70. **A function reads no `mut` around it.** It would hold the value the name has where the function
-    is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument` (2026-12-09); the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
+    is written, never a later one, so `my.mut(c= 0); my(f()= c); c= 2; f()` is the compile error `a function reads the mut 'c' of an enclosing block: … pass it as an argument`; the value comes in as an argument, `my.mut(c= 0); my(f(k)= k); c= 2; f(c)` is 2.
     A block written in place (`if`, `while`, `do {…} until`, `for`, `._defer`, a comprehension) runs
     where it is written and reads it as it is then.
-71. **A condition takes any value, by default.** lax conditions (`bool.mode` dflt) are in force (2026-12-09): `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
-    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool.mode=strict` blocks it (ALD, 2026-12-09; from outside it binds the code, `use(bool.mode).lax()` refused; in the code `use(bool.mode).strict()` asks it to the block's end), and a
-    condition takes a `bool` only (decision 521): the same code is then `a condition takes a bool, not a uint: write True`.
-72. **`1 === True` is `False`.** A `bool` is no number (rule 1): `True` is not 1 and
+71. **A condition takes any value, by default.** lax conditions (`bool.mode` dflt) are in force: `my(f(x)= if(x, 1, 2)); [!5, !0, f("")]` is
+    `[False,True,2]`, `0`, `""` and `[]` false, the rest true. `-p.bool.mode=strict` blocks it (from outside it binds the code, `use(bool.mode).lax()` refused; in the code `use(bool.mode).strict()` asks it to the block's end), and a
+    condition takes a `bool` only: the same code is then `a condition takes a bool, not a uint: write True`.
+72. **`1 === True` is `False`.** A `bool` is no number: `True` is not 1 and
     `False` not 0, so `say([1 === True, u1(True) === 1])` is `[False,True]`: `===` tells whether two values are the
-    same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (AQQ: a native `u1`, as a `uint` is far too wide for a `bool`).
+    same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (a native `u1`, as a `uint` is far too wide for a `bool`).
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
-    `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool.mode`, above) reads a number as a truth, a
-    comparison never does (APM, queue 425, batch 77).
-73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it
-    silently (batch 98). In `[… | x <- d]` and `for(x <- d, …)` the `x`
+    `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool.mode`, above) reads a number as a truth, a comparison never does.
+73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it silently. In `[… | x <- d]` and `for(x <- d, …)` the `x`
     has two parts, the key `x.k` and the value `x.v`: `say([x.k ~ "!" | x <- [foo: 42, bar: 1]], [x.v + 1 | x <- [foo: 42, bar: 1]])` is `["foo!","bar!"][43,2]`. A list takes
     the element with its key, so a selection stays a dictionary: `say([_1 | [foo: 42, bar: 1], _1.v > 1])` is `[foo:42]`. An operator takes
     it for neither part: `say([_1 + 1 | [foo: 42]])` is a compile error that shows `_1.v + 1`. Two dictionaries are

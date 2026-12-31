@@ -192,10 +192,10 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-examples">rud1 examples</h1>
-<p class="version"><small>(v0.5.80au; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
-release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
-line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
+release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
+line; every other program runs as shown. What is to come is listed in the document "Not yet".</em></p>
 <p>A cookbook for rud1 (on the site <code>rud1-lang.org</code>): programs, each with the output it gives.</p>
 <p>Running: <code>rud1 -e 'code'</code> or <code>rud1 file.rud</code>; source files end in <code>.rud</code>. The value of the last expression is shown, unless the source ends
 in <code>;</code>. A run changes nothing outside until it is asked to: without an option it is a dry run, which reports each
@@ -418,7 +418,7 @@ list of one element; a part after it is a condition; <code>~</code> joins two li
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2], M= [10, 20, 30]); [0 | [!any &lt;- L, !any &lt;- M]]</code></td><td class="r"><code>[0,0,0,0,0,0]</code></td></tr>
 </table></div>
 <p><code>_1</code> is the element of a list without a name; over a group of <code>_</code> generators
-<code>_k</code> is the element of the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th of them, as names would be (2026-12-10).</p>
+<code>_k</code> is the element of the <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-th of them, as names would be.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | L]</code></td><td class="r"><code>[1,2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [1, 2]); [_1 | [L]]</code></td><td class="r"><code>[[1,2]]</code></td></tr>
@@ -1096,8 +1096,8 @@ say(link);</code></td><td class="r"></td></tr>
 </table></div>
 <p>SQL: a statement's text is known when compiled, each value goes beside it at a <code>?</code>, never
 spliced in, and a name of a table or a column (<code>sql.table</code>, <code>sql.column</code>) is quoted where it
-stands; a statement made of parts takes the values of its parts. (The form of 0.4.0: later a
-statement is a tree of parts, so statements can be joined.)</p>
+stands; a statement made of parts takes the values of its parts. To come: a
+statement is a tree of parts, so statements can be joined.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(sql);
 my(name= &quot;O&#39;Brien&quot;, born= 1970);

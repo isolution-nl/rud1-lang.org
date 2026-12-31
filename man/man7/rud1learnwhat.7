@@ -13,8 +13,8 @@ and a run changes nothing outside until you say so.
 Three things to know before the first line:
 .IP \(bu 2
 \f[B]Values keep what went wrong.\f[R] A division by zero, a failed
-read, an \f[CR]if\f[R] without an else: each gives a value in a state
-(\f[CR]error\f[R], \f[CR]undef\f[R], \&...)
+read, the end of the input: each gives a value in a state
+(\f[CR]error\f[R], \f[CR]eod\f[R], \&...)
 that travels on until something looks at it.
 Nothing is thrown, and nothing is dropped silently: a state that nobody
 looks at stops the program with its place.

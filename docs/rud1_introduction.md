@@ -1,61 +1,49 @@
 # Introduction to rud1
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
-rud1 is a mostly functional programming language. This document introduces its first
-release: what it will hold and offer, and how a program in it looks and runs. The author's
-summary: "The rud1-language is sound all over, and strict where we must, and fast where we
-can." The spec states the aim as making things "easy for the coder, without giving up quality
+rud1 is a mostly functional programming language. This document introduces
+it: what it holds and offers, and how a program in it looks and runs. In one
+line: it is sound all over, strict where it must be, and fast where it
+can be. The spec states the aim as making things "easy for the coder, without giving up quality
 or provability", and as much as possible is decided when a program is compiled: "whatever can
 feasibly be solved (or proved) at compile time is". The project's domain is rud1-lang.org.
-Of the summary, soundness is built as far as the prototype reaches, strictness in part
-(below), and speed is the aim of the host, not measured yet. The author expects more:
-"Auditors will drool. Companies will drool. Developers will feel right at home. AI-tooling
-deeply loves it already."
 
-Three words are used with one meaning each, and every feature below carries one of them:
+What stands here runs; what does not run yet is marked **to come**. Every example is
+a program that is run as it is written
+here, and the output shown is what comes out. rud1 has two runtimes. One is written in Lean, which also
+holds the proofs about the language's rules; the release is the executable `rud1`, from the
+C++ runtime. Both give the same answers on the whole test corpus.
 
-- **built**: the prototype does it.
-- **decided**: designed, a rule of the spec; it waits for a build.
-- **proposed**: written in the spec, not confirmed by the author.
-
-A feature without a word is built. Every example was run on the prototype as it is written
-here, and the output shown is what came out. The prototype is written in Lean, which also
-holds the proofs about the language's rules; the release is the executable `rud1`, built from the
-C++ runtime that gives the same answers on the whole test corpus.
-
-## The first release
+## What it holds
 
 | Part | Status |
 |---|---|
-| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | built |
-| C++ as the host language, whole numbers by GMP | built, its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) |
-| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | built, its lines edited by libedit on a terminal; a history file only when asked (`-p.repl.histfile=PATH`) |
-| the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | built |
-| results with a state (`error`, `eod`, …) instead of exceptions | built |
-| no silent rounding: a float that would round is an error | built |
-| a float of infinite precision as the default float | built: a real is kept exact (`0.1 + 0.2 == 0.3` is `True`, `sqrt(2)^2` is 2); `f64` by declaration |
-| templates: `unpack` and `pack` for binary data and text formats | built |
-| a template refused when compiled when reading by it would take time that grows faster than the data | built, the rule proposed |
-| functions pure unless the compiler finds an effect | decided |
-| status words on declarations: `deprecated_( … )_deprecated` | built |
-| regions with conditions and taint: `SOx_( … )_SOx` | proposed, designed in part |
-| messages with an id and an explanation: `rud1 --explain` | built |
-| policies on the command line: `-p.NAME=N` | built for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` refused, not built |
-| `printf` and `sprintf` with Perl's formats | built: `printf` in the core, `format.sprintf` a library file (`use(format)`) written in rud1 with templates |
-| `use` and modules | built (`use(format)`, the bare modules) |
-| files and handles | built: `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
-| filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | built, in `doc/examples/filters/` |
-| a binding to libpari, as a module | decided: the separate package `pari.rud`, for the C++ runtime alone (`use(pari)`, `pari.factorint(n)`, values of the type `GEN_`); the Lean prototype refuses `use(pari)` |
-| the version: `rud1 --version`, the commit and the library's hash | built |
-| the normalized form, `rud1 -w=n` (`-w=layout` the layout alone) | built |
-| the library shown, `rud1 --lib` | built |
-| the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.rud`: macOS arm64, Linux arm64 and x86-64 (static, musl) | built; the Linux build checked 2026-12-11 |
+| one executable, `rud1`: a one-liner, a file, standard input, and the REPL | is |
+| C++ as the host language | its whole numbers by Boost's `cpp_int`, by GMP as a build option (`TRUD1_GMP`) |
+| the REPL, after gp's: the prompt `? `, every value numbered (`%1`, `%`) | its lines edited by libedit on a terminal; a history file only when asked (`-p.repl.histfile=PATH`) |
+| the language of the sections below: numbers, names, functions, loops, lists, strings, bytes | is |
+| results with a state (`error`, `eod`, …) instead of exceptions | is |
+| no silent rounding: a float that would round is an error | is |
+| a float of infinite precision as the default float | a real is kept exact (`0.1 + 0.2 == 0.3` is `True`, `sqrt(2)^2` is 2); `f64` by declaration |
+| templates: `unpack` and `pack` for binary data and text formats | is |
+| a template refused when compiled when reading by it would take time that grows faster than the data | is |
+| functions pure unless the compiler finds an effect | is |
+| status words on declarations: `deprecated_( … )_deprecated` | is |
+| regions with conditions and taint: `SOx_( … )_SOx` | to come |
+| messages with an id and an explanation: `rud1 --explain` | is |
+| policies on the command line: `-p.NAME=N` | for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` is to come |
+| `printf` and `sprintf` with Perl's formats | `printf` in the core, `format.sprintf` a library file (`use(format)`) written in rud1 with templates |
+| `use` and modules | is (`use(format)`, the bare modules) |
+| files and handles | `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
+| filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | in `doc/examples/filters/` |
+| a binding to libpari, as a module | to come: the separate package `pari.rud`, for the C++ runtime alone (`use(pari)`, `pari.factorint(n)`, values of the type `GEN_`); `rud1_by_lean` refuses `use(pari)` |
+| the version: `rud1 --version`, the commit and the library's hash | is |
+| the normalized form, `rud1 -w=n` (`-w=layout` the layout alone) | is |
+| the library shown, `rud1 --lib` | is |
+| the release archive `rud1-VERSION-OS-ARCH.tar.gz` by `tools/release.rud`: macOS arm64, Linux arm64 and x86-64 (static, musl) | is |
 
-The binding to libpari is the C++ runtime's alone (the author: "trud1 only'').
-
-The filters are a start (the author, 2026-12-01: "A, an then ask the community-to-be, to deliver
-more.''): more filters, and what the CSV ones leave out (other separators and quote characters,
+The filters are a start: more filters, and what the CSV ones leave out (other separators and quote characters,
 a join by row position, types beyond number and text, `csvlook`, `csvstack`,
 `in2csv` and their kin), are welcome from the community, each a script with its cases.
 
@@ -66,7 +54,7 @@ a join by row position, types beyond number and text, `csvlook`, `csvstack`,
 A program is a sequence of expressions separated by `;`. Its value is the value of the last
 one, and that value is shown after the program's output, unless the source ends in `;`.
 `say` writes its arguments and a newline, and its value is its last argument. A program that
-ends in a write such as `say` shows no value after it (2026-12-03): what it wrote is all there
+ends in a write such as `say` shows no value after it: what it wrote is all there
 is:
 
 ```text
@@ -82,10 +70,10 @@ hello
 
 With a final `;`, the usual form of a script, no value is shown either.
 
-Most examples below are sessions, as the REPL will show them (decided): an entry follows the
+Most examples below are sessions, as the REPL shows them: an entry follows the
 prompt `? `, a longer one goes on in lines indented by two, and its value follows `> `. An
 entry that ends in `;` shows no value. The REPL numbers each value as well (`%1> …`,
-after gp; built, with plain lines); the sessions here leave the numbers out.
+after gp); the sessions here leave the numbers out.
 
 ```text
 ? 2 + 3 * 4
@@ -132,9 +120,9 @@ does not silently become a negative number, which protects an index; it is an
 ```
 
 A literal with a dot is a float; a digit is needed on both sides of the dot (`1.0`, not
-`1.`). An operation with one float operand gives a float. The default float of the release
-has infinite precision (decided). The prototype's float is a rational, every operation exact:
-`0.1` is 1/10, `1.0 / 3` is shown `0.[3]` (a continued fraction, where the decimals do
+`1.`). An operation with one float operand gives a float. The default float
+has infinite precision, every operation exact:
+`0.1` is 1/10, `1.0 / 3` is shown `1/3` (a fraction, where the decimals do
 not end), and a whole result is an integer (`1.5 * 2` is 3). Without a dot a literal stays exact: `1e3` is the whole number 1000,
 `2e-3` the rational 1/500. A concession is made only at the interface of a library from outside,
 and tightened there as far as it goes.
@@ -158,9 +146,9 @@ Output:
 0.3
 ```
 
-A comparison gives a `bool`, shown as `1` or `0`. `==` compares values across the kinds of
+A comparison gives a `bool`, shown as `True` or `False`. `==` compares values across the kinds of
 number and refuses two values it cannot compare (a number and a `str`); `===` asks whether two
-values are the same, and gives `0` there. Comparisons chain. There is no `&&` and no
+values are the same, and gives `False` there. Comparisons chain. There is no `&&` and no
 `||`: `and` and `or` stop at the first argument that decides, and `!` is "not". A condition
 takes any value: `0`, `""`, `[]` and the like are false (lax conditions, the default), so `if(n, 1, 2)` is the form; a literal condition, `if(0, 1, 2)`, is a compile error (the branch never runs).
 
@@ -170,7 +158,7 @@ takes any value: `0`, `""`, `[]` and the like are false (lax conditions, the def
 ```
 
 A number never becomes text by itself, nor text a number: `str(x)` writes a number,
-`uint(s)` and `sint(s)` read one, the whole text: a view is named by the type it gives, `uint("42")` is 42 (AQP), and
+`uint(s)` and `sint(s)` read one, the whole text: a view is named by the type it gives, `uint("42")` is 42, and
 `codepoint(s)` gives the code points.
 
 ```text
@@ -265,7 +253,7 @@ A function that takes a function is called with a lambda, with a placeholder (`_
 first argument, `_2` the second, as deep in the expression as you like: `apply(L, upper(_1) ~ "!")`) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
 only (`max(apply(v, f))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
-nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile error naming the fix); the value comes in as an argument.
+nor assigns a `mut` of the code around it (reading one is a compile error naming the fix); the value comes in as an argument.
 
 ```text
 ? my(v= [3, 1, 2]);
@@ -279,7 +267,7 @@ nor assigns a `mut` of the code around it (2026-12-09: reading one is a compile 
 > [3,2]
 ```
 
-Functions are pure unless they have an effect (decided, not built): a pure function gives the
+Functions are pure unless they have an effect: a pure function gives the
 same result for the same arguments, and cannot call an `impure` one; reading the clock or
 standard input is `impure`. The compiler finds which functions, loops and modules are
 impure, also through a `use` of an impure module, so the mark `impure` is needed only on code
@@ -502,7 +490,7 @@ length in characters as Unicode counts them (extended grapheme clusters: a flag 
 > ["ababab",True]
 ```
 
-A string has no index. The functions on strings carry the type's name in front, the `str.`
+The functions on strings carry the type's name in front, the `str.`
 family:
 
 ```text
@@ -531,7 +519,7 @@ The family, in full: `str.is_cased`, `str.is_casefolded`, `str.is_lowercase`, `s
 `str.[case.first: lower]`, `str.[case.first: title]`, `str.[case: upper]`,
 `unicode.version`. Two more names exist and give an `error` that says "not built
 yet": `str.is_titlecase`, `str.[case: title]`. The views of a `str` are named by
-what they give (AQP): `codepoint(s)`, `grapheme(s)`, `[byte](s)`, `NFC(s)`, `NFD(s)`,
+what they give: `codepoint(s)`, `grapheme(s)`, `[byte](s)`, `NFC(s)`, `NFD(s)`,
 `NFKC(s)`, `NFKD(s)`, `NF1C(s)`.
 
 `[byte]` is the type of raw bytes, written `b"…"`, with `\x{89}` for a byte in hex. `#b` counts
@@ -570,11 +558,9 @@ total: 3 items, [1,0.5,"x"]
 half: 1.5, as a float: 1.5
 ```
 
-`sprintf(format, values)` writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is
+`format.sprintf(format, values)`, after `use(format);`, writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is
 written in rud1 itself: it takes the format apart with a template and writes the values with
-another, and it is checked against Perl's own `sprintf`. Today it is a library file that a
-program stands after; with `use` (proposed) it becomes a module. `str._printf`, the call of the memory handle `str` (ZE, the author, 2026-11-28), the same as a
-function of the `str` family, is decided.
+another, and it is checked against Perl's own `sprintf`. `str._printf` does the same without a `use`: it gives the text.
 
 ## Errors are states
 
@@ -588,7 +574,7 @@ Every result has a state. A value is a result in the state `def`. The states met
 A state is no value: there is no literal for one and no `==` against one. An `error` ends
 the sequence, the loop and the call it occurs in, and so travels outward until something
 catches it; the other states are bound, stored and passed on, the worst one winning. There
-are no exceptions, and no `return`: `guard(x, fallback)` is `x` when `x` is defined, else
+are no exceptions: `guard(x, fallback)` is `x` when `x` is defined, else
 `fallback`, which is not evaluated before it is needed. `is_defined(x)` tells whether a result
 is there, for the states below `error`; an `error` passes through it.
 
@@ -682,15 +668,14 @@ Output:
 [7,-8,1] sum 0
 ```
 
-`unpack(t)` reads standard input by a template (next section). Files and handles are not
-designed yet: standard input is all a program reads.
+`unpack(t)` reads standard input by a template (next section). A file is read the same way, by its handle: `str(h)` after `my(h= open("data.txt"))`.
 
 ## Templates and `unpack`
 
 Binary data and text formats are read with a template: a description of the data, in a
 language of its own, written `t{…}`. `unpack(b, t)` reads the `[byte]` `b` by the
-template `t` and gives a list in which each named field is a named element. In the
-author's words, the templates are "a language-within-a-language, PCRE-on-steroids", with no
+template `t` and gives a list in which each named field is a named element. The
+templates are a language within the language, with no
 regular expression underneath.
 
 A few fixed fields. `n` is a 16-bit number with the high byte first, `C` one byte, `V` a
@@ -724,9 +709,8 @@ way back from a list to bytes; it reads back what it wrote, and refuses bytes th
 as another list. A repeat that took too much gives back by itself, in a time that grows
 as the data, and a template gives one reading of its data.
 
-Much is checked when the program is compiled. In the author's words, "It refuses hostile
-input early": a template that hostile input could make slow is refused when compiled (built;
-the rule proposed): a repeat whose rounds each leave a trial
+Much is checked when the program is compiled, so hostile input is refused
+early: a template that hostile input could make slow is a compile error: a repeat whose rounds each leave a trial
 under way that reads on beyond the round would take time that grows faster than the data.
 
 ```text
@@ -778,14 +762,13 @@ Standard error:
 037.rud:1:46 warning: 'old' is deprecated: its declaration at 1:4 stands in deprecated_( … )_deprecated [W0cd2c8]
 ```
 
-A region marks a piece of code that may run only under conditions (proposed, designed in
-part): `SOx_( … )_SOx` around the code that has to comply.
+A region marks a piece of code that may run only under conditions (to come): `SOx_( … )_SOx` around the code that has to comply.
 When a condition does not hold, the program exits. A value made in the region carries a
 taint, and a tainted value used outside such a region exits too. A function that knows
 nothing of the region passes the taint on to its result, also through a condition it decides.
 Values from a database, a request or a file can come in tainted. The compiler tracks the
 taint where it can; where it cannot, the taint travels with the value as a state does.
-Another region the author names: `requires_fresh_currency_exchange_rates_( … )`.
+Another region: `requires_fresh_currency_exchange_rates_( … )`.
 
 ## Messages and policies
 
@@ -805,10 +788,10 @@ write in the first weeks. The program runs, and the message shows the shorter wa
 
 ## Deterministic
 
-The prototype's evaluator is a function in Lean: the same program on the same input gives the
-same result and output. A template gives one reading of its data. Decided for the release:
-`L._random(seed: 1)` repeats its draws; proposed: sums run in parallel add in a fixed
-order, so that floats come out the same. Two things are not fixed, by design (decided):
+The Lean runtime's evaluator is a function in Lean: the same program on the same input gives the
+same result and output. A template gives one reading of its data.
+`L._random(seed: 1)` repeats its draws. To come: sums run in parallel add in a fixed
+order, so that floats come out the same. Two things are not fixed, by design:
 `L._random()` without a seed, and the order of the lines that pure code running in parallel
 writes.
 
@@ -819,5 +802,5 @@ writes.
 | `rud1_better_best.md` | good, better, best: rud1's choices beside other languages |
 | `rud1_examples.md` | longer programs |
 | `rud1_special.md` | what is special in rud1: what a coder from Perl or gp may not expect, and why |
-| `rud1_not_yet.md` | what is decided or proposed and not yet built |
-| `rud1_spec.md` | the spec, the authority on every rule (a draft, not published yet) |
+| `rud1_not_yet.md` | what is to come |
+| `rud1_spec.md` | the spec, the authority on every rule |

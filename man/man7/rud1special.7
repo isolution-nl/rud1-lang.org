@@ -7,19 +7,17 @@ rud1special \- What is special in rud1
 .SH DESCRIPTION
 \f[I]This document speaks from the future: it shows rud1 as of its first
 fully operating release, \f[CI]v2.0.0\f[I].
-Its examples run on today\(aqs prototype too; what the prototype does
-not do yet is the document \(dqNot yet\(dq.\f[R]
+Its examples run today too; what is to come is the document \(dqNot
+yet\(dq.\f[R]
 .PP
 The special cases of rud1: what it does where a coder may expect
 something else, why, and, for those that feel weird at first, what makes
-them right; each with the smallest case (APM, queue 425, batch 77: this
-document was \(dqrud1 gotchas\(dq).
+them right; each with the smallest case.
 Most entries are about the template language of \f[CR]unpack\f[R] and
 \f[CR]pack\f[R] (spec \(sc5d).
-\(dqRun\(dq marks a counterpart in another language that was run: in
-Perl 5.38.2 and gp 2.15.4, and again in Perl 5.44.0 and gp 2.19.0 with
-the same results; other languages and versions are named where they were
-used.
+\(dqRun\(dq marks a counterpart in another language that is run: in Perl
+5.38.2 and 5.44.0 and gp 2.15.4 and 2.19.0, with the same results; other
+languages and versions are named where they are used.
 .SH From Perl\(aqs regex to a template
 A backslash letter that stands outside a quote in Perl is \f[CR]&\f[R]
 and the same letter here.
@@ -56,8 +54,7 @@ gives \f[CR]\(dqcaf\(dq\f[R], then \f[CR]a*\f[R]
 exactly, as \f[CR]re\(dq\&...\(dq\f[R] does (\f[CR]%[a..z]\f[R] misses
 \('e), and by its base in NFD only inside \f[CR](?b: \&... )\f[R]
 (\f[CR](?b: %[a..z])\f[R] takes \('e both ways, \f[CR](?b: &d)\f[R] the
-keycap 3; APK, queue 422, batch 77); values are \f[CR]str\f[R] (AOC
-addition 7)
+keycap 3); values are \f[CR]str\f[R]
 T}
 T{
 \f[CR]pack \(dqA5\(dq, $s\f[R] on a decoded string
@@ -243,8 +240,7 @@ T}
 A \f[CR]str\f[R] is clusters (spec \(sc5): \f[CR]re\(dq\&...\(dq\f[R]
 reads clusters, never code points, and matches as \f[CR]==\f[R] does, in
 NFC.
-X: it matches; Perl 5.44.0 under \f[CR]use v5.36\f[R], run (queue 361,
-batch 69).
+X: it matches; Perl 5.44.0 under \f[CR]use v5.36\f[R], run.
 .PP
 .TS
 tab(@);
@@ -284,7 +280,7 @@ X
 T}@T{
 \f[CR]\(rsd\f[R], \f[CR]\(rsw\f[R], \f[CR]\(rss\f[R], \f[CR]\(rsh\f[R],
 \f[CR]\(rsv\f[R] and a set take a cluster by its base character, its
-first code point in NFD, any script (queues 370, 373)
+first code point in NFD, any script
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -307,7 +303,7 @@ T}@T{
 X
 T}@T{
 Perl takes the \f[CR]e\f[R] alone; rud1 the whole cluster, its base in
-NFD \f[CR]e\f[R] (queue 373)
+NFD \f[CR]e\f[R]
 T}
 T{
 \f[CR][a\-z]\f[R], rud1 \f[CR][a..z]\f[R]
@@ -329,7 +325,7 @@ T}@T{
 T}@T{
 an error that names \f[CR]..\f[R]: a range is \f[CR][a..z]\f[R], as
 rud1\(aqs \f[CR][1 .. 6]\f[R]; a \f[CR]\-\f[R] only as
-\f[CR]\(rs\-\f[R]; a lone \f[CR].\f[R] a member (AOC addition 11)
+\f[CR]\(rs\-\f[R]; a lone \f[CR].\f[R] a member
 T}
 T{
 \f[CR]\(rsd\f[R]
@@ -373,7 +369,7 @@ X
 T}@T{
 T}@T{
 an error: a \f[CR]]\f[R] or \f[CR][\f[R] in a set only escaped,
-\f[CR][\(rs]a]\f[R] (AOC addition 9)
+\f[CR][\(rs]a]\f[R]
 T}
 T{
 \f[CR](?[ [a\-z] \- [aeiou] ])\f[R], rud1 \f[CR][[a..z] \- [aeiou]]\f[R]
@@ -385,7 +381,7 @@ T}@T{
 set operations inside \f[CR][\&...]\f[R]: \f[CR]\-\f[R] difference,
 \f[CR]&\f[R] intersection, \f[CR]+\f[R] union; operands a set,
 \f[CR][:name:]\f[R] or a class escape; plain members only inside a
-nested set, \f[CR][\(rsw \- [_]]\f[R] (AOI addition 1, queue 374)
+nested set, \f[CR][\(rsw \- [_]]\f[R]
 T}
 T{
 \f[CR](?[ \(rsw \- \(rsd & [:ascii:] ])\f[R], rud1
@@ -409,7 +405,7 @@ X
 T}@T{
 X
 T}@T{
-an operator next to no operand is a member, as before
+an operator next to no operand is a member
 T}
 T{
 \f[CR][a\-f 0\-9]\f[R], rud1 \f[CR][a..f 0..9]\f[R]
@@ -421,8 +417,7 @@ T}@T{
 T}@T{
 a bare blank in a set is no member, ignored as in \f[CR]%[\&...]\f[R],
 with a warning; a space is \f[CR]\(rs \f[R] or \f[CR]\(rsx{20}\f[R];
-\f[CR]\-p.warning.regex.allow_blank_in_set=1\f[R] allows it (AOC
-additions 12, 13)
+\f[CR]\-p.warning.regex.allow_blank_in_set=1\f[R] allows it
 T}
 T{
 \f[CR]a b\f[R]
@@ -433,8 +428,7 @@ X
 T}@T{
 T}@T{
 white space outside a set is layout, and \f[CR]#\f[R] begins a comment
-to the end of its line: Perl\(aqs \f[CR]/x\f[R], always on (AOC addition
-14).
+to the end of its line: Perl\(aqs \f[CR]/x\f[R], always on.
 A space is \f[CR]\(rs \f[R], a \f[CR]#\f[R] is \f[CR]\(rs#\f[R].
 Why: a pattern is read more often than written
 T}
@@ -742,8 +736,8 @@ Write \f[CR]||\f[R] where one variant is meant to win
 (\f[CR]&hex || &dec\f[R] reads \f[CR]15\f[R] as
 \f[CR][b\(dq15\(dq]\f[R]).
 Only \f[CR]policy.ranking\f[R] 2 lets a tie through the compiler, and
-only the code asks for it (2026\-12\-01):
-\f[CR]template(t{\&...}, ranking: 2)\f[R] takes the \f[CR]|\f[R].
+only the code asks for it: \f[CR]template(t{\&...}, ranking: 2)\f[R]
+takes the \f[CR]|\f[R].
 From outside a setting only goes toward strict:
 \f[CR]\-p.ranking=lax\f[R] is an error that names that form,
 \f[CR]\-p.ranking=strict\f[R] binds the code
@@ -787,10 +781,10 @@ compile error while the setting is strict; it is escaped
 The setting is \f[CR]policy.punctuation.bare\f[R]: a template asks for
 lax with the header \f[CR](*policy.punctuation.bare: 2)\f[R] at its top,
 \f[CR]\-p.punctuation.bare=S\f[R] gives the value from outside (only
-toward strict: \f[CR]dflt\f[R] or \f[CR]strict\f[R]; ALM, 2026\-12\-09;
-\f[CR]strict\f[R] binds the code, so a header asking \f[CR]lax\f[R] is
-then a compile error), and a \f[CR]t{\&...}\f[R] in a program is strict
-unless its header asks.
+toward strict: \f[CR]dflt\f[R] or \f[CR]strict\f[R]; \f[CR]strict\f[R]
+binds the code, so a header asking \f[CR]lax\f[R] is then a compile
+error), and a \f[CR]t{\&...}\f[R] in a program is strict unless its
+header asks.
 .IP " 7." 4
 \f[B]\f[CB](?i: \&... )\f[B] does not reach into a pattern used inside
 it.\f[R] \f[CR](?i: &kw)\f[R] with \f[CR]&kw ::= \(dqselect\(dq ;\f[R]
@@ -931,13 +925,13 @@ Bit fields in a row share bytes: on the byte \f[CR]0d\f[R],
 .IP "24." 4
 \f[B]\f[CB]s S l L q Q\f[B] are little\-endian without a mark\f[R],
 never the machine\(aqs order; \f[CR]i I j J\f[R], \f[CR]p P\f[R] and
-\f[CR]!\f[R] are gone.
+\f[CR]!\f[R] are no codes.
 \f[CR]unpack(b\(dq\(rsx{01}\(rsx{00}\(rsx{01}\(rsx{00}\(dq, t{s S})\f[R]
 is \f[CR][1,1]\f[R].
 .IP "25." 4
 \f[B]\f[CB]W\f[B] is the varint with the low group first\f[R] (300 is
 \f[CR]AC 02\f[R]); Perl\(aqs \f[CR]w\f[R] has the high group first and
-stays; Perl\(aqs own \f[CR]W\f[R] is gone.
+is here too; Perl\(aqs own \f[CR]W\f[R] is not.
 \f[CR]unpack(b\(dq\(rsx{ac}\(rsx{02}\(dq, t{W})\f[R] and
 \f[CR]unpack(b\(dq\(rsx{82}\(rsx{2c}\(dq, t{w})\f[R] are both
 \f[CR][300]\f[R].
@@ -1163,7 +1157,7 @@ says they are UTF\-8.
 \f[CR]error\f[R] when they are not).
 Hex digits (\f[CR]h\f[R], \f[CR]H\f[R]) are a \f[CR]str\f[R].
 On a \f[CR]str\f[R], \f[CR]unpack(\(dqhi\(dq, t{a2})\f[R], it is a
-\f[CR]str\f[R]: the data is read by grapheme clusters (AOC addition 7).
+\f[CR]str\f[R]: the data is read by grapheme clusters.
 .IP "49." 4
 \f[B]\f[CB]C3\f[B] is a list, and so is \f[CB]C1\f[B].\f[R] A count on a
 number code gives a list of that many numbers (\f[CR][1,2,3]\f[R],
@@ -1219,8 +1213,8 @@ second round met \f[CR]z\f[R].
 .IP "54." 4
 \f[B]A surplus value in a destructuring or scatter assignment is an
 \f[CB]error\f[B].\f[R] Where the lengths are written in the code it is a
-compile error (2026\-12\-01): \f[CR]my([a, b]= [1, 2, 3]); [a, b]\f[R]
-is \f[CR]destructuring [a, b]: 3 values for 2 names\f[R], and so is
+compile error: \f[CR]my([a, b]= [1, 2, 3]); [a, b]\f[R] is
+\f[CR]destructuring [a, b]: 3 values for 2 names\f[R], and so is
 \f[CR]my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]\f[R]; a right side that is
 too short too (\f[CR]my.mut(a, b); [a, b]= [1]; [a, b]\f[R]:
 \f[CR]1 value for 2 names\f[R]).
@@ -1248,8 +1242,8 @@ well, of the failed result: in
 \f[CR]guard(error(\(dqx\(dq), say(_1.message));\f[R] the \f[CR]_1\f[R]
 is that result, so a part read on it would only spread the state: the
 compiler refuses it and names the language\(aqs call on the state\(aqs
-container, \f[CR]?1.[state:]\f[R] (2026\-11\-26, WK: \f[CR]?1\f[R] the
-container of the state of group 1, the guard\(aqs own parenthesis), so
+container, \f[CR]?1.[state:]\f[R] (\f[CR]?1\f[R] the container of the
+state of group 1, the guard\(aqs own parenthesis), so
 \f[CR]guard(error(\(dqx\(dq), say(?1.[text:].v))\f[R] writes
 \f[CR]x [E08a3db]\f[R].
 .IP "56." 4
@@ -1269,8 +1263,7 @@ too, \f[CR]\-1/2 \- 3/2\f[R] is \-2.
 \f[B]A \f[CB]bool\f[B] and a number are not ordered, also inside the
 startup functions.\f[R] \f[CR]True < 1\f[R] is an \f[CR]error\f[R], and
 so is \f[CR]max(True, 0)\f[R]; nor is a \f[CR]bool\f[R] compared with a
-number under \f[CR]==\f[R] (\f[CR]1 == True\f[R] is a compile error,
-Audit 04, 2026\-12\-10).
+number under \f[CR]==\f[R] (\f[CR]1 == True\f[R] is a compile error).
 For \f[CR]max\f[R] the comparison is in the startup module, the message
 points at the call of \f[CR]max\f[R].
 Nor is a \f[CR]bool\f[R] a number in arithmetic: \f[CR]True + 1\f[R] is
@@ -1282,9 +1275,8 @@ count of the trues, \f[CR]#[b | b <\- L, b]\f[R]; a count is
 \f[B]\f[CB]defer\f[B] evaluates its call\(aqs arguments where the
 \f[CB]defer\f[B] is met, a \f[CB]mut\f[B] when it runs.\f[R]
 \f[CR]my.mut(a= 1); { defer(sayf(\(dqdefer %s\(dq, a)); a= 2; sayf(\(dqbody %s\(dq, a) };\f[R]
-writes \f[CR]body 2\f[R], then \f[CR]defer 2\f[R] (ACO, the author
-2026\-11\-30: an argument that reads a \f[CR]mut\f[R] is read when the
-defer runs; before, \f[CR]defer 1\f[R], the \(dqGo rule\(dq).
+writes \f[CR]body 2\f[R], then \f[CR]defer 2\f[R] (an argument that
+reads a \f[CR]mut\f[R] is read when the defer runs).
 An argument that reads no \f[CR]mut\f[R] is taken where the
 \f[CR]defer\f[R] is met.
 A block is read at the exit:
@@ -1322,8 +1314,7 @@ cast too: \f[CR]my(cast(n)= uint(n)); cast(\-1)\f[R] ends with
 \f[CR]uint(\-1): \-1 is negative\f[R].
 Of constants, \f[CR]1/0\f[R], \f[CR]uint(\-1)\f[R],
 \f[CR]my(z= 0); 1/z\f[R], the same message is a compile error,
-\f[CR]known when compiled\f[R] (YR, the author, 2026\-11\-28: \(dqWhat
-the compiler can catch, it should.\(aq\(aq).
+\f[CR]known when compiled\f[R]: what the compiler can catch, it should.
 The message is the operation with its values, as rud1 writes them, then
 why; a value longer than 40 characters by its kind and size
 (\f[CR][\&...; 1000 elements]\f[R]).
@@ -1382,8 +1373,8 @@ With the blank, \f[CR]n < \-1\f[R], it is the comparison.
 .IP "68." 4
 \f[B]\f[CB]v\(rs2\f[B] is not gp\(aqs quotient.\f[R] In gp
 \f[CR]\(rs\f[R] is the Euclidean quotient (\f[CR][3,9,27]\(rs2\f[R]
-gives \f[CR][1, 4, 13]\f[R], the author\(aqs run of gp).
-In rud1 a \f[CR]\(rs\f[R] after a value is the transpose (A94.8), so
+gives \f[CR][1, 4, 13]\f[R], run).
+In rud1 a \f[CR]\(rs\f[R] after a value is the transpose, so
 \f[CR]v\(rs2\f[R] is the compile error
 \f[CR]\(aq\(rs\(aq after a value is the transpose; the quotient is \(aq//\(aq: a // b\f[R];
 but \f[CR]v\(rs\-2\f[R] and \f[CR]v\(rs+2\f[R] compile, as \f[CR]v\f[R]
@@ -1392,7 +1383,7 @@ The quotient is \f[CR]//\f[R]: \f[CR][3,9,27] // 2\f[R].
 .SH The language: order, captures and conditions
 .IP "69." 4
 \f[B]A str that holds a number is no number.\f[R] An order is of
-comparable items, and an operator never converts (2026\-12\-09):
+comparable items, and an operator never converts:
 \f[CR]my(s= \(dq8\(dq); s < 9\f[R] is the compile error
 \f[CR]\(aqs < 9\(aq: a str and a uint are not compared: an operator never converts; write the read, num(s) < 9\f[R],
 and \f[CR]sort\f[R], \f[CR]min\f[R], \f[CR]max\f[R], \f[CR]cmp\f[R] and
@@ -1405,43 +1396,40 @@ number: \f[CR]num(stdin._str.chomp())\f[R].
 \f[B]A function reads no \f[CB]mut\f[B] around it.\f[R] It would hold
 the value the name has where the function is written, never a later one,
 so \f[CR]my.mut(c= 0); my(f()= c); c= 2; f()\f[R] is the compile error
-\f[CR]a function reads the mut \(aqc\(aq of an enclosing block: \&... pass it as an argument\f[R]
-(2026\-12\-09); the value comes in as an argument,
+\f[CR]a function reads the mut \(aqc\(aq of an enclosing block: \&... pass it as an argument\f[R];
+the value comes in as an argument,
 \f[CR]my.mut(c= 0); my(f(k)= k); c= 2; f(c)\f[R] is 2.
 A block written in place (\f[CR]if\f[R], \f[CR]while\f[R],
 \f[CR]do {\&...} until\f[R], \f[CR]for\f[R], \f[CR]._defer\f[R], a
 comprehension) runs where it is written and reads it as it is then.
 .IP "71." 4
 \f[B]A condition takes any value, by default.\f[R] lax conditions
-(\f[CR]bool.mode\f[R] dflt) are in force (2026\-12\-09):
+(\f[CR]bool.mode\f[R] dflt) are in force:
 \f[CR]my(f(x)= if(x, 1, 2)); [!5, !0, f(\(dq\(dq)]\f[R] is
 \f[CR][False,True,2]\f[R], \f[CR]0\f[R], \f[CR]\(dq\(dq\f[R] and
 \f[CR][]\f[R] false, the rest true.
-\f[CR]\-p.bool.mode=strict\f[R] blocks it (ALD, 2026\-12\-09; from
-outside it binds the code, \f[CR]use(bool.mode).lax()\f[R] refused; in
-the code \f[CR]use(bool.mode).strict()\f[R] asks it to the block\(aqs
-end), and a condition takes a \f[CR]bool\f[R] only (decision 521): the
-same code is then
+\f[CR]\-p.bool.mode=strict\f[R] blocks it (from outside it binds the
+code, \f[CR]use(bool.mode).lax()\f[R] refused; in the code
+\f[CR]use(bool.mode).strict()\f[R] asks it to the block\(aqs end), and a
+condition takes a \f[CR]bool\f[R] only: the same code is then
 \f[CR]a condition takes a bool, not a uint: write True\f[R].
 .IP "72." 4
 \f[B]\f[CB]1 === True\f[B] is \f[CB]False\f[B].\f[R] A \f[CR]bool\f[R]
-is no number (rule 1): \f[CR]True\f[R] is not 1 and \f[CR]False\f[R] not
-0, so \f[CR]say([1 === True, u1(True) === 1])\f[R] is
-\f[CR][False,True]\f[R]: \f[CR]===\f[R] tells whether two values are the
-same, and a \f[CR]uint\f[R] and a \f[CR]bool\f[R] never are, while the
-conversion \f[CR]u1(True)\f[R] is written and gives 1 (AQQ: a native
-\f[CR]u1\f[R], as a \f[CR]uint\f[R] is far too wide for a
-\f[CR]bool\f[R]).
+is no number: \f[CR]True\f[R] is not 1 and \f[CR]False\f[R] not 0, so
+\f[CR]say([1 === True, u1(True) === 1])\f[R] is \f[CR][False,True]\f[R]:
+\f[CR]===\f[R] tells whether two values are the same, and a
+\f[CR]uint\f[R] and a \f[CR]bool\f[R] never are, while the conversion
+\f[CR]u1(True)\f[R] is written and gives 1 (a native \f[CR]u1\f[R], as a
+\f[CR]uint\f[R] is far too wide for a \f[CR]bool\f[R]).
 Comparing them is no question to ask: \f[CR]say(1 == True)\f[R] is the
 compile error
 \f[CR]\(aq1 == True\(aq: a uint and a bool are not compared (\(aq===\(aq tells whether two values are the same)\f[R].
 In Perl and gp a truth is a number, and \f[CR]1 == (1 == 1)\f[R] holds;
 in rud1 a condition (with lax conditions, \f[CR]bool.mode\f[R], above)
-reads a number as a truth, a comparison never does (APM, queue 425,
-batch 77).
+reads a number as a truth, a comparison never does.
 .IP "73." 4
 \f[B]An element of a dictionary is its key and value together.\f[R] A
-key is data too, so no walk drops it silently (batch 98).
+key is data too, so no walk drops it silently.
 In \f[CR][\&... | x <\- d]\f[R] and \f[CR]for(x <\- d, \&...)\f[R] the
 \f[CR]x\f[R] has two parts, the key \f[CR]x.k\f[R] and the value
 \f[CR]x.v\f[R]:

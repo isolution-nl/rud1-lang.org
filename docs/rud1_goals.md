@@ -1,8 +1,8 @@
 # Goals
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
-What rud1 wants to be. How far each part is, and how that is shown, stands below, under [Evidence](#evidence); a ○ marks what is not built yet.
+What rud1 wants to be. How far each part is, and how that is shown, stands below, under [Evidence](#evidence); a ○ marks what is to come.
 
 ## In short
 
@@ -35,7 +35,7 @@ What rud1 wants to be. How far each part is, and how that is shown, stands below
 | Dates | one calendar, one first day of the week | the calendar and the week you name ○ |
 | Numbers | a point before the decimals | the notation of the reader, chosen when the number is written out ○ |
 
-One bias stays for now: the words of the language itself, and its messages, are English.
+One bias stays: the words of the language itself, and its messages, are English.
 
 ## As much of the academic world as possible
 
@@ -61,9 +61,9 @@ The branches as in [Branches of science](https://en.wikipedia.org/wiki/Branches_
 | a number without its unit: in 1999 a Mars probe was lost, as one program counted in pound-force and the other in newton | the unit belongs to the number, and nothing drops it in silence | ○ |
 | a result with ten digits, of which two mean something | a margin goes along through the whole calculation, `9.81 ± 0.02` | ○ |
 | an assumption that nobody remembers | it stands in the result | ○ |
-| rounding that adds up in a long run | exact numbers; rounding only where it is written | built |
-| a case nobody thought of | an error before the run where that can be seen, otherwise a result that says what went wrong | built in part |
-| a result that can't be repeated | the same program and the same data give the same answer | built |
+| rounding that adds up in a long run | exact numbers; rounding only where it is written | is |
+| a case nobody thought of | an error before the run where that can be seen, otherwise a result that says what went wrong | in part |
+| a result that can't be repeated | the same program and the same data give the same answer | is |
 | "the model says so" | an auditor can follow a value back to where it came from | ○ |
 
 A language does not make a road safe or a climate model right. It can take away a number of ways in which they go wrong without anyone seeing it.

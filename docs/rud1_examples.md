@@ -1,10 +1,10 @@
 # rud1 examples
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
-line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".*
+release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
+line; every other program runs as shown. What is to come is listed in the document "Not yet".*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
 
@@ -313,7 +313,7 @@ list of one element; a part after it is a condition; `~` joins two lists into on
 ```
 
 `_1` is the element of a list without a name; over a group of `_` generators
-`_k` is the element of the $`k`$-th of them, as names would be (2026-12-10).
+`_k` is the element of the $`k`$-th of them, as names would be.
 
 ```text
 [rud1] my(L= [1, 2]); [_1 | L]  \\> [1,2]
@@ -1117,8 +1117,8 @@ Output:
 
 SQL: a statement's text is known when compiled, each value goes beside it at a `?`, never
 spliced in, and a name of a table or a column (`sql.table`, `sql.column`) is quoted where it
-stands; a statement made of parts takes the values of its parts. (The form of 0.4.0: later a
-statement is a tree of parts, so statements can be joined.)
+stands; a statement made of parts takes the values of its parts. To come: a
+statement is a tree of parts, so statements can be joined.
 
 ```text
 [rud1]

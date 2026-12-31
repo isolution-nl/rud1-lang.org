@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
 rud1 is a software development system that is meant for more than coders. Auditors, companies and AI tools are expected to
 welcome it too, because it caters for their needs wherever feasible: no silent limits and no
@@ -86,27 +86,27 @@ Output:
 </div>
 </div>
 
-Each claim is shown by an example below, and each example was run when this page was made;
+Each claim is shown by an example below, and each example is run when this page is made;
 the [goals](docs/rud1_goals.md) mark every aim verified, preliminary or stated, with its
 evidence. New to rud1? The [learning path](docs/rud1_learn_what.md) starts at the beginning;
 the [rules](docs/rud1_rules.md), with every exception to them, fit on one page.
 
 
-rud1 (pronounced Rudi; `.rud`) started out inspired by pari/gp, Perl and C++, and keeps their terse one-liners.
-It has grown its own character: what can be decided before a program runs is decided then, what goes
+rud1 (pronounced Rudi; `.rud`) is inspired by pari/gp, Perl and C++, and has their terse one-liners.
+It has a character of its own: what can be decided before a program runs is decided then, what goes
 wrong is a value that travels with it, and reading and writing data share one
-description. The prototype is written in [Lean 4](https://lean-lang.org), with proofs of
-parts of its semantics; a second runtime, trud1 (in C++), gives the same answers on the whole
+description. rud1 has two runtimes: one in [Lean 4](https://lean-lang.org), with proofs of
+parts of its semantics, and `trud1`, in C++. Both give the same answers on the whole
 test corpus.
 
 rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number of the type specimen of
 *Rudapithecus hungaricus*, a jaw found at Rudabánya in 1965
 ([RUD 1 (Rudi)](https://hu.wikipedia.org/wiki/RUD_1_%28Rudi%29), Hungarian Wikipedia).
 
-Every example below was run on the prototype; `\\` starts a comment, and what follows is what
-came out.
+Every example below is run; `\\` starts a comment, and what follows is what
+comes out.
 
-## What is special already (built)
+## What is special
 
 **Exact by default.** Numbers have no size limit by default: whole numbers, fractions, and
 reals of unlimited precision, kept exact as surds where they can be (rounding happens only
@@ -250,12 +250,12 @@ otherwise, is an error that names rud1's form.
 [rud1] my(a= 1, b= 0); a && b  \\ 1:19 error '&&' is C's and JavaScript's; rud1 writes and(a, b) [E03cd7e]
 ```
 
-## What is to come (decided or planned)
+## What is to come
 
 - A type pass: types inferred, the run-time checks of today made static.
 - The format translator, the first program written with templates; `printf` whose
   sub-formats are functions, so that modules add conversions; later `pandoc.rud`.
-- SQL statements written as records, `[from: …, where: …, select: …]`, no longer as text.
+- SQL statements written as records, `[from: …, where: …, select: …]`.
 - A compiler, and more runtimes beside the C++ one (Rust, the JVM); a compiled program that
   carries enough to give back its normalized source.
 - A small core, with the rest written in rud1 itself: a port to a host language replaces a
@@ -274,7 +274,7 @@ otherwise, is an error that names rud1's form.
 
 ```
 macOS and Linux: brew install isolution-nl/rud1/rud1
-Windows:         not yet
+Windows:         to come
 ```
 
 **Linux without Homebrew** (aarch64, x86_64; the binaries are static: any distribution):
@@ -318,7 +318,7 @@ Homebrew checks the formula's sha256 itself.
 
 | Document | Content |
 |---|---|
-| [Introduction](docs/rud1_introduction.md) | what the first release holds and offers, how a program looks and runs; each feature marked built, decided or proposed |
+| [Introduction](docs/rud1_introduction.md) | what rud1 holds and offers, how a program looks and runs; what is to come is marked so |
 | [Tutorial](docs/rud1_tutorial.md) | a first walk through rud1 in 13 steps, with one family as its data: each step a program and the output it gives |
 | [Examples](docs/rud1_examples.md) | programs, each with the output it gives |
 | [The language](docs/rud1_spec.pdf) | the specification, written as of the first full release (PDF, 190+ pages) |
@@ -326,7 +326,7 @@ Homebrew checks the formula's sha256 itself.
 | [Bare modules](docs/rud1_bare_modules.md) | the modules that give the short spellings no method says (`say`, `for`, `next`, …), each form beside the code it stands for; made from their doc comments |
 | [Reference](docs/rud1_reference.md) | every documented function, alphabetical, with an index by area and its checked examples; made from the doc comments, as the REPL's help (`?NAME`) |
 | [What is special in rud1](docs/rud1_special.md) | where rud1 does what a coder may not expect, and why, each with the smallest case |
-| [Not yet](docs/rud1_not_yet.md) | what is decided or proposed and not yet built |
+| [Not yet](docs/rud1_not_yet.md) | what is to come, form by form, and what to write meanwhile |
 | [llms.txt](docs/llms.txt) | rud1 for AI tools, in plain text: the bare names, each with one line and a checked example |
 
 Each example in the documents is run again before a document is published.

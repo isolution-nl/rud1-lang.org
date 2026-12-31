@@ -240,7 +240,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `unpack(b"12,34", t{n:$uint "," s:$uint})` is `[n:12,b",",s:34]`
 - `task(x)` (the same as `x._task()`): a task, run by ._run() and awaited by ._await(): a lambda, or a clone [clone: code]; a program starts by cmd._run(…)
   e.g. `my(r= task(() -> 6 * 7)._run()); r._await()` is `42`
-- `timer(s)` (the same as `s._timer()`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure (AQJ)
+- `timer(s)` (the same as `s._timer()`): a task that waits: timer(s)._await() ends True after s seconds, any number 0 or more, the tasks asleep meanwhile; timer(step: n) after n rounds of the tasks, pure
   e.g. `[timer(0.01)._await(), timer(step: 2)._await()]` is `[True,True]`
 - `exit.status()`: the status of the exit under way, in a defer; null while none
   (it is read while the run ends)

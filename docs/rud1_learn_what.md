@@ -1,6 +1,6 @@
 # Learn rud1, step 1: what rud1 is
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
 rud1 (say "Rudi") is a mostly functional programming language with a REPL after pari/gp's. It
 is built to be calm to work with: numbers are exact unless you ask otherwise, what can be found
@@ -8,8 +8,8 @@ before a program runs is a compile error, and a run changes nothing outside unti
 
 Three things to know before the first line:
 
-- **Values keep what went wrong.** A division by zero, a failed read, an `if` without an else:
-  each gives a value in a state (`error`, `undef`, …) that travels on until something looks at
+- **Values keep what went wrong.** A division by zero, a failed read, the end of the input:
+  each gives a value in a state (`error`, `eod`, …) that travels on until something looks at
   it. Nothing is thrown, and nothing is dropped silently: a state that nobody looks at stops the
   program with its place.
 - **Numbers are exact.** `1/3` stays a third, `2^100` a whole number without a size limit,

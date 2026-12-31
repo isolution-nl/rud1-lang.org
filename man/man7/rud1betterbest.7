@@ -5,22 +5,16 @@
 .SH NAME
 rud1betterbest \- rud1: Good, better, best
 .SH DESCRIPTION
-.RS
-.PP
 As we all know, \f[I]better\f[R] is the enemy of \f[I]good\f[R].
-We want to be good, and better is in the eye of the beholder.
-(The author.)
-.RE
+rud1 wants to be good, and better is in the eye of the beholder.
 .PP
 rud1 has a personality, and is opinionated.
 This file lists where its choices depart from what most languages do,
 from what a newcomer meets first to the specialised, with the reasons
 and the price, so that the reader can judge what \(dqbetter\(aq\(aq is.
-Each section gives the rule, an example that was run, the reason as the
-spec or the project\(aqs history gives it (none where none is written),
-and the status: \f[B]built\f[R] (the prototype does it today),
-\f[B]decided\f[R] (designed, waits for a build) or \f[B]proposed\f[R]
-(not confirmed by the author).
+Each section gives the rule, an example that runs, and the reason.
+What does not run yet is marked \f[B]to come\f[R]; the last column of
+the table says \f[B]is\f[R] for the rest.
 .PP
 Examples run as \f[CR]rud1 \-e \(aqcode\(aq\f[R] or
 \f[CR]rud1 file.rud\f[R]; files end in \f[CR].rud\f[R].
@@ -28,13 +22,12 @@ Examples run as \f[CR]rud1 \-e \(aqcode\(aq\f[R] or
 \f[CR][rud1] code \(rs\(rs> result\f[R] is a program and what it
 printed.
 Positions in messages are \f[CR]line:column\f[R].
-Contrasts were run with Perl 5.38.2, Python 3.12.3 and gp 2.15.4, and
-again in generation 54 with Perl 5.44.0, Python 3.15.0 and gp 2.19.0: no
-result differed.
-In generation 63 the others were run: Apple clang 21 (C++20), rustc
-1.99.1, OpenJDK 27.0.1, GHC 9.14.1, Go 1.27.3, Julia 1.13.3, Rakudo
-2026.09 (Raku), Ruby 2.6.10, Lua 5.5.1, Zig 0.17.0, Swift 6.4, Elixir
-1.20.4, Scala 3.10.0 (scala\-cli 1.18.0) and, for WASI, wasmtime 50.0.0.
+The contrasts are run with Perl 5.38.2 and 5.44.0, Python 3.12.3 and
+3.15.0, gp 2.15.4 and 2.19.0, and the others with Apple clang 21
+(C++20), rustc 1.99.1, OpenJDK 27.0.1, GHC 9.14.1, Go 1.27.3, Julia
+1.13.3, Rakudo 2026.09 (Raku), Ruby 2.6.10, Lua 5.5.1, Zig 0.17.0, Swift
+6.4, Elixir 1.20.4, Scala 3.10.0 (scala\-cli 1.18.0) and, for WASI,
+wasmtime 50.0.0.
 A language not run is not named.
 .SH At a glance
 One row a section: what rud1 chose, where others choose alike, and where
@@ -66,7 +59,7 @@ gp
 T}@T{
 the rest
 T}@T{
-built
+is
 T}
 T{
 2
@@ -77,7 +70,7 @@ gofmt, rustfmt
 T}@T{
 a free layout
 T}@T{
-built
+is
 T}
 T{
 3
@@ -88,7 +81,7 @@ Rust, Haskell
 T}@T{
 C++, Java, Perl, Python, gp
 T}@T{
-built
+is
 T}
 T{
 4
@@ -99,7 +92,7 @@ C++, Rust, Java; Perl\(aqs \f[CR]strict\f[R] for names
 T}@T{
 Python, gp
 T}@T{
-built
+is
 T}
 T{
 5
@@ -110,7 +103,7 @@ gp, Haskell, Raku; Python for whole numbers; Julia for rationals
 T}@T{
 C++, Rust, Java, Perl, Julia (\f[CR]Int\f[R] wraps)
 T}@T{
-built
+is
 T}
 T{
 6
@@ -121,7 +114,7 @@ Rust in a debug build (a panic)
 T}@T{
 C++ (wraps), Java and Python (no unsigned type)
 T}@T{
-built
+is
 T}
 T{
 7
@@ -132,7 +125,7 @@ gp, Rust\(aqs \f[CR]rem_euclid\f[R]
 T}@T{
 C++, Java, Rust (truncate), Python, Raku, Lua (floor), Perl (both)
 T}@T{
-built
+is
 T}
 T{
 8
@@ -144,7 +137,7 @@ Python (refuses \f[CR]0177\f[R])
 T}@T{
 C++, Java, Perl (127), gp, Rust (177)
 T}@T{
-built
+is
 T}
 T{
 9
@@ -155,7 +148,7 @@ Rust, Java
 T}@T{
 C++, Perl, Python, gp
 T}@T{
-built
+is
 T}
 T{
 10
@@ -167,7 +160,7 @@ gp\(aqs \f[CR]===\f[R]; Rust (a type error)
 T}@T{
 Python, Perl, Java
 T}@T{
-built
+is
 T}
 T{
 11
@@ -178,7 +171,7 @@ Python; Perl, Raku, Julia (both directions)
 T}@T{
 C++, Rust, Java, Haskell, gp
 T}@T{
-built
+is
 T}
 T{
 12
@@ -189,7 +182,7 @@ Rust\(aqs \f[CR]Result\f[R], Go
 T}@T{
 C++, Java, Perl, Python, gp
 T}@T{
-built
+is
 T}
 T{
 13
@@ -201,7 +194,7 @@ Python, Perl (literal)
 T}@T{
 gp (from 1), Python and Perl (computed)
 T}@T{
-built
+is
 T}
 T{
 14
@@ -212,7 +205,7 @@ gp, Perl, Raku
 T}@T{
 Python, Rust (half\-open)
 T}@T{
-built
+is
 T}
 T{
 15
@@ -223,7 +216,7 @@ Haskell, Raku
 T}@T{
 gp, Perl, Python lists
 T}@T{
-built
+is
 T}
 T{
 16
@@ -234,7 +227,7 @@ Haskell \f[CR](+)\f[R], Raku
 T}@T{
 the rest
 T}@T{
-built
+is
 T}
 T{
 17
@@ -245,7 +238,7 @@ Scala \f[CR]_\f[R], Elixir \f[CR]&1\f[R]
 T}@T{
 Python, Perl, gp
 T}@T{
-built
+is
 T}
 T{
 18
@@ -256,7 +249,7 @@ Ruby, Python
 T}@T{
 C++, Rust, Java, gp
 T}@T{
-built
+is
 T}
 T{
 19
@@ -267,7 +260,7 @@ Go, Swift, Zig
 T}@T{
 C++, Rust (RAII), Java, Python (\f[CR]finally\f[R])
 T}@T{
-built
+is
 T}
 T{
 20
@@ -278,7 +271,7 @@ T}@T{
 T}@T{
 Perl, gp
 T}@T{
-built
+is
 T}
 T{
 21
@@ -292,7 +285,7 @@ T}@T{
 Python (code points), C++, Perl, gp (bytes), Java (UTF\-16), Rust (no
 \f[CR]s[i]\f[R], slices by byte)
 T}@T{
-built
+is
 T}
 T{
 22
@@ -303,7 +296,7 @@ Python, Rust
 T}@T{
 Perl, Java (locale), C++
 T}@T{
-built
+is
 T}
 T{
 23
@@ -314,7 +307,7 @@ Perl\(aqs \f[CR]\(rsx{\&...}\f[R]
 T}@T{
 C++, Java, Python
 T}@T{
-built
+is
 T}
 T{
 24
@@ -325,7 +318,7 @@ Perl on Unix
 T}@T{
 Python
 T}@T{
-built
+is
 T}
 T{
 25
@@ -336,7 +329,7 @@ T}@T{
 T}@T{
 Perl\(aqs \f[CR]pack\f[R] and regexes
 T}@T{
-built
+is
 T}
 T{
 26
@@ -347,7 +340,7 @@ RE2
 T}@T{
 Perl\(aqs regexes
 T}@T{
-built
+is
 T}
 T{
 27
@@ -358,7 +351,7 @@ T}@T{
 T}@T{
 everyone
 T}@T{
-decided
+is, in part
 T}
 T{
 28
@@ -369,7 +362,7 @@ T}@T{
 T}@T{
 the rest
 T}@T{
-built
+is
 T}
 T{
 29
@@ -380,7 +373,7 @@ C++ templates, Julia
 T}@T{
 Python, Perl, gp
 T}@T{
-decided
+is, in part
 T}
 T{
 30
@@ -391,7 +384,7 @@ Haskell\(aqs \f[CR]newtype\f[R]
 T}@T{
 Java (inheritance)
 T}@T{
-decided; refinements built
+is, in part
 T}
 T{
 31
@@ -402,7 +395,7 @@ Rust\(aqs \f[CR]wrapping_*\f[R]
 T}@T{
 C++, Rust, Java, Perl, Python
 T}@T{
-decided
+is, in part
 T}
 T{
 32
@@ -413,7 +406,7 @@ Lua (one table)
 T}@T{
 the rest
 T}@T{
-decided
+is, in part
 T}
 T{
 33
@@ -424,7 +417,7 @@ T}@T{
 T}@T{
 the rest
 T}@T{
-decided
+to come
 T}
 T{
 34
@@ -435,7 +428,7 @@ T}@T{
 T}@T{
 async/await
 T}@T{
-decided
+to come
 T}
 T{
 35
@@ -446,7 +439,7 @@ WASI
 T}@T{
 the rest
 T}@T{
-decided
+is, in part
 T}
 T{
 36
@@ -457,7 +450,7 @@ T}@T{
 T}@T{
 the rest
 T}@T{
-decided
+to come
 T}
 T{
 37
@@ -468,7 +461,7 @@ Perl\(aqs \f[CR]\-T\f[R] (input only)
 T}@T{
 the rest
 T}@T{
-decided
+to come
 T}
 T{
 38
@@ -479,7 +472,7 @@ Zig\(aqs \f[CR]comptime\f[R]
 T}@T{
 Perl, Python (\f[CR]eval\f[R]), Rust (macros)
 T}@T{
-decided
+is, in part
 T}
 T{
 39
@@ -490,7 +483,7 @@ gp\(aqs \f[CR]par*\f[R]
 T}@T{
 C++, Java, Python
 T}@T{
-built but \f[CR]parfor\f[R]
+is, \f[CR]parfor\f[R] to come
 T}
 T{
 40
@@ -501,7 +494,7 @@ Perl
 T}@T{
 Python
 T}@T{
-decided
+is, in part
 T}
 T{
 41
@@ -512,7 +505,7 @@ T}@T{
 T}@T{
 everyone
 T}@T{
-decided
+is
 T}
 T{
 42
@@ -523,7 +516,7 @@ T}@T{
 T}@T{
 the rest
 T}@T{
-decided
+to come
 T}
 .TE
 .SS 1. The result is shown, unless the text ends in \f[CB];\f[B]
@@ -536,10 +529,8 @@ Display only: the value, and the way the program ends, stay the same.
 [rud1] 1 + 1;  \(rs\(rs> (no output)
 .EE
 .PP
-Reason: gp\(aqs rule, taken over \(dqa file never shows\(dq and
-\(dqnever shown outside the REPL\(dq: one rule for a file, a one\-liner
-and the REPL, \(dqthe most predictable too\(dq (the author).
-Status: built.
+Reason: gp\(aqs rule, and the most predictable one: the same for a file,
+a one\-liner and the REPL.
 .SS 2. Layout: no space before \f[CB]=\f[B], leading commas
 A style, not a rule of the language: white space carries no meaning.
 The reference style writes an assignment operator with no space before
@@ -563,10 +554,10 @@ width * height  \(rs\(rs> 12
 [rud1] my(n= 2); if(1 = n, \(dqone\(dq, \(dqother\(dq)  \(rs\(rs> 1:16 error invalid assignment target
 .EE
 .PP
-Reason: the missing space sets assignment apart, \(dqas \f[CR]:=\f[R]
-does elsewhere\(dq.
-Status: built; the formatter \f[CR]rud1 \-w\f[R] writes the normalized
-form in this style (generation 62), as gofmt and rustfmt do for theirs.
+Reason: the missing space sets assignment apart, as \f[CR]:=\f[R] does
+elsewhere.
+The formatter \f[CR]rud1 \-w\f[R] writes the normalized form in this
+style, as gofmt and rustfmt do for theirs.
 .SS 3. Immutable by default
 A name declared with \f[CR]my(\&...)\f[R] can\(aqt be assigned again;
 \f[CR]my.mut(\&...)\f[R] makes it changeable.
@@ -574,8 +565,8 @@ Values are immutable: if \f[CR]w\f[R] is a (dynamic or fixed length)
 array, then \f[CR]w[0]= 9\f[R] builds a new list and rebinds
 \f[CR]w\f[R], and \f[CR]sort(w);\f[R] on such a name sorts \f[CR]w\f[R]
 itself; a copy taken before keeps its value.
-A function reads no \f[CR]mut\f[R] of the code around it (2026\-12\-09,
-a compile error naming the fix): the value comes in as an argument.
+A function reads no \f[CR]mut\f[R] of the code around it (a compile
+error naming the fix): the value comes in as an argument.
 .IP
 .EX
 [rud1] my(a= 1); a= 2  \(rs\(rs> 1:11 error assignment to immutable \(aqa\(aq
@@ -583,8 +574,6 @@ a compile error naming the fix): the value comes in as an argument.
 [rud1] my(v= [1, 2, 3]); my.mut(w= v); w[0]= 9; [v, w]  \(rs\(rs> [[1,2,3], [9,2,3]]
 [rud1] my.mut(k= 1); my(f(x, d)= x + d); k= 10; f(1, k)  \(rs\(rs> 11
 .EE
-.PP
-Status: built.
 .SS 4. Static checks before the program runs
 A program is checked as a whole before its first step.
 An undeclared name, a name declared twice in one \f[CR]my(\&...)\f[R],
@@ -608,9 +597,8 @@ when the call runs, and a break of it is an \f[CR]error\f[R].
 Reason (spec, principles): \(dqwhatever can feasibly be solved (or
 proved) at compile time is, even at the cost of extra compile
 rounds\(dq.
-Status: these checks are built.
-So are the checks on declared types (generation 45):
-\f[CR]my(uint a= \-1)\f[R] is a compile error.
+Declared types are checked the same way: \f[CR]my(uint a= \-1)\f[R] is a
+compile error.
 .SS 5. Whole numbers and fractions are exact, of any size
 \f[CR]uint\f[R] (0 and up) and \f[CR]sint\f[R] have arbitrary precision,
 and \f[CR]/\f[R] on exact numbers gives an exact rational.
@@ -632,21 +620,17 @@ In Julia \f[CR]1//3 + 1//6\f[R] is \f[CR]1//2\f[R], but
 Haskell\(aqs \f[CR]2\(ha70\f[R] and Raku\(aqs \f[CR]2**70\f[R] are
 exact.
 .PP
-A float has a dot with a digit after it (\f[CR]1.5\f[R]), and the
-prototype keeps it exact, as a rational: \f[CR]0.1 + 0.2\f[R] is
-\f[CR]0.3\f[R], exactly $\f[CR]3/10\f[R]$; \f[CR]1.0 / 3\f[R] shows as
-\f[CR]1/3\f[R]; \f[CR]2.0\(ha100\f[R] is the integer it equals, as is
-any float result that is whole (\f[CR]0.1 * 3 * 10\f[R] is
-\f[CR]3\f[R]).
+A float has a dot with a digit after it (\f[CR]1.5\f[R]), and is kept
+exact, as a rational: \f[CR]0.1 + 0.2\f[R] is \f[CR]0.3\f[R], exactly
+$\f[CR]3/10\f[R]$; \f[CR]1.0 / 3\f[R] shows as \f[CR]1/3\f[R];
+\f[CR]2.0\(ha100\f[R] is the integer it equals, as is any float result
+that is whole (\f[CR]0.1 * 3 * 10\f[R] is \f[CR]3\f[R]).
 A binary64 is asked for by name, \f[CR]f64\f[R], and refuses a value it
 does not hold exactly (\f[CR]my(f64 x= 0.1)\f[R] is an error).
 .PP
-Reason: gp\(aqs numbers; the author\(aqs first principle (generation
-29): \(dqTypes are by default of infinite precision.\(dq Status:
-\f[CR]uint\f[R], \f[CR]sint\f[R], rationals and the exact float are
-built.
-Decided, not built: native floats under names like \f[CR]float8\f[R], a
-native \f[CR]s64\f[R] for whoever asks for it.
+Reason: gp\(aqs numbers, and a first principle: types are by default of
+infinite precision.
+A native \f[CR]s64\f[R] is there for whoever asks for it.
 .SS 6. A \f[CB]uint\f[B] does not go below zero silently; prefix \f[CB]+\f[B] makes a \f[CB]sint\f[B]
 A literal without a sign is a \f[CR]uint\f[R], and the difference of two
 \f[CR]uint\f[R]s is a \f[CR]uint\f[R]: it does not silently become
@@ -668,18 +652,14 @@ Rust\(aqs \f[CR]3 \- 5\f[R] of two \f[CR]u32\f[R]s panics in a debug
 build (\(dqattempt to subtract with overflow\(aq\(aq) and gives
 \f[CR]4294967294\f[R] in a release build, as C++ does.
 .PP
-Reason (history, generation 11): the author reasons from full types,
-\f[CR]nat 3 \- nat 5\f[R] \(dqwill of course error in nat\-context but
-not in int\-context\(dq; a \f[CR]uint \- uint\f[R] of type
-\f[CR]sint\f[R] with a checked narrowing was rejected as \(dqtoo lax in
-several places\(dq.
-Status: a \f[CR]uint\f[R] below 0 is an \f[CR]error\f[R] at its
-subtraction that names both ways out, \f[CR]+a \- b\f[R] and a slot of
-the type \f[CR]int\f[R] (batch 140; the state \f[CR]underflow\f[R]
-before), the prefix \f[CR]+\f[R] are built, and so is a \f[CR]sint\f[R]
-context from a declared type (\f[CR]my(sint d= a \- b)\f[R], a
-\f[CR]sint\f[R] parameter or return type), which widens the operands
-first (generation 45).
+Reason: the place tells what is meant: \f[CR]3 \- 5\f[R] is an error
+where a \f[CR]nat\f[R] is wanted and none where an \f[CR]int\f[R] is.
+A \f[CR]uint\f[R] below 0 is an \f[CR]error\f[R] at its subtraction that
+names both ways out, \f[CR]+a \- b\f[R] and a slot of the type
+\f[CR]int\f[R].
+A \f[CR]sint\f[R] context from a declared type
+(\f[CR]my(sint d= a \- b)\f[R], a \f[CR]sint\f[R] parameter or return
+type) widens the operands first.
 .SS 7. Division and remainder are Euclidean
 \f[CR]//\f[R] is the whole quotient, \f[CR]%\f[R] the remainder; the
 remainder is never negative, and \f[CR]a == b*(a // b) + a % b\f[R]
@@ -704,18 +684,15 @@ Raku\(aqs \f[CR]7 div \-2\f[R] and Lua\(aqs \f[CR]7 // \-2\f[R] give
 .PP
 Reason: as gp\(aqs \f[CR]\(rs\f[R] and \f[CR]%\f[R], with the invariant
 above.
-Status: built.
 .SS 8. Number literals: \f[CB]0177\f[B] is an error
-Decided in generation 24, built in generation 40: a \f[CR]0\f[R]
-followed by a digit is an error, and one \f[CR]_\f[R] between two digits
-of a number is ignored (\f[CR]1_000\f[R]; \f[CR]1__2\f[R] and
-\f[CR]1_\f[R] are errors).
+A \f[CR]0\f[R] followed by a digit is an error, and one \f[CR]_\f[R]
+between two digits of a number is ignored (\f[CR]1_000\f[R];
+\f[CR]1__2\f[R] and \f[CR]1_\f[R] are errors).
 The same holds for \f[CR]uint(s)\f[R] and \f[CR]sint(s)\f[R] and for a
 template\(aqs \f[CR]$uint\f[R] and \f[CR]$sint\f[R].
-Built in generation 66: a number in a base is spelled as the escape of a
-byte, \f[CR]\(rsx{7F}\f[R], \f[CR]\(rso{177}\f[R],
-\f[CR]\(rsb{111_1111}\f[R], a whole number of any size;
-\f[CR]0_177\f[R], octal up to then, is an error that names
+A number in a base is spelled as the escape of a byte,
+\f[CR]\(rsx{7F}\f[R], \f[CR]\(rso{177}\f[R], \f[CR]\(rsb{111_1111}\f[R],
+a whole number of any size; \f[CR]0_177\f[R] is an error that names
 \f[CR]\(rso{177}\f[R].
 .IP
 .EX
@@ -731,31 +708,28 @@ is a \f[CR]SyntaxError\f[R] (\(dqleading zeros in decimal integer
 literals are not permitted\(dq); \f[CR]echo \(aq0177\(aq | gp \-q\f[R]
 gives \f[CR]177\f[R]; Java gives \f[CR]127\f[R], Rust \f[CR]177\f[R],
 Raku \f[CR]177\f[R] with a warning.
-The braces make every number in a base findable by a search (the author:
-\(dqMost coders love grep\-ability.\(dq).
-Status: built.
+The braces make every number in a base findable by a search.
 .SS 9. A strict \f[CB]bool\f[B]
 \f[CR]True\f[R] and \f[CR]False\f[R] are values of a type of their own,
-shown as \f[CR]1\f[R] and \f[CR]0\f[R].
+shown so.
 A \f[CR]bool\f[R] is no number: arithmetic on it is an \f[CR]error\f[R],
 \f[CR]u1(b)\f[R] is 0 or 1 (a native \f[CR]u1\f[R]: \f[CR]uint(b)\f[R]
-would be far too wide, AQQ), and a count of the elements that pass a
-test is \f[CR]#[x | x <\- L, x > 3]\f[R].
-Against a number it is 0 or 1 under \f[CR]==\f[R] and \f[CR]!=\f[R]
-(\f[CR]0.1 === 1/10\f[R], A45.4), never under \f[CR]===\f[R]
-(\f[CR]True === 1\f[R] is \f[CR]False\f[R]), but not ordered
-(\f[CR]True < 2\f[R] is an \f[CR]error\f[R]), and it is no index
-(\f[CR]v[True]\f[R] is an \f[CR]error\f[R]).
-A condition takes any value (lax conditions, the default since AKQ):
-\f[CR]0\f[R], \f[CR]\(dq\(dq\f[R], \f[CR][]\f[R] and an empty record are
-false, so gp\(aqs \f[CR]if(n%2, \&...)\f[R] is
-\f[CR]if(n % 2, \&...)\f[R] in rud1 too, and \f[CR]0 == v\f[R] is
-written \f[CR]!v\f[R]; a literal condition is a compile error,
-\f[CR]while(1, \&...)\f[R] is \f[CR]while(True, \&...)\f[R].
+would be far too wide), and a count of the elements that pass a test is
+\f[CR]#[x | x <\- L, x > 3]\f[R].
+It is not compared with a number (\f[CR]True == 1\f[R] and
+\f[CR]True < 2\f[R] are an \f[CR]error\f[R], \f[CR]True === 1\f[R] is
+\f[CR]False\f[R]), and it is no index (\f[CR]v[True]\f[R] is an
+\f[CR]error\f[R]).
+A condition takes any value (lax conditions, the default): \f[CR]0\f[R],
+\f[CR]\(dq\(dq\f[R], \f[CR][]\f[R] and an empty record are false, so
+gp\(aqs \f[CR]if(n%2, \&...)\f[R] is \f[CR]if(n % 2, \&...)\f[R] in rud1
+too, and \f[CR]0 == v\f[R] is written \f[CR]!v\f[R]; a literal condition
+is a compile error, \f[CR]while(1, \&...)\f[R] is
+\f[CR]while(True, \&...)\f[R].
 rud1 tests emptiness where gp tests zeroness:
 \f[CR]if([0, 0], \&...)\f[R] takes its first branch.
 Under \f[CR]\-p.bool.mode=strict\f[R] a condition takes a
-\f[CR]bool\f[R] only (decision 521).
+\f[CR]bool\f[R] only.
 .IP
 .EX
 [rud1] [uint(u1(True)) + 1, #[x | x <\- [1, 5, 7], x > 3]]  \(rs\(rs> [2,2]
@@ -767,20 +741,19 @@ Under \f[CR]\-p.bool.mode=strict\f[R] a condition takes a
 prints \f[CR]True 20\f[R]; Rust and Java refuse \f[CR]True + True\f[R]
 when compiled.
 .PP
-Reason (the author, generation 29): \(dqBuilt\-ins should be strict
-where feasible\(dq; a coder\(aqs type may allow more.
-Status: built.
+Reason: what comes with the language is strict where it can be; a
+coder\(aqs type may allow more.
 .SS 10. \f[CB]==\f[B] compares values, \f[CB]===\f[B] asks whether they are the same
 \f[CR]==\f[R] promotes numbers as arithmetic does and compares two
-dictionaries by key, whatever their order (2026\-12\-20); a dictionary
-and a list without keys are never equal, as the keys are data too.
+dictionaries by key, whatever their order; a dictionary and a list
+without keys are never equal, as the keys are data too.
 \f[CR]===\f[R] is identity: numbers by value whatever their kind, names
 included.
 Values of different families are an \f[CR]error\f[R] under \f[CR]==\f[R]
 and plainly not identical under \f[CR]===\f[R]; a \f[CR]str\f[R] and a
-number are not compared, an operator never converts (AKP, 2026\-12\-09:
-order only of comparable items): \f[CR]\(dq1\(dq == 1\f[R] is a compile
-error naming the read, \f[CR]num(\(dq1\(dq) == 1\f[R].
+number are not compared, an operator never converts:
+\f[CR]\(dq1\(dq == 1\f[R] is a compile error naming the read,
+\f[CR]num(\(dq1\(dq) == 1\f[R].
 .IP
 .EX
 [rud1] [1 == 1.0, 1 === 1.0, 0.5 == 1/2, 4/2 === 2]  \(rs\(rs> [True,True,True,True]
@@ -792,13 +765,10 @@ error naming the read, \f[CR]num(\(dq1\(dq) == 1\f[R].
 Reason: \f[CR]===\f[R] is gp\(aqs identity; \f[CR]==\f[R] promotes
 because otherwise \f[CR]0.1 \- 1/10 == 0\f[R] and \f[CR]0.1 == 1/10\f[R]
 would disagree.
-On the \f[CR]error\f[R] (generation 29): \(dqlet\(aqs not allow
-\f[CR]==\f[R] between differently typed values, unless they are really
-of the exact same family\(dq.
-Status: built.
+The \f[CR]error\f[R]: \f[CR]==\f[R] is for values of one family.
 A float and a rational of one value are the same number, so
-\f[CR]0.1 === 1/10\f[R] is \f[CR]True\f[R] (the prototype keeps
-\f[CR]0.1\f[R] exact, section 5).
+\f[CR]0.1 === 1/10\f[R] is \f[CR]True\f[R] (\f[CR]0.1\f[R] is exact,
+section 5).
 .SS 11. Comparisons chain, in one direction
 \f[CR]a < b <= c\f[R] means \f[CR]a < b\f[R] and \f[CR]b <= c\f[R], with
 \f[CR]b\f[R] evaluated once.
@@ -823,8 +793,6 @@ rustc refuses a chain (\(dqcomparison operators cannot be
 chained\(aq\(aq), javac a \f[CR]boolean\f[R] against a number, GHC
 \f[CR]1 < 2 < 3\f[R] (\(dqcannot mix\(aq\(aq); Raku and Julia chain, as
 Perl, in both directions.
-.PP
-Status: built.
 .SS 12. Errors are states of a value, not exceptions
 A result is a value, or a state with an origin.
 What is evaluated and has nothing to give, \f[CR]max([])\f[R], an
@@ -834,7 +802,7 @@ passed, and to compute with it is an \f[CR]error\f[R].
 it, up to the nearest \f[CR]guard(x, h)\f[R], which gives \f[CR]h\f[R]
 in its place.
 Each call that an \f[CR]error\f[R] ends is added to its stack.
-There is no \f[CR]throw\f[R], no \f[CR]try\f[R], no \f[CR]return\f[R].
+There is no \f[CR]throw\f[R] and no \f[CR]try\f[R].
 A state is no value: it has no literal and no \f[CR]==\f[R].
 .IP
 .EX
@@ -867,16 +835,14 @@ we exited <error(\(dqodd [E065208]\(dq)> at 2:35
 A program whose last value is not defined ends with such a message and
 exit status 1.
 .PP
-Reason (history, generation 11): the author, \(dqevaluation should stop
-at \f[CR]1/0\f[R]\(dq, with a full disk as the case
-(\f[CR]write(f, d); say(\(dqsaved\(dq)\f[R] must not say \(dqsaved\(dq).
-\(dqIt is exception behaviour done with values: no new mechanism,
-\f[CR]guard\f[R] is the catch, a defer the cleanup.\(dq Status: built;
-the stopping is proved in Lean per evaluation step.
-Not built: \f[CR]state(x)\f[R], \f[CR]origin(x)\f[R], a handler that is
-a function receiving the failure.
-A run\-time error of an operator says why since generation 31
-(\f[CR]1/0\f[R] is
+Reason: a failure stops what builds on it.
+A full disk is the case: \f[CR]write(f, d); say(\(dqsaved\(dq)\f[R] must
+not say \(dqsaved\(dq.
+It is the behaviour of exceptions done with values: \f[CR]guard\f[R] is
+the catch, a \f[CR]defer\f[R] the cleanup.
+The stopping is proved in Lean per evaluation step.
+To come: \f[CR]state(x)\f[R], \f[CR]origin(x)\f[R].
+A run\-time error of an operator says why (\f[CR]1/0\f[R] is
 \f[CR]error(1\C'u0308' / 0: division by zero)\C'u0308'\f[R]); a
 \f[CR]uint\f[R] below 0 (section 6) says it with its two numbers.
 .SS 13. Positions count from 0, a literal negative one from the end
@@ -895,22 +861,19 @@ storing.
 .PP
 It departs from gp: \f[CR]echo \(aq[10, 20, 30][1]\(aq | gp \-q\f[R]
 gives \f[CR]10\f[R].
-Status: built.
-A 1\-based list type for translated gp code, \f[CR]vector\f[R], is
-proposed.
+To come: a 1\-based list type for translated gp code, \f[CR]vector\f[R].
 .SS 14. Ranges hold both ends, take a step after \f[CB];\f[B], and splice
 \f[CR][a..b]\f[R] runs from \f[CR]a\f[R] to \f[CR]b\f[R], both included;
 one that runs backwards is empty when its bounds are known only at run
 time, and a compile error that names \f[CR][,]\f[R] and the step
-\f[CR]\-=1\f[R] when they are known when compiled (the author,
-2026\-12\-02).
+\f[CR]\-=1\f[R] when they are known when compiled.
 A step follows a \f[CR];\f[R] and is an update, done until the end is
 passed: \f[CR][1..9;+=2]\f[R], \f[CR][10..1;\-=3]\f[R],
 \f[CR][1..100;*=2]\f[R].
 A range among the other elements of a list is spliced in when it stands
 in parentheses, so \f[CR][1, (3..9)]\f[R] is 1, then 3 to 9; a bare
 \f[CR][1, 3..9]\f[R], which a reader of gp takes for the odd numbers, is
-a compile error that names the stepped form (2026\-11\-28).
+a compile error that names the stepped form.
 The same forms work as an index; a stepped range stands alone in its
 brackets.
 .IP
@@ -923,12 +886,10 @@ brackets.
 \f[CR]python3.12 \-c \(aq.print(list(range(1, 4)))\(aq\f[R] prints
 \f[CR][1, 2, 3]\f[R].
 .PP
-Reason: the step mimics gp\(aqs \f[CR]forstep\f[R]; the older spelling
-with a second element (\f[CR][7, 5..0]\f[R]) went because it \(dqis just
-ugly, is much harder to explain\(dq (the author, generation 26).
-The splice is the rule an index had already (\f[CR]v[1, 3..5]\f[R]).
-Status: built (generation 27).
-Open: a right\-open range, omitted bounds.
+Reason: the step mimics gp\(aqs \f[CR]forstep\f[R], and says what it
+does in one glance, where a second element (\f[CR][7, 5..0]\f[R]) has to
+be explained.
+The splice is the rule of an index too (\f[CR]v[1, 3..5]\f[R]).
 .SS 15. Lists and comprehensions are lazy
 A range and a comprehension \f[CR][e | x <\- L, filter, \&...]\f[R] give
 their elements when asked, so a list may be endless (\f[CR]oo\f[R] as a
@@ -939,7 +900,7 @@ bound).
 .EE
 .PP
 gp\(aqs comprehensions are eager.
-Status: built: an element is computed once, at the first ask, then kept;
+In rud1 an element is computed once, at the first ask, then kept;
 \f[CR]my(L= [._mark(x) x <\- [1..3]]); [L[2], L[2], L[2]]\f[R] under
 \f[CR]rud1 \-p.mark.fd=2\f[R] writes one mark line.
 .SS 16. An operator is a function with a name
@@ -957,9 +918,8 @@ are those of gp\(aqs library, libpari (gp\(aqs own syntax has no such
 form).
 The spec\(aqs example of what sealing prevents: \f[CR]_+_\f[R] rebound
 to a concatenation.
-Status: the binary names as values are built; the prefix names
-(\f[CR]\-_\f[R], \f[CR]#_\f[R]) and operators declared by a module are
-not.
+The binary names and the prefix names (\f[CR]\-_\f[R], \f[CR]#_\f[R])
+are values; operators declared by a module are to come.
 .SS 17. \f[CB]_1\f[B] is an argument of the function around it
 Where a function is asked for, \f[CR]_1\f[R], \f[CR]_2\f[R], \&...
 make one of what is written there, of as many parameters as the highest
@@ -983,11 +943,9 @@ Where a name reads better, the arrow gives one:
 The handler of \f[CR]guard\f[R] is the exception: \f[CR]_1\f[R] there is
 the failed result itself (\f[CR]guard(v[i], str(_1))\f[R]).
 .PP
-Reason (history, generation 12): rud1 is to be as short as gp, whose
-iterator forms (\f[CR]sum(i=1, 10, i\(ha2)\f[R]) win otherwise; the
-first rule, the nearest call takes it, made \f[CR]h(_1) + 1\f[R]
-something nobody meant, so now the place tells.
-Status: built.
+Reason: rud1 is to be as short as gp, whose iterator forms
+(\f[CR]sum(i=1, 10, i\(ha2)\f[R]) win otherwise; and the place tells, so
+\f[CR]h(_1) + 1\f[R] means what it looks like.
 .SS 18. Rest parameters, spreads, named arguments
 One parameter, anywhere in the list, may collect the arguments the
 others leave: \f[CR]\(atv\f[R].
@@ -1005,9 +963,8 @@ The binding is resolved when the program is compiled, wherever the
 callee is known (section 4).
 A rest takes unnamed arguments only, so a mistyped name is reported,
 never absorbed; there is no options bag.
-Status: built.
-Decided, not built: binding by type (\f[CR]sort(cmp, L)\f[R] accepted
-with a warning that names the order).
+To come: binding by type (\f[CR]sort(cmp, L)\f[R] accepted with a
+warning that names the order).
 .SS 19. \f[CB]defer\f[B]
 \f[CR]defer(s)\f[R] runs \f[CR]s\f[R] when the enclosing block ends,
 however it ends, also by an \f[CR]error\f[R].
@@ -1038,7 +995,6 @@ block ended; at an \f[CR]exit\f[R] it gets \f[CR]null\f[R].
 .PP
 Reason (spec): a block is entered one way, at its top;
 \(dq\f[CR]defer\f[R] exists because there are many ways out\(dq.
-Status: built.
 .SS 20. Long names are the names; short ones come from a module
 The names of the language are full words, taken from the standards where
 they have them (the Unicode Standard\(aqs toUppercase is
@@ -1052,15 +1008,13 @@ A function that makes a text has \f[CR]str.\f[R] in front;
 [rud1] my(.alias isdef= is_defined); my(line= str(stdin)); isdef(line)  \(rs\(rs> False
 .EE
 .PP
-Reason (the author, generation 18): \(dqThe long names are the main
-names, the ones that the compiler will put in a normalized
-transformation of a script\(dq; \(dqshortnames leave the
-\f[CR]core\f[R], so an \f[CR]alias.perl\f[R] module, or such, can bring
-perlish shortnames.\(dq Status: the names are built; the case of a text
-is an option of its cast, \f[CR]str.[case: upper](s)\f[R], since batch
-128.
-Modules are not: today a script gives its own short names with
-\f[CR]my(.alias \&...)\f[R], as in the last line, a dotted one too
+Reason: the long names are the main ones, the ones that the normalized
+form of a script has; short ones, for who comes from Perl, are a
+module\(aqs to bring.
+The case of a text is an option of its cast,
+\f[CR]str.[case: upper](s)\f[R].
+A script gives its own short names with \f[CR]my(.alias \&...)\f[R], as
+in the last line, a dotted one too
 (\f[CR]my(.alias uc= str.[case: upper]); str.uc(\(dqabc\(dq)\f[R] is
 \f[CR]\(dqABC\(dq\f[R]).
 .SS 21. A \f[CB]str\f[B] is characters; \f[CB][byte]\f[B] is another type; \f[CB]s[i]\f[B] is a character
@@ -1105,15 +1059,13 @@ FFFF.
 .PP
 Reason: for \f[CR]s[i]\f[R] the spec gives the rule only; for
 \f[CR]+\f[R] it names the trap of one operator that adds and joins.
-Status: built: \f[CR]str\f[R] and its \f[CR]str.\f[R] family; of
-\f[CR][byte]\f[R] the literal, \f[CR]#\f[R], the index, \f[CR]\(ti\f[R],
-the comparisons and \f[CR]str(b)\f[R], the checked way to a
-\f[CR]str\f[R].
-\f[CR]grapheme\f[R] and \f[CR][byte](s)\f[R]
+A \f[CR][byte]\f[R] has the literal, \f[CR]#\f[R], the index,
+\f[CR]\(ti\f[R], the comparisons and \f[CR]str(b)\f[R], the checked way
+to a \f[CR]str\f[R]; \f[CR][byte](s)\f[R] is the way back
 (\f[CR][byte](\(dq\('e\(dq)\f[R] is
-\f[CR]b\(dq\(rsx{c3}\(rsx{a9}\(dq\f[R]) are built as well.
-Not built: the compile error for a \f[CR]str\f[R] joined with
-\f[CR][byte]\f[R] (an \f[CR]error\f[R] when run, today).
+\f[CR]b\(dq\(rsx{c3}\(rsx{a9}\(dq\f[R]).
+A \f[CR]str\f[R] joined with a \f[CR][byte]\f[R] is an error, when
+compiled where the two are known.
 .SS 22. Case mapping is the Unicode Standard\(aqs full one
 \f[CR]str.[case: upper]\f[R], \f[CR]str.[case: lower]\f[R] and
 \f[CR]str.[case: fold]\f[R] use the full mappings of the Standard (data
@@ -1134,17 +1086,13 @@ Rust\(aqs \f[CR]to_lowercase\f[R] gives \f[CR]\(*s\(*a\(ts\f[R] for
 Java\(aqs result depends on the locale (\f[CR]\(dqI\(dq\f[R] lowercases
 to \f[CR]\(.i\f[R] in Turkish).
 .PP
-Reason (history, generation 18): a simple uppercase leaves
-\f[CR]stra\(sse\f[R] as \f[CR]STRA\(ssE\f[R], \(dqso a lookup of an
-uppercased key misses\(dq; without Final_Sigma \(dqevery Greek word
-ending in sigma is misspelled\(dq.
-The price: lowercasing no longer works piece by piece.
-On locale: \(dqstay away from \f[CR]locale\f[R] for now, just don\(aqt
-make it impossible\(dq.
-Status: built (generation 19).
-Not built: \f[CR]str.[case: title]\f[R] of a whole text (an
-\f[CR]error\f[R] that says so), the rules of a language;
-\f[CR]str.is_casefolded\f[R] is built since generation 67 (YN).
+Reason: a simple uppercase leaves \f[CR]stra\(sse\f[R] as
+\f[CR]STRA\(ssE\f[R], \(dqso a lookup of an uppercased key misses\(dq;
+without Final_Sigma \(dqevery Greek word ending in sigma is
+misspelled\(dq.
+The price: lowercasing does not work piece by piece.
+To come: \f[CR]str.[case: title]\f[R] of a whole text (an
+\f[CR]error\f[R] that says so), the rules of a language.
 .SS 23. A byte escape has braces
 A byte is \f[CR]\(rsx{89}\f[R] in hex, \f[CR]\(rso{211}\f[R] in octal or
 \f[CR]\(rsb{10001001}\f[R] in binary, and values are shown the same way.
@@ -1164,12 +1112,10 @@ Java has no \f[CR]\(rsx\f[R] (\(dqillegal escape character\(aq\(aq);
 Rust refuses \f[CR]\(dq\(rsx89\(dq\f[R] in a string (\(dqout of range
 hex escape\(aq\(aq) and writes \f[CR]\(rsu{89}\f[R] with braces.
 .PP
-Reason: the author, generation 23: \(dqLet\(aqs make braces required for
-now\(dq; they balance, which a \f[CR]t{\&...}\f[R] literal needs
+Reason: braces balance, which a \f[CR]t{\&...}\f[R] literal needs
 (section 25).
 \f[CR]\(dq\(rs012\(dq\f[R] would be three bytes here and is one byte
 elsewhere, so it is refused.
-Status: built.
 .SS 24. Reading changes nothing
 A read gives what came: no line end taken off, no CR dropped, no
 signature removed, nothing substituted.
@@ -1193,13 +1139,9 @@ With the bytes \f[CR]quit\f[R] CR LF in a file \f[CR]f.txt\f[R],
 \f[CR]python3.12 \-c \(aq.print(repr(open(\(dqf.txt\(dq).readline()))\(aq\f[R]
 prints \f[CR]\(aqquit\(rsn\(aq\f[R].
 .PP
-Reason (the author, generation 20): \(dqNever change any data, that is
-for the user to decide.\(dq It departs, knowingly, from the Unicode
-Standard\(aqs recommendation to treat CR, LF, CRLF and NEL alike on
-input.
-Status: the principle is decided; \f[CR]str(stdin)\f[R] on standard
-input is built; the reader in sends cut by time, the other verbs and
-files are not.
+Reason: whether data is changed is for the user to decide.
+It departs, knowingly, from the Unicode Standard\(aqs recommendation to
+treat CR, LF, CRLF and NEL alike on input.
 .SS 25. A template is a checked literal
 \f[CR]unpack\f[R] reads bytes by a template: Perl\(aqs \f[CR]pack\f[R]
 codes, extended with sets, repeats, alternatives and named patterns.
@@ -1232,16 +1174,13 @@ Standard error:
 1:15 error template 1:1: variants 1 and 2 can read the same text, \(dq1\(dq: make one of them narrower, or write \(aq||\(aq where the first is to win
 .EE
 .PP
-Reason (history): a template in a cooked \f[CR]\(dq\&...\(dq\f[R] was
-unreadable (\f[CR]a[\(dq\(rsn\(dq]\f[R] became
+Reason: a template in a cooked \f[CR]\(dq\&...\(dq\f[R] would be
+unreadable (\f[CR]a[\(dq\(rsn\(dq]\f[R] becomes
 \f[CR]\(dqa[\(rs\(dq\(rs\(rsn\(rs\(dq]\(dq\f[R]), hence the raw literal;
 the check on variants has to hold for every input, as a search over
-short texts \(dqwould leave a silent hole\(dq.
-Status: built: the literal, the parser and its checks (generations 23 to
-28), \f[CR]unpack(b, t)\f[R] on a \f[CR][byte]\f[R] (generation 29).
-Built since: \f[CR]unpack(t)\f[R] on standard input (generation 40),
-\f[CR]pack\f[R] (generation 41).
-How strict the check on variants is, is proposed.
+short texts would leave a silent hole.
+\f[CR]unpack(t)\f[R] reads standard input the same way, and
+\f[CR]pack\f[R] writes by a template.
 .SS 26. \f[CB]unpack\f[B] gives back in linear time
 A \f[CR]|\f[R] takes the variant that reads furthest, not the first
 listed.
@@ -1276,45 +1215,31 @@ gives \f[CR]foo\f[R];
 \f[CR]perl \-e \(aqprint \(dqabz\(dq =\(ti /\(ha[a\-z]*z$/ ? \(dqmatch\(dq : \(dqno match\(dq\(aq\f[R]
 gives \f[CR]match\f[R].
 .PP
-Reason (history, generation 25): a model of a reader that tries variants
-showed \(dqthe cost doubling per nesting level\(dq.
-So for long nothing was given back, and a grammar written for a parser
-that tries again needed rewording.
-Since batch 123 it is given back without trying: each item is looked at
-once at each byte, so the time grows as the data, where the time of
-Perl\(aqs \f[CR]/\(haa*a*a*[bc]/\f[R] on n letters a grows as the cube
-of n (0.6 seconds at 800).
+Reason: a reader that tries variants pays double per nesting level.
+rud1 gives back without trying: each item is looked at once at each
+byte, so the time grows as the data, where the time of Perl\(aqs
+\f[CR]/\(haa*a*a*[bc]/\f[R] on n letters a grows as the cube of n (0.6
+seconds at 800).
 Where a bound of the engine is reached, the error names the bound and
 does not blame the data.
-Status: built (generation 29, giving back in batch 123, one order for
-all in 126); parts of the rules are proposed.
 .SS 27. No silent limits
-Decided in generation 29, as a first principle.
-The author: \(dqIt is one of the reason why Lean 4 is the primary
-host\-language: to catch such things.
-Will lead to interesting discussions: no silent limits.\(dq Its first
-rule: a text is a finished value, so a cast or a format whose text can
-be endless (a rational in decimal: \f[CR]1/9\f[R]) is refused when
-compiled unless the call gives a limit; by the type, not by the value.
+A first principle, and one of the reasons why Lean 4 is a host language
+of rud1: it catches such things.
+Its first rule: a text is a finished value, so a cast or a format whose
+text can be endless (a rational in decimal: \f[CR]1/9\f[R]) is refused
+when compiled unless the call gives a limit; by the type, not by the
+value.
+That refusal is to come.
 .PP
-Status: decided; the refusal when compiled is not built.
-The prototype still has silent cases; an audit of generation 30 lists
-twelve.
-Two of them, a value dropped without a word, are an \f[CR]error\f[R]
-since generation 40 (decided in generation 34), and where the lengths
-are written in the code a compile error since 2026\-12\-01 (rule 12: if
-the compiler can detect it, always error):
+A value dropped without a word is an \f[CR]error\f[R], and where the
+lengths are written in the code a compile error:
 .IP
 .EX
 [rud1] my.mut(a, b); [a, b]= [1, 2, 3]; [a, b]  \(rs\(rs> 1:23 error destructuring [a, b]: 3 values for 2 names
 [rud1] my.mut(v= [0, 0, 0]); v[0, 1]= [5, 6, 7]; v  \(rs\(rs> 1:32 error scatter assignment: 3 values for 2 positions
 .EE
 .PP
-Others on that list: a type word that is not used (section 4), the
-binary float that section 5 replaced (exact since A21.6), and an old
-\f[CR][1, 3..9]\f[R] that changed its meaning with section 14.
-What counts as a silent limit (a value dropped, an argument ignored, a
-meaning changed, a digit cut) is not written down yet.
+A silent limit is a value dropped, an argument ignored, a digit cut.
 .SS 28. Every message has an id; \f[CB]\-\-explain\f[B] tells the ways out
 A message with more than one way out ends with an id, \f[CR]E0\f[R] and
 five hex digits of the SHA\-256 of a seed and its dotted name (a
@@ -1332,9 +1257,8 @@ its dotted name.
 \f[CR]E05ff5c template.parts.same_name\f[R] and lists the ways out.
 Rust has the same idea (\f[CR]rustc \-\-explain E0308\f[R]), its ids
 from a counter.
-Reason (spec, principles): ids come from their origin, \(dqpredictable,
-good for parallelization, lock\-free\(aq\(aq (the author).
-Status: built.
+Reason (spec, principles): ids come from their origin, so they are
+predictable, and no counter has to be shared.
 .SS 29. Types are settled when compiled
 Every type is known before the program runs.
 A parameter without a type word is \f[CR]auto\f[R], an interface: the
@@ -1346,27 +1270,27 @@ index, the result of \f[CR]unpack\f[R], and \f[CR]str\f[R],
 \f[CR]say\f[R] or \f[CR]==\f[R] on those.
 Python, Perl and gp settle types as they run.
 Reason (spec, principles): whatever can be solved at compile time is.
-Status: decided; the checks of declared types are built (section 4).
+The checks of declared types run (section 4); the code made for each
+call is to come.
 .SS 30. Sub\-types: nothing is fitted without a word
 A refinement (\f[CR]type Pct = uint {0..100}\f[R]), a nominal type
 (\f[CR]type Id = new sint\f[R], no cast either way), which keeps only
 \f[CR]==\f[R], \f[CR]===\f[R] and its two conversions,
 \f[CR]OrderId(12)\f[R] in and \f[CR]sint(o)\f[R] out: an id is a label,
 it takes no arithmetic, and \f[CR]UserId(7) === OrderId(7)\f[R] is
-\f[CR]False\f[R] (AOW, the author: \(dq(c) ok\(dq; a measure is a
-quantity with a unit instead) and an extension (the parent\(aqs value
-and more: a \f[CR]template\f[R] is its text and its tree).
+\f[CR]False\f[R] (a measure is a quantity with a unit instead) and an
+extension (the parent\(aqs value and more: a \f[CR]template\f[R] is its
+text and its tree).
 A sub\-type stands for its parent only where its declaration says so;
 nothing is inherited by default, and the slot\(aqs type picks the
 operation.
 Haskell\(aqs \f[CR]newtype\f[R] and Rust\(aqs newtypes are the second;
 Java\(aqs subclasses fit their parent always.
-Reason (the author): \(dqBuilt\-ins should be strict where
-feasible\(aq\(aq; a coder can make a lax variant.
-Status: decided; refinements built (\f[CR]Pct(150)\f[R] is an
-\f[CR]error\f[R], a slot \f[CR]Pct p\f[R] checks each value), while the
-prototype still lets a \f[CR]Pct\f[R] pass where a \f[CR]uint\f[R] is
-wanted.
+Reason: what comes with the language is strict where it can be; a coder
+can make a lax variant.
+\f[CR]Pct(150)\f[R] is an \f[CR]error\f[R], a slot \f[CR]Pct p\f[R]
+checks each value.
+To come: a \f[CR]Pct\f[R] is refused where a \f[CR]uint\f[R] is wanted.
 .SS 31. Floats of infinite precision; a type picks its overflow
 The default float has no fixed precision, as \f[CR]uint\f[R] has no
 fixed size; a native \f[CR]f64\f[R] or \f[CR]s64\f[R] is there for
@@ -1376,9 +1300,8 @@ A type declares what overflow gives: \f[CR]sat\f[R], \f[CR]wrap\f[R] or
 C++, Java, Perl and Python compute in binary64, Rust and C++ in fixed
 widths unless asked; Rust names the wrap per operation
 (\f[CR]wrapping_sub\f[R]).
-Reason (the author, generation 29): \(dqTypes are by default of infinite
-precision.\(aq\(aq Status: decided; the prototype\(aqs float is exact, a
-rational (section 5).
+Reason: types are by default of infinite precision (section 5).
+To come: the overflow a type declares.
 .SS 32. A type has a number of values
 \f[CR]#bool()\f[R] is 2.
 A collection, a \(dqmulti\(aq\(aq, has an index type: indexed by its
@@ -1387,7 +1310,7 @@ type\(aqs values can be counted from a first one.
 The declaration picks, else the compiler infers it from what the code
 does.
 Lua has one table for both.
-Status: decided.
+To come: the form that the compiler infers.
 .SS 33. An approximation is a state: \f[CB]apx\f[B]
 A value that was rounded (a float that rounds, a result of a foreign
 library) carries the state \f[CR]apx\f[R], shown with it
@@ -1398,14 +1321,14 @@ of a result or by a predicate over the call (gp\(aqs
 \f[CR]ispseudoprime(x, {flag})\f[R]: a 0 is exact, a 1 stays
 \f[CR]apx\f[R]).
 C++, Java, Perl, Python and gp say nothing.
-Status: decided (generation 53, U4).
+All of this is to come.
 .SS 34. \f[CB]async\f[B] is dataflow: \f[CB]pending\f[B]
 A task that was started (\f[CR]t._run()\f[R]) gives the state
 \f[CR]pending\f[R]; an operation on a \f[CR]pending\f[R] value gives
 \f[CR]pending\f[R], and the program waits only at \f[CR]await\f[R], at a
 read or a write, and at a condition.
 async/await asks for an \f[CR]await\f[R] at each use.
-Status: decided.
+The state is to come; tasks run.
 .SS 35. Capabilities are bindings
 The top level holds \f[CR]stdout\f[R], \f[CR]fs\f[R], \f[CR]net\f[R] and
 the other root capabilities as ordinary names.
@@ -1417,7 +1340,9 @@ built by \f[CR]zig cc \-target wasm32\-wasi\f[R] that opens
 \f[CR]wasmtime run\f[R], and reads the file under
 \f[CR]wasmtime run \-\-dir=.\f[R].
 In C++, Rust, Java, Perl, Python and gp any code may open a file.
-Status: decided.
+What a module gets is written where it is used,
+\f[CR]use(fs.tree, grant: [fs])\f[R]; the root capabilities at the top
+level run, the proof is to come.
 .SS 36. A module is accepted by a proof
 \f[CR]my(s= use(sort, Sorting))\f[R] accepts the module only if its
 stored proof checks against the specification \f[CR]Sorting\f[R], chosen
@@ -1426,7 +1351,7 @@ The checker is the Lean kernel, against rud1\(aqs semantics in Lean.
 None of the languages named here does it at an import.
 Reason: \(dqno unit tests needed\(aq\(aq; the price, a proof covers only
 what the specification says.
-Status: decided.
+This is to come.
 .SS 37. Regions and taint
 A region, \f[CR]SOx_( \&... )_SOx\f[R], runs only while its conditions
 hold.
@@ -1438,7 +1363,7 @@ The names (\f[CR]SOx\f[R], \f[CR]PI\f[R]) are the coder\(aqs.
 Perl\(aqs \f[CR]\-T\f[R] taints input only and lets a regex clean it;
 Reason (spec, \(sc10): what a run\-time design for Perl (Hounding)
 catches late, rud1 is to refuse when compiled.
-Status: decided.
+This is to come.
 .SS 38. Code as data without eval
 A \f[CR]sym\f[R] parameter gets the expression with the caller\(aqs
 names; \f[CR]\(aq(a + b*2)\f[R] is an \f[CR]expr\f[R].
@@ -1448,8 +1373,7 @@ also one that returns an \f[CR]expr\f[R].
 Zig\(aqs \f[CR]comptime\f[R] folds; Perl and Python have
 \f[CR]eval\f[R], Rust has macros.
 Reason: static analysis covers the code fully.
-Status: decided; \f[CR]lazy\f[R] and \f[CR]sym\f[R] parameters are
-built.
+\f[CR]sym\f[R] parameters run; the \f[CR]expr\f[R] is to come.
 .SS 39. Parallel without locks
 Pure functions over a fixed tree order, so a sum of floats gives the
 same result on any number of threads.
@@ -1457,11 +1381,8 @@ Shared data is immutable and a \f[CR]my.mut\f[R] name can\(aqt cross
 threads: no locks in a coder\(aqs code.
 Rust keeps a mutable value on one thread too; C++, Java and Python leave
 the locks and the order to the coder.
-Status: gp\(aqs names \f[CR]parapply\f[R], \f[CR]parselect\f[R],
-\f[CR]parsum\f[R] and \f[CR]parvector\f[R] were built and went again
-(2026\-12\-20), to keep the bare names few; \f[CR]task(\&...)\f[R] and
-\f[CR]t._await()\f[R] are built, \f[CR]parfor\f[R] and \f[CR]async\f[R]
-are not.
+\f[CR]task(\&...)\f[R] and \f[CR]t._await()\f[R] run; \f[CR]parfor\f[R]
+is to come.
 .SS 40. A module is a value
 \f[CR]use\f[R] runs when the program is compiled and gives the module, a
 list of named fields; a module that ends in \f[CR]null\f[R] or
@@ -1471,18 +1392,15 @@ no \f[CR]local\f[R], no \f[CR]CORE::GLOBAL\f[R].
 \f[CR]CORE.say\f[R] is the language\(aqs \f[CR]say\f[R], as Perl\(aqs
 \f[CR]CORE::say\f[R].
 Python\(aqs modules are objects that any code can change.
-Status: decided; the startup module is built, \f[CR]__CORE__\f[R] is
-proposed and its spelling open (\f[CR]__CORE__.sum([1, 2])\f[R] is the
-compile error \f[CR]undeclared \(aq__CORE__\(aq\f[R]).
+Modules run; \f[CR]CORE.say\f[R] is to come.
 .SS 41. Safe by default
 The executable does only safe, dry\-run things unless a flag allows
-more.
+more, \f[CR]\-w=1\f[R].
 No language above has such a default.
-Reason (decision 58): the coder decides when a program may act.
-Status: decided.
+Reason: the coder decides when a program may act.
 .SS 42. rud1 is its own reference
-The reference implementation is written in rud1.
+To come: the reference implementation is written in rud1.
 A build asks its host which parts it has ported, prefers those for
 speed, and checks each port against the rud1 one on generated data.
 C++, Rust and Java have a standard, or a compiler, as the reference.
-Status: decided; today\(aqs reference is the Lean prototype.
+Today\(aqs reference is \f[CR]rud1_by_lean\f[R].

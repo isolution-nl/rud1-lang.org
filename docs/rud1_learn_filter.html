@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80au; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -320,8 +320,8 @@ my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
 sort.[by: [-_1.v, _1.k], size: o.n, tie: o.ties, tie.column: -1](seen);  \\ topn
 [sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];  \\ render
 0;  \\ explicit exit-value</code></pre>
-<p>It answers as before, and with <code>--ties</code> it also shows the
-words that come as often as the last one:</p>
+<p>It gives the same answer, and with <code>--ties</code> it also shows
+the words that come as often as the last one:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn.rud &lt; poem.txt</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>  4 the
@@ -355,16 +355,16 @@ word.</li>
 <li><code>@_1</code> hands the key and the value of an entry to the
 format, which takes them by number: <code>%2$3d</code> the second,
 <code>%1$s</code> the first.</li>
-<li>The <code>0;</code> at the end is still the status. The next version
-no longer needs it here.</li>
+<li>The <code>0;</code> at the end is still the status. To come: a
+script that ends so well does not need it.</li>
 </ul>
 <p>Neither form is the right one: the first says each step out loud, the
 second trusts you with the shortcuts. Write the first until the second
 reads as easily.</p>
 <p>That is the learning path. From here: the <a
 href="rud1_tutorial.html">tutorial</a> walks through rud1 in 13 steps,
-the <a href="rud1_introduction.html">introduction</a> shows what the
-first release holds, and the <a href="rud1_reference.html">reference</a>
-has every function with its examples.</p>
+the <a href="rud1_introduction.html">introduction</a> shows what rud1
+holds, and the <a href="rud1_reference.html">reference</a> has every
+function with its examples.</p>
 </body>
 </html>

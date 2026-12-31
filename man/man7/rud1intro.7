@@ -6,40 +6,26 @@
 rud1intro \- Introduction to rud1
 .SH DESCRIPTION
 rud1 is a mostly functional programming language.
-This document introduces its first release: what it will hold and offer,
-and how a program in it looks and runs.
-The author\(aqs summary: \(dqThe rud1\-language is sound all over, and
-strict where we must, and fast where we can.\(dq The spec states the aim
-as making things \(dqeasy for the coder, without giving up quality or
-provability\(dq, and as much as possible is decided when a program is
-compiled: \(dqwhatever can feasibly be solved (or proved) at compile
-time is\(dq.
+This document introduces it: what it holds and offers, and how a program
+in it looks and runs.
+In one line: it is sound all over, strict where it must be, and fast
+where it can be.
+The spec states the aim as making things \(dqeasy for the coder, without
+giving up quality or provability\(dq, and as much as possible is decided
+when a program is compiled: \(dqwhatever can feasibly be solved (or
+proved) at compile time is\(dq.
 The project\(aqs domain is rud1\-lang.org.
-Of the summary, soundness is built as far as the prototype reaches,
-strictness in part (below), and speed is the aim of the host, not
-measured yet.
-The author expects more: \(dqAuditors will drool.
-Companies will drool.
-Developers will feel right at home.
-AI\-tooling deeply loves it already.\(dq
 .PP
-Three words are used with one meaning each, and every feature below
-carries one of them:
-.IP \(bu 2
-\f[B]built\f[R]: the prototype does it.
-.IP \(bu 2
-\f[B]decided\f[R]: designed, a rule of the spec; it waits for a build.
-.IP \(bu 2
-\f[B]proposed\f[R]: written in the spec, not confirmed by the author.
-.PP
-A feature without a word is built.
-Every example was run on the prototype as it is written here, and the
-output shown is what came out.
-The prototype is written in Lean, which also holds the proofs about the
-language\(aqs rules; the release is the executable \f[CR]rud1\f[R],
-built from the C++ runtime that gives the same answers on the whole test
-corpus.
-.SH The first release
+What stands here runs; what does not run yet is marked \f[B]to
+come\f[R].
+Every example is a program that is run as it is written here, and the
+output shown is what comes out.
+rud1 has two runtimes.
+One is written in Lean, which also holds the proofs about the
+language\(aqs rules; the release is the executable \f[CR]rud1\f[R], from
+the C++ runtime.
+Both give the same answers on the whole test corpus.
+.SH What it holds
 .TS
 tab(@);
 lb lb
@@ -54,99 +40,97 @@ T{
 one executable, \f[CR]rud1\f[R]: a one\-liner, a file, standard input,
 and the REPL
 T}@T{
-built
+is
 T}
 T{
-C++ as the host language, whole numbers by GMP
+C++ as the host language
 T}@T{
-built, its whole numbers by Boost\(aqs \f[CR]cpp_int\f[R], by GMP as a
-build option (\f[CR]TRUD1_GMP\f[R])
+its whole numbers by Boost\(aqs \f[CR]cpp_int\f[R], by GMP as a build
+option (\f[CR]TRUD1_GMP\f[R])
 T}
 T{
 the REPL, after gp\(aqs: the prompt \f[CR]? \f[R], every value numbered
 (\f[CR]%1\f[R], \f[CR]%\f[R])
 T}@T{
-built, its lines edited by libedit on a terminal; a history file only
-when asked (\f[CR]\-p.repl.histfile=PATH\f[R])
+its lines edited by libedit on a terminal; a history file only when
+asked (\f[CR]\-p.repl.histfile=PATH\f[R])
 T}
 T{
 the language of the sections below: numbers, names, functions, loops,
 lists, strings, bytes
 T}@T{
-built
+is
 T}
 T{
 results with a state (\f[CR]error\f[R], \f[CR]eod\f[R], \&...)
 instead of exceptions
 T}@T{
-built
+is
 T}
 T{
 no silent rounding: a float that would round is an error
 T}@T{
-built
+is
 T}
 T{
 a float of infinite precision as the default float
 T}@T{
-built: a real is kept exact (\f[CR]0.1 + 0.2 == 0.3\f[R] is
-\f[CR]True\f[R], \f[CR]sqrt(2)\(ha2\f[R] is 2); \f[CR]f64\f[R] by
-declaration
+a real is kept exact (\f[CR]0.1 + 0.2 == 0.3\f[R] is \f[CR]True\f[R],
+\f[CR]sqrt(2)\(ha2\f[R] is 2); \f[CR]f64\f[R] by declaration
 T}
 T{
 templates: \f[CR]unpack\f[R] and \f[CR]pack\f[R] for binary data and
 text formats
 T}@T{
-built
+is
 T}
 T{
 a template refused when compiled when reading by it would take time that
 grows faster than the data
 T}@T{
-built, the rule proposed
+is
 T}
 T{
 functions pure unless the compiler finds an effect
 T}@T{
-decided
+is
 T}
 T{
 status words on declarations: \f[CR]deprecated_( \&... )_deprecated\f[R]
 T}@T{
-built
+is
 T}
 T{
 regions with conditions and taint: \f[CR]SOx_( \&... )_SOx\f[R]
 T}@T{
-proposed, designed in part
+to come
 T}
 T{
 messages with an id and an explanation: \f[CR]rud1 \-\-explain\f[R]
 T}@T{
-built
+is
 T}
 T{
 policies on the command line: \f[CR]\-p.NAME=N\f[R]
 T}@T{
-built for warnings, \f[CR]underflow\f[R], \f[CR]unpack\f[R], the dry
-run, the REPL\(aqs settings; \f[CR]\-p.main.impure=strict\f[R] refused,
-not built
+for warnings, \f[CR]underflow\f[R], \f[CR]unpack\f[R], the dry run, the
+REPL\(aqs settings; \f[CR]\-p.main.impure=strict\f[R] is to come
 T}
 T{
 \f[CR]printf\f[R] and \f[CR]sprintf\f[R] with Perl\(aqs formats
 T}@T{
-built: \f[CR]printf\f[R] in the core, \f[CR]format.sprintf\f[R] a
-library file (\f[CR]use(format)\f[R]) written in rud1 with templates
+\f[CR]printf\f[R] in the core, \f[CR]format.sprintf\f[R] a library file
+(\f[CR]use(format)\f[R]) written in rud1 with templates
 T}
 T{
 \f[CR]use\f[R] and modules
 T}@T{
-built (\f[CR]use(format)\f[R], the bare modules)
+is (\f[CR]use(format)\f[R], the bare modules)
 T}
 T{
 files and handles
 T}@T{
-built: \f[CR]fs.read\f[R], \f[CR]fs.write\f[R], \f[CR]fs.remove\f[R],
+\f[CR]fs.read\f[R], \f[CR]fs.write\f[R], \f[CR]fs.remove\f[R],
 \f[CR]fs.rename\f[R], \f[CR]fs.mkdir\f[R], \f[CR]fs.list\f[R],
 \f[CR]fs.stat\f[R], \f[CR]fs.exists\f[R], the standard handles; a change
 outside only with \f[CR]\-w=1\f[R] (a dry run by default)
@@ -159,50 +143,47 @@ filters as executable scripts (\f[CR]#!/usr/bin/env trud1\f[R]):
 \f[CR]csvjoin\f[R], \f[CR]csvstat\f[R], by the module \f[CR]csv\f[R]
 (RFC 4180)
 T}@T{
-built, in \f[CR]doc/examples/filters/\f[R]
+in \f[CR]doc/examples/filters/\f[R]
 T}
 T{
 a binding to libpari, as a module
 T}@T{
-decided: the separate package \f[CR]pari.rud\f[R], for the C++ runtime
+to come: the separate package \f[CR]pari.rud\f[R], for the C++ runtime
 alone (\f[CR]use(pari)\f[R], \f[CR]pari.factorint(n)\f[R], values of the
-type \f[CR]GEN_\f[R]); the Lean prototype refuses \f[CR]use(pari)\f[R]
+type \f[CR]GEN_\f[R]); \f[CR]rud1_by_lean\f[R] refuses
+\f[CR]use(pari)\f[R]
 T}
 T{
 the version: \f[CR]rud1 \-\-version\f[R], the commit and the
 library\(aqs hash
 T}@T{
-built
+is
 T}
 T{
 the normalized form, \f[CR]rud1 \-w=n\f[R] (\f[CR]\-w=layout\f[R] the
 layout alone)
 T}@T{
-built
+is
 T}
 T{
 the library shown, \f[CR]rud1 \-\-lib\f[R]
 T}@T{
-built
+is
 T}
 T{
 the release archive \f[CR]rud1\-VERSION\-OS\-ARCH.tar.gz\f[R] by
 \f[CR]tools/release.rud\f[R]: macOS arm64, Linux arm64 and x86\-64
 (static, musl)
 T}@T{
-built; the Linux build checked 2026\-12\-11
+is
 T}
 .TE
 .PP
-The binding to libpari is the C++ runtime\(aqs alone (the author:
-\(dqtrud1 only\(aq\(aq).
-.PP
-The filters are a start (the author, 2026\-12\-01: \(dqA, an then ask
-the community\-to\-be, to deliver more.\(aq\(aq): more filters, and what
-the CSV ones leave out (other separators and quote characters, a join by
-row position, types beyond number and text, \f[CR]csvlook\f[R],
-\f[CR]csvstack\f[R], \f[CR]in2csv\f[R] and their kin), are welcome from
-the community, each a script with its cases.
+The filters are a start: more filters, and what the CSV ones leave out
+(other separators and quote characters, a join by row position, types
+beyond number and text, \f[CR]csvlook\f[R], \f[CR]csvstack\f[R],
+\f[CR]in2csv\f[R] and their kin), are welcome from the community, each a
+script with its cases.
 .SH Running code
 \f[CR]rud1 \-e \(aqcode\(aq\f[R] runs a one\-liner,
 \f[CR]rud1 file.rud\f[R] a file; source files end in \f[CR].rud\f[R].
@@ -213,7 +194,7 @@ the program\(aqs output, unless the source ends in \f[CR];\f[R].
 \f[CR]say\f[R] writes its arguments and a newline, and its value is its
 last argument.
 A program that ends in a write such as \f[CR]say\f[R] shows no value
-after it (2026\-12\-03): what it wrote is all there is:
+after it: what it wrote is all there is:
 .IP
 .EX
 [rud1]
@@ -229,12 +210,12 @@ hello
 With a final \f[CR];\f[R], the usual form of a script, no value is shown
 either.
 .PP
-Most examples below are sessions, as the REPL will show them (decided):
-an entry follows the prompt \f[CR]? \f[R], a longer one goes on in lines
-indented by two, and its value follows \f[CR]> \f[R].
+Most examples below are sessions, as the REPL shows them: an entry
+follows the prompt \f[CR]? \f[R], a longer one goes on in lines indented
+by two, and its value follows \f[CR]> \f[R].
 An entry that ends in \f[CR];\f[R] shows no value.
-The REPL numbers each value as well (\f[CR]%1> \&...\f[R], after gp;
-built, with plain lines); the sessions here leave the numbers out.
+The REPL numbers each value as well (\f[CR]%1> \&...\f[R], after gp);
+the sessions here leave the numbers out.
 .IP
 .EX
 ? 2 + 3 * 4
@@ -292,11 +273,10 @@ alone, folded when compiled:
 A literal with a dot is a float; a digit is needed on both sides of the
 dot (\f[CR]1.0\f[R], not \f[CR]1.\f[R]).
 An operation with one float operand gives a float.
-The default float of the release has infinite precision (decided).
-The prototype\(aqs float is a rational, every operation exact:
-\f[CR]0.1\f[R] is 1/10, \f[CR]1.0 / 3\f[R] is shown \f[CR]0.[3]\f[R] (a
-continued fraction, where the decimals do not end), and a whole result
-is an integer (\f[CR]1.5 * 2\f[R] is 3).
+The default float has infinite precision, every operation exact:
+\f[CR]0.1\f[R] is 1/10, \f[CR]1.0 / 3\f[R] is shown \f[CR]1/3\f[R] (a
+fraction, where the decimals do not end), and a whole result is an
+integer (\f[CR]1.5 * 2\f[R] is 3).
 Without a dot a literal stays exact: \f[CR]1e3\f[R] is the whole number
 1000, \f[CR]2e\-3\f[R] the rational 1/500.
 A concession is made only at the interface of a library from outside,
@@ -321,11 +301,11 @@ Output:
 0.3
 .EE
 .PP
-A comparison gives a \f[CR]bool\f[R], shown as \f[CR]1\f[R] or
-\f[CR]0\f[R].
+A comparison gives a \f[CR]bool\f[R], shown as \f[CR]True\f[R] or
+\f[CR]False\f[R].
 \f[CR]==\f[R] compares values across the kinds of number and refuses two
 values it cannot compare (a number and a \f[CR]str\f[R]); \f[CR]===\f[R]
-asks whether two values are the same, and gives \f[CR]0\f[R] there.
+asks whether two values are the same, and gives \f[CR]False\f[R] there.
 Comparisons chain.
 There is no \f[CR]&&\f[R] and no \f[CR]||\f[R]: \f[CR]and\f[R] and
 \f[CR]or\f[R] stop at the first argument that decides, and \f[CR]!\f[R]
@@ -343,8 +323,8 @@ A condition takes any value: \f[CR]0\f[R], \f[CR]\(dq\(dq\f[R],
 A number never becomes text by itself, nor text a number:
 \f[CR]str(x)\f[R] writes a number, \f[CR]uint(s)\f[R] and
 \f[CR]sint(s)\f[R] read one, the whole text: a view is named by the type
-it gives, \f[CR]uint(\(dq42\(dq)\f[R] is 42 (AQP), and
-\f[CR]codepoint(s)\f[R] gives the code points.
+it gives, \f[CR]uint(\(dq42\(dq)\f[R] is 42, and \f[CR]codepoint(s)\f[R]
+gives the code points.
 .IP
 .EX
 ? [str(42), uint(\(dq42\(dq), sint(\(dq\-7\(dq), \(dqn = \(dq \(ti str(5), codepoint(\(dq42\(dq)]
@@ -452,8 +432,8 @@ and \f[CR]sum\f[R] work so; \f[CR]max\f[R] and \f[CR]min\f[R] take the
 elements only (\f[CR]max(apply(v, f))\f[R], the same as
 \f[CR]max([f(x) | x <\- v])\f[R], for a function).
 A lambda neither reads nor assigns a \f[CR]mut\f[R] of the code around
-it (2026\-12\-09: reading one is a compile error naming the fix); the
-value comes in as an argument.
+it (reading one is a compile error naming the fix); the value comes in
+as an argument.
 .IP
 .EX
 ? my(v= [3, 1, 2]);
@@ -467,10 +447,9 @@ value comes in as an argument.
 > [3,2]
 .EE
 .PP
-Functions are pure unless they have an effect (decided, not built): a
-pure function gives the same result for the same arguments, and cannot
-call an \f[CR]impure\f[R] one; reading the clock or standard input is
-\f[CR]impure\f[R].
+Functions are pure unless they have an effect: a pure function gives the
+same result for the same arguments, and cannot call an \f[CR]impure\f[R]
+one; reading the clock or standard input is \f[CR]impure\f[R].
 The compiler finds which functions, loops and modules are impure, also
 through a \f[CR]use\f[R] of an impure module, so the mark
 \f[CR]impure\f[R] is needed only on code it cannot look into, such as a
@@ -735,7 +714,6 @@ as \f[CR]e\f[R] and a combining accent is equal under \f[CR]==\f[R].
 > [\(dqababab\(dq,True]
 .EE
 .PP
-A string has no index.
 The functions on strings carry the type\(aqs name in front, the
 \f[CR]str.\f[R] family:
 .IP
@@ -769,7 +747,7 @@ The family, in full: \f[CR]str.is_cased\f[R],
 Two more names exist and give an \f[CR]error\f[R] that says \(dqnot
 built yet\(dq: \f[CR]str.is_titlecase\f[R],
 \f[CR]str.[case: title]\f[R].
-The views of a \f[CR]str\f[R] are named by what they give (AQP):
+The views of a \f[CR]str\f[R] are named by what they give:
 \f[CR]codepoint(s)\f[R], \f[CR]grapheme(s)\f[R], \f[CR][byte](s)\f[R],
 \f[CR]NFC(s)\f[R], \f[CR]NFD(s)\f[R], \f[CR]NFKC(s)\f[R],
 \f[CR]NFKD(s)\f[R], \f[CR]NF1C(s)\f[R].
@@ -814,17 +792,14 @@ total: 3 items, [1,0.5,\(dqx\(dq]
 half: 1.5, as a float: 1.5
 .EE
 .PP
-\f[CR]sprintf(format, values)\f[R] writes Perl\(aqs formats
-(\f[CR]%d\f[R], \f[CR]%\-5s\f[R], \f[CR]%#6x\f[R], \f[CR]%.3f\f[R],
-\&...).
+\f[CR]format.sprintf(format, values)\f[R], after
+\f[CR]use(format);\f[R], writes Perl\(aqs formats (\f[CR]%d\f[R],
+\f[CR]%\-5s\f[R], \f[CR]%#6x\f[R], \f[CR]%.3f\f[R], \&...).
 It is written in rud1 itself: it takes the format apart with a template
 and writes the values with another, and it is checked against Perl\(aqs
 own \f[CR]sprintf\f[R].
-Today it is a library file that a program stands after; with
-\f[CR]use\f[R] (proposed) it becomes a module.
-\f[CR]str._printf\f[R], the call of the memory handle \f[CR]str\f[R]
-(ZE, the author, 2026\-11\-28), the same as a function of the
-\f[CR]str\f[R] family, is decided.
+\f[CR]str._printf\f[R] does the same without a \f[CR]use\f[R]: it gives
+the text.
 .SH Errors are states
 Every result has a state.
 A value is a result in the state \f[CR]def\f[R].
@@ -847,10 +822,9 @@ against one.
 An \f[CR]error\f[R] ends the sequence, the loop and the call it occurs
 in, and so travels outward until something catches it; the other states
 are bound, stored and passed on, the worst one winning.
-There are no exceptions, and no \f[CR]return\f[R]:
-\f[CR]guard(x, fallback)\f[R] is \f[CR]x\f[R] when \f[CR]x\f[R] is
-defined, else \f[CR]fallback\f[R], which is not evaluated before it is
-needed.
+There are no exceptions: \f[CR]guard(x, fallback)\f[R] is \f[CR]x\f[R]
+when \f[CR]x\f[R] is defined, else \f[CR]fallback\f[R], which is not
+evaluated before it is needed.
 \f[CR]is_defined(x)\f[R] tells whether a result is there, for the states
 below \f[CR]error\f[R]; an \f[CR]error\f[R] passes through it.
 .IP
@@ -973,16 +947,15 @@ Output:
 .EE
 .PP
 \f[CR]unpack(t)\f[R] reads standard input by a template (next section).
-Files and handles are not designed yet: standard input is all a program
-reads.
+A file is read the same way, by its handle: \f[CR]str(h)\f[R] after
+\f[CR]my(h= open(\(dqdata.txt\(dq))\f[R].
 .SH Templates and \f[CB]unpack\f[B]
 Binary data and text formats are read with a template: a description of
 the data, in a language of its own, written \f[CR]t{\&...}\f[R].
 \f[CR]unpack(b, t)\f[R] reads the \f[CR][byte]\f[R] \f[CR]b\f[R] by the
 template \f[CR]t\f[R] and gives a list in which each named field is a
 named element.
-In the author\(aqs words, the templates are \(dqa
-language\-within\-a\-language, PCRE\-on\-steroids\(dq, with no regular
+The templates are a language within the language, with no regular
 expression underneath.
 .PP
 A few fixed fields.
@@ -1024,12 +997,11 @@ back what it wrote, and refuses bytes that would read as another list.
 A repeat that took too much gives back by itself, in a time that grows
 as the data, and a template gives one reading of its data.
 .PP
-Much is checked when the program is compiled.
-In the author\(aqs words, \(dqIt refuses hostile input early\(dq: a
-template that hostile input could make slow is refused when compiled
-(built; the rule proposed): a repeat whose rounds each leave a trial
-under way that reads on beyond the round would take time that grows
-faster than the data.
+Much is checked when the program is compiled, so hostile input is
+refused early: a template that hostile input could make slow is a
+compile error: a repeat whose rounds each leave a trial under way that
+reads on beyond the round would take time that grows faster than the
+data.
 .IP
 .EX
 [rud1]
@@ -1082,9 +1054,8 @@ Standard error:
 037.rud:1:46 warning: \(aqold\(aq is deprecated: its declaration at 1:4 stands in deprecated_( \&... )_deprecated [W0cd2c8]
 .EE
 .PP
-A region marks a piece of code that may run only under conditions
-(proposed, designed in part): \f[CR]SOx_( \&... )_SOx\f[R] around the
-code that has to comply.
+A region marks a piece of code that may run only under conditions (to
+come): \f[CR]SOx_( \&... )_SOx\f[R] around the code that has to comply.
 When a condition does not hold, the program exits.
 A value made in the region carries a taint, and a tainted value used
 outside such a region exits too.
@@ -1093,7 +1064,7 @@ result, also through a condition it decides.
 Values from a database, a request or a file can come in tainted.
 The compiler tracks the taint where it can; where it cannot, the taint
 travels with the value as a state does.
-Another region the author names:
+Another region:
 \f[CR]requires_fresh_currency_exchange_rates_( \&... )\f[R].
 .SH Messages and policies
 Every message that has more than one way out carries an id, and
@@ -1116,15 +1087,15 @@ The program runs, and the message shows the shorter way for the line at
 hand: \f[CR]my(s= str(n))\f[R] may be \f[CR]my(str s= n)\f[R], and
 \f[CR]s \(ti \(dq\(dq\f[R] is just \f[CR]s\f[R].
 .SH Deterministic
-The prototype\(aqs evaluator is a function in Lean: the same program on
-the same input gives the same result and output.
+The Lean runtime\(aqs evaluator is a function in Lean: the same program
+on the same input gives the same result and output.
 A template gives one reading of its data.
-Decided for the release: \f[CR]L._random(seed: 1)\f[R] repeats its
-draws; proposed: sums run in parallel add in a fixed order, so that
-floats come out the same.
-Two things are not fixed, by design (decided): \f[CR]L._random()\f[R]
-without a seed, and the order of the lines that pure code running in
-parallel writes.
+\f[CR]L._random(seed: 1)\f[R] repeats its draws.
+To come: sums run in parallel add in a fixed order, so that floats come
+out the same.
+Two things are not fixed, by design: \f[CR]L._random()\f[R] without a
+seed, and the order of the lines that pure code running in parallel
+writes.
 .SH Where to go next
 .TS
 tab(@);
@@ -1155,11 +1126,11 @@ T}
 T{
 \f[CR]rud1_not_yet.md\f[R]
 T}@T{
-what is decided or proposed and not yet built
+what is to come
 T}
 T{
 \f[CR]rud1_spec.md\f[R]
 T}@T{
-the spec, the authority on every rule (a draft, not published yet)
+the spec, the authority on every rule
 T}
 .TE

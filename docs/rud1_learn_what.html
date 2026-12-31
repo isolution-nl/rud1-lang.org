@@ -192,7 +192,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-1-what-rud1-is">Learn rud1, step 1: what rud1
 is</h1>
-<p class="version"><small>(v0.5.80au; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80av; released: 0.4.0)</small></p>
 <p>rud1 (say "Rudi") is a mostly functional programming language with a
 REPL after pari/gp's. It is built to be calm to work with: numbers are
 exact unless you ask otherwise, what can be found before a program runs
@@ -201,8 +201,8 @@ so.</p>
 <p>Three things to know before the first line:</p>
 <ul>
 <li><strong>Values keep what went wrong.</strong> A division by zero, a
-failed read, an <code>if</code> without an else: each gives a value in a
-state (<code>error</code>, <code>undef</code>, …) that travels on until
+failed read, the end of the input: each gives a value in a state
+(<code>error</code>, <code>eod</code>, …) that travels on until
 something looks at it. Nothing is thrown, and nothing is dropped
 silently: a state that nobody looks at stops the program with its
 place.</li>

@@ -1,8 +1,8 @@
 # Rules
 
-<small>(v0.5.80au; released: 0.4.0)</small>
+<small>(v0.5.80av; released: 0.4.0)</small>
 
-rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is decided and not built yet.
+rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 
 Three words you will meet: a *slot* is a place with a type, as a parameter or a name declared with one; a *cast* makes a value of another type, `str(42)`; a *handle* is an open file or stream.
 
