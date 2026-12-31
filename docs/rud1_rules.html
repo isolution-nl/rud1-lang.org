@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html" class="here">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rules">Rules</h1>
-<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80at; released: 0.4.0)</small></p>
 <p>rud1 rests on a small number of rules. Learn these and you can guess
 the rest. Where a guess goes wrong there is an exception, and those
 stand below, every one we know of. Each example is run when this page is
@@ -202,7 +202,7 @@ of another type, <code>str(42)</code>; a <em>handle</em> is an open file
 or stream.</p>
 <h2 id="the-rules">The rules</h2>
 <div class="tw"><table>
-<colgroup><col style="width:54.8%"><col style="width:33.5%"><col style="width:11.7%"></colgroup>
+<colgroup><col style="width:52.3%"><col style="width:37.0%"><col style="width:10.7%"></colgroup>
 
 <thead>
 <tr>
@@ -323,6 +323,12 @@ or stream.</p>
 arguments</td>
 <td><code class="long">my(area(rat side)= side^2, area(rat width, rat height)= width * height); [area(3), area(3, 4)]</code></td>
 <td><code>[9,12]</code></td>
+</tr>
+<tr>
+<td>A type of your own is walked as a list is, once it says how many and
+which</td>
+<td><code class="long">type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x | x &lt;- road([song: ["Come", "Sun"]])]</code></td>
+<td><code>[4,3]</code></td>
 </tr>
 <tr>
 <td>Nothing is written to disk until you ask for it</td>

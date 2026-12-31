@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80as; released: 0.4.0)</small>
+<small>(v0.5.80at; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -612,7 +612,7 @@ the aspect of bytes as the code points of UTF-8, strict: a byte sequence that is
 <a id="op-5b-5d"></a>
 ### `v[i]` (operators)
 
-the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; v\[\<n\] the first n, an error where there are fewer; v\[\<n?\] at most n, a ? after a limit taking what is there, so a short list needs no test: \[1,2\]\[\<5?\] is \[1,2\], v\[(\# - n)? .. \# - 1\] the last n; a str by characters; its value form \_\[\_\], (v, i) -\> v\[i\]
+the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; v\[\<n\] the first n, an error where there are fewer; v\[\<n?\] at most n, a ? after a limit taking what is there, so a short list needs no test: \[1,2\]\[\<5?\] is \[1,2\], v\[(\# - n)? .. \# - 1\] the last n; a str by characters; of a type of your own what its case gives, my(\#\_(road r)= …, \_\[\_\](road r, nat n)= …), and of a key \_\[\_:\](road r, str k)= …; its value form \_\[\_\], (v, i) -\> v\[i\], and \_\[\_:\]
 
 <a id="op-5b-62-79-74-65-5d"></a>
 ### `[byte](x[, form])` (types)
@@ -4480,7 +4480,7 @@ Calls: [`__CORE__.kind`](#__CORE__.kind), [`and`](#and), [`error`](#error), [`if
 <a id="__CORE__.seq"></a>
 ### `__CORE__.seq(x)` (__CORE__)
 
-the elements of a str or a \[byte\] as a list (spec §7a.1, VQ), else x
+the elements of a str or a \[byte\] as a list (spec §7a.1, VQ), the items of a value of a new type that is walked (AWX, batch 146), else x
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`if`](#if), [`or`](#or)
 

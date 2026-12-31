@@ -191,7 +191,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80as; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80at; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1180,8 +1180,10 @@ sequence that is no scalar value refused</p>
 3; v[i .. j] the elements i to j; v[&lt;n] the first n, an error where
 there are fewer; v[&lt;n?] at most n, a ? after a limit taking what is
 there, so a short list needs no test: [1,2][&lt;5?] is [1,2], v[(# - n)?
-.. # - 1] the last n; a str by characters; its value form _[_], (v, i)
--&gt; v[i]</p>
+.. # - 1] the last n; a str by characters; of a type of your own what
+its case gives, my(#_(road r)= …, _[_](road r, nat n)= …), and of a key
+_[_:](road r, str k)= …; its value form _[_], (v, i) -&gt; v[i], and
+_[_:]</p>
 <p><a id="op-5b-62-79-74-65-5d"></a></p>
 <h3 id="bytex-form-types"><code>[byte](x[, form])</code> (types)</h3>
 <p>the UTF-8 bytes of the str x (of its form), #[byte]("é") is 2; of a
@@ -5548,7 +5550,8 @@ href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.seq"></a></p>
 <h3 id="__core__seqx-core"><code>__CORE__.seq(x)</code>
 (<strong>CORE</strong>)</h3>
-<p>the elements of a str or a [byte] as a list (spec §7a.1, VQ), else
+<p>the elements of a str or a [byte] as a list (spec §7a.1, VQ), the
+items of a value of a new type that is walked (AWX, batch 146), else
 x</p>
 <p>Calls: <a href="#__CORE__.kind"><code>__CORE__.kind</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a></p>

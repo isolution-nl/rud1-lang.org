@@ -633,6 +633,16 @@ $ rud1 -e 'type header= new str; .header. { to_cmp= str.[case: fold](_1) }; my(a
 TrueFalse1
 ```
 
+A type of your own that says how many items it has, `#_`, and which one stands at a place, `_[_]`, goes wherever a list is walked; without
+these two its parts go by their names only, and `#r`, `r[0]` and `my([a, b]= r)` are errors. A key is a case too, `_[_:](road r, str k)`:
+
+```sh
+$ rud1 -e 'type road= new [song: [str], title: str= ""]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); my(r= road([song: ["Come", "Sun"]])); say(#r, " ", r[-1], " ", [#x | x <- r], " ", join(r, "/"));'
+2 Sun [4,3] Come/Sun
+```
+
+A part of a record type may be of one of several types, and have a type and a default: `type book= new [title: str, note: str | null= null];`.
+
 A definition with a type adds a case: to a name of an outer block, and, for a type of your own, to a name of the core (`abs`, `max`, `sort`,
 `say`, …); every other value goes on to the core's. A module gives its own types their methods the same way, and they come along with `use`:
 

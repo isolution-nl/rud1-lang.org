@@ -627,8 +627,10 @@ after a limit taking what is there, so a short list needs no test:
 [1,2][<5?]
 is [1,2], v[(# \- n)?
 \&..
-# \- 1] the last n; a str by characters; its value form _[_], (v, i) \->
-v[i]
+# \- 1] the last n; a str by characters; of a type of your own what its
+case gives, my(#_(road r)= \&..., _[_](road r, nat n)= \&...), and of a
+key _[_:](road r, str k)= \&...; its value form _[_], (v, i) \-> v[i],
+and _[_:]
 .SS \f[CB][byte](x[, form])\f[B] (types)
 the UTF\-8 bytes of the str x (of its form), #[byte](\(dq\('e\(dq) is 2;
 of a list its numbers from \-128 to 255; a list of byte, printed
@@ -4222,7 +4224,8 @@ an item starts is not taken
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]and\f[R], \f[CR]error\f[R],
 \f[CR]if\f[R]
 .SS \f[CB]__CORE__.seq(x)\f[B] (\f[B]CORE\f[B])
-the elements of a str or a [byte] as a list (spec \(sc7a.1, VQ), else x
+the elements of a str or a [byte] as a list (spec \(sc7a.1, VQ), the
+items of a value of a new type that is walked (AWX, batch 146), else x
 .PP
 Calls: \f[CR]__CORE__.kind\f[R], \f[CR]if\f[R], \f[CR]or\f[R]
 .SS \f[CB]__CORE__.settable(x)\f[B] (\f[B]CORE\f[B])

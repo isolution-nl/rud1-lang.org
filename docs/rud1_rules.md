@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80as; released: 0.4.0)</small>
+<small>(v0.5.80at; released: 0.4.0)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is decided and not built yet.
 
@@ -32,6 +32,7 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | `_1` is an argument of the function around it, `_2` the next | `fold([1, 2, 3], _1 + _2, 0)` | `6` |
 | `_n` counts the items of a walk | `[[_n, _1] \| ["a", "b"]]` | `[[1,"a"], [2,"b"]]` |
 | A function has a case for each type, and for each number of arguments | `my(area(rat side)= side^2, area(rat width, rat height)= width * height); [area(3), area(3, 4)]` | `[9,12]` |
+| A type of your own is walked as a list is, once it says how many and which | `type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x \| x <- road([song: ["Come", "Sun"]])]` | `[4,3]` |
 | Nothing is written to disk until you ask for it | `rud1 -w=1 program.rud` | it writes |
 
 ## The exceptions

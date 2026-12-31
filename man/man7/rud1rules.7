@@ -185,6 +185,14 @@ T}@T{
 \f[CR][9,12]\f[R]
 T}
 T{
+A type of your own is walked as a list is, once it says how many and
+which
+T}@T{
+\f[CR]type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x | x <\- road([song: [\(dqCome\(dq, \(dqSun\(dq]])]\f[R]
+T}@T{
+\f[CR][4,3]\f[R]
+T}
+T{
 Nothing is written to disk until you ask for it
 T}@T{
 \f[CR]rud1 \-w=1 program.rud\f[R]
