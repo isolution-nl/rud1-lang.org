@@ -110,17 +110,20 @@ number type \f[CR]T(s)\f[R]) reads one.
 [rud1] sayf(\(dqx = %s\(dq, 5);  \(rs\(rs> x = 5
 .EE
 .PP
-\f[B]Formatting.\f[R] \f[CR]str._printf(format, \&...)\f[R] makes a
-\f[CR]str\f[R] by a C format, exactly; \f[CR]say\f[R] writes it with a
-line end.
+\f[B]Formatting.\f[R] a format is a value, \f[CR]f\(dq\&...\(dq\f[R],
+and is called with what goes into its fields:
+\f[CR]f\(dq%05d\(dq.(42)\f[R] gives the \f[CR]str\f[R], exactly;
+\f[CR]say\f[R] writes it with a line end.
+One with a name, \f[CR]my(row= f\(dq%3d %s\(dq)\f[R], is called as
+\f[CR]row(7, \(dqa\(dq)\f[R].
 \f[CR]%s\f[R] writes a number in its normalized form; a mark between
 \f[CR]#\f[R] and \f[CR]s\f[R] chooses another form: \f[CR]%#()s\f[R] the
 repeating decimal form, \f[CR]%#/s\f[R] the fraction.
 .IP
 .EX
-[rud1] my(x= 5/6); str._printf(\(dq%.3f\(dq, x)  \(rs\(rs> \(dq0.833\(dq
+[rud1] my(x= 5/6); f\(dq%.3f\(dq.(x)  \(rs\(rs> \(dq0.833\(dq
 [rud1] my(x= 5/6); sayf(\(dq%.3f\(dq, x);  \(rs\(rs> 0.833
-[rud1] my(L= [5/6, 1/4, \-1/7]); [str._printf(\(dq%#()s\(dq, x) | x <\- L]  \(rs\(rs> [\(dq0.8(3)\(dq,\(dq0.25\(dq,\(dq\-0.(142857)\(dq]
+[rud1] my(L= [5/6, 1/4, \-1/7]); [f\(dq%#()s\(dq.(x) | x <\- L]  \(rs\(rs> [\(dq0.8(3)\(dq,\(dq0.25\(dq,\(dq\-0.(142857)\(dq]
 [rud1] my(x= 5/6); sayf(\(dq%#()s\(dq, x);  \(rs\(rs> 0.8(3)
 .EE
 .SH Functions

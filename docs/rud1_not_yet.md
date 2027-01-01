@@ -1,6 +1,6 @@
 # rud1: what is to come
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.
 
@@ -133,7 +133,7 @@ The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` b
 | `str.is_casefolded("a")` | is | `True` (the Unicode Standard's D142, on the NFD form) | `"a" == str.[case: fold]("a") \\ True` (without normalization) |
 | `"é" == str([101, 769])` | is | `True` (`===` is False) | — |
 | `grapheme("x")` | is | `["x"]` (`#s` and `s[i]` count these) | `grapheme("x") \\ ["x"]` |
-| `str._printf("%5d", 42)` | is | `" 42"` (`format.sprintf`, found without a `use`) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) |
+| `f"%5d".(42)` | is | `" 42"` (a format, called with the value) | `my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"` (by hand) |
 | `printf("%d\n", 42)` | is | `42` (bare `printf` and `sayf` wherever bare `print` and `say` are) | `say(42); \\ 42` |
 | `str.pretty([1, 2])` | to come | `1:1 error no function 'str.pretty'` | `str._print([1, 2]) \\ "[1,2]"` |
 | `str.substr("hello", 1, 2, "XX")` | to come | `1:1 error call of 'str.substr': takes 2 to 3 arguments, got 4` | `my(s= "hello"); str.substr(s, 0, 1) ~ "XX" ~ str.substr(s, 3) \\ "hXXlo"` |
@@ -191,7 +191,7 @@ the template parser reads, and the `template` value (`t{…}`, `template(s)`, th
 | `template(t{C}, ranking: 2)` | is | `template("C", ranking: 2)` (a setting from a program: `ranking: 2` lets a tie through; from outside the ranking only goes down; `use template(…)`, a configuration, is to come) | "or else" between the variants: (a) below |
 | `unpack(b"\x{00}\x{00}\x{80}\x{7f}", t{f})` | — | `we exited <error("unpack(b\"\\x{00}\\x{00}\\x{80}\\x{7f}\", t{f}): template 1:1: 'f' on an infinity or a NaN: not read yet")> at 1:1` (a float that is an infinity or a NaN) | — |
 | hooks (a function on a group or a brace pair) | to come | no form to try | — |
-| `P"%d"` | — | `1:1 error not in the core yet: prefixed literal 'P"…"'` (a format is `f"…"`, to come) | — |
+| `P"%d"` | — | `1:1 error not in the core yet: prefixed literal 'P"…"'` (a format is `f"…"`) | — |
 
 \(a\) Two variants that can read the same text are a compile error while ranking is
 strict; `||` ("or else") says that the first one wins:

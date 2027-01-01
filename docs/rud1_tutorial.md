@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -367,7 +367,6 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 
 ```text
 [rud1]
-use(format);
 my
 ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |@ people ]
@@ -383,7 +382,7 @@ for
 ( h <- holders
 , fs.write
   ( h[name:].v ~ ".share"
-  , format.sprintf("%d %d\n", h[x:].v, lift(f(h[x:].v)))
+  , f"%d %d\n".(h[x:].v, lift(f(h[x:].v)))
   )
 );
 ```
@@ -394,9 +393,9 @@ for
 Standard error:
 
 ```text
-didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:15:3 [dry.run.held]
-didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:15:3 [dry.run.held]
-didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:15:3 [dry.run.held]
+didn't execute fs.write("Ann.share", 21 bytes) at 015.rud:14:3 [dry.run.held]
+didn't execute fs.write("Bob.share", 22 bytes) at 015.rud:14:3 [dry.run.held]
+didn't execute fs.write("Cas.share", 22 bytes) at 015.rud:14:3 [dry.run.held]
 ```
 
 ```text

@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs as shown. What is to come is listed in the document "What is to come".</em></p>
@@ -466,8 +466,7 @@ errors. <code>nat(bob)</code> is the way back, written out where it is meant.</p
 <p>Every holder gets a file with their share. Writing files changes the world outside the
 program, so rud1 first runs dry: it shows what it would write and writes nothing.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(format);
-my
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |@ people ]
 , p= 2^61 - 1
@@ -482,15 +481,15 @@ for
 ( h &lt;- holders
 , fs.write
   ( h[name:].v ~ &quot;.share&quot;
-  , format.sprintf(&quot;%d %d\n&quot;, h[x:].v, lift(f(h[x:].v)))
+  , f&quot;%d %d\n&quot;.(h[x:].v, lift(f(h[x:].v)))
   )
 );</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:15:3 [dry.run.held]
-didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:15:3 [dry.run.held]
-didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:15:3 [dry.run.held]</code></pre>
+<pre class="text"><code>didn&#39;t execute fs.write(&quot;Ann.share&quot;, 21 bytes) at 015.rud:14:3 [dry.run.held]
+didn&#39;t execute fs.write(&quot;Bob.share&quot;, 22 bytes) at 015.rud:14:3 [dry.run.held]
+didn&#39;t execute fs.write(&quot;Cas.share&quot;, 22 bytes) at 015.rud:14:3 [dry.run.held]</code></pre>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>trud1 -w=1 015.rud</code></td><td class="r"></td></tr>
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>cat Ann.share

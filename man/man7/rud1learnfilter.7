@@ -33,7 +33,7 @@ my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <\- stdin, for(word <\- splitw(lower(line)), seen[(word):]+= 1));
 my(best= sort.[by: e \-> [\-e.v, e.k], size: o[n:].v](seen));
-my(row= [str._printf(\(dq%3d %s\(rsn\(dq, count, word) |[word, count] <\- best]);
+my(row= [f\(dq%3d %s\(rsn\(dq.(count, word) |[word, count] <\- best]);
 print(join(row, \(dq\(dq));
 0;  \(rs\(rs explicit exit\-value
 .EE
@@ -89,7 +89,9 @@ in order for three of them.
 Fewer words than that is fine too.
 .IP \(bu 2
 \f[CR][\&... |[word, count] <\- best]\f[R] walks the best ones, gives
-the key and the value of each a name, and makes a line of them.
+the key and the value of each a name, and makes a line of them:
+\f[CR]f\(dq\&...\(dq\f[R] is a format, called with what goes into its
+fields, \f[CR]%3d\f[R] a number three wide and \f[CR]%s\f[R] a text.
 The walk makes the texts, it writes nothing.
 .IP \(bu 2
 \f[CR]print\f[R] writes, once and last: until then everything is data,

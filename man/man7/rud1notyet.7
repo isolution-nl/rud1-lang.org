@@ -546,12 +546,11 @@ T}@T{
 \f[CR]grapheme(\(dqx\(dq) \(rs\(rs [\(dqx\(dq]\f[R]
 T}
 T{
-\f[CR]str._printf(\(dq%5d\(dq, 42)\f[R]
+\f[CR]f\(dq%5d\(dq.(42)\f[R]
 T}@T{
 is
 T}@T{
-\f[CR]\(dq 42\(dq\f[R] (\f[CR]format.sprintf\f[R], found without a
-\f[CR]use\f[R])
+\f[CR]\(dq 42\(dq\f[R] (a format, called with the value)
 T}@T{
 \f[CR]my(s= str(42)); \(dq \(dq \(ti* (5 \- #s) \(ti s \(rs\(rs \(dq   42\(dq\f[R]
 (by hand)
@@ -851,7 +850,7 @@ T}@T{
 \(em
 T}@T{
 \f[CR]1:1 error not in the core yet: prefixed literal \(aqP\(dq\&...\(dq\(aq\f[R]
-(a format is \f[CR]f\(dq\&...\(dq\f[R], to come)
+(a format is \f[CR]f\(dq\&...\(dq\f[R])
 T}@T{
 \(em
 T}

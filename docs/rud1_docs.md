@@ -1,6 +1,6 @@
 # The documents
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 Every document on rud1, a line each. New here? Begin with [Learn](rud1_learn_what.md), four short steps.
 

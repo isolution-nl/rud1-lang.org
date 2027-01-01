@@ -390,7 +390,6 @@ dry: it shows what it would write and writes nothing.
 .IP
 .EX
 [rud1]
-use(format);
 my
 ( people= [ [\(dqAnn\(dq, 1961, 1], [\(dqBob\(dq, 1990, 2], [\(dqCas\(dq, 1993, 3] ]   \(rs\(rs as in step 2
 , family= [ [name: _1, born: _2, nr: _3] |\(at people ]
@@ -406,7 +405,7 @@ for
 ( h <\- holders
 , fs.write
   ( h[name:].v \(ti \(dq.share\(dq
-  , format.sprintf(\(dq%d %d\(rsn\(dq, h[x:].v, lift(f(h[x:].v)))
+  , f\(dq%d %d\(rsn\(dq.(h[x:].v, lift(f(h[x:].v)))
   )
 );
 .EE
@@ -417,9 +416,9 @@ for
 Standard error:
 .IP
 .EX
-didn\(aqt execute fs.write(\(dqAnn.share\(dq, 21 bytes) at 015.rud:15:3 [dry.run.held]
-didn\(aqt execute fs.write(\(dqBob.share\(dq, 22 bytes) at 015.rud:15:3 [dry.run.held]
-didn\(aqt execute fs.write(\(dqCas.share\(dq, 22 bytes) at 015.rud:15:3 [dry.run.held]
+didn\(aqt execute fs.write(\(dqAnn.share\(dq, 21 bytes) at 015.rud:14:3 [dry.run.held]
+didn\(aqt execute fs.write(\(dqBob.share\(dq, 22 bytes) at 015.rud:14:3 [dry.run.held]
+didn\(aqt execute fs.write(\(dqCas.share\(dq, 22 bytes) at 015.rud:14:3 [dry.run.held]
 .EE
 .IP
 .EX

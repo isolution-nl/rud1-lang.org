@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run today too; the document "What is to come"
 lists what does not.</em></p>
@@ -1016,11 +1016,14 @@ the <code>defer</code>s, the last <code>END</code> met first.</li>
 </ol>
 <h2 id="formats">Formats</h2>
 <ol start="66">
-<li><strong><code>%d</code> does not make a number whole: you do.</strong> Perl's <code>sprintf("%d", -3.75)</code> gives
+<li><p><strong><code>%d</code> does not make a number whole: you do.</strong> Perl's <code>sprintf("%d", -3.75)</code> gives
 <code>-3</code> (towards zero, Perl 5.44, run), gp's <code>printf("%d", -3.75)</code> gives <code>-4</code> (floored, gp
-2.19.0, run). In rud1 <code>sprintf("%d", -3.75)</code> is an <code>error</code>, <code class="long">%d takes a whole number, not -3.75 [E07dbd0]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
+2.19.0, run). In rud1 <code>f"%d".(-3.75)</code> is an <code>error</code>, <code class="long">%d takes a whole number, not -3.75 [E07dbd0]</code>: the coder picks the rounding, on the value. <code>-3.75 // 1</code> is
 <code>-4</code> (floor, as gp; <code>[3.75 // 1, -3.75 // 1]</code> is <code>[3,-4]</code>); <code>truncate(-3.75)</code> is <code>-3</code>
-(towards zero, as Perl's <code>int</code>); <code>%s</code> writes the number as it is.</li>
+(towards zero, as Perl's <code>int</code>); <code>%s</code> writes the number as it is.</p>
+<p>There is no <code>sprintf</code> to call, for a format is a value and is called itself: <code>f"%3d %s".(7, "swans")</code> is
+the text, and <code class="long">my(row= f"%3d %s"); row(7, "swans")</code> the same by a name. It can be given to a function, as
+<code>apply([1, 2], f"%03d")</code> does, and it takes every value: one too many is an error, where Perl drops it.</p></li>
 </ol>
 <h2 id="syntax">Syntax</h2>
 <ol start="67">

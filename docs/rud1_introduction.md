@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -33,8 +33,9 @@ C++ runtime. Both give the same answers on the whole test corpus.
 | regions with conditions and taint: `SOx_( … )_SOx` | to come |
 | messages with an id and an explanation: `rud1 --explain` | is |
 | policies on the command line: `-p.NAME=N` | for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` is to come |
-| `printf` and `sprintf` with Perl's formats | `printf` in the core, `format.sprintf` a library file (`use(format)`) written in rud1 with templates |
-| `use` and modules | is (`use(format)`, the bare modules) |
+| `printf` and `sprintf` with Perl's formats | `printf` and `sayf` write, a format that is called, `f"%d".(3)`, gives the text |
+| options before a call, `round.[step: 0.01](x)`, for every function, and kept under a name | is |
+| `use` and modules | is (`use(csv)`, the bare modules) |
 | files and handles | `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
 | filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | in `doc/examples/filters/` |
 | a binding to libpari, as a module | to come: the separate package `pari.rud`, for the C++ runtime alone (`use(pari)`, `pari.factorint(n)`, values of the type `GEN_`); `rud1_by_lean` refuses `use(pari)` |
@@ -559,9 +560,9 @@ total: 3 items, [1,0.5,"x"]
 half: 1.5, as a float: 1.5
 ```
 
-`format.sprintf(format, values)`, after `use(format);`, writes Perl's formats (`%d`, `%-5s`, `%#6x`, `%.3f`, …). It is
-written in rud1 itself: it takes the format apart with a template and writes the values with
-another, and it is checked against Perl's own `sprintf`. `str._printf` does the same without a `use`: it gives the text.
+A format, `f"…"`, is a value of its own: it has Perl's fields (`%d`, `%-5s`, `%#6x`, `%.3f`, …), and called with
+what goes into them it gives the text. `f"%.2f".(2/3)` is `"0.67"`; `my(row= f"%3d %s")` gives it a name, and
+`row(7, "swans")` is `"  7 swans"`. Every value goes into a field: one too many is an error, as is one too few.
 
 ## Errors are states
 

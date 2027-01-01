@@ -51,7 +51,8 @@ hi
   `my(f(x)= x + 1)` a function; `my(f(int a)= …); my(f(str s)= …);`, in one `my(…, …)` or on lines of their own, one function by cases,
   which may differ in how many arguments they take, `my(area(rat side)= side^2, area(rat width, rat height)= width * height);`; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
-  `re"…"` a regex, `b"…"` bytes, `t{…}` a template; a regex is a template written otherwise, so `match`, `split`, `subst` take a `t{…}` and `unpack` a `re"…"`. A method is `x._name(…)`, and
+  `re"…"` a regex, `b"…"` bytes, `t{…}` a template; a regex is a template written otherwise, so `match`, `split`, `subst` take a `t{…}` and `unpack` a `re"…"`; `f"…"` a format, a value
+  that is called: `f"%.2f".(x)` gives the text, `my(row= f"%3d %s"); row(7, "a")` too; `.(…)` is the call in a chain, for anything that can be called. A method is `x._name(…)`, and
   every method has its bare name, the value first: `f(x, …)` is `x._f(…)`, always.
 
 ## Bare names
@@ -209,7 +210,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `warn("careful")` is `"careful"`
 - `error(x)` (the same as `x._error()`): an error with the message x, which a guard catches
   e.g. `guard(error("bad"), (e) -> e[text:].v)` is `"bad [E0a41c9]"`
-- `errorf(f, a)` (the same as `f._errorf(a)`): an error with a message by a format, as str._printf
+- `errorf(f, a)` (the same as `f._errorf(a)`): an error with a message by a format, its text as f"…".(…) gives it
   e.g. `guard(errorf("bad %d of %s", 3, "x"), (e) -> e[text:].v)` is `"bad 3 of x [E0a08f2]"`
 - `len(x)` (the same as `x._len()`): the length, as #x: a str's in grapheme clusters
   e.g. `len("née")` is `3`
@@ -297,7 +298,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `call(max, [2, 9])` is `9`
 - `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
   e.g. `#[str](cat([,]))` is `0`
-- `ceil(real x, num @step[...1])` (the same as `real x._ceil(num @step[...1])`): the least whole number not below x; with a step, the least multiple of it
+- `ceil(real x, num step= 1)` (the same as `real x._ceil(num step= 1)`): the least whole number not below x; with a step, the least multiple of it
   e.g. `ceil(-1/2)` is `0`
 - `centerlift(m)` (the same as `m._centerlift()`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift)
   e.g. `centerlift(Mod(6, 7))` is `-1`
@@ -311,7 +312,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
 - `except(s, t)` (the same as `s._except(t)`): the elements of the list s that are not in t, each once, in the order of s; of a set a set
   e.g. `["web", "db", "mail"]._except(["db"])` is `["web","mail"]`
-- `floor(real x, num @step[...1])` (the same as `real x._floor(num @step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it
+- `floor(real x, num step= 1)` (the same as `real x._floor(num step= 1)`): the greatest whole number not above x; with a step, the greatest multiple of it
   e.g. `floor(-1/2)` is `-1`
 - `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
@@ -341,7 +342,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole` is `[False,True]`
 - `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
   e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
-- `round(num x, num @step[...1])` (the same as `num x._round(num @step[...1])`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
+- `round(num x, num step= 1)` (the same as `num x._round(num step= 1)`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
   e.g. `round(5/2)` is `2`
 - `scan(L, f, @a[...1])` (the same as `L._scan(f, @a[...1])`): the values a fold passes through, one per element of L
   e.g. `scan([1, 2, 3], (a, b) -> a + b)` is `[1,3,6]`
@@ -365,7 +366,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `"banana"._tr("abn", "ABN")` is `"BANANA"`
 - `transpose(M)` (the same as `M._transpose()`): M\ by name (gp mattranspose)
   e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
-- `truncate(num x, num @step[...1])` (the same as `num x._truncate(num @step[...1])`): x without its fraction, towards 0; with a step, the multiple of it towards 0
+- `truncate(num x, num step= 1)` (the same as `num x._truncate(num step= 1)`): x without its fraction, towards 0; with a step, the multiple of it towards 0
   e.g. `truncate(-7/2)` is `-3`
 - `union(s, t)` (the same as `s._union(t)`): the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: [key](r) and [value](r) are the lists of what it holds
   e.g. `[1, 2]._union([3, 2, 5])` is `[1,2,3,5]`
@@ -403,7 +404,8 @@ numbers on all the lines left.
 Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r[city:].v` its
 value, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
-stand there too, `sort.[by: -_1, size: 10](L)` (`(>)` before a key goes downward, of any type: `sort.[by: [(>)#_1, _1]](L)`), `cmd.[cwd: "/tmp"].run()`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
+stand there too, `sort.[by: -_1, size: 10](L)` (`(>)` before a key goes downward, of any type: `sort.[by: [(>)#_1, _1]](L)`), `cmd.[cwd: "/tmp"].run()`. Options before the call are for every function, yours too: they are its arguments by name, `round.[step: 0.01](x)`,
+and without the call they make a function that is set so, `my(top= sort.[by: -_1, size: 2]); top(L)`, `apply(L, join.[sep: ", "])`, which `top.[size: 1]` sets further. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
 `h.[sep: null]` has one item, all the rest; `h.[chunk: n]` items of `n` characters:
 
 ```sh
@@ -464,7 +466,8 @@ f0 b0
 White space outside `[…]` is layout and `#` begins a comment to the end of its line, always, as with Perl's `x`, so that a pattern can be read and explained. A space
 that is meant is written: `\ ` one space, `[[:blank:]]` a space or a tab, `\h`, `\s`; a `#` is `\#`. `re" "` alone is an error. A text from elsewhere is
 no pattern but a template that holds it, `match(line, t{[s]})`. A pattern uses another by its name, never glued from texts: `(?&name)` in a `re"…"`,
-`&name` in a `t{…}`, `(?&uri.host)` one of a module, a regex or a template in either; it goes in whole, its `|` and its flags its own, its groups not counted:
+`&name` in a `t{…}`, `(?&uri.host)` one of a module, a regex or a template in either; it goes in whole, its `|` and its flags its own, its groups not counted. `&front` and `&end` in a
+`t{…}` hold at the two ends of the text, `&front.line` and `&end.line` at those of a line, as `^` and `$` in a `re"…"`:
 
 ```rud1
 my(name= re"[a..z]+", number= re"\d+");

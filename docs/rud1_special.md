@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; the document "What is to come"
@@ -456,9 +456,13 @@ manual's.
 
 66. **`%d` does not make a number whole: you do.** Perl's `sprintf("%d", -3.75)` gives
     `-3` (towards zero, Perl 5.44, run), gp's `printf("%d", -3.75)` gives `-4` (floored, gp
-    2.19.0, run). In rud1 `sprintf("%d", -3.75)` is an `error`, `%d takes a whole number, not -3.75 [E07dbd0]`: the coder picks the rounding, on the value. `-3.75 // 1` is
+    2.19.0, run). In rud1 `f"%d".(-3.75)` is an `error`, `%d takes a whole number, not -3.75 [E07dbd0]`: the coder picks the rounding, on the value. `-3.75 // 1` is
     `-4` (floor, as gp; `[3.75 // 1, -3.75 // 1]` is `[3,-4]`); `truncate(-3.75)` is `-3`
     (towards zero, as Perl's `int`); `%s` writes the number as it is.
+
+    There is no `sprintf` to call, for a format is a value and is called itself: `f"%3d %s".(7, "swans")` is
+    the text, and `my(row= f"%3d %s"); row(7, "swans")` the same by a name. It can be given to a function, as
+    `apply([1, 2], f"%03d")` does, and it takes every value: one too many is an error, where Perl drops it.
 
 ## Syntax
 

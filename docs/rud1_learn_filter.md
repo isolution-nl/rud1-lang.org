@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -28,7 +28,7 @@ my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <- stdin, for(word <- splitw(lower(line)), seen[(word):]+= 1));
 my(best= sort.[by: e -> [-e.v, e.k], size: o[n:].v](seen));
-my(row= [str._printf("%3d %s\n", count, word) |[word, count] <- best]);
+my(row= [f"%3d %s\n".(count, word) |[word, count] <- best]);
 print(join(row, ""));
 0;  \\ explicit exit-value
 ```
@@ -73,7 +73,8 @@ Line by line:
   keeps only the best few while it reads, instead of putting all the words of a library in
   order for three of them. Fewer words than that is fine too.
 - `[… |[word, count] <- best]` walks the best ones, gives the key and the value of each a name, and
-  makes a line of them. The walk makes the texts, it writes nothing.
+  makes a line of them: `f"…"` is a format, called with what goes into its fields, `%3d` a number three wide and
+  `%s` a text. The walk makes the texts, it writes nothing.
 - `print` writes, once and last: until then everything is data, to be looked at, counted or tested.
 - The last `0;` is the status: a script ends with the value of its last statement.
 

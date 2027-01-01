@@ -198,7 +198,7 @@
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-4-a-first-real-script">Learn rud1, step 4: a
 first real script</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p>A filter reads standard input and writes standard output, so it fits
 in a pipe with the other tools. This one tells which words come most
 often, as
@@ -218,7 +218,7 @@ my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line &lt;- stdin, for(word &lt;- splitw(lower(line)), seen[(word):]+= 1));
 my(best= sort.[by: e -&gt; [-e.v, e.k], size: o[n:].v](seen));
-my(row= [str._printf(&quot;%3d %s\n&quot;, count, word) |[word, count] &lt;- best]);
+my(row= [f&quot;%3d %s\n&quot;.(count, word) |[word, count] &lt;- best]);
 print(join(row, &quot;&quot;));
 0;  \\ explicit exit-value</code></pre>
 <p>Run it:</p>
@@ -254,8 +254,10 @@ known before the sort starts, so <code>sort</code> keeps only the best
 few while it reads, instead of putting all the words of a library in
 order for three of them. Fewer words than that is fine too.</li>
 <li><code>[… |[word, count] &lt;- best]</code> walks the best ones,
-gives the key and the value of each a name, and makes a line of them.
-The walk makes the texts, it writes nothing.</li>
+gives the key and the value of each a name, and makes a line of them:
+<code>f"…"</code> is a format, called with what goes into its fields,
+<code>%3d</code> a number three wide and <code>%s</code> a text. The
+walk makes the texts, it writes nothing.</li>
 <li><code>print</code> writes, once and last: until then everything is
 data, to be looked at, counted or tested.</li>
 <li>The last <code>0;</code> is the status: a script ends with the value

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -82,13 +82,13 @@ A generator without a name gives its element as `_1`.
 [rud1] sayf("x = %s", 5);  \\> x = 5
 ```
 
-**Formatting.** `str._printf(format, …)` makes a `str` by a C format, exactly; `say` writes
-it with a line end. `%s` writes a number in its normalized form; a mark between `#` and `s` chooses another form: `%#()s` the repeating decimal form, `%#/s` the fraction.
+**Formatting.** a format is a value, `f"…"`, and is called with what goes into its fields: `f"%05d".(42)` gives the `str`, exactly; `say` writes
+it with a line end. One with a name, `my(row= f"%3d %s")`, is called as `row(7, "a")`. `%s` writes a number in its normalized form; a mark between `#` and `s` chooses another form: `%#()s` the repeating decimal form, `%#/s` the fraction.
 
 ```text
-[rud1] my(x= 5/6); str._printf("%.3f", x)  \\> "0.833"
+[rud1] my(x= 5/6); f"%.3f".(x)  \\> "0.833"
 [rud1] my(x= 5/6); sayf("%.3f", x);  \\> 0.833
-[rud1] my(L= [5/6, 1/4, -1/7]); [str._printf("%#()s", x) | x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
+[rud1] my(L= [5/6, 1/4, -1/7]); [f"%#()s".(x) | x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
 [rud1] my(x= 5/6); sayf("%#()s", x);  \\> 0.8(3)
 ```
 

@@ -119,13 +119,19 @@ T}
 T{
 \f[CR]printf\f[R] and \f[CR]sprintf\f[R] with Perl\(aqs formats
 T}@T{
-\f[CR]printf\f[R] in the core, \f[CR]format.sprintf\f[R] a library file
-(\f[CR]use(format)\f[R]) written in rud1 with templates
+\f[CR]printf\f[R] and \f[CR]sayf\f[R] write, a format that is called,
+\f[CR]f\(dq%d\(dq.(3)\f[R], gives the text
+T}
+T{
+options before a call, \f[CR]round.[step: 0.01](x)\f[R], for every
+function, and kept under a name
+T}@T{
+is
 T}
 T{
 \f[CR]use\f[R] and modules
 T}@T{
-is (\f[CR]use(format)\f[R], the bare modules)
+is (\f[CR]use(csv)\f[R], the bare modules)
 T}
 T{
 files and handles
@@ -796,14 +802,15 @@ total: 3 items, [1,0.5,\(dqx\(dq]
 half: 1.5, as a float: 1.5
 .EE
 .PP
-\f[CR]format.sprintf(format, values)\f[R], after
-\f[CR]use(format);\f[R], writes Perl\(aqs formats (\f[CR]%d\f[R],
-\f[CR]%\-5s\f[R], \f[CR]%#6x\f[R], \f[CR]%.3f\f[R], \&...).
-It is written in rud1 itself: it takes the format apart with a template
-and writes the values with another, and it is checked against Perl\(aqs
-own \f[CR]sprintf\f[R].
-\f[CR]str._printf\f[R] does the same without a \f[CR]use\f[R]: it gives
+A format, \f[CR]f\(dq\&...\(dq\f[R], is a value of its own: it has
+Perl\(aqs fields (\f[CR]%d\f[R], \f[CR]%\-5s\f[R], \f[CR]%#6x\f[R],
+\f[CR]%.3f\f[R], \&...), and called with what goes into them it gives
 the text.
+\f[CR]f\(dq%.2f\(dq.(2/3)\f[R] is \f[CR]\(dq0.67\(dq\f[R];
+\f[CR]my(row= f\(dq%3d %s\(dq)\f[R] gives it a name, and
+\f[CR]row(7, \(dqswans\(dq)\f[R] is \f[CR]\(dq  7 swans\(dq\f[R].
+Every value goes into a field: one too many is an error, as is one too
+few.
 .SH Errors are states
 Every result has a state.
 A value is a result in the state \f[CR]def\f[R].

@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -309,8 +309,8 @@ href="#splitw"><code>splitw</code></a>, <a
 href="#template"><code>template</code></a>, <a
 href="#unpack"><code>unpack</code></a>, <a
 href="#upper"><code>upper</code></a></li>
-<li><strong>format</strong>: <a href="#format"><code>format</code></a>,
-<a href="#format.format"><code>format.format</code></a>, <a
+<li><strong>format</strong>: <a
+href="#format.format"><code>format.format</code></a>, <a
 href="#format.sprintf"><code>format.sprintf</code></a></li>
 <li><strong>fs.tree</strong>: <a
 href="#fs.tree"><code>fs.tree</code></a>, <a
@@ -462,6 +462,7 @@ href="#op-21-3d"><code>!=</code></a>, <a
 href="#op-21-3d-3d"><code>!==</code></a>, <a
 href="#op-23"><code>#</code></a>, <a href="#op-25"><code>%</code></a>,
 <a href="#op-25-3d"><code>%=</code></a>, <a
+href="#op-28-29"><code>()</code></a>, <a
 href="#op-2a"><code>*</code></a>, <a
 href="#op-2a-3d"><code>*=</code></a>, <a
 href="#op-2b"><code>+</code></a>, <a
@@ -623,7 +624,8 @@ href="#op-5b-62-79-74-65-5d"><code>[byte]</code></a>, <a
 href="#ber"><code>ber</code></a>, <a href="#bool"><code>bool</code></a>,
 <a href="#decimal"><code>decimal</code></a>, <a
 href="#dict"><code>dict</code></a>, <a href="#f64"><code>f64</code></a>,
-<a href="#int"><code>int</code></a>, <a
+<a href="#format"><code>format</code></a>, <a
+href="#int"><code>int</code></a>, <a
 href="#int16"><code>int16</code></a>, <a
 href="#int16be"><code>int16be</code></a>, <a
 href="#int16le"><code>int16le</code></a>, <a
@@ -730,6 +732,12 @@ gp's %: -7 % 3 is 2; in the REPL %N, % and %` name its values</p>
 <p><a id="op-25-3d"></a></p>
 <h3 id="x-e-operators"><code>x%= e</code> (operators)</h3>
 <p>x= x % e: x a mut name or a place, evaluated once</p>
+<p><a id="op-28-29"></a></p>
+<h3 id="fx-operators"><code>f(x)</code> (operators)</h3>
+<p>the call of f, all that can be called: a function, a format, a value
+of a type of your own that gives the case, .line. { _(_)(rat x)= … }; in
+a chain .(x), so that f"%d days".(3) is "3 days" and g.(3) is g(3);
+after a setup, sort.[by: -_1](), the () says to do it now</p>
 <p><a id="op-2a"></a></p>
 <h3 id="a--b-operators-3"><code>a * b</code> (operators)</h3>
 <p>the product of a and b; a list and a number each element times the
@@ -1642,7 +1650,7 @@ use(ccy); [str(c) | c &lt;- ccy()] &gt;
 str(ccy.XTS("0.125") + ccy.XTS(1)) &gt; "1.125"</p>
 <p><a id="ceil"></a></p>
 <h3
-id="ceilreal-x-num-step1-numbers"><code>ceil(real x, num @step[...1])</code>
+id="ceilreal-x-num-step-1-numbers"><code>ceil(real x, num step= 1)</code>
 (numbers)</h3>
 <p>the least whole number not below x; with a step, the least multiple
 of it</p>
@@ -1651,7 +1659,8 @@ of it</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>ceil(7/2, 2)</code></td><td class="r"><code>4</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
-<a href="#if"><code>if</code></a></p>
+<a href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="centerlift"></a></p>
 <h3 id="centerliftm-numbers"><code>centerlift(m)</code> (numbers)</h3>
 <p>the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as
@@ -1917,7 +1926,7 @@ calls; null while none is</p>
 built yet</p>
 <p><a id="floor"></a></p>
 <h3
-id="floorreal-x-num-step1-numbers"><code>floor(real x, num @step[...1])</code>
+id="floorreal-x-num-step-1-numbers"><code>floor(real x, num step= 1)</code>
 (numbers)</h3>
 <p>the greatest whole number not above x; with a step, the greatest
 multiple of it</p>
@@ -1925,8 +1934,9 @@ multiple of it</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>floor(-1/2)</code></td><td class="r"><code>-1</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>floor(-654, 100)</code></td><td class="r"><code>-700</code></td></tr>
 </table></div>
-<p>Calls: <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+<p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
+<a href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="fold"></a></p>
 <h3 id="foldl-f-a1-lists"><code>fold(L, f, @a[...1])</code> (lists)</h3>
 <p>f of the result so far and each element of L in turn, from the first
@@ -1949,14 +1959,18 @@ href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p>e for each element x of the list (or the items of the handle) L, in
 order</p>
 <p><a id="format"></a></p>
-<h3 id="format-format"><code>format</code> (format)</h3>
-<p>printf formats as templates of parts</p>
-<p><a href="#format.format"><code>format.format</code></a>(s) is the
-template of parts that writes what Perl's sprintf(s, ...) writes; <a
-href="#format.sprintf"><code>format.sprintf</code></a>(s, @v) packs the
-values with it and gives the text. A module: use(format);
-format.sprintf("%5d", 42) (scripts/format_check.rud). A conversion that
-is not translated yet is an error that names it ("not yet").</p>
+<h3 id="format-types"><code>format</code> (types)</h3>
+<p>a text with fields, f"…", called with the values that go into them,
+each taken by one; its value is the text.</p>
+<p>A field is %d of a whole number, %s of any value, %.2f of a number
+with its decimals; %6d is six wide, %-6s too and to the left, %% writes
+a %. A plain "…" is one where a slot asks for it, format(s) makes one of
+a text</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>f&quot;%3d %s&quot;.(7, &quot;swans&quot;)</code></td><td class="r"><code>&quot;  7 swans&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(row= f&quot;%-6s|%5.2f&quot;); [row(_1[item:].v, _1[price:].v) |[[item: &quot;tea&quot;, price: 2.5], [item: &quot;cake&quot;, price: 11/3]]]</code></td><td class="r"><code>[&quot;tea   | 2.50&quot;,&quot;cake  | 3.67&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>apply([1, 2], f&quot;%03d&quot;)</code></td><td class="r"><code>[&quot;001&quot;,&quot;002&quot;]</code></td></tr>
+</table></div>
 <p><a id="format.format"></a></p>
 <h3 id="formatformats-format"><code>format.format(s)</code>
 (format)</h3>
@@ -1965,16 +1979,16 @@ writes;</p>
 <p>it reads too, and its tree holds the padding: plain values go through
 sprintf</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([&quot;ab&quot;, &quot;cd&quot;], format.format(&quot;%s|%s&quot;)))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;   42|ab&quot;, format.format(&quot;%5d|%s&quot;))</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([[b&quot;   &quot;, [[42]]], &quot;ab&quot;], format.format(&quot;%5d|%s&quot;)))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format).format(&quot;%s|%s&quot;)</code></td><td class="r"><code>t{(*policy.pack.unverified: 2) a* &quot;|&quot; a*}</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([&quot;ab&quot;, &quot;cd&quot;], use(format).format(&quot;%s|%s&quot;)))</code></td><td class="r"><code>&quot;ab|cd&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>unpack(b&quot;   42|ab&quot;, use(format).format(&quot;%5d|%s&quot;))</code></td><td class="r"><code>[[b&quot;   &quot;, [[42]]],b&quot;|&quot;,b&quot;ab&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>str(pack([[b&quot;   &quot;, [[42]]], &quot;ab&quot;], use(format).format(&quot;%5d|%s&quot;)))</code></td><td class="r"><code>&quot;   42|ab&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a
 href="#format.fmt_pieces"><code>format.fmt_pieces</code></a></p>
 <p><a id="format.sprintf"></a></p>
-<h3 id="formatsprintfs0-w0-format"><code>format.sprintf(s0, @w0)</code>
+<h3
+id="formatsprintfs0-w0-all-false-format"><code class="long">format.sprintf(s0, @w0, all= False)</code>
 (format)</h3>
 <p>the text of the values w0 by the format s0, as Perl's sprintf writes
 it</p>
@@ -1982,11 +1996,10 @@ it</p>
 yet"). %T writes the value's type name, with a width and - as %s, no
 precision: %N$ takes value N, a value as often as fields take it:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format);</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%-6T|%s&quot;, 3, 3)</code></td><td class="r"><code>&quot;uint  |3&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>format.sprintf(&quot;%2$s %1$s %2$s&quot;, &quot;a&quot;, &quot;b&quot;)</code></td><td class="r"><code>&quot;b a b&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format).sprintf(&quot;%5d|%-4s|&quot;, 42, &quot;ab&quot;)</code></td><td class="r"><code>&quot;   42|ab  |&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format).sprintf(&quot;%.3f %x %e&quot;, 2/3, 255, 12345)</code></td><td class="r"><code>&quot;0.667 ff 1.234500e+04&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format).sprintf(&quot;%-6T|%s&quot;, 3, 3)</code></td><td class="r"><code>&quot;uint  |3&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(format).sprintf(&quot;%2$s %1$s %2$s&quot;, &quot;a&quot;, &quot;b&quot;)</code></td><td class="r"><code>&quot;b a b&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
@@ -2000,7 +2013,8 @@ href="#format.fmt_unstar"><code>format.fmt_unstar</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a>, <a href="#pack"><code>pack</code></a>,
-<a href="#str"><code>str</code></a></p>
+<a href="#set"><code>set</code></a>, <a
+href="#str"><code>str</code></a></p>
 <p><a id="fs"></a></p>
 <h3 id="fs-io"><code>fs</code> (io)</h3>
 <p>the name space of the file system: fs.read, fs.write, fs.list,
@@ -2885,7 +2899,7 @@ not by hand: what is wrong is mended there, and it is made again: rud1
 &gt; rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).</p>
 <p><a id="round"></a></p>
 <h3
-id="roundnum-x-num-step1-numbers"><code>round(num x, num @step[...1])</code>
+id="roundnum-x-num-step-1-numbers"><code>round(num x, num step= 1)</code>
 (numbers)</h3>
 <p>to the nearest whole number, a half to the even one; with a step, to
 the nearest multiple of it</p>
@@ -2896,34 +2910,36 @@ the nearest multiple of it</p>
 </table></div>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="round.half.away"></a></p>
 <h3
-id="roundhalfawaynum-x-num-step1-numbers"><code class="long">round.half.away(num x, num @step[...1])</code>
+id="roundhalfawaynum-x-num-step-1-numbers"><code class="long">round.half.away(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 away from 0</p>
 <p><a id="round.half.down"></a></p>
 <h3
-id="roundhalfdownnum-x-num-step1-numbers"><code class="long">round.half.down(num x, num @step[...1])</code>
+id="roundhalfdownnum-x-num-step-1-numbers"><code class="long">round.half.down(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 down, towards -oo</p>
 <p><a id="round.half.even"></a></p>
 <h3
-id="roundhalfevennum-x-num-step1-numbers"><code class="long">round.half.even(num x, num @step[...1])</code>
+id="roundhalfevennum-x-num-step-1-numbers"><code class="long">round.half.even(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 to the even one</p>
 <p><a id="round.half.odd"></a></p>
 <h3
-id="roundhalfoddnum-x-num-step1-numbers"><code class="long">round.half.odd(num x, num @step[...1])</code>
+id="roundhalfoddnum-x-num-step-1-numbers"><code class="long">round.half.odd(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 to the odd one</p>
 <p><a id="round.half.random"></a></p>
 <h3
-id="roundhalfrandomnum-x-num-step1-numbers"><code class="long">round.half.random(num x, num @step[...1])</code>
+id="roundhalfrandomnum-x-num-step-1-numbers"><code class="long">round.half.random(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a tie up
 or down as the process's random stream says, the stream keyed by the
@@ -2931,13 +2947,13 @@ system's entropy; other values as round; impure: a lazy context refuses
 it, a task claimed pure too [async.impure]</p>
 <p><a id="round.half.up"></a></p>
 <h3
-id="roundhalfupnum-x-num-step1-numbers"><code class="long">round.half.up(num x, num @step[...1])</code>
+id="roundhalfupnum-x-num-step-1-numbers"><code class="long">round.half.up(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 up, towards oo</p>
 <p><a id="round.half.zero"></a></p>
 <h3
-id="roundhalfzeronum-x-num-step1-numbers"><code class="long">round.half.zero(num x, num @step[...1])</code>
+id="roundhalfzeronum-x-num-step-1-numbers"><code class="long">round.half.zero(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x rounded to the nearest whole number (or multiple of step), a half
 towards 0</p>
@@ -3493,7 +3509,7 @@ href="#str"><code>str</code></a></p>
 href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="truncate"></a></p>
 <h3
-id="truncatenum-x-num-step1-numbers"><code class="long">truncate(num x, num @step[...1])</code>
+id="truncatenum-x-num-step-1-numbers"><code>truncate(num x, num step= 1)</code>
 (numbers)</h3>
 <p>x without its fraction, towards 0; with a step, the multiple of it
 towards 0</p>
@@ -3503,8 +3519,8 @@ towards 0</p>
 </table></div>
 <p>Calls: <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>,
 <a href="#ceil"><code>ceil</code></a>, <a
-href="#floor"><code>floor</code></a>, <a
-href="#if"><code>if</code></a></p>
+href="#floor"><code>floor</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="type"></a></p>
 <h3 id="type-t--types"><code>type T= …</code> (types)</h3>
 <p>declares a type: type id= new uint one of its own, type point= new
@@ -5406,43 +5422,51 @@ one below; through floor, so the result keeps the sign of x's type</p>
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.round_half_away"></a></p>
 <h3
-id="__core__round_half_awaynum-x-num-step1-core"><code class="long">__CORE__.round_half_away(num x, num @step[...1])</code>
+id="__core__round_half_awaynum-x-num-step-1-core"><code class="long">__CORE__.round_half_away(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.away: x rounded to the nearest whole number (or multiple
 of step), a half away from 0</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_down"></a></p>
 <h3
-id="__core__round_half_downnum-x-num-step1-core"><code class="long">__CORE__.round_half_down(num x, num @step[...1])</code>
+id="__core__round_half_downnum-x-num-step-1-core"><code class="long">__CORE__.round_half_down(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.down: x rounded to the nearest whole number (or multiple
 of step), a half down, towards -oo</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_even"></a></p>
 <h3
-id="__core__round_half_evennum-x-num-step1-core"><code class="long">__CORE__.round_half_even(num x, num @step[...1])</code>
+id="__core__round_half_evennum-x-num-step-1-core"><code class="long">__CORE__.round_half_even(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.even: x rounded to the nearest whole number (or multiple
 of step), a half to the even one</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_odd"></a></p>
 <h3
-id="__core__round_half_oddnum-x-num-step1-core"><code class="long">__CORE__.round_half_odd(num x, num @step[...1])</code>
+id="__core__round_half_oddnum-x-num-step-1-core"><code class="long">__CORE__.round_half_odd(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.odd: x rounded to the nearest whole number (or multiple of
 step), a half to the odd one</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_random"></a></p>
 <h3
-id="__core__round_half_randomnum-x-num-step1-core"><code class="long">__CORE__.round_half_random(num x, num @step[...1])</code>
+id="__core__round_half_randomnum-x-num-step-1-core"><code class="long">__CORE__.round_half_random(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.random: x rounded to the nearest whole number (or multiple
 of step), a tie up or down as the process's random stream says, the
@@ -5452,25 +5476,30 @@ lazy context refuses it, a task claimed pure too [async.impure]</p>
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
 href="#__CORE__.round_half_up"><code>__CORE__.round_half_up</code></a>,
 <a href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
-href="#if"><code>if</code></a></p>
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_up"></a></p>
 <h3
-id="__core__round_half_upnum-x-num-step1-core"><code class="long">__CORE__.round_half_up(num x, num @step[...1])</code>
+id="__core__round_half_upnum-x-num-step-1-core"><code class="long">__CORE__.round_half_up(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.up: x rounded to the nearest whole number (or multiple of
 step), a half up, towards oo</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.round_half_zero"></a></p>
 <h3
-id="__core__round_half_zeronum-x-num-step1-core"><code class="long">__CORE__.round_half_zero(num x, num @step[...1])</code>
+id="__core__round_half_zeronum-x-num-step-1-core"><code class="long">__CORE__.round_half_zero(num x, num step= 1)</code>
 (<strong>CORE</strong>)</h3>
 <p>round.half.zero: x rounded to the nearest whole number (or multiple
 of step), a half towards 0</p>
 <p>Calls: <a
 href="#__CORE__.round_half"><code>__CORE__.round_half</code></a>, <a
-href="#__CORE__.stepped"><code>__CORE__.stepped</code></a></p>
+href="#__CORE__.stepped"><code>__CORE__.stepped</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#is_missing"><code>is_missing</code></a></p>
 <p><a id="__CORE__.scan_n"></a></p>
 <h3
 id="__core__scan_nl-f-a1-core"><code class="long">__CORE__.scan_n(L, f, @a[...1])</code>
@@ -5995,6 +6024,13 @@ soft failure</p>
 (<strong>CORE</strong>)</h3>
 <p>the parts of a task-record as ._task gives them: each part is kept as
 a function of no parameter, called where the part is read</p>
+<p><a id="__CORE__.text_options"></a></p>
+<h3
+id="__core__text_optionssep-around-quoted-core"><code class="long">__CORE__.text_options(sep, around, quoted)</code>
+(<strong>CORE</strong>)</h3>
+<p>the record of the options sep, around and quoted, without those not
+given (null)</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.texts"></a></p>
 <h3 id="__core__textsv-core"><code>__CORE__.texts(v)</code>
 (<strong>CORE</strong>)</h3>
@@ -6220,6 +6256,77 @@ href="#__CORE__.log_line"><code>__CORE__.log_line</code></a>, <a
 href="#__CORE__.log_words"><code>__CORE__.log_words</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.with_fs_write"></a></p>
+<h3
+id="__core__with_fs_writepath-x-mode-replace-permission-null-core"><code class="long">__CORE__.with_fs_write(path, x, mode= "replace", permission= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>fs.write with its options as parameters</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.with_join"></a></p>
+<h3
+id="__core__with_joinl-sep--around-null-quoted-null-core"><code class="long">__CORE__.with_join(L, sep= "", around= null, quoted= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>join with its options as parameters</p>
+<p>Calls: <a
+href="#__CORE__.text_options"><code>__CORE__.text_options</code></a>, <a
+href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.with_open"></a></p>
+<h3
+id="__core__with_openpath-mode-read-permission-null-core"><code class="long">__CORE__.with_open(path, mode= "read", permission= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>open with its options as parameters</p>
+<p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.with_print"></a></p>
+<h3
+id="__core__with_printv-sep--around-null-quoted-null-core"><code class="long">__CORE__.with_print(@v, sep= "", around= null, quoted= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>print with its options as parameters</p>
+<p>Calls: <a href="#__CORE__.out_by"><code>__CORE__.out_by</code></a>,
+<a
+href="#__CORE__.text_options"><code>__CORE__.text_options</code></a></p>
+<p><a id="__CORE__.with_say"></a></p>
+<h3
+id="__core__with_sayv-sep--around-null-quoted-null-core"><code class="long">__CORE__.with_say(@v, sep= "", around= null, quoted= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>say with its options as parameters, for a configuration, my(row=
+say.[sep: "; "])</p>
+<p>Calls: <a href="#__CORE__.out_by"><code>__CORE__.out_by</code></a>,
+<a
+href="#__CORE__.text_options"><code>__CORE__.text_options</code></a></p>
+<p><a id="__CORE__.with_sort"></a></p>
+<h3
+id="__core__with_sortl-by-null-size-null-tie-null-tie__column-null-by__turn--core"><code class="long">__CORE__.with_sort(L, by= null, size= null, tie= null, tie__column= null, by__turn= "")</code>
+(<strong>CORE</strong>)</h3>
+<p>sort with its options as parameters, for a configuration, my(top=
+sort.[by: -_1]); by__turn the directions of the keys of by:</p>
+<p>Calls: <a
+href="#__CORE__.sort_size"><code>__CORE__.sort_size</code></a>, <a
+href="#__CORE__.sort_ties"><code>__CORE__.sort_ties</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#ifnull"><code>ifnull</code></a>, <a
+href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.with_str"></a></p>
+<h3
+id="__core__with_strv-sep-null-case-null-case__first-null-form-null-core"><code class="long">__CORE__.with_str(@v, sep= null, case= null, case__first= null, form= null)</code>
+(<strong>CORE</strong>)</h3>
+<p>str with its options as parameters: the texts of the values, sep
+between them, in the case and the normal form</p>
+<p>Calls: <a href="#__CORE__.lists"><code>__CORE__.lists</code></a>, <a
+href="#__CORE__.str_case"><code>__CORE__.str_case</code></a>, <a
+href="#__CORE__.str_case_first"><code>__CORE__.str_case_first</code></a>,
+<a href="#__CORE__.str_form"><code>__CORE__.str_form</code></a>, <a
+href="#and"><code>and</code></a>, <a
+href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#ifnull"><code>ifnull</code></a>, <a
+href="#or"><code>or</code></a>, <a href="#str"><code>str</code></a></p>
+<p><a id="__CORE__.with_unpack"></a></p>
+<h3
+id="__core__with_unpacks-t-stats-false-core"><code class="long">__CORE__.with_unpack(s, t, stats= False)</code>
+(<strong>CORE</strong>)</h3>
+<p>unpack with its option as a parameter</p>
+<p>Calls: <a href="#if"><code>if</code></a>, <a
+href="#unpack"><code>unpack</code></a></p>
 <p><a id="__CORE__.write_on"></a></p>
 <h3 id="__core__write_onid-w-core"><code>__CORE__.write_on(id, w)</code>
 (<strong>CORE</strong>)</h3>
@@ -6377,9 +6484,8 @@ href="#if"><code>if</code></a>, <a href="#pack"><code>pack</code></a>,
 (format)</h3>
 <p>%#/s, the fraction form of a rational: numerator / denominator, a
 whole</p>
-<p>number as its digits ? [str._printf("%#/s", 0.25),
-str._printf("%#/s", -1/7), str._printf("%#/s", 5)] &gt;
-["1/4","-1/7","5"]</p>
+<p>number as its digits ? [f"%#/s".(0.25), f"%#/s".(-1/7), f"%#/s".(5)]
+&gt; ["1/4","-1/7","5"]</p>
 <p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#srat"><code>srat</code></a>,
 <a href="#str"><code>str</code></a></p>
@@ -6475,8 +6581,8 @@ id="formatfmt_repeatingx-format"><code>format.fmt_repeating(x)</code>
 <p>%#()s, the repeating decimal form of a rational: the exact
 decimal</p>
 <p>where one exists, else the digits that repeat in parentheses ?
-[str._printf("%#()s", 5/6), str._printf("%#()s", 1/4),
-str._printf("%#()s", -1/7)] &gt; ["0.8(3)","0.25","-0.(142857)"]</p>
+[f"%#()s".(5/6), f"%#()s".(1/4), f"%#()s".(-1/7)] &gt;
+["0.8(3)","0.25","-0.(142857)"]</p>
 <p>Calls: <a href="#format.fmt_den"><code>format.fmt_den</code></a>, <a
 href="#format.fmt_digits_of"><code>format.fmt_digits_of</code></a>, <a
 href="#if"><code>if</code></a>, <a href="#max"><code>max</code></a>, <a

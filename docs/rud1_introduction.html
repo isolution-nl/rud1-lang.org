@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
 line: it is sound all over, strict where it must be, and fast where it
@@ -212,7 +212,7 @@ holds the proofs about the language's rules; the release is the executable <code
 C++ runtime. Both give the same answers on the whole test corpus.</p>
 <h2 id="the-first-release">What it holds</h2>
 <div class="tw"><table>
-<colgroup><col style="width:60.2%"><col style="width:39.8%"></colgroup>
+<colgroup><col style="width:62.0%"><col style="width:38.0%"></colgroup>
 
 <thead>
 <tr>
@@ -279,11 +279,15 @@ C++ runtime. Both give the same answers on the whole test corpus.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><code>printf</code> and <code>sprintf</code> with Perl's formats</td>
-<td style="text-align: left;"><code>printf</code> in the core, <code>format.sprintf</code> a library file (<code>use(format)</code>) written in rud1 with templates</td>
+<td style="text-align: left;"><code>printf</code> and <code>sayf</code> write, a format that is called, <code>f"%d".(3)</code>, gives the text</td>
+</tr>
+<tr>
+<td style="text-align: left;">options before a call, <code>round.[step: 0.01](x)</code>, for every function, and kept under a name</td>
+<td style="text-align: left;">is</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>use</code> and modules</td>
-<td style="text-align: left;">is (<code>use(format)</code>, the bare modules)</td>
+<td style="text-align: left;">is (<code>use(csv)</code>, the bare modules)</td>
 </tr>
 <tr>
 <td style="text-align: left;">files and handles</td>
@@ -630,9 +634,9 @@ sayf(&quot;half: %s, as a float: %s&quot;, total / 2, total / 2.0);</code></td><
 <tr><td class="o" title="standard output"><code>total: 3 items, [1,0.5,&quot;x&quot;]
 half: 1.5, as a float: 1.5</code></td></tr>
 </table></div>
-<p><code>format.sprintf(format, values)</code>, after <code>use(format);</code>, writes Perl's formats (<code>%d</code>, <code>%-5s</code>, <code>%#6x</code>, <code>%.3f</code>, …). It is
-written in rud1 itself: it takes the format apart with a template and writes the values with
-another, and it is checked against Perl's own <code>sprintf</code>. <code>str._printf</code> does the same without a <code>use</code>: it gives the text.</p>
+<p>A format, <code>f"…"</code>, is a value of its own: it has Perl's fields (<code>%d</code>, <code>%-5s</code>, <code>%#6x</code>, <code>%.3f</code>, …), and called with
+what goes into them it gives the text. <code>f"%.2f".(2/3)</code> is <code>"0.67"</code>; <code>my(row= f"%3d %s")</code> gives it a name, and
+<code>row(7, "swans")</code> is <code>"  7 swans"</code>. Every value goes into a field: one too many is an error, as is one too few.</p>
 <h2 id="errors-are-states">Errors are states</h2>
 <p>Every result has a state. A value is a result in the state <code>def</code>. The states met first:</p>
 <ul>

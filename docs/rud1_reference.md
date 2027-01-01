@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ay; released: 0.4.0)</small>
+<small>(v0.5.80az; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -29,14 +29,14 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **control**: [`.self`](#.self), [`BEGIN`](#BEGIN), [`END`](#END), [`INIT`](#INIT), [`alias`](#alias), [`and`](#and), [`defer`](#defer), [`do`](#do), [`for`](#for), [`guard`](#guard), [`if`](#if), [`leave`](#leave), [`leave.for`](#leave.for), [`leave.loop`](#leave.loop), [`leave.until`](#leave.until), [`leave.while`](#leave.while), [`mut`](#mut), [`my`](#my), [`next`](#next), [`next.for`](#next.for), [`next.until`](#next.until), [`next.while`](#next.while), [`not`](#not), [`or`](#or), [`return`](#return), [`while`](#while), [`xor`](#xor)
 - **csv**: [`csv`](#csv), [`csv.column`](#csv.column), [`csv.field`](#csv.field), [`csv.line`](#csv.line), [`csv.number`](#csv.number), [`csv.record`](#csv.record), [`csv.row`](#csv.row), [`csv.table`](#csv.table)
 - **data**: [`convert`](#convert), [`lower`](#lower), [`pack`](#pack), [`splitw`](#splitw), [`template`](#template), [`unpack`](#unpack), [`upper`](#upper)
-- **format**: [`format`](#format), [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
+- **format**: [`format.format`](#format.format), [`format.sprintf`](#format.sprintf)
 - **fs.tree**: [`fs.tree`](#fs.tree), [`fs.tree.copy`](#fs.tree.copy), [`fs.tree.glob`](#fs.tree.glob), [`fs.tree.remove`](#fs.tree.remove), [`fs.tree.walk`](#fs.tree.walk), [`fs.tree.which`](#fs.tree.which)
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.str`](#hash.str)
 - **html**: [`html`](#html), [`html.html`](#html.html), [`html.str`](#html.str)
 - **io**: [`.buffer`](#.buffer), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunk`](#.chunk), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
 - **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`except`](#except), [`fold`](#fold), [`has`](#has), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`intersect`](#intersect), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`union`](#union), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
-- **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`_1`](#_1), [`_n`](#_n), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
+- **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`()`](#op-28-29), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`_1`](#_1), [`_n`](#_n), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
 - **program**: [`.default.task`](#.default.task), [`.env`](#.env), [`.id2msg`](#.id2msg), [`.sys`](#.sys), [`cat`](#cat), [`embed`](#embed), [`embed.dir`](#embed.dir), [`env`](#env), [`env.get`](#env.get), [`error`](#error), [`errorf`](#errorf), [`exit`](#exit), [`exit.status`](#exit.status), [`logger`](#logger), [`mark`](#mark), [`opt`](#opt), [`opt.usage`](#opt.usage), [`process`](#process), [`sys`](#sys), [`sys.now`](#sys.now), [`today`](#today), [`use`](#use), [`violation`](#violation), [`warn`](#warn)
 - **reference**: [`reference`](#reference), [`reference.split`](#reference.split), [`reference.splitw`](#reference.splitw), [`reference.subst`](#reference.subst), [`reference.walk`](#reference.walk)
@@ -45,7 +45,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`ifnull`](#ifnull), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`is_null`](#is_null), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
-- **types**: [`.count`](#.count), [`.sym`](#.sym), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`re.capture`](#re.capture), [`re.match`](#re.match), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.sym`](#.sym), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`format`](#format), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`re.capture`](#re.capture), [`re.match`](#re.match), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
@@ -79,6 +79,11 @@ the Euclidean remainder of whole numbers, from 0 to below \|b\|, as gp's %: -7 %
 ### `x%= e` (operators)
 
 x= x % e: x a mut name or a place, evaluated once
+
+<a id="op-28-29"></a>
+### `f(x)` (operators)
+
+the call of f, all that can be called: a function, a format, a value of a type of your own that gives the case, .line. { \_(\_)(rat x)= … }; in a chain .(x), so that f"%d days".(3) is "3 days" and g.(3) is g(3); after a setup, sort.\[by: -\_1\](), the () says to do it now
 
 <a id="op-2a"></a>
 ### `a * b` (operators)
@@ -1003,7 +1008,7 @@ currencies of ISO 4217, each a type of decimals of its own
 A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix: ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator (to come) from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
-### `ceil(real x, num @step[...1])` (numbers)
+### `ceil(real x, num step= 1)` (numbers)
 
 the least whole number not below x; with a step, the least multiple of it
 
@@ -1014,7 +1019,7 @@ the least whole number not below x; with a step, the least multiple of it
 > 4
 ```
 
-Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="centerlift"></a>
 ### `centerlift(m)` (numbers)
@@ -1271,7 +1276,7 @@ e to the power x, exact: exp(0) is 1, exp(1) is e
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
 
 <a id="floor"></a>
-### `floor(real x, num @step[...1])` (numbers)
+### `floor(real x, num step= 1)` (numbers)
 
 the greatest whole number not above x; with a step, the greatest multiple of it
 
@@ -1282,7 +1287,7 @@ the greatest whole number not above x; with a step, the greatest multiple of it
 > -700
 ```
 
-Calls: [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="fold"></a>
 ### `fold(L, f, @a[...1])` (lists)
@@ -1306,11 +1311,20 @@ Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE_
 e for each element x of the list (or the items of the handle) L, in order
 
 <a id="format"></a>
-### `format` (format)
+### `format` (types)
 
-printf formats as templates of parts
+a text with fields, f"…", called with the values that go into them, each taken by one; its value is the text.
 
-[`format.format`](#format.format)(s) is the template of parts that writes what Perl's sprintf(s, ...) writes; [`format.sprintf`](#format.sprintf)(s, @v) packs the values with it and gives the text. A module: use(format); format.sprintf("%5d", 42) (scripts/format\_check.rud). A conversion that is not translated yet is an error that names it ("not yet").
+A field is %d of a whole number, %s of any value, %.2f of a number with its decimals; %6d is six wide, %-6s too and to the left, %% writes a %. A plain "…" is one where a slot asks for it, format(s) makes one of a text
+
+```
+? f"%3d %s".(7, "swans")
+> "  7 swans"
+? my(row= f"%-6s|%5.2f"); [row(_1[item:].v, _1[price:].v) |[[item: "tea", price: 2.5], [item: "cake", price: 11/3]]]
+> ["tea   | 2.50","cake  | 3.67"]
+? apply([1, 2], f"%03d")
+> ["001","002"]
+```
 
 <a id="format.format"></a>
 ### `format.format(s)` (format)
@@ -1320,39 +1334,37 @@ the template of parts that writes what Perl's sprintf(s, ...) writes;
 it reads too, and its tree holds the padding: plain values go through sprintf
 
 ```
-? use(format);
-? format.format("%s|%s")
+? use(format).format("%s|%s")
 > t{(*policy.pack.unverified: 2) a* "|" a*}
-? str(pack(["ab", "cd"], format.format("%s|%s")))
+? str(pack(["ab", "cd"], use(format).format("%s|%s")))
 > "ab|cd"
-? unpack(b"   42|ab", format.format("%5d|%s"))
+? unpack(b"   42|ab", use(format).format("%5d|%s"))
 > [[b"   ", [[42]]],b"|",b"ab"]
-? str(pack([[b"   ", [[42]]], "ab"], format.format("%5d|%s")))
+? str(pack([[b"   ", [[42]]], "ab"], use(format).format("%5d|%s")))
 > "   42|ab"
 ```
 
 Calls: [`format.fmt_pieces`](#format.fmt_pieces)
 
 <a id="format.sprintf"></a>
-### `format.sprintf(s0, @w0)` (format)
+### `format.sprintf(s0, @w0, all= False)` (format)
 
 the text of the values w0 by the format s0, as Perl's sprintf writes it
 
 A conversion not translated yet is an error that names it ("not yet"). %T writes the value's type name, with a width and - as %s, no precision: %N$ takes value N, a value as often as fields take it:
 
 ```
-? use(format);
-? format.sprintf("%5d|%-4s|", 42, "ab")
+? use(format).sprintf("%5d|%-4s|", 42, "ab")
 > "   42|ab  |"
-? format.sprintf("%.3f %x %e", 2/3, 255, 12345)
+? use(format).sprintf("%.3f %x %e", 2/3, 255, 12345)
 > "0.667 ff 1.234500e+04"
-? format.sprintf("%-6T|%s", 3, 3)
+? use(format).sprintf("%-6T|%s", 3, 3)
 > "uint  |3"
-? format.sprintf("%2$s %1$s %2$s", "a", "b")
+? use(format).sprintf("%2$s %1$s %2$s", "a", "b")
 > "b a b"
 ```
 
-Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unindex`](#format.fmt_unindex), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`str`](#str)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`format.fmt_exact`](#format.fmt_exact), [`format.fmt_is_number`](#format.fmt_is_number), [`format.fmt_pieces`](#format.fmt_pieces), [`format.fmt_rational`](#format.fmt_rational), [`format.fmt_unindex`](#format.fmt_unindex), [`format.fmt_unstar`](#format.fmt_unstar), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`pack`](#pack), [`set`](#set), [`str`](#str)
 
 <a id="fs"></a>
 ### `fs` (io)
@@ -2229,7 +2241,7 @@ patterns for templates, RFC 3986, URI Generic Syntax, January 2005 (Appendix A. 
 Made by tools/abnf.rud from the grammar in the standard's own text, not by hand: what is wrong is mended there, and it is made again: rud1 -w=1 tools/abnf.rud rfc3986.txt URI-reference absolute-URI path reserved \> rfc3986.rud ALPHA, DIGIT, HEXDIG are RFC 5234's (B.1).
 
 <a id="round"></a>
-### `round(num x, num @step[...1])` (numbers)
+### `round(num x, num step= 1)` (numbers)
 
 to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
 
@@ -2242,40 +2254,40 @@ to the nearest whole number, a half to the even one; with a step, to the nearest
 > 1200
 ```
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="round.half.away"></a>
-### `round.half.away(num x, num @step[...1])` (numbers)
+### `round.half.away(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half away from 0
 
 <a id="round.half.down"></a>
-### `round.half.down(num x, num @step[...1])` (numbers)
+### `round.half.down(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
 
 <a id="round.half.even"></a>
-### `round.half.even(num x, num @step[...1])` (numbers)
+### `round.half.even(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half to the even one
 
 <a id="round.half.odd"></a>
-### `round.half.odd(num x, num @step[...1])` (numbers)
+### `round.half.odd(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half to the odd one
 
 <a id="round.half.random"></a>
-### `round.half.random(num x, num @step[...1])` (numbers)
+### `round.half.random(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says, the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
 <a id="round.half.up"></a>
-### `round.half.up(num x, num @step[...1])` (numbers)
+### `round.half.up(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
 <a id="round.half.zero"></a>
-### `round.half.zero(num x, num @step[...1])` (numbers)
+### `round.half.zero(num x, num step= 1)` (numbers)
 
 x rounded to the nearest whole number (or multiple of step), a half towards 0
 
@@ -2879,7 +2891,7 @@ M\\ by name (gp mattranspose)
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
 
 <a id="truncate"></a>
-### `truncate(num x, num @step[...1])` (numbers)
+### `truncate(num x, num step= 1)` (numbers)
 
 x without its fraction, towards 0; with a step, the multiple of it towards 0
 
@@ -2890,7 +2902,7 @@ x without its fraction, towards 0; with a step, the multiple of it towards 0
 > -600
 ```
 
-Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor), [`if`](#if)
+Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floor), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="type"></a>
 ### `type T= …` (types)
@@ -4425,53 +4437,53 @@ the nearest whole number to x; a half goes up when up(f) for f the one below; th
 Calls: [`floor`](#floor), [`if`](#if)
 
 <a id="__CORE__.round_half_away"></a>
-### `__CORE__.round_half_away(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_away(num x, num step= 1)` (__CORE__)
 
 round.half.away: x rounded to the nearest whole number (or multiple of step), a half away from 0
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_down"></a>
-### `__CORE__.round_half_down(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_down(num x, num step= 1)` (__CORE__)
 
 round.half.down: x rounded to the nearest whole number (or multiple of step), a half down, towards -oo
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_even"></a>
-### `__CORE__.round_half_even(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_even(num x, num step= 1)` (__CORE__)
 
 round.half.even: x rounded to the nearest whole number (or multiple of step), a half to the even one
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_odd"></a>
-### `__CORE__.round_half_odd(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_odd(num x, num step= 1)` (__CORE__)
 
 round.half.odd: x rounded to the nearest whole number (or multiple of step), a half to the odd one
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_random"></a>
-### `__CORE__.round_half_random(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_random(num x, num step= 1)` (__CORE__)
 
 round.half.random: x rounded to the nearest whole number (or multiple of step), a tie up or down as the process's random stream says, the stream keyed by the system's entropy; other values as round; impure: a lazy context refuses it, a task claimed pure too \[async.impure\]
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_up`](#__CORE__.round_half_up), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.round_half_up`](#__CORE__.round_half_up), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_up"></a>
-### `__CORE__.round_half_up(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_up(num x, num step= 1)` (__CORE__)
 
 round.half.up: x rounded to the nearest whole number (or multiple of step), a half up, towards oo
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.round_half_zero"></a>
-### `__CORE__.round_half_zero(num x, num @step[...1])` (__CORE__)
+### `__CORE__.round_half_zero(num x, num step= 1)` (__CORE__)
 
 round.half.zero: x rounded to the nearest whole number (or multiple of step), a half towards 0
 
-Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped)
+Calls: [`__CORE__.round_half`](#__CORE__.round_half), [`__CORE__.stepped`](#__CORE__.stepped), [`if`](#if), [`is_missing`](#is_missing)
 
 <a id="__CORE__.scan_n"></a>
 ### `__CORE__.scan_n(L, f, @a[...1])` (__CORE__)
@@ -4891,6 +4903,13 @@ Calls: [`error`](#error)
 
 the parts of a task-record as .\_task gives them: each part is kept as a function of no parameter, called where the part is read
 
+<a id="__CORE__.text_options"></a>
+### `__CORE__.text_options(sep, around, quoted)` (__CORE__)
+
+the record of the options sep, around and quoted, without those not given (null)
+
+Calls: [`if`](#if)
+
 <a id="__CORE__.texts"></a>
 ### `__CORE__.texts(v)` (__CORE__)
 
@@ -5062,6 +5081,62 @@ warn(…), a line on standard error as a logger writes one, whatever its level: 
 
 Calls: [`__CORE__.log_line`](#__CORE__.log_line), [`__CORE__.log_words`](#__CORE__.log_words), [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="__CORE__.with_fs_write"></a>
+### `__CORE__.with_fs_write(path, x, mode= "replace", permission= null)` (__CORE__)
+
+fs.write with its options as parameters
+
+Calls: [`if`](#if)
+
+<a id="__CORE__.with_join"></a>
+### `__CORE__.with_join(L, sep= "", around= null, quoted= null)` (__CORE__)
+
+join with its options as parameters
+
+Calls: [`__CORE__.text_options`](#__CORE__.text_options), [`and`](#and), [`if`](#if)
+
+<a id="__CORE__.with_open"></a>
+### `__CORE__.with_open(path, mode= "read", permission= null)` (__CORE__)
+
+open with its options as parameters
+
+Calls: [`if`](#if)
+
+<a id="__CORE__.with_print"></a>
+### `__CORE__.with_print(@v, sep= "", around= null, quoted= null)` (__CORE__)
+
+print with its options as parameters
+
+Calls: [`__CORE__.out_by`](#__CORE__.out_by), [`__CORE__.text_options`](#__CORE__.text_options)
+
+<a id="__CORE__.with_say"></a>
+### `__CORE__.with_say(@v, sep= "", around= null, quoted= null)` (__CORE__)
+
+say with its options as parameters, for a configuration, my(row= say.\[sep: "; "\])
+
+Calls: [`__CORE__.out_by`](#__CORE__.out_by), [`__CORE__.text_options`](#__CORE__.text_options)
+
+<a id="__CORE__.with_sort"></a>
+### `__CORE__.with_sort(L, by= null, size= null, tie= null, tie__column= null, by__turn= "")` (__CORE__)
+
+sort with its options as parameters, for a configuration, my(top= sort.\[by: -\_1\]); by\_\_turn the directions of the keys of by:
+
+Calls: [`__CORE__.sort_size`](#__CORE__.sort_size), [`__CORE__.sort_ties`](#__CORE__.sort_ties), [`and`](#and), [`error`](#error), [`if`](#if), [`ifnull`](#ifnull), [`or`](#or)
+
+<a id="__CORE__.with_str"></a>
+### `__CORE__.with_str(@v, sep= null, case= null, case__first= null, form= null)` (__CORE__)
+
+str with its options as parameters: the texts of the values, sep between them, in the case and the normal form
+
+Calls: [`__CORE__.lists`](#__CORE__.lists), [`__CORE__.str_case`](#__CORE__.str_case), [`__CORE__.str_case_first`](#__CORE__.str_case_first), [`__CORE__.str_form`](#__CORE__.str_form), [`and`](#and), [`error`](#error), [`if`](#if), [`ifnull`](#ifnull), [`or`](#or), [`str`](#str)
+
+<a id="__CORE__.with_unpack"></a>
+### `__CORE__.with_unpack(s, t, stats= False)` (__CORE__)
+
+unpack with its option as a parameter
+
+Calls: [`if`](#if), [`unpack`](#unpack)
+
 <a id="__CORE__.write_on"></a>
 ### `__CORE__.write_on(id, w)` (__CORE__)
 
@@ -5193,7 +5268,7 @@ Calls: [`and`](#and), [`if`](#if), [`pack`](#pack), [`while`](#while)
 
 %\#/s, the fraction form of a rational: numerator / denominator, a whole
 
-number as its digits  ? \[str.\_printf("%\#/s", 0.25), str.\_printf("%\#/s", -1/7), str.\_printf("%\#/s", 5)\]  \> \["1/4","-1/7","5"\]
+number as its digits  ? \[f"%\#/s".(0.25), f"%\#/s".(-1/7), f"%\#/s".(5)\]  \> \["1/4","-1/7","5"\]
 
 Calls: [`format.fmt_den`](#format.fmt_den), [`if`](#if), [`srat`](#srat), [`str`](#str)
 
@@ -5272,7 +5347,7 @@ Calls: [`grapheme`](#grapheme)
 
 %\#()s, the repeating decimal form of a rational: the exact decimal
 
-where one exists, else the digits that repeat in parentheses  ? \[str.\_printf("%\#()s", 5/6), str.\_printf("%\#()s", 1/4), str.\_printf("%\#()s", -1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
+where one exists, else the digits that repeat in parentheses  ? \[f"%\#()s".(5/6), f"%\#()s".(1/4), f"%\#()s".(-1/7)\]  \> \["0.8(3)","0.25","-0.(142857)"\]
 
 Calls: [`format.fmt_den`](#format.fmt_den), [`format.fmt_digits_of`](#format.fmt_digits_of), [`if`](#if), [`max`](#max), [`srat`](#srat), [`while`](#while)
 

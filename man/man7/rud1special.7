@@ -1353,13 +1353,23 @@ There is \f[CR]END{ \&... }\f[R] too (and \f[CR]BEGIN{ \&... }\f[R],
 \f[CR]sprintf(\(dq%d\(dq, \-3.75)\f[R] gives \f[CR]\-3\f[R] (towards
 zero, Perl 5.44, run), gp\(aqs \f[CR]printf(\(dq%d\(dq, \-3.75)\f[R]
 gives \f[CR]\-4\f[R] (floored, gp 2.19.0, run).
-In rud1 \f[CR]sprintf(\(dq%d\(dq, \-3.75)\f[R] is an \f[CR]error\f[R],
+In rud1 \f[CR]f\(dq%d\(dq.(\-3.75)\f[R] is an \f[CR]error\f[R],
 \f[CR]%d takes a whole number, not \-3.75 [E07dbd0]\f[R]: the coder
 picks the rounding, on the value.
 \f[CR]\-3.75 // 1\f[R] is \f[CR]\-4\f[R] (floor, as gp;
 \f[CR][3.75 // 1, \-3.75 // 1]\f[R] is \f[CR][3,\-4]\f[R]);
 \f[CR]truncate(\-3.75)\f[R] is \f[CR]\-3\f[R] (towards zero, as
 Perl\(aqs \f[CR]int\f[R]); \f[CR]%s\f[R] writes the number as it is.
+.RS 4
+.PP
+There is no \f[CR]sprintf\f[R] to call, for a format is a value and is
+called itself: \f[CR]f\(dq%3d %s\(dq.(7, \(dqswans\(dq)\f[R] is the
+text, and \f[CR]my(row= f\(dq%3d %s\(dq); row(7, \(dqswans\(dq)\f[R] the
+same by a name.
+It can be given to a function, as
+\f[CR]apply([1, 2], f\(dq%03d\(dq)\f[R] does, and it takes every value:
+one too many is an error, where Perl drops it.
+.RE
 .SH Syntax
 .IP "67." 4
 \f[B]\f[CB]n<\-1\f[B] is a generator, not a comparison.\f[R] In C, Perl,

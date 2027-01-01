@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: what is to come</h1>
-<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
 <p>First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.</p>
 <h2 id="the-larger-steps">The larger steps</h2>
 <ul>
@@ -508,7 +508,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <p>The comprehensions with <code>#a-1</code> are an <code>error</code> for an empty list (<code>uint - uint</code> below 0).</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
 <div class="tw"><table>
-<colgroup><col style="width:18.5%"><col style="width:6.4%"><col style="width:46.0%"><col style="width:29.1%"></colgroup>
+<colgroup><col style="width:18.1%"><col style="width:6.4%"><col style="width:46.1%"><col style="width:29.4%"></colgroup>
 
 <thead>
 <tr>
@@ -550,9 +550,9 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;"><code>grapheme("x") \\ ["x"]</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>str._printf("%5d", 42)</code></td>
+<td style="text-align: left;"><code>f"%5d".(42)</code></td>
 <td style="text-align: left;">is</td>
-<td style="text-align: left;"><code>" 42"</code> (<code>format.sprintf</code>, found without a <code>use</code>)</td>
+<td style="text-align: left;"><code>" 42"</code> (a format, called with the value)</td>
 <td style="text-align: left;"><code class="long">my(s= str(42)); " " ~* (5 - #s) ~ s \\ "   42"</code> (by hand)</td>
 </tr>
 <tr>
@@ -669,7 +669,7 @@ the template parser reads; <code>pack(r, t)</code>, the simple version (spec §5
 the template parser reads, and the <code>template</code> value (<code>t{…}</code>, <code>template(s)</code>, the join <code>t{[t, u]}</code>;
 <code>~</code> and <code>~*</code> of templates are an error, spec §5d).</p>
 <div class="tw"><table>
-<colgroup><col style="width:23.6%"><col style="width:5.3%"><col style="width:47.7%"><col style="width:23.5%"></colgroup>
+<colgroup><col style="width:23.7%"><col style="width:5.3%"><col style="width:47.4%"><col style="width:23.6%"></colgroup>
 
 <thead>
 <tr>
@@ -737,7 +737,7 @@ the template parser reads, and the <code>template</code> value (<code>t{…}</co
 <tr>
 <td style="text-align: left;"><code>P"%d"</code></td>
 <td style="text-align: left;">—</td>
-<td style="text-align: left;"><code class="long">1:1 error not in the core yet: prefixed literal 'P"…"'</code> (a format is <code>f"…"</code>, to come)</td>
+<td style="text-align: left;"><code class="long">1:1 error not in the core yet: prefixed literal 'P"…"'</code> (a format is <code>f"…"</code>)</td>
 <td style="text-align: left;">—</td>
 </tr>
 </tbody>
