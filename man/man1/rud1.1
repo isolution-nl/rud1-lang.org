@@ -11,7 +11,7 @@ FILE] [ARG...]
 .PP
 \f[B]rud1\f[R] [\-q|\-q0] [\-p.repl.NAME=S...]
 .PP
-\f[B]rud1\f[R] \-w[=n] [\-e SRC | FILE]
+\f[B]rud1\f[R] \-w[=n|=layout] [\-e SRC | FILE]
 .PP
 \f[B]rud1\f[R] \-\-explain [ID [FILE]]
 .SH DESCRIPTION
@@ -59,7 +59,10 @@ the lines of that form at most N columns where one can be broken (100):
 what fits stands on one line, what does not an item a line, its comma
 first
 .TP
-\f[B]\-w=layout, \-w=lean, \-w=latex, \-\-check\-style[=error]\f[R]
+\f[B]\-w=layout, \-\-wet=layout\f[R]
+the normalized layout only, without the light steps (prog.layout.rud)
+.TP
+\f[B]\-w=lean, \-w=latex, \-\-check\-style[=error]\f[R]
 rud1_by_lean\(aqs (refused: not in the core)
 .TP
 \f[B]\-\-core\f[R]

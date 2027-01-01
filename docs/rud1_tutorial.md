@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -41,7 +41,7 @@ my
   ]
 );
 my(age(m, year)= year - m[born:].v);
-say([[m[name:].v, age(m, 2026)] | m <- family]);
+say([[m[name:].v, age(m, 2026)] |m <- family]);
 ```
 
 ```text
@@ -55,7 +55,7 @@ placeholders `_1` to `_3`:
 ```text
 ? my
   ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]
-  , family= [ [name: _1, born: _2, nr: _3] |@ people ]
+  , family= [ [name: _1, born: _2, nr: _3] |@people ]
   );
 ```
 
@@ -124,7 +124,7 @@ Shamir's trick: hide the secret as the constant term of a polynomial, hand out p
 my
 ( secret= 3
 , f(x)= secret + 5*x + 7*x^2
-, shares= [[x, f(x)] | x <- [1, 2, 3]]
+, shares= [[x, f(x)] |x <- [1, 2, 3]]
 );
 say(shares);
 ```
@@ -141,7 +141,7 @@ at 0 is the secret. In exact fractions, Lagrange's formula fits on a screen:
 my
 ( secret= 3                                \\ as above
 , f(x)= secret + 5*x + 7*x^2
-, shares= [[x, f(x)] | x <- [1, 2, 3]]
+, shares= [[x, f(x)] |x <- [1, 2, 3]]
 , at_zero(pts)=
   fold
   ( pts
@@ -189,7 +189,7 @@ my
   if
   ( [key](r) == ["who"]
   , has(here, r[who:].v)
-  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
+  , #[1 |p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
@@ -226,7 +226,7 @@ my
   if
   ( [key](r) == ["who"]
   , has(here, r[who:].v)
-  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
+  , #[1 |p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 my(groups= [["Bob", "Cas"], ["Dee", "Cas"], ["Ann"]]);
@@ -257,7 +257,7 @@ my
   if
   ( [key](r) == ["who"]
   , has(here, r[who:].v)
-  , #[1 | p <- r[of:].v, ._self(p, here)] >= r[any:].v
+  , #[1 |p <- r[of:].v, ._self(p, here)] >= r[any:].v
   )
 );
 @[ ["Bob", "Cas"], ["Dee", "Cas"], ["Ann"] ]
@@ -282,7 +282,7 @@ my
 , a= Mod(1618033988749894848, p)          \\ of the golden ratio
 , b= Mod(1414213562373095048, p)          \\ of the square root of 2
 , f(x)= secret + a*x + b*x^2
-, shares= [[x, f(x)] | x <- [1, 2, 3]]
+, shares= [[x, f(x)] |x <- [1, 2, 3]]
 , at_zero(pts)=
   fold
   ( pts
@@ -369,13 +369,13 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 [rud1]
 my
 ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
-, family= [ [name: _1, born: _2, nr: _3] |@ people ]
+, family= [ [name: _1, born: _2, nr: _3] |@people ]
 , p= 2^61 - 1
 , secret= Mod(floor(exp(1) * 10^17), p)       \\ e: 271828182845904523
 , a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
 , b= Mod(floor(sqrt(2) * 10^18), p)           \\ 1414213562373095048
 , f(x)= secret + a*x + b*x^2
-, holders= [[name: m[name:].v, x: m[nr:].v] | m <- family]
+, holders= [[name: m[name:].v, x: m[nr:].v] |m <- family]
 );
 
 for
@@ -445,8 +445,8 @@ answer within two seconds ends that task with an error instead of a wait forever
 [rud1]
 my
 ( people= [ ["Ann", 1961, 1], ["Bob", 1990, 2], ["Cas", 1993, 3] ]   \\ as in step 2
-, family= [ [name: _1, born: _2, nr: _3] |@ people ]
-, holders= [m[name:].v | m <- family]
+, family= [ [name: _1, born: _2, nr: _3] |@people ]
+, holders= [m[name:].v |m <- family]
 , ask(name)= fs.read(name ~ ".share")
 );
 
@@ -524,7 +524,7 @@ a comprehension.
 [rud1]
 use(html);
 my(holders= ["Ann", "Bob", "Cas <the brave>", "Dee & co"]);
-say(html([tag: ul, part: [[tag: li, part: h] | h <- holders]]));
+say(html([tag: ul, part: [[tag: li, part: h] |h <- holders]]));
 ```
 
 ```text

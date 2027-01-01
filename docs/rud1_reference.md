@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -443,7 +443,7 @@ whether a is less than b, comparable items only (a str and a number never: an op
 <a id="op-3c-2d"></a>
 ### `x <- L` (operators)
 
-a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \| x \<- L\]; of a dictionary an element is key and value together, x.k and x.v: \[x.v \| x \<- \[a: 1, b: 2\]\] is \[1,2\], and \[k, v\] \<- d names both; x\<-1 lexes as one, x \< -1 is the comparison
+a generator: x takes each element of L in turn, in for(x \<- L, …) and \[f(x) \|x \<- L\]; of a dictionary an element is key and value together, x.k and x.v: \[x.v \|x \<- \[a: 1, b: 2\]\] is \[1,2\], and \[k, v\] \<- d names both; x\<-1 lexes as one, x \< -1 is the comparison
 
 <a id="op-3c-3c"></a>
 ### `x << n` (operators)
@@ -503,7 +503,7 @@ x= x \>\> e: x a mut name or a place, evaluated once
 <a id="op-3e-3e-5b-6a-5d"></a>
 ### `M >>[j]` (operators)
 
-the element j of each row of the matrix M, \[r\[j\] \| r \<- M\]: \[\[1,2\], \[3,4\]\] \>\>\[1\] is \[2,4\]; j an index as v\[j\] takes, a range too
+the element j of each row of the matrix M, \[r\[j\] \|r \<- M\]: \[\[1,2\], \[3,4\]\] \>\>\[1\] is \[2,4\]; j an index as v\[j\] takes, a range too
 
 <a id="op-3e-3e-6f-70"></a>
 ### `a >>op s` (operators)
@@ -642,12 +642,12 @@ x= x \^ e: x a mut name or a place, evaluated once
 <a id="_1"></a>
 ### `_1, _2, …` (operators)
 
-the arguments of the function without a name around it, where a function is asked for: select(\[1, 2, 3\], \_1 \> 1), fold(\[1, 2, 3\], \_1 + \_2, 0); in a method and a caster the value it is for, in a walk the item, \[\_1 \* 2 \| \[1, 2, 3\]\]; \^\_1 the \_1 one function further out
+the arguments of the function without a name around it, where a function is asked for: select(\[1, 2, 3\], \_1 \> 1), fold(\[1, 2, 3\], \_1 + \_2, 0); in a method and a caster the value it is for, in a walk the item, \[\_1 \* 2 \|\[1, 2, 3\]\]; \^\_1 the \_1 one function further out
 
 <a id="_n"></a>
 ### `_n` (operators)
 
-the count of the items a walk has read, 1 at the first: for(line \<- stdin, print(\_n, "\\t", line)), \[\[\_n, \_1\] \| \["a", "b"\]\]; of a handle all that was read from it; \^\_n that of the walk around
+the count of the items a walk has read, 1 at the first: for(line \<- stdin, print(\_n, "\\t", line)), \[\[\_n, \_1\] \|\["a", "b"\]\]; of a handle all that was read from it; \^\_n that of the walk around
 
 <a id="_perlish"></a>
 ### `_perlish` (_perlish)
@@ -687,16 +687,16 @@ True when both bools are, b evaluated only when a is True
 <a id="apply"></a>
 ### `apply(L, f)` (lists)
 
-f of each element of L, lazily, as \[f(x) \| x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
+f of each element of L, lazily, as \[f(x) \|x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
 
 ```
 ? my(L= [1, 2, 3]); apply(L, (x) -> x^2)
 > [1,4,9]
-? my(L= [1, 2, 3]); [x^2 | x <- L]
+? my(L= [1, 2, 3]); [x^2 |x <- L]
 > [1,4,9]
 ? my(d= [b: 2, a: 1]); apply(d, (e) -> e.v + 1)
 > [b:3,a:2]
-? my(d= [b: 2, a: 1]); [e.v + 1 | e <- d]
+? my(d= [b: 2, a: 1]); [e.v + 1 |e <- d]
 > [3,2]
 ```
 
@@ -788,7 +788,7 @@ Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '\_spl
 
 - lower(x) → str.\[case: lower\](x) -- of a \[byte\] A to Z only
 - upper(x) → str.\[case: upper\](x) -- of a \[byte\] a to z only
-- splitw(s) → \[w \| w \<- split(s, re"\\s+"), "" != w\] -- the parts between white space, none empty
+- splitw(s) → \[w \|w \<- split(s, re"\\s+"), "" != w\] -- the parts between white space, none empty
 
 <a id="ber"></a>
 ### `ber` (types)
@@ -991,7 +991,7 @@ f with the elements of L as its arguments, f(@L)
 <a id="cat"></a>
 ### `cat(L)` (program)
 
-one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat(\[,\]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: \[h \<- \[open(p) \| p \<- L\], line \<- h\]
+one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat(\[,\]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: \[h \<- \[open(p) \|p \<- L\], line \<- h\]
 
 ```
 ? #[str](cat([,]))
@@ -1005,7 +1005,7 @@ Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.handle`](#__CORE__.handle),
 
 currencies of ISO 4217, each a type of decimals of its own
 
-A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix: ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator (to come) from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
+A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix: ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator (to come) from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \|c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
 ### `ceil(real x, num step= 1)` (numbers)
@@ -1574,7 +1574,7 @@ an html as it is; an element, a list of them, or any other value, as the parts o
 ```
 ? use(html); str(html(["1 < 2 ", [tag: i, part: "x"]]))
 > "1 &lt; 2 <i>x</i>"
-? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x <- L]]))
+? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] |x <- L]]))
 > "<ul><li>2</li><li>3.5</li></ul>"
 ```
 
@@ -2187,7 +2187,7 @@ Calls: [`for`](#for), [`reference.cut`](#reference.cut), [`reference.walk`](#ref
 
 each match of the template r in s, a regex or a t{…}, by its place, its length and its captures: from place i
 
-on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m.pos, m.len\] \| m \<- reference.walk("caaba", re"a\*")\]  \> \[\[0,0\], \[1,2\], \[4,1\]\]  ? use(reference); \[m.\_1.text \| m \<- reference.walk("ab, cd", re"(\\w+)")\]  \> \["ab","cd"\]
+on, the first one that match finds behind at least i units; an empty one right behind the last match is none. By a regex for an s of at most 1000 units, as many as a regex counts  ? use(reference); \[\[m.pos, m.len\] \|m \<- reference.walk("caaba", re"a\*")\]  \> \[\[0,0\], \[1,2\], \[4,1\]\]  ? use(reference); \[m.\_1.text \|m \<- reference.walk("ab, cd", re"(\\w+)")\]  \> \["ab","cd"\]
 
 Calls: [`if`](#if), [`match`](#match), [`or`](#or), [`regex`](#regex), [`str`](#str), [`template`](#template), [`while`](#while)
 
@@ -2401,20 +2401,20 @@ Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE_
 <a id="select"></a>
 ### `select(L, f)` (lists)
 
-the elements of L for which f holds, lazily, as \[x \| x \<- L, f(x)\]; apply(select(L, f), g) as \[g(x) \| x \<- L, f(x)\] (gp's select)
+the elements of L for which f holds, lazily, as \[x \|x \<- L, f(x)\]; apply(select(L, f), g) as \[g(x) \|x \<- L, f(x)\] (gp's select)
 
 ```
 ? my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)
 > [2,4]
-? my(L= [1, 2, 3, 4]); [x | x <- L, 0 == x % 2]
+? my(L= [1, 2, 3, 4]); [x |x <- L, 0 == x % 2]
 > [2,4]
 ? my(L= [1, 2, 3, 4]); apply(select(L, (x) -> 0 == x % 2), (x) -> x^2)
 > [4,16]
-? my(L= [1, 2, 3, 4]); [x^2 | x <- L, 0 == x % 2]
+? my(L= [1, 2, 3, 4]); [x^2 |x <- L, 0 == x % 2]
 > [4,16]
 ? my(d= [a: 1, b: 2]); select(d, (e) -> 1 < e.v)
 > [b:2]
-? my(d= [a: 1, b: 2]); [e | e <- d, 1 < e.v]
+? my(d= [a: 1, b: 2]); [e |e <- d, 1 < e.v]
 > [b:2]
 ```
 
@@ -2538,7 +2538,7 @@ A module: use(sql) gives the type sql, a statement: a text known when compiled w
 one statement of the parts, each a name (sql.table, sql.column) or a sql, word between them; the values of each stay beside it, in their order; L.\_join(", ") of such a list is it
 
 ```
-? use(sql); my(q= [sql("id = ?", [x]) | x <- [7, 9]]._join(" OR ")); [str(q), q[value:].v]
+? use(sql); my(q= [sql("id = ?", [x]) |x <- [7, 9]]._join(" OR ")); [str(q), q[value:].v]
 > ["id = ? OR id = ?", [7,9]]
 ? use(sql); str(sql.join(sql(", "), [sql.column("id"), sql.column("name")]))
 > "\"id\", \"name\""
@@ -2910,7 +2910,7 @@ Calls: [`__CORE__.stepped`](#__CORE__.stepped), [`ceil`](#ceil), [`floor`](#floo
 declares a type: type id= new uint one of its own, type point= new \[x: int, y: int\] a record, type name= int \| str either of two; type name= alias str another name for the same type, its values strs as before; type port= u16 \[http: 80, https: 443\] an enum, names for values, a value left out the next one: my(port p= http) takes a name where a port is asked for, port.http is it anywhere, \[port\] a list of them, p \<- port() walks all; a text is no name of an enum, a program that reads names writes the caster
 
 ```
-? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <- port(), str(p) == _1][0] }; my(s= "http"); [port(s), uint(port(s))]
+? type port= u16 [http: 80, https: 443]; .port. { str= [p |p <- port(), str(p) == _1][0] }; my(s= "http"); [port(s), uint(port(s))]
 > [http,80]
 ```
 
@@ -3605,7 +3605,7 @@ Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__COR
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
 
-the items of the handle h to its end as a list, \[str\](h) and \[x \| x \<- h\]: the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left; chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x)
+the items of the handle h to its end as a list, \[str\](h) and \[x \|x \<- h\]: the rest read as h.\_read() gives it (at most h.\[read.max:\].v bytes), then cut into its items by its separator, each as str(h) gives it; \[,\] at the end of input, no item left; chomped True each without its line end, which is no part of a number, \[uint\](h); f, where given, of each: a \[T\] slot's cast T(x)
 
 Calls: [`__CORE__.at_eod`](#__CORE__.at_eod), [`__CORE__.has_name`](#__CORE__.has_name), [`__CORE__.in_time`](#__CORE__.in_time), [`__CORE__.lines_handle`](#__CORE__.lines_handle), [`__CORE__.no_eol`](#__CORE__.no_eol), [`and`](#and), [`for`](#for), [`if`](#if), [`is_defined`](#is_defined), [`or`](#or), [`str`](#str)
 
@@ -3946,6 +3946,13 @@ the kind of x as a message names it: "a bool", "a str", "a list", "a \[byte\]", 
 
 Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
+<a id="__CORE__.laid"></a>
+### `__CORE__.laid(r, g)` (__CORE__)
+
+the record r with the parts of g laid over it, as base.\[@given\] and server.\[port: 8080\](given) do; g itself where it is no record
+
+Calls: [`for`](#for), [`if`](#if)
+
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)` (__CORE__)
 
@@ -4260,6 +4267,25 @@ an option as the usage line and a message write it: -n, else --name
 
 Calls: [`if`](#if)
 
+<a id="__CORE__.option_at"></a>
+### `__CORE__.option_at(r, x)` (__CORE__)
+
+the value of the option x in the record r
+
+<a id="__CORE__.options_known"></a>
+### `__CORE__.options_known(r, names, why)` (__CORE__)
+
+the record r of options, f.\[@r\], each of whose names is one of names (null: not known here which there are); why: what the error says up to the name
+
+Calls: [`error`](#error), [`if`](#if)
+
+<a id="__CORE__.options_left"></a>
+### `__CORE__.options_left(r, names)` (__CORE__)
+
+the record r of options without those of names, which the call itself gives, f.\[@r\](1, k: 3)
+
+Calls: [`__CORE__.options_known`](#__CORE__.options_known), [`for`](#for), [`if`](#if)
+
 <a id="__CORE__.others"></a>
 ### `__CORE__.others(k)` (__CORE__)
 
@@ -4339,7 +4365,7 @@ Calls: [`while`](#while)
 <a id="__CORE__.random"></a>
 ### `__CORE__.random(L, seed, grid)` (__CORE__)
 
-L.\_random(seed: s): the source of draws from the list L, a handle: r.\_shift(n) the next n draws, a list, r.\_shift() the next one; as every handle for(x \<- r, …) reads one a round, without end, \[x \| x \<- r\] is all it will give, drawn as asked for, split(r, 6) the same by six, uint(r), str(r) the next one by its type; each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
+L.\_random(seed: s): the source of draws from the list L, a handle: r.\_shift(n) the next n draws, a list, r.\_shift() the next one; as every handle for(x \<- r, …) reads one a round, without end, \[x \|x \<- r\] is all it will give, drawn as asked for, split(r, 6) the same by six, uint(r), str(r) the next one by its type; each element as likely (no modulo bias), whether drawn before or not; with seed: the same draws each time (ChaCha20, RFC 8439, keyed by the SHA-256 of str(s)); without it by the system's entropy, never the same twice; a range \[a .. b\] is drawn from by its ends, never walked; with grid: q, real numbers from a to b, b left out: a + (b - a) p/q, p a whole number from 0 to q - 1, each as likely, exact rationals
 
 ```
 ? my(dice= [1 .. 6]._random(seed: 42)); dice._shift(5)

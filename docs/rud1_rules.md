@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 
@@ -35,9 +35,9 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | Without the call they make a function that is set so | `my(top= sort.[by: -_1, size: 2]); top([1, 3, 2])` | `[3,2]` |
 | A format is called with what goes into its fields | `my(row= f"%3d %s"); row(7, "swans")` | `  7 swans` |
 | `_1` is an argument of the function around it, `_2` the next | `fold([1, 2, 3], _1 + _2, 0)` | `6` |
-| `_n` counts the items of a walk | `[[_n, _1] \| ["a", "b"]]` | `[[1,"a"], [2,"b"]]` |
+| `_n` counts the items of a walk | `[[_n, _1] \|["a", "b"]]` | `[[1,"a"], [2,"b"]]` |
 | A function has a case for each type, and for each number of arguments | `my(area(rat side)= side^2, area(rat width, rat height)= width * height); [area(3), area(3, 4)]` | `[9,12]` |
-| A type of your own is walked as a list is, once it says how many and which | `type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x \| x <- road([song: ["Come", "Sun"]])]` | `[4,3]` |
+| A type of your own is walked as a list is, once it says how many and which | `type road= new [song: [str]]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); [#x \|x <- road([song: ["Come", "Sun"]])]` | `[4,3]` |
 | A type of your own has parts it works out when asked | `type pace= new [m: nat, s: nat]; .pace. { speed= _1[m:].v / _1[s:].v }; pace([m: 100, s: 8]).speed` | `12.5` |
 | One `match`: the place says what it gives, a yes or no, or what the parts in ( ) took | `my([name, port]= match("web 80", re"^(\w+)\ (\d+)$")); say(name, " at ", port)` | `web at 80` |
 | Nothing is written to disk until you ask for it | `rud1 -w=1 program.rud` | it writes |
@@ -51,7 +51,7 @@ Exceptions put people off, so we want them gone by version 2.0.0. These are left
 | 1 | A slot casts by itself where nothing can fail | a list never goes into a text | `my(L= ["a"]); my(str s= L); s` | an error |
 | 2 | A slot casts a name | but no literal; a number in the slot of another number is fine | `my(str s= 42); s` | an error |
 | 3 | `x.f()` is `f(x)` | but only `f(x)` casts | `my(greet(str name)= "Hi " ~ name); my(n= 42); n.greet()` | an error |
-| 4 | An effect inside a list is an error | but not where the list is a statement of its own | `my(L= [say(_1) \| [1, 2]]); L` | an error |
+| 4 | An effect inside a list is an error | but not where the list is a statement of its own | `my(L= [say(_1) \|[1, 2]]); L` | an error |
 | 5 | A value that goes nowhere is an error | but `sort(L);` writes back to an `L` that may change | `my.mut(L= [3, 1]); sort(L); L` | `[1,3]` |
 | 6 | A type can be narrowed by a pattern ○ | but only a text | `type word= str {re"^\S+$"};` | ○ |
 | 7 | A name without a value yet can't be used | but you can ask whether it has one | `my.mut(nat n); if(#sys.arg, n= 1); is_defined(n)` | `False` |

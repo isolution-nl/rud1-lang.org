@@ -977,7 +977,7 @@ Showing it whole ends the program
 \f[CR]\(ha\f[R] before a name is the outer\-name prefix, and
 \f[CR]v[\(ha1]\f[R] is the compile error \(dq\(aq\(ha\(aq needs a
 name\(dq.
-Write \f[CR][v[i] | i <\- [0..#v\-1], 1 != i]\f[R].
+Write \f[CR][v[i] |i <\- [0..#v\-1], 1 != i]\f[R].
 .IP "31." 4
 \f[B]\f[CB]0177\f[B] is an error, octal is \f[CB]\(rso{177}\f[B].\f[R]
 Perl reads \f[CR]0177\f[R] as 127 in source and as 177 from a string, gp
@@ -1269,8 +1269,8 @@ points at the call of \f[CR]max\f[R].
 Nor is a \f[CR]bool\f[R] a number in arithmetic: \f[CR]True + 1\f[R] is
 a compile error that shows the rewrite, \f[CR]uint(u1(True)) + 1\f[R],
 and \f[CR]sum([True, True])\f[R] an \f[CR]error\f[R] that names the
-count of the trues, \f[CR]#[b | b <\- L, b]\f[R]; a count is
-\f[CR]#[x | x <\- L, p(x)]\f[R].
+count of the trues, \f[CR]#[b |b <\- L, b]\f[R]; a count is
+\f[CR]#[x |x <\- L, p(x)]\f[R].
 .IP "58." 4
 \f[B]\f[CB]defer\f[B] evaluates its call\(aqs arguments where the
 \f[CB]defer\f[B] is met, a \f[CB]mut\f[B] when it runs.\f[R]
@@ -1344,6 +1344,8 @@ program is a block whose braces are not written, so
 \f[CR]defer(say(\(dqend\(dq)); 5\f[R] writes \f[CR]end\f[R] and shows
 \f[CR]5\f[R], as \f[CR]{ defer(say(\(dqend\(dq)); 5 }\f[R] does: the
 last \f[CR]defer\f[R] met runs first.
+The body of a function is one too, with or without braces:
+\f[CR]my(f(x)= (._defer(say(\(dqleft\(dq)); x + 1));\f[R].
 There is \f[CR]END{ \&... }\f[R] too (and \f[CR]BEGIN{ \&... }\f[R],
 \f[CR]INIT{ \&... }\f[R] for what comes first); it runs after the
 \f[CR]defer\f[R]s, the last \f[CR]END\f[R] met first.
@@ -1376,8 +1378,8 @@ one too many is an error, where Perl drops it.
 Python and gp \f[CR]n<\-1\f[R] is \f[CR]n < \-1\f[R] (Perl 5.44, Python
 3.15, gp 2.19.0: with \f[CR]n\f[R] at $\f[CR]\-5\f[R]$ true, run).
 In rud1 \f[CR]<\-\f[R] is one token, the arrow of a generator
-(\f[CR][x | x <\- L]\f[R]), so \f[CR]if(n<\-1, \&...)\f[R] is the
-compile error
+(\f[CR][x |x <\- L]\f[R]), so \f[CR]if(n<\-1, \&...)\f[R] is the compile
+error
 \f[CR]a generator \(aqx <\- L\(aq stands in a comprehension or first in \(aqfor\(aq; for a comparison with a negative number write \(aqn < \-1\(aq\f[R].
 With the blank, \f[CR]n < \-1\f[R], it is the comparison.
 .IP "68." 4
@@ -1440,16 +1442,16 @@ reads a number as a truth, a comparison never does.
 .IP "73." 4
 \f[B]An element of a dictionary is its key and value together.\f[R] A
 key is data too, so no walk drops it silently.
-In \f[CR][\&... | x <\- d]\f[R] and \f[CR]for(x <\- d, \&...)\f[R] the
+In \f[CR][\&... |x <\- d]\f[R] and \f[CR]for(x <\- d, \&...)\f[R] the
 \f[CR]x\f[R] has two parts, the key \f[CR]x.k\f[R] and the value
 \f[CR]x.v\f[R]:
-\f[CR]say([x.k \(ti \(dq!\(dq | x <\- [foo: 42, bar: 1]], [x.v + 1 | x <\- [foo: 42, bar: 1]])\f[R]
+\f[CR]say([x.k \(ti \(dq!\(dq |x <\- [foo: 42, bar: 1]], [x.v + 1 |x <\- [foo: 42, bar: 1]])\f[R]
 is \f[CR][\(dqfoo!\(dq,\(dqbar!\(dq][43,2]\f[R].
 A list takes the element with its key, so a selection stays a
-dictionary: \f[CR]say([_1 | [foo: 42, bar: 1], _1.v > 1])\f[R] is
+dictionary: \f[CR]say([_1 |[foo: 42, bar: 1], _1.v > 1])\f[R] is
 \f[CR][foo:42]\f[R].
 An operator takes it for neither part:
-\f[CR]say([_1 + 1 | [foo: 42]])\f[R] is a compile error that shows
+\f[CR]say([_1 + 1 |[foo: 42]])\f[R] is a compile error that shows
 \f[CR]_1.v + 1\f[R].
 Two dictionaries are \f[CR]==\f[R] whatever the order of their keys,
 \f[CR]===\f[R] takes the order too:

@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-not-yet-implemented">rud1: what is to come</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p>First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.</p>
 <h2 id="the-larger-steps">The larger steps</h2>
 <ul>
@@ -489,7 +489,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>#[x | x &lt;- [1..oo]]</code></td>
+<td style="text-align: left;"><code>#[x |x &lt;- [1..oo]]</code></td>
 <td style="text-align: left;">is</td>
 <td style="text-align: left;"><code>oo</code>: a comprehension that only maps a range without an end has its length, <code>+oo</code>, without a walk; with a condition it is walked, without an end; a range of floats, a list of steps are walked</td>
 <td style="text-align: left;"><code>#[1..oo] &gt; 1000 \\ True</code></td>
@@ -503,7 +503,7 @@ the type pass of spec §10 adds beyond that (dispatch, variants, binding by type
 </tbody>
 </table></div>
 <ul>
-<li>(c) <code class="long">[rud1] my(v= [10, 20, 30]); [v[i] | i &lt;- [0..#v-1], 1 != i] \\ [10,30]</code></li>
+<li>(c) <code class="long">[rud1] my(v= [10, 20, 30]); [v[i] |i &lt;- [0..#v-1], 1 != i] \\ [10,30]</code></li>
 </ul>
 <p>The comprehensions with <code>#a-1</code> are an <code>error</code> for an empty list (<code>uint - uint</code> below 0).</p>
 <h2 id="strings-spec-7a-5a">Strings (spec §7a, §5a)</h2>
@@ -817,7 +817,7 @@ strict; <code>||</code> ("or else") says that the first one wins:</p>
 </tbody>
 </table></div>
 <ul>
-<li>(a) <code class="long">[rud1] my(divisors(n)= [d | d &lt;- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
+<li>(a) <code class="long">[rud1] my(divisors(n)= [d |d &lt;- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]</code></li>
 </ul>
 <p>Certified modules and capabilities (spec §9b) are to come; there is no form to try
 beyond <code>use</code>.</p>

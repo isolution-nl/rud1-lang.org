@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. Its examples run today too; the document "What is to come"
 lists what does not.</em></p>
@@ -825,7 +825,7 @@ stays out of the result (but entry 17).</li>
 the program (<code>we exited &lt;missing(…)&gt;</code>); <code>is_defined(r[name:].v)</code> on it works.</li>
 <li><strong>gp's <code>v[^i]</code> has no counterpart.</strong> In gp <code>[10, 20, 30][^2]</code> is <code>[10, 30]</code> (run); here
 <code>^</code> before a name is the outer-name prefix, and <code>v[^1]</code> is the compile error "'^' needs
-a name". Write <code class="long">[v[i] | i &lt;- [0..#v-1], 1 != i]</code>.</li>
+a name". Write <code class="long">[v[i] |i &lt;- [0..#v-1], 1 != i]</code>.</li>
 <li><strong><code>0177</code> is an error, octal is <code>\o{177}</code>.</strong> Perl reads <code>0177</code> as 127 in source and as 177
 from a string, gp as 177 (run). <code>0177</code> is
 <code class="long">1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})</code>, and
@@ -975,7 +975,7 @@ signed result: <code>(4/2) - 3</code> is the <code>sint</code> -1, <code>1/2 - 3
 in the startup module, the message points at the call of <code>max</code>. Nor is a <code>bool</code> a number
 in arithmetic: <code>True + 1</code> is a compile error that shows the rewrite, <code>uint(u1(True)) + 1</code>, and
 <code>sum([True, True])</code> an <code>error</code> that names the count of the trues,
-<code>#[b | b &lt;- L, b]</code>; a count is <code>#[x | x &lt;- L, p(x)]</code>.</li>
+<code>#[b |b &lt;- L, b]</code>; a count is <code>#[x |x &lt;- L, p(x)]</code>.</li>
 <li><strong><code>defer</code> evaluates its call's arguments where the <code>defer</code> is met, a <code>mut</code> when it runs.</strong>
 <code class="long">my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };</code> writes <code>body 2</code>, then
 <code>defer 2</code> (an argument that reads a <code>mut</code> is read when the defer runs). An argument that reads no <code>mut</code> is taken where the <code>defer</code> is met. A block
@@ -1011,6 +1011,7 @@ whether its write worked, so <code>my(f(n)= (say(n); n^2)); f(3)</code> needs no
 before any read.</li>
 <li><strong>Perl's END block is a <code>defer</code> at the top level.</strong> A program is a block whose braces are not written, so
 <code>defer(say("end")); 5</code> writes <code>end</code> and shows <code>5</code>, as <code>{ defer(say("end")); 5 }</code> does: the last <code>defer</code> met runs first.
+The body of a function is one too, with or without braces: <code class="long">my(f(x)= (._defer(say("left")); x + 1));</code>.
 There is <code>END{ … }</code> too (and <code>BEGIN{ … }</code>, <code>INIT{ … }</code> for what comes first); it runs after
 the <code>defer</code>s, the last <code>END</code> met first.</li>
 </ol>
@@ -1029,7 +1030,7 @@ the text, and <code class="long">my(row= f"%3d %s"); row(7, "swans")</code> the 
 <ol start="67">
 <li><strong><code>n&lt;-1</code> is a generator, not a comparison.</strong> In C, Perl, Python and gp <code>n&lt;-1</code> is
 <code>n &lt; -1</code> (Perl 5.44, Python 3.15, gp 2.19.0: with <code>n</code> at <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>−</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">-5</annotation></semantics></math> true, run). In rud1 <code>&lt;-</code>
-is one token, the arrow of a generator (<code>[x | x &lt;- L]</code>), so <code>if(n&lt;-1, …)</code> is the compile
+is one token, the arrow of a generator (<code>[x |x &lt;- L]</code>), so <code>if(n&lt;-1, …)</code> is the compile
 error <code class="long">a generator 'x &lt;- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n &lt; -1'</code>. With the blank, <code>n &lt; -1</code>, it is the comparison.</li>
 <li><strong><code>v\2</code> is not gp's quotient.</strong> In gp <code>\</code> is the Euclidean quotient (<code>[3,9,27]\2</code>
 gives <code>[1, 4, 13]</code>, run). In rud1 a <code>\</code> after a value is the transpose,
@@ -1054,10 +1055,10 @@ condition takes a <code>bool</code> only: the same code is then <code class="lon
 same, and a <code>uint</code> and a <code>bool</code> never are, while the conversion <code>u1(True)</code> is written and gives 1 (a native <code>u1</code>, as a <code>uint</code> is far too wide for a <code>bool</code>).
 Comparing them is no question to ask: <code>say(1 == True)</code> is the compile error <code class="long">'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)</code>. In Perl and gp a truth is a number, and
 <code>1 == (1 == 1)</code> holds; in rud1 a condition (with lax conditions, <code>bool.mode</code>, above) reads a number as a truth, a comparison never does.</li>
-<li><strong>An element of a dictionary is its key and value together.</strong> A key is data too, so no walk drops it silently. In <code>[… | x &lt;- d]</code> and <code>for(x &lt;- d, …)</code> the <code>x</code>
-has two parts, the key <code>x.k</code> and the value <code>x.v</code>: <code class="long">say([x.k ~ "!" | x &lt;- [foo: 42, bar: 1]], [x.v + 1 | x &lt;- [foo: 42, bar: 1]])</code> is <code>["foo!","bar!"][43,2]</code>. A list takes
-the element with its key, so a selection stays a dictionary: <code class="long">say([_1 | [foo: 42, bar: 1], _1.v &gt; 1])</code> is <code>[foo:42]</code>. An operator takes
-it for neither part: <code>say([_1 + 1 | [foo: 42]])</code> is a compile error that shows <code>_1.v + 1</code>. Two dictionaries are
+<li><strong>An element of a dictionary is its key and value together.</strong> A key is data too, so no walk drops it silently. In <code>[… |x &lt;- d]</code> and <code>for(x &lt;- d, …)</code> the <code>x</code>
+has two parts, the key <code>x.k</code> and the value <code>x.v</code>: <code class="long">say([x.k ~ "!" |x &lt;- [foo: 42, bar: 1]], [x.v + 1 |x &lt;- [foo: 42, bar: 1]])</code> is <code>["foo!","bar!"][43,2]</code>. A list takes
+the element with its key, so a selection stays a dictionary: <code class="long">say([_1 |[foo: 42, bar: 1], _1.v &gt; 1])</code> is <code>[foo:42]</code>. An operator takes
+it for neither part: <code>say([_1 + 1 |[foo: 42]])</code> is a compile error that shows <code>_1.v + 1</code>. Two dictionaries are
 <code>==</code> whatever the order of their keys, <code>===</code> takes the order too: <code class="long">say([[a: 1, b: 2] == [b: 2, a: 1], [a: 1, b: 2] === [b: 2, a: 1]])</code> is <code>[True,False]</code>.</li>
 </ol>
 </body>

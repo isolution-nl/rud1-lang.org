@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs as shown. What is to come is listed in the document "What is to come".</em></p>
@@ -227,7 +227,7 @@ it is; its value keeps all 31 digits, and <code>%d</code> writes them.</p>
   ]
 );
 my(age(m, year)= year - m[born:].v);
-say([[m[name:].v, age(m, 2026)] | m &lt;- family]);</code></td><td class="r"></td></tr>
+say([[m[name:].v, age(m, 2026)] |m &lt;- family]);</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code class="long">[[&quot;Ann&quot;,65], [&quot;Bob&quot;,36], [&quot;Cas&quot;,33]]</code></pre>
 <p>The names <code>name</code>, <code>born</code> and <code>nr</code> are written three times. Once the records are plain, the same
@@ -236,7 +236,7 @@ placeholders <code>_1</code> to <code>_3</code>:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my
 ( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]
-, family= [ [name: _1, born: _2, nr: _3] |@ people ]
+, family= [ [name: _1, born: _2, nr: _3] |@people ]
 );</code></td><td class="r"></td></tr>
 </table></div>
 <p>Records like these also come ready-made from a database: a query gives one record per row,
@@ -276,7 +276,7 @@ Shamir's trick: hide the secret as the constant term of a polynomial, hand out p
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( secret= 3
 , f(x)= secret + 5*x + 7*x^2
-, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+, shares= [[x, f(x)] |x &lt;- [1, 2, 3]]
 );
 say(shares);</code></td><td class="r"></td></tr>
 </table></div>
@@ -287,7 +287,7 @@ at 0 is the secret. In exact fractions, Lagrange's formula fits on a screen:</p>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( secret= 3                                \\ as above
 , f(x)= secret + 5*x + 7*x^2
-, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+, shares= [[x, f(x)] |x &lt;- [1, 2, 3]]
 , at_zero(pts)=
   fold
   ( pts
@@ -327,7 +327,7 @@ A rule is a record, built by two small functions, and judged by a third:</p>
   if
   ( [key](r) == [&quot;who&quot;]
   , has(here, r[who:].v)
-  , #[1 | p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
+  , #[1 |p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
   )
 );
 my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
@@ -358,7 +358,7 @@ an argument of <code>meets(…)</code>, which asks for a value and no function:<
   if
   ( [key](r) == [&quot;who&quot;]
   , has(here, r[who:].v)
-  , #[1 | p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
+  , #[1 |p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
   )
 );
 my(groups= [[&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;]]);
@@ -386,7 +386,7 @@ for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));</code></td><td cla
   if
   ( [key](r) == [&quot;who&quot;]
   , has(here, r[who:].v)
-  , #[1 | p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
+  , #[1 |p &lt;- r[of:].v, ._self(p, here)] &gt;= r[any:].v
   )
 );
 @[ [&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;] ]
@@ -406,7 +406,7 @@ arithmetic follows it; a division is the inverse modulo <code>p</code>, and the 
 , a= Mod(1618033988749894848, p)          \\ of the golden ratio
 , b= Mod(1414213562373095048, p)          \\ of the square root of 2
 , f(x)= secret + a*x + b*x^2
-, shares= [[x, f(x)] | x &lt;- [1, 2, 3]]
+, shares= [[x, f(x)] |x &lt;- [1, 2, 3]]
 , at_zero(pts)=
   fold
   ( pts
@@ -468,13 +468,13 @@ program, so rud1 first runs dry: it shows what it would write and writes nothing
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
-, family= [ [name: _1, born: _2, nr: _3] |@ people ]
+, family= [ [name: _1, born: _2, nr: _3] |@people ]
 , p= 2^61 - 1
 , secret= Mod(floor(exp(1) * 10^17), p)       \\ e: 271828182845904523
 , a= Mod(floor((1 + sqrt(5))/2 * 10^18), p)   \\ φ: 1618033988749894848 (golden ratio)
 , b= Mod(floor(sqrt(2) * 10^18), p)           \\ 1414213562373095048
 , f(x)= secret + a*x + b*x^2
-, holders= [[name: m[name:].v, x: m[nr:].v] | m &lt;- family]
+, holders= [[name: m[name:].v, x: m[nr:].v] |m &lt;- family]
 );
 
 for
@@ -523,8 +523,8 @@ answer within two seconds ends that task with an error instead of a wait forever
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
 ( people= [ [&quot;Ann&quot;, 1961, 1], [&quot;Bob&quot;, 1990, 2], [&quot;Cas&quot;, 1993, 3] ]   \\ as in step 2
-, family= [ [name: _1, born: _2, nr: _3] |@ people ]
-, holders= [m[name:].v | m &lt;- family]
+, family= [ [name: _1, born: _2, nr: _3] |@people ]
+, holders= [m[name:].v |m &lt;- family]
 , ask(name)= fs.read(name ~ &quot;.share&quot;)
 );
 
@@ -584,7 +584,7 @@ a comprehension.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html);
 my(holders= [&quot;Ann&quot;, &quot;Bob&quot;, &quot;Cas &lt;the brave&gt;&quot;, &quot;Dee &amp; co&quot;]);
-say(html([tag: ul, part: [[tag: li, part: h] | h &lt;- holders]]));</code></td><td class="r"></td></tr>
+say(html([tag: ul, part: [[tag: li, part: h] |h &lt;- holders]]));</code></td><td class="r"></td></tr>
 </table></div>
 <pre class="text"><code class="long">&lt;ul&gt;&lt;li&gt;Ann&lt;/<wbr>li&gt;&lt;li&gt;Bob&lt;/<wbr>li&gt;&lt;li&gt;Cas &amp;lt;the brave&gt;&lt;/<wbr>li&gt;&lt;li&gt;Dee &amp;amp; co&lt;/<wbr>li&gt;&lt;/<wbr>ul&gt;</code></pre>
 <p>Nothing lets text into the page unescaped, and there is no tag <code>script</code> or

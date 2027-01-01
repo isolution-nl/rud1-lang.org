@@ -1,6 +1,6 @@
 # rud1: what is to come
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.
 
@@ -117,10 +117,10 @@ The names of the binary operators run: `[rud1] _+_(1, 2) \\ 3`.
 | `2^0.5` | to come | `we exited <error("2 ^ 0.5: an exponent that is not whole is not in the core yet")> at 1:1` (a float exponent) | — |
 | `-0.0` | to come | `0.0` (to come: a negative zero) | — |
 | `oo // 2` | to come | `we exited <error("not in the core yet: '//' with oo")> at 1:1` (also `%`, `^`, `sqrt`; the other operations on `oo` run, spec §8.1) | — |
-| `#[x \| x <- [1..oo]]` | is | `oo`: a comprehension that only maps a range without an end has its length, `+oo`, without a walk; with a condition it is walked, without an end; a range of floats, a list of steps are walked | `#[1..oo] > 1000 \\ True` |
+| `#[x \|x <- [1..oo]]` | is | `oo`: a comprehension that only maps a range without an end has its length, `+oo`, without a walk; with a condition it is walked, without an end; a range of floats, a list of steps are walked | `#[1..oo] > 1000 \\ True` |
 | `my(pow(str s, uint k)= s ~* k); "2"^3` | to come | `1:33 error '"2" ^ 3': no '^' for a str and a uint` (dispatch through the lexical scope: `^` does not see the `pow`, so it is `^` of a `str`, refused when compiled) | `"2" ~* 3 \\ "222"` |
 
-- \(c\) `[rud1] my(v= [10, 20, 30]); [v[i] | i <- [0..#v-1], 1 != i] \\ [10,30]`
+- \(c\) `[rud1] my(v= [10, 20, 30]); [v[i] |i <- [0..#v-1], 1 != i] \\ [10,30]`
 
 The comprehensions with `#a-1` are an `error` for an empty list (`uint - uint` below 0).
 
@@ -221,7 +221,7 @@ Modules run (`use(csv)`, spec §9a), and the startup module (`sum`, `max`,
 | `naming(p_= {private}); 1` | to come | `1:1 error undeclared 'naming'` | — |
 | `const(1 + 2)` | to come | `1:1 error undeclared 'const'` | — |
 
-- \(a\) `[rud1] my(divisors(n)= [d | d <- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]`
+- \(a\) `[rud1] my(divisors(n)= [d |d <- [1..n], 0 == n % d]); divisors(12) \\ [1,2,3,4,6,12]`
 
 Certified modules and capabilities (spec §9b) are to come; there is no form to try
 beyond `use`.

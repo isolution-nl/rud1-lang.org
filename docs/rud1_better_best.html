@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="good-better-best">Good, better, best</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p>As we all know, <em>better</em> is the enemy of <em>good</em>. rud1 wants to be good, and better is in the eye
 of the beholder.</p>
 <p>rud1 has a personality, and is opinionated. This file lists where its choices depart from what
@@ -646,10 +646,10 @@ warning. The braces make every number in a base findable by a search.</p>
 <h2 id="9-a-strict-bool">9. A strict <code>bool</code></h2>
 <p><code>True</code> and <code>False</code> are values of a type of their own, shown so. A <code>bool</code> is no
 number: arithmetic on it is an <code>error</code>, <code>u1(b)</code> is 0 or 1 (a native <code>u1</code>: <code>uint(b)</code> would be far too wide), and a count of the elements that
-pass a test is <code>#[x | x &lt;- L, x &gt; 3]</code>. It is not compared with a number (<code>True == 1</code> and <code>True &lt; 2</code> are an <code>error</code>, <code>True === 1</code> is <code>False</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes any value (lax conditions, the default): <code>0</code>, <code>""</code>, <code>[]</code> and an empty record are false, so gp's
+pass a test is <code>#[x |x &lt;- L, x &gt; 3]</code>. It is not compared with a number (<code>True == 1</code> and <code>True &lt; 2</code> are an <code>error</code>, <code>True === 1</code> is <code>False</code>), and it is no index (<code>v[True]</code> is an <code>error</code>). A condition takes any value (lax conditions, the default): <code>0</code>, <code>""</code>, <code>[]</code> and an empty record are false, so gp's
 <code>if(n%2, …)</code> is <code>if(n % 2, …)</code> in rud1 too, and <code>0 == v</code> is written <code>!v</code>; a literal condition is a compile error, <code>while(1, …)</code> is <code>while(True, …)</code>. rud1 tests emptiness where gp tests zeroness: <code>if([0, 0], …)</code> takes its first branch. Under <code>-p.bool.mode=strict</code> a condition takes a <code>bool</code> only.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[uint(u1(True)) + 1, #[x | x &lt;- [1, 5, 7], x &gt; 3]]</code></td><td class="r"><code>[2,2]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[uint(u1(True)) + 1, #[x |x &lt;- [1, 5, 7], x &gt; 3]]</code></td><td class="r"><code>[2,2]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>True &lt; 2</code></td><td class="r"><code>1:1 error &#39;True &lt; 2&#39;: a bool and a uint are not compared (&#39;===&#39; tells whether two values are the same)</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[10, 20][u1(True)]</code></td><td class="r"><code>20</code></td></tr>
 </table></div>
@@ -740,10 +740,10 @@ as an index; a stepped range stands alone in its brackets.</p>
 <p>Reason: the step mimics gp's <code>forstep</code>, and says what it does in one glance, where a second element
 (<code>[7, 5..0]</code>) has to be explained. The splice is the rule of an index too (<code>v[1, 3..5]</code>).</p>
 <h2 id="15-lists-and-comprehensions-are-lazy">15. Lists and comprehensions are lazy</h2>
-<p>A range and a comprehension <code>[e | x &lt;- L, filter, …]</code> give their elements when asked, so a
+<p>A range and a comprehension <code>[e |x &lt;- L, filter, …]</code> give their elements when asked, so a
 list may be endless (<code>oo</code> as a bound).</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 |x &lt;- [1..oo], 0 == x % 3][0..3]</code></td><td class="r"><code>[9,36,81,144]</code></td></tr>
 </table></div>
 <p>gp's comprehensions are eager. In rud1 an element is computed once, at the first ask,
 then kept; <code class="long">my(L= [._mark(x) x &lt;- [1..3]]); [L[2], L[2], L[2]]</code> under <code>rud1 -p.mark.fd=2</code>
@@ -767,7 +767,7 @@ around it, a method, a caster, a walk. <code>^_1</code> is the <code>_1</code> o
 <code>List(10, 20, 30)</code>, Elixir's <code class="long">Enum.map([1,2,3], &amp;(&amp;1 * 10))</code> gives <code>[10, 20, 30]</code>.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sum([1..10], _1^2), fold([1, 2, 3], _1 + 2 * _2)]</code></td><td class="r"><code>[385,11]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 | [1, 2]] | [3, 4]]]</code></td><td class="r"><code>[[21,31], [[3,6], [4,8]]]</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 |[1, 2]] |[3, 4]]]</code></td><td class="r"><code>[[21,31], [[3,6], [4,8]]]</code></td></tr>
 </table></div>
 <p>Where a name reads better, the arrow gives one: <code>d -&gt; h(d) + 1</code>. The handler of
 <code>guard</code> is the exception: <code>_1</code> there is the failed result itself (<code>guard(v[i], str(_1))</code>).</p>
@@ -787,7 +787,7 @@ there is no options bag. To come: binding by type (<code>sort(cmp, L)</code>
 accepted with a warning that names the order).</p>
 <h2 id="19-defer">19. <code>defer</code></h2>
 <p><code>defer(s)</code> runs <code>s</code> when the enclosing block ends, however it ends, also by an <code>error</code>. A
-block is a <code>{…}</code> or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
+block is a <code>{…}</code>, the body of a function, or a loop; a <code>defer</code> in a loop body runs at the end of each round. Several
 run newest first.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>{ defer(say(&quot;closed&quot;)); say(&quot;work&quot;); 5 }</code></td><td class="r"></td></tr>

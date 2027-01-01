@@ -124,7 +124,8 @@ T}@T{
 T}
 T{
 options before a call, \f[CR]round.[step: 0.01](x)\f[R], for every
-function, and kept under a name
+function, and kept under a name, out of a record too,
+\f[CR]f.[\(atpart](1)\f[R]
 T}@T{
 is
 T}
@@ -439,7 +440,7 @@ name (\f[CR]_+_\f[R], \f[CR]_*_\f[R]).
 The startup functions \f[CR]fold\f[R], \f[CR]prod\f[R], \f[CR]scan\f[R]
 and \f[CR]sum\f[R] work so; \f[CR]max\f[R] and \f[CR]min\f[R] take the
 elements only (\f[CR]max(apply(v, f))\f[R], the same as
-\f[CR]max([f(x) | x <\- v])\f[R], for a function).
+\f[CR]max([f(x) |x <\- v])\f[R], for a function).
 A lambda neither reads nor assigns a \f[CR]mut\f[R] of the code around
 it (reading one is a compile error naming the fix); the value comes in
 as an argument.
@@ -481,7 +482,7 @@ Each part can be a sequence with \f[CR];\f[R].
     , n
     )
   );
-? [fizzbuzz(i) | i <\- [9..15]]
+? [fizzbuzz(i) |i <\- [9..15]]
 > [\(dqFizz\(dq,\(dqBuzz\(dq,11,\(dqFizz\(dq,13,14,\(dqFizzBuzz\(dq]
 .EE
 .PP
@@ -573,19 +574,19 @@ error: it is empty, and the step \f[CR]\-=1\f[R] may have been meant.
 .EE
 .PP
 A comprehension builds a list from another:
-\f[CR][expression | name <\- list, condition]\f[R].
+\f[CR][expression |name <\- list, condition]\f[R].
 Several generators stand in an inner pair of brackets.
 A list is lazy, so a range may run to \f[CR]oo\f[R] when only a part of
 it is used.
 .IP
 .EX
-? [x\(ha2 | x <\- [1..10], 0 == x % 2]
+? [x\(ha2 |x <\- [1..10], 0 == x % 2]
 > [4,16,36,64,100]
 
-? [[i, j] | [i <\- [1..3], j <\- [i..3]]]
+? [[i, j] |[i <\- [1..3], j <\- [i..3]]]
 > [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
 
-? my(squares= [n\(ha2 | n <\- [1..oo]]); squares[0..4]
+? my(squares= [n\(ha2 |n <\- [1..oo]]); squares[0..4]
 > [1,4,9,16,25]
 .EE
 .PP
@@ -622,7 +623,7 @@ A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 ? my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q
 > [x:11,y:2]
 
-? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <\- M]]
+? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] |r <\- M]]
 > [6, [4,5,6], [1,4]]
 .EE
 .PP
@@ -676,11 +677,11 @@ holds.
 > [[3,1,2], [1,2,3]]
 ? my.mut(seen= [:0]); for(n <\- [7, 4, 7], seen[(n):]+= 1); seen
 > [7:2,4:1]
-? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p | p <\- [value](price), p !== null])]
+? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p |p <\- [value](price), p !== null])]
 > [null,True,3]
 ? my(r= [5: \(dqfive\(dq, ([1, 2]): \(dqa list\(dq]); [r[5], r[[1, 2]], [key](r)]
 > [\(dqfive\(dq,\(dqa list\(dq, [5, [1,2]]]
-? my(rows= [[name: \(dqAnn\(dq, age: 30], [name: \(dqBo\(dq, age: 7]]); [name | [name:, age: a] <\- rows, a < 18]
+? my(rows= [[name: \(dqAnn\(dq, age: 30], [name: \(dqBo\(dq, age: 7]]); [name |[name:, age: a] <\- rows, a < 18]
 > [\(dqBo\(dq]
 .EE
 .PP
@@ -946,7 +947,7 @@ line feed:
 .IP
 .EX
 [rud1]
-my(numbers(s)= [sint(w) | w <\- splitw(s)]);
+my(numbers(s)= [sint(w) |w <\- splitw(s)]);
 for(line <\- stdin, say(numbers(line), \(dq sum \(dq, sum(numbers(line))));
 .EE
 .PP

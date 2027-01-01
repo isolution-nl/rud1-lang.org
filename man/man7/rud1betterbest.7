@@ -715,7 +715,7 @@ shown so.
 A \f[CR]bool\f[R] is no number: arithmetic on it is an \f[CR]error\f[R],
 \f[CR]u1(b)\f[R] is 0 or 1 (a native \f[CR]u1\f[R]: \f[CR]uint(b)\f[R]
 would be far too wide), and a count of the elements that pass a test is
-\f[CR]#[x | x <\- L, x > 3]\f[R].
+\f[CR]#[x |x <\- L, x > 3]\f[R].
 It is not compared with a number (\f[CR]True == 1\f[R] and
 \f[CR]True < 2\f[R] are an \f[CR]error\f[R], \f[CR]True === 1\f[R] is
 \f[CR]False\f[R]), and it is no index (\f[CR]v[True]\f[R] is an
@@ -732,7 +732,7 @@ Under \f[CR]\-p.bool.mode=strict\f[R] a condition takes a
 \f[CR]bool\f[R] only.
 .IP
 .EX
-[rud1] [uint(u1(True)) + 1, #[x | x <\- [1, 5, 7], x > 3]]  \(rs\(rs> [2,2]
+[rud1] [uint(u1(True)) + 1, #[x |x <\- [1, 5, 7], x > 3]]  \(rs\(rs> [2,2]
 [rud1] True < 2  \(rs\(rs> 1:1 error \(aqTrue < 2\(aq: a bool and a uint are not compared (\(aq===\(aq tells whether two values are the same)
 [rud1] [10, 20][u1(True)]  \(rs\(rs> 20
 .EE
@@ -891,12 +891,12 @@ does in one glance, where a second element (\f[CR][7, 5..0]\f[R]) has to
 be explained.
 The splice is the rule of an index too (\f[CR]v[1, 3..5]\f[R]).
 .SS 15. Lists and comprehensions are lazy
-A range and a comprehension \f[CR][e | x <\- L, filter, \&...]\f[R] give
+A range and a comprehension \f[CR][e |x <\- L, filter, \&...]\f[R] give
 their elements when asked, so a list may be endless (\f[CR]oo\f[R] as a
 bound).
 .IP
 .EX
-[rud1] [x\(ha2 | x <\- [1..oo], 0 == x % 3][0..3]  \(rs\(rs> [9,36,81,144]
+[rud1] [x\(ha2 |x <\- [1..oo], 0 == x % 3][0..3]  \(rs\(rs> [9,36,81,144]
 .EE
 .PP
 gp\(aqs comprehensions are eager.
@@ -935,7 +935,7 @@ Scala\(aqs \f[CR]List(1, 2, 3).map(_ * 10)\f[R] gives
 .IP
 .EX
 [rud1] [sum([1..10], _1\(ha2), fold([1, 2, 3], _1 + 2 * _2)]  \(rs\(rs> [385,11]
-[rud1] my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[\(ha_1 * _1 | [1, 2]] | [3, 4]]]  \(rs\(rs> [[21,31], [[3,6], [4,8]]]
+[rud1] my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[\(ha_1 * _1 |[1, 2]] |[3, 4]]]  \(rs\(rs> [[21,31], [[3,6], [4,8]]]
 .EE
 .PP
 Where a name reads better, the arrow gives one:
@@ -968,8 +968,8 @@ warning that names the order).
 .SS 19. \f[CB]defer\f[B]
 \f[CR]defer(s)\f[R] runs \f[CR]s\f[R] when the enclosing block ends,
 however it ends, also by an \f[CR]error\f[R].
-A block is a \f[CR]{\&...}\f[R] or a loop; a \f[CR]defer\f[R] in a loop
-body runs at the end of each round.
+A block is a \f[CR]{\&...}\f[R], the body of a function, or a loop; a
+\f[CR]defer\f[R] in a loop body runs at the end of each round.
 Several run newest first.
 .IP
 .EX

@@ -518,8 +518,8 @@ whether a is less than b, comparable items only (a str and a number
 never: an operator never converts); it chains, 1 < x < 9
 .SS \f[CB]x <\- L\f[B] (operators)
 a generator: x takes each element of L in turn, in for(x <\- L, \&...)
-and [f(x) | x <\- L]; of a dictionary an element is key and value
-together, x.k and x.v: [x.v | x <\- [a: 1, b: 2]] is [1,2], and [k, v]
+and [f(x) |x <\- L]; of a dictionary an element is key and value
+together, x.k and x.v: [x.v |x <\- [a: 1, b: 2]] is [1,2], and [k, v]
 <\- d names both; x<\-1 lexes as one, x < \-1 is the comparison
 .SS \f[CB]x << n\f[B] (operators)
 x shifted left by n bits, x * 2\(han as gp\(aqs shift(x, n); << ends a
@@ -555,7 +555,7 @@ is \-2; >> starts a hyper operator too, >>+<<
 .SS \f[CB]x>>= e\f[B] (operators)
 x= x >> e: x a mut name or a place, evaluated once
 .SS \f[CB]M >>[j]\f[B] (operators)
-the element j of each row of the matrix M, [r[j] | r <\- M]: [[1,2],
+the element j of each row of the matrix M, [r[j] |r <\- M]: [[1,2],
 [3,4]] >>[1] is [2,4]; j an index as v[j] takes, a range too
 .SS \f[CB]a >>op s\f[B] (operators)
 op of each element of the list a and s, recursive on nested lists: [1,2]
@@ -654,11 +654,11 @@ x= x \(ha e: x a mut name or a place, evaluated once
 .SS \f[CB]_1, _2, \&...\f[B] (operators)
 the arguments of the function without a name around it, where a function
 is asked for: select([1, 2, 3], _1 > 1), fold([1, 2, 3], _1 + _2, 0); in
-a method and a caster the value it is for, in a walk the item, [_1 * 2 |
-[1, 2, 3]]; \(ha_1 the _1 one function further out
+a method and a caster the value it is for, in a walk the item, [_1 * 2
+|[1, 2, 3]]; \(ha_1 the _1 one function further out
 .SS \f[CB]_n\f[B] (operators)
 the count of the items a walk has read, 1 at the first: for(line <\-
-stdin, print(_n, \(dq\(rst\(dq, line)), [[_n, _1] | [\(dqa\(dq,
+stdin, print(_n, \(dq\(rst\(dq, line)), [[_n, _1] |[\(dqa\(dq,
 \(dqb\(dq]]; of a handle all that was read from it; \(ha_n that of the
 walk around
 .SS \f[CB]_perlish\f[B] (_perlish)
@@ -696,18 +696,18 @@ a word of a declaration: my(.alias a= b), a is another name of b
 .SS \f[CB]and(a, b)\f[B] (control)
 True when both bools are, b evaluated only when a is True
 .SS \f[CB]apply(L, f)\f[B] (lists)
-f of each element of L, lazily, as [f(x) | x <\- L]; of a record an
+f of each element of L, lazily, as [f(x) |x <\- L]; of a record an
 element is its key and value together, .k and .v, and the result keeps
 the keys (gp\(aqs apply)
 .IP
 .EX
 ? my(L= [1, 2, 3]); apply(L, (x) \-> x\(ha2)
 > [1,4,9]
-? my(L= [1, 2, 3]); [x\(ha2 | x <\- L]
+? my(L= [1, 2, 3]); [x\(ha2 |x <\- L]
 > [1,4,9]
 ? my(d= [b: 2, a: 1]); apply(d, (e) \-> e.v + 1)
 > [b:3,a:2]
-? my(d= [b: 2, a: 1]); [e.v + 1 | e <\- d]
+? my(d= [b: 2, a: 1]); [e.v + 1 |e <\- d]
 > [3,2]
 .EE
 .PP
@@ -898,8 +898,8 @@ lower(x) \(-> str.[case: lower](x) \-\- of a [byte] A to Z only
 .IP \(bu 2
 upper(x) \(-> str.[case: upper](x) \-\- of a [byte] a to z only
 .IP \(bu 2
-splitw(s) \(-> [w | w <\- split(s, re\(dq\(rss+\(dq), \(dq\(dq != w]
-\-\- the parts between white space, none empty
+splitw(s) \(-> [w |w <\- split(s, re\(dq\(rss+\(dq), \(dq\(dq != w] \-\-
+the parts between white space, none empty
 .SS \f[CB]ber\f[B] (types)
 the aspect of bytes as ASN.1\(aqs BER compressed integers (Perl\(aqs w),
 the high group first
@@ -1090,7 +1090,7 @@ name before the error\(aqs own text, the others are read all the same,
 and the program\(aqs status is then 1 where it would have been 0
 (exit(0) written out stays 0): a filter need not write that out each
 time.
-Who handles a missing file otherwise opens each one: [h <\- [open(p) | p
+Who handles a missing file otherwise opens each one: [h <\- [open(p) |p
 <\- L], line <\- h]
 .IP
 .EX
@@ -1125,7 +1125,7 @@ as %s), and its numeric code in the enum.
 use(ccy); [ccy.EUR(\(dq12.34\(dq), str(ccy.JPY(1500)), str(ccy.EUR),
 uint(ccy.EUR), ccy.KWD.decimals] >
 [12.34,\(dq1500\(dq,\(dqEUR\(dq,978,3] ?
-use(ccy); [str(c) | c <\- ccy()] >
+use(ccy); [str(c) |c <\- ccy()] >
 [\(dqCNY\(dq,\(dqEUR\(dq,\(dqGBP\(dq,\(dqJPY\(dq,\(dqKWD\(dq,\(dqCLF\(dq,\(dqUSD\(dq,\(dqXTS\(dq,\(dqXXX\(dq]
 ?
 use(ccy); str(ccy.XTS(\(dq0.125\(dq) + ccy.XTS(1)) > \(dq1.125\(dq
@@ -1673,7 +1673,7 @@ parts of a page, checked and kept
 .EX
 ? use(html); str(html([\(dq1 < 2 \(dq, [tag: i, part: \(dqx\(dq]]))
 > \(dq1 &lt; 2 <i>x</i>\(dq
-? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x <\- L]]))
+? use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] |x <\- L]]))
 > \(dq<ul><li>2</li><li>3.5</li></ul>\(dq
 .EE
 .SS \f[CB]html.str(html x)\f[B] (html)
@@ -2200,9 +2200,9 @@ its length and its captures: from place i
 on, the first one that match finds behind at least i units; an empty one
 right behind the last match is none.
 By a regex for an s of at most 1000 units, as many as a regex counts ?
-use(reference); [[m.pos, m.len] | m <\- reference.walk(\(dqcaaba\(dq,
+use(reference); [[m.pos, m.len] |m <\- reference.walk(\(dqcaaba\(dq,
 re\(dqa*\(dq)] > [[0,0], [1,2], [4,1]] ?
-use(reference); [m._1.text | m <\- reference.walk(\(dqab, cd\(dq,
+use(reference); [m._1.text |m <\- reference.walk(\(dqab, cd\(dq,
 re\(dq(\(rsw+)\(dq)] > [\(dqab\(dq,\(dqcd\(dq]
 .PP
 Calls: \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]or\f[R], \f[CR]regex\f[R],
@@ -2369,21 +2369,21 @@ Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure\f[R],
 \f[CR]__CORE__.walked\f[R], \f[CR]and\f[R], \f[CR]for\f[R],
 \f[CR]if\f[R]
 .SS \f[CB]select(L, f)\f[B] (lists)
-the elements of L for which f holds, lazily, as [x | x <\- L, f(x)];
-apply(select(L, f), g) as [g(x) | x <\- L, f(x)] (gp\(aqs select)
+the elements of L for which f holds, lazily, as [x |x <\- L, f(x)];
+apply(select(L, f), g) as [g(x) |x <\- L, f(x)] (gp\(aqs select)
 .IP
 .EX
 ? my(L= [1, 2, 3, 4]); select(L, (x) \-> 0 == x % 2)
 > [2,4]
-? my(L= [1, 2, 3, 4]); [x | x <\- L, 0 == x % 2]
+? my(L= [1, 2, 3, 4]); [x |x <\- L, 0 == x % 2]
 > [2,4]
 ? my(L= [1, 2, 3, 4]); apply(select(L, (x) \-> 0 == x % 2), (x) \-> x\(ha2)
 > [4,16]
-? my(L= [1, 2, 3, 4]); [x\(ha2 | x <\- L, 0 == x % 2]
+? my(L= [1, 2, 3, 4]); [x\(ha2 |x <\- L, 0 == x % 2]
 > [4,16]
 ? my(d= [a: 1, b: 2]); select(d, (e) \-> 1 < e.v)
 > [b:2]
-? my(d= [a: 1, b: 2]); [e | e <\- d, 1 < e.v]
+? my(d= [a: 1, b: 2]); [e |e <\- d, 1 < e.v]
 > [b:2]
 .EE
 .PP
@@ -2524,7 +2524,7 @@ sql, word between them; the values of each stay beside it, in their
 order; L._join(\(dq, \(dq) of such a list is it
 .IP
 .EX
-? use(sql); my(q= [sql(\(dqid = ?\(dq, [x]) | x <\- [7, 9]]._join(\(dq OR \(dq)); [str(q), q[value:].v]
+? use(sql); my(q= [sql(\(dqid = ?\(dq, [x]) |x <\- [7, 9]]._join(\(dq OR \(dq)); [str(q), q[value:].v]
 > [\(dqid = ? OR id = ?\(dq, [7,9]]
 ? use(sql); str(sql.join(sql(\(dq, \(dq), [sql.column(\(dqid\(dq), sql.column(\(dqname\(dq)]))
 > \(dq\(rs\(dqid\(rs\(dq, \(rs\(dqname\(rs\(dq\(dq
@@ -2839,7 +2839,7 @@ walks all; a text is no name of an enum, a program that reads names
 writes the caster
 .IP
 .EX
-? type port= u16 [http: 80, https: 443]; .port. { str= [p | p <\- port(), str(p) == _1][0] }; my(s= \(dqhttp\(dq); [port(s), uint(port(s))]
+? type port= u16 [http: 80, https: 443]; .port. { str= [p |p <\- port(), str(p) == _1][0] }; my(s= \(dqhttp\(dq); [port(s), uint(port(s))]
 > [http,80]
 .EE
 .SS \f[CB]u1(x)\f[B] (types)
@@ -3385,7 +3385,7 @@ Calls: \f[CR]__CORE__.never_ends\f[R], \f[CR]__CORE__.pure_n\f[R],
 \f[CR]__CORE__.values\f[R], \f[CR]__CORE__.walked\f[R], \f[CR]for\f[R],
 \f[CR]if\f[R], \f[CR]nat\f[R]
 .SS \f[CB]__CORE__.h_all(h, chomped= False, f= False)\f[B] (\f[B]CORE\f[B])
-the items of the handle h to its end as a list, [str](h) and [x | x <\-
+the items of the handle h to its end as a list, [str](h) and [x |x <\-
 h]: the rest read as h._read() gives it (at most h.[read.max:].v bytes),
 then cut into its items by its separator, each as str(h) gives it; [,]
 at the end of input, no item left; chomped True each without its line
@@ -3708,6 +3708,11 @@ the kind of x as a message names it: \(dqa bool\(dq, \(dqa str\(dq,
 \(dqnull\(dq; \(dq\(dq if not defined
 .PP
 Calls: \f[CR]if\f[R], \f[CR]is_defined\f[R], \f[CR]or\f[R]
+.SS \f[CB]__CORE__.laid(r, g)\f[B] (\f[B]CORE\f[B])
+the record r with the parts of g laid over it, as base.[\(atgiven] and
+server.[port: 8080](given) do; g itself where it is no record
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.lines_handle(h)\f[B] (\f[B]CORE\f[B])
 the handle h a loop walks, for(x <\- h, \&...)
 or while(h, \&...), checked
@@ -3968,6 +3973,19 @@ Calls: \f[CR]__CORE__.opt_native\f[R], \f[CR]and\f[R],
 an option as the usage line and a message write it: \-n, else \-\-name
 .PP
 Calls: \f[CR]if\f[R]
+.SS \f[CB]__CORE__.option_at(r, x)\f[B] (\f[B]CORE\f[B])
+the value of the option x in the record r
+.SS \f[CB]__CORE__.options_known(r, names, why)\f[B] (\f[B]CORE\f[B])
+the record r of options, f.[\(atr], each of whose names is one of names
+(null: not known here which there are); why: what the error says up to
+the name
+.PP
+Calls: \f[CR]error\f[R], \f[CR]if\f[R]
+.SS \f[CB]__CORE__.options_left(r, names)\f[B] (\f[B]CORE\f[B])
+the record r of options without those of names, which the call itself
+gives, f.[\(atr](1, k: 3)
+.PP
+Calls: \f[CR]__CORE__.options_known\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
 .SS \f[CB]__CORE__.others(k)\f[B] (\f[B]CORE\f[B])
 the kinds of k that differ from the first
 .SS \f[CB]__CORE__.out_by(v, end, o, one)\f[B] (\f[B]CORE\f[B])
@@ -4024,7 +4042,7 @@ Calls: \f[CR]while\f[R]
 L._random(seed: s): the source of draws from the list L, a handle:
 r._shift(n) the next n draws, a list, r._shift() the next one; as every
 handle for(x <\- r, \&...)
-reads one a round, without end, [x | x <\- r] is all it will give, drawn
+reads one a round, without end, [x |x <\- r] is all it will give, drawn
 as asked for, split(r, 6) the same by six, uint(r), str(r) the next one
 by its type; each element as likely (no modulo bias), whether drawn
 before or not; with seed: the same draws each time (ChaCha20, RFC 8439,

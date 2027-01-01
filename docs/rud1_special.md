@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; the document "What is to come"
@@ -242,7 +242,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     the program (`we exited <missing(…)>`); `is_defined(r[name:].v)` on it works.
 30. **gp's `v[^i]` has no counterpart.** In gp `[10, 20, 30][^2]` is `[10, 30]` (run); here
     `^` before a name is the outer-name prefix, and `v[^1]` is the compile error "'^' needs
-    a name". Write `[v[i] | i <- [0..#v-1], 1 != i]`.
+    a name". Write `[v[i] |i <- [0..#v-1], 1 != i]`.
 31. **`0177` is an error, octal is `\o{177}`.** Perl reads `0177` as 127 in source and as 177
     from a string, gp as 177 (run). `0177` is
     `1:1 error malformed number '0177': a 0 before a digit (an octal number is \o{177})`, and
@@ -412,7 +412,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     in the startup module, the message points at the call of `max`. Nor is a `bool` a number
     in arithmetic: `True + 1` is a compile error that shows the rewrite, `uint(u1(True)) + 1`, and
     `sum([True, True])` an `error` that names the count of the trues,
-    `#[b | b <- L, b]`; a count is `#[x | x <- L, p(x)]`.
+    `#[b |b <- L, b]`; a count is `#[x |x <- L, p(x)]`.
 58. **`defer` evaluates its call's arguments where the `defer` is met, a `mut` when it runs.**
     `my.mut(a= 1); { defer(sayf("defer %s", a)); a= 2; sayf("body %s", a) };` writes `body 2`, then
     `defer 2` (an argument that reads a `mut` is read when the defer runs). An argument that reads no `mut` is taken where the `defer` is met. A block
@@ -449,6 +449,7 @@ manual's.
     before any read.
 65. **Perl's END block is a `defer` at the top level.** A program is a block whose braces are not written, so
     `defer(say("end")); 5` writes `end` and shows `5`, as `{ defer(say("end")); 5 }` does: the last `defer` met runs first.
+    The body of a function is one too, with or without braces: `my(f(x)= (._defer(say("left")); x + 1));`.
     There is `END{ … }` too (and `BEGIN{ … }`, `INIT{ … }` for what comes first); it runs after
     the `defer`s, the last `END` met first.
 
@@ -468,7 +469,7 @@ manual's.
 
 67. **`n<-1` is a generator, not a comparison.** In C, Perl, Python and gp `n<-1` is
     `n < -1` (Perl 5.44, Python 3.15, gp 2.19.0: with `n` at $`-5`$ true, run). In rud1 `<-`
-    is one token, the arrow of a generator (`[x | x <- L]`), so `if(n<-1, …)` is the compile
+    is one token, the arrow of a generator (`[x |x <- L]`), so `if(n<-1, …)` is the compile
     error `a generator 'x <- L' stands in a comprehension or first in 'for'; for a comparison with a negative number write 'n < -1'`. With the blank, `n < -1`, it is the comparison.
 68. **`v\2` is not gp's quotient.** In gp `\` is the Euclidean quotient (`[3,9,27]\2`
     gives `[1, 4, 13]`, run). In rud1 a `\` after a value is the transpose,
@@ -493,8 +494,8 @@ manual's.
     same, and a `uint` and a `bool` never are, while the conversion `u1(True)` is written and gives 1 (a native `u1`, as a `uint` is far too wide for a `bool`).
     Comparing them is no question to ask: `say(1 == True)` is the compile error `'1 == True': a uint and a bool are not compared ('===' tells whether two values are the same)`. In Perl and gp a truth is a number, and
     `1 == (1 == 1)` holds; in rud1 a condition (with lax conditions, `bool.mode`, above) reads a number as a truth, a comparison never does.
-73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it silently. In `[… | x <- d]` and `for(x <- d, …)` the `x`
-    has two parts, the key `x.k` and the value `x.v`: `say([x.k ~ "!" | x <- [foo: 42, bar: 1]], [x.v + 1 | x <- [foo: 42, bar: 1]])` is `["foo!","bar!"][43,2]`. A list takes
-    the element with its key, so a selection stays a dictionary: `say([_1 | [foo: 42, bar: 1], _1.v > 1])` is `[foo:42]`. An operator takes
-    it for neither part: `say([_1 + 1 | [foo: 42]])` is a compile error that shows `_1.v + 1`. Two dictionaries are
+73. **An element of a dictionary is its key and value together.** A key is data too, so no walk drops it silently. In `[… |x <- d]` and `for(x <- d, …)` the `x`
+    has two parts, the key `x.k` and the value `x.v`: `say([x.k ~ "!" |x <- [foo: 42, bar: 1]], [x.v + 1 |x <- [foo: 42, bar: 1]])` is `["foo!","bar!"][43,2]`. A list takes
+    the element with its key, so a selection stays a dictionary: `say([_1 |[foo: 42, bar: 1], _1.v > 1])` is `[foo:42]`. An operator takes
+    it for neither part: `say([_1 + 1 |[foo: 42]])` is a compile error that shows `_1.v + 1`. Two dictionaries are
     `==` whatever the order of their keys, `===` takes the order too: `say([[a: 1, b: 2] == [b: 2, a: 1], [a: 1, b: 2] === [b: 2, a: 1]])` is `[True,False]`.

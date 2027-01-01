@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
 line: it is sound all over, strict where it must be, and fast where it
@@ -212,7 +212,7 @@ holds the proofs about the language's rules; the release is the executable <code
 C++ runtime. Both give the same answers on the whole test corpus.</p>
 <h2 id="the-first-release">What it holds</h2>
 <div class="tw"><table>
-<colgroup><col style="width:62.0%"><col style="width:38.0%"></colgroup>
+<colgroup><col style="width:62.5%"><col style="width:37.5%"></colgroup>
 
 <thead>
 <tr>
@@ -282,7 +282,7 @@ C++ runtime. Both give the same answers on the whole test corpus.</p>
 <td style="text-align: left;"><code>printf</code> and <code>sayf</code> write, a format that is called, <code>f"%d".(3)</code>, gives the text</td>
 </tr>
 <tr>
-<td style="text-align: left;">options before a call, <code>round.[step: 0.01](x)</code>, for every function, and kept under a name</td>
+<td style="text-align: left;">options before a call, <code>round.[step: 0.01](x)</code>, for every function, and kept under a name, out of a record too, <code>f.[@part](1)</code></td>
 <td style="text-align: left;">is</td>
 </tr>
 <tr>
@@ -446,7 +446,7 @@ item per line.</p>
 <p>A function that takes a function is called with a lambda, with a placeholder (<code>_1</code> is the
 first argument, <code>_2</code> the second, as deep in the expression as you like: <code>apply(L, upper(_1) ~ "!")</code>) or with an operator's name (<code>_+_</code>, <code>_*_</code>). The startup
 functions <code>fold</code>, <code>prod</code>, <code>scan</code> and <code>sum</code> work so; <code>max</code> and <code>min</code> take the elements
-only (<code>max(apply(v, f))</code>, the same as <code>max([f(x) | x &lt;- v])</code>, for a function). A lambda neither reads
+only (<code>max(apply(v, f))</code>, the same as <code>max([f(x) |x &lt;- v])</code>, for a function). A lambda neither reads
 nor assigns a <code>mut</code> of the code around it (reading one is a compile error naming the fix); the value comes in as an argument.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(v= [3, 1, 2]);</code></td><td class="r"></td></tr>
@@ -473,7 +473,7 @@ Each part can be a sequence with <code>;</code>.</p>
   , n
   )
 );</code></td><td class="r"></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fizzbuzz(i) | i &lt;- [9..15]]</code></td><td class="r"><code>[&quot;Fizz&quot;,&quot;Buzz&quot;,11,&quot;Fizz&quot;,13,14,&quot;FizzBuzz&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[fizzbuzz(i) |i &lt;- [9..15]]</code></td><td class="r"><code>[&quot;Fizz&quot;,&quot;Buzz&quot;,11,&quot;Fizz&quot;,13,14,&quot;FizzBuzz&quot;]</code></td></tr>
 </table></div>
 <p>An <code>if</code> without an "else" whose condition is false gives <code>null</code>, "nothing
 there": <code>is_null(x)</code> asks for it, <code>ifnull(x, y)</code> is <code>y</code> in its place, a condition takes it as <code>False</code>, and to compute with it is an <code>error</code>, so a
@@ -518,13 +518,13 @@ without a step, <code>[5..1]</code>, is an error: it is empty, and the step <cod
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[1..5], [1..10;+=3], [10..1;-=3], [5..1;+=1]]</code></td><td class="r"><code>[[1,2,3,4,5], [1,4,7,10], [10,7,4,1], [,]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[#[7, 8, 9], [1, 2] ~ [3], [0] ~* 3]</code></td><td class="r"><code>[3, [1,2,3], [0,0,0]]</code></td></tr>
 </table></div>
-<p>A comprehension builds a list from another: <code class="long">[expression | name &lt;- list, condition]</code>.
+<p>A comprehension builds a list from another: <code class="long">[expression |name &lt;- list, condition]</code>.
 Several generators stand in an inner pair of brackets. A list is lazy, so a range may run
 to <code>oo</code> when only a part of it is used.</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], 0 == x % 2]</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[i, j] | [i &lt;- [1..3], j &lt;- [i..3]]]</code></td><td class="r"><code>[[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(squares= [n^2 | n &lt;- [1..oo]]); squares[0..4]</code></td><td class="r"><code>[1,4,9,16,25]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 |x &lt;- [1..10], 0 == x % 2]</code></td><td class="r"><code>[4,16,36,64,100]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[[i, j] |[i &lt;- [1..3], j &lt;- [i..3]]]</code></td><td class="r"><code>[[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(squares= [n^2 |n &lt;- [1..oo]]); squares[0..4]</code></td><td class="r"><code>[1,4,9,16,25]</code></td></tr>
 </table></div>
 <p>Positions count from 0; a literal negative one counts from the end (<code>v[-1]</code> is <code>v[#__ - 1]</code>,
 where <code>__</code> is the list being indexed), a computed one below 0 is an <code>error</code>. An index can
@@ -545,7 +545,7 @@ written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p[name:].v, [key](p), [value](p)]</code></td><td class="r"><code>[&quot;Ada&quot;, [&quot;name&quot;,&quot;born&quot;], [&quot;Ada&quot;,1815]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] |r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
 <p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> is the record of that part alone, where <code>x[name:].v</code> is its value,
 <code>x.[name: value]</code> gives a new value with that part changed, and the options of a call stand there too.
@@ -570,9 +570,9 @@ of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever t
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(L= [3, 1, 2]); sort(L); L</code></td><td class="r"><code>[1,2,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]</code></td><td class="r"><code>[[3,1,2], [1,2,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(seen= [:0]); for(n &lt;- [7, 4, 7], seen[(n):]+= 1); seen</code></td><td class="r"><code>[7:2,4:1]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p | p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p |p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name | [name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name |[name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
 </table></div>
 <p>What two lists share is asked by name, and random values are drawn from a list, a die or the
 sides of a coin; the same seed gives the same draws. A text is changed by a record, each key
@@ -711,7 +711,7 @@ to ask for a type, whether the value comes from a variable or from outside.</p>
 </table></div>
 <p>With the input <code>12 30</code>, a line feed, <code>7 -8 1</code> and a line feed:</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(numbers(s)= [sint(w) | w &lt;- splitw(s)]);
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(numbers(s)= [sint(w) |w &lt;- splitw(s)]);
 for(line &lt;- stdin, say(numbers(line), &quot; sum &quot;, sum(numbers(line))));</code></td><td class="r"></td></tr>
 <tr><td class="o" title="standard output"><code>[12,30] sum 42
 [7,-8,1] sum 0</code></td></tr>

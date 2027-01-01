@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -34,7 +34,7 @@ C++ runtime. Both give the same answers on the whole test corpus.
 | messages with an id and an explanation: `rud1 --explain` | is |
 | policies on the command line: `-p.NAME=N` | for warnings, `underflow`, `unpack`, the dry run, the REPL's settings; `-p.main.impure=strict` is to come |
 | `printf` and `sprintf` with Perl's formats | `printf` and `sayf` write, a format that is called, `f"%d".(3)`, gives the text |
-| options before a call, `round.[step: 0.01](x)`, for every function, and kept under a name | is |
+| options before a call, `round.[step: 0.01](x)`, for every function, and kept under a name, out of a record too, `f.[@part](1)` | is |
 | `use` and modules | is (`use(csv)`, the bare modules) |
 | files and handles | `fs.read`, `fs.write`, `fs.remove`, `fs.rename`, `fs.mkdir`, `fs.list`, `fs.stat`, `fs.exists`, the standard handles; a change outside only with `-w=1` (a dry run by default) |
 | filters as executable scripts (`#!/usr/bin/env trud1`): `cat`, `grep`, `sed`, `sort`, `cut`, `diff` and more, and the CSV ones, `csvcut`, `csvgrep`, `csvsort`, `csvjoin`, `csvstat`, by the module `csv` (RFC 4180) | in `doc/examples/filters/` |
@@ -254,7 +254,7 @@ item per line.
 A function that takes a function is called with a lambda, with a placeholder (`_1` is the
 first argument, `_2` the second, as deep in the expression as you like: `apply(L, upper(_1) ~ "!")`) or with an operator's name (`_+_`, `_*_`). The startup
 functions `fold`, `prod`, `scan` and `sum` work so; `max` and `min` take the elements
-only (`max(apply(v, f))`, the same as `max([f(x) | x <- v])`, for a function). A lambda neither reads
+only (`max(apply(v, f))`, the same as `max([f(x) |x <- v])`, for a function). A lambda neither reads
 nor assigns a `mut` of the code around it (reading one is a compile error naming the fix); the value comes in as an argument.
 
 ```text
@@ -291,7 +291,7 @@ Each part can be a sequence with `;`.
     , n
     )
   );
-? [fizzbuzz(i) | i <- [9..15]]
+? [fizzbuzz(i) |i <- [9..15]]
 > ["Fizz","Buzz",11,"Fizz",13,14,"FizzBuzz"]
 ```
 
@@ -366,18 +366,18 @@ without a step, `[5..1]`, is an error: it is empty, and the step `-=1` may have 
 > [3, [1,2,3], [0,0,0]]
 ```
 
-A comprehension builds a list from another: `[expression | name <- list, condition]`.
+A comprehension builds a list from another: `[expression |name <- list, condition]`.
 Several generators stand in an inner pair of brackets. A list is lazy, so a range may run
 to `oo` when only a part of it is used.
 
 ```text
-? [x^2 | x <- [1..10], 0 == x % 2]
+? [x^2 |x <- [1..10], 0 == x % 2]
 > [4,16,36,64,100]
 
-? [[i, j] | [i <- [1..3], j <- [i..3]]]
+? [[i, j] |[i <- [1..3], j <- [i..3]]]
 > [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
 
-? my(squares= [n^2 | n <- [1..oo]]); squares[0..4]
+? my(squares= [n^2 |n <- [1..oo]]); squares[0..4]
 > [1,4,9,16,25]
 ```
 
@@ -411,7 +411,7 @@ written with `;` between the rows.
 ? my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q
 > [x:11,y:2]
 
-? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] | r <- M]]
+? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] |r <- M]]
 > [6, [4,5,6], [1,4]]
 ```
 
@@ -451,11 +451,11 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > [[3,1,2], [1,2,3]]
 ? my.mut(seen= [:0]); for(n <- [7, 4, 7], seen[(n):]+= 1); seen
 > [7:2,4:1]
-? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p | p <- [value](price), p !== null])]
+? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p |p <- [value](price), p !== null])]
 > [null,True,3]
 ? my(r= [5: "five", ([1, 2]): "a list"]); [r[5], r[[1, 2]], [key](r)]
 > ["five","a list", [5, [1,2]]]
-? my(rows= [[name: "Ann", age: 30], [name: "Bo", age: 7]]); [name | [name:, age: a] <- rows, a < 18]
+? my(rows= [[name: "Ann", age: 30], [name: "Bo", age: 7]]); [name |[name:, age: a] <- rows, a < 18]
 > ["Bo"]
 ```
 
@@ -659,7 +659,7 @@ With the input `12 30`, a line feed, `7 -8 1` and a line feed:
 
 ```text
 [rud1]
-my(numbers(s)= [sint(w) | w <- splitw(s)]);
+my(numbers(s)= [sint(w) |w <- splitw(s)]);
 for(line <- stdin, say(numbers(line), " sum ", sum(numbers(line))));
 ```
 

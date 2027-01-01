@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80az; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1052,8 +1052,8 @@ never: an operator never converts); it chains, 1 &lt; x &lt; 9</p>
 <p><a id="op-3c-2d"></a></p>
 <h3 id="x---l-operators"><code>x &lt;- L</code> (operators)</h3>
 <p>a generator: x takes each element of L in turn, in for(x &lt;- L, …)
-and [f(x) | x &lt;- L]; of a dictionary an element is key and value
-together, x.k and x.v: [x.v | x &lt;- [a: 1, b: 2]] is [1,2], and [k, v]
+and [f(x) |x &lt;- L]; of a dictionary an element is key and value
+together, x.k and x.v: [x.v |x &lt;- [a: 1, b: 2]] is [1,2], and [k, v]
 &lt;- d names both; x&lt;-1 lexes as one, x &lt; -1 is the
 comparison</p>
 <p><a id="op-3c-3c"></a></p>
@@ -1103,9 +1103,8 @@ chains, as &lt;</p>
 <p>x= x &gt;&gt; e: x a mut name or a place, evaluated once</p>
 <p><a id="op-3e-3e-5b-6a-5d"></a></p>
 <h3 id="m-j-operators"><code>M &gt;&gt;[j]</code> (operators)</h3>
-<p>the element j of each row of the matrix M, [r[j] | r &lt;- M]:
-[[1,2], [3,4]] &gt;&gt;[1] is [2,4]; j an index as v[j] takes, a range
-too</p>
+<p>the element j of each row of the matrix M, [r[j] |r &lt;- M]: [[1,2],
+[3,4]] &gt;&gt;[1] is [2,4]; j an index as v[j] takes, a range too</p>
 <p><a id="op-3e-3e-6f-70"></a></p>
 <h3 id="a-op-s-operators"><code>a &gt;&gt;op s</code> (operators)</h3>
 <p>op of each element of the list a and s, recursive on nested lists:
@@ -1223,12 +1222,12 @@ operand binds the prefix -: 2^-3/8 is (2^-3)/8</p>
 <p>the arguments of the function without a name around it, where a
 function is asked for: select([1, 2, 3], _1 &gt; 1), fold([1, 2, 3], _1
 + _2, 0); in a method and a caster the value it is for, in a walk the
-item, [_1 * 2 | [1, 2, 3]]; ^_1 the _1 one function further out</p>
+item, [_1 * 2 |[1, 2, 3]]; ^_1 the _1 one function further out</p>
 <p><a id="_n"></a></p>
 <h3 id="_n-operators"><code>_n</code> (operators)</h3>
 <p>the count of the items a walk has read, 1 at the first: for(line
-&lt;- stdin, print(_n, "\t", line)), [[_n, _1] | ["a", "b"]]; of a
-handle all that was read from it; ^_n that of the walk around</p>
+&lt;- stdin, print(_n, "\t", line)), [[_n, _1] |["a", "b"]]; of a handle
+all that was read from it; ^_n that of the walk around</p>
 <p><a id="_perlish"></a></p>
 <h3 id="_perlish-_perlish"><code>_perlish</code> (_perlish)</h3>
 <p>Perl's case names as aliases of rud1's</p>
@@ -1262,14 +1261,14 @@ titlecase too: "ǆemal" gives "ǅemal"</li>
 <p>True when both bools are, b evaluated only when a is True</p>
 <p><a id="apply"></a></p>
 <h3 id="applyl-f-lists"><code>apply(L, f)</code> (lists)</h3>
-<p>f of each element of L, lazily, as [f(x) | x &lt;- L]; of a record an
+<p>f of each element of L, lazily, as [f(x) |x &lt;- L]; of a record an
 element is its key and value together, .k and .v, and the result keeps
 the keys (gp's apply)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply(L, (x) -&gt; x^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 | x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 |x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); apply(d, (e) -&gt; e.v + 1)</code></td><td class="r"><code>[b:3,a:2]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); [e.v + 1 | e &lt;- d]</code></td><td class="r"><code>[3,2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); [e.v + 1 |e &lt;- d]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
 <a href="#if"><code>if</code></a></p>
@@ -1430,7 +1429,7 @@ program's to bind.</p>
 <ul>
 <li>lower(x) → str.[case: lower](x) -- of a [byte] A to Z only</li>
 <li>upper(x) → str.[case: upper](x) -- of a [byte] a to z only</li>
-<li>splitw(s) → [w | w &lt;- split(s, re"\s+"), "" != w] -- the parts
+<li>splitw(s) → [w |w &lt;- split(s, re"\s+"), "" != w] -- the parts
 between white space, none empty</li>
 </ul>
 <p><a id="ber"></a></p>
@@ -1616,7 +1615,7 @@ standard error, the program's name before the error's own text, the
 others are read all the same, and the program's status is then 1 where
 it would have been 0 (exit(0) written out stays 0): a filter need not
 write that out each time. Who handles a missing file otherwise opens
-each one: [h &lt;- [open(p) | p &lt;- L], line &lt;- h]</p>
+each one: [h &lt;- [open(p) |p &lt;- L], line &lt;- h]</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>#[str](cat([,]))</code></td><td class="r"><code>0</code></td></tr>
 </table></div>
@@ -1645,7 +1644,7 @@ it: a type and a presentation for each alphabetic code, by its minor
 units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum. ?
 use(ccy); [ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR),
 uint(ccy.EUR), ccy.KWD.decimals] &gt; [12.34,"1500","EUR",978,3] ?
-use(ccy); [str(c) | c &lt;- ccy()] &gt;
+use(ccy); [str(c) |c &lt;- ccy()] &gt;
 ["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"] ? use(ccy);
 str(ccy.XTS("0.125") + ccy.XTS(1)) &gt; "1.125"</p>
 <p><a id="ceil"></a></p>
@@ -2255,7 +2254,7 @@ stand within what (no p within a p), and html read from outside.</p>
 the parts of a page, checked and kept</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); str(html([&quot;1 &lt; 2 &quot;, [tag: i, part: &quot;x&quot;]]))</code></td><td class="r"><code>&quot;1 &amp;lt; 2 &lt;i&gt;x&lt;/i&gt;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] | x &lt;- L]]))</code></td><td class="r"><code>&quot;&lt;ul&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3.5&lt;/li&gt;&lt;/ul&gt;&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(html); my(L= [2, 3.5]); str(html([tag: ul, part: [[tag: li, part: x] |x &lt;- L]]))</code></td><td class="r"><code>&quot;&lt;ul&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3.5&lt;/li&gt;&lt;/ul&gt;&quot;</code></td></tr>
 </table></div>
 <p><a id="html.str"></a></p>
 <h3 id="htmlstrhtml-x-html"><code>html.str(html x)</code> (html)</h3>
@@ -2838,9 +2837,9 @@ its length and its captures: from place i</p>
 <p>on, the first one that match finds behind at least i units; an empty
 one right behind the last match is none. By a regex for an s of at most
 1000 units, as many as a regex counts ? use(reference); [[m.pos, m.len]
-| m &lt;- reference.walk("caaba", re"a*")] &gt; [[0,0], [1,2], [4,1]] ?
-use(reference); [m._1.text | m &lt;- reference.walk("ab, cd",
-re"(\w+)")] &gt; ["ab","cd"]</p>
+|m &lt;- reference.walk("caaba", re"a*")] &gt; [[0,0], [1,2], [4,1]] ?
+use(reference); [m._1.text |m &lt;- reference.walk("ab, cd", re"(\w+)")]
+&gt; ["ab","cd"]</p>
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#match"><code>match</code></a>, <a href="#or"><code>or</code></a>,
 <a href="#regex"><code>regex</code></a>, <a
@@ -3043,16 +3042,15 @@ href="#and"><code>and</code></a>, <a href="#for"><code>for</code></a>,
 <a href="#if"><code>if</code></a></p>
 <p><a id="select"></a></p>
 <h3 id="selectl-f-lists"><code>select(L, f)</code> (lists)</h3>
-<p>the elements of L for which f holds, lazily, as [x | x &lt;- L,
-f(x)]; apply(select(L, f), g) as [g(x) | x &lt;- L, f(x)] (gp's
-select)</p>
+<p>the elements of L for which f holds, lazily, as [x |x &lt;- L, f(x)];
+apply(select(L, f), g) as [g(x) |x &lt;- L, f(x)] (gp's select)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); select(L, (x) -&gt; 0 == x % 2)</code></td><td class="r"><code>[2,4]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[2,4]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x |x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[2,4]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); apply(select(L, (x) -&gt; 0 == x % 2), (x) -&gt; x^2)</code></td><td class="r"><code>[4,16]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 | x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3, 4]); [x^2 |x &lt;- L, 0 == x % 2]</code></td><td class="r"><code>[4,16]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); select(d, (e) -&gt; 1 &lt; e.v)</code></td><td class="r"><code>[b:2]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); [e | e &lt;- d, 1 &lt; e.v]</code></td><td class="r"><code>[b:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [a: 1, b: 2]); [e |e &lt;- d, 1 &lt; e.v]</code></td><td class="r"><code>[b:2]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.packed"><code>__CORE__.packed</code></a>,
 <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
@@ -3196,7 +3194,7 @@ id="sqljoinsql-word-any-parts-sql"><code class="long">sql.join(sql word, [any] p
 sql, word between them; the values of each stay beside it, in their
 order; L._join(", ") of such a list is it</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(q= [sql(&quot;id = ?&quot;, [x]) | x &lt;- [7, 9]]._join(&quot; OR &quot;)); [str(q), q[value:].v]</code></td><td class="r"><code>[&quot;id = ? OR id = ?&quot;, [7,9]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(q= [sql(&quot;id = ?&quot;, [x]) |x &lt;- [7, 9]]._join(&quot; OR &quot;)); [str(q), q[value:].v]</code></td><td class="r"><code>[&quot;id = ? OR id = ?&quot;, [7,9]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); str(sql.join(sql(&quot;, &quot;), [sql.column(&quot;id&quot;), sql.column(&quot;name&quot;)]))</code></td><td class="r"><code>&quot;\&quot;id\&quot;, \&quot;name\&quot;&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
@@ -3532,7 +3530,7 @@ port is asked for, port.http is it anywhere, [port] a list of them, p
 &lt;- port() walks all; a text is no name of an enum, a program that
 reads names writes the caster</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; .port. { str= [p | p &lt;- port(), str(p) == _1][0] }; my(s= &quot;http&quot;); [port(s), uint(port(s))]</code></td><td class="r"><code>[http,80]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; .port. { str= [p |p &lt;- port(), str(p) == _1][0] }; my(s= &quot;http&quot;); [port(s), uint(port(s))]</code></td><td class="r"><code>[http,80]</code></td></tr>
 </table></div>
 <p><a id="u1"></a></p>
 <h3 id="u1x-types"><code>u1(x)</code> (types)</h3>
@@ -4261,7 +4259,7 @@ href="#nat"><code>nat</code></a></p>
 <h3
 id="__core__h_allh-chomped-false-f-false-core"><code class="long">__CORE__.h_all(h, chomped= False, f= False)</code>
 (<strong>CORE</strong>)</h3>
-<p>the items of the handle h to its end as a list, [str](h) and [x | x
+<p>the items of the handle h to its end as a list, [str](h) and [x |x
 &lt;- h]: the rest read as h._read() gives it (at most h.[read.max:].v
 bytes), then cut into its items by its separator, each as str(h) gives
 it; [,] at the end of input, no item left; chomped True each without its
@@ -4762,6 +4760,13 @@ href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <p>Calls: <a href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#or"><code>or</code></a></p>
+<p><a id="__CORE__.laid"></a></p>
+<h3 id="__core__laidr-g-core"><code>__CORE__.laid(r, g)</code>
+(<strong>CORE</strong>)</h3>
+<p>the record r with the parts of g laid over it, as base.[@given] and
+server.[port: 8080](given) do; g itself where it is no record</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.lines_handle"></a></p>
 <h3
 id="__core__lines_handleh-core"><code>__CORE__.lines_handle(h)</code>
@@ -5197,6 +5202,29 @@ href="#or"><code>or</code></a>, <a href="#sint"><code>sint</code></a>,
 <p>an option as the usage line and a message write it: -n, else
 --name</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.option_at"></a></p>
+<h3 id="__core__option_atr-x-core"><code>__CORE__.option_at(r, x)</code>
+(<strong>CORE</strong>)</h3>
+<p>the value of the option x in the record r</p>
+<p><a id="__CORE__.options_known"></a></p>
+<h3
+id="__core__options_knownr-names-why-core"><code class="long">__CORE__.options_known(r, names, why)</code>
+(<strong>CORE</strong>)</h3>
+<p>the record r of options, f.[@r], each of whose names is one of names
+(null: not known here which there are); why: what the error says up to
+the name</p>
+<p>Calls: <a href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.options_left"></a></p>
+<h3
+id="__core__options_leftr-names-core"><code class="long">__CORE__.options_left(r, names)</code>
+(<strong>CORE</strong>)</h3>
+<p>the record r of options without those of names, which the call itself
+gives, f.[@r](1, k: 3)</p>
+<p>Calls: <a
+href="#__CORE__.options_known"><code>__CORE__.options_known</code></a>,
+<a href="#for"><code>for</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.others"></a></p>
 <h3 id="__core__othersk-core"><code>__CORE__.others(k)</code>
 (<strong>CORE</strong>)</h3>
@@ -5288,7 +5316,7 @@ id="__core__randoml-seed-grid-core"><code>__CORE__.random(L, seed, grid)</code>
 (<strong>CORE</strong>)</h3>
 <p>L._random(seed: s): the source of draws from the list L, a handle:
 r._shift(n) the next n draws, a list, r._shift() the next one; as every
-handle for(x &lt;- r, …) reads one a round, without end, [x | x &lt;- r]
+handle for(x &lt;- r, …) reads one a round, without end, [x |x &lt;- r]
 is all it will give, drawn as asked for, split(r, 6) the same by six,
 uint(r), str(r) the next one by its type; each element as likely (no
 modulo bias), whether drawn before or not; with seed: the same draws

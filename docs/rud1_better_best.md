@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 As we all know, *better* is the enemy of *good*. rud1 wants to be good, and better is in the eye
 of the beholder.
@@ -230,11 +230,11 @@ warning. The braces make every number in a base findable by a search.
 
 `True` and `False` are values of a type of their own, shown so. A `bool` is no
 number: arithmetic on it is an `error`, `u1(b)` is 0 or 1 (a native `u1`: `uint(b)` would be far too wide), and a count of the elements that
-pass a test is `#[x | x <- L, x > 3]`. It is not compared with a number (`True == 1` and `True < 2` are an `error`, `True === 1` is `False`), and it is no index (`v[True]` is an `error`). A condition takes any value (lax conditions, the default): `0`, `""`, `[]` and an empty record are false, so gp's
+pass a test is `#[x |x <- L, x > 3]`. It is not compared with a number (`True == 1` and `True < 2` are an `error`, `True === 1` is `False`), and it is no index (`v[True]` is an `error`). A condition takes any value (lax conditions, the default): `0`, `""`, `[]` and an empty record are false, so gp's
 `if(n%2, …)` is `if(n % 2, …)` in rud1 too, and `0 == v` is written `!v`; a literal condition is a compile error, `while(1, …)` is `while(True, …)`. rud1 tests emptiness where gp tests zeroness: `if([0, 0], …)` takes its first branch. Under `-p.bool.mode=strict` a condition takes a `bool` only.
 
 ```text
-[rud1] [uint(u1(True)) + 1, #[x | x <- [1, 5, 7], x > 3]]  \\> [2,2]
+[rud1] [uint(u1(True)) + 1, #[x |x <- [1, 5, 7], x > 3]]  \\> [2,2]
 [rud1] True < 2  \\> 1:1 error 'True < 2': a bool and a uint are not compared ('===' tells whether two values are the same)
 [rud1] [10, 20][u1(True)]  \\> 20
 ```
@@ -362,11 +362,11 @@ Reason: the step mimics gp's `forstep`, and says what it does in one glance, whe
 
 ## 15. Lists and comprehensions are lazy
 
-A range and a comprehension `[e | x <- L, filter, …]` give their elements when asked, so a
+A range and a comprehension `[e |x <- L, filter, …]` give their elements when asked, so a
 list may be endless (`oo` as a bound).
 
 ```text
-[rud1] [x^2 | x <- [1..oo], 0 == x % 3][0..3]  \\> [9,36,81,144]
+[rud1] [x^2 |x <- [1..oo], 0 == x % 3][0..3]  \\> [9,36,81,144]
 ```
 
 gp's comprehensions are eager. In rud1 an element is computed once, at the first ask,
@@ -398,7 +398,7 @@ around it, a method, a caster, a walk. `^_1` is the `_1` one function further ou
 
 ```text
 [rud1] [sum([1..10], _1^2), fold([1, 2, 3], _1 + 2 * _2)]  \\> [385,11]
-[rud1] my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 | [1, 2]] | [3, 4]]]  \\> [[21,31], [[3,6], [4,8]]]
+[rud1] my(h(n)= n * 10); [apply([2, 3], h(_1) + 1), [[^_1 * _1 |[1, 2]] |[3, 4]]]  \\> [[21,31], [[3,6], [4,8]]]
 ```
 
 Where a name reads better, the arrow gives one: `d -> h(d) + 1`. The handler of
@@ -427,7 +427,7 @@ accepted with a warning that names the order).
 ## 19. `defer`
 
 `defer(s)` runs `s` when the enclosing block ends, however it ends, also by an `error`. A
-block is a `{…}` or a loop; a `defer` in a loop body runs at the end of each round. Several
+block is a `{…}`, the body of a function, or a loop; a `defer` in a loop body runs at the end of each round. Several
 run newest first.
 
 ```text

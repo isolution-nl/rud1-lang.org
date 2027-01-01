@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no(bare_002)`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -72,4 +72,4 @@ Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '_spli
 |---|---|
 | `lower(x)` | `str.[case: lower](x)` (of a \[byte\] A to Z only) |
 | `upper(x)` | `str.[case: upper](x)` (of a \[byte\] a to z only) |
-| `splitw(s)` | `[w | w <- split(s, re"\s+"), "" != w]` (the parts between white space, none empty) |
+| `splitw(s)` | `[w |w <- split(s, re"\s+"), "" != w]` (the parts between white space, none empty) |

@@ -50,7 +50,7 @@ hi
   `[max: 3]`, `f(step: 2)`. `(x) -> x + 1` is a lambda,
   `my(f(x)= x + 1)` a function; `my(f(int a)= …); my(f(str s)= …);`, in one `my(…, …)` or on lines of their own, one function by cases,
   which may differ in how many arguments they take, `my(area(rat side)= side^2, area(rat width, rat height)= width * height);`; `{ a; b }` a block, its value the last;
-  `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
+  `[x^2 |x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
   `re"…"` a regex, `b"…"` bytes, `t{…}` a template; a regex is a template written otherwise, so `match`, `split`, `subst` take a `t{…}` and `unpack` a `re"…"`; `f"…"` a format, a value
   that is called: `f"%.2f".(x)` gives the text, `my(row= f"%3d %s"); row(7, "a")` too; `.(…)` is the call in a chain, for anything that can be called. A method is `x._name(…)`, and
   every method has its bare name, the value first: `f(x, …)` is `x._f(…)`, always.
@@ -62,8 +62,8 @@ program's own, in a block `.str. { … }`, has its bare name too:
 
 | Bare | Method | Comprehension |
 |---|---|---|
-| `apply(L, f)` | `L._apply(f)` | `[f(x) \| x <- L]` |
-| `select(L, p)` | `L._select(p)` | `[x \| x <- L, p(x)]` |
+| `apply(L, f)` | `L._apply(f)` | `[f(x) \|x <- L]` |
+| `select(L, p)` | `L._select(p)` | `[x \|x <- L, p(x)]` |
 | `fold(L, f, a)`, `scan(L, f, a)` | `L._fold(f, a)`, `L._scan(f, a)` | |
 | `match(s, re)`, `subst(s, re, t)`, `subst(s, r)`, `tr(s, from, to)` | `s._match(re)`, `s._subst(re, t)`, `s._subst(r)`, `s._tr(from, to)` | `r` a record: each key becomes its value |
 | `unpack(b, t)`, `pack(r, t)` | `b._unpack(t)`, `r._pack(t)` | |
@@ -155,7 +155,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `lower("MÜNCHEN")` is `"münchen"`
 - `upper(x)` (the core's `str.[case: upper](x)`): x in upper case, as str.[case: upper](x); of a [byte] the letters a to z only
   e.g. `upper("straße")` is `"STRASSE"`
-- `splitw(s)` (the core's `[w | w <- split(s, re"\s+"), "" != w]`): the words of the str s, what stands between its white space, none empty, one by one as they are asked for; a word of bare_003, so a program may define its own
+- `splitw(s)` (the core's `[w |w <- split(s, re"\s+"), "" != w]`): the words of the str s, what stands between its white space, none empty, one by one as they are asked for; a word of bare_003, so a program may define its own
   e.g. `splitw(" to be  or not ")` is `["to","be","or","not"]`
 
 ### the bare names of the methods: `f(x, …)` is `x._f(…)`
@@ -262,7 +262,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `opt.usage([n: 10], [word: str])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a template (re"…", t{…}) or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
-- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) | x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
+- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) |x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
   e.g. `my(L= [1, 2, 3]); apply(L, (x) -> x^2)` is `[1,4,9]`
 - `await(L, @mode[...1])` (the same as `L._await(@mode[...1])`): a run's result, or a list's by its mode (spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
@@ -296,7 +296,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `._bitxor(12, 10)` is `6`
 - `call(f, L)` (the same as `f._call(L)`): f with the elements of L as its arguments, f(@L)
   e.g. `call(max, [2, 9])` is `9`
-- `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
+- `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) |p <- L], line <- h]
   e.g. `#[str](cat([,]))` is `0`
 - `ceil(real x, num step= 1)` (the same as `real x._ceil(num step= 1)`): the least whole number not below x; with a step, the least multiple of it
   e.g. `ceil(-1/2)` is `0`
@@ -346,7 +346,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `round(5/2)` is `2`
 - `scan(L, f, @a[...1])` (the same as `L._scan(f, @a[...1])`): the values a fold passes through, one per element of L
   e.g. `scan([1, 2, 3], (a, b) -> a + b)` is `[1,3,6]`
-- `select(L, f)` (the same as `L._select(f)`): the elements of L for which f holds, lazily, as [x | x <- L, f(x)]; apply(select(L, f), g) as [g(x) | x <- L, f(x)] (gp's select)
+- `select(L, f)` (the same as `L._select(f)`): the elements of L for which f holds, lazily, as [x |x <- L, f(x)]; apply(select(L, f), g) as [g(x) |x <- L, f(x)] (gp's select)
   e.g. `my(L= [1, 2, 3, 4]); select(L, (x) -> 0 == x % 2)` is `[2,4]`
 - `shift(num x, num n)` (the same as `num x._shift(num n)`): x times 2^n, as in gp; of a whole x a negative n cuts towards 0
   e.g. `shift(5, 2)` is `20`
@@ -396,7 +396,7 @@ it is an error: `my(inc= x -> x + 1);`.
 
 ```rud1
 my(tens(x)= x * 10);
-[apply([1, 2], tens(_1) + 1), [[^_1 * _1 | [1, 2, 3]] | [10, 20]], [[_n, _1] | ["a", "b"]]]   \\ [[11,21], [[10,20,30], [20,40,60]], [[1,"a"], [2,"b"]]]
+[apply([1, 2], tens(_1) + 1), [[^_1 * _1 |[1, 2, 3]] |[10, 20]], [[_n, _1] |["a", "b"]]]   \\ [[11,21], [[10,20,30], [20,40,60]], [[1,"a"], [2,"b"]]]
 ```
 
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
@@ -405,7 +405,7 @@ Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the
 value, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
 stand there too, `sort.[by: -_1, size: 10](L)` (`(>)` before a key goes downward, of any type: `sort.[by: [(>)#_1, _1]](L)`), `cmd.[cwd: "/tmp"].run()`. Options before the call are for every function, yours too: they are its arguments by name, `round.[step: 0.01](x)`,
-and without the call they make a function that is set so, `my(top= sort.[by: -_1, size: 2]); top(L)`, `apply(L, join.[sep: ", "])`, which `top.[size: 1]` sets further. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
+and without the call they make a function that is set so, `my(top= sort.[by: -_1, size: 2]); top(L)`, `apply(L, join.[sep: ", "])`, which `top.[size: 1]` sets further. They may come from a record, `my(part= [size: 2]); sort.[@part](L)`, and a record type is set the same way: with `type server= new [host: str, port= 80];` the function `my(local= server.[port: 8080]);` makes `local([host: "a.org"])`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
 `h.[sep: null]` has one item, all the rest; `h.[chunk: n]` items of `n` characters:
 
 ```sh
@@ -423,7 +423,7 @@ counting; a key is any value, and `r[k]` never a place. A pattern takes parts of
 $ rud1 -e 'my.mut(L= [3, 1, 2]); my(s= sort(L)); say(L, " ", s); sort(L); say(L);'
 [3,1,2] [1,2,3]
 [1,2,3]
-$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x | x <- [1, null, 3], x !== null]);'
+$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x |x <- [1, null, 3], x !== null]);'
 [on:2,a:1] ["on","a"]
 [1,3]
 ```
@@ -535,7 +535,7 @@ reads, written and closed through `c.fd[k]`, `._pipe.writer()` one it writes, as
 `["/usr/bin/make", "-C", "src"]`:
 
 ```sh
-$ rud1 -w=1 -e 'my(cmd= ["/bin/sh", "-c", "echo cc -c main.c; echo main.c:3: warning: x unused >&2; exit 2"], make= cmd._run(out: pipe(), err: out)); [printf("make: %s", _1) | make.out]; sayf("make ended with %d", make._await());'
+$ rud1 -w=1 -e 'my(cmd= ["/bin/sh", "-c", "echo cc -c main.c; echo main.c:3: warning: x unused >&2; exit 2"], make= cmd._run(out: pipe(), err: out)); [printf("make: %s", _1) |make.out]; sayf("make ended with %d", make._await());'
 make: cc -c main.c
 make: main.c:3: warning: x unused
 make ended with 2
@@ -593,13 +593,13 @@ hi
 What Unicode says of a code point is `unicode(c)`, a record from UnicodeData.txt (name, category, decomposition one level deep, its tag); a name gives the code point back:
 
 ```sh
-$ rud1 -e 'say([ unicode(_1) | "ﬁ"._codepoint() ]); say(unicode("GRINNING FACE"));'
+$ rud1 -e 'say([ unicode(_1) |"ﬁ"._codepoint() ]); say(unicode("GRINNING FACE"));'
 [[name:"LATIN SMALL LIGATURE FI",category:"Ll",decomposition:[\x{66},\x{69}],tag:"compat"]]
 128512
 ```
 
 Random values are drawn from a list, `random(L)` one of its elements. `L._random(seed: s)` is a source, a handle, each draw given once by
-`r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.step.max`), or, as a handle with items, by `for(x <- r, …)`, `[x | x <- r]`, `split(r, 6)`, `uint(r)`; ChaCha20, so the same seed gives the same draws, and none
+`r._shift(n)` (no `mut`; `n` at most 2^63 - 1, each draw a step of `-p.step.max`), or, as a handle with items, by `for(x <- r, …)`, `[x |x <- r]`, `split(r, 6)`, `uint(r)`; ChaCha20, so the same seed gives the same draws, and none
 without a seed the same twice; `[0 .. 1]._random(seed: s, grid: q)` draws exact real numbers on the grid 1/q:
 
 ```sh
@@ -642,7 +642,7 @@ A type of your own that says how many items it has, `#_`, and which one stands a
 these two its parts go by their names only, and `#r`, `r[0]` and `my([a, b]= r)` are errors. A key is a case too, `_[_:](road r, str k)`:
 
 ```sh
-$ rud1 -e 'type road= new [song: [str], title: str= ""]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); my(r= road([song: ["Come", "Sun"]])); say(#r, " ", r[-1], " ", [#x | x <- r], " ", join(r, "/"));'
+$ rud1 -e 'type road= new [song: [str], title: str= ""]; my(#_(road r)= #r[song:].v, _[_](road r, nat n)= r[song:].v[n]); my(r= road([song: ["Come", "Sun"]])); say(#r, " ", r[-1], " ", [#x |x <- r], " ", join(r, "/"));'
 2 Sun [4,3] Come/Sun
 ```
 
@@ -669,7 +669,7 @@ What a value is, is asked by a case for each type, never by a test (there is no 
 that names it. Among cases nothing is cast, so give `num` and `bool` one too; a case `!any` takes what is left:
 
 ```sh
-$ rud1 -e 'my(tell(num n)= "number " ~ str(n), tell(str s)= "text " ~ s, tell(!null)= "nothing", tell([any] L)= "list of " ~ str(#L), tell(record r)= "record of " ~ str(#r)); say([tell(x) | x <- [3, "a", null, [1, "b"], [a: 1]]]);'
+$ rud1 -e 'my(tell(num n)= "number " ~ str(n), tell(str s)= "text " ~ s, tell(!null)= "nothing", tell([any] L)= "list of " ~ str(#L), tell(record r)= "record of " ~ str(#r)); say([tell(x) |x <- [3, "a", null, [1, "b"], [a: 1]]]);'
 ["number 3","text a","nothing","list of 2","record of 1"]
 ```
 

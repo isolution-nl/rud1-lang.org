@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80az; released: 0.4.0)</small>
+<small>(v0.5.80ba; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -39,7 +39,7 @@ A value is kept exact; it is written as a short decimal where it has one (`7 / 2
 ```text
 [rud1] 1/3 + 1/6  \\> 0.5
 [rud1] [(2/3)^3, 2^-3, (1/2)^-2]  \\> [8/27,0.125,4]
-[rud1] sum([1/k | k <- [1..10]])  \\> 7381/2520
+[rud1] sum([1/k |k <- [1..10]])  \\> 7381/2520
 [rud1] [1/4 + 0.5, 0.5 == 1/2]  \\> [0.75,True]
 ```
 
@@ -56,11 +56,11 @@ A value is kept exact; it is written as a short decimal where it has one (`7 / 2
 A generator without a name gives its element as `_1`.
 
 ```text
-[rud1] [x^2 | x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
-[rud1] [_1^2 | [1..8]]  \\> [1,4,9,16,25,36,49,64]
-[rud1] [x | x <- [1..30], 0 == x % 7]  \\> [7,14,21,28]
-[rud1] [[a, b] | [a <- [1..3], b <- [a..3]]]  \\> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
-[rud1] [[i * j | j <- [1..4]] | i <- [1..3]]  \\> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
+[rud1] [x^2 |x <- [1..8]]  \\> [1,4,9,16,25,36,49,64]
+[rud1] [_1^2 |[1..8]]  \\> [1,4,9,16,25,36,49,64]
+[rud1] [x |x <- [1..30], 0 == x % 7]  \\> [7,14,21,28]
+[rud1] [[a, b] |[a <- [1..3], b <- [a..3]]]  \\> [[1,1], [1,2], [1,3], [2,2], [2,3], [3,3]]
+[rud1] [[i * j |j <- [1..4]] |i <- [1..3]]  \\> [[1,2,3,4], [2,4,6,8], [3,6,9,12]]
 ```
 
 **Sums and folds.** `fold(L, f)` combines the elements from the left, `f(f(L[0], L[1]), L[2])` and so on; `fold(L, f, a)` starts from `a`. `scan` gives every value the fold passes through.
@@ -88,7 +88,7 @@ it with a line end. One with a name, `my(row= f"%3d %s")`, is called as `row(7, 
 ```text
 [rud1] my(x= 5/6); f"%.3f".(x)  \\> "0.833"
 [rud1] my(x= 5/6); sayf("%.3f", x);  \\> 0.833
-[rud1] my(L= [5/6, 1/4, -1/7]); [f"%#()s".(x) | x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
+[rud1] my(L= [5/6, 1/4, -1/7]); [f"%#()s".(x) |x <- L]  \\> ["0.8(3)","0.25","-0.(142857)"]
 [rud1] my(x= 5/6); sayf("%#()s", x);  \\> 0.8(3)
 ```
 
@@ -118,7 +118,7 @@ my
   }
 );
 my(N= [1..40]);
-[n | n <- N, is_prime(n)]  \\> [2,3,5,7,11,13,17,19,23,29,31,37]
+[n |n <- N, is_prime(n)]  \\> [2,3,5,7,11,13,17,19,23,29,31,37]
 ```
 
 Output:
@@ -130,7 +130,7 @@ Output:
 **Lambdas.**
 
 ```text
-[rud1] my(sq= x -> x^2); [sq(k) | k <- [1..5]]  \\> [1,4,9,16,25]
+[rud1] my(sq= x -> x^2); [sq(k) |k <- [1..5]]  \\> [1,4,9,16,25]
 [rud1] my(add= (a, b) -> a + b); add(2, 3)  \\> 5
 [rud1] my(f= x -> y -> x + y); f(1)(2)  \\> 3
 [rud1] my(compose(f, g)= x -> f(g(x)), h= compose(x -> x + 1, x -> x * 2)); h(5)  \\> 11
@@ -262,7 +262,7 @@ low: sort the stamps
 ```text
 [rud1] my(v= [10, 20, 30, 40]); [v[0], v[-1], v[1..2], #v]  \\> [10,40, [20,30],4]
 [rud1] my.mut(v= [1, 2, 3]); v[1]= 9; v~= [4]; v  \\> [1,9,3,4]
-[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] | r <- M]]  \\> [6, [1,2,3], [1,4]]
+[rud1] my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[0], [r[0] |r <- M]]  \\> [6, [1,2,3], [1,4]]
 ```
 
 **Gather and scatter.** Several positions give a list; assigned to, they take a list.
@@ -287,7 +287,7 @@ second element, the reverse.
 [rud1] my(p= [x: 1, y: 2], k= "y"); [p[x:].v, p[k], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
 [rud1] my.mut(p= [x: 1, y: 2]); p[x:]+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
-[rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p[x:].v * p[y:].v | p <- L]  \\> [2,12]
+[rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p[x:].v * p[y:].v |p <- L]  \\> [2,12]
 ```
 
 **Destructuring.**
@@ -303,30 +303,30 @@ second element, the reverse.
 list of one element; a part after it is a condition; `~` joins two lists into one.
 
 ```text
-[rud1] my(L= [1, 2]); [0 | L]  \\> [0,0]
-[rud1] my(L= [1, 2]); [0 | [L]]  \\> [0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | L, M]  \\> [0,0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L, M]]  \\> [0,0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | L ~ M]  \\> [0,0,0,0,0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [L ~ M]]  \\> [0]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 | [!any <- L, !any <- M]]  \\> [0,0,0,0,0,0]
+[rud1] my(L= [1, 2]); [0 |L]  \\> [0,0]
+[rud1] my(L= [1, 2]); [0 |[L]]  \\> [0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 |L, M]  \\> [0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 |[L, M]]  \\> [0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 |L ~ M]  \\> [0,0,0,0,0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 |[L ~ M]]  \\> [0]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [0 |[!any <- L, !any <- M]]  \\> [0,0,0,0,0,0]
 ```
 
 `_1` is the element of a list without a name; over a group of `_` generators
 `_k` is the element of the $`k`$-th of them, as names would be.
 
 ```text
-[rud1] my(L= [1, 2]); [_1 | L]  \\> [1,2]
-[rud1] my(L= [1, 2]); [_1 | [L]]  \\> [[1,2]]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [l + m | [l <- L, m <- M]]  \\> [11,21,31,12,22,32]
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [x + y | [x <- L, y <- M]]  \\> [11,21,31,12,22,32]
+[rud1] my(L= [1, 2]); [_1 |L]  \\> [1,2]
+[rud1] my(L= [1, 2]); [_1 |[L]]  \\> [[1,2]]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [l + m |[l <- L, m <- M]]  \\> [11,21,31,12,22,32]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [x + y |[x <- L, y <- M]]  \\> [11,21,31,12,22,32]
 ```
 
 Over one list without a name only `_1` names the element; a higher number is a compile
 error that shows both ways.
 
 ```text
-[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 | L ~ M]  \\> 141.rud:1:33 error '_2' in a comprehension over one list without a name: only _1 names its element; over several, names: [x + y | [x <- L, y <- M]]
+[rud1] my(L= [1, 2], M= [10, 20, 30]); [_1 + _2 |L ~ M]  \\> 141.rud:1:33 error '_2' in a comprehension over one list without a name: only _1 names its element; over several, names: [x + y |[x <- L, y <- M]]
 ```
 
 ## Loops
@@ -343,7 +343,7 @@ A script that ends in a loop is ended with `0;`: a loop that ran no round has no
 ```text
 [rud1]
 my(N= 3);
-for(i= 1, N, say(join([str(i * j) | j <- [1..N]], " ")));
+for(i= 1, N, say(join([str(i * j) |j <- [1..N]], " ")));
 ```
 
 Output:
@@ -415,9 +415,9 @@ two code points. A function of the family is also called on the value, with `._`
 [rud1] [str.substr("hello", 1, 3), "hello"._substr(-3)]  \\> ["ell","llo"]
 [rud1] [split("a,,b", ","), split("héé", "")]  \\> [["a","","b"], ["h","é","é"]]
 [rud1] my(c= grapheme("hello")); c[#c - 1 .. 0; -=1]._join("")  \\> "olleh"
-[rud1] join([str.[case.first: title](w) | w <- split("a red fox", " ")], " ")  \\> "A Red Fox"
-[rud1] " "._join([_1._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
-[rud1] " "._join([._str.[case.first: title]() | "a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] join([str.[case.first: title](w) |w <- split("a red fox", " ")], " ")  \\> "A Red Fox"
+[rud1] " "._join([_1._str.[case.first: title]() |"a red fox"._splitw()])  \\> "A Red Fox"
+[rud1] " "._join([._str.[case.first: title]() |"a red fox"._splitw()])  \\> "A Red Fox"
 [rud1] " "._join("a red fox"._splitw.str.[case.first: title]())  \\> "A Red Fox"
 [rud1] use(_perlish);
 \\ ...
@@ -437,7 +437,7 @@ two code points. A function of the family is also called on the value, with `._`
 
 ```text
 [rud1] codepoint("hé")  \\> [\x{68},\x{e9}]
-[rud1] str([c + 1 | c <- codepoint("HAL")])  \\> "IBM"
+[rud1] str([c + 1 |c <- codepoint("HAL")])  \\> "IBM"
 [rud1] ["\u{e9}" == "é", #"e\u{301}", "a\tb"]  \\> [True,1,"a\u{09}b"]
 ```
 
@@ -555,7 +555,7 @@ my.mut(n= 0, int total= 0);
 while
 ( stdin
 , n+= 1;
-  total+= sum([sint(w) | w <- splitw(_1)])
+  total+= sum([sint(w) |w <- splitw(_1)])
 );
 say(n, " lines, total ", total);
 ```
@@ -654,7 +654,7 @@ of the result too. The other two end a text at a mark.
 ? f[n:].v
 > 2
 
-? [str(e[name:].v) | e <- f[files:].v]
+? [str(e[name:].v) |e <- f[files:].v]
 > ["a","bc"]
 
 ? f[files:].v[1]
@@ -730,7 +730,7 @@ and `$hex` read digits as a number; `&s` is a white space byte, `&w` a word byte
 ? unpack(b"HOST: example", tpl_host_header)
 > [b"HOST:",b" ",name:b"example"]
 
-? [[str(p[key:].v), p[value:].v] | p <- kv[pairs:].v]
+? [[str(p[key:].v), p[value:].v] |p <- kv[pairs:].v]
 > [["max_w",640], ["h",480]]
 ```
 
@@ -807,13 +807,13 @@ may span lines and hold comments, `\\` as in rud1 code (Perl's `#` with a blank 
 ? [r[ihdr:].v[width:].v, r[ihdr:].v[height:].v, r[ihdr:].v[depth:].v]
 > [2,1,8]
 
-? [str(c[type:].v) | c <- r[chunks:].v]
+? [str(c[type:].v) |c <- r[chunks:].v]
 > ["tEXt","IDAT","IEND"]
 
-? [c[len:].v | c <- r[chunks:].v]
+? [c[len:].v |c <- r[chunks:].v]
 > [16,11,0]
 
-? [c[crc:].v | c <- r[chunks:].v]
+? [c[crc:].v |c <- r[chunks:].v]
 > [1143025191,1119796328,2923585666]
 
 ? r[chunks:].v[0][data:].v
@@ -1033,27 +1033,29 @@ my
 ( odd(v)= if(!v, False, even(v - 1))
 , even(v)= if(!v, True, odd(v - 1))
 );
-my(ways=
-[ v -> 1 == v % 2                       /* the remainder */
-, v -> v % 2
-, v -> [False, True][v % 2]
-, v -> 1 == binand(v, 1)                /* the low bit */
-, v -> 1 == binand(1, v)
-, v -> bitand(1, v) == 1
-, v -> bittest(v, 0)
-, v -> v == binor(v, 1)
-, v -> binxor(v, 1) < v
-, v -> 1 == v - 2 * (v >> 1)            /* the bit a shift by 1 drops */
-, v -> v != (v >> 1) << 1
-, v -> v != v // 2 * 2
-, v -> 1 == uint1(pack([v], t{C}))[0]   /* bit 0 of its byte, v < 256 */
-, v -> -1 == (-1)^v                     /* the sign of a power */
-, v -> odd(v)                           /* by recursion, with even */
-, v -> !even(v)
-]);
+my
+( ways=
+  [ v -> 1 == v % 2                       /* the remainder */
+  , v -> v % 2
+  , v -> [False, True][v % 2]
+  , v -> 1 == binand(v, 1)                /* the low bit */
+  , v -> 1 == binand(1, v)
+  , v -> bitand(1, v) == 1
+  , v -> bittest(v, 0)
+  , v -> v == binor(v, 1)
+  , v -> binxor(v, 1) < v
+  , v -> 1 == v - 2 * (v >> 1)            /* the bit a shift by 1 drops */
+  , v -> v != (v >> 1) << 1
+  , v -> v != v // 2 * 2
+  , v -> 1 == uint1(pack([v], t{C}))[0]   /* bit 0 of its byte, v < 256 */
+  , v -> -1 == (-1)^v                     /* the sign of a power */
+  , v -> odd(v)                           /* by recursion, with even */
+  , v -> !even(v)
+  ]
+);
 say(#ways);
 my(V= [6, 7]);
-say([#[f | f <- ways, f(v)] | v <- V]);
+say([#[f |f <- ways, f(v)] |v <- V]);
 ```
 
 Output (the number of ways, then how many of them call 6 odd, and how many 7):
@@ -1081,7 +1083,7 @@ my
       , for(j <- [2 * p .. N; +=p], V= bitclear(V, j))
       )
     );
-    [j | j <- [0 .. N], bittest(V, j)]
+    [j |j <- [0 .. N], bittest(V, j)]
   }
 );
 say(sieve(100));
@@ -1195,7 +1197,7 @@ my
     , if(s[p], for(m <- [p * p .. n; +=p], s[m]= False));
       p+= 1
     );
-    [k | k <- [2..n], s[k]]
+    [k |k <- [2..n], s[k]]
   }
 );
 say(primes(100));
@@ -1237,7 +1239,7 @@ my
   )
 , fib(n)= fib2(n)[0]
 );
-say([fib(n) | n <- [0..20]]);
+say([fib(n) |n <- [0..20]]);
 say(fib(100));
 ```
 
@@ -1257,7 +1259,7 @@ my
 ( step(n)= if(n % 2, 3 * n + 1, n / 2)
 , hailstone(n)= if(1 == n, [1], [n] ~ ._self(step(n)))
 , longest(N)=           /* [n, length] of the longest sequence with n <= N */
-    [[x[n:].v, x[size:].v] | x <- sort.[by: -_1[size:].v, size: 1]([[n: n, size: #hailstone(n)] | n <- [1 .. N]])][0]
+    [[x[n:].v, x[size:].v] |x <- sort.[by: -_1[size:].v, size: 1]([[n: n, size: #hailstone(n)] |n <- [1 .. N]])][0]
 , h= hailstone(27)
 );
 say(#h, " elements: ", h[<4], " ... ", h[-4 .. -1]);
@@ -1294,7 +1296,7 @@ Its standard input is `rosetta/in/A+B.in`.
 ```text
 [rud1]
 /* Rosetta Code: A+B */
-my(numbers(s)= [int(w) | w <- splitw(s)]);
+my(numbers(s)= [int(w) |w <- splitw(s)]);
 say(numbers(str(stdin)).sum());
 ```
 
