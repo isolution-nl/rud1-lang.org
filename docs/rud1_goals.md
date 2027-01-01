@@ -1,6 +1,6 @@
 # Goals
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 What rud1 wants to be. How far each part is, and how that is shown, stands below, under [Evidence](#evidence); a ○ marks what is to come.
 
@@ -76,7 +76,7 @@ How far each goal is shown. **verified**: a check of the gate (the full set of c
 
 | Goal | Mark | Evidence | Note |
 |---|---|---|---|
-| Numbers are exact by default: whole numbers without a size limit, fractions, surds kept exact | verified | `check_trud1`, `check_run` | the core corpus, a few thousand lines, in both runtimes |
+| Numbers are exact by default: whole numbers without a size limit, fractions, surds kept exact | verified | `check_trud1`, `check_run` | the core corpus, a few thousand lines, run by the two runtimes, one in Lean and one in C++ |
 | A result that went wrong is a state that travels with the value; `guard` catches it | verified | `check_run`, `check_exit`, `guard_catches_error` (Rud1/Spec/Violation.lean), `eval_guard_fail` (Rud1/Stop.lean) |  |
 | Nothing is dropped silently: an error is never thrown away, a violation never silenced | verified | `check_run`, `dropped_of_stops` (Rud1/Stop.lean), `violation_not_silenced` (Rud1/Spec/Violation.lean) |  |
 | What can be caught before a run is a compile error (a name read before its value, a name never read) | verified | `check_run`, `check_trud1` |  |

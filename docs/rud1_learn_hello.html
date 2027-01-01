@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-3-hello">Learn rud1, step 3: hello</h1>
-<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
 <p>The shortest program is a one-liner. <code>-e</code> runs the code
 given on the command line:</p>
 <div class="ex"><table class="ex">
@@ -228,6 +228,19 @@ say(greting);</code></pre>
 <p>The message says where (line 3, column 5: the name as it was
 mistyped) and why. The status is 1. No line of the program ran: not even
 "world" was written.</p>
+<p>Some names are taken. rud1 has a function <code>max</code>, so no
+program gives that name to something else, and who reads
+<code>max</code> anywhere knows what it is:</p>
+<p><code>taken.rud</code>:</p>
+<pre><code>my(max= 3);
+say(max);</code></pre>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 taken.rud</code></td><td class="r"></td></tr>
+<tr><td class="o" title="standard output"><code>taken.rud:1:4 error &#39;max&#39; is a function of rud1, max(…): choose another name</code></td></tr>
+</table></div>
+<p>Another name is soon found: <code>top</code>, <code>limit</code>,
+<code>most</code>. As a key a name is always free:
+<code>[max: 3]</code>.</p>
 <p>Next: <a href="rud1_learn_filter.html">step 4, a first real
 script</a>.</p>
 </body>

@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs as shown. What is to come is listed in the document "What is to come".</em></p>
@@ -309,8 +309,7 @@ zero on <code>nat</code>s. The error caught the mistake before it became a wrong
 A rule is a record, built by two small functions, and judged by a third:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -341,8 +340,7 @@ for(g &lt;- groups, ._sayf(&quot;%s: %s&quot;, g, meets(rule, g)));</code></td><
 an argument of <code>meets(…)</code>, which asks for a value and no function:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -370,8 +368,7 @@ for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));</code></td><td cla
 <code>._sayf</code> once for each element:</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my
-( has(L, x)= #[1 | h &lt;- L, h == x] &gt; 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -395,8 +392,8 @@ for(groups, ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1)));</code></td><td cla
 @[ [&quot;Bob&quot;, &quot;Cas&quot;], [&quot;Dee&quot;, &quot;Cas&quot;], [&quot;Ann&quot;] ]
  ._sayf(&quot;%s: %s&quot;, _1, meets(rule, _1));</code></td><td class="r"></td></tr>
 </table></div>
-<p>Bob and Cas together are not enough; Dee with Cas is; Ann alone is. rud1 has no word for
-“is in the list''; <code>has</code> is ours, three lines up, and could be any test we like. <code>meets</code> calls itself
+<p>Bob and Cas together are not enough; Dee with Cas is; Ann alone is. “Is in the list'' is
+<code>has</code>, a word of rud1, as it is for any list. <code>meets</code> calls itself
 as <code>._self</code>: a function names itself by that word, so a rename never misses a place.</p>
 <h2 id="the-real-thing-a-prime-field">The real thing: a prime field</h2>
 <p>With whole numbers, a share gives away something about the secret. Shamir works in a prime

@@ -113,8 +113,8 @@ and \f[CR]printf\f[R] are the debug handle\(aqs.
 A leading \f[CR]._\f[R] names the language\(aqs own: \f[CR]._self\f[R],
 \f[CR]._leave\f[R], \f[CR]._timeout\f[R], \f[CR]._now\f[R], \&..., and
 the core\(aqs and this module\(aqs top names, \f[CR]._say(\&...)\f[R]
-this module\(aqs \f[CR]say\f[R] even where a program binds its own;
-skipped, \f[CR]._say(1)\f[R] gives \(dqundeclared \(aq._say\(aq\(dq.
+this module\(aqs \f[CR]say\f[R]; skipped, \f[CR]._say(1)\f[R] gives
+\(dqundeclared \(aq._say\(aq\(dq.
 .PP
 The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 \f[CR]stderr\f[R], are this module\(aqs too, the core\(aqs
@@ -123,8 +123,8 @@ The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 .PP
 Skipped, \f[CR]say(1)\f[R] gives \(dqundeclared \(aqsay\(aq\(dq,
 \f[CR]stdout._say(1)\f[R] \(dqundeclared \(aqstdout\(aq\(dq;
-\f[CR]._stdout._say(1)\f[R] names it for sure, and a program may still
-bind one of the names itself:
+\f[CR]._stdout._say(1)\f[R] names it for sure, and the names are then
+the program\(aqs to bind:
 \f[CR]my(say(\(atv)= ._stdout._say(\(dq> \(dq, \(atv))\f[R].
 .PP
 .TS
@@ -176,10 +176,10 @@ T{
 \f[CR]pipe()\f[R]
 T}@T{
 \f[CR]._pipe()\f[R] (a fresh anonymous pipe at a child\-process\(aqs
-start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task\(aqs
-fd: list a two\-way one; at 3 and up a plain pipe() is a pipe the child
-reads, the starter writing, ._pipe.writer() one the child writes,
-\&._pipe.reader() the default written out (APP, queue 431))
+start, cmd._run(out: pipe()); in a task\(aqs fd: list a two\-way one; at
+3 and up a plain pipe() is a pipe the child reads, the starter writing,
+\&._pipe.writer() one the child writes, ._pipe.reader() the default
+written out)
 T}
 .TE
 .SH \f[CB]bare_002\f[B]: the loops and the jumps
@@ -194,9 +194,9 @@ their bare names by themselves, with the method\(aqs laziness
 True).
 .PP
 Skipped, \f[CR]while(c, s)\f[R] gives \(dqundeclared \(aqwhile\(aq\(dq,
-\f[CR]defer(e)\f[R] \(dqundeclared \(aqdefer\(aq\(dq; a program may
-still bind one of the names itself:
-\f[CR]my(for(a, b, s)= [a .. b]._for(s))\f[R].
+\f[CR]defer(e)\f[R] \(dqundeclared \(aqdefer\(aq\(dq; the words stay
+reserved, no program binds one: who reads \f[CR]while\f[R] knows what it
+is.
 .PP
 .TS
 tab(@);
@@ -217,7 +217,7 @@ T{
 \f[CR]do {e} until c\f[R]
 T}@T{
 \f[CR]{e}._do.until(c)\f[R] (the block first, its own scope, then the
-stop condition c, outside it (APY); gp\(aqs until(c, s) went)
+stop condition c, outside it)
 T}
 T{
 \f[CR]for(x <\- L, s)\f[R]
@@ -233,15 +233,14 @@ T}
 T{
 \f[CR]defer(e)\f[R]
 T}@T{
-\f[CR]._defer(e)\f[R] (the jumps and the block\(aqs end (queue 175, the
-author, 2026\-12\-02), the core\(aqs)
+\f[CR]._defer(e)\f[R] (the jumps and the block\(aqs end)
 T}
 T{
 \f[CR]leave(n, v)\f[R]
 T}@T{
 \f[CR]._leave(n, v)\f[R] (the n\-th block out left with v, the count
-first as next(n) (AGW B, the author, 2026\-12\-03: \(dqB ok\(dq):
-leave() the innermost, leave(2) two, leave(, v) with v)
+first as next(n): leave() the innermost, leave(2) two, leave(, v) with
+v)
 T}
 T{
 \f[CR]next(n)\f[R]
@@ -252,14 +251,13 @@ T{
 \f[CR]leave.loop(n, v)\f[R]
 T}@T{
 \f[CR]._leave.loop(n, v)\f[R] (loops only, a { \&...
-} not counted (AHF, the author, 2026\-12\-03: \(dqit needs at least
-leave.loop, to ignore a block\(dq))
+} not counted)
 T}
 T{
 \f[CR]leave.for(n, v)\f[R]
 T}@T{
 \f[CR]._leave.for(n, v)\f[R] (for loops only; leave.while, leave.until
-the same (AHF: \(dqmentions the (type of) loop\(dq))
+the same)
 T}
 T{
 \f[CR]next.for(n)\f[R]
@@ -270,8 +268,8 @@ T}
 T{
 \f[CR]return(v)\f[R]
 T}@T{
-\f[CR]._return(v)\f[R] (the function\(aqs end with v (AID,
-2026\-12\-04): a leave never crosses a function boundary (AIB))
+\f[CR]._return(v)\f[R] (the function\(aqs end with v: a leave never
+crosses a function boundary)
 T}
 .TE
 .SH \f[CB]bare_003\f[B]: words for a text, lower, upper and splitw
@@ -285,11 +283,9 @@ Of a \f[CR][byte]\f[R], \f[CR]lower\f[R] and \f[CR]upper\f[R] change the
 letters A to Z only, as the protocols written in bytes mean them;
 \f[CR]splitw\f[R] cuts it at ASCII white space.
 .PP
-A program may define \f[CR]lower\f[R], \f[CR]upper\f[R] or
-\f[CR]splitw\f[R] anew, and \f[CR]str.[case: lower]\f[R] keeps its
-meaning beside it.
 Skipped, \f[CR]lower(s)\f[R] gives \(dqundeclared \(aqlower\(aq\(dq,
-\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq.
+\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq, and the names
+are the program\(aqs to bind.
 .PP
 .TS
 tab(@);

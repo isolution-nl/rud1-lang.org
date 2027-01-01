@@ -44,7 +44,10 @@ hi
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
   `my(.alias up= str.[case: upper])` another name for a function), `use(csv)` (a module, its names under its
   own name, `csv.number("-1.5")`), `no(bare_002)`, `DEBUG` and `DEBUG_LEVEL` are the core's own words, reserved the
-  same way; `(x) -> x + 1` a lambda,
+  same way. A bare name of rud1 that has a signature (`max`, `min`, `sum`, `sort`, `open`, `read`, `join`, `split`, `log`, …) is no name for a
+  value, a parameter, a `for` name or a function of yours: `my(max= 3)` is an error, `my(top= 3)` is fine; only a function for a type rud1 has no case for
+  takes one, `my(abs(gauss g)= …)`. Words as `if`, `while`, `next`, `type`, `return`, and `stdin`, `sys`, `env`, `fs`, `logger` name nothing at all. Keys, names of arguments and names after a dot are free:
+  `[max: 3]`, `f(step: 2)`. `(x) -> x + 1` is a lambda,
   `my(f(x)= x + 1)` a function; `my(f(int a)= …); my(f(str s)= …);`, in one `my(…, …)` or on lines of their own, one function by cases,
   which may differ in how many arguments they take, `my(area(rat side)= side^2, area(rat width, rat height)= width * height);`; `{ a; b }` a block, its value the last;
   `[x^2 | x <- L, x > 1]` a comprehension; `[1 .. 4]` a range; `/* … */` a comment;
@@ -294,7 +297,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `call(max, [2, 9])` is `9`
 - `cat(L)` (the same as `L._cat()`): one handle over the files the list L names, read one after the other, as the shells' cat reads them: "-" is standard input, cat([,]) reads nothing, cat("a") is one file; also fs.cat(L). Each file is opened when its turn comes, so an endless one before it is no harm; its last line stays a line of its own, with or without a line end, and a read to the end joins the files as they are. A file that does not open is told on standard error, the program's name before the error's own text, the others are read all the same, and the program's status is then 1 where it would have been 0 (exit(0) written out stays 0): a filter need not write that out each time. Who handles a missing file otherwise opens each one: [h <- [open(p) | p <- L], line <- h]
   e.g. `#[str](cat([,]))` is `0`
-- `ceil(num x, num @step[...1])` (the same as `num x._ceil(num @step[...1])`): the least whole number not below x; with a step, the least multiple of it
+- `ceil(real x, num @step[...1])` (the same as `real x._ceil(num @step[...1])`): the least whole number not below x; with a step, the least multiple of it
   e.g. `ceil(-1/2)` is `0`
 - `centerlift(m)` (the same as `m._centerlift()`): the residue of the Mod m nearest 0, in (-n/2, n/2]; a whole number as it is; of a list each element (gp's centerlift)
   e.g. `centerlift(Mod(6, 7))` is `-1`
@@ -308,7 +311,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(v= [1, 2, 3], w= [4, 5, 6]); dot(v, w)` is `32`
 - `except(s, t)` (the same as `s._except(t)`): the elements of the list s that are not in t, each once, in the order of s; of a set a set
   e.g. `["web", "db", "mail"]._except(["db"])` is `["web","mail"]`
-- `floor(num x, num @step[...1])` (the same as `num x._floor(num @step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it
+- `floor(real x, num @step[...1])` (the same as `real x._floor(num @step[...1])`): the greatest whole number not above x; with a step, the greatest multiple of it
   e.g. `floor(-1/2)` is `-1`
 - `fold(L, f, @a[...1])` (the same as `L._fold(f, @a[...1])`): f of the result so far and each element of L in turn, from the first element's value or from the start a; fold(L, f) of an empty list: null; of a record an element is its key and value together, .k and .v
   e.g. `my(L= [1, 2, 3, 4]); fold(L, (a, b) -> a + b)` is `10`
@@ -358,8 +361,6 @@ row is a form and the core's form it is another way of writing.
   e.g. `sum([1, 2, 3])` is `6`
 - `swap(v, r1, r2)` (the same as `v._swap(r1, r2)`): v with the blocks at the ranges r1 and r2 traded (spec §5)
   e.g. `my(v= [1, 2, 3, 4, 5]); swap(v, [0..1], [3..4])` is `[4,5,3,1,2]`
-- `t(M)` (the same as `M._t()`): M._t() is M\, as transpose
-  e.g. `my(M= [[1, 2], [3, 4]]); M._t()` is `[[1,3], [2,4]]`
 - `tr(s, from, to)` (the same as `s._tr(from, to)`): s with each character that stands in from changed into the one at the same place in to; the others stay. Both are a text, or a list of characters, so a range is written as the language has it: ["a" .. "z"]. The two are of one length. Of a [byte] s the bytes
   e.g. `"banana"._tr("abn", "ABN")` is `"BANANA"`
 - `transpose(M)` (the same as `M._transpose()`): M\ by name (gp mattranspose)
@@ -711,7 +712,7 @@ A slice takes both its bounds; an index outside the list is an error, not null:
 
 ```sh
 $ rud1 -e 'my(L= [1, 2, 3]); say(L[1 ..]);'
-1:25 error a slice takes both its bounds (AAU): write L[1 .. -1]
+1:25 error a slice takes both its bounds: write L[1 .. -1]
 $ rud1 -e 'my(L= [1, 2]); say(L[5]);'
 1:20 error [1, 2][5]: index 5 is outside 0 .. 1, known when compiled [E0dc916]
 ```

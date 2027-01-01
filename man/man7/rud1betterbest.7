@@ -989,7 +989,7 @@ A deferred function is called with the block\(aqs result, however the
 block ended; at an \f[CR]exit\f[R] it gets \f[CR]null\f[R].
 .IP
 .EX
-[rud1] my(log(r)= sayf(\(dqresult %s\(dq, r)); { defer(log); 5 }  \(rs\(rs> result 5, then 5
+[rud1] my(note(r)= sayf(\(dqresult %s\(dq, r)); { defer(note); 5 }  \(rs\(rs> result 5, then 5
 [rud1] { defer((r) \-> sayf(\(dqgot %s\(dq, r)); exit(3) }  \(rs\(rs> got null
 .EE
 .PP
@@ -1341,7 +1341,7 @@ built by \f[CR]zig cc \-target wasm32\-wasi\f[R] that opens
 \f[CR]wasmtime run \-\-dir=.\f[R].
 In C++, Rust, Java, Perl, Python and gp any code may open a file.
 What a module gets is written where it is used,
-\f[CR]use(fs.tree, grant: [fs])\f[R]; the root capabilities at the top
+\f[CR]use.[grant: [fs]](fs.tree)\f[R]; the root capabilities at the top
 level run, the proof is to come.
 .SS 36. A module is accepted by a proof
 \f[CR]my(s= use(sort, Sorting))\f[R] accepts the module only if its

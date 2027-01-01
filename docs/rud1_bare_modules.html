@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-the-bare-modules">rud1: the bare modules</h1>
-<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
 <p>The language's core has the method forms and the
 <code>__CORE__</code> ones, and every method its bare name, made from
 its definition: <code>f(x, …)</code> is <code>x._f(…)</code>. The
@@ -298,9 +298,8 @@ block <code>say</code>, <code>print</code>, <code>sayf</code> and
 <p>A leading <code>._</code> names the language's own:
 <code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
 <code>._now</code>, …, and the core's and this module's top names,
-<code>._say(…)</code> this module's <code>say</code> even where a
-program binds its own; skipped, <code>._say(1)</code> gives "undeclared
-'._say'".</p>
+<code>._say(…)</code> this module's <code>say</code>; skipped,
+<code>._say(1)</code> gives "undeclared '._say'".</p>
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too, the
 core's <code>._stdin</code>, <code>._stdout</code>,
@@ -308,11 +307,11 @@ core's <code>._stdin</code>, <code>._stdout</code>,
 <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
 <code>stdout._say(1)</code> "undeclared 'stdout'";
-<code>._stdout._say(1)</code> names it for sure, and a program may still
-bind one of the names itself:
+<code>._stdout._say(1)</code> names it for sure, and the names are then
+the program's to bind:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:15.9%"><col style="width:84.1%"></colgroup>
+<colgroup><col style="width:17.1%"><col style="width:82.9%"></colgroup>
 
 <thead>
 <tr>
@@ -352,10 +351,10 @@ bind one of the names itself:
 <tr>
 <td><code>pipe()</code></td>
 <td><code>._pipe()</code> (a fresh anonymous pipe at a child-process's
-start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child
-reads, the starter writing, ._pipe.writer() one the child writes,
-._pipe.reader() the default written out (APP, queue 431))</td>
+start, cmd._run(out: pipe()); in a task's fd: list a two-way one; at 3
+and up a plain pipe() is a pipe the child reads, the starter writing,
+._pipe.writer() one the child writes, ._pipe.reader() the default
+written out)</td>
 </tr>
 </tbody>
 </table></div>
@@ -370,11 +369,10 @@ a jump belongs to no value. The other forms, <code>if(c, a, b)</code>,
 themselves, with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
 <p>Skipped, <code>while(c, s)</code> gives "undeclared 'while'",
-<code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
-of the names itself:
-<code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
+<code>defer(e)</code> "undeclared 'defer'"; the words stay reserved, no
+program binds one: who reads <code>while</code> knows what it is.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:15.5%"><col style="width:84.5%"></colgroup>
+<colgroup><col style="width:19.3%"><col style="width:80.7%"></colgroup>
 
 <thead>
 <tr>
@@ -390,7 +388,7 @@ of the names itself:
 <tr>
 <td><code>do {e} until c</code></td>
 <td><code>{e}._do.until(c)</code> (the block first, its own scope, then
-the stop condition c, outside it (APY); gp's until(c, s) went)</td>
+the stop condition c, outside it)</td>
 </tr>
 <tr>
 <td><code>for(x &lt;- L, s)</code></td>
@@ -404,14 +402,13 @@ fold)</td>
 </tr>
 <tr>
 <td><code>defer(e)</code></td>
-<td><code>._defer(e)</code> (the jumps and the block's end (queue 175,
-the author, 2026-12-02), the core's)</td>
+<td><code>._defer(e)</code> (the jumps and the block's end)</td>
 </tr>
 <tr>
 <td><code>leave(n, v)</code></td>
 <td><code>._leave(n, v)</code> (the n-th block out left with v, the
-count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave()
-the innermost, leave(2) two, leave(, v) with v)</td>
+count first as next(n): leave() the innermost, leave(2) two, leave(, v)
+with v)</td>
 </tr>
 <tr>
 <td><code>next(n)</code></td>
@@ -420,14 +417,13 @@ round)</td>
 </tr>
 <tr>
 <td><code>leave.loop(n, v)</code></td>
-<td><code>._leave.loop(n, v)</code> (loops only, a { … } not counted
-(AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a
-block"))</td>
+<td><code>._leave.loop(n, v)</code> (loops only, a { … } not
+counted)</td>
 </tr>
 <tr>
 <td><code>leave.for(n, v)</code></td>
 <td><code>._leave.for(n, v)</code> (for loops only; leave.while,
-leave.until the same (AHF: "mentions the (type of) loop"))</td>
+leave.until the same)</td>
 </tr>
 <tr>
 <td><code>next.for(n)</code></td>
@@ -436,8 +432,8 @@ the same)</td>
 </tr>
 <tr>
 <td><code>return(v)</code></td>
-<td><code>._return(v)</code> (the function's end with v (AID,
-2026-12-04): a leave never crosses a function boundary (AIB))</td>
+<td><code>._return(v)</code> (the function's end with v: a leave never
+crosses a function boundary)</td>
 </tr>
 </tbody>
 </table></div>
@@ -453,10 +449,9 @@ case, <code>case.first:</code>, <code>form:</code>, stays with
 <code>upper</code> change the letters A to Z only, as the protocols
 written in bytes mean them; <code>splitw</code> cuts it at ASCII white
 space.</p>
-<p>A program may define <code>lower</code>, <code>upper</code> or
-<code>splitw</code> anew, and <code>str.[case: lower]</code> keeps its
-meaning beside it. Skipped, <code>lower(s)</code> gives "undeclared
-'lower'", <code>s._splitw()</code> "undeclared '_splitw'".</p>
+<p>Skipped, <code>lower(s)</code> gives "undeclared 'lower'",
+<code>s._splitw()</code> "undeclared '_splitw'", and the names are the
+program's to bind.</p>
 <div class="tw"><table class="key">
 <colgroup><col style="width:24.3%"><col style="width:75.7%"></colgroup>
 

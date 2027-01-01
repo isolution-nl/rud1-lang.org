@@ -186,8 +186,7 @@ A rule is a record, built by two small functions, and judged by a third:
 .EX
 [rud1]
 my
-( has(L, x)= #[1 | h <\- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -225,8 +224,7 @@ for a value and no function:
 .EX
 [rud1]
 my
-( has(L, x)= #[1 | h <\- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -257,8 +255,7 @@ which calls \f[CR]._sayf\f[R] once for each element:
 .EX
 [rud1]
 my
-( has(L, x)= #[1 | h <\- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -284,8 +281,8 @@ my
 .EE
 .PP
 Bob and Cas together are not enough; Dee with Cas is; Ann alone is.
-rud1 has no word for \(dqis in the list\(aq\(aq; \f[CR]has\f[R] is ours,
-three lines up, and could be any test we like.
+\(dqIs in the list\(aq\(aq is \f[CR]has\f[R], a word of rud1, as it is
+for any list.
 \f[CR]meets\f[R] calls itself as \f[CR]._self\f[R]: a function names
 itself by that word, so a rename never misses a place.
 .SH The real thing: a prime field

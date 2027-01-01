@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no(bare_002)`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -25,11 +25,11 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 
 The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `str(stdin)` (its next item; the items to the end are `[str](stdin)`), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)`: where there is a bare `say`, there is a bare `sayf`. Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's.
 
-A leading `._` names the language's own: `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '._say'".
+A leading `._` names the language's own: `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say`; skipped, `._say(1)` gives "undeclared '._say'".
 
 The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too, the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()`, the core's `._pipe()`.
 
-Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
+Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and the names are then the program's to bind: `my(say(@v)= ._stdout._say("> ", @v))`.
 
 | With `bare_001` | Without |
 |---|---|
@@ -40,33 +40,33 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 | `write(s)` | `._stdout._write(s)` |
 | `read()` | `._stdin._read()` |
 | `stdout` | `._stdout` (the standard handles, as stdin, stderr) |
-| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, ._pipe.writer() one the child writes, ._pipe.reader() the default written out (APP, queue 431)) |
+| `pipe()` | `._pipe()` (a fresh anonymous pipe at a child-process's start, cmd._run(out: pipe()); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, ._pipe.writer() one the child writes, ._pipe.reader() the default written out) |
 
 ## `bare_002`: the loops and the jumps
 
 The core has the methods only; this module gives the bare spellings no definition of a method says: `for(x <- L, s)` binds a name, `while(c, s)` takes its condition again each round, and a jump belongs to no value. The other forms, `if(c, a, b)`, `and(a, b)`, `guard(x, h)`, `is_defined(x)`, are methods and have their bare names by themselves, with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
+Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; the words stay reserved, no program binds one: who reads `while` knows what it is.
 
 | With `bare_002` | Without |
 |---|---|
 | `while(c, s)` | `{c}._while(s)` |
-| `do {e} until c` | `{e}._do.until(c)` (the block first, its own scope, then the stop condition c, outside it (APY); gp's until(c, s) went) |
+| `do {e} until c` | `{e}._do.until(c)` (the block first, its own scope, then the stop condition c, outside it) |
 | `for(x <- L, s)` | `L._for((x) -> s)` (a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold) |
 | `for(i= a, b, s)` | `[a .. b]._for((i) -> s)` |
-| `defer(e)` | `._defer(e)` (the jumps and the block's end (queue 175, the author, 2026-12-02), the core's) |
-| `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v) |
+| `defer(e)` | `._defer(e)` (the jumps and the block's end) |
+| `leave(n, v)` | `._leave(n, v)` (the n-th block out left with v, the count first as next(n): leave() the innermost, leave(2) two, leave(, v) with v) |
 | `next(n)` | `._next(n)` (the n-th loop out goes to its next round) |
-| `leave.loop(n, v)` | `._leave.loop(n, v)` (loops only, a { … } not counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a block")) |
-| `leave.for(n, v)` | `._leave.for(n, v)` (for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")) |
+| `leave.loop(n, v)` | `._leave.loop(n, v)` (loops only, a { … } not counted) |
+| `leave.for(n, v)` | `._leave.for(n, v)` (for loops only; leave.while, leave.until the same) |
 | `next.for(n)` | `._next.for(n)` (for loops only; next.while, next.until the same) |
-| `return(v)` | `._return(v)` (the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)) |
+| `return(v)` | `._return(v)` (the function's end with v: a leave never crosses a function boundary) |
 
 ## `bare_003`: words for a text, lower, upper and splitw
 
 Three short names for what every filter does: a text in lower or in upper case, and its words. They are no more than convenience, so they stand here and not in the core: `lower(s)` is `str.[case: lower](s)`, and what else there is to say of a case, `case.first:`, `form:`, stays with `str.[…]`. Of a `[byte]`, `lower` and `upper` change the letters A to Z only, as the protocols written in bytes mean them; `splitw` cuts it at ASCII white space.
 
-A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` keeps its meaning beside it. Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '_splitw'".
+Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '_splitw'", and the names are the program's to bind.
 
 | With `bare_003` | Without |
 |---|---|

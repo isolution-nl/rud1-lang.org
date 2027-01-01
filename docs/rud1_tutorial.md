@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -171,8 +171,7 @@ A rule is a record, built by two small functions, and judged by a third:
 ```text
 [rud1]
 my
-( has(L, x)= #[1 | h <- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -209,8 +208,7 @@ an argument of `meets(…)`, which asks for a value and no function:
 ```text
 [rud1]
 my
-( has(L, x)= #[1 | h <- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -241,8 +239,7 @@ Shortest of all, the `@` of the spread in front of the list, which calls
 ```text
 [rud1]
 my
-( has(L, x)= #[1 | h <- L, h == x] > 0
-, who(n)= [who: n]
+( who(n)= [who: n]
 , need(k, L)= [any: k, of: L]
 , rule=
   need
@@ -267,8 +264,8 @@ my
  ._sayf("%s: %s", _1, meets(rule, _1));
 ```
 
-Bob and Cas together are not enough; Dee with Cas is; Ann alone is. rud1 has no word for
-"is in the list''; `has` is ours, three lines up, and could be any test we like. `meets` calls itself
+Bob and Cas together are not enough; Dee with Cas is; Ann alone is. "Is in the list'' is
+`has`, a word of rud1, as it is for any list. `meets` calls itself
 as `._self`: a function names itself by that word, so a rename never misses a place.
 
 ## The real thing: a prime field

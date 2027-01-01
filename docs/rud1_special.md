@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; the document "What is to come"
@@ -429,7 +429,7 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
     `[b"ab\x{00}",b"c"]`. On `abc`, where no zero byte comes, `unpack(b"abc", t{a["\x{0}"]})`
     is `[b"abc"]`, no `error`.
 61. **A run-time error of an operator says what and why.** `my(inv(z)= 1/z); inv(0)` ends the program with
-    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(join(a, b)= a ~ b); join("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled`: what the compiler can catch, it should.
+    `we exited <error("1 / 0: division by zero")> at FILE:1:12`, `my(glue(a, b)= a ~ b); glue("a", 1)` with `"a" ~ 1: no '~' for a str and a uint`; a cast too: `my(cast(n)= uint(n)); cast(-1)` ends with `uint(-1): -1 is negative`. Of constants, `1/0`, `uint(-1)`, `my(z= 0); 1/z`, the same message is a compile error, `known when compiled`: what the compiler can catch, it should.
     The message is the operation with its values, as rud1 writes them, then why; a value
     longer than 40 characters by its kind and size (`[…; 1000 elements]`).
 
@@ -447,10 +447,10 @@ manual's.
     whether its write worked, so `my(f(n)= (say(n); n^2)); f(3)` needs no mark (it writes
     `3` and shows `9`); `guard(say(n), alt)` does need it. The lines are written later,
     before any read.
-65. **Perl's END block is no `defer` at the top level.** `defer(say("end")); 5` is
-    `1:1 error 'defer' outside a block`; `{ defer(say("end")); 5 }` writes `end` and
-    shows `5`. For the end of the program there is `END{ … }` (and `BEGIN{ … }`, `INIT{ … }`
-    for what comes first): the last `END` met runs first.
+65. **Perl's END block is a `defer` at the top level.** A program is a block whose braces are not written, so
+    `defer(say("end")); 5` writes `end` and shows `5`, as `{ defer(say("end")); 5 }` does: the last `defer` met runs first.
+    There is `END{ … }` too (and `BEGIN{ … }`, `INIT{ … }` for what comes first); it runs after
+    the `defer`s, the last `END` met first.
 
 ## Formats
 

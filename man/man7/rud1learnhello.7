@@ -68,4 +68,29 @@ and why.
 The status is 1.
 No line of the program ran: not even \(dqworld\(dq was written.
 .PP
+Some names are taken.
+rud1 has a function \f[CR]max\f[R], so no program gives that name to
+something else, and who reads \f[CR]max\f[R] anywhere knows what it is:
+.PP
+\f[CR]taken.rud\f[R]:
+.IP
+.EX
+my(max= 3);
+say(max);
+.EE
+.IP
+.EX
+$ rud1 taken.rud
+.EE
+.PP
+Output:
+.IP
+.EX
+taken.rud:1:4 error \(aqmax\(aq is a function of rud1, max(\&...): choose another name
+.EE
+.PP
+Another name is soon found: \f[CR]top\f[R], \f[CR]limit\f[R],
+\f[CR]most\f[R].
+As a key a name is always free: \f[CR][max: 3]\f[R].
+.PP
 Next: step 4, a first real script.

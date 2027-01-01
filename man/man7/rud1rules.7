@@ -93,6 +93,20 @@ T}@T{
 \f[CR][[1,2], [9,2]]\f[R]
 T}
 T{
+A name of rud1 keeps its meaning, no program gives it another
+T}@T{
+\f[CR]my(max= 3); max\f[R]
+T}@T{
+an error
+T}
+T{
+A word as \f[CR]if\f[R] or \f[CR]while\f[R] is no name for anything
+T}@T{
+\f[CR]my(while= 3); while\f[R]
+T}@T{
+an error
+T}
+T{
 What you bind, you read
 T}@T{
 \f[CR]my(a= 1); say(2)\f[R]
@@ -283,28 +297,6 @@ T}
 T{
 5
 T}@T{
-A key is of any type
-T}@T{
-but in a \f[CR]dict\f[R] it is a text \(ci
-T}@T{
-\f[CR][(1.5): \(dqa\(dq][(1.5):].v\f[R]
-T}@T{
-\f[CR]a\f[R]
-T}
-T{
-6
-T}@T{
-You may give a value the name of a function of rud1
-T}@T{
-but not the name of one of its values, as \f[CR]stdout\f[R] \(ci
-T}@T{
-\f[CR]my(upper= 100); upper\f[R]
-T}@T{
-\f[CR]100\f[R]
-T}
-T{
-7
-T}@T{
 An effect inside a list is an error
 T}@T{
 but not where the list is a statement of its own
@@ -314,7 +306,7 @@ T}@T{
 an error
 T}
 T{
-8
+6
 T}@T{
 A value that goes nowhere is an error
 T}@T{
@@ -325,7 +317,7 @@ T}@T{
 \f[CR][1,3]\f[R]
 T}
 T{
-9
+7
 T}@T{
 A type can be narrowed by a pattern \(ci
 T}@T{
@@ -336,7 +328,7 @@ T}@T{
 \(ci
 T}
 T{
-10
+8
 T}@T{
 A name without a value yet can\(aqt be used
 T}@T{
@@ -347,7 +339,7 @@ T}@T{
 \f[CR]False\f[R]
 T}
 T{
-11
+9
 T}@T{
 A \f[CR]nat\f[R] below 0 is an error where it turns up
 T}@T{
@@ -358,7 +350,7 @@ T}@T{
 \f[CR]2\f[R]
 T}
 T{
-12
+10
 T}@T{
 A sign works on any value
 T}@T{
@@ -370,7 +362,7 @@ T}@T{
 \f[CR][\(dqc\(dq,\(dqb\(dq,\(dqa\(dq]\f[R]
 T}
 T{
-13
+11
 T}@T{
 An argument is any expression
 T}@T{
@@ -381,7 +373,7 @@ T}@T{
 an error
 T}
 T{
-14
+12
 T}@T{
 The first value of a name that may change sets its type
 T}@T{
@@ -392,7 +384,7 @@ T}@T{
 \f[CR]a\f[R]
 T}
 T{
-15
+13
 T}@T{
 A value never changes
 T}@T{
@@ -403,7 +395,7 @@ T}@T{
 \f[CR]False\f[R]
 T}
 T{
-16
+14
 T}@T{
 An operator works on each item of a list
 T}@T{
@@ -412,5 +404,49 @@ T}@T{
 \f[CR][1, 2] * 10\f[R]
 T}@T{
 \f[CR][10,20]\f[R]
+T}
+T{
+15
+T}@T{
+The names of an enum are known where its type is asked for
+T}@T{
+but \f[CR]True\f[R] and \f[CR]False\f[R] are known everywhere
+T}@T{
+\f[CR]type port= u16 [http: 80]; http\f[R]
+T}@T{
+an error
+T}
+T{
+16
+T}@T{
+An operator never casts
+T}@T{
+but \f[CR]!x\f[R] takes anything a condition takes
+T}@T{
+\f[CR][!\(dq\(dq, !\(dqa\(dq]\f[R]
+T}@T{
+\f[CR][True,False]\f[R]
+T}
+T{
+17
+T}@T{
+A jump counts blocks
+T}@T{
+but \f[CR]next()\f[R] counts loops
+T}@T{
+\f[CR]for(x <\- [1, 2, 3], { if(2 == x, next()); say(x) });\f[R]
+T}@T{
+\f[CR]1 3\f[R]
+T}
+T{
+18
+T}@T{
+A name is bound once
+T}@T{
+but at the prompt of the REPL you may bind it again
+T}@T{
+\f[CR]my(a= 1)\f[R], and on a next line \f[CR]my(a= 2)\f[R]
+T}@T{
+2 is what \f[CR]a\f[R] is now
 T}
 .TE

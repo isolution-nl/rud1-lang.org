@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 As we all know, *better* is the enemy of *good*. rud1 wants to be good, and better is in the eye
 of the beholder.
@@ -447,7 +447,7 @@ A deferred function is called with the block's result, however the block ended; 
 `exit` it gets `null`.
 
 ```text
-[rud1] my(log(r)= sayf("result %s", r)); { defer(log); 5 }  \\> result 5, then 5
+[rud1] my(note(r)= sayf("result %s", r)); { defer(note); 5 }  \\> result 5, then 5
 [rud1] { defer((r) -> sayf("got %s", r)); exit(3) }  \\> got null
 ```
 
@@ -719,7 +719,7 @@ names. A module is evaluated without them and sees only what it is handed, so a 
 is provably pure. A WASI module sees only the directories its host grants: a C program built by
 `zig cc -target wasm32-wasi` that opens `data/a.txt` gets "No such file or directory'' under
 `wasmtime run`, and reads the file under `wasmtime run --dir=.`. In C++, Rust, Java, Perl,
-Python and gp any code may open a file. What a module gets is written where it is used, `use(fs.tree, grant: [fs])`; the root capabilities at the top level run, the proof is to come.
+Python and gp any code may open a file. What a module gets is written where it is used, `use.[grant: [fs]](fs.tree)`; the root capabilities at the top level run, the proof is to come.
 
 ## 36. A module is accepted by a proof
 

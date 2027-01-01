@@ -1308,7 +1308,7 @@ On \f[CR]abc\f[R], where no zero byte comes,
 \f[B]A run\-time error of an operator says what and why.\f[R]
 \f[CR]my(inv(z)= 1/z); inv(0)\f[R] ends the program with
 \f[CR]we exited <error(\(dq1 / 0: division by zero\(dq)> at FILE:1:12\f[R],
-\f[CR]my(join(a, b)= a \(ti b); join(\(dqa\(dq, 1)\f[R] with
+\f[CR]my(glue(a, b)= a \(ti b); glue(\(dqa\(dq, 1)\f[R] with
 \f[CR]\(dqa\(dq \(ti 1: no \(aq\(ti\(aq for a str and a uint\f[R]; a
 cast too: \f[CR]my(cast(n)= uint(n)); cast(\-1)\f[R] ends with
 \f[CR]uint(\-1): \-1 is negative\f[R].
@@ -1339,14 +1339,14 @@ writes \f[CR]3\f[R] and shows \f[CR]9\f[R]);
 \f[CR]guard(say(n), alt)\f[R] does need it.
 The lines are written later, before any read.
 .IP "65." 4
-\f[B]Perl\(aqs END block is no \f[CB]defer\f[B] at the top level.\f[R]
-\f[CR]defer(say(\(dqend\(dq)); 5\f[R] is
-\f[CR]1:1 error \(aqdefer\(aq outside a block\f[R];
-\f[CR]{ defer(say(\(dqend\(dq)); 5 }\f[R] writes \f[CR]end\f[R] and
-shows \f[CR]5\f[R].
-For the end of the program there is \f[CR]END{ \&... }\f[R] (and
-\f[CR]BEGIN{ \&... }\f[R], \f[CR]INIT{ \&... }\f[R] for what comes
-first): the last \f[CR]END\f[R] met runs first.
+\f[B]Perl\(aqs END block is a \f[CB]defer\f[B] at the top level.\f[R] A
+program is a block whose braces are not written, so
+\f[CR]defer(say(\(dqend\(dq)); 5\f[R] writes \f[CR]end\f[R] and shows
+\f[CR]5\f[R], as \f[CR]{ defer(say(\(dqend\(dq)); 5 }\f[R] does: the
+last \f[CR]defer\f[R] met runs first.
+There is \f[CR]END{ \&... }\f[R] too (and \f[CR]BEGIN{ \&... }\f[R],
+\f[CR]INIT{ \&... }\f[R] for what comes first); it runs after the
+\f[CR]defer\f[R]s, the last \f[CR]END\f[R] met first.
 .SH Formats
 .IP "66." 4
 \f[B]\f[CB]%d\f[B] does not make a number whole: you do.\f[R] Perl\(aqs

@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -411,7 +411,7 @@ href="#srat.min"><code>srat.min</code></a>, <a
 href="#srat.prod"><code>srat.prod</code></a>, <a
 href="#srat.sort"><code>srat.sort</code></a>, <a
 href="#srat.sum"><code>srat.sum</code></a>, <a
-href="#swap"><code>swap</code></a>, <a href="#t"><code>t</code></a>, <a
+href="#swap"><code>swap</code></a>, <a
 href="#transpose"><code>transpose</code></a>, <a
 href="#uint.max"><code>uint.max</code></a>, <a
 href="#uint.min"><code>uint.min</code></a>, <a
@@ -611,7 +611,7 @@ href="#subst"><code>subst</code></a>, <a href="#tr"><code>tr</code></a>,
 <a href="#unicode"><code>unicode</code></a>, <a
 href="#unicode.version"><code>unicode.version</code></a></li>
 <li><strong>types</strong>: <a href="#.count"><code>.count</code></a>,
-<a href="#.src"><code>.src</code></a>, <a
+<a href="#.sym"><code>.sym</code></a>, <a
 href="#UTF_16"><code>UTF_16</code></a>, <a
 href="#UTF_16BE"><code>UTF_16BE</code></a>, <a
 href="#UTF_16LE"><code>UTF_16LE</code></a>, <a
@@ -640,6 +640,8 @@ href="#int8"><code>int8</code></a>, <a href="#key"><code>key</code></a>,
 <a href="#key.value"><code>key.value</code></a>, <a
 href="#nat"><code>nat</code></a>, <a href="#num"><code>num</code></a>,
 <a href="#rat"><code>rat</code></a>, <a
+href="#re.capture"><code>re.capture</code></a>, <a
+href="#re.match"><code>re.match</code></a>, <a
 href="#real"><code>real</code></a>, <a
 href="#record"><code>record</code></a>, <a
 href="#s128"><code>s128</code></a>, <a href="#s16"><code>s16</code></a>,
@@ -936,8 +938,8 @@ re"(?m)^"]; h.[sep:] reads it, h.[sep:]= p sets it on the name h;
 several settings at once, h.[sep: "\r\n", does_chomp: True]</p>
 <p><a id=".shift"></a></p>
 <h3 id="r_shiftn-numbers"><code>r._shift(n)</code> (numbers)</h3>
-<p>the next n draws of the source r, a list; r._shift() the next one
-(ATN, batch 132): [1 .. 6]._random(seed: 42)._shift(10)</p>
+<p>the next n draws of the source r, a list; r._shift() the next one: [1
+.. 6]._random(seed: 42)._shift(10)</p>
 <p><a id=".signal"></a></p>
 <h3 id="t_signaln-tasks"><code>t._signal(n)</code> (tasks)</h3>
 <p>sends the signal n (signal.term, signal.hup, …) to the task or
@@ -973,21 +975,22 @@ error [signal.process]</p>
 (signal.hup, signal.int, signal.usr1, signal.usr2, signal.term):
 ._signal.wait(signal.term); the process's alone, not inside a do:
 task</p>
-<p><a id=".src"></a></p>
-<h3 id="x_src-types"><code>x._src()</code> (types)</h3>
-<p>the text of the expression x as written, known when compiled</p>
 <p><a id=".state"></a></p>
 <h3 id="estate-states"><code>e.[state:]</code> (states)</h3>
 <p>the name of the state e (in a guard's handler, the state taken):
 "error", "eod", "inf", …; several parts at once, e.[state:, text:], a
 record</p>
+<p><a id=".sym"></a></p>
+<h3 id="x_sym-types"><code>x._sym()</code> (types)</h3>
+<p>the text of the expression x as written, known when compiled; of a
+sym parameter the text of its argument in the call</p>
 <p><a id=".sys"></a></p>
 <h3 id="_sys-program"><code>._sys</code> (program)</h3>
 <p>what the system gives, read only: [exit, signal, fd, arg, program];
 sys.arg the program's arguments; sys.fd.max the highest descriptor
 number the process may open (the soft RLIMIT_NOFILE less one),
 sys.fd.max_hard the hard limit's (an unlimited one capped by the
-kernel's most for a process), each read when asked (queue 377)</p>
+kernel's most for a process), each read when asked</p>
 <p><a id=".task"></a></p>
 <h3 id="_task-tasks"><code>._task</code> (tasks)</h3>
 <p>the record of the task that runs, its job among its parts</p>
@@ -1017,8 +1020,8 @@ are null when nothing came within s seconds: str(stdin.[timeout: 5])</p>
 standard output's</p>
 <p><a id=".yield"></a></p>
 <h3 id="tyield-n-tasks"><code>t.[yield: n]</code> (tasks)</h3>
-<p>the task t with n steps between its turns, given before its run
-(ARU): task(f).[yield: 1].run() turns at every round; 250 by default,
+<p>the task t with n steps between its turns, given before its run:
+task(f).[yield: 1].run() turns at every round; 250 by default,
 -p.task.yield=N</p>
 <p><a id="op-2f"></a></p>
 <h3 id="a--b-operators-6"><code>a / b</code> (operators)</h3>
@@ -1339,9 +1342,8 @@ block <code>say</code>, <code>print</code>, <code>sayf</code> and
 <p>A leading <code>._</code> names the language's own:
 <code>._self</code>, <code>._leave</code>, <code>._timeout</code>,
 <code>._now</code>, …, and the core's and this module's top names,
-<code>._say(…)</code> this module's <code>say</code> even where a
-program binds its own; skipped, <code>._say(1)</code> gives "undeclared
-'._say'".</p>
+<code>._say(…)</code> this module's <code>say</code>; skipped,
+<code>._say(1)</code> gives "undeclared '._say'".</p>
 <p>The standard handles themselves, <code>stdin</code>,
 <code>stdout</code>, <code>stderr</code>, are this module's too, the
 core's <code>._stdin</code>, <code>._stdout</code>,
@@ -1349,8 +1351,8 @@ core's <code>._stdin</code>, <code>._stdout</code>,
 <code>._pipe()</code>.</p>
 <p>Skipped, <code>say(1)</code> gives "undeclared 'say'",
 <code>stdout._say(1)</code> "undeclared 'stdout'";
-<code>._stdout._say(1)</code> names it for sure, and a program may still
-bind one of the names itself:
+<code>._stdout._say(1)</code> names it for sure, and the names are then
+the program's to bind:
 <code class="long">my(say(@v)= ._stdout._say("&gt; ", @v))</code>.</p>
 <ul>
 <li>say(a, b) → ._stdout._say(a, b)</li>
@@ -1361,10 +1363,10 @@ bind one of the names itself:
 <li>read() → ._stdin._read()</li>
 <li>stdout → ._stdout -- the standard handles, as stdin, stderr</li>
 <li>pipe() → ._pipe() -- a fresh anonymous pipe at a child-process's
-start, cmd._run(out: pipe()) (AOD addition 4, queue 363); in a task's
-fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child
-reads, the starter writing, ._pipe.writer() one the child writes,
-._pipe.reader() the default written out (APP, queue 431)</li>
+start, cmd._run(out: pipe()); in a task's fd: list a two-way one; at 3
+and up a plain pipe() is a pipe the child reads, the starter writing,
+._pipe.writer() one the child writes, ._pipe.reader() the default
+written out</li>
 </ul>
 <p><a id="bare_002"></a></p>
 <h3 id="bare_002-bare_002"><code>bare_002</code> (bare_002)</h3>
@@ -1378,32 +1380,29 @@ a jump belongs to no value. The other forms, <code>if(c, a, b)</code>,
 themselves, with the method's laziness (<code>and(a, b)</code> evaluates
 <code>b</code> only where <code>a</code> is True).</p>
 <p>Skipped, <code>while(c, s)</code> gives "undeclared 'while'",
-<code>defer(e)</code> "undeclared 'defer'"; a program may still bind one
-of the names itself:
-<code class="long">my(for(a, b, s)= [a .. b]._for(s))</code>.</p>
+<code>defer(e)</code> "undeclared 'defer'"; the words stay reserved, no
+program binds one: who reads <code>while</code> knows what it is.</p>
 <ul>
 <li>while(c, s) → {c}._while(s)</li>
 <li>do {e} until c → {e}._do.until(c) -- the block first, its own scope,
-then the stop condition c, outside it (APY); gp's until(c, s) went</li>
+then the stop condition c, outside it</li>
 <li>for(x &lt;- L, s) → L._for((x) -&gt; s) -- a lambda assigns no outer
 <code>mut</code>: a loop that does is a <code>{…}.while</code> or a
 fold</li>
 <li>for(i= a, b, s) → [a .. b]._for((i) -&gt; s)</li>
-<li>defer(e) → ._defer(e) -- the jumps and the block's end (queue 175,
-the author, 2026-12-02), the core's</li>
+<li>defer(e) → ._defer(e) -- the jumps and the block's end</li>
 <li>leave(n, v) → ._leave(n, v) -- the n-th block out left with v, the
-count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave()
-the innermost, leave(2) two, leave(, v) with v</li>
+count first as next(n): leave() the innermost, leave(2) two, leave(, v)
+with v</li>
 <li>next(n) → ._next(n) -- the n-th loop out goes to its next round</li>
 <li>leave.loop(n, v) → ._leave.loop(n, v) -- loops only, a { … } not
-counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to
-ignore a block")</li>
+counted</li>
 <li>leave.for(n, v) → ._leave.for(n, v) -- for loops only; leave.while,
-leave.until the same (AHF: "mentions the (type of) loop")</li>
+leave.until the same</li>
 <li>next.for(n) → ._next.for(n) -- for loops only; next.while,
 next.until the same</li>
-<li>return(v) → ._return(v) -- the function's end with v (AID,
-2026-12-04): a leave never crosses a function boundary (AIB)</li>
+<li>return(v) → ._return(v) -- the function's end with v: a leave never
+crosses a function boundary</li>
 </ul>
 <p><a id="bare_003"></a></p>
 <h3 id="bare_003-bare_003"><code>bare_003</code> (bare_003)</h3>
@@ -1417,10 +1416,9 @@ case, <code>case.first:</code>, <code>form:</code>, stays with
 <code>upper</code> change the letters A to Z only, as the protocols
 written in bytes mean them; <code>splitw</code> cuts it at ASCII white
 space.</p>
-<p>A program may define <code>lower</code>, <code>upper</code> or
-<code>splitw</code> anew, and <code>str.[case: lower]</code> keeps its
-meaning beside it. Skipped, <code>lower(s)</code> gives "undeclared
-'lower'", <code>s._splitw()</code> "undeclared '_splitw'".</p>
+<p>Skipped, <code>lower(s)</code> gives "undeclared 'lower'",
+<code>s._splitw()</code> "undeclared '_splitw'", and the names are the
+program's to bind.</p>
 <ul>
 <li>lower(x) → str.[case: lower](x) -- of a [byte] A to Z only</li>
 <li>upper(x) → str.[case: upper](x) -- of a [byte] a to z only</li>
@@ -1567,7 +1565,7 @@ href="#if"><code>if</code></a></p>
 <p><a id="bool"></a></p>
 <h3 id="boolx-types"><code>bool(x)</code> (types)</h3>
 <p>x as a bool: bool() the type, bool(1) True; of a str the bool it
-writes, bool("False") is False (AQP)</p>
+writes, bool("False") is False</p>
 <p><a id="bool.mode"></a></p>
 <h3 id="boolmode-boolmode"><code>bool.mode</code> (bool.mode)</h3>
 <p>what a condition takes</p>
@@ -1644,7 +1642,7 @@ use(ccy); [str(c) | c &lt;- ccy()] &gt;
 str(ccy.XTS("0.125") + ccy.XTS(1)) &gt; "1.125"</p>
 <p><a id="ceil"></a></p>
 <h3
-id="ceilnum-x-num-step1-numbers"><code>ceil(num x, num @step[...1])</code>
+id="ceilreal-x-num-step1-numbers"><code>ceil(real x, num @step[...1])</code>
 (numbers)</h3>
 <p>the least whole number not below x; with a step, the least multiple
 of it</p>
@@ -1766,7 +1764,7 @@ href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
 href="#str"><code>str</code></a>, <a
 href="#subst"><code>subst</code></a></p>
 <p><a id="csv.line"></a></p>
-<h3 id="csvlinefs-str-sep-csv"><code>csv.line(fs, str sep)</code>
+<h3 id="csvlinepart-str-sep-csv"><code>csv.line(part, str sep)</code>
 (csv)</h3>
 <p>the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end</p>
@@ -1855,7 +1853,7 @@ m as one, a [:: …] with one value for each key too</p>
 <p><a id="do"></a></p>
 <h3 id="do-e-until-c-control"><code>do {e} until c</code> (control)</h3>
 <p>e, then again and again until the bool c is True, tested after each
-round; {e} its own scope, c outside it (APY); its normal form
+round; {e} its own scope, c outside it; its normal form
 {e}._do.until(c)</p>
 <p><a id="dot"></a></p>
 <h3 id="dotv-w-lists"><code>dot(v, w)</code> (lists)</h3>
@@ -1919,7 +1917,7 @@ calls; null while none is</p>
 built yet</p>
 <p><a id="floor"></a></p>
 <h3
-id="floornum-x-num-step1-numbers"><code>floor(num x, num @step[...1])</code>
+id="floorreal-x-num-step1-numbers"><code>floor(real x, num @step[...1])</code>
 (numbers)</h3>
 <p>the greatest whole number not above x; with a step, the greatest
 multiple of it</p>
@@ -2064,7 +2062,7 @@ modified: seconds since 1970, mode:]</p>
 <p><a id="fs.tree"></a></p>
 <h3 id="fstree-fstree"><code>fs.tree</code> (fs.tree)</h3>
 <p>folders as trees, on fs.list and fs.stat. The bare</p>
-<p>use(fs.tree, grant: [fs]) joins it to the language's name space fs,
+<p>use.[grant: [fs]](fs.tree) joins it to the language's name space fs,
 as fs.tree; fs.list and the rest stay the language's. A path is the
 names fs.list gives joined by "/"; a list of paths is sorted as fs.list
 sorts names (by their bytes). A link is not followed into: walk lists
@@ -2146,8 +2144,8 @@ href="#split"><code>split</code></a></p>
 <p>writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
 fs.write.[mode: in_place](path, b) writes the file itself, mode: append
-adds to its end; a new file 0660, cut by the umask (ARX), permission: n
-the permission bits, \o{600}, in place of the old mode too. Replace /
+adds to its end; a new file 0660, cut by the umask, permission: n the
+permission bits, \o{600}, in place of the old mode too. Replace /
 in_place: other symlinks see it X / X, other hard links see it - / X
 (in_place warns, [file.hard_links]), mode kept X / X, owner kept - / X,
 atomic X / -</p>
@@ -2594,10 +2592,10 @@ another kind, a file_mode by its name: write, append, read_write or new,
 open.[mode: k, permission: n](path) with n the permission bits of a file
 it makes, \o{600}, cut by the umask (0660 by default); h._close() closes
 it; open(fd: n) a handle on the descriptor n the program was started
-with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp:
-[host: h, port: n]) a connection, open(listen: [port: n]) a listening
-socket on 127.0.0.1 (host: for another address) whose reads are
-connections, each a handle (AOH)</p>
+with (3 and up), its mode the descriptor's; open(tcp: [host: h, port:
+n]) a connection, open(listen: [port: n]) a listening socket on
+127.0.0.1 (host: for another address) whose reads are connections, each
+a handle</p>
 <p><a id="opt"></a></p>
 <h3
 id="optargs-spec-operands1-program"><code class="long">opt(args, spec, @operands[...1])</code>
@@ -2734,6 +2732,25 @@ T.f(x) is f(T(x)))</p>
 <h3 id="ratsuml-f1-lists"><code>rat.sum(L, @f[...1])</code> (lists)</h3>
 <p>the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1:
 T.f(x) is f(T(x)))</p>
+<p><a id="re.capture"></a></p>
+<h3 id="recapture-types"><code>re.capture</code> (types)</h3>
+<p>one capture of a match: m._1.pos and m._1.len its place and length in
+the text, m._1.text what it took; a</p>
+<p>slot that asks for a str takes that text by itself, and two captures
+compare by it</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(&quot;host=rome&quot;, re&quot;(\w+)=(\w+)&quot;)); [m._2.pos, m._2.len, m._2.text]</code></td><td class="r"><code>[5,4,&quot;rome&quot;]</code></td></tr>
+</table></div>
+<p><a id="re.match"></a></p>
+<h3 id="rematch-types"><code>re.match</code> (types)</h3>
+<p>what match(s, r) gives, of one shape on a hit and on a miss: True
+where r matched, m.pos and m.len its</p>
+<p>place and length in s, m.reached how far it came, m[0] or m._1 the
+first capture, m[name:].v one by its name, m.group the rounds of each
+(?:…)</p>
+<div class="ex"><table class="ex">
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= match(&quot;host=rome&quot;, re&quot;(\w+)=(\w+)&quot;)); [m.pos, m.len, str(m[0]), str(m._2)]</code></td><td class="r"><code>[0,9,&quot;host&quot;,&quot;rome&quot;]</code></td></tr>
+</table></div>
 <p><a id="read"></a></p>
 <h3 id="read-io"><code>read()</code> (io)</h3>
 <p>the rest of standard input, stdin._read()</p>
@@ -2926,12 +2943,12 @@ id="roundhalfzeronum-x-num-step1-numbers"><code class="long">round.half.zero(num
 towards 0</p>
 <p><a id="s128"></a></p>
 <h3 id="s128x-types"><code>s128(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^127 to 2^127 - 1 (queue
-177): s128(x) x checked into it</p>
+<p>the native type of whole numbers from -2^127 to 2^127 - 1: s128(x) x
+checked into it</p>
 <p><a id="s16"></a></p>
 <h3 id="s16x-types"><code>s16(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^15 to 2^15 - 1 (queue 177):
-s16(x) x checked into it</p>
+<p>the native type of whole numbers from -2^15 to 2^15 - 1: s16(x) x
+checked into it</p>
 <p><a id="s16be"></a></p>
 <h3 id="s16be-types"><code>s16be</code> (types)</h3>
 <p>an alias of the aspect int16be (spec §7a.1)</p>
@@ -2940,8 +2957,8 @@ s16(x) x checked into it</p>
 <p>an alias of the aspect int16le (spec §7a.1)</p>
 <p><a id="s24"></a></p>
 <h3 id="s24x-types"><code>s24(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^23 to 2^23 - 1 (ASH 85,
-MySQL's MEDIUMINT): s24(x) x checked into it</p>
+<p>the native type of whole numbers from -2^23 to 2^23 - 1 (MySQL's
+MEDIUMINT): s24(x) x checked into it</p>
 <p><a id="s24be"></a></p>
 <h3 id="s24be-types"><code>s24be</code> (types)</h3>
 <p>an alias of the aspect int24be (spec §7a.1)</p>
@@ -2950,8 +2967,8 @@ MySQL's MEDIUMINT): s24(x) x checked into it</p>
 <p>an alias of the aspect int24le (spec §7a.1)</p>
 <p><a id="s32"></a></p>
 <h3 id="s32x-types"><code>s32(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^31 to 2^31 - 1 (queue 177):
-s32(x) x checked into it</p>
+<p>the native type of whole numbers from -2^31 to 2^31 - 1: s32(x) x
+checked into it</p>
 <p><a id="s32be"></a></p>
 <h3 id="s32be-types"><code>s32be</code> (types)</h3>
 <p>an alias of the aspect int32be (spec §7a.1)</p>
@@ -2960,8 +2977,8 @@ s32(x) x checked into it</p>
 <p>an alias of the aspect int32le (spec §7a.1)</p>
 <p><a id="s64"></a></p>
 <h3 id="s64x-types"><code>s64(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^63 to 2^63 - 1 (queue 177):
-s64(x) x checked into it</p>
+<p>the native type of whole numbers from -2^63 to 2^63 - 1: s64(x) x
+checked into it</p>
 <p><a id="s64be"></a></p>
 <h3 id="s64be-types"><code>s64be</code> (types)</h3>
 <p>an alias of the aspect int64be (spec §7a.1)</p>
@@ -2970,8 +2987,8 @@ s64(x) x checked into it</p>
 <p>an alias of the aspect int64le (spec §7a.1)</p>
 <p><a id="s8"></a></p>
 <h3 id="s8x-types"><code>s8(x)</code> (types)</h3>
-<p>the native type of whole numbers from -2^7 to 2^7 - 1 (queue 177):
-s8(x) x checked into it</p>
+<p>the native type of whole numbers from -2^7 to 2^7 - 1: s8(x) x
+checked into it</p>
 <p><a id="say"></a></p>
 <h3 id="sayv-io"><code>say(@v)</code> (io)</h3>
 <p>say(…), standard output's say; sep: stands between the items of the
@@ -3193,7 +3210,7 @@ MIME boundary); a statement with values is none of it (the program sends
 no values)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); str(sql.column(&quot;year_birth&quot;))</code></td><td class="r"><code>&quot;\&quot;year_birth\&quot;&quot;</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(tr= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statement: [tr]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(sql); my(event= sql([&quot;CREATE TRIGGER person_added AFTER INSERT ON &quot;, sql.table(&quot;person&quot;), &quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END&quot;])); split(str(sql.script([statement: [event]])), &quot;\n&quot;)</code></td><td class="r"><code>[&quot;DELIMITER $$&quot;,&quot;CREATE TRIGGER person_added AFTER INSERT ON \&quot;person\&quot; FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$&quot;,&quot;DELIMITER ;&quot;,&quot;&quot;]</code></td></tr>
 </table></div>
 <p><a id="sqrt"></a></p>
 <h3 id="sqrtnum-x-numbers"><code>sqrt(num x)</code> (numbers)</h3>
@@ -3396,8 +3413,8 @@ by bytes</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>&quot;a &lt; b &amp; c&quot;._subst([&quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;])</code></td><td class="r"><code>&quot;a &amp;lt; b &amp;amp; c&quot;</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
-<a href="#t"><code>t</code></a></p>
+href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="sum"></a></p>
 <h3 id="suml-f1-numbers"><code>sum(L, @f[...1])</code> (numbers)</h3>
 <p>the sum of the elements of L, or of f[0] of each; 0 for none</p>
@@ -3434,14 +3451,6 @@ may have a sys of its own</p>
 clock gave, so a difference below 0 is one too: my(t= sys.now()); …;
 sayf("%.1d s", sys.now() - t); an error where the clock is coarser than
 a microsecond</p>
-<p><a id="t"></a></p>
-<h3 id="tm-lists"><code>t(M)</code> (lists)</h3>
-<p>M._t() is M\, as <a href="#transpose"><code>transpose</code></a></p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [[1, 2], [3, 4]]); M._t()</code></td><td class="r"><code>[[1,3], [2,4]]</code></td></tr>
-</table></div>
-<p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
-href="#__CORE__.transposed"><code>__CORE__.transposed</code></a></p>
 <p><a id="task"></a></p>
 <h3 id="taskr-tasks"><code>task(r)</code> (tasks)</h3>
 <p>starts a task by the record r: [do: f] the code of a task of this
@@ -3455,7 +3464,7 @@ writes it: template("C*") is t{C*}</p>
 <h3 id="timernum-s-tasks"><code>timer(num s)</code> (tasks)</h3>
 <p>a task that waits: timer(s)._await() ends True after s seconds, any
 number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
-n) after n rounds of the tasks, pure; awaited as any task (AQJ)</p>
+n) after n rounds of the tasks, pure; awaited as any task</p>
 <p><a id="today"></a></p>
 <h3 id="today-program"><code>today()</code> (program)</h3>
 <p>today's date in UTC, a str, 2026-12-12</p>
@@ -3511,16 +3520,16 @@ reads names writes the caster</p>
 </table></div>
 <p><a id="u1"></a></p>
 <h3 id="u1x-types"><code>u1(x)</code> (types)</h3>
-<p>the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's
-one cast to a number, 0 or 1; u1(True) + 1 is overflow</p>
+<p>the native type of the whole numbers 0 and 1: u1(b) is a bool's one
+cast to a number, 0 or 1; u1(True) + 1 is overflow</p>
 <p><a id="u128"></a></p>
 <h3 id="u128x-types"><code>u128(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 2^128 - 1 (queue 177):
-u128(x) x checked into it</p>
+<p>the native type of whole numbers from 0 to 2^128 - 1: u128(x) x
+checked into it</p>
 <p><a id="u16"></a></p>
 <h3 id="u16x-types"><code>u16(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 2^16 - 1 (queue 177):
-u16(x) x checked into it</p>
+<p>the native type of whole numbers from 0 to 2^16 - 1: u16(x) x checked
+into it</p>
 <p><a id="u16be"></a></p>
 <h3 id="u16be-types"><code>u16be</code> (types)</h3>
 <p>an alias of the aspect uint16be (spec §7a.1)</p>
@@ -3529,7 +3538,7 @@ u16(x) x checked into it</p>
 <p>an alias of the aspect uint16le (spec §7a.1)</p>
 <p><a id="u24"></a></p>
 <h3 id="u24x-types"><code>u24(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 2^24 - 1 (ASH 85, MySQL's
+<p>the native type of whole numbers from 0 to 2^24 - 1 (MySQL's
 MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex, six
 digits</p>
 <p><a id="u24be"></a></p>
@@ -3540,8 +3549,8 @@ digits</p>
 <p>an alias of the aspect uint24le (spec §7a.1)</p>
 <p><a id="u32"></a></p>
 <h3 id="u32x-types"><code>u32(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 2^32 - 1 (queue 177):
-u32(x) x checked into it</p>
+<p>the native type of whole numbers from 0 to 2^32 - 1: u32(x) x checked
+into it</p>
 <p><a id="u32be"></a></p>
 <h3 id="u32be-types"><code>u32be</code> (types)</h3>
 <p>an alias of the aspect uint32be (spec §7a.1)</p>
@@ -3550,8 +3559,8 @@ u32(x) x checked into it</p>
 <p>an alias of the aspect uint32le (spec §7a.1)</p>
 <p><a id="u64"></a></p>
 <h3 id="u64x-types"><code>u64(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 2^64 - 1 (queue 177):
-u64(x) x checked into it</p>
+<p>the native type of whole numbers from 0 to 2^64 - 1: u64(x) x checked
+into it</p>
 <p><a id="u64be"></a></p>
 <h3 id="u64be-types"><code>u64be</code> (types)</h3>
 <p>an alias of the aspect uint64be (spec §7a.1)</p>
@@ -3560,8 +3569,8 @@ u64(x) x checked into it</p>
 <p>an alias of the aspect uint64le (spec §7a.1)</p>
 <p><a id="u8"></a></p>
 <h3 id="u8x-types"><code>u8(x)</code> (types)</h3>
-<p>the native type of whole numbers from 0 to 255 (queue 177): u8(300)
-is an error</p>
+<p>the native type of whole numbers from 0 to 255: u8(300) is an
+error</p>
 <p><a id="uint"></a></p>
 <h3 id="uintx-types"><code>uint(x)</code> (types)</h3>
 <p>x as a whole number from 0: uint(-1) an error, uint("12") 12 (the str
@@ -3672,21 +3681,20 @@ holds</p>
 <h3 id="unpackb-t-data"><code>unpack(b, t)</code> (data)</h3>
 <p>the value the template t reads from the bytes b, all it read kept:
 unpack(b"A", t{C}) is [65]; from a str by its grapheme clusters, its
-text fields str (AOC addition 7): unpack("e\u{301}x", t{a1 a*}) is ["é",
-"x"]; a template bound to a name is a pattern in another, &amp;name
-(&amp;module.name): with my(ip= t{%[0..9]+ "." %[0..9]+}),
-unpack("10.2", t{at:&amp;ip}) is [at: "10.2"], a pattern of texts gives
-the text it read, and so does a regex: with my(pet= re"cat|dog"),
-unpack("dog:", t{at:&amp;pet ":"}) is [at: "dog", ":"]; a repeat that
-took too much gives back by itself, and of the ways that fit the first
-comes out, more rounds before fewer: unpack("banal", t{%[a..z]* "a" x*})
-is ["ban", "a", b"l"]; a ? behind a repeat asks for fewer rounds first:
-unpack("<code>a``b</code>", t{"&lt;" n:a*? "&gt;" r:a*}) is ["&lt;", n:
-"a", "&gt;", r: "<code>b</code>"]; a regex reads as well, all of the
-text, its groups by number and by name: unpack("12-34", re"(\d+)-(\d+)")
-is [1: "12", 2: "34"]; unpack.[stats: True](t, b) is the list of that
-value and what each item did (its tries, misses, bytes read, characters
-given back)</p>
+text fields str: unpack("e\u{301}x", t{a1 a*}) is ["é", "x"]; a template
+bound to a name is a pattern in another, &amp;name (&amp;module.name):
+with my(ip= t{%[0..9]+ "." %[0..9]+}), unpack("10.2", t{at:&amp;ip}) is
+[at: "10.2"], a pattern of texts gives the text it read, and so does a
+regex: with my(pet= re"cat|dog"), unpack("dog:", t{at:&amp;pet ":"}) is
+[at: "dog", ":"]; a repeat that took too much gives back by itself, and
+of the ways that fit the first comes out, more rounds before fewer:
+unpack("banal", t{%[a..z]* "a" x*}) is ["ban", "a", b"l"]; a ? behind a
+repeat asks for fewer rounds first: unpack("<code>a``b</code>", t{"&lt;"
+n:a*? "&gt;" r:a*}) is ["&lt;", n: "a", "&gt;", r: "<code>b</code>"]; a
+regex reads as well, all of the text, its groups by number and by name:
+unpack("12-34", re"(\d+)-(\d+)") is [1: "12", 2: "34"]; unpack.[stats:
+True](t, b) is the list of that value and what each item did (its tries,
+misses, bytes read, characters given back)</p>
 <p><a id="unset"></a></p>
 <h3 id="unset-states"><code>unset()</code> (states)</h3>
 <p>the state unset, of a name not assigned yet: is_assigned tells it</p>

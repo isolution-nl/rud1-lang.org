@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -170,7 +170,8 @@ A number never becomes text by itself, nor text a number: `str(x)` writes a numb
 
 `my(…)` declares names. A name is immutable unless it is declared with `my.mut(…)`; an
 assignment to an immutable name is refused when the program is compiled. The initializers
-run in order, so a later one sees the earlier names.
+run in order, so a later one sees the earlier names. A name of rud1, as `max` or `sort`, is taken: `my(max= 3)`
+is an error that asks for another name, so that who reads `max` anywhere knows what it is.
 
 ```text
 ? my(a= 3, b= a + 1); a * b

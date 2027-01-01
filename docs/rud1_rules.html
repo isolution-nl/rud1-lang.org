@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rules">Rules</h1>
-<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ay; released: 0.4.0)</small></p>
 <p>rud1 rests on a small number of rules. Learn these and you can guess
 the rest. Where a guess goes wrong there is an exception, and those
 stand below, every one we know of. Each example is run when this page is
@@ -208,7 +208,7 @@ of another type, <code>str(42)</code>; a <em>handle</em> is an open file
 or stream.</p>
 <h2 id="the-rules">The rules</h2>
 <div class="tw"><table>
-<colgroup><col style="width:50.6%"><col style="width:39.5%"><col style="width:9.9%"></colgroup>
+<colgroup><col style="width:51.5%"><col style="width:38.4%"><col style="width:10.1%"></colgroup>
 
 <thead>
 <tr>
@@ -262,6 +262,17 @@ or stream.</p>
 <td>Values don't change, names do</td>
 <td><code class="long">my.mut(L= [1, 2]); my(old= L); L[0]= 9; [old, L]</code></td>
 <td><code>[[1,2], [9,2]]</code></td>
+</tr>
+<tr>
+<td>A name of rud1 keeps its meaning, no program gives it another</td>
+<td><code>my(max= 3); max</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>A word as <code>if</code> or <code>while</code> is no name for
+anything</td>
+<td><code>my(while= 3); while</code></td>
+<td>an error</td>
 </tr>
 <tr>
 <td>What you bind, you read</td>
@@ -358,7 +369,7 @@ or what the parts in ( ) took</td>
 <p>Exceptions put people off, so we want them gone by version 2.0.0.
 These are left.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:2.6%"><col style="width:28.2%"><col style="width:35.9%"><col style="width:26.9%"><col style="width:6.3%"></colgroup>
+<colgroup><col style="width:2.6%"><col style="width:27.2%"><col style="width:35.0%"><col style="width:27.7%"><col style="width:7.6%"></colgroup>
 
 <thead>
 <tr>
@@ -401,27 +412,13 @@ These are left.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>A key is of any type</td>
-<td>but in a <code>dict</code> it is a text ○</td>
-<td><code>[(1.5): "a"][(1.5):].v</code></td>
-<td><code>a</code></td>
-</tr>
-<tr>
-<td>6</td>
-<td>You may give a value the name of a function of rud1</td>
-<td>but not the name of one of its values, as <code>stdout</code> ○</td>
-<td><code>my(upper= 100); upper</code></td>
-<td><code>100</code></td>
-</tr>
-<tr>
-<td>7</td>
 <td>An effect inside a list is an error</td>
 <td>but not where the list is a statement of its own</td>
 <td><code>my(L= [say(_1) | [1, 2]]); L</code></td>
 <td>an error</td>
 </tr>
 <tr>
-<td>8</td>
+<td>6</td>
 <td>A value that goes nowhere is an error</td>
 <td>but <code>sort(L);</code> writes back to an <code>L</code> that may
 change</td>
@@ -429,28 +426,28 @@ change</td>
 <td><code>[1,3]</code></td>
 </tr>
 <tr>
-<td>9</td>
+<td>7</td>
 <td>A type can be narrowed by a pattern ○</td>
 <td>but only a text</td>
 <td><code>type word= str {re"^\S+$"};</code></td>
 <td>○</td>
 </tr>
 <tr>
-<td>10</td>
+<td>8</td>
 <td>A name without a value yet can't be used</td>
 <td>but you can ask whether it has one</td>
 <td><code class="long">my.mut(nat n); if(#sys.arg, n= 1); is_defined(n)</code></td>
 <td><code>False</code></td>
 </tr>
 <tr>
-<td>11</td>
+<td>9</td>
 <td>A <code>nat</code> below 0 is an error where it turns up</td>
 <td>but the written numbers of a sum are added first</td>
 <td><code>my(a= 3); a - 5 + 4</code></td>
 <td><code>2</code></td>
 </tr>
 <tr>
-<td>12</td>
+<td>10</td>
 <td>A sign works on any value</td>
 <td>but <code>(&gt;)</code>, for downward, stands only before a key of
 <code>sort</code></td>
@@ -458,7 +455,7 @@ change</td>
 <td><code>["c","b","a"]</code></td>
 </tr>
 <tr>
-<td>13</td>
+<td>11</td>
 <td>An argument is any expression</td>
 <td>but the key of <code>mark.[once: True]</code> is a text as
 written</td>
@@ -466,25 +463,54 @@ written</td>
 <td>an error</td>
 </tr>
 <tr>
-<td>14</td>
+<td>12</td>
 <td>The first value of a name that may change sets its type</td>
 <td>but <code>null</code> and the empty list set none</td>
 <td><code>my.mut(n= null); n= "a"; n</code></td>
 <td><code>a</code></td>
 </tr>
 <tr>
-<td>15</td>
+<td>13</td>
 <td>A value never changes</td>
 <td>but a handle and a random source move on when they are used</td>
 <td><code class="long">my(dice= [1 .. 6]._random(seed: 1)); dice._shift(2) == dice._shift(2)</code></td>
 <td><code>False</code></td>
 </tr>
 <tr>
-<td>16</td>
+<td>14</td>
 <td>An operator works on each item of a list</td>
 <td>but only of the list on its left ○</td>
 <td><code>[1, 2] * 10</code></td>
 <td><code>[10,20]</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>The names of an enum are known where its type is asked for</td>
+<td>but <code>True</code> and <code>False</code> are known
+everywhere</td>
+<td><code class="long">type port= u16 [http: 80]; http</code></td>
+<td>an error</td>
+</tr>
+<tr>
+<td>16</td>
+<td>An operator never casts</td>
+<td>but <code>!x</code> takes anything a condition takes</td>
+<td><code>[!"", !"a"]</code></td>
+<td><code>[True,False]</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td>A jump counts blocks</td>
+<td>but <code>next()</code> counts loops</td>
+<td><code class="long">for(x &lt;- [1, 2, 3], { if(2 == x, next()); say(x) });</code></td>
+<td><code>1 3</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>A name is bound once</td>
+<td>but at the prompt of the REPL you may bind it again</td>
+<td><code>my(a= 1)</code>, and on a next line <code>my(a= 2)</code></td>
+<td>2 is what <code>a</code> is now</td>
 </tr>
 </tbody>
 </table></div>

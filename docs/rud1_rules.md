@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 
@@ -19,6 +19,8 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | A name is bound once | `my(x= 3); x= 4` | an error |
 | One that may change says so | `my.mut(x= 3); x= 4; x` | `4` |
 | Values don't change, names do | `my.mut(L= [1, 2]); my(old= L); L[0]= 9; [old, L]` | `[[1,2], [9,2]]` |
+| A name of rud1 keeps its meaning, no program gives it another | `my(max= 3); max` | an error |
+| A word as `if` or `while` is no name for anything | `my(while= 3); while` | an error |
 | What you bind, you read | `my(a= 1); say(2)` | an error |
 | Nothing is dropped in silence | `[1, 2]; 3` | an error |
 | What fails is an error, never a made-up value | `nat("x")` | an error |
@@ -47,15 +49,17 @@ Exceptions put people off, so we want them gone by version 2.0.0. These are left
 | 2 | A slot casts a name | but no literal; a number in the slot of another number is fine | `my(str s= 42); s` | an error |
 | 3 | A slot casts | but not in a function that has more cases; you write the cast, `upper(str(n))` | `my(n= 42); upper(n)` | an error |
 | 4 | `x.f()` is `f(x)` | but only `f(x)` casts | `my(greet(str name)= "Hi " ~ name); my(n= 42); n.greet()` | an error |
-| 5 | A key is of any type | but in a `dict` it is a text ○ | `[(1.5): "a"][(1.5):].v` | `a` |
-| 6 | You may give a value the name of a function of rud1 | but not the name of one of its values, as `stdout` ○ | `my(upper= 100); upper` | `100` |
-| 7 | An effect inside a list is an error | but not where the list is a statement of its own | `my(L= [say(_1) \| [1, 2]]); L` | an error |
-| 8 | A value that goes nowhere is an error | but `sort(L);` writes back to an `L` that may change | `my.mut(L= [3, 1]); sort(L); L` | `[1,3]` |
-| 9 | A type can be narrowed by a pattern ○ | but only a text | `type word= str {re"^\S+$"};` | ○ |
-| 10 | A name without a value yet can't be used | but you can ask whether it has one | `my.mut(nat n); if(#sys.arg, n= 1); is_defined(n)` | `False` |
-| 11 | A `nat` below 0 is an error where it turns up | but the written numbers of a sum are added first | `my(a= 3); a - 5 + 4` | `2` |
-| 12 | A sign works on any value | but `(>)`, for downward, stands only before a key of `sort` | `sort.[by: (>)_1](["b", "a", "c"])` | `["c","b","a"]` |
-| 13 | An argument is any expression | but the key of `mark.[once: True]` is a text as written | `my(mine= "K"); 0 == mark.[once: True](mine)` | an error |
-| 14 | The first value of a name that may change sets its type | but `null` and the empty list set none | `my.mut(n= null); n= "a"; n` | `a` |
-| 15 | A value never changes | but a handle and a random source move on when they are used | `my(dice= [1 .. 6]._random(seed: 1)); dice._shift(2) == dice._shift(2)` | `False` |
-| 16 | An operator works on each item of a list | but only of the list on its left ○ | `[1, 2] * 10` | `[10,20]` |
+| 5 | An effect inside a list is an error | but not where the list is a statement of its own | `my(L= [say(_1) \| [1, 2]]); L` | an error |
+| 6 | A value that goes nowhere is an error | but `sort(L);` writes back to an `L` that may change | `my.mut(L= [3, 1]); sort(L); L` | `[1,3]` |
+| 7 | A type can be narrowed by a pattern ○ | but only a text | `type word= str {re"^\S+$"};` | ○ |
+| 8 | A name without a value yet can't be used | but you can ask whether it has one | `my.mut(nat n); if(#sys.arg, n= 1); is_defined(n)` | `False` |
+| 9 | A `nat` below 0 is an error where it turns up | but the written numbers of a sum are added first | `my(a= 3); a - 5 + 4` | `2` |
+| 10 | A sign works on any value | but `(>)`, for downward, stands only before a key of `sort` | `sort.[by: (>)_1](["b", "a", "c"])` | `["c","b","a"]` |
+| 11 | An argument is any expression | but the key of `mark.[once: True]` is a text as written | `my(mine= "K"); 0 == mark.[once: True](mine)` | an error |
+| 12 | The first value of a name that may change sets its type | but `null` and the empty list set none | `my.mut(n= null); n= "a"; n` | `a` |
+| 13 | A value never changes | but a handle and a random source move on when they are used | `my(dice= [1 .. 6]._random(seed: 1)); dice._shift(2) == dice._shift(2)` | `False` |
+| 14 | An operator works on each item of a list | but only of the list on its left ○ | `[1, 2] * 10` | `[10,20]` |
+| 15 | The names of an enum are known where its type is asked for | but `True` and `False` are known everywhere | `type port= u16 [http: 80]; http` | an error |
+| 16 | An operator never casts | but `!x` takes anything a condition takes | `[!"", !"a"]` | `[True,False]` |
+| 17 | A jump counts blocks | but `next()` counts loops | `for(x <- [1, 2, 3], { if(2 == x, next()); say(x) });` | `1 3` |
+| 18 | A name is bound once | but at the prompt of the REPL you may bind it again | `my(a= 1)`, and on a next line `my(a= 2)` | 2 is what `a` is now |

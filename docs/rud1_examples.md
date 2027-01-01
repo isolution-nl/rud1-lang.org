@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -964,24 +964,24 @@ my
 );
 my(count(n)= if("" == str(n), 1, uint(str(n))));
 my
-( run(prog, buf)=
-  { my(len= #buf);
+( play(prog, buf)=
+  { my(size= #buf);
     my.mut(s= buf, int c= 0, hand= b"");
     my(p= unpack(prog, tpl_program));
     for
     ( o <- p[ops:].v
     , my(k= count(o[n:].v), op= str(o[op:].v));
       if
-      ( "R" == op, c= (c + k) % (len - #hand)
-      , "L" == op, c= (sint(c) - k) % (len - #hand)
+      ( "R" == op, c= (c + k) % (size - #hand)
+      , "L" == op, c= (sint(c) - k) % (size - #hand)
       , "-" == op
       , if
-        ( c + k <= len
+        ( c + k <= size
         , my(r= unpack(s, tpl_cut3, given: [at: c, k: k]));
           hand= r[blk:].v;
           s= r[head:].v ~ r[tail:].v;
-          c= c % (len - k)
-        , my(m= c + k - len);
+          c= c % (size - k)
+        , my(m= c + k - size);
           my(r= unpack(s, tpl_cut3, given: [at: m, k: c - m]));
           hand= r[tail:].v ~ r[head:].v;
           s= r[blk:].v;
@@ -989,7 +989,7 @@ my
         )
       , my(r= unpack(s, tpl_cut, given: [at: c]));
         s= r[head:].v ~ hand ~ r[tail:].v;
-        c= (c + #hand) % len;
+        c= (c + #hand) % size;
         hand= b""
       )
     );
@@ -999,9 +999,9 @@ my
 );
 for
 ( prog <- [b"R10-R+-L+3L9-L+6-L+2", b"R10-R+-L+2L7-R+4-R+3"]
-, say(str(prog), "  ", run(prog, b"piet mondrian "))
+, say(str(prog), "  ", play(prog, b"piet mondrian "))
 );
-say(run(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
+say(play(b"R10-R+-L+3L9-L+6-L+2", b"abcdefghijklmn"));
 ```
 
 Output:
@@ -1212,8 +1212,8 @@ Output:
 ```text
 [rud1]
 /* Rosetta Code: Greatest common divisor */
-my(gcd(a, b)= if(!b, a, ._self(b, a % b)));
-say([gcd(1071, 462), gcd(462, 1071), gcd(17, 0), gcd(0, 0), gcd(2^64, 6^40)]);
+my(greatest(a, b)= if(!b, a, ._self(b, a % b)));
+say([greatest(1071, 462), greatest(462, 1071), greatest(17, 0), greatest(0, 0), greatest(2^64, 6^40)]);
 ```
 
 Output:

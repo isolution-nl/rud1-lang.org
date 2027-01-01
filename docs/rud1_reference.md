@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -34,7 +34,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **hash**: [`hash`](#hash), [`hash.sha256`](#hash.sha256), [`hash.str`](#hash.str)
 - **html**: [`html`](#html), [`html.html`](#html.html), [`html.str`](#html.str)
 - **io**: [`.buffer`](#.buffer), [`.buffer.mode`](#.buffer.mode), [`.buffer.size`](#.buffer.size), [`.chunk`](#.chunk), [`.close`](#.close), [`.default`](#.default), [`.does_chomp`](#.does_chomp), [`.dup2`](#.dup2), [`.flush`](#.flush), [`.print`](#.print), [`.read`](#.read), [`.read.max`](#.read.max), [`.say`](#.say), [`.sep`](#.sep), [`.write`](#.write), [`fs`](#fs), [`fs.can_read`](#fs.can_read), [`fs.can_run`](#fs.can_run), [`fs.can_write`](#fs.can_write), [`fs.cat`](#fs.cat), [`fs.chmod`](#fs.chmod), [`fs.cwd`](#fs.cwd), [`fs.exists`](#fs.exists), [`fs.list`](#fs.list), [`fs.mkdir`](#fs.mkdir), [`fs.read`](#fs.read), [`fs.remove`](#fs.remove), [`fs.rename`](#fs.rename), [`fs.stat`](#fs.stat), [`fs.temp`](#fs.temp), [`fs.write`](#fs.write), [`open`](#open), [`print`](#print), [`printf`](#printf), [`read`](#read), [`say`](#say), [`sayf`](#sayf), [`stderr`](#stderr), [`stdin`](#stdin), [`stdout`](#stdout), [`str._print`](#str._print), [`str._say`](#str._say), [`write`](#write)
-- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`except`](#except), [`fold`](#fold), [`has`](#has), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`intersect`](#intersect), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`t`](#t), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`union`](#union), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
+- **lists**: [`.[…]`](#op-2e-5b-2026-5d), [`.delete`](#.delete), [`apply`](#apply), [`call`](#call), [`cmp`](#cmp), [`col`](#col), [`delete`](#delete), [`dot`](#dot), [`except`](#except), [`fold`](#fold), [`has`](#has), [`int.max`](#int.max), [`int.min`](#int.min), [`int.prod`](#int.prod), [`int.sort`](#int.sort), [`int.sum`](#int.sum), [`intersect`](#intersect), [`len`](#len), [`named`](#named), [`nat.max`](#nat.max), [`nat.min`](#nat.min), [`nat.prod`](#nat.prod), [`nat.sort`](#nat.sort), [`nat.sum`](#nat.sum), [`rat.max`](#rat.max), [`rat.min`](#rat.min), [`rat.prod`](#rat.prod), [`rat.sort`](#rat.sort), [`rat.sum`](#rat.sum), [`repeat`](#repeat), [`reverse`](#reverse), [`scan`](#scan), [`select`](#select), [`set`](#set), [`sint.max`](#sint.max), [`sint.min`](#sint.min), [`sint.prod`](#sint.prod), [`sint.sort`](#sint.sort), [`sint.sum`](#sint.sum), [`sort`](#sort), [`srat.max`](#srat.max), [`srat.min`](#srat.min), [`srat.prod`](#srat.prod), [`srat.sort`](#srat.sort), [`srat.sum`](#srat.sum), [`swap`](#swap), [`transpose`](#transpose), [`uint.max`](#uint.max), [`uint.min`](#uint.min), [`uint.prod`](#uint.prod), [`uint.sort`](#uint.sort), [`uint.sum`](#uint.sum), [`union`](#union), [`urat.max`](#urat.max), [`urat.min`](#urat.min), [`urat.prod`](#urat.prod), [`urat.sort`](#urat.sort), [`urat.sum`](#urat.sum)
 - **numbers**: [`.shift`](#.shift), [`Euler`](#Euler), [`Mod`](#Mod), [`Pi`](#Pi), [`abs`](#abs), [`binomial`](#binomial), [`ceil`](#ceil), [`centerlift`](#centerlift), [`contfrac`](#contfrac), [`contfrac.nearest`](#contfrac.nearest), [`exp`](#exp), [`floor`](#floor), [`gcd`](#gcd), [`lcm`](#lcm), [`lift`](#lift), [`log`](#log), [`logint`](#logint), [`max`](#max), [`min`](#min), [`near`](#near), [`oo`](#oo), [`prod`](#prod), [`random`](#random), [`round`](#round), [`round.half.away`](#round.half.away), [`round.half.down`](#round.half.down), [`round.half.even`](#round.half.even), [`round.half.odd`](#round.half.odd), [`round.half.random`](#round.half.random), [`round.half.up`](#round.half.up), [`round.half.zero`](#round.half.zero), [`sqrt`](#sqrt), [`sqrtint`](#sqrtint), [`sqrtnint`](#sqrtnint), [`sum`](#sum), [`truncate`](#truncate), [`valuation`](#valuation)
 - **operators**: [`!`](#op-21), [`!=`](#op-21-3d), [`!==`](#op-21-3d-3d), [`#`](#op-23), [`%`](#op-25), [`%=`](#op-25-3d), [`*`](#op-2a), [`*=`](#op-2a-3d), [`+`](#op-2b), [`+=`](#op-2b-3d), [`-`](#op-2d), [`-=`](#op-2d-3d), [`->`](#op-2d-3e), [`..`](#..), [`/`](#op-2f), [`//`](#op-2f-2f), [`//=`](#op-2f-2f-3d), [`/=`](#op-2f-3d), [`<`](#op-3c), [`<-`](#op-3c-2d), [`<<`](#op-3c-3c), [`<<=`](#op-3c-3c-3d), [`<=`](#op-3c-3d), [`<=>`](#op-3c-3d-3e), [`=`](#op-3d), [`==`](#op-3d-3d), [`===`](#op-3d-3d-3d), [`>`](#op-3e), [`>=`](#op-3e-3d), [`>>`](#op-3e-3e), [`>>=`](#op-3e-3e-3d), [`>>[j]`](#op-3e-3e-5b-6a-5d), [`>>op`](#op-3e-3e-6f-70), [`>>op<<`](#op-3e-3e-6f-70-3c-3c), [`[]`](#op-5b-5d), [`\`](#op-5c), [`^`](#op-5e), [`^=`](#op-5e-3d), [`_1`](#_1), [`_n`](#_n), [`op<<`](#op-6f-70-3c-3c), [`~`](#op-7e), [`~*`](#op-7e-2a), [`~*=`](#op-7e-2a-3d), [`~=`](#op-7e-3d)
 - **parallel**: [`await`](#await)
@@ -45,7 +45,7 @@ A name never lands on one you have, nor on a bare one such as `line`: that is a 
 - **states**: [`.data`](#.data), [`.id`](#.id), [`.origin`](#.origin), [`.state`](#.state), [`.text`](#.text), [`ifnull`](#ifnull), [`is_assigned`](#is_assigned), [`is_defined`](#is_defined), [`is_missing`](#is_missing), [`is_null`](#is_null), [`null`](#null), [`unset`](#unset)
 - **tasks**: [`.alarm`](#.alarm), [`.alive`](#.alive), [`.await`](#.await), [`.deadline`](#.deadline), [`.heritage`](#.heritage), [`.job`](#.job), [`.left`](#.left), [`.miss`](#.miss), [`.now`](#.now), [`.pipe`](#.pipe), [`.report`](#.report), [`.run`](#.run), [`.signal`](#.signal), [`.signal.clear`](#.signal.clear), [`.signal.hup`](#.signal.hup), [`.signal.int`](#.signal.int), [`.signal.term`](#.signal.term), [`.signal.usr1`](#.signal.usr1), [`.signal.usr2`](#.signal.usr2), [`.signal.wait`](#.signal.wait), [`.task`](#.task), [`.ticker`](#.ticker), [`.tid`](#.tid), [`.timeout`](#.timeout), [`.try`](#.try), [`.yield`](#.yield), [`pipe`](#pipe), [`signal`](#signal), [`task`](#task), [`timer`](#timer)
 - **text**: [`.case`](#.case), [`.case.first`](#.case.first), [`NF1C`](#NF1C), [`NFC`](#NFC), [`NFD`](#NFD), [`NFKC`](#NFKC), [`NFKD`](#NFKD), [`codepoint`](#codepoint), [`grapheme`](#grapheme), [`match`](#match), [`regex`](#regex), [`split`](#split), [`str.chomp`](#str.chomp), [`str.contains`](#str.contains), [`str.fc`](#str.fc), [`str.index`](#str.index), [`str.is_cased`](#str.is_cased), [`str.is_casefolded`](#str.is_casefolded), [`str.is_lowercase`](#str.is_lowercase), [`str.is_titlecase`](#str.is_titlecase), [`str.is_uppercase`](#str.is_uppercase), [`str.join`](#str.join), [`str.lc`](#str.lc), [`str.lcfirst`](#str.lcfirst), [`str.lower`](#str.lower), [`str.split`](#str.split), [`str.splitw`](#str.splitw), [`str.substr`](#str.substr), [`str.uc`](#str.uc), [`str.ucfirst`](#str.ucfirst), [`str.upper`](#str.upper), [`subst`](#subst), [`tr`](#tr), [`unicode`](#unicode), [`unicode.version`](#unicode.version)
-- **types**: [`.count`](#.count), [`.src`](#.src), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
+- **types**: [`.count`](#.count), [`.sym`](#.sym), [`UTF_16`](#UTF_16), [`UTF_16BE`](#UTF_16BE), [`UTF_16LE`](#UTF_16LE), [`UTF_32`](#UTF_32), [`UTF_32BE`](#UTF_32BE), [`UTF_32LE`](#UTF_32LE), [`UTF_8`](#UTF_8), [`[byte]`](#op-5b-62-79-74-65-5d), [`ber`](#ber), [`bool`](#bool), [`decimal`](#decimal), [`dict`](#dict), [`f64`](#f64), [`int`](#int), [`int16`](#int16), [`int16be`](#int16be), [`int16le`](#int16le), [`int24`](#int24), [`int24be`](#int24be), [`int24le`](#int24le), [`int32`](#int32), [`int32be`](#int32be), [`int32le`](#int32le), [`int64`](#int64), [`int64be`](#int64be), [`int64le`](#int64le), [`int8`](#int8), [`key`](#key), [`key.value`](#key.value), [`nat`](#nat), [`num`](#num), [`rat`](#rat), [`re.capture`](#re.capture), [`re.match`](#re.match), [`real`](#real), [`record`](#record), [`s128`](#s128), [`s16`](#s16), [`s16be`](#s16be), [`s16le`](#s16le), [`s24`](#s24), [`s24be`](#s24be), [`s24le`](#s24le), [`s32`](#s32), [`s32be`](#s32be), [`s32le`](#s32le), [`s64`](#s64), [`s64be`](#s64be), [`s64le`](#s64le), [`s8`](#s8), [`sint`](#sint), [`sleb128`](#sleb128), [`srat`](#srat), [`str`](#str), [`type`](#type), [`u1`](#u1), [`u128`](#u128), [`u16`](#u16), [`u16be`](#u16be), [`u16le`](#u16le), [`u24`](#u24), [`u24be`](#u24be), [`u24le`](#u24le), [`u32`](#u32), [`u32be`](#u32be), [`u32le`](#u32le), [`u64`](#u64), [`u64be`](#u64be), [`u64le`](#u64le), [`u8`](#u8), [`uint`](#uint), [`uint1`](#uint1), [`uint16`](#uint16), [`uint16be`](#uint16be), [`uint16le`](#uint16le), [`uint2`](#uint2), [`uint24`](#uint24), [`uint24be`](#uint24be), [`uint24le`](#uint24le), [`uint32`](#uint32), [`uint32be`](#uint32be), [`uint32le`](#uint32le), [`uint4`](#uint4), [`uint64`](#uint64), [`uint64be`](#uint64be), [`uint64le`](#uint64le), [`uint8`](#uint8), [`uleb128`](#uleb128), [`urat`](#urat), [`utf16`](#utf16), [`utf16be`](#utf16be), [`utf16le`](#utf16le), [`utf32`](#utf32), [`utf8`](#utf8), [`value`](#value), [`varint`](#varint), [`zigzag`](#zigzag)
 - **url**: [`url`](#url), [`url.fragment`](#url.fragment), [`url.query`](#url.query), [`url.str`](#url.str), [`url.url`](#url.url)
 
 ## Entries
@@ -313,7 +313,7 @@ the separator p of the items of the handle h, "\\n" by default: str(h) reads up 
 <a id=".shift"></a>
 ### `r._shift(n)` (numbers)
 
-the next n draws of the source r, a list; r.\_shift() the next one (ATN, batch 132): \[1 .. 6\].\_random(seed: 42).\_shift(10)
+the next n draws of the source r, a list; r.\_shift() the next one: \[1 .. 6\].\_random(seed: 42).\_shift(10)
 
 <a id=".signal"></a>
 ### `t._signal(n)` (tasks)
@@ -355,20 +355,20 @@ whether the task's USR2 bit is set, the bit cleared by the look
 
 sleeps until the signal n comes, n named where it is written (signal.hup, signal.int, signal.usr1, signal.usr2, signal.term): .\_signal.wait(signal.term); the process's alone, not inside a do: task
 
-<a id=".src"></a>
-### `x._src()` (types)
-
-the text of the expression x as written, known when compiled
-
 <a id=".state"></a>
 ### `e.[state:]` (states)
 
 the name of the state e (in a guard's handler, the state taken): "error", "eod", "inf", …; several parts at once, e.\[state:, text:\], a record
 
+<a id=".sym"></a>
+### `x._sym()` (types)
+
+the text of the expression x as written, known when compiled; of a sym parameter the text of its argument in the call
+
 <a id=".sys"></a>
 ### `._sys` (program)
 
-what the system gives, read only: \[exit, signal, fd, arg, program\]; sys.arg the program's arguments; sys.fd.max the highest descriptor number the process may open (the soft RLIMIT\_NOFILE less one), sys.fd.max\_hard the hard limit's (an unlimited one capped by the kernel's most for a process), each read when asked (queue 377)
+what the system gives, read only: \[exit, signal, fd, arg, program\]; sys.arg the program's arguments; sys.fd.max the highest descriptor number the process may open (the soft RLIMIT\_NOFILE less one), sys.fd.max\_hard the hard limit's (an unlimited one capped by the kernel's most for a process), each read when asked
 
 <a id=".task"></a>
 ### `._task` (tasks)
@@ -408,7 +408,7 @@ the bytes (or the text) x to the handle h as they are; .\_write(x) standard outp
 <a id=".yield"></a>
 ### `t.[yield: n]` (tasks)
 
-the task t with n steps between its turns, given before its run (ARU): task(f).\[yield: 1\].run() turns at every round; 250 by default, -p.task.yield=N
+the task t with n steps between its turns, given before its run: task(f).\[yield: 1\].run() turns at every round; 250 by default, -p.task.yield=N
 
 <a id="op-2f"></a>
 ### `a / b` (operators)
@@ -736,11 +736,11 @@ the bare I/O on the standard handles
 
 The core has the standard handles' methods only: `._stdout._say(…)`, `._stdout._print(…)`, `._stdout._write(s)`, `._stdin._read()`, `str(stdin)` (its next item; the items to the end are `[str](stdin)`), and `._stdout._flush()`; this module gives the bare spellings, each another way of writing its method; `sayf` and `printf` too, for `._stdout._sayf(f, …)` and `._stdout._printf(f, …)`: where there is a bare `say`, there is a bare `sayf`. Inside a DEBUG block `say`, `print`, `sayf` and `printf` are the debug handle's.
 
-A leading `._` names the language's own: `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say` even where a program binds its own; skipped, `._say(1)` gives "undeclared '.\_say'".
+A leading `._` names the language's own: `._self`, `._leave`, `._timeout`, `._now`, …, and the core's and this module's top names, `._say(…)` this module's `say`; skipped, `._say(1)` gives "undeclared '.\_say'".
 
 The standard handles themselves, `stdin`, `stdout`, `stderr`, are this module's too, the core's `._stdin`, `._stdout`, `._stderr`; and `pipe()`, the core's `._pipe()`.
 
-Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and a program may still bind one of the names itself: `my(say(@v)= ._stdout._say("> ", @v))`.
+Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout'"; `._stdout._say(1)` names it for sure, and the names are then the program's to bind: `my(say(@v)= ._stdout._say("> ", @v))`.
 
 - say(a, b) → .\_stdout.\_say(a, b)
 - print(a, b) → .\_stdout.\_print(a, b)
@@ -749,7 +749,7 @@ Skipped, `say(1)` gives "undeclared 'say'", `stdout._say(1)` "undeclared 'stdout
 - write(s) → .\_stdout.\_write(s)
 - read() → .\_stdin.\_read()
 - stdout → .\_stdout -- the standard handles, as stdin, stderr
-- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()) (AOD addition 4, queue 363); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, .\_pipe.writer() one the child writes, .\_pipe.reader() the default written out (APP, queue 431)
+- pipe() → .\_pipe() -- a fresh anonymous pipe at a child-process's start, cmd.\_run(out: pipe()); in a task's fd: list a two-way one; at 3 and up a plain pipe() is a pipe the child reads, the starter writing, .\_pipe.writer() one the child writes, .\_pipe.reader() the default written out
 
 <a id="bare_002"></a>
 ### `bare_002` (bare_002)
@@ -758,19 +758,19 @@ the loops and the jumps
 
 The core has the methods only; this module gives the bare spellings no definition of a method says: `for(x <- L, s)` binds a name, `while(c, s)` takes its condition again each round, and a jump belongs to no value. The other forms, `if(c, a, b)`, `and(a, b)`, `guard(x, h)`, `is_defined(x)`, are methods and have their bare names by themselves, with the method's laziness (`and(a, b)` evaluates `b` only where `a` is True).
 
-Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; a program may still bind one of the names itself: `my(for(a, b, s)= [a .. b]._for(s))`.
+Skipped, `while(c, s)` gives "undeclared 'while'", `defer(e)` "undeclared 'defer'"; the words stay reserved, no program binds one: who reads `while` knows what it is.
 
 - while(c, s) → {c}.\_while(s)
-- do {e} until c → {e}.\_do.until(c) -- the block first, its own scope, then the stop condition c, outside it (APY); gp's until(c, s) went
+- do {e} until c → {e}.\_do.until(c) -- the block first, its own scope, then the stop condition c, outside it
 - for(x \<- L, s) → L.\_for((x) -\> s) -- a lambda assigns no outer `mut`: a loop that does is a `{…}.while` or a fold
 - for(i= a, b, s) → \[a .. b\].\_for((i) -\> s)
-- defer(e) → .\_defer(e) -- the jumps and the block's end (queue 175, the author, 2026-12-02), the core's
-- leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n) (AGW B, the author, 2026-12-03: "B ok"): leave() the innermost, leave(2) two, leave(, v) with v
+- defer(e) → .\_defer(e) -- the jumps and the block's end
+- leave(n, v) → .\_leave(n, v) -- the n-th block out left with v, the count first as next(n): leave() the innermost, leave(2) two, leave(, v) with v
 - next(n) → .\_next(n) -- the n-th loop out goes to its next round
-- leave.loop(n, v) → .\_leave.loop(n, v) -- loops only, a { … } not counted (AHF, the author, 2026-12-03: "it needs at least leave.loop, to ignore a block")
-- leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same (AHF: "mentions the (type of) loop")
+- leave.loop(n, v) → .\_leave.loop(n, v) -- loops only, a { … } not counted
+- leave.for(n, v) → .\_leave.for(n, v) -- for loops only; leave.while, leave.until the same
 - next.for(n) → .\_next.for(n) -- for loops only; next.while, next.until the same
-- return(v) → .\_return(v) -- the function's end with v (AID, 2026-12-04): a leave never crosses a function boundary (AIB)
+- return(v) → .\_return(v) -- the function's end with v: a leave never crosses a function boundary
 
 <a id="bare_003"></a>
 ### `bare_003` (bare_003)
@@ -779,7 +779,7 @@ words for a text, lower, upper and splitw
 
 Three short names for what every filter does: a text in lower or in upper case, and its words. They are no more than convenience, so they stand here and not in the core: `lower(s)` is `str.[case: lower](s)`, and what else there is to say of a case, `case.first:`, `form:`, stays with `str.[…]`. Of a `[byte]`, `lower` and `upper` change the letters A to Z only, as the protocols written in bytes mean them; `splitw` cuts it at ASCII white space.
 
-A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` keeps its meaning beside it. Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '\_splitw'".
+Skipped, `lower(s)` gives "undeclared 'lower'", `s._splitw()` "undeclared '\_splitw'", and the names are the program's to bind.
 
 - lower(x) → str.\[case: lower\](x) -- of a \[byte\] A to Z only
 - upper(x) → str.\[case: upper\](x) -- of a \[byte\] a to z only
@@ -959,7 +959,7 @@ the same as [`binxor`](#binxor) (gp's name)
 <a id="bool"></a>
 ### `bool(x)` (types)
 
-x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("False") is False (AQP)
+x as a bool: bool() the type, bool(1) True; of a str the bool it writes, bool("False") is False
 
 <a id="bool.mode"></a>
 ### `bool.mode` (bool.mode)
@@ -1003,7 +1003,7 @@ currencies of ISO 4217, each a type of decimals of its own
 A module: use(ccy) gives the enum ccy, the currencies by their codes: ccy.EUR is one, str(ccy.EUR) its code "EUR", uint(ccy.EUR) its number 978, ccy() all of them in the order of the table. And for the amounts a type per currency, of the same name: ccy.EUR("12.34"), str(ccy.JPY(1500)) is "1500". They are ccy.CNY, ccy.EUR, ccy.GBP, ccy.USD (2 decimals), ccy.JPY (0), ccy.KWD (3), ccy.CLF (4), ccy.XTS (the code for tests) and ccy.XXX (no currency), these two without a minor unit: exact, any number of decimals. ccy.EUR.decimals is 2 (oo for XTS and XXX). Two currencies never mix: ccy.EUR(1) + ccy.USD(1) is an error; a program converts by the number and its own rate, ccy.EUR(srat(x) \* rate). The table below is written as a generator (to come) from SIX's list-one.xml (ISO 4217, the current codes) would write it: a type and a presentation for each alphabetic code, by its minor units (CcyMnrUnts; N.A. as %s), and its numeric code in the enum.   ? use(ccy); \[ccy.EUR("12.34"), str(ccy.JPY(1500)), str(ccy.EUR), uint(ccy.EUR), ccy.KWD.decimals\]   \> \[12.34,"1500","EUR",978,3\]   ? use(ccy); \[str(c) \| c \<- ccy()\]   \> \["CNY","EUR","GBP","JPY","KWD","CLF","USD","XTS","XXX"\]   ? use(ccy); str(ccy.XTS("0.125") + ccy.XTS(1))   \> "1.125"
 
 <a id="ceil"></a>
-### `ceil(num x, num @step[...1])` (numbers)
+### `ceil(real x, num @step[...1])` (numbers)
 
 the least whole number not below x; with a step, the least multiple of it
 
@@ -1107,7 +1107,7 @@ the field f (a str) as a CSV or TSV line writes it with the separator sep: in qu
 Calls: [`and`](#and), [`bool`](#bool), [`csv.check`](#csv.check), [`if`](#if), [`match`](#match), [`split`](#split), [`str`](#str), [`subst`](#subst)
 
 <a id="csv.line"></a>
-### `csv.line(fs, str sep)` (csv)
+### `csv.line(part, str sep)` (csv)
 
 the fields fs as one line of CSV or TSV with the separator sep, each written by field, without the line end
 
@@ -1194,7 +1194,7 @@ a record whose keys are all str, as a type: my(dict d= …); dict(m) is m as one
 <a id="do"></a>
 ### `do {e} until c` (control)
 
-e, then again and again until the bool c is True, tested after each round; {e} its own scope, c outside it (APY); its normal form {e}.\_do.until(c)
+e, then again and again until the bool c is True, tested after each round; {e} its own scope, c outside it; its normal form {e}.\_do.until(c)
 
 <a id="dot"></a>
 ### `dot(v, w)` (lists)
@@ -1271,7 +1271,7 @@ e to the power x, exact: exp(0) is 1, exp(1) is e
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not built yet
 
 <a id="floor"></a>
-### `floor(num x, num @step[...1])` (numbers)
+### `floor(real x, num @step[...1])` (numbers)
 
 the greatest whole number not above x; with a step, the greatest multiple of it
 
@@ -1434,7 +1434,7 @@ makes a new folder under the system's temporary folder (TMPDIR, else /tmp), its 
 
 folders as trees, on fs.list and fs.stat. The bare
 
-use(fs.tree, grant: \[fs\]) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
+use.\[grant: \[fs\]\](fs.tree) joins it to the language's name space fs, as fs.tree; fs.list and the rest stay the language's. A path is the names fs.list gives joined by "/"; a list of paths is sorted as fs.list sorts names (by their bytes). A link is not followed into: walk lists it, remove removes the link, copy copies what it names. [`fs.tree.walk`](#fs.tree.walk)(d) every path below the folder d; [`fs.tree.glob`](#fs.tree.glob)(p) the paths the pattern p names; [`fs.tree.remove`](#fs.tree.remove)(p) removes p and all below it; [`fs.tree.copy`](#fs.tree.copy)(a, b) copies the file or the tree a to b, a new path, the modes kept; [`fs.tree.which`](#fs.tree.which)(name, path) the file this process may run that the search path path (PATH's form) finds for name.
 
 <a id="fs.tree.copy"></a>
 ### `fs.tree.copy(str a, str b)` (fs.tree)
@@ -1482,7 +1482,7 @@ Calls: [`and`](#and), [`for`](#for), [`fs.tree.tree_join`](#fs.tree.tree_join), 
 <a id="fs.write"></a>
 ### `fs.write(str path, b)` (io)
 
-writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask (ARX), permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
+writes the bytes (or the str) b to the file at path, whole, replacing what was there: a new file beside the end of its links, renamed over it; fs.write.\[mode: in\_place\](path, b) writes the file itself, mode: append adds to its end; a new file 0660, cut by the umask, permission: n the permission bits, \\o{600}, in place of the old mode too. Replace / in\_place: other symlinks see it X / X, other hard links see it - / X (in\_place warns, \[file.hard\_links\]), mode kept X / X, owner kept - / X, atomic X / -
 
 <a id="gcd"></a>
 ### `gcd(num x, num y)` (numbers)
@@ -1950,7 +1950,7 @@ op on each element of the list a, a prefix op (-\<\< \[1,2\] is \[-1,-2\]); s op
 <a id="open"></a>
 ### `open(str path)` (io)
 
-a handle on the file at path, for reading; open.\[mode: k\](path) another kind, a file\_mode by its name: write, append, read\_write or new, open.\[mode: k, permission: n\](path) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's (AOD addition 6); open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle (AOH)
+a handle on the file at path, for reading; open.\[mode: k\](path) another kind, a file\_mode by its name: write, append, read\_write or new, open.\[mode: k, permission: n\](path) with n the permission bits of a file it makes, \\o{600}, cut by the umask (0660 by default); h.\_close() closes it; open(fd: n) a handle on the descriptor n the program was started with (3 and up), its mode the descriptor's; open(tcp: \[host: h, port: n\]) a connection, open(listen: \[port: n\]) a listening socket on 127.0.0.1 (host: for another address) whose reads are connections, each a handle
 
 <a id="opt"></a>
 ### `opt(args, spec, @operands[...1])` (program)
@@ -2074,6 +2074,30 @@ the list L cast to rat, sorted as sort sorts, sort(srat(L), @f) (spec §7a.1: T.
 ### `rat.sum(L, @f[...1])` (lists)
 
 the sum of the list L cast to rat, sum(srat(L), @f) (spec §7a.1: T.f(x) is f(T(x)))
+
+<a id="re.capture"></a>
+### `re.capture` (types)
+
+one capture of a match: m.\_1.pos and m.\_1.len its place and length in the text, m.\_1.text what it took; a
+
+slot that asks for a str takes that text by itself, and two captures compare by it
+
+```
+? my(m= match("host=rome", re"(\w+)=(\w+)")); [m._2.pos, m._2.len, m._2.text]
+> [5,4,"rome"]
+```
+
+<a id="re.match"></a>
+### `re.match` (types)
+
+what match(s, r) gives, of one shape on a hit and on a miss: True where r matched, m.pos and m.len its
+
+place and length in s, m.reached how far it came, m\[0\] or m.\_1 the first capture, m\[name:\].v one by its name, m.group the rounds of each (?:…)
+
+```
+? my(m= match("host=rome", re"(\w+)=(\w+)")); [m.pos, m.len, str(m[0]), str(m._2)]
+> [0,9,"host","rome"]
+```
 
 <a id="read"></a>
 ### `read()` (io)
@@ -2258,12 +2282,12 @@ x rounded to the nearest whole number (or multiple of step), a half towards 0
 <a id="s128"></a>
 ### `s128(x)` (types)
 
-the native type of whole numbers from -2\^127 to 2\^127 - 1 (queue 177): s128(x) x checked into it
+the native type of whole numbers from -2\^127 to 2\^127 - 1: s128(x) x checked into it
 
 <a id="s16"></a>
 ### `s16(x)` (types)
 
-the native type of whole numbers from -2\^15 to 2\^15 - 1 (queue 177): s16(x) x checked into it
+the native type of whole numbers from -2\^15 to 2\^15 - 1: s16(x) x checked into it
 
 <a id="s16be"></a>
 ### `s16be` (types)
@@ -2278,7 +2302,7 @@ an alias of the aspect int16le (spec §7a.1)
 <a id="s24"></a>
 ### `s24(x)` (types)
 
-the native type of whole numbers from -2\^23 to 2\^23 - 1 (ASH 85, MySQL's MEDIUMINT): s24(x) x checked into it
+the native type of whole numbers from -2\^23 to 2\^23 - 1 (MySQL's MEDIUMINT): s24(x) x checked into it
 
 <a id="s24be"></a>
 ### `s24be` (types)
@@ -2293,7 +2317,7 @@ an alias of the aspect int24le (spec §7a.1)
 <a id="s32"></a>
 ### `s32(x)` (types)
 
-the native type of whole numbers from -2\^31 to 2\^31 - 1 (queue 177): s32(x) x checked into it
+the native type of whole numbers from -2\^31 to 2\^31 - 1: s32(x) x checked into it
 
 <a id="s32be"></a>
 ### `s32be` (types)
@@ -2308,7 +2332,7 @@ an alias of the aspect int32le (spec §7a.1)
 <a id="s64"></a>
 ### `s64(x)` (types)
 
-the native type of whole numbers from -2\^63 to 2\^63 - 1 (queue 177): s64(x) x checked into it
+the native type of whole numbers from -2\^63 to 2\^63 - 1: s64(x) x checked into it
 
 <a id="s64be"></a>
 ### `s64be` (types)
@@ -2323,7 +2347,7 @@ an alias of the aspect int64le (spec §7a.1)
 <a id="s8"></a>
 ### `s8(x)` (types)
 
-the native type of whole numbers from -2\^7 to 2\^7 - 1 (queue 177): s8(x) x checked into it
+the native type of whole numbers from -2\^7 to 2\^7 - 1: s8(x) x checked into it
 
 <a id="say"></a>
 ### `say(@v)` (io)
@@ -2534,7 +2558,7 @@ sql.script(\[statement: \[s, …\]\]): for the mysql program, statements within 
 ```
 ? use(sql); str(sql.column("year_birth"))
 > "\"year_birth\""
-? use(sql); my(tr= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); split(str(sql.script([statement: [tr]])), "\n")
+? use(sql); my(event= sql(["CREATE TRIGGER person_added AFTER INSERT ON ", sql.table("person"), " FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END"])); split(str(sql.script([statement: [event]])), "\n")
 > ["DELIMITER $$","CREATE TRIGGER person_added AFTER INSERT ON \"person\" FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$","DELIMITER ;",""]
 ```
 
@@ -2766,7 +2790,7 @@ s with each match of the template r, a regex or a t{…} (the first count of the
 > "a &lt; b &amp; c"
 ```
 
-Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if), [`t`](#t)
+Calls: [`__CORE__.call`](#__CORE__.call), [`error`](#error), [`if`](#if)
 
 <a id="sum"></a>
 ### `sum(L, @f[...1])` (numbers)
@@ -2808,18 +2832,6 @@ what the system gives, read only: sys.arg the program's arguments, sys.program i
 
 the seconds since 1970-01-01 UTC, exact, a rat with every digit the clock gave, so a difference below 0 is one too: my(t= sys.now()); …; sayf("%.1d s", sys.now() - t); an error where the clock is coarser than a microsecond
 
-<a id="t"></a>
-### `t(M)` (lists)
-
-M.\_t() is M\\, as [`transpose`](#transpose)
-
-```
-? my(M= [[1, 2], [3, 4]]); M._t()
-> [[1,3], [2,4]]
-```
-
-Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.transposed`](#__CORE__.transposed)
-
 <a id="task"></a>
 ### `task(r)` (tasks)
 
@@ -2833,7 +2845,7 @@ the template of parts written in the str s, as the literal t{…} writes it: tem
 <a id="timer"></a>
 ### `timer(num s)` (tasks)
 
-a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step: n) after n rounds of the tasks, pure; awaited as any task (AQJ)
+a task that waits: timer(s).\_await() ends True after s seconds, any number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step: n) after n rounds of the tasks, pure; awaited as any task
 
 <a id="today"></a>
 ### `today()` (program)
@@ -2893,17 +2905,17 @@ declares a type: type id= new uint one of its own, type point= new \[x: int, y: 
 <a id="u1"></a>
 ### `u1(x)` (types)
 
-the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool's one cast to a number, 0 or 1; u1(True) + 1 is overflow
+the native type of the whole numbers 0 and 1: u1(b) is a bool's one cast to a number, 0 or 1; u1(True) + 1 is overflow
 
 <a id="u128"></a>
 ### `u128(x)` (types)
 
-the native type of whole numbers from 0 to 2\^128 - 1 (queue 177): u128(x) x checked into it
+the native type of whole numbers from 0 to 2\^128 - 1: u128(x) x checked into it
 
 <a id="u16"></a>
 ### `u16(x)` (types)
 
-the native type of whole numbers from 0 to 2\^16 - 1 (queue 177): u16(x) x checked into it
+the native type of whole numbers from 0 to 2\^16 - 1: u16(x) x checked into it
 
 <a id="u16be"></a>
 ### `u16be` (types)
@@ -2918,7 +2930,7 @@ an alias of the aspect uint16le (spec §7a.1)
 <a id="u24"></a>
 ### `u24(x)` (types)
 
-the native type of whole numbers from 0 to 2\^24 - 1 (ASH 85, MySQL's MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex, six digits
+the native type of whole numbers from 0 to 2\^24 - 1 (MySQL's MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex, six digits
 
 <a id="u24be"></a>
 ### `u24be` (types)
@@ -2933,7 +2945,7 @@ an alias of the aspect uint24le (spec §7a.1)
 <a id="u32"></a>
 ### `u32(x)` (types)
 
-the native type of whole numbers from 0 to 2\^32 - 1 (queue 177): u32(x) x checked into it
+the native type of whole numbers from 0 to 2\^32 - 1: u32(x) x checked into it
 
 <a id="u32be"></a>
 ### `u32be` (types)
@@ -2948,7 +2960,7 @@ an alias of the aspect uint32le (spec §7a.1)
 <a id="u64"></a>
 ### `u64(x)` (types)
 
-the native type of whole numbers from 0 to 2\^64 - 1 (queue 177): u64(x) x checked into it
+the native type of whole numbers from 0 to 2\^64 - 1: u64(x) x checked into it
 
 <a id="u64be"></a>
 ### `u64be` (types)
@@ -2963,7 +2975,7 @@ an alias of the aspect uint64le (spec §7a.1)
 <a id="u8"></a>
 ### `u8(x)` (types)
 
-the native type of whole numbers from 0 to 255 (queue 177): u8(300) is an error
+the native type of whole numbers from 0 to 255: u8(300) is an error
 
 <a id="uint"></a>
 ### `uint(x)` (types)
@@ -3105,7 +3117,7 @@ the elements in the list s or in t, each once, those of s first, in their order;
 <a id="unpack"></a>
 ### `unpack(b, t)` (data)
 
-the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str (AOC addition 7): unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read, and so does a regex: with my(pet= re"cat\|dog"), unpack("dog:", t{at:&pet ":"}) is \[at: "dog", ":"\]; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; a regex reads as well, all of the text, its groups by number and by name: unpack("12-34", re"(\\d+)-(\\d+)") is \[1: "12", 2: "34"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
+the value the template t reads from the bytes b, all it read kept: unpack(b"A", t{C}) is \[65\]; from a str by its grapheme clusters, its text fields str: unpack("e\\u{301}x", t{a1 a\*}) is \["é", "x"\]; a template bound to a name is a pattern in another, &name (&module.name): with my(ip= t{%\[0..9\]+ "." %\[0..9\]+}), unpack("10.2", t{at:&ip}) is \[at: "10.2"\], a pattern of texts gives the text it read, and so does a regex: with my(pet= re"cat\|dog"), unpack("dog:", t{at:&pet ":"}) is \[at: "dog", ":"\]; a repeat that took too much gives back by itself, and of the ways that fit the first comes out, more rounds before fewer: unpack("banal", t{%\[a..z\]\* "a" x\*}) is \["ban", "a", b"l"\]; a ? behind a repeat asks for fewer rounds first: unpack("`a``b`", t{"\<" n:a\*? "\>" r:a\*}) is \["\<", n: "a", "\>", r: "`b`"\]; a regex reads as well, all of the text, its groups by number and by name: unpack("12-34", re"(\\d+)-(\\d+)") is \[1: "12", 2: "34"\]; unpack.\[stats: True\](t, b) is the list of that value and what each item did (its tries, misses, bytes read, characters given back)
 
 <a id="unset"></a>
 ### `unset()` (states)

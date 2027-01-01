@@ -138,11 +138,11 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]sint.min\f[R], \f[CR]sint.prod\f[R], \f[CR]sint.sort\f[R],
 \f[CR]sint.sum\f[R], \f[CR]sort\f[R], \f[CR]srat.max\f[R],
 \f[CR]srat.min\f[R], \f[CR]srat.prod\f[R], \f[CR]srat.sort\f[R],
-\f[CR]srat.sum\f[R], \f[CR]swap\f[R], \f[CR]t\f[R],
-\f[CR]transpose\f[R], \f[CR]uint.max\f[R], \f[CR]uint.min\f[R],
-\f[CR]uint.prod\f[R], \f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R],
-\f[CR]union\f[R], \f[CR]urat.max\f[R], \f[CR]urat.min\f[R],
-\f[CR]urat.prod\f[R], \f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
+\f[CR]srat.sum\f[R], \f[CR]swap\f[R], \f[CR]transpose\f[R],
+\f[CR]uint.max\f[R], \f[CR]uint.min\f[R], \f[CR]uint.prod\f[R],
+\f[CR]uint.sort\f[R], \f[CR]uint.sum\f[R], \f[CR]union\f[R],
+\f[CR]urat.max\f[R], \f[CR]urat.min\f[R], \f[CR]urat.prod\f[R],
+\f[CR]urat.sort\f[R], \f[CR]urat.sum\f[R]
 .IP \(bu 2
 \f[B]numbers\f[R]: \f[CR].shift\f[R], \f[CR]Euler\f[R], \f[CR]Mod\f[R],
 \f[CR]Pi\f[R], \f[CR]abs\f[R], \f[CR]binomial\f[R], \f[CR]ceil\f[R],
@@ -221,7 +221,7 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]str.upper\f[R], \f[CR]subst\f[R], \f[CR]tr\f[R],
 \f[CR]unicode\f[R], \f[CR]unicode.version\f[R]
 .IP \(bu 2
-\f[B]types\f[R]: \f[CR].count\f[R], \f[CR].src\f[R], \f[CR]UTF_16\f[R],
+\f[B]types\f[R]: \f[CR].count\f[R], \f[CR].sym\f[R], \f[CR]UTF_16\f[R],
 \f[CR]UTF_16BE\f[R], \f[CR]UTF_16LE\f[R], \f[CR]UTF_32\f[R],
 \f[CR]UTF_32BE\f[R], \f[CR]UTF_32LE\f[R], \f[CR]UTF_8\f[R],
 \f[CR][byte]\f[R], \f[CR]ber\f[R], \f[CR]bool\f[R], \f[CR]decimal\f[R],
@@ -231,24 +231,24 @@ A name never lands on one you have, nor on a bare one such as
 \f[CR]int32be\f[R], \f[CR]int32le\f[R], \f[CR]int64\f[R],
 \f[CR]int64be\f[R], \f[CR]int64le\f[R], \f[CR]int8\f[R], \f[CR]key\f[R],
 \f[CR]key.value\f[R], \f[CR]nat\f[R], \f[CR]num\f[R], \f[CR]rat\f[R],
-\f[CR]real\f[R], \f[CR]record\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R],
-\f[CR]s16be\f[R], \f[CR]s16le\f[R], \f[CR]s24\f[R], \f[CR]s24be\f[R],
-\f[CR]s24le\f[R], \f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R],
-\f[CR]s64\f[R], \f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R],
-\f[CR]sint\f[R], \f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R],
-\f[CR]type\f[R], \f[CR]u1\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R],
-\f[CR]u16be\f[R], \f[CR]u16le\f[R], \f[CR]u24\f[R], \f[CR]u24be\f[R],
-\f[CR]u24le\f[R], \f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R],
-\f[CR]u64\f[R], \f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R],
-\f[CR]uint\f[R], \f[CR]uint1\f[R], \f[CR]uint16\f[R],
-\f[CR]uint16be\f[R], \f[CR]uint16le\f[R], \f[CR]uint2\f[R],
-\f[CR]uint24\f[R], \f[CR]uint24be\f[R], \f[CR]uint24le\f[R],
-\f[CR]uint32\f[R], \f[CR]uint32be\f[R], \f[CR]uint32le\f[R],
-\f[CR]uint4\f[R], \f[CR]uint64\f[R], \f[CR]uint64be\f[R],
-\f[CR]uint64le\f[R], \f[CR]uint8\f[R], \f[CR]uleb128\f[R],
-\f[CR]urat\f[R], \f[CR]utf16\f[R], \f[CR]utf16be\f[R],
-\f[CR]utf16le\f[R], \f[CR]utf32\f[R], \f[CR]utf8\f[R], \f[CR]value\f[R],
-\f[CR]varint\f[R], \f[CR]zigzag\f[R]
+\f[CR]re.capture\f[R], \f[CR]re.match\f[R], \f[CR]real\f[R],
+\f[CR]record\f[R], \f[CR]s128\f[R], \f[CR]s16\f[R], \f[CR]s16be\f[R],
+\f[CR]s16le\f[R], \f[CR]s24\f[R], \f[CR]s24be\f[R], \f[CR]s24le\f[R],
+\f[CR]s32\f[R], \f[CR]s32be\f[R], \f[CR]s32le\f[R], \f[CR]s64\f[R],
+\f[CR]s64be\f[R], \f[CR]s64le\f[R], \f[CR]s8\f[R], \f[CR]sint\f[R],
+\f[CR]sleb128\f[R], \f[CR]srat\f[R], \f[CR]str\f[R], \f[CR]type\f[R],
+\f[CR]u1\f[R], \f[CR]u128\f[R], \f[CR]u16\f[R], \f[CR]u16be\f[R],
+\f[CR]u16le\f[R], \f[CR]u24\f[R], \f[CR]u24be\f[R], \f[CR]u24le\f[R],
+\f[CR]u32\f[R], \f[CR]u32be\f[R], \f[CR]u32le\f[R], \f[CR]u64\f[R],
+\f[CR]u64be\f[R], \f[CR]u64le\f[R], \f[CR]u8\f[R], \f[CR]uint\f[R],
+\f[CR]uint1\f[R], \f[CR]uint16\f[R], \f[CR]uint16be\f[R],
+\f[CR]uint16le\f[R], \f[CR]uint2\f[R], \f[CR]uint24\f[R],
+\f[CR]uint24be\f[R], \f[CR]uint24le\f[R], \f[CR]uint32\f[R],
+\f[CR]uint32be\f[R], \f[CR]uint32le\f[R], \f[CR]uint4\f[R],
+\f[CR]uint64\f[R], \f[CR]uint64be\f[R], \f[CR]uint64le\f[R],
+\f[CR]uint8\f[R], \f[CR]uleb128\f[R], \f[CR]urat\f[R], \f[CR]utf16\f[R],
+\f[CR]utf16be\f[R], \f[CR]utf16le\f[R], \f[CR]utf32\f[R],
+\f[CR]utf8\f[R], \f[CR]value\f[R], \f[CR]varint\f[R], \f[CR]zigzag\f[R]
 .IP \(bu 2
 \f[B]url\f[R]: \f[CR]url\f[R], \f[CR]url.fragment\f[R],
 \f[CR]url.query\f[R], \f[CR]url.str\f[R], \f[CR]url.url\f[R]
@@ -431,8 +431,7 @@ on the same stream, h unchanged: stdin.[sep: re\(dq(?m)\(ha\(dq];
 h.[sep:] reads it, h.[sep:]= p sets it on the name h; several settings
 at once, h.[sep: \(dq\(rsr\(rsn\(dq, does_chomp: True]
 .SS \f[CB]r._shift(n)\f[B] (numbers)
-the next n draws of the source r, a list; r._shift() the next one (ATN,
-batch 132): [1 ..
+the next n draws of the source r, a list; r._shift() the next one: [1 ..
 6]._random(seed: 42)._shift(10)
 .SS \f[CB]t._signal(n)\f[B] (tasks)
 sends the signal n (signal.term, signal.hup, \&...)
@@ -461,18 +460,19 @@ sleeps until the signal n comes, n named where it is written
 (signal.hup, signal.int, signal.usr1, signal.usr2, signal.term):
 \&._signal.wait(signal.term); the process\(aqs alone, not inside a do:
 task
-.SS \f[CB]x._src()\f[B] (types)
-the text of the expression x as written, known when compiled
 .SS \f[CB]e.[state:]\f[B] (states)
 the name of the state e (in a guard\(aqs handler, the state taken):
 \(dqerror\(dq, \(dqeod\(dq, \(dqinf\(dq, \&...; several parts at once,
 e.[state:, text:], a record
+.SS \f[CB]x._sym()\f[B] (types)
+the text of the expression x as written, known when compiled; of a sym
+parameter the text of its argument in the call
 .SS \f[CB]._sys\f[B] (program)
 what the system gives, read only: [exit, signal, fd, arg, program];
 sys.arg the program\(aqs arguments; sys.fd.max the highest descriptor
 number the process may open (the soft RLIMIT_NOFILE less one),
 sys.fd.max_hard the hard limit\(aqs (an unlimited one capped by the
-kernel\(aqs most for a process), each read when asked (queue 377)
+kernel\(aqs most for a process), each read when asked
 .SS \f[CB]._task\f[B] (tasks)
 the record of the task that runs, its job among its parts
 .SS \f[CB]e.[text:]\f[B] (states)
@@ -494,7 +494,7 @@ the tries of the child\-process t so far, its retries counted
 the bytes (or the text) x to the handle h as they are; ._write(x)
 standard output\(aqs
 .SS \f[CB]t.[yield: n]\f[B] (tasks)
-the task t with n steps between its turns, given before its run (ARU):
+the task t with n steps between its turns, given before its run:
 task(f).[yield: 1].run() turns at every round; 250 by default,
 \-p.task.yield=N
 .SS \f[CB]a / b\f[B] (operators)
@@ -789,8 +789,8 @@ and \f[CR]printf\f[R] are the debug handle\(aqs.
 A leading \f[CR]._\f[R] names the language\(aqs own: \f[CR]._self\f[R],
 \f[CR]._leave\f[R], \f[CR]._timeout\f[R], \f[CR]._now\f[R], \&..., and
 the core\(aqs and this module\(aqs top names, \f[CR]._say(\&...)\f[R]
-this module\(aqs \f[CR]say\f[R] even where a program binds its own;
-skipped, \f[CR]._say(1)\f[R] gives \(dqundeclared \(aq._say\(aq\(dq.
+this module\(aqs \f[CR]say\f[R]; skipped, \f[CR]._say(1)\f[R] gives
+\(dqundeclared \(aq._say\(aq\(dq.
 .PP
 The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 \f[CR]stderr\f[R], are this module\(aqs too, the core\(aqs
@@ -799,8 +799,8 @@ The standard handles themselves, \f[CR]stdin\f[R], \f[CR]stdout\f[R],
 .PP
 Skipped, \f[CR]say(1)\f[R] gives \(dqundeclared \(aqsay\(aq\(dq,
 \f[CR]stdout._say(1)\f[R] \(dqundeclared \(aqstdout\(aq\(dq;
-\f[CR]._stdout._say(1)\f[R] names it for sure, and a program may still
-bind one of the names itself:
+\f[CR]._stdout._say(1)\f[R] names it for sure, and the names are then
+the program\(aqs to bind:
 \f[CR]my(say(\(atv)= ._stdout._say(\(dq> \(dq, \(atv))\f[R].
 .IP \(bu 2
 say(a, b) \(-> ._stdout._say(a, b)
@@ -818,10 +818,10 @@ read() \(-> ._stdin._read()
 stdout \(-> ._stdout \-\- the standard handles, as stdin, stderr
 .IP \(bu 2
 pipe() \(-> ._pipe() \-\- a fresh anonymous pipe at a
-child\-process\(aqs start, cmd._run(out: pipe()) (AOD addition 4, queue
-363); in a task\(aqs fd: list a two\-way one; at 3 and up a plain pipe()
-is a pipe the child reads, the starter writing, ._pipe.writer() one the
-child writes, ._pipe.reader() the default written out (APP, queue 431)
+child\-process\(aqs start, cmd._run(out: pipe()); in a task\(aqs fd:
+list a two\-way one; at 3 and up a plain pipe() is a pipe the child
+reads, the starter writing, ._pipe.writer() one the child writes,
+\&._pipe.reader() the default written out
 .SS \f[CB]bare_002\f[B] (bare_002)
 the loops and the jumps
 .PP
@@ -836,15 +836,14 @@ their bare names by themselves, with the method\(aqs laziness
 True).
 .PP
 Skipped, \f[CR]while(c, s)\f[R] gives \(dqundeclared \(aqwhile\(aq\(dq,
-\f[CR]defer(e)\f[R] \(dqundeclared \(aqdefer\(aq\(dq; a program may
-still bind one of the names itself:
-\f[CR]my(for(a, b, s)= [a .. b]._for(s))\f[R].
+\f[CR]defer(e)\f[R] \(dqundeclared \(aqdefer\(aq\(dq; the words stay
+reserved, no program binds one: who reads \f[CR]while\f[R] knows what it
+is.
 .IP \(bu 2
 while(c, s) \(-> {c}._while(s)
 .IP \(bu 2
 do {e} until c \(-> {e}._do.until(c) \-\- the block first, its own
-scope, then the stop condition c, outside it (APY); gp\(aqs until(c, s)
-went
+scope, then the stop condition c, outside it
 .IP \(bu 2
 for(x <\- L, s) \(-> L._for((x) \-> s) \-\- a lambda assigns no outer
 \f[CR]mut\f[R]: a loop that does is a \f[CR]{\&...}.while\f[R] or a fold
@@ -852,27 +851,25 @@ for(x <\- L, s) \(-> L._for((x) \-> s) \-\- a lambda assigns no outer
 for(i= a, b, s) \(-> [a ..
 b]._for((i) \-> s)
 .IP \(bu 2
-defer(e) \(-> ._defer(e) \-\- the jumps and the block\(aqs end (queue
-175, the author, 2026\-12\-02), the core\(aqs
+defer(e) \(-> ._defer(e) \-\- the jumps and the block\(aqs end
 .IP \(bu 2
 leave(n, v) \(-> ._leave(n, v) \-\- the n\-th block out left with v, the
-count first as next(n) (AGW B, the author, 2026\-12\-03: \(dqB ok\(dq):
-leave() the innermost, leave(2) two, leave(, v) with v
+count first as next(n): leave() the innermost, leave(2) two, leave(, v)
+with v
 .IP \(bu 2
 next(n) \(-> ._next(n) \-\- the n\-th loop out goes to its next round
 .IP \(bu 2
 leave.loop(n, v) \(-> ._leave.loop(n, v) \-\- loops only, a { \&...
-} not counted (AHF, the author, 2026\-12\-03: \(dqit needs at least
-leave.loop, to ignore a block\(dq)
+} not counted
 .IP \(bu 2
 leave.for(n, v) \(-> ._leave.for(n, v) \-\- for loops only; leave.while,
-leave.until the same (AHF: \(dqmentions the (type of) loop\(dq)
+leave.until the same
 .IP \(bu 2
 next.for(n) \(-> ._next.for(n) \-\- for loops only; next.while,
 next.until the same
 .IP \(bu 2
-return(v) \(-> ._return(v) \-\- the function\(aqs end with v (AID,
-2026\-12\-04): a leave never crosses a function boundary (AIB)
+return(v) \(-> ._return(v) \-\- the function\(aqs end with v: a leave
+never crosses a function boundary
 .SS \f[CB]bare_003\f[B] (bare_003)
 words for a text, lower, upper and splitw
 .PP
@@ -886,11 +883,9 @@ Of a \f[CR][byte]\f[R], \f[CR]lower\f[R] and \f[CR]upper\f[R] change the
 letters A to Z only, as the protocols written in bytes mean them;
 \f[CR]splitw\f[R] cuts it at ASCII white space.
 .PP
-A program may define \f[CR]lower\f[R], \f[CR]upper\f[R] or
-\f[CR]splitw\f[R] anew, and \f[CR]str.[case: lower]\f[R] keeps its
-meaning beside it.
 Skipped, \f[CR]lower(s)\f[R] gives \(dqundeclared \(aqlower\(aq\(dq,
-\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq.
+\f[CR]s._splitw()\f[R] \(dqundeclared \(aq_splitw\(aq\(dq, and the names
+are the program\(aqs to bind.
 .IP \(bu 2
 lower(x) \(-> str.[case: lower](x) \-\- of a [byte] A to Z only
 .IP \(bu 2
@@ -1038,7 +1033,7 @@ the same as \f[CR]binxor\f[R] (gp\(aqs name)
 .EE
 .SS \f[CB]bool(x)\f[B] (types)
 x as a bool: bool() the type, bool(1) True; of a str the bool it writes,
-bool(\(dqFalse\(dq) is False (AQP)
+bool(\(dqFalse\(dq) is False
 .SS \f[CB]bool.mode\f[B] (bool.mode)
 what a condition takes
 .PP
@@ -1127,7 +1122,7 @@ use(ccy); [str(c) | c <\- ccy()] >
 [\(dqCNY\(dq,\(dqEUR\(dq,\(dqGBP\(dq,\(dqJPY\(dq,\(dqKWD\(dq,\(dqCLF\(dq,\(dqUSD\(dq,\(dqXTS\(dq,\(dqXXX\(dq]
 ?
 use(ccy); str(ccy.XTS(\(dq0.125\(dq) + ccy.XTS(1)) > \(dq1.125\(dq
-.SS \f[CB]ceil(num x, num \(atstep[...1])\f[B] (numbers)
+.SS \f[CB]ceil(real x, num \(atstep[...1])\f[B] (numbers)
 the least whole number not below x; with a step, the least multiple of
 it
 .IP
@@ -1241,7 +1236,7 @@ LF
 Calls: \f[CR]and\f[R], \f[CR]bool\f[R], \f[CR]csv.check\f[R],
 \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]split\f[R], \f[CR]str\f[R],
 \f[CR]subst\f[R]
-.SS \f[CB]csv.line(fs, str sep)\f[B] (csv)
+.SS \f[CB]csv.line(part, str sep)\f[B] (csv)
 the fields fs as one line of CSV or TSV with the separator sep, each
 written by field, without the line end
 .IP
@@ -1318,8 +1313,7 @@ with one value for each key too
 .EE
 .SS \f[CB]do {e} until c\f[B] (control)
 e, then again and again until the bool c is True, tested after each
-round; {e} its own scope, c outside it (APY); its normal form
-{e}._do.until(c)
+round; {e} its own scope, c outside it; its normal form {e}._do.until(c)
 .SS \f[CB]dot(v, w)\f[B] (lists)
 the sum of the products of the elements of v and w at each place
 .IP
@@ -1368,7 +1362,7 @@ e to the power x, exact: exp(0) is 1, exp(1) is e
 .SS \f[CB]f64(x)\f[B] (types)
 the type of IEEE 754 binary64 numbers, f64(); the cast f64(x) is not
 built yet
-.SS \f[CB]floor(num x, num \(atstep[...1])\f[B] (numbers)
+.SS \f[CB]floor(real x, num \(atstep[...1])\f[B] (numbers)
 the greatest whole number not above x; with a step, the greatest
 multiple of it
 .IP
@@ -1499,7 +1493,7 @@ makes a new folder under the system\(aqs temporary folder (TMPDIR, else
 folders as trees, on fs.list and fs.stat.
 The bare
 .PP
-use(fs.tree, grant: [fs]) joins it to the language\(aqs name space fs,
+use.[grant: [fs]](fs.tree) joins it to the language\(aqs name space fs,
 as fs.tree; fs.list and the rest stay the language\(aqs.
 A path is the names fs.list gives joined by \(dq/\(dq; a list of paths
 is sorted as fs.list sorts names (by their bytes).
@@ -1559,8 +1553,8 @@ Calls: \f[CR]and\f[R], \f[CR]for\f[R], \f[CR]fs.tree.tree_join\f[R],
 writes the bytes (or the str) b to the file at path, whole, replacing
 what was there: a new file beside the end of its links, renamed over it;
 fs.write.[mode: in_place](path, b) writes the file itself, mode: append
-adds to its end; a new file 0660, cut by the umask (ARX), permission: n
-the permission bits, \(rso{600}, in place of the old mode too.
+adds to its end; a new file 0660, cut by the umask, permission: n the
+permission bits, \(rso{600}, in place of the old mode too.
 Replace / in_place: other symlinks see it X / X, other hard links see it
 \- / X (in_place warns, [file.hard_links]), mode kept X / X, owner kept
 \- / X, atomic X / \-
@@ -1969,10 +1963,10 @@ kind, a file_mode by its name: write, append, read_write or new,
 open.[mode: k, permission: n](path) with n the permission bits of a file
 it makes, \(rso{600}, cut by the umask (0660 by default); h._close()
 closes it; open(fd: n) a handle on the descriptor n the program was
-started with (3 and up), its mode the descriptor\(aqs (AOD addition 6);
-open(tcp: [host: h, port: n]) a connection, open(listen: [port: n]) a
-listening socket on 127.0.0.1 (host: for another address) whose reads
-are connections, each a handle (AOH)
+started with (3 and up), its mode the descriptor\(aqs; open(tcp: [host:
+h, port: n]) a connection, open(listen: [port: n]) a listening socket on
+127.0.0.1 (host: for another address) whose reads are connections, each
+a handle
 .SS \f[CB]opt(args, spec, \(atoperands[...1])\f[B] (program)
 the options in args by spec, a record of options by their long names,
 each [short: \(dqn\(dq, type: uint(), default: 10], or its default
@@ -2097,6 +2091,29 @@ the list L cast to rat, sorted as sort sorts, sort(srat(L), \(atf) (spec
 .SS \f[CB]rat.sum(L, \(atf[...1])\f[B] (lists)
 the sum of the list L cast to rat, sum(srat(L), \(atf) (spec \(sc7a.1:
 T.f(x) is f(T(x)))
+.SS \f[CB]re.capture\f[B] (types)
+one capture of a match: m._1.pos and m._1.len its place and length in
+the text, m._1.text what it took; a
+.PP
+slot that asks for a str takes that text by itself, and two captures
+compare by it
+.IP
+.EX
+? my(m= match(\(dqhost=rome\(dq, re\(dq(\(rsw+)=(\(rsw+)\(dq)); [m._2.pos, m._2.len, m._2.text]
+> [5,4,\(dqrome\(dq]
+.EE
+.SS \f[CB]re.match\f[B] (types)
+what match(s, r) gives, of one shape on a hit and on a miss: True where
+r matched, m.pos and m.len its
+.PP
+place and length in s, m.reached how far it came, m[0] or m._1 the first
+capture, m[name:].v one by its name, m.group the rounds of each
+(?:\&...)
+.IP
+.EX
+? my(m= match(\(dqhost=rome\(dq, re\(dq(\(rsw+)=(\(rsw+)\(dq)); [m.pos, m.len, str(m[0]), str(m._2)]
+> [0,9,\(dqhost\(dq,\(dqrome\(dq]
+.EE
 .SS \f[CB]read()\f[B] (io)
 the rest of standard input, stdin._read()
 .SS \f[CB]real(x)\f[B] (types)
@@ -2271,39 +2288,39 @@ towards oo
 x rounded to the nearest whole number (or multiple of step), a half
 towards 0
 .SS \f[CB]s128(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha127 to 2\(ha127 \- 1 (queue
-177): s128(x) x checked into it
+the native type of whole numbers from \-2\(ha127 to 2\(ha127 \- 1:
+s128(x) x checked into it
 .SS \f[CB]s16(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha15 to 2\(ha15 \- 1 (queue
-177): s16(x) x checked into it
+the native type of whole numbers from \-2\(ha15 to 2\(ha15 \- 1: s16(x)
+x checked into it
 .SS \f[CB]s16be\f[B] (types)
 an alias of the aspect int16be (spec \(sc7a.1)
 .SS \f[CB]s16le\f[B] (types)
 an alias of the aspect int16le (spec \(sc7a.1)
 .SS \f[CB]s24(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha23 to 2\(ha23 \- 1 (ASH 85,
-MySQL\(aqs MEDIUMINT): s24(x) x checked into it
+the native type of whole numbers from \-2\(ha23 to 2\(ha23 \- 1
+(MySQL\(aqs MEDIUMINT): s24(x) x checked into it
 .SS \f[CB]s24be\f[B] (types)
 an alias of the aspect int24be (spec \(sc7a.1)
 .SS \f[CB]s24le\f[B] (types)
 an alias of the aspect int24le (spec \(sc7a.1)
 .SS \f[CB]s32(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha31 to 2\(ha31 \- 1 (queue
-177): s32(x) x checked into it
+the native type of whole numbers from \-2\(ha31 to 2\(ha31 \- 1: s32(x)
+x checked into it
 .SS \f[CB]s32be\f[B] (types)
 an alias of the aspect int32be (spec \(sc7a.1)
 .SS \f[CB]s32le\f[B] (types)
 an alias of the aspect int32le (spec \(sc7a.1)
 .SS \f[CB]s64(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha63 to 2\(ha63 \- 1 (queue
-177): s64(x) x checked into it
+the native type of whole numbers from \-2\(ha63 to 2\(ha63 \- 1: s64(x)
+x checked into it
 .SS \f[CB]s64be\f[B] (types)
 an alias of the aspect int64be (spec \(sc7a.1)
 .SS \f[CB]s64le\f[B] (types)
 an alias of the aspect int64le (spec \(sc7a.1)
 .SS \f[CB]s8(x)\f[B] (types)
-the native type of whole numbers from \-2\(ha7 to 2\(ha7 \- 1 (queue
-177): s8(x) x checked into it
+the native type of whole numbers from \-2\(ha7 to 2\(ha7 \- 1: s8(x) x
+checked into it
 .SS \f[CB]say(\(atv)\f[B] (io)
 say(\&...), standard output\(aqs say; sep: stands between the items of
 the one list given, or between several values, around: about them,
@@ -2530,7 +2547,7 @@ none of it (the program sends no values)
 .EX
 ? use(sql); str(sql.column(\(dqyear_birth\(dq))
 > \(dq\(rs\(dqyear_birth\(rs\(dq\(dq
-? use(sql); my(tr= sql([\(dqCREATE TRIGGER person_added AFTER INSERT ON \(dq, sql.table(\(dqperson\(dq), \(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END\(dq])); split(str(sql.script([statement: [tr]])), \(dq\(rsn\(dq)
+? use(sql); my(event= sql([\(dqCREATE TRIGGER person_added AFTER INSERT ON \(dq, sql.table(\(dqperson\(dq), \(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END\(dq])); split(str(sql.script([statement: [event]])), \(dq\(rsn\(dq)
 > [\(dqDELIMITER $$\(dq,\(dqCREATE TRIGGER person_added AFTER INSERT ON \(rs\(dqperson\(rs\(dq FOR EACH ROW BEGIN INSERT INTO person_log (person, name) VALUES (NEW.id, NEW.name); END $$\(dq,\(dqDELIMITER ;\(dq,\(dq\(dq]
 .EE
 .SS \f[CB]sqrt(num x)\f[B] (numbers)
@@ -2707,8 +2724,7 @@ A str is read by characters, a [byte] by bytes
 > \(dqa &lt; b &amp; c\(dq
 .EE
 .PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R],
-\f[CR]t\f[R]
+Calls: \f[CR]__CORE__.call\f[R], \f[CR]error\f[R], \f[CR]if\f[R]
 .SS \f[CB]sum(L, \(atf[...1])\f[B] (numbers)
 the sum of the elements of L, or of f[0] of each; 0 for none
 .IP
@@ -2746,15 +2762,6 @@ the seconds since 1970\-01\-01 UTC, exact, a rat with every digit the
 clock gave, so a difference below 0 is one too: my(t= sys.now()); \&...;
 sayf(\(dq%.1d s\(dq, sys.now() \- t); an error where the clock is
 coarser than a microsecond
-.SS \f[CB]t(M)\f[B] (lists)
-M._t() is M\(rs, as \f[CR]transpose\f[R]
-.IP
-.EX
-? my(M= [[1, 2], [3, 4]]); M._t()
-> [[1,3], [2,4]]
-.EE
-.PP
-Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.transposed\f[R]
 .SS \f[CB]task(r)\f[B] (tasks)
 starts a task by the record r: [do: f] the code of a task of this
 process, [clone: \&...]
@@ -2766,7 +2773,7 @@ writes it: template(\(dqC*\(dq) is t{C*}
 .SS \f[CB]timer(num s)\f[B] (tasks)
 a task that waits: timer(s)._await() ends True after s seconds, any
 number 0 or more (timer(0.25)), the corner asleep meanwhile; timer(step:
-n) after n rounds of the tasks, pure; awaited as any task (AQJ)
+n) after n rounds of the tasks, pure; awaited as any task
 .SS \f[CB]today()\f[B] (program)
 today\(aqs date in UTC, a str, 2026\-12\-12
 .SS \f[CB]tr(s, from, to)\f[B] (text)
@@ -2824,43 +2831,41 @@ writes the caster
 > [http,80]
 .EE
 .SS \f[CB]u1(x)\f[B] (types)
-the native type of the whole numbers 0 and 1 (AQQ): u1(b) is a bool\(aqs
-one cast to a number, 0 or 1; u1(True) + 1 is overflow
+the native type of the whole numbers 0 and 1: u1(b) is a bool\(aqs one
+cast to a number, 0 or 1; u1(True) + 1 is overflow
 .SS \f[CB]u128(x)\f[B] (types)
-the native type of whole numbers from 0 to 2\(ha128 \- 1 (queue 177):
-u128(x) x checked into it
+the native type of whole numbers from 0 to 2\(ha128 \- 1: u128(x) x
+checked into it
 .SS \f[CB]u16(x)\f[B] (types)
-the native type of whole numbers from 0 to 2\(ha16 \- 1 (queue 177):
-u16(x) x checked into it
+the native type of whole numbers from 0 to 2\(ha16 \- 1: u16(x) x
+checked into it
 .SS \f[CB]u16be\f[B] (types)
 an alias of the aspect uint16be (spec \(sc7a.1)
 .SS \f[CB]u16le\f[B] (types)
 an alias of the aspect uint16le (spec \(sc7a.1)
 .SS \f[CB]u24(x)\f[B] (types)
-the native type of whole numbers from 0 to 2\(ha24 \- 1 (ASH 85,
-MySQL\(aqs MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex,
-six digits
+the native type of whole numbers from 0 to 2\(ha24 \- 1 (MySQL\(aqs
+MEDIUMINT UNSIGNED): u24(x) x checked into it, shown in hex, six digits
 .SS \f[CB]u24be\f[B] (types)
 an alias of the aspect uint24be (spec \(sc7a.1)
 .SS \f[CB]u24le\f[B] (types)
 an alias of the aspect uint24le (spec \(sc7a.1)
 .SS \f[CB]u32(x)\f[B] (types)
-the native type of whole numbers from 0 to 2\(ha32 \- 1 (queue 177):
-u32(x) x checked into it
+the native type of whole numbers from 0 to 2\(ha32 \- 1: u32(x) x
+checked into it
 .SS \f[CB]u32be\f[B] (types)
 an alias of the aspect uint32be (spec \(sc7a.1)
 .SS \f[CB]u32le\f[B] (types)
 an alias of the aspect uint32le (spec \(sc7a.1)
 .SS \f[CB]u64(x)\f[B] (types)
-the native type of whole numbers from 0 to 2\(ha64 \- 1 (queue 177):
-u64(x) x checked into it
+the native type of whole numbers from 0 to 2\(ha64 \- 1: u64(x) x
+checked into it
 .SS \f[CB]u64be\f[B] (types)
 an alias of the aspect uint64be (spec \(sc7a.1)
 .SS \f[CB]u64le\f[B] (types)
 an alias of the aspect uint64le (spec \(sc7a.1)
 .SS \f[CB]u8(x)\f[B] (types)
-the native type of whole numbers from 0 to 255 (queue 177): u8(300) is
-an error
+the native type of whole numbers from 0 to 255: u8(300) is an error
 .SS \f[CB]uint(x)\f[B] (types)
 x as a whole number from 0: uint(\-1) an error, uint(\(dq12\(dq) 12 (the
 str read); uint() the type; nat its alias
@@ -2944,15 +2949,15 @@ holds
 .SS \f[CB]unpack(b, t)\f[B] (data)
 the value the template t reads from the bytes b, all it read kept:
 unpack(b\(dqA\(dq, t{C}) is [65]; from a str by its grapheme clusters,
-its text fields str (AOC addition 7): unpack(\(dqe\(rsu{301}x\(dq, t{a1
-a*}) is [\(dq\('e\(dq, \(dqx\(dq]; a template bound to a name is a
-pattern in another, &name (&module.name): with my(ip= t{%[0..9]+
-\(dq.\(dq %[0..9]+}), unpack(\(dq10.2\(dq, t{at:&ip}) is [at:
-\(dq10.2\(dq], a pattern of texts gives the text it read, and so does a
-regex: with my(pet= re\(dqcat|dog\(dq), unpack(\(dqdog:\(dq, t{at:&pet
-\(dq:\(dq}) is [at: \(dqdog\(dq, \(dq:\(dq]; a repeat that took too much
-gives back by itself, and of the ways that fit the first comes out, more
-rounds before fewer: unpack(\(dqbanal\(dq, t{%[a..z]* \(dqa\(dq x*}) is
+its text fields str: unpack(\(dqe\(rsu{301}x\(dq, t{a1 a*}) is
+[\(dq\('e\(dq, \(dqx\(dq]; a template bound to a name is a pattern in
+another, &name (&module.name): with my(ip= t{%[0..9]+ \(dq.\(dq
+%[0..9]+}), unpack(\(dq10.2\(dq, t{at:&ip}) is [at: \(dq10.2\(dq], a
+pattern of texts gives the text it read, and so does a regex: with
+my(pet= re\(dqcat|dog\(dq), unpack(\(dqdog:\(dq, t{at:&pet \(dq:\(dq})
+is [at: \(dqdog\(dq, \(dq:\(dq]; a repeat that took too much gives back
+by itself, and of the ways that fit the first comes out, more rounds
+before fewer: unpack(\(dqbanal\(dq, t{%[a..z]* \(dqa\(dq x*}) is
 [\(dqban\(dq, \(dqa\(dq, b\(dql\(dq]; a ?
 behind a repeat asks for fewer rounds first:
 unpack(\(dq\f[CR]a\(ga\(gab\f[R]\(dq, t{\(dq<\(dq n:a*?

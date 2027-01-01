@@ -1,6 +1,6 @@
 # rud1: what is to come
 
-<small>(v0.5.80ax; released: 0.4.0)</small>
+<small>(v0.5.80ay; released: 0.4.0)</small>
 
 First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.
 
@@ -109,7 +109,7 @@ The names of the binary operators run: `[rud1] _+_(1, 2) \\ 3`.
 
 | Form | Status | Today | Meanwhile |
 |---|---|---|---|
-| `my(L= [10, 20, 30]); L[1..]` | — | `1:24 error a slice takes both its bounds (AAU): write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` |
+| `my(L= [10, 20, 30]); L[1..]` | — | `1:24 error a slice takes both its bounds: write L[1 .. -1]` | `my(L= [10, 20, 30]); L[1..#L-1] \\ [20,30]` |
 | `[0..^3]` | — | `1:6 error '^' needs a name, got uint '3'` | `[0..2] \\ [0,1,2]` |
 | `my(v= [10, 20, 30]); v[^1]` | — | `1:25 error '^' needs a name, got uint '1'` | \(c\) below |
 | `Map(["a", 42; "b", -1])` | — | `1:1 error undeclared 'Map'`; no `Map`: a dictionary is a record | `my.mut(m= [:]); m[a:]= 42; m[a:].v \\ 42` |

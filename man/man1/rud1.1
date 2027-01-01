@@ -154,8 +154,7 @@ e.g.\ \(ti/.rud1_history)
 .TP
 \f[B]\-p.repl.short=N, \-\-policy.repl.short=N\f[R]
 the REPL shows a whole number >= N (10000000000) as its shortest perfect
-power found cheaply, 2\(ha100 (AQH); \-w, %d and str(x) write every
-digit
+power found cheaply, 2\(ha100; \-w, %d and str(x) write every digit
 .TP
 \f[B]\-p.lib=DIR, \-\-policy.lib=DIR\f[R]
 the library root, holding ___0/ and the folders by exec\-name; its
@@ -172,16 +171,18 @@ a dry run\(aqs polls of a signal no running child sends: after this long
 of False ones in all (2), the next gives True, reported (dry.run.held)
 .TP
 \f[B]\-p.report.left=S, \-\-policy.report.left=S\f[R]
-reports left in a queue at the program\(aqs end (decision 728): a
-warning (dflt, lax), strict also a failing status
+reports left in a queue at the program\(aqs end: a warning
+.RS
+(dflt, lax), strict also a failing status
+.RE
 .TP
 \f[B]\-p.use.path=DIR:DIR, \-\-policy.use.path=DIR:DIR\f[R]
-the folders a use looks in after the using file\(aqs own (A64.1; else
+the folders a use looks in after the using file\(aqs own (else
 $RUD1_PATH, after the library\(aqs __m/)
 .TP
 \f[B]\-p.bare.skip=M,M, \-\-policy.bare.skip=M,M\f[R]
 the bare modules (bare_000 to bare_003) skipped for the program\(aqs
-source, a module keeping its own: their bare names undeclared (A105)
+source, a module keeping its own: their bare names undeclared
 .TP
 \f[B]\-p.message.funny=N, \-\-policy.message.funny=N\f[R]
 the funny messages of level N and below (0 none, 1 the default, 2 all)
@@ -203,12 +204,14 @@ the lines a logger writes that sets no level of its own (info): those of
 that level and above; no answer changes by it
 .TP
 \f[B]\-p.task.yield=N\f[R]
-a task\(aqs steps between turns (ARU; 250): a turn at a round once N
+a task\(aqs steps between turns: a turn at a round once N
+.RS
 passed, 1 every round; the code\(aqs t.[yield: n] for one task
+.RE
 .TP
 \f[B]\-p.task.NAME=N, \-p.task.NAME.pure=N, \-p.task.NAME.impure=N\f[R]
-a task\(aqs default (A121): timeout (4), heartbeat (0), miss (0 in pure
-code, else 2), retry (0: none), retry.max (3), report (64: the size of a
+a task\(aqs default: timeout (4), heartbeat (0), miss (0 in pure code,
+else 2), retry (0: none), retry.max (3), report (64: the size of a
 starter\(aqs queue of reports); N a number as code writes one (2, 0.05,
 5e\-2), or oo
 .RS
@@ -219,12 +222,12 @@ both its split values is an error (it would have no effect)
 .RE
 .TP
 \f[B]\-p.bool.mode=S, \-\-policy.bool.mode=S\f[R]
-a strictness (ALD, ARW): S is dflt, strict or lax (or 0, 1, 2);
-conditions: dflt (rud1\(aqs own) and lax: a condition takes any value by
-its type\(aqs bool(x) (bool.mode, spec \(sc3; !5 is False); strict: a
-condition takes a bool, and the code can\(aqt ask otherwise
-(use(bool.mode).lax() refused); in code use(bool.mode).strict() asks
-strict conditions to the block\(aqs end
+a strictness: S is dflt, strict or lax (or 0, 1, 2); conditions: dflt
+(rud1\(aqs own) and lax: a condition takes any value by its type\(aqs
+bool(x) (bool.mode, spec \(sc3; !5 is False); strict: a condition takes
+a bool, and the code can\(aqt ask otherwise (use(bool.mode).lax()
+refused); in code use(bool.mode).strict() asks strict conditions to the
+block\(aqs end
 .TP
 \f[B]\-p.unread.mode=S, \-\-policy.unread.mode=S\f[R]
 dflt (rud1\(aqs own): what nobody reads has its type alone, !str;
@@ -236,8 +239,8 @@ an inferred effect without its mark (spec \(sc2): dflt and lax run,
 strict is not built yet (refused at start)
 .TP
 \f[B]\-p.punctuation.bare=S, \-p.varint.overlong=S, \-p.pack.unverified=S, \-p.utf.nonscalar=S, \-p.ranking=S\f[R]
-a template\(aqs policies (spec \(sc5d, ALM), dflt and strict being
-strict: strict binds the code, a template\(aqs header may not ask lax,
+a template\(aqs policies (spec \(sc5d), dflt and strict being strict:
+strict binds the code, a template\(aqs header may not ask lax,
 (*policy.varint.overlong: 2), nor the code ranking, template(t, ranking:
 2); lax is written there, not given from outside
 .RS
@@ -255,8 +258,8 @@ the program; \(aq\-\(aq standard input
 the program\(aqs arguments, sys.arg: every word after the program, as it
 is (one that starts with \- too)
 .PP
-Tools (AKX), the stages one at a time; \-\-lex and \-\-parse first on
-the line, each with a \-\-help of its own:
+Tools, the stages one at a time; \-\-lex and \-\-parse first on the
+line, each with a \-\-help of its own:
 .TP
 \f[B]\-\-lex ARGS\f[R]
 the token dump, as rud1_lex: rud1 \-\-lex [\-\-comments] [\-\-op OP]...
