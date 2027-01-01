@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1: Learn 1: what rud1 is</title>
+  <title>Learn rud1, step 1: what rud1 is</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -186,47 +186,50 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta name="description" content="The first of four short steps into rud1: three things to know before the first line, and a taste of its REPL.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_learn_what.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn rud1, step 1: what rud1 is">
+<meta property="og:description" content="The first of four short steps into rud1: three things to know before the first line, and a taste of its REPL.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_learn_what.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-1-what-rud1-is">Learn rud1, step 1: what rud1
 is</h1>
-<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
-<p>rud1 (say "Rudi") is a mostly functional programming language with a
-REPL after pari/gp's. It is built to be calm to work with: numbers are
-exact unless you ask otherwise, what can be found before a program runs
-is a compile error, and a run changes nothing outside until you say
-so.</p>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p>rud1, say "Rudi", is a calm programming language: exact numbers,
+checked before it runs, and nothing changes until you say so. It is for
+scripts, for filters on the command line, and for exact mathematics; its
+REPL takes after that of pari/gp.</p>
 <p>Three things to know before the first line:</p>
 <ul>
-<li><strong>Values keep what went wrong.</strong> A division by zero, a
-failed read, the end of the input: each gives a value in a state
-(<code>error</code>, <code>eod</code>, …) that travels on until
-something looks at it. Nothing is thrown, and nothing is dropped
-silently: a state that nobody looks at stops the program with its
-place.</li>
 <li><strong>Numbers are exact.</strong> <code>1/3</code> stays a third,
-<code>2^100</code> a whole number without a size limit, and
-<code>sqrt(2)^2</code> is <code>2</code>, not
-<code>2.0000000000000004</code>. A rounded number appears only when you
-ask for one, as with <code>"%.3f"</code>.</li>
-<li><strong>Dry by default.</strong> Writing a file, starting a program:
-without <code>-w=1</code> such an effect is held and reported, not done.
-A script you have not read yet cannot change your files.</li>
+<code>2^100</code> is a whole number like any other, and
+<code>sqrt(2)^2</code> is <code>2</code>. A number is rounded only where
+you write it: <code>round(2/3, 0.01)</code>.</li>
+<li><strong>Checked first.</strong> What can be found before a program
+runs is found then: a slip in a name, a value that nobody reads, a
+division by zero. What goes wrong later stops the program, and says
+where and why, unless you say what to do instead:
+<code>guard(nat("x"), 0)</code> is <code>0</code>.</li>
+<li><strong>Dry by default.</strong> A script that itself writes or
+removes disk files, by default only tells what it would do. So a script
+you have not read yet changes none of your files.</li>
 </ul>
 <p>A taste, as the REPL shows it (<code>?</code> is its prompt,
 <code>&gt;</code> a value):</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>1/3 + 1/6</code></td><td class="r"><code>0.5</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>sqrt(2)^2</code></td><td class="r"><code>2</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>2^100 + 1</code></td><td class="r"><code>1267650600228229401496703205377</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 | x &lt;- [1..10], !(x % 3)]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), &quot;odd&quot;)]</code></td><td class="r"><code>[5,null]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>round(2/3, 0.01)</code></td><td class="r"><code>0.67</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[x^2 |x &lt;- [1 .. 10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>max([3, 8, 5])</code></td><td class="r"><code>8</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>guard(nat(&quot;eight&quot;), 0)</code></td><td class="r"><code>0</code></td></tr>
 </table></div>
-<p>Why so strict? Because a mistake found by the compiler costs a
-minute, and the same mistake found in production costs a day, and some
-blame.</p>
-<p>Next: <a href="rud1_learn_install.html">step 2, install</a>.</p>
+<p>Why so strict? A mistake found before the program runs costs a
+minute. The same mistake found later costs a day, and some blame.</p>
+<p>Next: <a href="rud1_install.html">step 2, install</a>.</p>
 </body>
 </html>

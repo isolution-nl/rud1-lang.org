@@ -1,10 +1,10 @@
 # What is special in rud1
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release, `v2.0.0`. Its examples run today too; what is to come is the
-document "Not yet".*
+release, `v2.0.0`. Its examples run today too; the document "What is to come"
+lists what does not.*
 
 The special cases of rud1: what it does where a coder may expect something else, why, and, for those
 that feel weird at first, what makes them right; each with the smallest case. Most

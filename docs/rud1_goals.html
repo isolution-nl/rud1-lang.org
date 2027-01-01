@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1: Goals</title>
+  <title>The goals of rud1, each with its evidence</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -186,12 +186,18 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta name="description" content="What rud1 wants to be: exact, proven, friendly to auditors, with little cultural bias. Each goal is marked verified, preliminary or stated, with its evidence.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_goals.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The goals of rud1, each with its evidence">
+<meta property="og:description" content="What rud1 wants to be: exact, proven, friendly to auditors, with little cultural bias. Each goal is marked verified, preliminary or stated, with its evidence.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_goals.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html" class="here">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="goals">Goals</h1>
-<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
 <p>What rud1 wants to be. How far each part is, and how that is shown,
 stands below, under <a href="#evidence">Evidence</a>; a ○ marks what is
 to come.</p>
@@ -461,12 +467,12 @@ it.</p>
 gate (the full set of checks a change has to pass) or a proof in the
 Lean tree names it; <strong>preliminary</strong>: built in part, or
 built and not yet checked by the gate; <strong>stated goal</strong>:
-written down, not built. The evidence is looked up when this page is
-made, so a renamed check or proof stops the build instead of leaving a
-stale claim here.</p>
+written down, to come. The evidence is looked up when this page is made,
+so a renamed check or proof stops the build instead of leaving a stale
+claim here.</p>
 <p>25 goals: 13 verified, 3 preliminary, 9 stated.</p>
 <div class="tw"><table>
-<colgroup><col style="width:53.2%"><col style="width:8.9%"><col style="width:18.5%"><col style="width:19.4%"></colgroup>
+<colgroup><col style="width:53.1%"><col style="width:9.0%"><col style="width:18.5%"><col style="width:19.4%"></colgroup>
 
 <thead>
 <tr>
@@ -510,7 +516,7 @@ before its value, a name never read)</td>
 <td></td>
 </tr>
 <tr>
-<td>Two runtimes, the Lean prototype and trud1 (C++), give the same
+<td>Two runtimes, one in Lean and trud1 in C++, give the same
 answers</td>
 <td>verified</td>
 <td><code>check_trud1</code>, <code>check_core</code></td>

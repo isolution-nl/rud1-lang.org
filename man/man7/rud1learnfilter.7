@@ -32,9 +32,10 @@ The script:
 my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <\- stdin, for(word <\- splitw(lower(line)), seen[(word):]+= 1));
-my(best= sort.[by: (e) \-> [\-e.v, e.k], size: o[n:].v](seen));
-for([word, count] <\- best, sayf(\(dq%3d %s\(dq, count, word));
-0;
+my(best= sort.[by: e \-> [\-e.v, e.k], size: o[n:].v](seen));
+my(row= [str._printf(\(dq%3d %s\(rsn\(dq, count, word) |[word, count] <\- best]);
+print(join(row, \(dq\(dq));
+0;  \(rs\(rs explicit exit\-value
 .EE
 .PP
 Run it:
@@ -87,11 +88,12 @@ best few while it reads, instead of putting all the words of a library
 in order for three of them.
 Fewer words than that is fine too.
 .IP \(bu 2
-\f[CR][word, count] <\- best\f[R] gives the key and the value of each
-entry a name.
+\f[CR][\&... |[word, count] <\- best]\f[R] walks the best ones, gives
+the key and the value of each a name, and makes a line of them.
+The walk makes the texts, it writes nothing.
 .IP \(bu 2
-Writing comes last: until then everything is data, to be looked at,
-counted or tested.
+\f[CR]print\f[R] writes, once and last: until then everything is data,
+to be looked at, counted or tested.
 .IP \(bu 2
 The last \f[CR]0;\f[R] is the status: a script ends with the value of
 its last statement.
@@ -180,12 +182,25 @@ Here is \f[CR]topn.rud\f[R] again, as the front page has it.
 .IP
 .EX
 #!/usr/bin/env rud1
-\(rs\(rs topn (filter); \-\-ties: appends the words with the same count
-my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \(rs\(rs variables
+\(rs\(rs topn: the words that come most often
+\(rs\(rs \-\-ties: also those with the same count
+my
+( o= opt(sys.arg, [n: 3, ties: False])
+, .mut seen= [:0]
+);
 
-[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \(rs\(rs lines, split in words
-sort.[by: [\-_1.v, _1.k], size: o[n:].v, tie: o[ties:].v, tie.column: \-1](seen);  \(rs\(rs topn
-[sayf(\(dq%2$3d %1$s\(dq, \(at_1) | seen];  \(rs\(rs render
+\(rs\(rs count the words, line by line
+[[seen[(_1):]+= 1 |splitw(lower(_1))] |stdin];
+
+sort.
+[ by: [\-_1.v, _1.k]
+, size: o[n:].v
+, tie: o[ties:].v
+, tie.column: \-1
+](seen);
+
+[sayf(\(dq%2$3d %1$s\(dq, \(at_1) |seen];
+
 0;  \(rs\(rs explicit exit\-value
 .EE
 .PP
@@ -224,7 +239,7 @@ option without a value, \f[CR]\-\-ties\f[R].
 \f[CR].mut seen\f[R] inside the one \f[CR]my(\&...)\f[R]: a single word
 marks the one name that changes, the rest stay fixed.
 .IP \(bu 2
-\f[CR][\&... | stdin]\f[R] walks standard input as a comprehension does,
+\f[CR][\&... |stdin]\f[R] walks standard input as a comprehension does,
 each line being \f[CR]_1\f[R]; the one inside it walks the words of that
 line, its own \f[CR]_1\f[R].
 .IP \(bu 2
@@ -243,6 +258,9 @@ stay, by everything \f[CR]by:\f[R] gives but the last thing, the word.
 \f[CR]\(at_1\f[R] hands the key and the value of an entry to the format,
 which takes them by number: \f[CR]%2$3d\f[R] the second, \f[CR]%1$s\f[R]
 the first.
+.IP \(bu 2
+\f[CR][sayf(\&...) |seen];\f[R], a walk that is a statement of its own,
+may write: one line after the other, in order.
 .IP \(bu 2
 The \f[CR]0;\f[R] at the end is still the status.
 To come: a script that ends so well does not need it.

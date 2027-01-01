@@ -1,6 +1,6 @@
 # rud1: the bare modules
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 The language's core has the method forms and the `__CORE__` ones, and every method its bare name, made from its definition: `f(x, …)` is `x._f(…)`. The modules `bare_0*`, rud1's own, give the few short names no definition of a method says. Each is loaded by default, so every other document is written with them; a program skips one with `no(bare_002)`, to the end of its block, or with `-p.bare.skip=bare_002` for its source. Trudi loads every one. Each table shows a form with the module and without it. Made from the modules' doc comments.
 
@@ -16,7 +16,7 @@ Skipped, `embed("f")` gives "undeclared 'embed'"; `._embed("f")` names it for su
 |---|---|
 | `embed("data.txt")` | `._embed("data.txt")` |
 | `embed.dir("data")` | `._embed.dir("data")` |
-| `env.get(k)` | `._env.get(k)` (as [key](._env)) |
+| `env.get(k)` | `._env.get(k)` (as \[key\](._env)) |
 | `fs.read(p)` | `._fs.read(p)` (as the other fs. functions) |
 | `process.[start:]` | `._process.[start:]` |
 | `sys.arg` | `._sys.arg` (the program's arguments; the same for sys.program, sys.exit.max, sys.signal.kill, sys.fd.max and the clock, sys.now()) |
@@ -70,6 +70,6 @@ A program may define `lower`, `upper` or `splitw` anew, and `str.[case: lower]` 
 
 | With `bare_003` | Without |
 |---|---|
-| `lower(x)` | `str.[case: lower](x)` (of a [byte] A to Z only) |
-| `upper(x)` | `str.[case: upper](x)` (of a [byte] a to z only) |
+| `lower(x)` | `str.[case: lower](x)` (of a \[byte\] A to Z only) |
+| `upper(x)` | `str.[case: upper](x)` (of a \[byte\] a to z only) |
 | `splitw(s)` | `[w | w <- split(s, re"\s+"), "" != w]` (the parts between white space, none empty) |

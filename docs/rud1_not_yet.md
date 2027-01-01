@@ -1,10 +1,33 @@
 # rud1: what is to come
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
-A program written from the spec can end in an error because the form is still to come. This
-file lists those forms by area, in the order of the spec: what rud1 says today,
-and what to write meanwhile.
+First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.
+
+## The larger steps
+
+- A type pass: types inferred, the run-time checks of today made static.
+- The format translator, the first program written with templates; `printf` whose sub-formats are
+  functions, so that modules add conversions; later `pandoc.rud`.
+- SQL statements written as records, `[from: …, where: …, select: …]`.
+- A compiler, and more runtimes beside the C++ one (Rust, the JVM); a compiled program that carries
+  enough to give back its normalized source.
+- A small core, with the rest written in rud1 itself: a port to a host language replaces a feature by the
+  host's own where that is faster, and is checked against the rud1 implementation on generated data; an
+  install may also keep to rud1's own, slower and purer. Where proof matters, an executable with only the
+  core ported runs the program, or gives the final check of a faster one's results.
+- Migration tools, such as `pari2rud1.rud` from pari/gp (its rules are collected in the
+  `pari2rud1` manual).
+- `gp.rud`: pari/gp's names, for coders who come from gp.
+- For auditors: a mode that traces a value dynamically through a process, and through the systems it passes
+  (databases, requests, streams), with near-real-time analysis that flags anomalies and violations, such as
+  guarded data that crosses to where it may not go.
+- Windows, beside macOS and Linux.
+
+## How to read the rest
+
+A program written from the spec can end in an error because the form is still to come. The sections below
+list those forms by area, in the order of the spec.
 
 The Status column has two words, with one meaning each:
 

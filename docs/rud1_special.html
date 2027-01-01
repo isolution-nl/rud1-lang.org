@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1: What is special in rud1</title>
+  <title>What is special in rud1, for who comes from Perl or gp</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -187,15 +187,21 @@
     }
   </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta name="description" content="Where rud1 does what a coder may not expect, and why: from Perl's regex to a template, codes beside Perl's pack, values and messages, case by case.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_special.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What is special in rud1, for who comes from Perl or gp">
+<meta property="og:description" content="Where rud1 does what a coder may not expect, and why: from Perl's regex to a template, codes beside Perl's pack, values and messages, case by case.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_special.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-special">What is special in rud1</h1>
-<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
-release, <code>v2.0.0</code>. Its examples run today too; what is to come is the
-document "Not yet".</em></p>
+release, <code>v2.0.0</code>. Its examples run today too; the document "What is to come"
+lists what does not.</em></p>
 <p>The special cases of rud1: what it does where a coder may expect something else, why, and, for those
 that feel weird at first, what makes them right; each with the smallest case. Most
 entries are about the template language of <code>unpack</code> and <code>pack</code> (spec §5d). "Run"

@@ -5,10 +5,44 @@
 .SH NAME
 rud1notyet \- rud1: what is to come
 .SH DESCRIPTION
+First the larger steps, then form by form: what rud1 says today, and
+what to write meanwhile.
+.SH The larger steps
+.IP \(bu 2
+A type pass: types inferred, the run\-time checks of today made static.
+.IP \(bu 2
+The format translator, the first program written with templates;
+\f[CR]printf\f[R] whose sub\-formats are functions, so that modules add
+conversions; later \f[CR]pandoc.rud\f[R].
+.IP \(bu 2
+SQL statements written as records,
+\f[CR][from: \&..., where: \&..., select: \&...]\f[R].
+.IP \(bu 2
+A compiler, and more runtimes beside the C++ one (Rust, the JVM); a
+compiled program that carries enough to give back its normalized source.
+.IP \(bu 2
+A small core, with the rest written in rud1 itself: a port to a host
+language replaces a feature by the host\(aqs own where that is faster,
+and is checked against the rud1 implementation on generated data; an
+install may also keep to rud1\(aqs own, slower and purer.
+Where proof matters, an executable with only the core ported runs the
+program, or gives the final check of a faster one\(aqs results.
+.IP \(bu 2
+Migration tools, such as \f[CR]pari2rud1.rud\f[R] from pari/gp (its
+rules are collected in the \f[CR]pari2rud1\f[R] manual).
+.IP \(bu 2
+\f[CR]gp.rud\f[R]: pari/gp\(aqs names, for coders who come from gp.
+.IP \(bu 2
+For auditors: a mode that traces a value dynamically through a process,
+and through the systems it passes (databases, requests, streams), with
+near\-real\-time analysis that flags anomalies and violations, such as
+guarded data that crosses to where it may not go.
+.IP \(bu 2
+Windows, beside macOS and Linux.
+.SH How to read the rest
 A program written from the spec can end in an error because the form is
 still to come.
-This file lists those forms by area, in the order of the spec: what rud1
-says today, and what to write meanwhile.
+The sections below list those forms by area, in the order of the spec.
 .PP
 The Status column has two words, with one meaning each:
 .IP \(bu 2

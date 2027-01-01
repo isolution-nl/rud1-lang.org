@@ -1,10 +1,10 @@
 # rud1 examples
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
-line; every other program runs as shown. What is to come is listed in the document "Not yet".*
+line; every other program runs as shown. What is to come is listed in the document of that name.*
 
 A cookbook for rud1 (on the site `rud1-lang.org`): programs, each with the output it gives.
 

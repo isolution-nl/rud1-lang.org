@@ -1,10 +1,10 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
-release, `v2.0.0`. A program that today's prototype does not run yet carries the mark 🚧 after its first
-line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".*
+release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
+line; every other program runs as shown. What is to come is listed in the document "What is to come".*
 
 Layout: every opening bracket starts its line with its first item, commas lead, every closing bracket stands under its opener.
 

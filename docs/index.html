@@ -1,566 +1,103 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc 3.15" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1</title>
-  <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
-    html {
-      color: #1a1a1a;
-      color: light-dark(#1a1a1a, #fdfdfd);
-      background-color: #fdfdfd;
-      background-color: light-dark(#fdfdfd, #1a1a1a);
-      color-scheme: light dark;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a, a:visited {
-      color: inherit;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid;
-      border-color: #e6e6e6;
-      border-color: light-dark(#e6e6e6, #4c4c4c);
-      color: #606060;
-      color: light-dark(#606060, #b6b6b6);
-    }
-    code {
-      white-space: pre-wrap;
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      border: none;
-      border-top: 1px solid currentColor;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid currentColor;
-      border-bottom: 1px solid currentColor;
-    }
-    th {
-      border-top: 1px solid currentColor;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    @media print {
-      html {
-        color-scheme: light only;
-      }
-      html, body, pre, code {
-        background-color: transparent;
-      }
-      body, a, a:visited, blockquote {
-        color: black;
-      }
-      pre, code {
-        padding: 0;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    span.smallcaps{font-variant: small-caps;}
-    em, em em em, em em em em em {
-      font-style: italic;
-    }
-    em em, em em em em {
-      font-style: normal;
-    }
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-  </style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rud1: a calm programming language with exact numbers</title>
+<meta name="description" content="rud1 is a mostly functional programming language for scripts, Unix filters and exact mathematics: exact numbers, checked before it runs, dry by default.">
+<link rel="canonical" href="https://rud1-lang.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rud1: a calm programming language with exact numbers">
+<meta property="og:description" content="rud1 is a mostly functional programming language for scripts, Unix filters and exact mathematics: exact numbers, checked before it runs, dry by default.">
+<meta property="og:url" content="https://rud1-lang.org/">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
+<style>
+.top{text-align:center;margin-bottom:2rem}
+.top img{width:180px;margin-top:.5rem}
+.top h1{font-size:1.7rem;margin:1.2rem auto .4rem}
+.top p{color:var(--muted);font-size:1.15rem;margin:0 auto 1.4rem}
+.top a.go{display:inline-block;padding:.55rem 1.3rem;margin:.2rem .3rem;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:650}
+.top a.first{background:var(--accent);color:#1e2125}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:2rem}
+.three h2{border:0;margin:0 0 .4rem;padding:0;font-size:1.15rem;color:var(--link)}
+.three p{margin:0;font-size:.98rem}
+.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.foot{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+@media (max-width:700px){pre{font-size:.72rem;padding:.7rem}.three{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
-<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
-<p align="center"><img src="rud1_logo.svg" alt="rud1" width="200"></p>
+<nav class="site"><a href="index.html" class="here"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 
-<h1 id="rud1">rud1</h1>
-<p><small>(v0.5.80aw; released: 0.4.0)</small></p>
-<p>rud1 is a software development system that is meant for more than
-coders. Auditors, companies and AI tools are expected to welcome it too,
-because it caters for their needs wherever feasible: no silent limits
-and no silent ambiguity, checks before a program runs, errors that say
-where, and data formats described once for reading and writing. We aim
-for love.</p>
-<p><strong>Exact</strong> numbers, errors as <strong>values</strong>,
-and one checked <strong>template</strong> language that reads and writes
-binary and text formats.</p>
-<div class="front">
-<div class="claims">
-
-<p><strong>Exact</strong></p>
-<ul>
-<li>whole numbers without a size limit, fractions, reals kept as surds:
-<code>0.1 + 0.2 == 0.3</code></li>
-<li><code>/</code> gives a fraction when the division does not come out;
-a remainder is never negative</li>
-<li>rounding only when a value is written in a rounded form, as
-<code>"%.6f"</code></li>
-</ul>
-<p><strong>Errors</strong></p>
-<ul>
-<li>what fails is an error, a value that travels outward; nothing is
-thrown, no value made up</li>
-<li><code>guard</code> gives a fallback, or reads the error by its
-parts</li>
-<li>nothing is dropped silently: a compile error where it is seen, a
-stop at run time</li>
-</ul>
-<p><strong>Templates</strong></p>
-<ul>
-<li>one <code>t{…}</code> describes a format, for reading
-(<code>unpack</code>) and for writing (<code>pack</code>)</li>
-<li>a template bound to a name is a part of another by that name,
-<code>&amp;host</code></li>
-<li>compiled with the program: two variants that can read the same text
-are refused</li>
-<li><code>pack</code> reads back what it wrote, or it is an error</li>
-</ul>
+<div class="top">
+<img src="rud1_logo.svg" alt="">
+<h1>rud1 is a calm programming language</h1>
+<p>Exact numbers, checked before it runs, and nothing changes until you say so.</p>
+<a class="go first" id="install" href="rud1_install.html">Install</a><a class="go" href="rud1_learn_what.html">Learn it in four steps</a>
 </div>
-<div class="sample">
 
-<p>A small Unix filter, <code>topn.rud</code>: the words that come most
-often.</p>
-<pre><code>#!/usr/bin/env rud1
-\\ topn (filter); --ties: appends the words with the same count
-my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
+<pre>my
+( hello=
+  [ &quot;Hello&quot;, &quot;Willkommen&quot;
+  , &quot;Bienvenue&quot;, &quot;Welcome&quot;
+  ]
+, who=
+  [ &quot;world&quot;, &quot;creature&quot;, &quot;mammal&quot;
+  , &quot;human&quot;, &quot;dear visitor&quot;
+  ]
+);
 
-[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
-sort.[by: [-_1.v, _1.k], size: o[n:].v, tie: o[ties:].v, tie.column: -1](seen);  \\ topn
-[sayf(&quot;%2$3d %1$s&quot;, @_1) | seen];  \\ render
-0;  \\ explicit exit-value</code></pre>
-<p>Its input, <code>poem.txt</code>:</p>
-<pre><code>the cat sat on the mat
-the dog sat on the log</code></pre>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn.rud &lt; poem.txt</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>  4 the
+say(random(hello), &quot;, &quot;, random(who), &quot;.&quot;);</pre>
+<pre>$ rud1 hello.rud
+Hello, mammal.
+$ rud1 hello.rud
+Bienvenue, world.</pre>
+
+<div class="three" id="what-is-special">
+<div><h2>Exact</h2><p><code>0.1 + 0.2 == 0.3</code> is <code>True</code>, <code>sqrt(2)^2</code> is <code>2</code>. Numbers are rounded only where you write it. <a href="rud1_claims.html#exact">What exact means</a></p></div>
+<div><h2>Checked first</h2><p>A slip in a name, a value nobody reads, a division by zero: found before the first line runs. <a href="rud1_claims.html#checked-first">What is checked</a></p></div>
+<div><h2>Dry by default</h2><p>A script that itself writes or removes disk files, by default only tells what it would do. <a href="rud1_claims.html#dry-by-default">How a dry run looks</a></p></div>
+</div>
+
+<h2>When something is wrong</h2>
+<pre>my(part= 10, whole= 0);
+say(part / whole);</pre>
+<pre class="wrap">$ rud1 share.rud
+share.rud:2:5 error 10 / 0: division by zero, known when compiled [E0dc916]</pre>
+
+<h2>A real script</h2>
+<p>A small Unix filter: the words that come most often in a text.</p>
+<pre>#!/usr/bin/env rud1
+\\ topn: the words that come most often
+\\ --ties: also those with the same count
+my
+( o= opt(sys.arg, [n: 3, ties: False])
+, .mut seen= [:0]
+);
+
+\\ count the words, line by line
+[[seen[(_1):]+= 1 |splitw(lower(_1))] |stdin];
+
+sort.
+[ by: [-_1.v, _1.k]
+, size: o[n:].v
+, tie: o[ties:].v
+, tie.column: -1
+](seen);
+
+[sayf(&quot;%2$3d %1$s&quot;, @_1) |seen];
+
+0;  \\ explicit exit-value</pre>
+<pre>$ rud1 topn.rud &lt; poem.txt
+  4 the
   2 on
-  2 sat</code></td></tr>
-</table></div>
-<p>With <code>--ties</code> also the words that come as often as the
-last one, here a third one where two are asked for:</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 topn.rud -n 2 --ties &lt; poem.txt</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>  4 the
-  2 on
-  2 sat</code></td></tr>
-</table></div>
-</div>
-</div>
+  2 sat</pre>
+<p><a href="rud1_examples.html">More examples</a>, each with the output it gives.</p>
 
-<p>Each claim is shown by an example below, and each example is run when
-this page is made; the <a href="rud1_goals.html">goals</a> mark every
-aim verified, preliminary or stated, with its evidence. New to rud1? The
-<a href="rud1_learn_what.html">learning path</a> starts at the
-beginning; the <a href="rud1_rules.html">rules</a>, with every exception
-to them, fit on one page.</p>
-<p>rud1 (pronounced Rudi; <code>.rud</code>) is inspired by pari/gp,
-Perl and C++, and has their terse one-liners. It has a character of its
-own: what can be decided before a program runs is decided then, what
-goes wrong is a value that travels with it, and reading and writing data
-share one description. rud1 has two runtimes: one in <a
-href="https://lean-lang.org">Lean 4</a>, with proofs of parts of its
-semantics, and <code>trud1</code>, in C++. Both give the same answers on
-the whole test corpus.</p>
-<p>rud1 shares its name with RUD 1, nicknamed Rudi: the catalogue number
-of the type specimen of <em>Rudapithecus hungaricus</em>, a jaw found at
-Rudabánya in 1965 (<a
-href="https://hu.wikipedia.org/wiki/RUD_1_%28Rudi%29">RUD 1 (Rudi)</a>,
-Hungarian Wikipedia).</p>
-<p>Every example below is run; <code>\\</code> starts a comment, and
-what follows is what comes out.</p>
-<h2 id="what-is-special">What is special</h2>
-<p><strong>Exact by default.</strong> Numbers have no size limit by
-default: whole numbers, fractions, and reals of unlimited precision,
-kept exact as surds where they can be (rounding happens only when a
-value is written in a rounded form). Native types (<code>f64</code>,
-types derived with a fixed width) remain available where speed matters.
-<code>/</code> gives a fraction when the division does not come out, and
-the remainder is never negative.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7/2, 2^100, -7 % 2, 0.1 + 0.2 == 0.3]</code></td><td class="r"><code>[3.5,1267650600228229401496703205376,1,True]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[sqrt(53/8), sqrt(2)^2]</code></td><td class="r"><code>[1/4 * sqrt(106),2]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>sayf(&quot;%.6f&quot;, sqrt(2));</code></td><td class="r"><code>1.414214</code></td></tr>
-</table></div>
-<p><strong>Errors are values, not exceptions.</strong> What fails gives
-an error, and no value made up in its place. It travels outward until
-<code>guard</code> catches it, with a fallback or with a function that
-reads its parts.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(half(n)= if(0 == n % 2, n // 2, error(&quot;odd&quot;))); [half(10), guard(half(7), 0)]</code></td><td class="r"><code>[5,0]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>guard(nat(&quot;x1&quot;), 0)</code></td><td class="r"><code>0</code></td></tr>
-</table></div>
-<p>Nothing is dropped silently: what the compiler sees is a compile
-error, and at run time a statement whose result is thrown away while it
-is an error stops the program.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); L._sort; say(L)</code></td><td class="r"><code>1:19 error &#39;L._sort&#39; says what to do and does nothing, its value a function that goes nowhere: L._sort() does it</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1); say(2)</code></td><td class="r"><code>1:4 error &#39;a&#39; is bound and never read</code></td></tr>
-</table></div>
-<p><strong>Types as narrow as the data.</strong> A type says which
-values there are, and what does not fit is refused, before the program
-runs where that can be seen. A few fixed words are a type too.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type percent= uint {0 .. 100}; my(percent p= 120); p</code></td><td class="r"><code>1:35 error percent p= 120: 120 is outside 0..100, known when compiled [E0a1966]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>type port= u16 [http: 80, https: 443]; my(port p= https); [p, port.http]</code></td><td class="r"><code>[https,http]</code></td></tr>
-</table></div>
-<p><strong>Names before places.</strong> A record is read, changed and
-taken apart by its names.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(r= [name: &quot;Ada&quot;, city: &quot;London&quot;]); r[city:]= &quot;Paris&quot;; r</code></td><td class="r"><code>[name:&quot;Ada&quot;,city:&quot;Paris&quot;]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([city:, name:]= [name: &quot;Ada&quot;, city: &quot;Paris&quot;]); name ~ &quot; in &quot; ~ city</code></td><td class="r"><code>&quot;Ada in Paris&quot;</code></td></tr>
-</table></div>
-<p><strong>The place says what it gets.</strong> One <code>match</code>:
-a condition takes a yes or no, names take its captures, a list each
-round of a part that repeats.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>if(match(&quot;port: 80&quot;, re&quot;^\w+:&quot;), say(&quot;a setting&quot;))</code></td><td class="r"><code>a setting</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([name, number]= match(&quot;port: 80&quot;, re&quot;^(\w+):[[:blank:]]+(\d+)$&quot;)); say(name, &quot; is &quot;, number)</code></td><td class="r"><code>port is 80</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([str] dir= match(&quot;/usr/local/bin&quot;, re&quot;^(?:/([^/]+))*$&quot;)._1); dir</code></td><td class="r"><code>[&quot;usr&quot;,&quot;local&quot;,&quot;bin&quot;]</code></td></tr>
-</table></div>
-<p><strong>One description for reading and writing.</strong> A template
-<code>t{…}</code> is a checked literal: it is compiled with the program,
-and <code>unpack</code> reads bytes by it, <code>pack</code> writes
-them.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;, t{id:n flag:C size:V})</code></td><td class="r"><code>[id:258,flag:7,size:16]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>pack([id:258, flag:7, size:16], t{id:n flag:C size:V})</code></td><td class="r"><code>b&quot;\x{01}\x{02}\x{07}\x{10}\x{00}\x{00}\x{00}&quot;</code></td></tr>
-</table></div>
-<p><strong>Templates and comments are first-class.</strong> A template
-is a value of its own type, as an integer is: it is bound to a name,
-kept in a list, joined with <code>~</code>, compared, shown. So is a doc
-comment <code>/*{ … }*/</code>: <code>._doc</code> gives the one of the
-block it stands in (a format handler can turn its text into data).</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(t= t{id:n flag:C}); [str(t), t{[t, t{V}]}]</code></td><td class="r"><code>[&quot;id:n flag:C&quot;,t{id:n flag:C V}]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(help()= { /*{ prints help }*/ ._doc }); help()</code></td><td class="r"><code>&quot; prints help &quot;</code></td></tr>
-</table></div>
-<p><strong>No silent ambiguity.</strong> <code>unpack</code> gives one
-reading: two variants that can read the same text are refused when the
-template is compiled, before any data is read, unless <code>||</code>
-says which one wins. And <code>pack</code> reads back what it wrote:
-bytes that would not read back as the same tree are an error, not a file
-that some other reader takes differently.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{$dec+ | $hex[2]})</code></td><td class="r"><code>1:15 error template 1:1: variants 1 and 2 can read the same text, &quot;11&quot;: make one of them narrower, or write &#39;||&#39; where the first is to win</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>unpack(b&quot;15&quot;, t{$dec+ || $hex[2]})</code></td><td class="r"><code>[15]</code></td></tr>
-</table></div>
-<p><strong>Unicode as the Standard has it.</strong> A <code>str</code>
-is characters (extended grapheme clusters), <code>[byte]</code> is
-another type, and case mapping is the Standard's full one.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>#&quot;he\u{301}llo&quot;</code></td><td class="r"><code>5</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>upper(&quot;straße&quot;)</code></td><td class="r"><code>&quot;STRASSE&quot;</code></td></tr>
-</table></div>
-<p><strong>Terse where it counts.</strong> Comprehensions, ranges that
-hold both ends, placeholders, <code>defer</code>, named arguments, lazy
-lists.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[x^2 | x &lt;- [1 .. 10], 0 == x % 3]</code></td><td class="r"><code>[9,36,81]</code></td></tr>
-</table></div>
-<p><strong>One rule for calls.</strong> The value worked on comes first,
-always. Options stand in brackets before the call, by name, so there is
-no order to look up.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [sort(L), sort.[by: -_1](L), sort.[by: -_1, size: 2](L)]</code></td><td class="r"><code>[[1,2,3], [3,2,1], [3,2]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(L= [3, 1, 2]); [select(L, _1 &gt; 1), [x | x &lt;- L, x &gt; 1]]</code></td><td class="r"><code>[[3,2], [3,2]]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>join.[sep: &quot;, &quot;, around: [&quot;(&quot;, &quot;)&quot;]]([&quot;a&quot;, &quot;b&quot;])</code></td><td class="r"><code>&quot;(a, b)&quot;</code></td></tr>
-</table></div>
-<p>Where a row of steps reads better from left to right, the call goes
-behind the value: <code>x._f()</code> is <code>f(x)</code>.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>&quot;a b c&quot;._splitw.reverse.join(&quot;-&quot;)</code></td><td class="r"><code>&quot;c-b-a&quot;</code></td></tr>
-</table></div>
-<p><strong>Type the values.</strong> Text bound for HTML, a URL or SQL
-gets a type of its context: raw inside, escaped when rendered
-(<code>say</code>, <code>%s</code>, <code>str(x)</code>), so an escape
-is never forgotten nor done twice: a text from data never becomes
-markup.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>use(html); str(html([tag: b, part: &quot;Tom &amp; &lt;Jerry&gt;&quot;]))</code></td><td class="r"><code>&quot;&lt;b&gt;Tom &amp;amp; &amp;lt;Jerry&gt;&lt;/b&gt;&quot;</code></td></tr>
-</table></div>
-<p><strong>Dry by default.</strong> A run changes nothing outside until
-it is told to: without <code>-w=1</code> an effect such as writing a
-file is held and reported, and <code>-p.dry.run.held=strict</code> makes
-every held effect an error.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>fs.write(&quot;o.txt&quot;, &quot;hi&quot;)</code></td><td class="r"><code>didn&#39;t execute fs.write(&quot;o.txt&quot;, 2 bytes) at 1:1 [dry.run.held], then its value 2</code></td></tr>
-</table></div>
-<p><strong>One-liners.</strong> <code>-e</code> runs a program given on
-the command line and writes its value (a final <code>;</code> keeps it
-quiet); <code>-n</code> runs it once for each line of the input,
-<code>_1</code> the line with its line end.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>printf &#39;a b\nc d\n&#39; | rud1 -n -e &#39;say(splitw(_1)[1])&#39;</code></td><td class="r"><code>b, then d</code></td></tr>
-</table></div>
-<p><strong>Spellings from other languages.</strong> A form that another
-language has, and rud1 writes otherwise, is an error that names rud1's
-form.</p>
-<div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>[7 .. 1]</code></td><td class="r"><code>1:2 error the range 7 .. 1 is empty: write [,] for an empty list, [7 .. 1; -=1] to count down [E067632]</code></td></tr>
-<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(a= 1, b= 0); a &amp;&amp; b</code></td><td class="r"><code>1:19 error &#39;&amp;&amp;&#39; is C&#39;s and JavaScript&#39;s; rud1 writes and(a, b) [E03cd7e]</code></td></tr>
-</table></div>
-<h2 id="what-is-to-come">What is to come</h2>
-<ul>
-<li>A type pass: types inferred, the run-time checks of today made
-static.</li>
-<li>The format translator, the first program written with templates;
-<code>printf</code> whose sub-formats are functions, so that modules add
-conversions; later <code>pandoc.rud</code>.</li>
-<li>SQL statements written as records,
-<code>[from: …, where: …, select: …]</code>.</li>
-<li>A compiler, and more runtimes beside the C++ one (Rust, the JVM); a
-compiled program that carries enough to give back its normalized
-source.</li>
-<li>A small core, with the rest written in rud1 itself: a port to a host
-language replaces a feature by the host's own where that is faster, and
-is checked against the rud1 implementation on generated data; an install
-may also keep to rud1's own, slower and purer. Where proof matters, an
-executable with only the core ported runs the program, or gives the
-final check of a faster one's results.</li>
-<li>Migration tools, such as <code>pari2rud1.rud</code> from pari/gp
-(its rules are collected in the <code>pari2rud1</code> manual).</li>
-<li><code>gp.rud</code>: pari/gp's names, for coders who come from
-gp.</li>
-<li>For auditors: a mode that traces a value dynamically through a
-process, and through the systems it passes (databases, requests,
-streams), with near-real-time analysis that flags anomalies and
-violations, such as guarded data that crosses to where it may not
-go.</li>
-</ul>
-<h2 id="install">Install</h2>
-<pre><code>macOS and Linux: brew install isolution-nl/rud1/rud1
-Windows:         to come</code></pre>
-<p><strong>Linux without Homebrew</strong> (aarch64, x86_64; the
-binaries are static: any distribution):</p>
-<pre class="sh"><code>V=0.4.0 A=$(uname -m | sed s/aarch64/arm64/)
-N=rud1-$V-linux-$A
-U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
-curl -LO $U/$N.tar.gz
-tar -xzf $N.tar.gz &amp;&amp; export PATH=&quot;$PWD/$N/bin:$PATH&quot;</code></pre>
-<p><strong>Known fault in <a
-href="https://github.com/isolution-nl/rud1-lang.org/releases/tag/v0.4.0">0.4.0</a></strong>,
-mended in the next release: its modules <code>html</code> and
-<code>sql</code> write a double quote unescaped when a combining mark
-follows it. With that version, let no text from outside into an html
-attribute or an sql name.</p>
-<p>The release also holds a macOS archive (<code>darwin-arm64</code>),
-not notarized: macOS refuses a copy downloaded by a browser until its
-quarantine mark goes, by
-<code class="long">xattr -dr com.apple.quarantine rud1-*-darwin-arm64</code> or,
-after the first refusal, by "Open Anyway" in System Settings › Privacy
-&amp; Security.</p>
-<p>Then <code>rud1 --version</code>; <code>rud1</code> alone starts the
-REPL. <code>rud1</code> reads its library from
-<code>share/rud1/lib/</code> beside its <code>bin/</code>;
-<code>trud1</code> has the library built in.</p>
-<p><code>man rud1</code> (or <code>man trud1</code>) and
-<code>man 7 rud1intro</code> work after the install; section 7 has a
-page per document below.</p>
-<p><strong>Check a download</strong> (optional): a release holds
-<code>SHA256SUMS</code> and its signature
-<code>SHA256SUMS.minisig2</code>; the key is <a
-href="minisign.pub"><code>minisign.pub</code></a> (SLH-DSA, key ID
-<code>967FFCB00A00A9D2</code>), checked with <a
-href="https://jedisct1.github.io/minisign/">minisign</a> 2.0 or later.
-In the folder with the downloads:</p>
-<pre class="sh"><code>minisign -V -p minisign.pub -m SHA256SUMS
-shasum -a 256 -c SHA256SUMS --ignore-missing</code></pre>
-<p>Homebrew checks the formula's sha256 itself.</p>
-<h2 id="documents">Documents</h2>
-<div class="tw"><table class="key">
-<colgroup><col style="width:15.4%"><col style="width:84.6%"></colgroup>
+<h2>What it is for</h2>
+<p>rud1 is meant to help you build high quality software. It currently runs on macOS and Linux and is free, under the MIT licence.</p>
+<p id="documents"><a href="rud1_goals.html">Goals</a> · <a href="rud1_rules.html">The rules on one page</a> · <a id="what-is-to-come" href="rud1_not_yet.html">What is to come</a> · <a href="rud1_spec.pdf">Specification (PDF)</a> · <a href="llms.txt">llms.txt</a> · <a href="rud1_docs.html">All documents</a></p>
 
-<thead>
-<tr>
-<th>Document</th>
-<th>Content</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="rud1_introduction.html">Introduction</a></td>
-<td>what rud1 holds and offers, how a program looks and runs; what is to
-come is marked so</td>
-</tr>
-<tr>
-<td><a href="rud1_tutorial.html">Tutorial</a></td>
-<td>a first walk through rud1 in 13 steps, with one family as its data:
-each step a program and the output it gives</td>
-</tr>
-<tr>
-<td><a href="rud1_examples.html">Examples</a></td>
-<td>programs, each with the output it gives</td>
-</tr>
-<tr>
-<td><a href="rud1_spec.pdf">The language</a></td>
-<td>the specification, written as of the first full release (PDF, 190+
-pages)</td>
-</tr>
-<tr>
-<td><a href="rud1_better_best.html">Good, better, best</a></td>
-<td>rud1's choices beside other languages</td>
-</tr>
-<tr>
-<td><a href="rud1_bare_modules.html">Bare modules</a></td>
-<td>the modules that give the short spellings no method says
-(<code>say</code>, <code>for</code>, <code>next</code>, …), each form
-beside the code it stands for; made from their doc comments</td>
-</tr>
-<tr>
-<td><a href="rud1_reference.html">Reference</a></td>
-<td>every documented function, alphabetical, with an index by area and
-its checked examples; made from the doc comments, as the REPL's help
-(<code>?NAME</code>)</td>
-</tr>
-<tr>
-<td><a href="rud1_special.html">What is special in rud1</a></td>
-<td>where rud1 does what a coder may not expect, and why, each with the
-smallest case</td>
-</tr>
-<tr>
-<td><a href="rud1_not_yet.html">Not yet</a></td>
-<td>what is to come, form by form, and what to write meanwhile</td>
-</tr>
-<tr>
-<td><a href="llms.txt">llms.txt</a></td>
-<td>rud1 for AI tools, in plain text: the bare names, each with one line
-and a checked example</td>
-</tr>
-</tbody>
-</table></div>
-<p>Each example in the documents is run again before a document is
-published.</p>
-<h2 id="author">Author</h2>
-<p>Ruud H.G. van Tol, ORCID <a
-href="https://orcid.org/0009-0002-1030-3155">0009-0002-1030-3155</a>. To
-cite rud1: <code>CITATION.cff</code> (GitHub's "Cite this
-repository").</p>
-<h2 id="licence">Licence</h2>
-<ul>
-<li>Code (Lean, Python, scripts): MIT, see <code>LICENSE</code>.</li>
-<li>Text, figures and other documents (papers, <code>.md</code>,
-<code>.tex</code>, images): CC BY 4.0, see
-<code>LICENSE-CC-BY-4.0</code>.</li>
-</ul>
+<p class="foot" id="author">rud1, say “Rudi”, is named after RUD 1, a jaw of <em>Rudapithecus hungaricus</em> found at Rudabánya in 1965. Made by Ruud H.G. van Tol. <span id="licence"><small>(v0.5.80ax; released: 0.4.0)</small></span></p>
 </body>
 </html>

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1: Tutorial</title>
+  <title>rud1 tutorial: 13 steps with one family and its papers</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -187,15 +187,21 @@
     }
   </style>
 <style>body{max-width:52em;margin:2em auto;padding:0 1em;font-family:serif}code,pre{font-family:monospace}.greyparen{color:#8c8c8c}table{border-collapse:collapse}td,th{padding:.15em .6em;vertical-align:top}</style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta name="description" content="Learn rud1 by doing: 13 small programs, from exact numbers to a secret in pieces, child-processes, tasks and the network, each with its output.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_tutorial.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rud1 tutorial: 13 steps with one family and its papers">
+<meta property="og:description" content="Learn rud1 by doing: 13 small programs, from exact numbers to a secret in pieces, child-processes, tasks and the network, each with its output.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_tutorial.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents" class="here">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
-release, <code>v2.0.0</code>. A program that today's prototype does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
-line; every other program runs on it as shown. What is not built yet is listed in the document "Not yet".</em></p>
+release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
+line; every other program runs as shown. What is to come is listed in the document "What is to come".</em></p>
 <p>Layout: every opening bracket starts its line with its first item, commas lead, every closing bracket stands under its opener.</p>
 <p>The Ruddles are Ann, the mother, and her two children, Bob and Cas. Ann keeps the family's
 papers: deeds, a will, the passwords to the photo archive. She wants the papers safe, and she

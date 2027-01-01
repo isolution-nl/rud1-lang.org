@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc 3.15" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>rud1: Learn 3: hello</title>
+  <title>Learn rud1, step 3: hello, world</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -186,12 +186,18 @@
       vertical-align: middle;
     }
   </style>
-<link rel="stylesheet" href="site.css?v=5f994124" />
+<meta name="description" content="The shortest program in rud1, on the command line and as a file, and what happens when a name is mistyped.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_learn_hello.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Learn rud1, step 3: hello, world">
+<meta property="og:description" content="The shortest program in rud1, on the command line and as a file, and what happens when a name is mistyped.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_learn_hello.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
 </head>
 <body>
-<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="index.html#install">Install</a><a href="index.html#documents">Docs</a><a href="rud1_reference.html">Reference</a><a href="rud1_goals.html">Goals</a><a href="rud1_rules.html">Rules</a><a href="rud1_spec.pdf" target="_blank" rel="noopener">Spec (PDF) ↗</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html" class="here">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="learn-rud1-step-3-hello">Learn rud1, step 3: hello</h1>
-<p class="version"><small>(v0.5.80aw; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
 <p>The shortest program is a one-liner. <code>-e</code> runs the code
 given on the command line:</p>
 <div class="ex"><table class="ex">
@@ -209,18 +215,19 @@ say(&quot;hello, &quot; ~ name);</code></pre>
 <p><code>my</code> binds a name to a value, once: a name does not change
 unless it is declared with <code>my.mut</code>. <code>~</code> joins two
 texts. Each statement ends in <code>;</code>.</p>
-<p>What happens with a mistake? A name read before it has a value is
-found before anything runs:</p>
+<p>What happens with a mistake? A slip in a name is found before
+anything runs:</p>
 <p><code>oops.rud</code>:</p>
-<pre><code>my(greeting);
-say(greeting);</code></pre>
+<pre><code>my(greeting= &quot;hello&quot;);
+say(&quot;world&quot;);
+say(greting);</code></pre>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 oops.rud</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>oops.rud:2:5 error &#39;greeting&#39; is read before any value: my(greeting) gives it none (definite assignment), write my(greeting= …)</code></td></tr>
+<tr><td class="o" title="standard output"><code>oops.rud:3:5 error undeclared &#39;greting&#39;</code></td></tr>
 </table></div>
-<p>The message says where (line 2, column 5: the <code>greeting</code>
-that is read), why, and what to write instead. The status is 1. No line
-of the program ran.</p>
+<p>The message says where (line 3, column 5: the name as it was
+mistyped) and why. The status is 1. No line of the program ran: not even
+"world" was written.</p>
 <p>Next: <a href="rud1_learn_filter.html">step 4, a first real
 script</a>.</p>
 </body>

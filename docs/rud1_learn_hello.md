@@ -1,6 +1,6 @@
 # Learn rud1, step 3: hello
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 The shortest program is a one-liner. `-e` runs the code given on the command line:
 
@@ -36,13 +36,14 @@ hello, world
 `my` binds a name to a value, once: a name does not change unless it is declared with
 `my.mut`. `~` joins two texts. Each statement ends in `;`.
 
-What happens with a mistake? A name read before it has a value is found before anything runs:
+What happens with a mistake? A slip in a name is found before anything runs:
 
 `oops.rud`:
 
 ```
-my(greeting);
-say(greeting);
+my(greeting= "hello");
+say("world");
+say(greting);
 ```
 
 ```
@@ -52,10 +53,10 @@ $ rud1 oops.rud
 Output:
 
 ```text
-oops.rud:2:5 error 'greeting' is read before any value: my(greeting) gives it none (definite assignment), write my(greeting= …)
+oops.rud:3:5 error undeclared 'greting'
 ```
 
-The message says where (line 2, column 5: the `greeting` that is read), why, and what to
-write instead. The status is 1. No line of the program ran.
+The message says where (line 3, column 5: the name as it was mistyped) and why. The status is 1. No line
+of the program ran: not even "world" was written.
 
-Next: [step 4, a first real script](rud1_learn_filter.html).
+Next: [step 4, a first real script](rud1_learn_filter.md).

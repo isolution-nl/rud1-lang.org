@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>rud1 documentation: every document, a line each</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+<meta name="description" content="All documents on the programming language rud1: to get going, to look something up, to know what you are in for, and for AI tools.">
+<link rel="canonical" href="https://rud1-lang.org/rud1_docs.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="rud1 documentation: every document, a line each">
+<meta property="og:description" content="All documents on the programming language rud1: to get going, to look something up, to know what you are in for, and for AI tools.">
+<meta property="og:url" content="https://rud1-lang.org/rud1_docs.html">
+<link rel="stylesheet" href="site.css?v=d24e9d46">
+</head>
+<body>
+<nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<h1 id="the-documents">The documents</h1>
+<p class="version"><small>(v0.5.80ax; released: 0.4.0)</small></p>
+<p>Every document on rud1, a line each. New here? Begin with <a
+href="rud1_learn_what.html">Learn</a>, four short steps.</p>
+<h2 id="to-get-going">To get going</h2>
+<div class="tw"><table class="key">
+<colgroup><col style="width:17.0%"><col style="width:83.0%"></colgroup>
+
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rud1_learn_what.html">Learn rud1</a></td>
+<td>four steps: <a href="rud1_learn_what.html">what it is</a>, <a
+href="rud1_install.html">install</a>, <a
+href="rud1_learn_hello.html">hello</a>, <a
+href="rud1_learn_filter.html">a first real script</a></td>
+</tr>
+<tr>
+<td><a href="rud1_install.html">Install</a></td>
+<td>Homebrew, the archives, how to check a download</td>
+</tr>
+<tr>
+<td><a href="rud1_introduction.html">Introduction</a></td>
+<td>what rud1 holds, how a program looks and runs</td>
+</tr>
+<tr>
+<td><a href="rud1_tutorial.html">Tutorial</a></td>
+<td>a walk in 13 steps, with one family and its papers: each step a
+program and what it gives</td>
+</tr>
+<tr>
+<td><a href="rud1_examples.html">Examples</a></td>
+<td>a cookbook: programs, each with the output it gives</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="to-look-something-up">To look something up</h2>
+<div class="tw"><table class="key">
+<colgroup><col style="width:16.1%"><col style="width:83.9%"></colgroup>
+
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rud1_reference.html">Reference</a></td>
+<td>every documented function by name, with an index by area; the REPL
+gives the same by <code>?NAME</code></td>
+</tr>
+<tr>
+<td><a href="rud1_bare_modules.html">Bare modules</a></td>
+<td>the short names, <code>say</code>, <code>for</code>,
+<code>next</code>, each beside the longer form it stands for</td>
+</tr>
+<tr>
+<td><a href="rud1_rules.html">Rules</a></td>
+<td>the rules on one page, with every exception to them</td>
+</tr>
+<tr>
+<td><a href="rud1_spec.pdf">Specification (PDF)</a></td>
+<td>the whole language, written as of the first full release; what does
+not run yet is marked "to come"</td>
+</tr>
+<tr>
+<td>The man pages</td>
+<td><code>man rud1</code> after the install has every option;
+<code>man rud1intro</code> and its kin hold these documents</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="to-know-what-you-are-in-for">To know what you are in for</h2>
+<div class="tw"><table class="key">
+<colgroup><col style="width:23.7%"><col style="width:76.3%"></colgroup>
+
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rud1_claims.html">What rud1 means by it</a></td>
+<td>exact, checked first, dry by default, and the other big words, each
+with an example</td>
+</tr>
+<tr>
+<td><a href="rud1_special.html">What is special in rud1</a></td>
+<td>where a coder who comes from Perl or gp may be surprised, and
+why</td>
+</tr>
+<tr>
+<td><a href="rud1_better_best.html">Good, better, best</a></td>
+<td>rud1's choices beside those of other languages</td>
+</tr>
+<tr>
+<td><a href="rud1_goals.html">Goals</a></td>
+<td>what rud1 wants to be, and how far each goal is, with its
+evidence</td>
+</tr>
+<tr>
+<td><a href="rud1_not_yet.html">What is to come</a></td>
+<td>the larger steps, then form by form, with what to write
+meanwhile</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="for-ai-tools">For AI tools</h2>
+<div class="tw"><table class="key">
+<colgroup><col style="width:12.9%"><col style="width:87.1%"></colgroup>
+
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="llms.txt">llms.txt</a></td>
+<td>rud1 in plain text: the bare names, each with one line and a checked
+example</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="who-and-under-which-terms">Who, and under which terms</h2>
+<p>rud1 is made by Ruud H.G. van Tol, ORCID <a
+href="https://orcid.org/0009-0002-1030-3155">0009-0002-1030-3155</a>. It
+is inspired by pari/gp, Perl and C++, and has their terse one-liners.
+The code is under the <a
+href="https://github.com/isolution-nl/rud1-lang.org/blob/main/LICENSE">MIT
+licence</a>, text and figures under <a
+href="https://github.com/isolution-nl/rud1-lang.org/blob/main/LICENSE-CC-BY-4.0">CC
+BY 4.0</a>. To cite rud1, take <a
+href="https://github.com/isolution-nl/rud1-lang.org/blob/main/CITATION.cff"><code>CITATION.cff</code></a>.</p>
+</body>
+</html>

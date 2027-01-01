@@ -43,13 +43,14 @@ unless it is declared with \f[CR]my.mut\f[R].
 Each statement ends in \f[CR];\f[R].
 .PP
 What happens with a mistake?
-A name read before it has a value is found before anything runs:
+A slip in a name is found before anything runs:
 .PP
 \f[CR]oops.rud\f[R]:
 .IP
 .EX
-my(greeting);
-say(greeting);
+my(greeting= \(dqhello\(dq);
+say(\(dqworld\(dq);
+say(greting);
 .EE
 .IP
 .EX
@@ -59,12 +60,12 @@ $ rud1 oops.rud
 Output:
 .IP
 .EX
-oops.rud:2:5 error \(aqgreeting\(aq is read before any value: my(greeting) gives it none (definite assignment), write my(greeting= \&...)
+oops.rud:3:5 error undeclared \(aqgreting\(aq
 .EE
 .PP
-The message says where (line 2, column 5: the \f[CR]greeting\f[R] that
-is read), why, and what to write instead.
+The message says where (line 3, column 5: the name as it was mistyped)
+and why.
 The status is 1.
-No line of the program ran.
+No line of the program ran: not even \(dqworld\(dq was written.
 .PP
 Next: step 4, a first real script.

@@ -1,6 +1,6 @@
 # Learn rud1, step 4: a first real script
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
 A filter reads standard input and writes standard output, so it fits in a pipe with the
 other tools. This one tells which words come most often, as `tr -s ' ' '\n' | sort | uniq -c
@@ -27,9 +27,10 @@ The script:
 my(o= opt(sys.arg, [n: 3]));
 my.mut(seen= [:0]);
 for(line <- stdin, for(word <- splitw(lower(line)), seen[(word):]+= 1));
-my(best= sort.[by: (e) -> [-e.v, e.k], size: o[n:].v](seen));
-for([word, count] <- best, sayf("%3d %s", count, word));
-0;
+my(best= sort.[by: e -> [-e.v, e.k], size: o[n:].v](seen));
+my(row= [str._printf("%3d %s\n", count, word) |[word, count] <- best]);
+print(join(row, ""));
+0;  \\ explicit exit-value
 ```
 
 Run it:
@@ -71,8 +72,9 @@ Line by line:
 - `size: o[n:].v` says how many are wanted, at most. It is known before the sort starts, so `sort`
   keeps only the best few while it reads, instead of putting all the words of a library in
   order for three of them. Fewer words than that is fine too.
-- `[word, count] <- best` gives the key and the value of each entry a name.
-- Writing comes last: until then everything is data, to be looked at, counted or tested.
+- `[… |[word, count] <- best]` walks the best ones, gives the key and the value of each a name, and
+  makes a line of them. The walk makes the texts, it writes nothing.
+- `print` writes, once and last: until then everything is data, to be looked at, counted or tested.
 - The last `0;` is the status: a script ends with the value of its last statement.
 
 No input at all is fine too:
@@ -128,12 +130,25 @@ front page has it.
 
 ```
 #!/usr/bin/env rud1
-\\ topn (filter); --ties: appends the words with the same count
-my(o= opt(sys.arg, [n: 3, ties: False]), .mut seen= [:0]);  \\ variables
+\\ topn: the words that come most often
+\\ --ties: also those with the same count
+my
+( o= opt(sys.arg, [n: 3, ties: False])
+, .mut seen= [:0]
+);
 
-[[seen[(_1):]+= 1 | splitw(lower(_1))] | stdin];  \\ lines, split in words
-sort.[by: [-_1.v, _1.k], size: o[n:].v, tie: o[ties:].v, tie.column: -1](seen);  \\ topn
-[sayf("%2$3d %1$s", @_1) | seen];  \\ render
+\\ count the words, line by line
+[[seen[(_1):]+= 1 |splitw(lower(_1))] |stdin];
+
+sort.
+[ by: [-_1.v, _1.k]
+, size: o[n:].v
+, tie: o[ties:].v
+, tie.column: -1
+](seen);
+
+[sayf("%2$3d %1$s", @_1) |seen];
+
 0;  \\ explicit exit-value
 ```
 
@@ -169,7 +184,7 @@ What changed:
 - `ties: False`: a default that is `False` makes an option without a value, `--ties`.
 - `.mut seen` inside the one `my(…)`: a single word marks the one name that changes, the rest
   stay fixed.
-- `[… | stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
+- `[… |stdin]` walks standard input as a comprehension does, each line being `_1`; the one inside
   it walks the words of that line, its own `_1`.
 - `splitw(lower(_1))` reads from the inside out: the line, in lower case, split into words.
 - `sort.[by: …](seen);`, a statement of its own, sorts `seen` itself and keeps in it what is left.
@@ -178,11 +193,12 @@ What changed:
   everything `by:` gives but the last thing, the word.
 - `@_1` hands the key and the value of an entry to the format, which takes them by number: `%2$3d`
   the second, `%1$s` the first.
+- `[sayf(…) |seen];`, a walk that is a statement of its own, may write: one line after the other, in order.
 - The `0;` at the end is still the status. To come: a script that ends so well does not need it.
 
 Neither form is the right one: the first says each step out loud, the second trusts you with
 the shortcuts. Write the first until the second reads as easily.
 
-That is the learning path. From here: the [tutorial](rud1_tutorial.html) walks through rud1 in
-13 steps, the [introduction](rud1_introduction.html) shows what rud1 holds, and
-the [reference](rud1_reference.html) has every function with its examples.
+That is the learning path. From here: the [tutorial](rud1_tutorial.md) walks through rud1 in
+13 steps, the [introduction](rud1_introduction.md) shows what rud1 holds, and
+the [reference](rud1_reference.md) has every function with its examples.

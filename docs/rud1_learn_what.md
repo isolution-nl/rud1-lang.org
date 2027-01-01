@@ -1,22 +1,20 @@
 # Learn rud1, step 1: what rud1 is
 
-<small>(v0.5.80aw; released: 0.4.0)</small>
+<small>(v0.5.80ax; released: 0.4.0)</small>
 
-rud1 (say "Rudi") is a mostly functional programming language with a REPL after pari/gp's. It
-is built to be calm to work with: numbers are exact unless you ask otherwise, what can be found
-before a program runs is a compile error, and a run changes nothing outside until you say so.
+rud1, say "Rudi", is a calm programming language: exact numbers, checked before it runs, and
+nothing changes until you say so. It is for scripts, for filters on the command line, and for
+exact mathematics; its REPL takes after that of pari/gp.
 
 Three things to know before the first line:
 
-- **Values keep what went wrong.** A division by zero, a failed read, the end of the input:
-  each gives a value in a state (`error`, `eod`, …) that travels on until something looks at
-  it. Nothing is thrown, and nothing is dropped silently: a state that nobody looks at stops the
-  program with its place.
-- **Numbers are exact.** `1/3` stays a third, `2^100` a whole number without a size limit,
-  and `sqrt(2)^2` is `2`, not `2.0000000000000004`. A rounded number appears only when you ask
-  for one, as with `"%.3f"`.
-- **Dry by default.** Writing a file, starting a program: without `-w=1` such an effect is held
-  and reported, not done. A script you have not read yet cannot change your files.
+- **Numbers are exact.** `1/3` stays a third, `2^100` is a whole number like any other, and
+  `sqrt(2)^2` is `2`. A number is rounded only where you write it: `round(2/3, 0.01)`.
+- **Checked first.** What can be found before a program runs is found then: a slip in a name, a
+  value that nobody reads, a division by zero. What goes wrong later stops the program, and says
+  where and why, unless you say what to do instead: `guard(nat("x"), 0)` is `0`.
+- **Dry by default.** A script that itself writes or removes disk files, by default only tells
+  what it would do. So a script you have not read yet changes none of your files.
 
 A taste, as the REPL shows it (`?` is its prompt, `>` a value):
 
@@ -25,15 +23,17 @@ A taste, as the REPL shows it (`?` is its prompt, `>` a value):
 > 0.5
 ? sqrt(2)^2
 > 2
-? 2^100 + 1
-> 1267650600228229401496703205377
-? [x^2 | x <- [1..10], !(x % 3)]
+? round(2/3, 0.01)
+> 0.67
+? [x^2 |x <- [1 .. 10], 0 == x % 3]
 > [9,36,81]
-? my(half(n)= if(!(n % 2), n // 2)); [half(10), guard(half(7), "odd")]
-> [5,null]
+? max([3, 8, 5])
+> 8
+? guard(nat("eight"), 0)
+> 0
 ```
 
-Why so strict? Because a mistake found by the compiler costs a minute, and the same mistake
-found in production costs a day, and some blame.
+Why so strict? A mistake found before the program runs costs a minute. The same mistake found
+later costs a day, and some blame.
 
-Next: [step 2, install](rud1_learn_install.html).
+Next: [step 2, install](rud1_install.md).
