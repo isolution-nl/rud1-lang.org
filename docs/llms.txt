@@ -372,7 +372,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(M= [[1, 2], [3, 4]]); transpose(M)` is `[[1,3], [2,4]]`
 - `truncate(num x, num step= 1)` (the same as `num x._truncate(num step= 1)`): x without its fraction, towards 0; with a step, the multiple of it towards 0
   e.g. `truncate(-7/2)` is `-3`
-- `union(s, t)` (the same as `s._union(t)`): the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: [key](r) and [value](r) are the lists of what it holds
+- `union(s, t)` (the same as `s._union(t)`): the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. Of a record the items, each with its name: [a: 1]._union([b: 2]) is [a: 1, b: 2]
   e.g. `[1, 2]._union([3, 2, 5])` is `[1,2,3,5]`
 - `valuation(num x, num p)` (the same as `num x._valuation(num p)`): the p-adic valuation of x, the exponent of p in it, p a whole number from 2 (the 2-adic valuation(x, 2) the common case), negative for a rational's denominator, oo of 0 (gp's valuation)
   e.g. `valuation(48, 2)` is `4`

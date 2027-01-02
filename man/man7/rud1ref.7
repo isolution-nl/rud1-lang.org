@@ -1195,9 +1195,10 @@ CSV and TSV text as rows of fields, RFC 4180
 A module: use(csv); \f[CR]csv.row\f[R](s, \(dq,\(dq) reads the str s as
 rows, each a list of its fields (str); \f[CR]csv.table\f[R](s,
 \(dq,\(dq) the same rows, checked against the first, the header;
-\f[CR]csv.record\f[R](s, \(dq,\(dq) each row after the header as a dict
-by it; \f[CR]csv.column\f[R](h, \(dq2,name\(dq) the columns a list names
-in the header h; \f[CR]csv.line\f[R](fs, \(dq,\(dq) writes a row back,
+\f[CR]csv.record\f[R](s, \(dq,\(dq) each row after the header as a
+record by it, a column that stands there twice a name twice;
+\f[CR]csv.column\f[R](h, \(dq2,name\(dq) the columns a list names in the
+header h; \f[CR]csv.line\f[R](fs, \(dq,\(dq) writes a row back,
 \f[CR]csv.field\f[R](f, \(dq,\(dq) one field of it, and
 \f[CR]csv.number\f[R](s) reads a field as a number where it is one.
 The separator is \(dq,\(dq for CSV, \(dq\(rst\(dq for TSV, or another
@@ -1212,8 +1213,8 @@ The bytes are read, not the characters, as every other program reads a
 CSV: a mark behind a separator or a quote leaves it one.
 Refused, never guessed: a \(dq inside a field that is not quoted,
 anything but the separator or a line end after a closing quote, a quote
-not closed, a CR alone; for table and records a header that names a
-column twice, a row with more or fewer fields than the header.
+not closed, a CR alone; for table and records a row with more or fewer
+fields than the header.
 Each error names the line where it is.
 Not here (the community is invited to deliver more): a separator of more
 than one character, other quote or escape characters, comments, the
@@ -1269,12 +1270,14 @@ Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 \f[CR]or\f[R], \f[CR]uint\f[R]
 .SS \f[CB]csv.record(str s, str sep)\f[B] (csv)
 the rows of the CSV or TSV text s after its first, the header: each a
-dict of its fields by the header\(aqs names, in their order; refused as
-table refuses
+record of its fields by the header\(aqs names, in their order; refused
+as table refuses
 .IP
 .EX
 ? use(csv); csv.record(\(dqname,n\(rsnab,1\(rsncd,2\(rsn\(dq, \(dq,\(dq)
 > [[name:\(dqab\(dq,n:\(dq1\(dq], [name:\(dqcd\(dq,n:\(dq2\(dq]]
+? use(csv); csv.record(\(dqname,phone,phone\(rsnAda,12,34\(rsn\(dq, \(dq,\(dq)[0][phone:].v
+> [\(dq12\(dq,\(dq34\(dq]
 .EE
 .PP
 Calls: \f[CR]csv.table\f[R], \f[CR]for\f[R], \f[CR]if\f[R]
@@ -1292,16 +1295,15 @@ Calls: \f[CR]and\f[R], \f[CR]csv.check\f[R], \f[CR]csv.parts\f[R],
 \f[CR]or\f[R], \f[CR]str\f[R]
 .SS \f[CB]csv.table(str s, str sep)\f[B] (csv)
 the rows of the CSV or TSV text s, as row gives them, its first the
-header: refused where the header names a column twice or a row has more
-or fewer fields than it
+header: refused where a row has more or fewer fields than it
 .IP
 .EX
 ? use(csv); csv.table(\(dqname,n\(rsnab,1\(rsn\(dq, \(dq,\(dq)
 > [[\(dqname\(dq,\(dqn\(dq], [\(dqab\(dq,\(dq1\(dq]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]csv.row\f[R], \f[CR]error\f[R],
-\f[CR]for\f[R], \f[CR]if\f[R], \f[CR]split\f[R], \f[CR]str\f[R]
+Calls: \f[CR]csv.row\f[R], \f[CR]error\f[R], \f[CR]for\f[R],
+\f[CR]if\f[R], \f[CR]split\f[R], \f[CR]str\f[R]
 .SS \f[CB]decimal(x, num \(atn)\f[B] (types)
 x as a decimal, exact: decimal(1/4) is 0.25, decimal(\(dq0.25\(dq) the
 str read; decimal(1/3, 2) is an error (no exact decimal)
@@ -2950,8 +2952,8 @@ the elements in the list s or in t, each once, those of s first, in
 their order; of a set a set.
 An element is one with another where they are == (1 and 1.0; two records
 with the same parts), a null with a null.
-A record is no list: [key](r) and [value](r) are the lists of what it
-holds
+Of a record the items, each with its name: [a: 1]._union([b: 2]) is [a:
+1, b: 2]
 .IP
 .EX
 ? [1, 2]._union([3, 2, 5])
@@ -3013,7 +3015,8 @@ URLs by types, each part its raw text, percent\-encoded when rendered
 (RFC 3986): type the values, much higher quality code
 .PP
 A module: use(url) gives the type url, a scheme, an authority, a path, a
-query and a fragment, each part raw.
+query and a fragment, each part raw, the query, param:, a record, in
+which a name may stand more than once.
 url(s) reads the str s as the program writes an address, its parts not
 encoded (url(\(dq/a b\(dq) is the segment \(dqa b\(dq); an url stays as
 it is.
@@ -3079,7 +3082,9 @@ raw
 .IP
 .EX
 ? use(url); my(u= url(\(dqhttps://example.org/a b?x=1#top\(dq)); my([scheme:, authority:, path:, param:, anchor:]= u); [scheme, authority, path, param, anchor]
-> [\(dqhttps\(dq,\(dqexample.org\(dq, [\(dq\(dq,\(dqa b\(dq], [[\(dqx\(dq,\(dq1\(dq]], [\(dqtop\(dq]]
+> [\(dqhttps\(dq,\(dqexample.org\(dq, [\(dq\(dq,\(dqa b\(dq], [x:\(dq1\(dq], [\(dqtop\(dq]]
+? use(url); url(\(dq/search?tag=red&page=2&tag=blue\(dq)[param:].v[tag:].v
+> [\(dqred\(dq,\(dqblue\(dq]
 .EE
 .SS \f[CB]use(MODULE)\f[B] (program)
 loads the library\(aqs module MODULE (csv, format, ccy, _perlish, \&...)
@@ -5083,6 +5088,12 @@ the text of q, a statement of a script; one with values refused: the
 mysql program sends none
 .PP
 Calls: \f[CR]error\f[R], \f[CR]if\f[R], \f[CR]sql.str\f[R]
+.SS \f[CB]url.asked(s)\f[B] (url)
+the record of the names and values the query s gives, a=1&b=2, in its
+order, a name as often as it stands there
+.PP
+Calls: \f[CR]for\f[R], \f[CR]if\f[R], \f[CR]url.cut\f[R],
+\f[CR]url.pieces\f[R]
 .SS \f[CB]url.cut(s, t)\f[B] (url)
 [the part of s before the first t, the rest after it] in a list, [s]
 when s has no t
@@ -5097,8 +5108,8 @@ Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
 .SS \f[CB]url.encoded(url u)\f[B] (url)
 the text of the url u, each part encoded for its place, inside\-out
 .PP
-Calls: \f[CR]and\f[R], \f[CR]if\f[R], \f[CR]split\f[R],
-\f[CR]url.enc\f[R]
+Calls: \f[CR]__CORE__.key_of\f[R], \f[CR]and\f[R], \f[CR]if\f[R],
+\f[CR]split\f[R], \f[CR]url.enc\f[R]
 .SS \f[CB]url.opening(s)\f[B] (url)
 [the scheme lowercased, the rest] of s when s starts with one (a letter,
 then letters, digits, + \- .), else [\(dq\(dq, s]

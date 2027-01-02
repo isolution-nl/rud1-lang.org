@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -1085,7 +1085,7 @@ Calls: [`if`](#if), [`named`](#named), [`pack`](#pack), [`unpack`](#unpack)
 
 CSV and TSV text as rows of fields, RFC 4180
 
-A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a dict by it; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. The bytes are read, not the characters, as every other program reads a CSV: a mark behind a separator or a quote leaves it one. Refused, never guessed: a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a header that names a column twice, a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
+A module: use(csv); [`csv.row`](#csv.row)(s, ",") reads the str s as rows, each a list of its fields (str); [`csv.table`](#csv.table)(s, ",") the same rows, checked against the first, the header; [`csv.record`](#csv.record)(s, ",") each row after the header as a record by it, a column that stands there twice a name twice; [`csv.column`](#csv.column)(h, "2,name") the columns a list names in the header h; [`csv.line`](#csv.line)(fs, ",") writes a row back, [`csv.field`](#csv.field)(f, ",") one field of it, and [`csv.number`](#csv.number)(s) reads a field as a number where it is one. The separator is "," for CSV, "\\t" for TSV, or another one character (not ", CR or LF); TSV is quoted as CSV is (as csvkit's -t). A field is quoted where it holds the separator, a ", a CR or a LF; inside quotes "" is one ", and the separator and line ends are the field's. A line ends with CRLF or LF; the last one may lack it. Spaces belong to the field. The bytes are read, not the characters, as every other program reads a CSV: a mark behind a separator or a quote leaves it one. Refused, never guessed: a " inside a field that is not quoted, anything but the separator or a line end after a closing quote, a quote not closed, a CR alone; for table and records a row with more or fewer fields than the header. Each error names the line where it is. Not here (the community is invited to deliver more): a separator of more than one character, other quote or escape characters, comments, the types of the fields (they stay str).
 
 <a id="csv.column"></a>
 ### `csv.column(h, str cols)` (csv)
@@ -1138,11 +1138,13 @@ Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`
 <a id="csv.record"></a>
 ### `csv.record(str s, str sep)` (csv)
 
-the rows of the CSV or TSV text s after its first, the header: each a dict of its fields by the header's names, in their order; refused as table refuses
+the rows of the CSV or TSV text s after its first, the header: each a record of its fields by the header's names, in their order; refused as table refuses
 
 ```
 ? use(csv); csv.record("name,n\nab,1\ncd,2\n", ",")
 > [[name:"ab",n:"1"], [name:"cd",n:"2"]]
+? use(csv); csv.record("name,phone,phone\nAda,12,34\n", ",")[0][phone:].v
+> ["12","34"]
 ```
 
 Calls: [`csv.table`](#csv.table), [`for`](#for), [`if`](#if)
@@ -1162,14 +1164,14 @@ Calls: [`and`](#and), [`csv.check`](#csv.check), [`csv.parts`](#csv.parts), [`er
 <a id="csv.table"></a>
 ### `csv.table(str s, str sep)` (csv)
 
-the rows of the CSV or TSV text s, as row gives them, its first the header: refused where the header names a column twice or a row has more or fewer fields than it
+the rows of the CSV or TSV text s, as row gives them, its first the header: refused where a row has more or fewer fields than it
 
 ```
 ? use(csv); csv.table("name,n\nab,1\n", ",")
 > [["name","n"], ["ab","1"]]
 ```
 
-Calls: [`and`](#and), [`csv.row`](#csv.row), [`error`](#error), [`for`](#for), [`if`](#if), [`split`](#split), [`str`](#str)
+Calls: [`csv.row`](#csv.row), [`error`](#error), [`for`](#for), [`if`](#if), [`split`](#split), [`str`](#str)
 
 <a id="decimal"></a>
 ### `decimal(x, num @n)` (types)
@@ -3117,7 +3119,7 @@ the version of Unicode the text functions follow, \[major, minor, update\]
 <a id="union"></a>
 ### `union(s, t)` (lists)
 
-the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. A record is no list: \[key\](r) and \[value\](r) are the lists of what it holds
+the elements in the list s or in t, each once, those of s first, in their order; of a set a set. An element is one with another where they are == (1 and 1.0; two records with the same parts), a null with a null. Of a record the items, each with its name: \[a: 1\].\_union(\[b: 2\]) is \[a: 1, b: 2\]
 
 ```
 ? [1, 2]._union([3, 2, 5])
@@ -3181,7 +3183,7 @@ the sum of the list L cast to urat, sum(urat(L), @f) (spec §7a.1: T.f(x) is f(T
 
 URLs by types, each part its raw text, percent-encoded when rendered (RFC 3986): type the values, much higher quality code
 
-A module: use(url) gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use(url); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use(url); url("Java\\tScript:alert(1)")\[scheme:\].v   \> "javascript"
+A module: use(url) gives the type url, a scheme, an authority, a path, a query and a fragment, each part raw, the query, param:, a record, in which a name may stand more than once. url(s) reads the str s as the program writes an address, its parts not encoded (url("/a b") is the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a name and a value to the query (a number by its text), u.fragment(f) sets the fragment. Raw inside, encoded when rendered: say, str(x), %s and write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986 allows there as %XX. Allowed as they are: in a segment the unreserved (A-Z a-z 0-9 - . \_ \~), the sub-delims (! $ & ' ( ) \* + , ; =), : and @; in the query and the fragment the unreserved and ! $ ' ( ) \* , ; : @ / ?, so & = + \# and a space are encoded. The scheme is read as a browser reads it (WHATWG URL): tabs and line breaks anywhere are dropped, the controls and spaces around are trimmed, and its letters are lowercased, so "JavaScript:", " javascript:" and "java\\tscript:" all have the scheme "javascript". A path without a scheme whose first segment holds a : renders that : as %3A, so it is never read as a scheme. An url inside HTML renders inside-out: html's address place writes the text the url gave.   ? use(url); str(url("/search").query("q", "café & tea").query("page", 2))   \> "/search?q=caf%C3%A9%20%26%20tea&page=2"   ? use(url); url("Java\\tScript:alert(1)")\[scheme:\].v   \> "javascript"
 
 <a id="url.fragment"></a>
 ### `url.fragment(url u, f)` (url)
@@ -3228,7 +3230,9 @@ an url as it is; a str read as the program writes an address, its parts raw
 
 ```
 ? use(url); my(u= url("https://example.org/a b?x=1#top")); my([scheme:, authority:, path:, param:, anchor:]= u); [scheme, authority, path, param, anchor]
-> ["https","example.org", ["","a b"], [["x","1"]], ["top"]]
+> ["https","example.org", ["","a b"], [x:"1"], ["top"]]
+? use(url); url("/search?tag=red&page=2&tag=blue")[param:].v[tag:].v
+> ["red","blue"]
 ```
 
 <a id="use"></a>
@@ -5612,6 +5616,13 @@ the text of q, a statement of a script; one with values refused: the mysql progr
 
 Calls: [`error`](#error), [`if`](#if), [`sql.str`](#sql.str)
 
+<a id="url.asked"></a>
+### `url.asked(s)` (url)
+
+the record of the names and values the query s gives, a=1&b=2, in its order, a name as often as it stands there
+
+Calls: [`for`](#for), [`if`](#if), [`url.cut`](#url.cut), [`url.pieces`](#url.pieces)
+
 <a id="url.cut"></a>
 ### `url.cut(s, t)` (url)
 
@@ -5631,7 +5642,7 @@ Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`uint`](#uint)
 
 the text of the url u, each part encoded for its place, inside-out
 
-Calls: [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
+Calls: [`__CORE__.key_of`](#__CORE__.key_of), [`and`](#and), [`if`](#if), [`split`](#split), [`url.enc`](#url.enc)
 
 <a id="url.opening"></a>
 ### `url.opening(s)` (url)

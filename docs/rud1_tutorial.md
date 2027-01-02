@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -553,7 +553,7 @@ we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of
   in html.address at lib/___0/__m/html.rud:203:56
   in in_value at lib/___0/__m/html.rud:203:47
   in attribute at lib/___0/__m/html.rud:174:15
-  in element at lib/___0/__m/html.rud:132:23
+  in element at lib/___0/__m/html.rud:132:18
   in in_text at lib/___0/__m/html.rud:224:5
   in html at lib/___0/__m/html.rud:223:3
   in html at lib/___0/__m/html.rud:213:3

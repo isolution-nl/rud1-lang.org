@@ -1,6 +1,6 @@
 # What rud1 means by it
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 "Exact" is easily said. Here is what rud1 means by it, and by the other big words, each with an
 example that is run when this page is checked. `\\` starts a comment, and what follows it is what comes out.

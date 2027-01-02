@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 

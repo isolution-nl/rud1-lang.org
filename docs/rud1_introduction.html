@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
+<p class="version"><small>(v0.5.80bc; released: 0.5.80az)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
 line: it is sound all over, strict where it must be, and fast where it
@@ -788,8 +788,9 @@ below 0, the most bytes <code>unpack(t)</code> keeps of a pipe.</p>
 write in the first weeks. The program runs, and the message shows the shorter way for the line at hand:
 <code>my(s= str(n))</code> may be <code>my(str s= n)</code>, and <code>s ~ ""</code> is just <code>s</code>.</p>
 <h2 id="deterministic">Deterministic</h2>
-<p>The Lean runtime's evaluator is a function in Lean: the same program on the same input gives the
-same result and output. A template gives one reading of its data.
+<p>The Lean runtime's evaluator is a function in Lean: a program without tasks gives on the
+same input the same result and output. Of tasks that is meant, and not
+proved. A template gives one reading of its data.
 <code>L._random(seed: 1)</code> repeats its draws. To come: sums run in parallel add in a fixed
 order, so that floats come out the same. Two things are not fixed, by design:
 <code>L._random()</code> without a seed, and the order of the lines that pure code running in parallel

@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first

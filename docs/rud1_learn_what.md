@@ -1,6 +1,6 @@
 # Learn rud1, step 1: what rud1 is
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 rud1, say "Rudi", is a calm programming language: exact numbers, checked before it runs, and
 nothing changes until you say so. It is for scripts, for filters on the command line, and for

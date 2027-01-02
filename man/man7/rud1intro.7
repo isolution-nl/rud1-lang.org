@@ -1106,8 +1106,9 @@ The program runs, and the message shows the shorter way for the line at
 hand: \f[CR]my(s= str(n))\f[R] may be \f[CR]my(str s= n)\f[R], and
 \f[CR]s \(ti \(dq\(dq\f[R] is just \f[CR]s\f[R].
 .SH Deterministic
-The Lean runtime\(aqs evaluator is a function in Lean: the same program
-on the same input gives the same result and output.
+The Lean runtime\(aqs evaluator is a function in Lean: a program without
+tasks gives on the same input the same result and output.
+Of tasks that is meant, and not proved.
 A template gives one reading of its data.
 \f[CR]L._random(seed: 1)\f[R] repeats its draws.
 To come: sums run in parallel add in a fixed order, so that floats come

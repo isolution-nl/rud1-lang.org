@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
+<p class="version"><small>(v0.5.80bc; released: 0.5.80az)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1718,9 +1718,9 @@ href="#unpack"><code>unpack</code></a></p>
 href="#csv.table"><code>csv.table</code></a>(s, ",") the same rows,
 checked against the first, the header; <a
 href="#csv.record"><code>csv.record</code></a>(s, ",") each row after
-the header as a dict by it; <a
-href="#csv.column"><code>csv.column</code></a>(h, "2,name") the columns
-a list names in the header h; <a
+the header as a record by it, a column that stands there twice a name
+twice; <a href="#csv.column"><code>csv.column</code></a>(h, "2,name")
+the columns a list names in the header h; <a
 href="#csv.line"><code>csv.line</code></a>(fs, ",") writes a row back,
 <a href="#csv.field"><code>csv.field</code></a>(f, ",") one field of it,
 and <a href="#csv.number"><code>csv.number</code></a>(s) reads a field
@@ -1733,12 +1733,11 @@ Spaces belong to the field. The bytes are read, not the characters, as
 every other program reads a CSV: a mark behind a separator or a quote
 leaves it one. Refused, never guessed: a " inside a field that is not
 quoted, anything but the separator or a line end after a closing quote,
-a quote not closed, a CR alone; for table and records a header that
-names a column twice, a row with more or fewer fields than the header.
-Each error names the line where it is. Not here (the community is
-invited to deliver more): a separator of more than one character, other
-quote or escape characters, comments, the types of the fields (they stay
-str).</p>
+a quote not closed, a CR alone; for table and records a row with more or
+fewer fields than the header. Each error names the line where it is. Not
+here (the community is invited to deliver more): a separator of more
+than one character, other quote or escape characters, comments, the
+types of the fields (they stay str).</p>
 <p><a id="csv.column"></a></p>
 <h3 id="csvcolumnh-str-cols-csv"><code>csv.column(h, str cols)</code>
 (csv)</h3>
@@ -1799,10 +1798,11 @@ href="#uint"><code>uint</code></a></p>
 id="csvrecordstr-s-str-sep-csv"><code>csv.record(str s, str sep)</code>
 (csv)</h3>
 <p>the rows of the CSV or TSV text s after its first, the header: each a
-dict of its fields by the header's names, in their order; refused as
+record of its fields by the header's names, in their order; refused as
 table refuses</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.record(&quot;name,n\nab,1\ncd,2\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[name:&quot;ab&quot;,n:&quot;1&quot;], [name:&quot;cd&quot;,n:&quot;2&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.record(&quot;name,phone,phone\nAda,12,34\n&quot;, &quot;,&quot;)[0][phone:].v</code></td><td class="r"><code>[&quot;12&quot;,&quot;34&quot;]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#csv.table"><code>csv.table</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
@@ -1827,13 +1827,11 @@ href="#str"><code>str</code></a></p>
 id="csvtablestr-s-str-sep-csv"><code>csv.table(str s, str sep)</code>
 (csv)</h3>
 <p>the rows of the CSV or TSV text s, as row gives them, its first the
-header: refused where the header names a column twice or a row has more
-or fewer fields than it</p>
+header: refused where a row has more or fewer fields than it</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); csv.table(&quot;name,n\nab,1\n&quot;, &quot;,&quot;)</code></td><td class="r"><code>[[&quot;name&quot;,&quot;n&quot;], [&quot;ab&quot;,&quot;1&quot;]]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#csv.row"><code>csv.row</code></a>, <a
+<p>Calls: <a href="#csv.row"><code>csv.row</code></a>, <a
 href="#error"><code>error</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#split"><code>split</code></a>, <a
@@ -3686,8 +3684,8 @@ update]</p>
 <p>the elements in the list s or in t, each once, those of s first, in
 their order; of a set a set. An element is one with another where they
 are == (1 and 1.0; two records with the same parts), a null with a null.
-A record is no list: [key](r) and [value](r) are the lists of what it
-holds</p>
+Of a record the items, each with its name: [a: 1]._union([b: 2]) is [a:
+1, b: 2]</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[1, 2]._union([3, 2, 5])</code></td><td class="r"><code>[1,2,3,5]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[&quot;b&quot;, &quot;a&quot;, &quot;b&quot;]._union([])</code></td><td class="r"><code>[&quot;b&quot;,&quot;a&quot;]</code></td></tr>
@@ -3753,19 +3751,20 @@ T.f(x) is f(T(x)))</p>
 <p>URLs by types, each part its raw text, percent-encoded when rendered
 (RFC 3986): type the values, much higher quality code</p>
 <p>A module: use(url) gives the type url, a scheme, an authority, a
-path, a query and a fragment, each part raw. url(s) reads the str s as
-the program writes an address, its parts not encoded (url("/a b") is the
-segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds a
-name and a value to the query (a number by its text), u.fragment(f) sets
-the fragment. Raw inside, encoded when rendered: say, str(x), %s and
-write give the URL, its parts' bytes (UTF-8) outside the set RFC 3986
-allows there as %XX. Allowed as they are: in a segment the unreserved
-(A-Z a-z 0-9 - . _ ~), the sub-delims (! $ &amp; ' ( ) * + , ; =), : and
-@; in the query and the fragment the unreserved and ! $ ' ( ) * , ; : @
-/ ?, so &amp; = + # and a space are encoded. The scheme is read as a
-browser reads it (WHATWG URL): tabs and line breaks anywhere are
-dropped, the controls and spaces around are trimmed, and its letters are
-lowercased, so "JavaScript:", " javascript:" and "java\tscript:" all
+path, a query and a fragment, each part raw, the query, param:, a
+record, in which a name may stand more than once. url(s) reads the str s
+as the program writes an address, its parts not encoded (url("/a b") is
+the segment "a b"); an url stays as it is. Its steps: u.query(k, v) adds
+a name and a value to the query (a number by its text), u.fragment(f)
+sets the fragment. Raw inside, encoded when rendered: say, str(x), %s
+and write give the URL, its parts' bytes (UTF-8) outside the set RFC
+3986 allows there as %XX. Allowed as they are: in a segment the
+unreserved (A-Z a-z 0-9 - . _ ~), the sub-delims (! $ &amp; ' ( ) * + ,
+; =), : and @; in the query and the fragment the unreserved and ! $ ' (
+) * , ; : @ / ?, so &amp; = + # and a space are encoded. The scheme is
+read as a browser reads it (WHATWG URL): tabs and line breaks anywhere
+are dropped, the controls and spaces around are trimmed, and its letters
+are lowercased, so "JavaScript:", " javascript:" and "java\tscript:" all
 have the scheme "javascript". A path without a scheme whose first
 segment holds a : renders that : as %3A, so it is never read as a
 scheme. An url inside HTML renders inside-out: html's address place
@@ -3804,7 +3803,8 @@ each a str or a number (by its text)</p>
 <p>an url as it is; a str read as the program writes an address, its
 parts raw</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); my(u= url(&quot;https://example.org/a b?x=1#top&quot;)); my([scheme:, authority:, path:, param:, anchor:]= u); [scheme, authority, path, param, anchor]</code></td><td class="r"><code>[&quot;https&quot;,&quot;example.org&quot;, [&quot;&quot;,&quot;a b&quot;], [[&quot;x&quot;,&quot;1&quot;]], [&quot;top&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); my(u= url(&quot;https://example.org/a b?x=1#top&quot;)); my([scheme:, authority:, path:, param:, anchor:]= u); [scheme, authority, path, param, anchor]</code></td><td class="r"><code>[&quot;https&quot;,&quot;example.org&quot;, [&quot;&quot;,&quot;a b&quot;], [x:&quot;1&quot;], [&quot;top&quot;]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(url); url(&quot;/search?tag=red&amp;page=2&amp;tag=blue&quot;)[param:].v[tag:].v</code></td><td class="r"><code>[&quot;red&quot;,&quot;blue&quot;]</code></td></tr>
 </table></div>
 <p><a id="use"></a></p>
 <h3 id="usemodule-program"><code>use(MODULE)</code> (program)</h3>
@@ -6918,6 +6918,14 @@ mysql program sends none</p>
 <p>Calls: <a href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a>, <a
 href="#sql.str"><code>sql.str</code></a></p>
+<p><a id="url.asked"></a></p>
+<h3 id="urlaskeds-url"><code>url.asked(s)</code> (url)</h3>
+<p>the record of the names and values the query s gives, a=1&amp;b=2, in
+its order, a name as often as it stands there</p>
+<p>Calls: <a href="#for"><code>for</code></a>, <a
+href="#if"><code>if</code></a>, <a
+href="#url.cut"><code>url.cut</code></a>, <a
+href="#url.pieces"><code>url.pieces</code></a></p>
 <p><a id="url.cut"></a></p>
 <h3 id="urlcuts-t-url"><code>url.cut(s, t)</code> (url)</h3>
 <p>[the part of s before the first t, the rest after it] in a list, [s]
@@ -6936,9 +6944,10 @@ href="#uint"><code>uint</code></a></p>
 <h3 id="urlencodedurl-u-url"><code>url.encoded(url u)</code> (url)</h3>
 <p>the text of the url u, each part encoded for its place,
 inside-out</p>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#split"><code>split</code></a>,
-<a href="#url.enc"><code>url.enc</code></a></p>
+<p>Calls: <a href="#__CORE__.key_of"><code>__CORE__.key_of</code></a>,
+<a href="#and"><code>and</code></a>, <a href="#if"><code>if</code></a>,
+<a href="#split"><code>split</code></a>, <a
+href="#url.enc"><code>url.enc</code></a></p>
 <p><a id="url.opening"></a></p>
 <h3 id="urlopenings-url"><code>url.opening(s)</code> (url)</h3>
 <p>[the scheme lowercased, the rest] of s when s starts with one (a

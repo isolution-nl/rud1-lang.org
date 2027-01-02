@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80bb; released: 0.5.80az)</small>
+<small>(v0.5.80bc; released: 0.5.80az)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -794,8 +794,9 @@ write in the first weeks. The program runs, and the message shows the shorter wa
 
 ## Deterministic
 
-The Lean runtime's evaluator is a function in Lean: the same program on the same input gives the
-same result and output. A template gives one reading of its data.
+The Lean runtime's evaluator is a function in Lean: a program without tasks gives on the
+same input the same result and output. Of tasks that is meant, and not
+proved. A template gives one reading of its data.
 `L._random(seed: 1)` repeats its draws. To come: sums run in parallel add in a fixed
 order, so that floats come out the same. Two things are not fixed, by design:
 `L._random()` without a seed, and the order of the lines that pure code running in parallel
