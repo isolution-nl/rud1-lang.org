@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80bc; released: 0.5.80az)</small>
+<small>(v0.5.80bd; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; the document "What is to come"
@@ -446,7 +446,7 @@ A record does what a hash does, and is a list as well: it keeps its order, and a
 | `$h{host}` | `h[host:].v` | a name written out has its colon |
 | `$h{$k}` | `h[(k):].v` | so has one from data; `h[k]` takes a place, and a text there is an error |
 | — | `h[0]`, `h[-1].v` | the first item, with its key; the value of the last |
-| `$h{host}= "a.org"` | `h[host:]= "a.org"` | of a `my.mut` name |
+| `$h{host}= "a.org"` | `h[host:]= "a.org"` | of a `my.mut` name; an error where `host` stands twice |
 | `$n{$w}++` | `n[(w):]+= 1` | with `my.mut(n= [:0]);`, where a missing key reads as 0 |
 | `delete $h{host}` | `h.[host:].delete()` | |
 | `exists $h{host}` | `[key](h)._has("host")` | to read a missing key is an error, never an undef |

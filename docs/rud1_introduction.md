@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80bc; released: 0.5.80az)</small>
+<small>(v0.5.80bd; released: 0.5.80az)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -301,7 +301,7 @@ forgotten "else" shows itself where it was forgotten.
 
 `while(c, body)` runs `body` as long as `c` is true; `do {body} until c` runs it and then
 tests (C's `do`, the body its own scope, `c` outside it). `for(i= a, b, body)` counts from `a` to `b`, both included; `for(x <- L, body)` walks a
-list. The counter is immutable in the body; a loop that changes its counter is a `while`.
+list, `for([1 .. 3], say("hi"))` one whose items need no name. The counter is immutable in the body; a loop that changes its counter is a `while`.
 
 ```text
 ? my(step(n)= if(n % 2, 3 * n + 1, n // 2));
@@ -403,7 +403,7 @@ A list is a value: a copy does not change with the original.
 An element can have a name; a list of named elements is a record. A key is read
 by its colon, `p[name:].v`, and assigned as `p[name:]= e`; it can be any value, not only a name.
 Without the colon the brackets take a place, as of any list: `p[0]` is the first element, its name with it, `.k` and `.v`.
-A name may stand more than once, as in the headers of a mail; read by its key it then gives the list of its values. A matrix is a list of rows,
+A name may stand more than once, as in the headers of a mail; read by its key it then gives the list of its values; what is assigned to it is an error, as nobody can tell which of them is meant. A matrix is a list of rows,
 written with `;` between the rows.
 
 ```text
@@ -790,7 +790,7 @@ below 0, the most bytes `unpack(t)` keeps of a pipe.
 
 Some warnings say `this is rud0`. That is no scolding: as baby Perl is Perl, `rud0` is rud1, the way all of us
 write in the first weeks. The program runs, and the message shows the shorter way for the line at hand:
-`my(s= str(n))` may be `my(str s= n)`, and `s ~ ""` is just `s`.
+`my(s= str(n))` may be `my(str s= n)`, `if(0 != #L, …)` is `if(#L, …)`, and `s ~ ""` is just `s`.
 
 ## Deterministic
 

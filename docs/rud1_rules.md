@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80bc; released: 0.5.80az)</small>
+<small>(v0.5.80bd; released: 0.5.80az)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 
@@ -15,6 +15,7 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | Places in a list count from 0 | `[5, 6, 7][0]` | `5` |
 | A record is a list: a number is a place, and a colon says that it is a name | `my(r= [host: "a.org", port: 80]); [r[0], r[port:].v]` | `[host:"a.org",80]` |
 | A name may stand twice in a record | `[tag: "red", tag: "blue"][tag:].v` | `["red","blue"]` |
+| An assignment doesn't guess which of the two you mean | `my.mut(r= [tag: "red", tag: "blue"]); r[tag:]= "green"; r` | an error |
 | A text counts what a reader sees as one character | `#"é"` | `1` |
 | The value worked on comes first | `join(["a", "b"], ", ")` | `a, b` |
 | Everything gives a value | `my(b= if(#sys.arg, 1, 2)); b` | `2` |
@@ -33,6 +34,7 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | A slot with a type casts by itself, where nothing can fail | `my(n= 42); my(str s= n); s` | `42` |
 | An operator never casts | `"a" ~ 3` | an error |
 | An operator on a list works on each item | `[1, 2] + 1` | `[2,3]` |
+| Two lists are not paired by place, two records are added by name | `my(L= [1, 2], M= [3, 4]); L + M` | an error |
 | Options stand before the call, by name | `round.[step: 0.01](1.239)` | `1.24` |
 | Without the call they make a function that is set so | `my(top= sort.[by: -_1, size: 2]); top([1, 3, 2])` | `[3,2]` |
 | A format is called with what goes into its fields | `my(row= f"%3d %s"); row(7, "swans")` | `  7 swans` |
@@ -67,3 +69,7 @@ Exceptions put people off, so we want them gone by version 2.0.0. These are left
 | 15 | An operator never casts | but `!x` takes anything a condition takes | `[!"", !"a"]` | `[True,False]` |
 | 16 | A jump counts blocks | but `next()` counts loops | `for(x <- [1, 2, 3], { if(2 == x, next()); say(x) });` | `1 3` |
 | 17 | A name is bound once | but at the prompt of the REPL you may bind it again | `my(a= 1)`, and on a next line `my(a= 2)` | 2 is what `a` is now |
+| 18 | An index below 0 is an error | but a written `-1` is the last item | `[3, 5, 8][-1]` | `8` |
+| 19 | A function with more than one case never casts | but a whole number goes into a case for fractions | `my(half(rat q)= q / 2, half(str s)= s[<(#s // 2)]); half(3)` | `1.5` |
+| 20 | A cast only changes the form of a value | but the cast of an open file reads from it, so a second one gives the next line | `my(str a= h); my(str b= h);` | two lines |
+| 21 | A method works on a value | but of `._guard` and `._while` what stands before the dot is code, done later or more than once | `nat("x")._guard(0)` | `0` |

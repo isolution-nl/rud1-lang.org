@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80bc; released: 0.5.80az)</small>
+<small>(v0.5.80bd; released: 0.5.80az)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -1129,11 +1129,11 @@ Calls: [`csv.field`](#csv.field)
 the str s read as a number when it is one, \[x\], else \[\]: an optional sign, digits, and a point with digits after it; exact, a rational (1.5 is 3/2)
 
 ```
-? use(csv); [csv.number("-1.25"), csv.number("7"), csv.number("1e3"), csv.number("")]
-> [[-1.25], [7], [,], [,]]
+? use(csv); [csv.number("-1.25"), csv.number("007.05"), csv.number("1e3"), csv.number("")]
+> [[-1.25], [7.05], [,], [,]]
 ```
 
-Calls: [`and`](#and), [`grapheme`](#grapheme), [`if`](#if), [`or`](#or), [`uint`](#uint)
+Calls: [`bool`](#bool), [`if`](#if), [`match`](#match), [`rat`](#rat)
 
 <a id="csv.record"></a>
 ### `csv.record(str s, str sep)` (csv)
@@ -2226,11 +2226,11 @@ ends the function that runs, its value v
 <a id="reverse"></a>
 ### `reverse(L)` (lists)
 
-the elements of the list L last first, or the characters of the str L
+the items of the list L from the last to the first, each with its name, or the characters of the str L
 
 ```
-? [reverse([1, 2, 3]), reverse("abc"), reverse([,])]
-> [[3,2,1],"cba", [,]]
+? [reverse([1, 2, 3]), reverse("abc"), reverse([a: 1, b: 2])]
+> [[3,2,1],"cba", [b:2,a:1]]
 ```
 
 Calls: [`__CORE__.call`](#__CORE__.call), [`__CORE__.never_ends`](#__CORE__.never_ends), [`error`](#error), [`grapheme`](#grapheme), [`if`](#if)

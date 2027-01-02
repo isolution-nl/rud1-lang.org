@@ -497,7 +497,8 @@ forgotten.
 is true; \f[CR]do {body} until c\f[R] runs it and then tests (C\(aqs
 \f[CR]do\f[R], the body its own scope, \f[CR]c\f[R] outside it).
 \f[CR]for(i= a, b, body)\f[R] counts from \f[CR]a\f[R] to \f[CR]b\f[R],
-both included; \f[CR]for(x <\- L, body)\f[R] walks a list.
+both included; \f[CR]for(x <\- L, body)\f[R] walks a list,
+\f[CR]for([1 .. 3], say(\(dqhi\(dq))\f[R] one whose items need no name.
 The counter is immutable in the body; a loop that changes its counter is
 a \f[CR]while\f[R].
 .IP
@@ -618,7 +619,8 @@ Without the colon the brackets take a place, as of any list:
 \f[CR]p[0]\f[R] is the first element, its name with it, \f[CR].k\f[R]
 and \f[CR].v\f[R].
 A name may stand more than once, as in the headers of a mail; read by
-its key it then gives the list of its values.
+its key it then gives the list of its values; what is assigned to it is
+an error, as nobody can tell which of them is meant.
 A matrix is a list of rows, written with \f[CR];\f[R] between the rows.
 .IP
 .EX
@@ -1103,7 +1105,8 @@ Some warnings say \f[CR]this is rud0\f[R].
 That is no scolding: as baby Perl is Perl, \f[CR]rud0\f[R] is rud1, the
 way all of us write in the first weeks.
 The program runs, and the message shows the shorter way for the line at
-hand: \f[CR]my(s= str(n))\f[R] may be \f[CR]my(str s= n)\f[R], and
+hand: \f[CR]my(s= str(n))\f[R] may be \f[CR]my(str s= n)\f[R],
+\f[CR]if(0 != #L, \&...)\f[R] is \f[CR]if(#L, \&...)\f[R], and
 \f[CR]s \(ti \(dq\(dq\f[R] is just \f[CR]s\f[R].
 .SH Deterministic
 The Lean runtime\(aqs evaluator is a function in Lean: a program without

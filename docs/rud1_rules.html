@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rules">Rules</h1>
-<p class="version"><small>(v0.5.80bc; released: 0.5.80az)</small></p>
+<p class="version"><small>(v0.5.80bd; released: 0.5.80az)</small></p>
 <p>rud1 rests on a small number of rules. Learn these and you can guess
 the rest. Where a guess goes wrong there is an exception, and those
 stand below, every one we know of. Each example is run when this page is
@@ -208,7 +208,7 @@ of another type, <code>str(42)</code>; a <em>handle</em> is an open file
 or stream.</p>
 <h2 id="the-rules">The rules</h2>
 <div class="tw"><table>
-<colgroup><col style="width:51.0%"><col style="width:38.6%"><col style="width:10.4%"></colgroup>
+<colgroup><col style="width:51.0%"><col style="width:38.7%"><col style="width:10.4%"></colgroup>
 
 <thead>
 <tr>
@@ -243,6 +243,11 @@ a name</td>
 <td>A name may stand twice in a record</td>
 <td><code class="long">[tag: "red", tag: "blue"][tag:].v</code></td>
 <td><code>["red","blue"]</code></td>
+</tr>
+<tr>
+<td>An assignment doesn't guess which of the two you mean</td>
+<td><code class="long">my.mut(r= [tag: "red", tag: "blue"]); r[tag:]= "green"; r</code></td>
+<td>an error</td>
 </tr>
 <tr>
 <td>A text counts what a reader sees as one character</td>
@@ -336,6 +341,12 @@ anything</td>
 <td><code>[2,3]</code></td>
 </tr>
 <tr>
+<td>Two lists are not paired by place, two records are added by
+name</td>
+<td><code class="long">my(L= [1, 2], M= [3, 4]); L + M</code></td>
+<td>an error</td>
+</tr>
+<tr>
 <td>Options stand before the call, by name</td>
 <td><code>round.[step: 0.01](1.239)</code></td>
 <td><code>1.24</code></td>
@@ -395,7 +406,7 @@ or what the parts in ( ) took</td>
 <p>Exceptions put people off, so we want them gone by version 2.0.0.
 These are left.</p>
 <div class="tw"><table class="key">
-<colgroup><col style="width:2.5%"><col style="width:27.4%"><col style="width:35.2%"><col style="width:27.5%"><col style="width:7.3%"></colgroup>
+<colgroup><col style="width:2.5%"><col style="width:27.2%"><col style="width:37.0%"><col style="width:26.6%"><col style="width:6.6%"></colgroup>
 
 <thead>
 <tr>
@@ -530,6 +541,36 @@ and the name of an html element in any record with a
 <td>but at the prompt of the REPL you may bind it again</td>
 <td><code>my(a= 1)</code>, and on a next line <code>my(a= 2)</code></td>
 <td>2 is what <code>a</code> is now</td>
+</tr>
+<tr>
+<td>18</td>
+<td>An index below 0 is an error</td>
+<td>but a written <code>-1</code> is the last item</td>
+<td><code>[3, 5, 8][-1]</code></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>A function with more than one case never casts</td>
+<td>but a whole number goes into a case for fractions</td>
+<td><code class="long">my(half(rat q)= q /<wbr> 2, half(str s)= s[&lt;(#s /<wbr>/<wbr> 2)]); half(3)</code></td>
+<td><code>1.5</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>A cast only changes the form of a value</td>
+<td>but the cast of an open file reads from it, so a second one gives
+the next line</td>
+<td><code>my(str a= h); my(str b= h);</code></td>
+<td>two lines</td>
+</tr>
+<tr>
+<td>21</td>
+<td>A method works on a value</td>
+<td>but of <code>._guard</code> and <code>._while</code> what stands
+before the dot is code, done later or more than once</td>
+<td><code>nat("x")._guard(0)</code></td>
+<td><code>0</code></td>
 </tr>
 </tbody>
 </table></div>

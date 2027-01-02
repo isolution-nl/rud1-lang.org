@@ -188,6 +188,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(big(n)= if(n > 9, "big", "small")); big(12)` is `"big"`
 - `if(c1, a, c2, b, e)` (the same as `c1._if(a, c2, b, e)`): flat: a when c1, else b when c2, else e
   e.g. `my(sgn(n)= if(n < 0, "neg", n == 0, "zero", "pos")); sgn(-2)` is `"neg"`
+- `for(L, s)` (the same as `L._for(s)`): runs s for each element of L, _1 in s, where s needs one
+  e.g. `my.mut(s= 0); for([1, 2, 3], s+= 1); s` is `3`
 - `and(a, b, c)` (the same as `a._and(b, c)`): True when all are True, stopping at the first that is not
   e.g. `and(1 < 2, 2 < 3)` is `True`
 - `or(a, b, c)` (the same as `a._or(b, c)`): True when one is True, stopping at the first that is
@@ -344,8 +346,8 @@ row is a form and the core's form it is another way of writing.
   e.g. `my(L= []); record(L)` is `[:]`
 - `regex(s)` (the same as `s._regex()`): the str s as a regular expression, compiled at run time, an invalid one an error; re"…" is one compiled when compiled. RE2's syntax and semantics: no backreferences, no lookaround, linear time, leftmost-first; on a str by grapheme clusters (. is one cluster, a class takes one), on a [byte] by bytes. A regex is a template written otherwise, as both say how a text reads: what takes a t{…} takes it too
   e.g. `my(pet= re"cat|dog"); my([bool] whole= [match("catalog", re"^(?&pet)$"), match("dog", re"^(?&pet)$")]); whole` is `[False,True]`
-- `reverse(L)` (the same as `L._reverse()`): the elements of the list L last first, or the characters of the str L
-  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([,])]` is `[[3,2,1],"cba", [,]]`
+- `reverse(L)` (the same as `L._reverse()`): the items of the list L from the last to the first, each with its name, or the characters of the str L
+  e.g. `[reverse([1, 2, 3]), reverse("abc"), reverse([a: 1, b: 2])]` is `[[3,2,1],"cba", [b:2,a:1]]`
 - `round(num x, num step= 1)` (the same as `num x._round(num step= 1)`): to the nearest whole number, a half to the even one; with a step, to the nearest multiple of it
   e.g. `round(5/2)` is `2`
 - `scan(L, f, @a[...1])` (the same as `L._scan(f, @a[...1])`): the values a fold passes through, one per element of L
@@ -421,7 +423,7 @@ $ printf 'a;b;c' | rud1 -e 'my(h= stdin.[sep: ";", does_chomp: True]); say([str(
 
 As a statement on a `my.mut` name a function whose result has the type of its first argument writes back: `sort(L);`,
 `chomp(s);`, `abs(x);`. Where its value is used it is a copy: `my(s= sort(L))`. `[:0]` is a record whose missing key reads 0, for
-counting, `n[(w):]+= 1`; a key is any value, read behind its colon. Without the colon the brackets take a place: `r[0]` is the first item, with its key, `.k` and `.v`. A name may stand twice, `[tag: "red", tag: "blue"]`: `r[tag:].v` is then the list of its values. `r[:]` gives the keys by `cmp`, `r[:#]` each key once with its count. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `x === null` or `is_null(x)`; `ifnull(x, y)` is `x`, or `y` where `x` is null, `y` evaluated only then, `my(nat n= ifnull(max(L), 0));`:
+counting, `n[(w):]+= 1`; a key is any value, read behind its colon. Without the colon the brackets take a place: `r[0]` is the first item, with its key, `.k` and `.v`. A name may stand twice, `[tag: "red", tag: "blue"]`: `r[tag:].v` is then the list of its values, and `r[tag:]= x` an error: `r.[tag:].delete()` takes them out, `r ~= [tag: "green"]` adds one more. `r + q` adds name by name; two lists without names are never paired by place, `[1, 2] + [3, 4]` is an error: `[L[i] + M[i] |i <- [<#L]]`. `r[:]` gives the keys by `cmp`, `r[:#]` each key once with its count. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `x === null` or `is_null(x)`; `ifnull(x, y)` is `x`, or `y` where `x` is null, `y` evaluated only then, `my(nat n= ifnull(max(L), 0));`:
 
 ```sh
 $ rud1 -e 'my.mut(L= [3, 1, 2]); my(s= sort(L)); say(L, " ", s); sort(L); say(L);'
@@ -689,7 +691,7 @@ $ rud1 -e 'my(n= 1234); say(upper(n));'
 1:18 error upper(n): n is no str and no bytes, and none casts: write upper(str(n))
 ```
 
-Write the type in the slot, not a cast beside it, and join nothing to a text; the compiler calls the other form `rud0`, and it runs all the same:
+Write the type in the slot, not a cast beside it, and join nothing to a text; the compiler calls the other form `rud0`, and it runs all the same (so is `if(0 != #L, …)` for `if(#L, …)`):
 
 ```sh
 $ rud1 -e 'my(n= 1234); my(s= str(n)); say(s);'

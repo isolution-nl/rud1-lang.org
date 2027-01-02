@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80bc; released: 0.5.80az)</small></p>
+<p class="version"><small>(v0.5.80bd; released: 0.5.80az)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1787,12 +1787,11 @@ written by field, without the line end</p>
 sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); [csv.number(&quot;-1.25&quot;), csv.number(&quot;7&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25], [7], [,], [,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>use(csv); [csv.number(&quot;-1.25&quot;), csv.number(&quot;007.05&quot;), csv.number(&quot;1e3&quot;), csv.number(&quot;&quot;)]</code></td><td class="r"><code>[[-1.25], [7.05], [,], [,]]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#and"><code>and</code></a>, <a
-href="#grapheme"><code>grapheme</code></a>, <a
-href="#if"><code>if</code></a>, <a href="#or"><code>or</code></a>, <a
-href="#uint"><code>uint</code></a></p>
+<p>Calls: <a href="#bool"><code>bool</code></a>, <a
+href="#if"><code>if</code></a>, <a href="#match"><code>match</code></a>,
+<a href="#rat"><code>rat</code></a></p>
 <p><a id="csv.record"></a></p>
 <h3
 id="csvrecordstr-s-str-sep-csv"><code>csv.record(str s, str sep)</code>
@@ -2877,10 +2876,10 @@ not counted, so that no pattern is glued from texts</p>
 <p>ends the function that runs, its value v</p>
 <p><a id="reverse"></a></p>
 <h3 id="reversel-lists"><code>reverse(L)</code> (lists)</h3>
-<p>the elements of the list L last first, or the characters of the str
-L</p>
+<p>the items of the list L from the last to the first, each with its
+name, or the characters of the str L</p>
 <div class="ex"><table class="ex">
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([,])]</code></td><td class="r"><code>[[3,2,1],&quot;cba&quot;, [,]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>[reverse([1, 2, 3]), reverse(&quot;abc&quot;), reverse([a: 1, b: 2])]</code></td><td class="r"><code>[[3,2,1],&quot;cba&quot;, [b:2,a:1]]</code></td></tr>
 </table></div>
 <p>Calls: <a href="#__CORE__.call"><code>__CORE__.call</code></a>, <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a

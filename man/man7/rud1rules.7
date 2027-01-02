@@ -66,6 +66,13 @@ T}@T{
 \f[CR][\(dqred\(dq,\(dqblue\(dq]\f[R]
 T}
 T{
+An assignment doesn\(aqt guess which of the two you mean
+T}@T{
+\f[CR]my.mut(r= [tag: \(dqred\(dq, tag: \(dqblue\(dq]); r[tag:]= \(dqgreen\(dq; r\f[R]
+T}@T{
+an error
+T}
+T{
 A text counts what a reader sees as one character
 T}@T{
 \f[CR]#\(dq\('e\(dq\f[R]
@@ -190,6 +197,13 @@ T}@T{
 \f[CR][1, 2] + 1\f[R]
 T}@T{
 \f[CR][2,3]\f[R]
+T}
+T{
+Two lists are not paired by place, two records are added by name
+T}@T{
+\f[CR]my(L= [1, 2], M= [3, 4]); L + M\f[R]
+T}@T{
+an error
 T}
 T{
 Options stand before the call, by name
@@ -473,5 +487,51 @@ T}@T{
 \f[CR]my(a= 1)\f[R], and on a next line \f[CR]my(a= 2)\f[R]
 T}@T{
 2 is what \f[CR]a\f[R] is now
+T}
+T{
+18
+T}@T{
+An index below 0 is an error
+T}@T{
+but a written \f[CR]\-1\f[R] is the last item
+T}@T{
+\f[CR][3, 5, 8][\-1]\f[R]
+T}@T{
+\f[CR]8\f[R]
+T}
+T{
+19
+T}@T{
+A function with more than one case never casts
+T}@T{
+but a whole number goes into a case for fractions
+T}@T{
+\f[CR]my(half(rat q)= q / 2, half(str s)= s[<(#s // 2)]); half(3)\f[R]
+T}@T{
+\f[CR]1.5\f[R]
+T}
+T{
+20
+T}@T{
+A cast only changes the form of a value
+T}@T{
+but the cast of an open file reads from it, so a second one gives the
+next line
+T}@T{
+\f[CR]my(str a= h); my(str b= h);\f[R]
+T}@T{
+two lines
+T}
+T{
+21
+T}@T{
+A method works on a value
+T}@T{
+but of \f[CR]._guard\f[R] and \f[CR]._while\f[R] what stands before the
+dot is code, done later or more than once
+T}@T{
+\f[CR]nat(\(dqx\(dq)._guard(0)\f[R]
+T}@T{
+\f[CR]0\f[R]
 T}
 .TE

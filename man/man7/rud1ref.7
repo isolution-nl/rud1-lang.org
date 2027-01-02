@@ -1262,12 +1262,11 @@ sign, digits, and a point with digits after it; exact, a rational (1.5
 is 3/2)
 .IP
 .EX
-? use(csv); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq7\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
-> [[\-1.25], [7], [,], [,]]
+? use(csv); [csv.number(\(dq\-1.25\(dq), csv.number(\(dq007.05\(dq), csv.number(\(dq1e3\(dq), csv.number(\(dq\(dq)]
+> [[\-1.25], [7.05], [,], [,]]
 .EE
 .PP
-Calls: \f[CR]and\f[R], \f[CR]grapheme\f[R], \f[CR]if\f[R],
-\f[CR]or\f[R], \f[CR]uint\f[R]
+Calls: \f[CR]bool\f[R], \f[CR]if\f[R], \f[CR]match\f[R], \f[CR]rat\f[R]
 .SS \f[CB]csv.record(str s, str sep)\f[B] (csv)
 the rows of the CSV or TSV text s after its first, the header: each a
 record of its fields by the header\(aqs names, in their order; refused
@@ -2247,11 +2246,12 @@ s repeated n times, a str, a list or a [byte], as s \(ti* n
 .SS \f[CB]return(v)\f[B] (control)
 ends the function that runs, its value v
 .SS \f[CB]reverse(L)\f[B] (lists)
-the elements of the list L last first, or the characters of the str L
+the items of the list L from the last to the first, each with its name,
+or the characters of the str L
 .IP
 .EX
-? [reverse([1, 2, 3]), reverse(\(dqabc\(dq), reverse([,])]
-> [[3,2,1],\(dqcba\(dq, [,]]
+? [reverse([1, 2, 3]), reverse(\(dqabc\(dq), reverse([a: 1, b: 2])]
+> [[3,2,1],\(dqcba\(dq, [b:2,a:1]]
 .EE
 .PP
 Calls: \f[CR]__CORE__.call\f[R], \f[CR]__CORE__.never_ends\f[R],
