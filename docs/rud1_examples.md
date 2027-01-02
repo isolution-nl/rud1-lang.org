@@ -1,6 +1,6 @@
 # rud1 examples
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -194,7 +194,7 @@ from a `str`, and its caster to `str` its own view.
 [rud1]
 type yn= new bool;
 .str. { yn= "NY"[u1(_1)] };
-my(yn(str s)= [N: False, Y: True][upper(s[0])]);
+my(yn(str s)= [N: False, Y: True][(upper(s[0])):].v);
 my(L= [yn("n"), yn("Y"), yn(True)]);
 say(L);
 my(a= yn("no"));
@@ -284,7 +284,7 @@ second element, the reverse.
 **Named lists.** A record is a list with names on its elements.
 
 ```text
-[rud1] my(p= [x: 1, y: 2], k= "y"); [p[x:].v, p[k], #p, [key](p)]  \\> [1,2,2, ["x","y"]]
+[rud1] my(p= [x: 1, y: 2], k= "y"); [p[x:].v, p[(k):].v, #p, [key](p)]  \\> [1,2,2, ["x","y"]]
 [rud1] my.mut(p= [x: 1, y: 2]); p[x:]+= 10; p  \\> [x:11,y:2]
 [rud1] [x: 1] ~ [2, y: 3]  \\> [x:1,2,y:3]
 [rud1] my(L= [[x: 1, y: 2], [x: 3, y: 4]]); [p[x:].v * p[y:].v |p <- L]  \\> [2,12]
@@ -1154,7 +1154,8 @@ language writes, `seasoned` as one who knows it.
 [rud1]
 /* Rosetta Code: FizzBuzz */
 my
-( fizzbuzz(n)= if
+( fizzbuzz(n)=
+  if
   ( 0 == n % 15, "FizzBuzz"
   , 0 == n % 5, "Buzz"
   , 0 == n % 3, "Fizz"

@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html" class="here">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="reference">Reference</h1>
-<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
 <p>Every function of the library with a doc comment and every operator,
 method and type function of the language, made from the doc comments and
 the help beside the runtime's tables (the REPL shows the same:
@@ -1196,7 +1196,9 @@ sequence that is no scalar value refused</p>
 3; v[i .. j] the elements i to j; v[&lt;n] the first n, an error where
 there are fewer; v[&lt;n?] at most n, a ? after a limit taking what is
 there, so a short list needs no test: [1,2][&lt;5?] is [1,2], v[(# - n)?
-.. # - 1] the last n; a str by characters; of a type of your own what
+.. # - 1] the last n; a str by characters; of a record the item there
+with its key, [a: 1, b: 2][1] is b:2, r[a:] its part a, r[:] its keys by
+cmp and r[:#] each key once with its count; of a type of your own what
 its case gives, my(#_(road r)= …, _[_](road r, nat n)= …), and of a key
 _[_:](road r, str k)= …; its value form _[_], (v, i) -&gt; v[i], and
 _[_:]</p>
@@ -1261,17 +1263,17 @@ titlecase too: "ǆemal" gives "ǅemal"</li>
 <p>True when both bools are, b evaluated only when a is True</p>
 <p><a id="apply"></a></p>
 <h3 id="applyl-f-lists"><code>apply(L, f)</code> (lists)</h3>
-<p>f of each element of L, lazily, as [f(x) |x &lt;- L]; of a record an
-element is its key and value together, .k and .v, and the result keeps
-the keys (gp's apply)</p>
+<p>f of each element of L, lazily, as [f(x) |x &lt;- L]; an element with
+a key is its key and value together, .k and .v, and the result keeps the
+keys (gp's apply)</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); apply(L, (x) -&gt; x^2)</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(L= [1, 2, 3]); [x^2 |x &lt;- L]</code></td><td class="r"><code>[1,4,9]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); apply(d, (e) -&gt; e.v + 1)</code></td><td class="r"><code>[b:3,a:2]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(d= [b: 2, a: 1]); [e.v + 1 |e &lt;- d]</code></td><td class="r"><code>[3,2]</code></td></tr>
 </table></div>
-<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
-<a href="#if"><code>if</code></a></p>
+<p>Calls: <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="await"></a></p>
 <h3 id="awaitl-mode1-parallel"><code>await(L, @mode[...1])</code>
 (parallel)</h3>
@@ -1853,8 +1855,8 @@ my.mut name it stands in and gives its value; r.[city:].delete() the
 same</p>
 <p><a id="dict"></a></p>
 <h3 id="dictm-types"><code>dict(m)</code> (types)</h3>
-<p>a record whose keys are all str, as a type: my(dict d= …); dict(m) is
-m as one, a [:: …] with one value for each key too</p>
+<p>a record whose keys are all str, each there once, as a type: my(dict
+d= …); dict(m) is m as one, a [:: …] with one value for each key too</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(m= [:: a: 1, b: 2]); dict(m)</code></td><td class="r"><code>[a:1,b:2]</code></td></tr>
 </table></div>
@@ -1949,7 +1951,6 @@ of a record an element is its key and value together, .k and .v</p>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.pure"><code>__CORE__.pure</code></a>, <a
-href="#__CORE__.values"><code>__CORE__.values</code></a>, <a
 href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="for"></a></p>
@@ -3902,8 +3903,8 @@ names its user form</p>
 <h3 id="__core__apply_nl-f-core"><code>__CORE__.apply_n(L, f)</code>
 (<strong>CORE</strong>)</h3>
 <p>apply(L, f) with an f that reads _n</p>
-<p>Calls: <a href="#__CORE__.walked"><code>__CORE__.walked</code></a>,
-<a href="#if"><code>if</code></a></p>
+<p>Calls: <a
+href="#__CORE__.walked"><code>__CORE__.walked</code></a></p>
 <p><a id="__CORE__.as_logger"></a></p>
 <h3 id="__core__as_loggerx-core"><code>__CORE__.as_logger(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4251,7 +4252,6 @@ L</p>
 <p>Calls: <a
 href="#__CORE__.never_ends"><code>__CORE__.never_ends</code></a>, <a
 href="#__CORE__.pure_n"><code>__CORE__.pure_n</code></a>, <a
-href="#__CORE__.values"><code>__CORE__.values</code></a>, <a
 href="#__CORE__.walked"><code>__CORE__.walked</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#nat"><code>nat</code></a></p>
@@ -4752,6 +4752,11 @@ href="#is_defined"><code>is_defined</code></a></p>
 href="#__CORE__.values"><code>__CORE__.values</code></a>, <a
 href="#error"><code>error</code></a>, <a href="#if"><code>if</code></a>,
 <a href="#is_defined"><code>is_defined</code></a></p>
+<p><a id="__CORE__.key_of"></a></p>
+<h3 id="__core__key_ofe-core"><code>__CORE__.key_of(e)</code>
+(<strong>CORE</strong>)</h3>
+<p>the name of the item e of a record as a walk gives it, "" for one
+without</p>
 <p><a id="__CORE__.kind"></a></p>
 <h3 id="__core__kindx-core"><code>__CORE__.kind(x)</code>
 (<strong>CORE</strong>)</h3>
@@ -4765,8 +4770,9 @@ href="#or"><code>or</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>the record r with the parts of g laid over it, as base.[@given] and
 server.[port: 8080](given) do; g itself where it is no record</p>
-<p>Calls: <a href="#for"><code>for</code></a>, <a
-href="#if"><code>if</code></a></p>
+<p>Calls: <a href="#__CORE__.key_of"><code>__CORE__.key_of</code></a>,
+<a href="#__CORE__.name_twice"><code>__CORE__.name_twice</code></a>, <a
+href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.lines_handle"></a></p>
 <h3
 id="__core__lines_handleh-core"><code>__CORE__.lines_handle(h)</code>
@@ -4908,9 +4914,6 @@ href="#if"><code>if</code></a></p>
 (<strong>CORE</strong>)</h3>
 <p>f of each element of L (of a record its key and value together), the
 keys kept</p>
-<p>Calls: <a
-href="#__CORE__.map_values"><code>__CORE__.map_values</code></a>, <a
-href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.mark_once"></a></p>
 <h3
 id="__core__mark_onceid-f-core"><code>__CORE__.mark_once(id, f)</code>
@@ -4927,6 +4930,13 @@ failed comparison instead</p>
 href="#if"><code>if</code></a>, <a
 href="#is_defined"><code>is_defined</code></a>, <a
 href="#while"><code>while</code></a></p>
+<p><a id="__CORE__.name_twice"></a></p>
+<h3 id="__core__name_twicer-core"><code>__CORE__.name_twice(r)</code>
+(<strong>CORE</strong>)</h3>
+<p>the first name of the record r that stands there twice, by cmp, null
+for none</p>
+<p>Calls: <a href="#and"><code>and</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.named_last"></a></p>
 <h3
 id="__core__named_lastr-s-d-core"><code>__CORE__.named_last(r, s, d)</code>
@@ -5213,7 +5223,9 @@ id="__core__options_knownr-names-why-core"><code class="long">__CORE__.options_k
 <p>the record r of options, f.[@r], each of whose names is one of names
 (null: not known here which there are); why: what the error says up to
 the name</p>
-<p>Calls: <a href="#error"><code>error</code></a>, <a
+<p>Calls: <a
+href="#__CORE__.name_twice"><code>__CORE__.name_twice</code></a>, <a
+href="#error"><code>error</code></a>, <a
 href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.options_left"></a></p>
 <h3
@@ -5262,6 +5274,15 @@ href="#is_defined"><code>is_defined</code></a></p>
 <p>the n elements of v from i on, a [byte] of a [byte], a str of a
 str</p>
 <p>Calls: <a href="#if"><code>if</code></a></p>
+<p><a id="__CORE__.parts_given"></a></p>
+<h3 id="__core__parts_givenr-core"><code>__CORE__.parts_given(r)</code>
+(<strong>CORE</strong>)</h3>
+<p>the arguments r of a call f.[port: 3](given) whose f makes a record:
+the one record it takes, given laid over the options</p>
+<p>Calls: <a href="#__CORE__.key_of"><code>__CORE__.key_of</code></a>,
+<a href="#__CORE__.laid"><code>__CORE__.laid</code></a>, <a
+href="#error"><code>error</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.parts_in"></a></p>
 <h3
 id="__core__parts_inty-x-v-p-core"><code>__CORE__.parts_in(ty, x, v, P)</code>
@@ -5272,6 +5293,15 @@ id="__core__parts_inty-x-v-p-core"><code>__CORE__.parts_in(ty, x, v, P)</code>
 <a href="#__CORE__.oneof"><code>__CORE__.oneof</code></a>, <a
 href="#for"><code>for</code></a>, <a href="#if"><code>if</code></a>, <a
 href="#return"><code>return</code></a></p>
+<p><a id="__CORE__.parts_why"></a></p>
+<h3
+id="__core__parts_whyr-name-part-core"><code class="long">__CORE__.parts_why(r, name, part)</code>
+(<strong>CORE</strong>)</h3>
+<p>why the record r does not make a value of the type name, whose parts
+are the text part: what its error says</p>
+<p>Calls: <a
+href="#__CORE__.name_twice"><code>__CORE__.name_twice</code></a>, <a
+href="#if"><code>if</code></a></p>
 <p><a id="__CORE__.prod_n"></a></p>
 <h3 id="__core__prod_nl-f-core"><code>__CORE__.prod_n(L, f)</code>
 (<strong>CORE</strong>)</h3>
@@ -6778,6 +6808,7 @@ id="htmlelementr-bool-ink-html"><code>html.element(r, bool ink)</code>
 see in_text for ink</p>
 <p>Calls: <a href="#and"><code>and</code></a>, <a
 href="#error"><code>error</code></a>, <a
+href="#for"><code>for</code></a>, <a
 href="#guard"><code>guard</code></a>, <a
 href="#html.attribute"><code>html.attribute</code></a>, <a
 href="#html.in_text"><code>html.in_text</code></a>, <a

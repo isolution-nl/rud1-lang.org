@@ -1,6 +1,6 @@
 # What is special in rud1
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. Its examples run today too; the document "What is to come"
@@ -435,6 +435,27 @@ After a match Perl fills variables, which the next match fills anew. Here a matc
 
 The gp side at large (0-based lists, `my(r)` without a value, `quit`) is the `pari2rud1`
 manual's.
+
+## Records, beside Perl's hash
+
+A record does what a hash does, and is a list as well: it keeps its order, and a name may stand in it twice.
+
+| | | |
+|---|---|---|
+| Perl | rud1 | Mind |
+| `$h{host}` | `h[host:].v` | a name written out has its colon |
+| `$h{$k}` | `h[(k):].v` | so has one from data; `h[k]` takes a place, and a text there is an error |
+| — | `h[0]`, `h[-1].v` | the first item, with its key; the value of the last |
+| `$h{host}= "a.org"` | `h[host:]= "a.org"` | of a `my.mut` name |
+| `$n{$w}++` | `n[(w):]+= 1` | with `my.mut(n= [:0]);`, where a missing key reads as 0 |
+| `delete $h{host}` | `h.[host:].delete()` | |
+| `exists $h{host}` | `[key](h)._has("host")` | to read a missing key is an error, never an undef |
+| `keys %h`, `values %h` | `[key](h)`, `[value](h)` | in the order written |
+| `sort keys %h` | `h[:]` | |
+| `scalar(keys %h)` | `#h` | |
+| `while (my ($k, $v)= each %h)` | `for([k, v] <- h, …)` | |
+| `%h= (%h, a => 1)` | `h.[a: 1]` | a copy; `h ~ [a: 1]` adds an item, and `a` may be there already |
+| `push @{$h{tag}}, "red"` | `h~= [tag: "red"]` | `h[tag:].v` is the list of them where there are more |
 
 ## The language: purity and the end
 

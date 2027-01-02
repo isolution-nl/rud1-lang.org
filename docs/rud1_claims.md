@@ -1,6 +1,6 @@
 # What rud1 means by it
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 "Exact" is easily said. Here is what rud1 means by it, and by the other big words, each with an
 example that is run when this page is checked. `\\` starts a comment, and what follows it is what comes out.
@@ -99,11 +99,13 @@ outward until `guard` catches it, with a fallback or with a function that reads 
 
 ## Names before places
 
-A record is read, changed and taken apart by its names, so nobody has to count.
+A record is read, changed and taken apart by its names, so nobody has to count. It is a list all the
+same: it keeps its order, a name may stand twice, and a number between the brackets is a place.
 
 ```
 [rud1] my.mut(r= [name: "Ada", city: "London"]); r[city:]= "Paris"; r  \\ [name:"Ada",city:"Paris"]
 [rud1] my([city:, name:]= [name: "Ada", city: "Paris"]); name ~ " in " ~ city  \\ "Ada in Paris"
+[rud1] my(mail= [to: "ann", to: "bob", subject: "hi"]); [mail[to:].v, mail[0], mail[:#]]  \\ [["ann","bob"],to:"ann", [subject:1,to:2]]
 ```
 
 ## The place says what it gets

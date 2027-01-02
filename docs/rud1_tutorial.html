@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="rud1-tutorial">rud1 step by step: the Ruddles keep their papers</h1>
-<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
 <p><em>This document speaks from the future: it shows rud1 as of its first fully operating
 release, <code>v2.0.0</code>. A program that does not run yet carries the mark <span class="m m-notyet" role="img" aria-label="notyet"></span> after its first
 line; every other program runs as shown. What is to come is listed in the document "What is to come".</em></p>
@@ -598,14 +598,14 @@ say(html([tag: a, href: home, part: &quot;Cas&quot;]));</code></td><td class="r"
 </table></div>
 <pre class="text"><code></code></pre>
 <p>Standard error:</p>
-<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:173:56
-  in html.address at lib/___0/__m/html.rud:173:56
-  in in_value at lib/___0/__m/html.rud:173:47
-  in attribute at lib/___0/__m/html.rud:150:15
+<pre class="text"><code>we exited &lt;error(&quot;html.address.scheme(\&quot;javascript\&quot;): \&quot;javascript\&quot; is none of \&quot;\&quot;, \&quot;http\&quot;, \&quot;https\&quot;, \&quot;mailto\&quot;&quot;)&gt; at lib/___0/__m/html.rud:203:56
+  in html.address at lib/___0/__m/html.rud:203:56
+  in in_value at lib/___0/__m/html.rud:203:47
+  in attribute at lib/___0/__m/html.rud:174:15
   in element at lib/___0/__m/html.rud:132:23
-  in in_text at lib/___0/__m/html.rud:194:5
-  in html at lib/___0/__m/html.rud:193:3
-  in html at lib/___0/__m/html.rud:183:3
+  in in_text at lib/___0/__m/html.rud:224:5
+  in html at lib/___0/__m/html.rud:223:3
+  in html at lib/___0/__m/html.rud:213:3
   in 020.rud:3:5
   in say at 020.rud:3:1</code></pre>
 <p>The same holds for a URL (<code class="long">url("/<wbr>search").query("q", term)</code>, percent-encoded) and for SQL

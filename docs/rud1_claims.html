@@ -197,7 +197,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="what-rud1-means-by-it">What rud1 means by it</h1>
-<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
 <p>"Exact" is easily said. Here is what rud1 means by it, and by the
 other big words, each with an example that is run when this page is
 checked. <code>\\</code> starts a comment, and what follows it is what
@@ -280,10 +280,12 @@ it, with a fallback or with a function that reads its parts.</p>
 </table></div>
 <h2 id="names-before-places">Names before places</h2>
 <p>A record is read, changed and taken apart by its names, so nobody has
-to count.</p>
+to count. It is a list all the same: it keeps its order, a name may
+stand twice, and a number between the brackets is a place.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my.mut(r= [name: &quot;Ada&quot;, city: &quot;London&quot;]); r[city:]= &quot;Paris&quot;; r</code></td><td class="r"><code>[name:&quot;Ada&quot;,city:&quot;Paris&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my([city:, name:]= [name: &quot;Ada&quot;, city: &quot;Paris&quot;]); name ~ &quot; in &quot; ~ city</code></td><td class="r"><code>&quot;Ada in Paris&quot;</code></td></tr>
+<tr><td class="c"><span class="p p-rud1" title="[rud1]" aria-hidden="true"></span><code>my(mail= [to: &quot;ann&quot;, to: &quot;bob&quot;, subject: &quot;hi&quot;]); [mail[to:].v, mail[0], mail[:#]]</code></td><td class="r"><code>[[&quot;ann&quot;,&quot;bob&quot;],to:&quot;ann&quot;, [subject:1,to:2]]</code></td></tr>
 </table></div>
 <h2 id="the-place-says-what-it-gets">The place says what it gets</h2>
 <p>One <code>match</code> is enough: a condition takes a yes or no,

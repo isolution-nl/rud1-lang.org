@@ -39,7 +39,7 @@ hi
 
 - Syntax in a line: `my(x= 1)` binds (once), `my.mut(n= 0)` a variable of its first
   value's type, here `uint` (`int n= 0`, `rat n= 0`, `any n= 0` take more), `n+= 1`; `~` joins
-  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r[a:].v`, its names `[key](r)`),
+  strings, `#x` is a length; `[1, 2, 3]` a list, `[,]` the empty one, `[a: 1, b: 2]` a record (`r[a:].v` by its key, `r[0]` by its place, its names `[key](r)`),
   `[:]` an empty map; `True`, `False`, `Pi`, `Euler`, `oo` (above every number) and `null` (written `∅`
   too) are the core's reserved constants, written bare and never bound; `my` (with its chain, `my.mut(…)`,
   `my(.alias up= str.[case: upper])` another name for a function), `use(csv)` (a module, its names under its
@@ -252,7 +252,11 @@ row is a form and the core's form it is another way of writing.
   e.g. `round.half.even(5/2)` is `2`
 - `mark.[once: True](k, x)`: a mark by a literal key, written once for this place, by the option once; mark.[once: True, if: c](k, x) the first time c holds
   (its value is only compared with 0)
-- `r[k:].v, r[(k):].v, r[k:]`: the value of the key k of the record r, read by its colon; r[(k):].v by a key that comes from data, of any type; r[k:] the record of that part alone
+- `r[0], r[-1], r[<n]`: the item at a place of the record r, one with a name its key and value together (.k, .v); the first n of them, a record
+  e.g. `my(r= [a: 1, b: 2]); [r[0], r[-1].v, r[<1]]` is `[a:1,2, [a:1]]`
+- `r[:], r[:#]`: the keys of the record r in the order of cmp, one that stands twice twice; each key once, with how often it stands there
+  e.g. `my(r= [b: 1, a: 2, b: 3]); [r[:], r[:#]]` is `[["a","b","b"], [a:1,b:2]]`
+- `r[k:].v, r[(k):].v, r[k:]`: the value of the key k of the record r, read by its colon; r[(k):].v by a key that comes from data, of any type; r[k:] the record of that part alone; of a name that stands more than once the list of its values, and the record of them all
   e.g. `my(r= [a: 1, b: 2], k= "b"); [r[a:].v, r[(k):].v, r[a:]]` is `[1,2, [a:1]]`
 - `dict(x)` (the same as `x._dict()`): a [:: …] as a dict, a key with one value each
   e.g. `my(m= [:: a: 1, b: 2]); dict(m)` is `[a:1,b:2]`
@@ -262,7 +266,7 @@ row is a form and the core's form it is another way of writing.
   e.g. `opt.usage([n: 10], [word: str])` is `"usage: -e [-n uint] WORD"`
 - `split(s, x)` (the same as `s._split(x)`): the pieces of the str s: x a separator, a template (re"…", t{…}) or a length (with rest: True, a shorter last piece); split(s) its characters
   e.g. `split("a,b", ",")` is `["a","b"]`
-- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) |x <- L]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
+- `apply(L, f)` (the same as `L._apply(f)`): f of each element of L, lazily, as [f(x) |x <- L]; an element with a key is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
   e.g. `my(L= [1, 2, 3]); apply(L, (x) -> x^2)` is `[1,4,9]`
 - `await(L, @mode[...1])` (the same as `L._await(@mode[...1])`): a run's result, or a list's by its mode (spec §9a): L._await(), L._await("first_ok")
   e.g. `my(r= task(() -> 1 + 2)._run()); r._await()` is `3`
@@ -402,7 +406,7 @@ my(tens(x)= x * 10);
 A cast reads: `str(stdin)` the next line (`<eod>` at the end), `uint(stdin)` the number on it, `[uint](stdin)` the
 numbers on all the lines left.
 Brackets after a dot say what a thing has or how it is to be: `r.[city:]` is the record of that part, `r[city:].v` its
-value, `r.[name:, city:]` the record of several,
+value, `r[(k):].v` by a key from data, `r.[name:, city:]` the record of several,
 `r.[city: "Rome"]` a new value with that part, `r.[city:].delete()` taken out of a `my.mut` name; settings and options
 stand there too, `sort.[by: -_1, size: 10](L)` (`(>)` before a key goes downward, of any type: `sort.[by: [(>)#_1, _1]](L)`), `cmd.[cwd: "/tmp"].run()`. Options before the call are for every function, yours too: they are its arguments by name, `round.[step: 0.01](x)`,
 and without the call they make a function that is set so, `my(top= sort.[by: -_1, size: 2]); top(L)`, `apply(L, join.[sep: ", "])`, which `top.[size: 1]` sets further. They may come from a record, `my(part= [size: 2]); sort.[@part](L)`, and a record type is set the same way: with `type server= new [host: str, port= 80];` the function `my(local= server.[port: 8080]);` makes `local([host: "a.org"])`. `h.[sep: p]` is the handle `h` with items that end in `p`, a str, a regex or a `t{…}`;
@@ -417,13 +421,13 @@ $ printf 'a;b;c' | rud1 -e 'my(h= stdin.[sep: ";", does_chomp: True]); say([str(
 
 As a statement on a `my.mut` name a function whose result has the type of its first argument writes back: `sort(L);`,
 `chomp(s);`, `abs(x);`. Where its value is used it is a copy: `my(s= sort(L))`. `[:0]` is a record whose missing key reads 0, for
-counting; a key is any value, and `r[k]` never a place. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `x === null` or `is_null(x)`; `ifnull(x, y)` is `x`, or `y` where `x` is null, `y` evaluated only then, `my(nat n= ifnull(max(L), 0));`:
+counting, `n[(w):]+= 1`; a key is any value, read behind its colon. Without the colon the brackets take a place: `r[0]` is the first item, with its key, `.k` and `.v`. A name may stand twice, `[tag: "red", tag: "blue"]`: `r[tag:].v` is then the list of its values. `r[:]` gives the keys by `cmp`, `r[:#]` each key once with its count. A pattern takes parts of a record by name: `for([name:, city: c] <- rows, …)`, `my([name:]= r)`. `null` is a value of its own, kept in lists and records, asked for by `x === null` or `is_null(x)`; `ifnull(x, y)` is `x`, or `y` where `x` is null, `y` evaluated only then, `my(nat n= ifnull(max(L), 0));`:
 
 ```sh
 $ rud1 -e 'my.mut(L= [3, 1, 2]); my(s= sort(L)); say(L, " ", s); sort(L); say(L);'
 [3,1,2] [1,2,3]
 [1,2,3]
-$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[w] += 1); say(n, " ", [key](n)); say([x |x <- [1, null, 3], x !== null]);'
+$ rud1 -e 'my.mut(n= [:0]); for(w <- splitw("on a on"), n[(w):]+= 1); say(n, " ", [key](n)); say([x |x <- [1, null, 3], x !== null]);'
 [on:2,a:1] ["on","a"]
 [1,3]
 ```
@@ -663,7 +667,7 @@ $ rud1 -e 'type row= alias [str]; my(row r= ["a", "b"], [str] l= r); say(r === l
 True
 ```
 
-A record is no list: a `[any]` parameter refuses it; `[value](r)` and `[key](r)` are lists of what it holds.
+A `[any]` parameter takes no record: `[value](r)` and `[key](r)` are lists of what it holds.
 
 What a value is, is asked by a case for each type, never by a test (there is no `is_str`): a value that no case takes is an error
 that names it. Among cases nothing is cast, so give `num` and `bool` one too; a case `!any` takes what is left:

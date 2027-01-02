@@ -1,6 +1,6 @@
 # Good, better, best
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 As we all know, *better* is the enemy of *good*. rud1 wants to be good, and better is in the eye
 of the beholder.

@@ -1,6 +1,6 @@
 # rud1: what is to come
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 First the larger steps, then form by form: what rud1 says today, and what to write meanwhile.
 

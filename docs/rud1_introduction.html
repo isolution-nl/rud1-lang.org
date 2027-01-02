@@ -198,7 +198,7 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html" class="here">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="introduction-to-rud1">Introduction to rud1</h1>
-<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
 <p>rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
 line: it is sound all over, strict where it must be, and fast where it
@@ -540,11 +540,14 @@ A list is a value: a copy does not change with the original.</p>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(v= [1, 2, 3]); my(w= v); v[0]= 9; v~= [4]; [v, w]</code></td><td class="r"><code>[[9,2,3,4], [1,2,3]]</code></td></tr>
 </table></div>
 <p>An element can have a name; a list of named elements is a record. A key is read
-by its colon, <code>p[name:].v</code>, and assigned as <code>p[name:]= e</code>; it can be any value, not only a name. A matrix is a list of rows,
+by its colon, <code>p[name:].v</code>, and assigned as <code>p[name:]= e</code>; it can be any value, not only a name.
+Without the colon the brackets take a place, as of any list: <code>p[0]</code> is the first element, its name with it, <code>.k</code> and <code>.v</code>.
+A name may stand more than once, as in the headers of a mail; read by its key it then gives the list of its values. A matrix is a list of rows,
 written with <code>;</code> between the rows.</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(p= [name: &quot;Ada&quot;, born: 1815]); [p[name:].v, [key](p), [value](p)]</code></td><td class="r"><code>[&quot;Ada&quot;, [&quot;name&quot;,&quot;born&quot;], [&quot;Ada&quot;,1815]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q</code></td><td class="r"><code>[x:11,y:2]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(mail= [to: &quot;ann&quot;, to: &quot;bob&quot;, subject: &quot;tea&quot;]); [mail[0], mail[to:].v, mail[-1].k]</code></td><td class="r"><code>[to:&quot;ann&quot;, [&quot;ann&quot;,&quot;bob&quot;],&quot;subject&quot;]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] |r &lt;- M]]</code></td><td class="r"><code>[6, [4,5,6], [1,4]]</code></td></tr>
 </table></div>
 <p>Brackets after a dot say what a thing has, or how it is to be: <code>x.[name:]</code> is the record of that part alone, where <code>x[name:].v</code> is its value,
@@ -571,7 +574,7 @@ of a table is taken apart by its names, <code>[name:, age: a]</code>, whatever t
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(M= [3, 1, 2]); my(s= sort(M)); [M, s]</code></td><td class="r"><code>[[3,1,2], [1,2,3]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my.mut(seen= [:0]); for(n &lt;- [7, 4, 7], seen[(n):]+= 1); seen</code></td><td class="r"><code>[7:2,4:1]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p |p &lt;- [value](price), p !== null])]</code></td><td class="r"><code>[null,True,3]</code></td></tr>
-<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5], r[[1, 2]], [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
+<tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(r= [5: &quot;five&quot;, ([1, 2]): &quot;a list&quot;]); [r[5:].v, r[([1, 2]):].v, [key](r)]</code></td><td class="r"><code>[&quot;five&quot;,&quot;a list&quot;, [5, [1,2]]]</code></td></tr>
 <tr><td class="c"><span class="p p-repl" title="?" aria-hidden="true"></span><code>my(rows= [[name: &quot;Ann&quot;, age: 30], [name: &quot;Bo&quot;, age: 7]]); [name |[name:, age: a] &lt;- rows, a &lt; 18]</code></td><td class="r"><code>[&quot;Bo&quot;]</code></td></tr>
 </table></div>
 <p>What two lists share is asked by name, and random values are drawn from a list, a die or the

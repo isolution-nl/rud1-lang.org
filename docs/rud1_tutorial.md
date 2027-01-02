@@ -1,6 +1,6 @@
 # rud1 step by step: the Ruddles keep their papers
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 *This document speaks from the future: it shows rud1 as of its first fully operating
 release, `v2.0.0`. A program that does not run yet carries the mark 🚧 after its first
@@ -549,14 +549,14 @@ say(html([tag: a, href: home, part: "Cas"]));
 Standard error:
 
 ```text
-we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:173:56
-  in html.address at lib/___0/__m/html.rud:173:56
-  in in_value at lib/___0/__m/html.rud:173:47
-  in attribute at lib/___0/__m/html.rud:150:15
+we exited <error("html.address.scheme(\"javascript\"): \"javascript\" is none of \"\", \"http\", \"https\", \"mailto\"")> at lib/___0/__m/html.rud:203:56
+  in html.address at lib/___0/__m/html.rud:203:56
+  in in_value at lib/___0/__m/html.rud:203:47
+  in attribute at lib/___0/__m/html.rud:174:15
   in element at lib/___0/__m/html.rud:132:23
-  in in_text at lib/___0/__m/html.rud:194:5
-  in html at lib/___0/__m/html.rud:193:3
-  in html at lib/___0/__m/html.rud:183:3
+  in in_text at lib/___0/__m/html.rud:224:5
+  in html at lib/___0/__m/html.rud:223:3
+  in html at lib/___0/__m/html.rud:213:3
   in 020.rud:3:5
   in say at 020.rud:3:1
 ```

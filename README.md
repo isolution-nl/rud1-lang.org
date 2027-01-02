@@ -2,7 +2,7 @@
 
 # rud1
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 rud1 is a calm programming language: exact numbers, checked before it runs, and nothing changes
 until you say so.

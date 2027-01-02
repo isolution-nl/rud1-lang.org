@@ -1,6 +1,6 @@
 # Rules
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 rud1 rests on a small number of rules. Learn these and you can guess the rest. Where a guess goes wrong there is an exception, and those stand below, every one we know of. Each example is run when this page is made; a ○ marks what is to come.
 
@@ -13,6 +13,8 @@ Three words you will meet: a *slot* is a place with a type, as a parameter or a 
 | Numbers are exact | `0.1 + 0.2 == 0.3` | `True` |
 | Rounding is written, never done for you | `round(123.456, 0.01)` | `123.46` |
 | Places in a list count from 0 | `[5, 6, 7][0]` | `5` |
+| A record is a list: a number is a place, and a colon says that it is a name | `my(r= [host: "a.org", port: 80]); [r[0], r[port:].v]` | `[host:"a.org",80]` |
+| A name may stand twice in a record | `[tag: "red", tag: "blue"][tag:].v` | `["red","blue"]` |
 | A text counts what a reader sees as one character | `#"é"` | `1` |
 | The value worked on comes first | `join(["a", "b"], ", ")` | `a, b` |
 | Everything gives a value | `my(b= if(#sys.arg, 1, 2)); b` | `2` |
@@ -61,7 +63,7 @@ Exceptions put people off, so we want them gone by version 2.0.0. These are left
 | 11 | The first value of a name that may change sets its type | but `null` and the empty list set none | `my.mut(n= null); n= "a"; n` | `a` |
 | 12 | A value never changes | but a handle and a random source move on when they are used | `my(dice= [1 .. 6]._random(seed: 1)); dice._shift(2) == dice._shift(2)` | `False` |
 | 13 | An operator works on each item of a list | but only of the list on its left ○ | `[1, 2] * 10` | `[10,20]` |
-| 14 | The names of an enum are known where its type is asked for | but `True` and `False` are known everywhere | `type port= u16 [http: 80]; http` | an error |
+| 14 | The names of an enum are known where its type is asked for | but `True` and `False` are known everywhere, and the name of an html element in any record with a `tag:` | `type port= u16 [http: 80]; http` | an error |
 | 15 | An operator never casts | but `!x` takes anything a condition takes | `[!"", !"a"]` | `[True,False]` |
 | 16 | A jump counts blocks | but `next()` counts loops | `for(x <- [1, 2, 3], { if(2 == x, next()); say(x) });` | `1 3` |
 | 17 | A name is bound once | but at the prompt of the REPL you may bind it again | `my(a= 1)`, and on a next line `my(a= 2)` | 2 is what `a` is now |

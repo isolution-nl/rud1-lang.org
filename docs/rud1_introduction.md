@@ -1,6 +1,6 @@
 # Introduction to rud1
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 rud1 is a mostly functional programming language. This document introduces
 it: what it holds and offers, and how a program in it looks and runs. In one
@@ -401,7 +401,9 @@ A list is a value: a copy does not change with the original.
 ```
 
 An element can have a name; a list of named elements is a record. A key is read
-by its colon, `p[name:].v`, and assigned as `p[name:]= e`; it can be any value, not only a name. A matrix is a list of rows,
+by its colon, `p[name:].v`, and assigned as `p[name:]= e`; it can be any value, not only a name.
+Without the colon the brackets take a place, as of any list: `p[0]` is the first element, its name with it, `.k` and `.v`.
+A name may stand more than once, as in the headers of a mail; read by its key it then gives the list of its values. A matrix is a list of rows,
 written with `;` between the rows.
 
 ```text
@@ -410,6 +412,8 @@ written with `;` between the rows.
 
 ? my.mut(q= [x: 1, y: 2]); q[x:]+= 10; q
 > [x:11,y:2]
+? my(mail= [to: "ann", to: "bob", subject: "tea"]); [mail[0], mail[to:].v, mail[-1].k]
+> [to:"ann", ["ann","bob"],"subject"]
 
 ? my(M= [1, 2, 3; 4, 5, 6]); [M[1][2], M[1], [r[0] |r <- M]]
 > [6, [4,5,6], [1,4]]
@@ -453,7 +457,7 @@ of a table is taken apart by its names, `[name:, age: a]`, whatever their order 
 > [7:2,4:1]
 ? my(price= [tea: 3, salt: null]); [price[salt:].v, price[salt:].v === null, sum([p |p <- [value](price), p !== null])]
 > [null,True,3]
-? my(r= [5: "five", ([1, 2]): "a list"]); [r[5], r[[1, 2]], [key](r)]
+? my(r= [5: "five", ([1, 2]): "a list"]); [r[5:].v, r[([1, 2]):].v, [key](r)]
 > ["five","a list", [5, [1,2]]]
 ? my(rows= [[name: "Ann", age: 30], [name: "Bo", age: 7]]); [name |[name:, age: a] <- rows, a < 18]
 > ["Bo"]

@@ -1,6 +1,6 @@
 # Reference
 
-<small>(v0.5.80ba; released: 0.4.0)</small>
+<small>(v0.5.80bb; released: 0.5.80az)</small>
 
 Every function of the library with a doc comment and every operator, method and type function of the language, made from the doc comments and the help beside the runtime's tables (the REPL shows the same: `?NAME`, `??NAME`, `???NAME`). The examples are checked.
 
@@ -617,7 +617,7 @@ the aspect of bytes as the code points of UTF-8, strict: a byte sequence that is
 <a id="op-5b-5d"></a>
 ### `v[i]` (operators)
 
-the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; v\[\<n\] the first n, an error where there are fewer; v\[\<n?\] at most n, a ? after a limit taking what is there, so a short list needs no test: \[1,2\]\[\<5?\] is \[1,2\], v\[(\# - n)? .. \# - 1\] the last n; a str by characters; of a type of your own what its case gives, my(\#\_(road r)= …, \_\[\_\](road r, nat n)= …), and of a key \_\[\_:\](road r, str k)= …; its value form \_\[\_\], (v, i) -\> v\[i\], and \_\[\_:\]
+the element i of v, from 0, a negative i from the end: \[1,2,3\]\[-1\] is 3; v\[i .. j\] the elements i to j; v\[\<n\] the first n, an error where there are fewer; v\[\<n?\] at most n, a ? after a limit taking what is there, so a short list needs no test: \[1,2\]\[\<5?\] is \[1,2\], v\[(\# - n)? .. \# - 1\] the last n; a str by characters; of a record the item there with its key, \[a: 1, b: 2\]\[1\] is b:2, r\[a:\] its part a, r\[:\] its keys by cmp and r\[:\#\] each key once with its count; of a type of your own what its case gives, my(\#\_(road r)= …, \_\[\_\](road r, nat n)= …), and of a key \_\[\_:\](road r, str k)= …; its value form \_\[\_\], (v, i) -\> v\[i\], and \_\[\_:\]
 
 <a id="op-5b-62-79-74-65-5d"></a>
 ### `[byte](x[, form])` (types)
@@ -687,7 +687,7 @@ True when both bools are, b evaluated only when a is True
 <a id="apply"></a>
 ### `apply(L, f)` (lists)
 
-f of each element of L, lazily, as \[f(x) \|x \<- L\]; of a record an element is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
+f of each element of L, lazily, as \[f(x) \|x \<- L\]; an element with a key is its key and value together, .k and .v, and the result keeps the keys (gp's apply)
 
 ```
 ? my(L= [1, 2, 3]); apply(L, (x) -> x^2)
@@ -700,7 +700,7 @@ f of each element of L, lazily, as \[f(x) \|x \<- L\]; of a record an element is
 > [3,2]
 ```
 
-Calls: [`__CORE__.walked`](#__CORE__.walked), [`if`](#if)
+Calls: [`__CORE__.walked`](#__CORE__.walked)
 
 <a id="await"></a>
 ### `await(L, @mode[...1])` (parallel)
@@ -1189,7 +1189,7 @@ takes the part or the element p, r.\[city:\] or L.\[2\], out of the my.mut name 
 <a id="dict"></a>
 ### `dict(m)` (types)
 
-a record whose keys are all str, as a type: my(dict d= …); dict(m) is m as one, a \[:: …\] with one value for each key too
+a record whose keys are all str, each there once, as a type: my(dict d= …); dict(m) is m as one, a \[:: …\] with one value for each key too
 
 ```
 ? my(m= [:: a: 1, b: 2]); dict(m)
@@ -1303,7 +1303,7 @@ f of the result so far and each element of L in turn, from the first element's v
 > 3
 ```
 
-Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.values`](#__CORE__.values), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure`](#__CORE__.pure), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if)
 
 <a id="for"></a>
 ### `for(x <- L, e)` (control)
@@ -3356,7 +3356,7 @@ the language's core: the functions the compiler builds the language on, each the
 
 apply(L, f) with an f that reads \_n
 
-Calls: [`__CORE__.walked`](#__CORE__.walked), [`if`](#if)
+Calls: [`__CORE__.walked`](#__CORE__.walked)
 
 <a id="__CORE__.as_logger"></a>
 ### `__CORE__.as_logger(x)` (__CORE__)
@@ -3600,7 +3600,7 @@ Calls: [`for`](#for), [`if`](#if)
 
 fold(L, f, @a) with an f that reads \_n: the start a is no item of L
 
-Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__CORE__.pure_n), [`__CORE__.values`](#__CORE__.values), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if), [`nat`](#nat)
+Calls: [`__CORE__.never_ends`](#__CORE__.never_ends), [`__CORE__.pure_n`](#__CORE__.pure_n), [`__CORE__.walked`](#__CORE__.walked), [`for`](#for), [`if`](#if), [`nat`](#nat)
 
 <a id="__CORE__.h_all"></a>
 ### `__CORE__.h_all(h, chomped= False, f= False)` (__CORE__)
@@ -3939,6 +3939,11 @@ key(x), i 0, and value(x), i 1
 
 Calls: [`__CORE__.kind`](#__CORE__.kind), [`__CORE__.values`](#__CORE__.values), [`error`](#error), [`if`](#if), [`is_defined`](#is_defined)
 
+<a id="__CORE__.key_of"></a>
+### `__CORE__.key_of(e)` (__CORE__)
+
+the name of the item e of a record as a walk gives it, "" for one without
+
 <a id="__CORE__.kind"></a>
 ### `__CORE__.kind(x)` (__CORE__)
 
@@ -3951,7 +3956,7 @@ Calls: [`if`](#if), [`is_defined`](#is_defined), [`or`](#or)
 
 the record r with the parts of g laid over it, as base.\[@given\] and server.\[port: 8080\](given) do; g itself where it is no record
 
-Calls: [`for`](#for), [`if`](#if)
+Calls: [`__CORE__.key_of`](#__CORE__.key_of), [`__CORE__.name_twice`](#__CORE__.name_twice), [`for`](#for), [`if`](#if)
 
 <a id="__CORE__.lines_handle"></a>
 ### `__CORE__.lines_handle(h)` (__CORE__)
@@ -4059,8 +4064,6 @@ Calls: [`__CORE__.mapped_by`](#__CORE__.mapped_by), [`if`](#if)
 
 f of each element of L (of a record its key and value together), the keys kept
 
-Calls: [`__CORE__.map_values`](#__CORE__.map_values), [`if`](#if)
-
 <a id="__CORE__.mark_once"></a>
 ### `__CORE__.mark_once(id, f)` (__CORE__)
 
@@ -4072,6 +4075,13 @@ mark.\[once: True\]("key", v...) at the first call: v, made by f only then, on s
 the elements of a and b in order, those of a first among equals; a failed comparison instead
 
 Calls: [`and`](#and), [`if`](#if), [`is_defined`](#is_defined), [`while`](#while)
+
+<a id="__CORE__.name_twice"></a>
+### `__CORE__.name_twice(r)` (__CORE__)
+
+the first name of the record r that stands there twice, by cmp, null for none
+
+Calls: [`and`](#and), [`if`](#if)
 
 <a id="__CORE__.named_last"></a>
 ### `__CORE__.named_last(r, s, d)` (__CORE__)
@@ -4277,7 +4287,7 @@ the value of the option x in the record r
 
 the record r of options, f.\[@r\], each of whose names is one of names (null: not known here which there are); why: what the error says up to the name
 
-Calls: [`error`](#error), [`if`](#if)
+Calls: [`__CORE__.name_twice`](#__CORE__.name_twice), [`error`](#error), [`if`](#if)
 
 <a id="__CORE__.options_left"></a>
 ### `__CORE__.options_left(r, names)` (__CORE__)
@@ -4319,12 +4329,26 @@ the n elements of v from i on, a \[byte\] of a \[byte\], a str of a str
 
 Calls: [`if`](#if)
 
+<a id="__CORE__.parts_given"></a>
+### `__CORE__.parts_given(r)` (__CORE__)
+
+the arguments r of a call f.\[port: 3\](given) whose f makes a record: the one record it takes, given laid over the options
+
+Calls: [`__CORE__.key_of`](#__CORE__.key_of), [`__CORE__.laid`](#__CORE__.laid), [`error`](#error), [`if`](#if)
+
 <a id="__CORE__.parts_in"></a>
 ### `__CORE__.parts_in(ty, x, v, P)` (__CORE__)
 
 v, a record of the type ty narrowed by its parts: each part P names, \[\[part, values\], …\], one of its values
 
 Calls: [`__CORE__.nonull`](#__CORE__.nonull), [`__CORE__.oneof`](#__CORE__.oneof), [`for`](#for), [`if`](#if), [`return`](#return)
+
+<a id="__CORE__.parts_why"></a>
+### `__CORE__.parts_why(r, name, part)` (__CORE__)
+
+why the record r does not make a value of the type name, whose parts are the text part: what its error says
+
+Calls: [`__CORE__.name_twice`](#__CORE__.name_twice), [`if`](#if)
 
 <a id="__CORE__.prod_n"></a>
 ### `__CORE__.prod_n(L, f)` (__CORE__)
@@ -5491,7 +5515,7 @@ Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.html`](#html.
 
 the element that the record r is: its tag, its attributes, its parts; see in\_text for ink
 
-Calls: [`and`](#and), [`error`](#error), [`guard`](#guard), [`html.attribute`](#html.attribute), [`html.in_text`](#html.in_text), [`html.str`](#html.str), [`if`](#if), [`not`](#not)
+Calls: [`and`](#and), [`error`](#error), [`for`](#for), [`guard`](#guard), [`html.attribute`](#html.attribute), [`html.in_text`](#html.in_text), [`html.str`](#html.str), [`if`](#if), [`not`](#not)
 
 <a id="html.escaped"></a>
 ### `html.escaped(x, record become)` (html)

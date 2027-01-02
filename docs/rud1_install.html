@@ -197,27 +197,31 @@
 <body>
 <nav class="site"><a href="index.html"><img src="rud1_logo.svg" alt="rud1"></a><a href="rud1_learn_what.html">Learn</a><a href="rud1_install.html" class="here">Install</a><a href="rud1_examples.html">Examples</a><a href="rud1_reference.html">Reference</a><a href="rud1_docs.html">Docs</a><a href="https://github.com/isolution-nl/rud1-lang.org" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <h1 id="install-rud1">Install rud1</h1>
-<p class="version"><small>(v0.5.80ba; released: 0.4.0)</small></p>
+<p class="version"><small>(v0.5.80bb; released: 0.5.80az)</small></p>
 <p>With Homebrew, on macOS and Linux:</p>
 <pre><code>brew install isolution-nl/rud1/rud1</code></pre>
 <p>Then ask rud1 who it is (your numbers are those of the release you
 have):</p>
 <div class="ex"><table class="ex">
 <tr><td class="c"><span class="p p-sh" title="$" aria-hidden="true"></span><code>rud1 --version</code></td><td class="r"></td></tr>
-<tr><td class="o" title="standard output"><code>rud1 0.5.80 (4188b62, lib sha256 a278e8ef556a3d7487b19d3d9df28a86d116664164e8933dbf06321986bde1f3)</code></td></tr>
+<tr><td class="o" title="standard output"><code>rud1 0.5.80 (46663e3, lib sha256 e0406fef7b216e265e5896412266900fb218b7db8e7ffedfb2db277bfd0e3a9e)</code></td></tr>
 </table></div>
 <p><code>rud1</code> alone starts the REPL; <code>man rud1</code> has
 every option, and <code>man rud1intro</code> the introduction. For
 Windows: to come.</p>
-<p>These pages show rud1 as it will be in the next release. Some of
-their examples, those on the front page too, need that one: the release
-of today stops at them with an error.</p>
+<p><code>brew upgrade</code> brings each new version, those between two
+releases too, which these pages show: their middle number is odd. To
+stay with 0.4, and get only what is mended in it:</p>
+<pre><code>brew install isolution-nl/rud1/rud1@0.4</code></pre>
+<p>If you have <code>rud1</code> already, do
+<code>brew uninstall rud1</code> first. Or keep the version you have,
+whatever it is, with <code>brew pin rud1</code>.</p>
 <p>Learning rud1 in four steps? This was the second. Next: <a
 href="rud1_learn_hello.html">step 3, hello</a>.</p>
 <h2 id="without-homebrew">Without Homebrew</h2>
 <p>On Linux (aarch64, x86_64; the binaries are static, so any
 distribution does):</p>
-<pre><code>V=0.4.0 A=$(uname -m | sed s/aarch64/arm64/)
+<pre><code>V=0.5.80az A=$(uname -m | sed s/aarch64/arm64/)
 N=rud1-$V-linux-$A
 U=https://github.com/isolution-nl/rud1-lang.org/releases/download/v$V
 curl -LO $U/$N.tar.gz
@@ -246,10 +250,10 @@ archive is the one on the list.</p>
 <h2 id="a-known-fault">A known fault</h2>
 <p>In <a
 href="https://github.com/isolution-nl/rud1-lang.org/releases/tag/v0.4.0">0.4.0</a>,
-mended in the next release: its modules <code>html</code> and
-<code>sql</code> write a double quote unescaped when a combining mark
-follows it. With that version, let no text from outside into an html
-attribute or an sql name.</p>
+mended since: its modules <code>html</code> and <code>sql</code> write a
+double quote unescaped when a combining mark follows it. With that
+version, let no text from outside into an html attribute or an sql
+name.</p>
 <p>Of the blocks on this page <code>rud1 --version</code> is run when
 the page is made. The others are not: they fetch a release, or need its
 files.</p>
